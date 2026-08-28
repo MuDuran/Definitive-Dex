@@ -62,7 +62,7 @@ or a `zinc-*`/`red-*` Tailwind palette class in a component.**
 ### Text and the wallpaper
 
 The wallpaper behind the app (`body::before` art + `body::after` scrim in
-`globals.css`) is deliberately only lightly blurred (4px) under a light scrim
+`globals.css`) is deliberately only lightly blurred (2px) under a light scrim
 (36-48%), because it has to stay identifiable as Pokémon art. That makes the
 backdrop far too busy and too dark in places for any text to sit on directly.
 
