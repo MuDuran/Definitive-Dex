@@ -81,5 +81,59 @@
     "dark": "Dark",
     "steel": "Steel",
     "fairy": "Fairy"
+  },
+  "detail": {
+    "statsTitle": "Base stats",
+    "statsGenNote": "Stats as they were in Generation {gen}",
+    "hp": "HP",
+    "attack": "Attack",
+    "defense": "Defense",
+    "special": "Special",
+    "specialAttack": "Sp. Attack",
+    "specialDefense": "Sp. Defense",
+    "speed": "Speed",
+    "abilitiesTitle": "Abilities",
+    "evolutionTitle": "Evolution",
+    "noEvolution": "Does not evolve in this game.",
+    "movesTitle": "Moves",
+    "movesGameNote": "Moves as learned in {game}",
+    "flavorTitle": "Pokédex entry",
+    "flavorEnglishOnly": "Official Pokédex text for this game exists only in English.",
+    "height": "Height",
+    "weight": "Weight",
+    "nationalNumber": "National №",
+    "notInGame": "{name} does not exist in {game}.",
+    "backToDex": "Back to the Pokédex",
+    "loadError": "Could not load this Pokémon's data.",
+    "power": "Power",
+    "accuracy": "Accuracy",
+    "pp": "PP",
+    "category": "Category",
+    "type": "Type",
+    "move": "Move",
+    "level": "Level"
+  },
+  "learnMethods": {
+    "level-up": "By level",
+    "machine": "By TM/HM",
+    "tutor": "Move tutor",
+    "egg": "Egg moves",
+    "atLevel": "Lv. {level}"
+  },
+  "damageClass": {
+    "physical": "Physical",
+    "special": "Special",
+    "status": "Status"
+  },
+  "evolutionMethods": {
+    "level": "Level {level}",
+    "useItem": "Use {item}",
+    "trade": "Trade",
+    "tradeItem": "Trade holding {item}",
+    "happiness": "High friendship",
+    "happinessDay": "High friendship, daytime",
+    "happinessNight": "High friendship, nighttime",
+    "beauty": "Max Beauty",
+    "unknown": "Special condition"
   }
 }

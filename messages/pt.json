@@ -81,5 +81,59 @@
     "dark": "Sinistro",
     "steel": "Aço",
     "fairy": "Fada"
+  },
+  "detail": {
+    "statsTitle": "Status base",
+    "statsGenNote": "Status como eram na Geração {gen}",
+    "hp": "PS",
+    "attack": "Ataque",
+    "defense": "Defesa",
+    "special": "Especial",
+    "specialAttack": "Ataque Especial",
+    "specialDefense": "Defesa Especial",
+    "speed": "Velocidade",
+    "abilitiesTitle": "Habilidades",
+    "evolutionTitle": "Evolução",
+    "noEvolution": "Não evolui neste jogo.",
+    "movesTitle": "Movimentos",
+    "movesGameNote": "Movimentos como aprendidos em {game}",
+    "flavorTitle": "Registro da Pokédex",
+    "flavorEnglishOnly": "O texto oficial da Pokédex para este jogo existe apenas em inglês.",
+    "height": "Altura",
+    "weight": "Peso",
+    "nationalNumber": "Nº Nacional",
+    "notInGame": "{name} não existe em {game}.",
+    "backToDex": "Voltar para a Pokédex",
+    "loadError": "Não foi possível carregar os dados deste Pokémon.",
+    "power": "Poder",
+    "accuracy": "Precisão",
+    "pp": "PP",
+    "category": "Categoria",
+    "type": "Tipo",
+    "move": "Movimento",
+    "level": "Nível"
+  },
+  "learnMethods": {
+    "level-up": "Por nível",
+    "machine": "Por TM/HM",
+    "tutor": "Tutor de movimentos",
+    "egg": "Movimentos de ovo",
+    "atLevel": "Nv. {level}"
+  },
+  "damageClass": {
+    "physical": "Físico",
+    "special": "Especial",
+    "status": "Status"
+  },
+  "evolutionMethods": {
+    "level": "Nível {level}",
+    "useItem": "Use {item}",
+    "trade": "Troca",
+    "tradeItem": "Troca segurando {item}",
+    "happiness": "Amizade alta",
+    "happinessDay": "Amizade alta, durante o dia",
+    "happinessNight": "Amizade alta, durante a noite",
+    "beauty": "Beleza máxima",
+    "unknown": "Condição especial"
   }
 }
