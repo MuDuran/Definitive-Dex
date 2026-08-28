@@ -117,7 +117,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
     <div className="mx-auto w-full max-w-2xl px-4 py-14">
       <Link
         href={backHref}
-        className="text-sm font-semibold text-accent hover:text-accent-deep"
+        className="inline-flex rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-accent hover:text-accent-deep"
       >
         ← {t("backToDex")}
       </Link>

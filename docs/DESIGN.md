@@ -58,3 +58,25 @@ or a `zinc-*`/`red-*` Tailwind palette class in a component.**
 - **Focus:** handled globally in `globals.css`; don't add per-element rings.
 - **Accessibility:** body text on `surface`/`canvas` uses `ink` or
   `ink-muted` only — `ink-faint` is for non-essential text.
+
+### Muted/faint text and the wallpaper
+
+The blurred wallpaper behind the app (`body::before`/`body::after` in
+`globals.css`) is measurably darker than the flat `canvas` it replaced.
+Contrast against the darkest 1% of the blurred art:
+
+| Token | Hex | On bare backdrop | On a frosted `bg-surface` panel |
+|---|---|---|---|
+| `ink` | `#17191C` | 5.5:1 (passes) | — |
+| `ink-muted` | `#5A6472` | 1.9:1 (fails) | ~4.6:1 (passes) |
+| `ink-faint` | `#8A93A0` | 1.0:1 (fails) | ~3:1 (acceptable, non-essential text) |
+
+**Rule: `text-ink-muted`, `text-ink-faint` and `text-accent` link text may
+never sit directly on the page background.** They must live inside a
+`bg-surface` / `bg-sunken` / `.screen` element. `text-ink` headings are the
+only text allowed to sit bare on the wallpaper. When a page needs a heading
+plus a secondary line (a kicker, a subtitle, a "game selected" note), wrap
+the whole cluster in a `rounded-2xl border border-line bg-surface p-5
+shadow-sm` panel rather than leaving the secondary line bare. Don't fix a
+violation by changing the scrim or the surface opacity — those values are
+tuned and shared by every panel; wrap the offending text instead.

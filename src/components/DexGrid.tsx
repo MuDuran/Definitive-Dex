@@ -82,45 +82,47 @@ export function DexGrid({
 
   return (
     <section className="mt-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-semibold text-ink">{t("nav.dex")}</h2>
-        <span className="rounded-full bg-sunken px-3 py-1 text-xs text-ink-muted">
-          {t("dex.speciesCount", { count: entries.length })}
-        </span>
-      </div>
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-lg font-semibold text-ink">{t("nav.dex")}</h2>
+          <span className="rounded-full bg-sunken px-3 py-1 text-xs text-ink-muted">
+            {t("dex.speciesCount", { count: entries.length })}
+          </span>
+        </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3">
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => onQuery(e.target.value)}
-          placeholder={t("dex.searchPlaceholder")}
-          className={`${fieldCls} w-full max-w-xs`}
-          aria-label={t("dex.searchPlaceholder")}
-        />
-        <select
-          value={type}
-          onChange={(e) => onType(e.target.value)}
-          className={fieldCls}
-          aria-label={t("dex.filterType")}
-        >
-          <option value="all">{t("dex.allTypes")}</option>
-          {presentTypes.map((ty) => (
-            <option key={ty} value={ty}>
-              {t(`types.${ty}`)}
-            </option>
-          ))}
-        </select>
-        <span className="ml-auto text-xs text-ink-muted">
-          {t("dex.results", {
-            shown: filtered.length,
-            total: entries.length
-          })}
-        </span>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => onQuery(e.target.value)}
+            placeholder={t("dex.searchPlaceholder")}
+            className={`${fieldCls} w-full max-w-xs`}
+            aria-label={t("dex.searchPlaceholder")}
+          />
+          <select
+            value={type}
+            onChange={(e) => onType(e.target.value)}
+            className={fieldCls}
+            aria-label={t("dex.filterType")}
+          >
+            <option value="all">{t("dex.allTypes")}</option>
+            {presentTypes.map((ty) => (
+              <option key={ty} value={ty}>
+                {t(`types.${ty}`)}
+              </option>
+            ))}
+          </select>
+          <span className="ml-auto text-xs text-ink-muted">
+            {t("dex.results", {
+              shown: filtered.length,
+              total: entries.length
+            })}
+          </span>
+        </div>
       </div>
 
       {slice.length === 0 ? (
-        <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line-strong py-16 text-center">
+        <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-dashed border-line-strong bg-surface py-16 text-center">
           <p className="text-ink-muted">{t("dex.noResults")}</p>
           <button
             type="button"

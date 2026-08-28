@@ -15,10 +15,12 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">
-      <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        {t("title")}
-      </h1>
-      <p className="mt-3 max-w-2xl text-ink-muted">{t("subtitle")}</p>
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
+        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          {t("title")}
+        </h1>
+        <p className="mt-3 max-w-2xl text-ink-muted">{t("subtitle")}</p>
+      </div>
 
       <div className="mt-10 grid gap-6 md:grid-cols-3">
         {GENERATIONS.map((gen) => {
