@@ -1,0 +1,247 @@
+// Seeds src/data/moves/gen{1,2,3}.json with generation-accurate move
+// data (type, power, accuracy, pp, damageClass) for the moves that
+// exist in each generation (gen1: ids 1-165, gen2: ids 1-251, gen3:
+// ids 1-354).
+//
+// PokeAPI's /move/{id} endpoint only exposes CURRENT power/accuracy/
+// pp/type, plus a `past_values` array. Each past_values entry names
+// the version group WHERE a value changed and stores the OLD value
+// that applied BEFORE that version group (this semantics was already
+// validated in this project -- see scripts/verify-history.mjs and
+// docs/DATA-SOURCES.md). Entries only carry the fields that actually
+// changed; power/accuracy/pp/type may each be null/absent meaning
+// "unchanged at this boundary".
+//
+// Resolution rule for generation g: sort past_values by the resolved
+// generation of their version group, ascending. For each field
+// independently, walk that sorted list and take the OLD value from
+// the EARLIEST entry whose version-group generation is STRICTLY
+// GREATER than g. If no such entry exists, the field's value at gen g
+// is simply the current (live) value.
+//
+// On top of the past_values-derived type, the curated override table
+// (src/data/history/type-changes.json) is applied -- it wins on
+// disagreement. Any disagreement is logged (not fatal).
+//
+// damageClass is NOT taken from the API (the physical/special split by
+// move didn't exist before Generation 4). It is derived from the
+// resolved TYPE using the same rule as src/lib/gen-mechanics.ts
+// (replicated here in plain JS, since this script can't import TS):
+// special = fire, water, grass, electric, psychic, ice, dragon, dark;
+// everything else (that isn't itself a status move) is physical.
+//
+// Run with: node scripts/seed-moves.mjs
+
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const OUT_DIR = join(__dirname, "..", "src", "data", "moves");
+const TYPE_CHANGES_PATH = join(__dirname, "..", "src", "data", "history", "type-changes.json");
+const CACHE_DIR =
+  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
+
+const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354 };
+const MAX_ID = 354;
+const CONCURRENCY = 8;
+
+// Static version-group name -> generation map. Built from all version
+// groups that can appear in a move's past_values across gens 1-9.
+const VG_GEN = {
+  "red-blue": 1,
+  yellow: 1,
+  "gold-silver": 2,
+  crystal: 2,
+  "ruby-sapphire": 3,
+  emerald: 3,
+  "firered-leafgreen": 3,
+  colosseum: 3,
+  xd: 3,
+  "diamond-pearl": 4,
+  platinum: 4,
+  "heartgold-soulsilver": 4,
+  "black-white": 5,
+  "black-2-white-2": 5,
+  "x-y": 6,
+  "omega-ruby-alpha-sapphire": 6,
+  "sun-moon": 7,
+  "ultra-sun-ultra-moon": 7,
+  "lets-go-pikachu-lets-go-eevee": 7,
+  "sword-shield": 8,
+  "the-isle-of-armor": 8,
+  "the-crown-tundra": 8,
+  "brilliant-diamond-and-shining-pearl": 8,
+  "legends-arceus": 8,
+  "scarlet-violet": 9,
+  "the-teal-mask": 9,
+  "the-indigo-disk": 9
+};
+
+const SPECIAL_TYPES = new Set([
+  "fire",
+  "water",
+  "grass",
+  "electric",
+  "psychic",
+  "ice",
+  "dragon",
+  "dark"
+]);
+
+function damageClassForType(moveType, currentDamageClass) {
+  if (currentDamageClass === "status") return "status";
+  return SPECIAL_TYPES.has(moveType) ? "special" : "physical";
+}
+
+function vgGen(vgName) {
+  const g = VG_GEN[vgName];
+  if (g === undefined) {
+    throw new Error(`Unknown version group "${vgName}" -- add it to VG_GEN in seed-moves.mjs`);
+  }
+  return g;
+}
+
+async function fetchMove(id) {
+  mkdirSync(CACHE_DIR, { recursive: true });
+  const cachePath = join(CACHE_DIR, `move-${id}.json`);
+  if (existsSync(cachePath)) {
+    return JSON.parse(readFileSync(cachePath, "utf8"));
+  }
+  const url = `https://pokeapi.co/api/v2/move/${id}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`fetch ${url} -> HTTP ${res.status}`);
+  }
+  const json = await res.json();
+  writeFileSync(cachePath, JSON.stringify(json));
+  return json;
+}
+
+async function fetchAll(ids) {
+  const results = new Array(ids.length);
+  let next = 0;
+  async function worker() {
+    while (next < ids.length) {
+      const i = next++;
+      results[i] = await fetchMove(ids[i]);
+    }
+  }
+  const workers = Array.from({ length: Math.min(CONCURRENCY, ids.length) }, () => worker());
+  await Promise.all(workers);
+  return results;
+}
+
+// Resolves one field's value as of generation g from a move's raw
+// current value + past_values array.
+function resolveField(fieldName, currentValue, pastValues, g) {
+  // Collect entries that specify this field, tagged with their vg gen,
+  // sorted ascending by vg gen.
+  const entries = pastValues
+    .filter((pv) => pv[fieldName] !== null && pv[fieldName] !== undefined)
+    .map((pv) => ({ gen: vgGen(pv.version_group.name), value: pv[fieldName] }))
+    .sort((a, b) => a.gen - b.gen);
+
+  for (const entry of entries) {
+    if (entry.gen > g) {
+      // This is the earliest boundary strictly after g -- its stored
+      // value is the OLD value that applied before that boundary,
+      // i.e. the value at generation g.
+      return entry.value;
+    }
+  }
+  return currentValue;
+}
+
+function resolveMoveForGen(move, g, typeOverride, disagreements) {
+  const pastValues = move.past_values ?? [];
+
+  const power = resolveField("power", move.power, pastValues, g);
+  const accuracy = resolveField("accuracy", move.accuracy, pastValues, g);
+  const pp = resolveField("pp", move.pp, pastValues, g);
+
+  const typeField = pastValues
+    .filter((pv) => pv.type !== null && pv.type !== undefined)
+    .map((pv) => ({ gen: vgGen(pv.version_group.name), value: pv.type.name }))
+    .sort((a, b) => a.gen - b.gen);
+  let derivedType = move.type.name;
+  for (const entry of typeField) {
+    if (entry.gen > g) {
+      derivedType = entry.value;
+      break;
+    }
+  }
+
+  let type = derivedType;
+  const override = typeOverride.get(move.name);
+  if (override && g < override.changedInGen) {
+    if (derivedType !== override.typeBefore) {
+      disagreements.push(
+        `  move ${move.name} gen${g}: past_values-derived type="${derivedType}" but curated override says "${override.typeBefore}" -- using curated`
+      );
+    }
+    type = override.typeBefore;
+  }
+
+  const currentDamageClass = move.damage_class?.name ?? "status";
+  const damageClass = damageClassForType(type, currentDamageClass);
+
+  return {
+    id: move.id,
+    name: move.name,
+    type,
+    power: power ?? null,
+    accuracy: accuracy ?? null,
+    pp,
+    damageClass
+  };
+}
+
+async function main() {
+  const typeChanges = JSON.parse(readFileSync(TYPE_CHANGES_PATH, "utf8"));
+  const typeOverride = new Map(typeChanges.moves.map((m) => [m.name, m]));
+
+  const ids = Array.from({ length: MAX_ID }, (_, i) => i + 1);
+  console.log(`Fetching ${ids.length} moves from PokeAPI (cache: ${CACHE_DIR}) ...`);
+  const moves = await fetchAll(ids);
+  const byId = new Map(moves.map((m) => [m.id, m]));
+  console.log("Fetch complete.");
+
+  const disagreements = [];
+  mkdirSync(OUT_DIR, { recursive: true });
+
+  for (const g of [1, 2, 3]) {
+    const out = [];
+    let diffCount = 0;
+    for (let id = 1; id <= GEN_MAX_MOVE_ID[g]; id++) {
+      const move = byId.get(id);
+      if (!move) throw new Error(`gen${g}: missing move id ${id} from PokeAPI fetch`);
+      const resolved = resolveMoveForGen(move, g, typeOverride, disagreements);
+      out.push(resolved);
+
+      const currentDamageClass = damageClassForType(move.type.name, move.damage_class?.name ?? "status");
+      const differs =
+        resolved.type !== move.type.name ||
+        resolved.power !== (move.power ?? null) ||
+        resolved.accuracy !== (move.accuracy ?? null) ||
+        resolved.pp !== move.pp ||
+        resolved.damageClass !== currentDamageClass;
+      if (differs) diffCount++;
+    }
+    out.sort((a, b) => a.id - b.id);
+    writeFileSync(join(OUT_DIR, `gen${g}.json`), JSON.stringify(out));
+    console.log(`gen${g}.json: ${out.length} moves, ${diffCount} differ from current API values`);
+  }
+
+  if (disagreements.length > 0) {
+    console.log("\nType override disagreements (curated table won):");
+    console.log(disagreements.join("\n"));
+  }
+
+  console.log("\nSeed complete.");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
