@@ -1,0 +1,85 @@
+{
+  "common": {
+    "brand": "Pokédex",
+    "tagline": "O companheiro dos jogos de Pokémon",
+    "generation": "Ger.",
+    "game": "Jogo",
+    "loading": "Carregando…",
+    "comingSoon": "Em breve",
+    "error": "Não foi possível carregar os dados dos Pokémon. Verifique a conexão e tente novamente.",
+    "retry": "Tentar novamente",
+    "notFound": "Esta página saiu andando. Volte para o início.",
+    "footer": "Dados de Pokémon da PokeAPI (pokeapi.co). Sem afiliação com a Nintendo ou a Game Freak."
+  },
+  "home": {
+    "title": "Escolha sua geração",
+    "subtitle": "Navegue pela Pokédex, golpes, TM, HM e fraquezas de tipo — exatamente como no jogo que você está jogando.",
+    "gen": {
+      "1": "1ª Geração",
+      "2": "2ª Geração",
+      "3": "3ª Geração"
+    },
+    "region": {
+      "kanto": "Kanto",
+      "johto": "Johto",
+      "hoenn": "Hoenn"
+    },
+    "desc": {
+      "1": "Red, Blue e Yellow — a jornada começa em Kanto.",
+      "2": "Gold, Silver e Crystal — uma nova região aguarda em Johto.",
+      "3": "Ruby, Sapphire e Emerald em Hoenn, além de FireRed e LeafGreen."
+    },
+    "explore": "Explorar"
+  },
+  "games": {
+    "red": "Pokémon Red",
+    "blue": "Pokémon Blue",
+    "yellow": "Pokémon Yellow",
+    "gold": "Pokémon Gold",
+    "silver": "Pokémon Silver",
+    "crystal": "Pokémon Crystal",
+    "ruby-sapphire": "Pokémon Ruby / Sapphire",
+    "emerald": "Pokémon Emerald",
+    "firered": "Pokémon FireRed",
+    "leafgreen": "Pokémon LeafGreen"
+  },
+  "nav": {
+    "dex": "Pokédex",
+    "tms": "TM e HM",
+    "moves": "Golpes",
+    "typeChart": "Tabela de Tipos"
+  },
+  "dex": {
+    "gameSelected": "Mostrando dados de",
+    "comingSoon": "As listas de TM/HM, os golpes e a tabela de tipos deste jogo chegam nos próximos marcos.",
+    "speciesCount": "{count} Pokémon",
+    "searchPlaceholder": "Buscar por nome ou número…",
+    "filterType": "Filtrar por tipo",
+    "allTypes": "Todos os tipos",
+    "results": "{shown} de {total} Pokémon",
+    "noResults": "Nenhum Pokémon encontrado.",
+    "clearFilters": "Limpar filtros",
+    "prev": "Anterior",
+    "next": "Próxima"
+  },
+  "types": {
+    "normal": "Normal",
+    "fire": "Fogo",
+    "water": "Água",
+    "grass": "Planta",
+    "electric": "Elétrico",
+    "ice": "Gelo",
+    "fighting": "Lutador",
+    "poison": "Veneno",
+    "ground": "Terra",
+    "flying": "Voador",
+    "psychic": "Psíquico",
+    "bug": "Inseto",
+    "rock": "Pedra",
+    "ghost": "Fantasma",
+    "dragon": "Dragão",
+    "dark": "Sinistro",
+    "steel": "Aço",
+    "fairy": "Fada"
+  }
+}

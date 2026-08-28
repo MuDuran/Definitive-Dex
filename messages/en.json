@@ -1,0 +1,85 @@
+{
+  "common": {
+    "brand": "Pokédex",
+    "tagline": "The companion for Pokémon games",
+    "generation": "Gen",
+    "game": "Game",
+    "loading": "Loading…",
+    "comingSoon": "Coming soon",
+    "error": "Could not load Pokémon data. Check your connection and try again.",
+    "retry": "Try again",
+    "notFound": "This page wandered off. Head back home.",
+    "footer": "Pokémon data by PokeAPI (pokeapi.co). Not affiliated with Nintendo or Game Freak."
+  },
+  "home": {
+    "title": "Choose your generation",
+    "subtitle": "Browse the Pokédex, moves, TMs, HMs and type weaknesses — exactly as they were in the game you're playing.",
+    "gen": {
+      "1": "Generation I",
+      "2": "Generation II",
+      "3": "Generation III"
+    },
+    "region": {
+      "kanto": "Kanto",
+      "johto": "Johto",
+      "hoenn": "Hoenn"
+    },
+    "desc": {
+      "1": "Red, Blue & Yellow — the journey begins in Kanto.",
+      "2": "Gold, Silver & Crystal — a new region awaits in Johto.",
+      "3": "Ruby, Sapphire & Emerald in Hoenn, plus FireRed & LeafGreen."
+    },
+    "explore": "Explore"
+  },
+  "games": {
+    "red": "Pokémon Red",
+    "blue": "Pokémon Blue",
+    "yellow": "Pokémon Yellow",
+    "gold": "Pokémon Gold",
+    "silver": "Pokémon Silver",
+    "crystal": "Pokémon Crystal",
+    "ruby-sapphire": "Pokémon Ruby / Sapphire",
+    "emerald": "Pokémon Emerald",
+    "firered": "Pokémon FireRed",
+    "leafgreen": "Pokémon LeafGreen"
+  },
+  "nav": {
+    "dex": "Pokédex",
+    "tms": "TMs & HMs",
+    "moves": "Moves",
+    "typeChart": "Type Chart"
+  },
+  "dex": {
+    "gameSelected": "Viewing data for",
+    "comingSoon": "The TM/HM lists, moves and type chart for this game arrive in the next milestones.",
+    "speciesCount": "{count} Pokémon",
+    "searchPlaceholder": "Search by name or number…",
+    "filterType": "Filter by type",
+    "allTypes": "All types",
+    "results": "{shown} of {total} Pokémon",
+    "noResults": "No Pokémon found.",
+    "clearFilters": "Clear filters",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "types": {
+    "normal": "Normal",
+    "fire": "Fire",
+    "water": "Water",
+    "grass": "Grass",
+    "electric": "Electric",
+    "ice": "Ice",
+    "fighting": "Fighting",
+    "poison": "Poison",
+    "ground": "Ground",
+    "flying": "Flying",
+    "psychic": "Psychic",
+    "bug": "Bug",
+    "rock": "Rock",
+    "ghost": "Ghost",
+    "dragon": "Dragon",
+    "dark": "Dark",
+    "steel": "Steel",
+    "fairy": "Fairy"
+  }
+}

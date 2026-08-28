@@ -6,10 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seed:dex": "node scripts/seed-dex.mjs",
+    "verify:history": "node scripts/verify-history.mjs"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.102.8",
     "next": "16.3.3",
+    "next-intl": "^4.14.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
