@@ -35,12 +35,31 @@ const POOL_SIZE = 8;
 // This is fine for spriteForGame's resolution order (sprites.ts): a
 // missing firered-leafgreen entry falls back to its gen-3 sibling keys
 // (ruby-sapphire / emerald) before ever reaching default.json.
+// IMPORTANT -- transparentPreferred (Gen I/II only), do not "simplify" away:
+//
+// PokeAPI's front_default for generation-i/ii sprite keys is a palette PNG
+// with NO tRNS chunk, i.e. an opaque image with a solid white background.
+// Every one of these keys also exposes a front_transparent variant -- same
+// artwork, same palette PNG format, but WITH a tRNS chunk, so it renders
+// with a real transparent background. Verified empirically (see
+// docs/DATA-SOURCES.md); this is not true for Gen III: ruby-sapphire,
+// emerald, and firered-leafgreen have no front_transparent key at all
+// because their front_default is already RGBA and transparent as-is.
+//
+// So for red-blue/yellow/gold/silver/crystal we PREFER front_transparent,
+// falling back to front_default per-species only when a given species has
+// no front_transparent entry (this happens for a handful of ids -- see the
+// fallback counts this script prints). Falling back per-species (instead
+// of per-key) is what keeps each key's total coverage identical to before
+// this change: a missing front_transparent must not turn into a missing
+// sprite. Gen III keys and default.json are untouched -- they only ever
+// read front_default, and must keep doing so.
 const KEYS = {
-  "red-blue": { gen: "generation-i", maxId: 151 },
-  yellow: { gen: "generation-i", maxId: 151 },
-  gold: { gen: "generation-ii", maxId: 251 },
-  silver: { gen: "generation-ii", maxId: 251 },
-  crystal: { gen: "generation-ii", maxId: 251 },
+  "red-blue": { gen: "generation-i", maxId: 151, transparentPreferred: true },
+  yellow: { gen: "generation-i", maxId: 151, transparentPreferred: true },
+  gold: { gen: "generation-ii", maxId: 251, transparentPreferred: true },
+  silver: { gen: "generation-ii", maxId: 251, transparentPreferred: true },
+  crystal: { gen: "generation-ii", maxId: 251, transparentPreferred: true },
   "ruby-sapphire": { gen: "generation-iii", maxId: 386 },
   emerald: { gen: "generation-iii", maxId: 386 },
   "firered-leafgreen": { gen: "generation-iii", maxId: 386, sparse: true }
@@ -76,11 +95,33 @@ const out = {};
 for (const key of Object.keys(KEYS)) out[key] = {};
 const defaultSprites = {};
 
+// Per-key count of species where transparentPreferred fell back to
+// front_default because front_transparent was missing for that species.
+const fallbackCounts = {};
+const fallbackIds = {};
+for (const [key, { transparentPreferred }] of Object.entries(KEYS)) {
+  if (transparentPreferred) {
+    fallbackCounts[key] = 0;
+    fallbackIds[key] = [];
+  }
+}
+
 let done = 0;
 await pool(ids, POOL_SIZE, async (id) => {
   const p = await fetchPokemon(id);
-  for (const [key, { gen }] of Object.entries(KEYS)) {
-    const url = p.sprites?.versions?.[gen]?.[key]?.front_default;
+  for (const [key, { gen, transparentPreferred }] of Object.entries(KEYS)) {
+    const versionSprites = p.sprites?.versions?.[gen]?.[key];
+    let url;
+    if (transparentPreferred) {
+      url = versionSprites?.front_transparent;
+      if (!url && versionSprites?.front_default) {
+        url = versionSprites.front_default;
+        fallbackCounts[key]++;
+        fallbackIds[key].push(id);
+      }
+    } else {
+      url = versionSprites?.front_default;
+    }
     if (url) out[key][String(id)] = url;
   }
   const defaultUrl = p.sprites?.front_default;
@@ -89,6 +130,16 @@ await pool(ids, POOL_SIZE, async (id) => {
   process.stdout.write(`  sprites: ${done}/${TOTAL}\r`);
 });
 console.log();
+
+for (const [key, count] of Object.entries(fallbackCounts)) {
+  if (count > 0) {
+    console.log(
+      `NOTE ${key}: ${count} species fell back to opaque front_default (no front_transparent) -- ids: ${fallbackIds[key].join(", ")}`
+    );
+  } else {
+    console.log(`NOTE ${key}: 0 species fell back to opaque front_default (front_transparent covers all)`);
+  }
+}
 
 // --- Sanity checks -------------------------------------------------------
 

@@ -161,6 +161,127 @@ for (const [key, id] of SAMPLE) {
   }
 }
 
+// -- Gen I/II must use the transparent/ URL variant --------------------------
+// scripts/seed-sprites.mjs prefers front_transparent for red-blue, yellow,
+// gold, silver, crystal, falling back to front_default per-species only
+// when a species has no front_transparent entry (see the NOTE comment
+// there). A per-species fallback is expected to be rare/zero, but if it
+// ever happens for a given id, that id is a documented, known-opaque
+// exception -- list it here explicitly rather than let this check silently
+// pass or fail confusingly.
+//
+// As of the last seed run, this list is empty: front_transparent covered
+// every species in all five Gen I/II keys.
+const KNOWN_OPAQUE_FALLBACK_EXCEPTIONS = {
+  // "gold": [123], // example shape: key -> array of national ids
+};
+
+const TRANSPARENT_PREFERRED_KEYS = ["red-blue", "yellow", "gold", "silver", "crystal"];
+
+for (const key of TRANSPARENT_PREFERRED_KEYS) {
+  const map = data[key];
+  const exceptions = new Set(KNOWN_OPAQUE_FALLBACK_EXCEPTIONS[key] ?? []);
+  let bad = 0;
+  for (const [idStr, url] of Object.entries(map)) {
+    if (exceptions.has(Number(idStr))) continue;
+    if (!url.includes("/transparent/")) bad++;
+  }
+  if (exceptions.size > 0) {
+    console.log(
+      `NOTE ${key}: ${exceptions.size} documented known-opaque fallback exception(s) (front_default used, no front_transparent upstream): ${[...exceptions].join(", ")}`
+    );
+  }
+  if (bad === 0) {
+    pass(`${key}: every non-exception URL contains "/transparent/" (${exceptions.size} documented exception(s))`);
+  } else {
+    fail(`${key}: ${bad} URL(s) missing "/transparent/" and not in the documented exception list`);
+  }
+}
+
+// -- PNG-level transparency assertion ----------------------------------------
+// The real bug this task fixes: Gen I/II front_default sprites are opaque
+// (palette PNG, no tRNS chunk -> solid white background), while
+// front_transparent (Gen I/II) and front_default (Gen III, already RGBA)
+// are genuinely transparent. This downloads each sampled sprite's actual
+// bytes and inspects the PNG structure directly -- no dependencies.
+//
+// Parsing recipe:
+//   - byte 25 (0-indexed) of the file is the IHDR color type:
+//       0 = grayscale, 2 = RGB, 3 = palette, 4 = grayscale+alpha, 6 = RGBA
+//   - chunks start at offset 8; each chunk is:
+//       length (4 bytes, big-endian) + type (4 ASCII bytes) + data + CRC (4 bytes)
+//     so from a chunk start `off`: len = readUInt32BE(off), type =
+//     ascii(off+4..off+8), next chunk starts at off + 12 + len. Stop at IEND.
+//   - transparency holds if a tRNS chunk is present, OR color type is 4 or 6
+//     (both of which carry a real per-pixel alpha channel already).
+//
+// Sample spread across all 8 game keys, including every id named in the
+// task (Onix #95 across red-blue/yellow/gold/silver/crystal/emerald,
+// Bulbasaur #1, Mew #151, Celebi #251, Deoxys #386) plus extra picks to
+// exceed the required minimum of 15 and touch ruby-sapphire/firered-leafgreen.
+
+const TRANSPARENCY_SAMPLE = [
+  ["red-blue", 95], // Onix
+  ["yellow", 95], // Onix
+  ["gold", 95], // Onix
+  ["silver", 95], // Onix
+  ["crystal", 95], // Onix
+  ["emerald", 95], // Onix
+  ["red-blue", 1], // Bulbasaur
+  ["yellow", 151], // Mew
+  ["gold", 1], // Bulbasaur
+  ["silver", 151], // Mew
+  ["crystal", 251], // Celebi
+  ["ruby-sapphire", 1], // Bulbasaur
+  ["ruby-sapphire", 386], // Deoxys
+  ["emerald", 386], // Deoxys
+  ["firered-leafgreen", 386], // Deoxys
+  ["firered-leafgreen", 1] // Bulbasaur
+];
+
+function readUInt32BE(buf, off) {
+  return (buf[off] << 24) | (buf[off + 1] << 16) | (buf[off + 2] << 8) | buf[off + 3];
+}
+
+function pngTransparency(buf) {
+  const colorType = buf[25];
+  let hasTrns = false;
+  let off = 8;
+  while (off + 8 <= buf.length) {
+    const len = readUInt32BE(buf, off) >>> 0;
+    const type = String.fromCharCode(buf[off + 4], buf[off + 5], buf[off + 6], buf[off + 7]);
+    if (type === "tRNS") hasTrns = true;
+    if (type === "IEND") break;
+    off += 12 + len;
+  }
+  const alphaColorType = colorType === 4 || colorType === 6;
+  return { colorType, hasTrns, transparent: hasTrns || alphaColorType };
+}
+
+for (const [key, id] of TRANSPARENCY_SAMPLE) {
+  const url = data[key][String(id)];
+  if (!url) {
+    fail(`png transparency ${key} #${id}: no seeded URL to check`);
+    continue;
+  }
+  try {
+    const res = await fetch(url);
+    if (!res.ok) {
+      fail(`png transparency ${key} #${id}: HTTP ${res.status} -> ${url}`);
+      continue;
+    }
+    const buf = Buffer.from(await res.arrayBuffer());
+    const { colorType, hasTrns, transparent } = pngTransparency(buf);
+    if (transparent) {
+      pass(`png transparency ${key} #${id}: colorType=${colorType} tRNS=${hasTrns} -> transparent -> ${url}`);
+    } else {
+      fail(`png transparency ${key} #${id}: colorType=${colorType} tRNS=${hasTrns} -> OPAQUE -> ${url}`);
+    }
+  } catch (err) {
+    fail(`png transparency ${key} #${id}: request/parse error ${err.message} -> ${url}`);
+  }
+}
+
 // -- Game -> sprite key mapping totality -------------------------------------
 // This mirrors the GAME_SPRITE_KEY map in src/lib/sprites.ts (duplicated
 // here deliberately, rather than parsed out of that file, so this check

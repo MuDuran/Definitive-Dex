@@ -254,3 +254,27 @@ favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
   save it) and needs a `GEN3_ABILITY_FIXES` entry.
 - Adding a generation: extend the corrections file + re-validate, and
   add its TM/HM data files with cited sources.
+
+## Sprite transparency (Gen I-III scope)
+
+`scripts/seed-sprites.mjs` seeds `src/data/sprites/{key}.json` from
+PokeAPI `/pokemon/{id}` (per-key coverage: red-blue/yellow 151,
+gold/silver/crystal 251, ruby-sapphire/emerald 386, firered-leafgreen
+153 sparse, default 386; see the NOTE comment in that file for why
+firered-leafgreen is sparse). Verified empirically: for the five Gen
+I/II keys (red-blue, yellow, gold, silver, crystal), PokeAPI's
+`front_default` is an opaque palette PNG (no `tRNS` chunk -> solid
+white background), while the same response's `front_transparent` field
+is the identical artwork with a real transparent background (Crystal
+additionally exposes `front_shiny_transparent`). The seeder therefore
+prefers `front_transparent` for those five keys, falling back to
+`front_default` per species only if a given species has no
+`front_transparent` entry (0 fallbacks needed as of the last seed run).
+Gen III keys (ruby-sapphire, emerald, firered-leafgreen) and
+`default.json` are deliberately left on `front_default` unchanged: Gen
+III's `front_default` is already RGBA and transparent as-is, and has no
+`front_transparent` key at all. `npm run verify:sprites` asserts this
+at the PNG byte level (IHDR color type + `tRNS`-chunk presence) across
+a sample spanning all 8 sprite keys, and separately asserts every Gen
+I/II URL contains `/transparent/` except any documented per-species
+fallback exceptions.

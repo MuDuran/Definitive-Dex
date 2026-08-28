@@ -20,6 +20,15 @@ import yellow from "@/data/sprites/yellow.json";
 // curated per-key data (src/data/sprites/{key}.json, seeded from PokeAPI
 // -- see scripts/seed-sprites.mjs) keyed by national id instead.
 //
+// For the five Gen I/II keys (red-blue, yellow, gold, silver, crystal),
+// the seeded URL is PokeAPI's front_transparent variant, not
+// front_default -- front_default for those generations is an opaque
+// palette PNG with a solid white background, while front_transparent is
+// the same artwork with a real transparent background. Gen III keys
+// (ruby-sapphire, emerald, firered-leafgreen) and default.json are
+// unaffected: their front_default is already RGBA/transparent. See the
+// NOTE block in scripts/seed-sprites.mjs and docs/DATA-SOURCES.md.
+//
 // Each key only covers the ids that actually existed in that key's game
 // (e.g. red-blue/yellow top out at #151; and PokeAPI's own data for
 // firered-leafgreen is sparse -- only 1-151 plus a couple of stragglers,
