@@ -58,7 +58,7 @@ export interface PokemonSpecies {
     version: PokeApiUrl;
   }[];
   evolution_chain: { url: string };
-  genus: { language: PokeApiUrl; genus: string }[];
+  genera: { language: PokeApiUrl; genus: string }[];
   names: { language: PokeApiUrl; name: string }[];
 }
 

@@ -27,27 +27,93 @@ export interface Game {
   region: Region;
   /** PokeAPI version-group id — source of this game's per-move data. */
   versionGroupId: number;
+  /** PokeAPI version-group name — used to filter a Pokémon's learnset. */
+  versionGroupName: string;
   /** PokeAPI version names whose flavor text this game shows. */
   flavorVersions: string[];
 }
 
 export const GAMES: Game[] = [
-  { id: "red", gen: 1, region: "kanto", versionGroupId: 1, flavorVersions: ["red"] },
-  { id: "blue", gen: 1, region: "kanto", versionGroupId: 1, flavorVersions: ["blue"] },
-  { id: "yellow", gen: 1, region: "kanto", versionGroupId: 2, flavorVersions: ["yellow"] },
-  { id: "gold", gen: 2, region: "johto", versionGroupId: 3, flavorVersions: ["gold"] },
-  { id: "silver", gen: 2, region: "johto", versionGroupId: 3, flavorVersions: ["silver"] },
-  { id: "crystal", gen: 2, region: "johto", versionGroupId: 4, flavorVersions: ["crystal"] },
+  {
+    id: "red",
+    gen: 1,
+    region: "kanto",
+    versionGroupId: 1,
+    versionGroupName: "red-blue",
+    flavorVersions: ["red"]
+  },
+  {
+    id: "blue",
+    gen: 1,
+    region: "kanto",
+    versionGroupId: 1,
+    versionGroupName: "red-blue",
+    flavorVersions: ["blue"]
+  },
+  {
+    id: "yellow",
+    gen: 1,
+    region: "kanto",
+    versionGroupId: 2,
+    versionGroupName: "yellow",
+    flavorVersions: ["yellow"]
+  },
+  {
+    id: "gold",
+    gen: 2,
+    region: "johto",
+    versionGroupId: 3,
+    versionGroupName: "gold-silver",
+    flavorVersions: ["gold"]
+  },
+  {
+    id: "silver",
+    gen: 2,
+    region: "johto",
+    versionGroupId: 3,
+    versionGroupName: "gold-silver",
+    flavorVersions: ["silver"]
+  },
+  {
+    id: "crystal",
+    gen: 2,
+    region: "johto",
+    versionGroupId: 4,
+    versionGroupName: "crystal",
+    flavorVersions: ["crystal"]
+  },
   {
     id: "ruby-sapphire",
     gen: 3,
     region: "hoenn",
     versionGroupId: 5,
+    versionGroupName: "ruby-sapphire",
     flavorVersions: ["ruby", "sapphire"]
   },
-  { id: "emerald", gen: 3, region: "hoenn", versionGroupId: 6, flavorVersions: ["emerald"] },
-  { id: "firered", gen: 3, region: "kanto", versionGroupId: 21, flavorVersions: ["firered"] },
-  { id: "leafgreen", gen: 3, region: "kanto", versionGroupId: 21, flavorVersions: ["leafgreen"] }
+  {
+    id: "emerald",
+    gen: 3,
+    region: "hoenn",
+    versionGroupId: 6,
+    versionGroupName: "emerald",
+    flavorVersions: ["emerald"]
+  },
+  {
+    id: "firered",
+    gen: 3,
+    region: "kanto",
+    versionGroupId: 21,
+    versionGroupName: "firered-leafgreen",
+    flavorVersions: ["firered"]
+  },
+  {
+    id: "leafgreen",
+    gen: 3,
+    region: "kanto",
+    versionGroupId: 21,
+    versionGroupName: "firered-leafgreen",
+    flavorVersions: ["leafgreen"]
+  }
 ];
 
 export function getGamesByGen(gen: Generation): Game[] {

@@ -3,16 +3,24 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { TypeBadge } from "@/components/TypeBadge";
+import { StatBlock } from "@/components/detail/StatBlock";
+import { AbilityList } from "@/components/detail/AbilityList";
+import { HeaderDetails } from "@/components/detail/HeaderDetails";
+import { PokemonDetail } from "@/components/detail/PokemonDetail";
 import { DEX_DATA, type DexEntry } from "@/lib/dex";
 import { getGame, getDefaultGame } from "@/lib/games";
 import { existsInGen } from "@/lib/gen-mechanics";
+import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { REGION_DEX, dexNumberForGame } from "@/lib/regions";
 import { pokemonTypesForGen } from "@/lib/history";
 import type { Region } from "@/lib/games";
 
-// Pokémon detail page — stub. The full stats/moves/evolution UI lands in a
-// later milestone; this establishes routing, game-context resolution and
-// the "doesn't exist in this game" fork.
+// Pokémon detail page. Handles id validation, game-context resolution and
+// the "doesn't exist in this game" fork; renders the generation-accurate
+// header, stats and abilities server-side from the seeded per-gen data
+// (see lib/gen-data.ts), and hands off to the client PokemonDetail
+// subtree (evolution, flavor text, moves, plus the height/weight/genus
+// header details) for the parts that come from the live PokeAPI.
 
 function capitalize(name: string): string {
   return name
@@ -128,7 +136,24 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
             <TypeBadge key={type} type={type} />
           ))}
         </div>
+
+        <HeaderDetails nationalId={nationalId} />
       </div>
+
+      {(() => {
+        const stats =
+          game.gen === 1
+            ? statsForGen(nationalId, 1)
+            : statsForGen(nationalId, game.gen);
+        return stats ? <StatBlock stats={stats} gen={game.gen} /> : null;
+      })()}
+
+      {(() => {
+        const abilities = abilitiesForGen(nationalId, game.gen);
+        return abilities ? <AbilityList abilities={abilities} /> : null;
+      })()}
+
+      <PokemonDetail nationalId={nationalId} game={game} />
     </div>
   );
 }
