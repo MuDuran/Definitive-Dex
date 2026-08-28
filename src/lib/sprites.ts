@@ -1,0 +1,109 @@
+import type { Game, GameId } from "@/lib/games";
+
+import crystal from "@/data/sprites/crystal.json";
+import defaultSprites from "@/data/sprites/default.json";
+import emerald from "@/data/sprites/emerald.json";
+import fireredLeafgreen from "@/data/sprites/firered-leafgreen.json";
+import gold from "@/data/sprites/gold.json";
+import redBlue from "@/data/sprites/red-blue.json";
+import rubySapphire from "@/data/sprites/ruby-sapphire.json";
+import silver from "@/data/sprites/silver.json";
+import yellow from "@/data/sprites/yellow.json";
+
+// Per-game sprite resolution for Generations I-III.
+//
+// PokeAPI's default sprite (sprites.front_default) is always the CURRENT
+// artwork, which is wrong for this app: a Red/Blue player should see the
+// blocky Gen I sprite, not the modern one. PokeAPI does expose historical
+// art, but nested per-game under sprites.versions[<generation>][<key>],
+// which is impractical to fetch live per-render. So this reads from
+// curated per-key data (src/data/sprites/{key}.json, seeded from PokeAPI
+// -- see scripts/seed-sprites.mjs) keyed by national id instead.
+//
+// Each key only covers the ids that actually existed in that key's game
+// (e.g. red-blue/yellow top out at #151; and PokeAPI's own data for
+// firered-leafgreen is sparse -- only 1-151 plus a couple of stragglers,
+// see the NOTE in seed-sprites.mjs). spriteForGame therefore falls back
+// through progressively less game-accurate sources:
+//
+//   1. the exact sprite key for this game (e.g. "gold" for Pokémon Gold)
+//   2. a same-generation sibling key, in this fixed order:
+//        - generation-i:   red-blue -> yellow
+//        - generation-ii:  gold -> silver -> crystal
+//        - generation-iii: ruby-sapphire -> emerald -> firered-leafgreen
+//      (a missing sprite for a species usually means it wasn't
+//      catchable/visible in that particular game, not that no Gen I/II/III
+//      art exists for it at all -- a sibling from the same era is a much
+//      closer match than jumping straight to the modern sprite)
+//   3. default.json, the modern sprites.front_default (last resort)
+//   4. null, if somehow nothing has ever had a sprite for this id
+
+export type SpriteKey =
+  | "red-blue"
+  | "yellow"
+  | "gold"
+  | "silver"
+  | "crystal"
+  | "ruby-sapphire"
+  | "emerald"
+  | "firered-leafgreen";
+
+const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
+  "red-blue": redBlue as Record<string, string>,
+  yellow: yellow as Record<string, string>,
+  gold: gold as Record<string, string>,
+  silver: silver as Record<string, string>,
+  crystal: crystal as Record<string, string>,
+  "ruby-sapphire": rubySapphire as Record<string, string>,
+  emerald: emerald as Record<string, string>,
+  "firered-leafgreen": fireredLeafgreen as Record<string, string>
+};
+
+const DEFAULT_SPRITES: Record<string, string> = defaultSprites as Record<string, string>;
+
+// Game id -> its sprite key. Kept here (not on Game in games.ts) because
+// this is purely a sprite-lookup concern, not part of the game registry.
+const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
+  red: "red-blue",
+  blue: "red-blue",
+  yellow: "yellow",
+  gold: "gold",
+  silver: "silver",
+  crystal: "crystal",
+  "ruby-sapphire": "ruby-sapphire",
+  emerald: "emerald",
+  firered: "firered-leafgreen",
+  leafgreen: "firered-leafgreen"
+};
+
+// Same-generation sprite keys, each list ordered starting from the key
+// itself; used to build each key's sibling fallback chain (itself
+// excluded, order preserved) below.
+const GENERATION_KEYS: SpriteKey[][] = [
+  ["red-blue", "yellow"],
+  ["gold", "silver", "crystal"],
+  ["ruby-sapphire", "emerald", "firered-leafgreen"]
+];
+
+const SIBLING_KEYS: Record<SpriteKey, SpriteKey[]> = Object.fromEntries(
+  GENERATION_KEYS.flatMap((keys) => keys.map((key) => [key, keys.filter((k) => k !== key)]))
+) as Record<SpriteKey, SpriteKey[]>;
+
+export function spriteKeyForGame(game: Game): SpriteKey {
+  return GAME_SPRITE_KEY[game.id];
+}
+
+export function spriteForGame(nationalId: number, game: Game): string | null {
+  const id = String(nationalId);
+  const key = spriteKeyForGame(game);
+
+  const exact = SPRITE_DATA[key][id];
+  if (exact) return exact;
+
+  for (const sibling of SIBLING_KEYS[key]) {
+    const spriteFromSibling = SPRITE_DATA[sibling][id];
+    if (spriteFromSibling) return spriteFromSibling;
+  }
+
+  return DEFAULT_SPRITES[id] ?? null;
+}
