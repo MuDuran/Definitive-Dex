@@ -70,6 +70,29 @@ export interface Generation {
   version_groups: PokeApiUrl[];
 }
 
+// Minimal subset of an evolution-detail entry — only the fields needed to
+// determine the trigger/method for a species transition.
+export interface EvolutionDetail {
+  trigger: { name: string };
+  min_level: number | null;
+  item: { name: string } | null;
+  held_item: { name: string } | null;
+  time_of_day: string;
+  min_happiness: number | null;
+  min_beauty: number | null;
+}
+
+export interface ChainLink {
+  species: PokeApiUrl;
+  evolution_details: EvolutionDetail[];
+  evolves_to: ChainLink[];
+}
+
+export interface EvolutionChain {
+  id: number;
+  chain: ChainLink;
+}
+
 export interface Move {
   id: number;
   name: string;
