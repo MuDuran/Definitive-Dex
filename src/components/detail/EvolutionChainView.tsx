@@ -56,15 +56,17 @@ function StageCard({
   currentId: number;
 }) {
   const content = (
-    <div className="flex flex-col items-center gap-1">
-      <Image
-        src={spriteUrl(stage.speciesId)}
-        alt={stage.name}
-        width={64}
-        height={64}
-        className="h-16 w-16 object-contain"
-      />
-      <span className="text-sm font-medium capitalize text-white">
+    <div className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface p-3 shadow-sm">
+      <div className="screen flex h-20 w-20 items-center justify-center rounded-xl">
+        <Image
+          src={spriteUrl(stage.speciesId)}
+          alt={stage.name}
+          width={64}
+          height={64}
+          className="h-16 w-16 object-contain"
+        />
+      </div>
+      <span className="text-sm font-medium capitalize text-ink">
         {stage.name.replace(/-/g, " ")}
       </span>
     </div>
@@ -77,7 +79,7 @@ function StageCard({
   return (
     <Link
       href={`/pokemon/${stage.speciesId}?game=${game.id}`}
-      className="rounded-xl p-1 transition-colors hover:bg-zinc-800/60"
+      className="rounded-xl transition-shadow hover:shadow-md"
     >
       {content}
     </Link>
@@ -101,8 +103,8 @@ export function EvolutionChainView({
   const isError = speciesQuery.isError || chainQuery.isError;
 
   return (
-    <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-      <h2 className="text-lg font-semibold text-white">{t("evolutionTitle")}</h2>
+    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-ink">{t("evolutionTitle")}</h2>
 
       {isPending ? (
         <div className="mt-4 flex justify-center gap-6">
@@ -123,7 +125,7 @@ export function EvolutionChainView({
           const columns = filterChainForGen(chainQuery.data!.chain, game.gen);
 
           if (columns.length <= 1 && (columns[0]?.length ?? 0) <= 1) {
-            return <p className="mt-4 text-sm text-zinc-400">{t("noEvolution")}</p>;
+            return <p className="mt-4 text-sm text-ink-muted">{t("noEvolution")}</p>;
           }
 
           return (
@@ -133,9 +135,9 @@ export function EvolutionChainView({
                   {stages.map((stage) => (
                     <div key={stage.speciesId} className="flex items-center gap-3">
                       {colIndex > 0 && stage.method && (
-                        <div className="flex flex-col items-center gap-1 text-zinc-500">
+                        <div className="flex flex-col items-center gap-1 text-ink-muted">
                           <span aria-hidden>→</span>
-                          <span className="max-w-24 text-center text-xs text-zinc-500">
+                          <span className="max-w-24 text-center text-xs text-ink-faint">
                             {methodLabel(stage.method, tMethod)}
                           </span>
                         </div>

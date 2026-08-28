@@ -53,13 +53,13 @@ export default async function LocaleLayout(
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-zinc-950 text-zinc-100">
+      <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>
           <Providers>
             <Header />
             <main className="flex-1">{props.children}</main>
-            <footer className="border-t border-zinc-800/80 py-6">
-              <p className="mx-auto w-full max-w-6xl px-4 text-xs text-zinc-500">
+            <footer className="border-t border-line py-6">
+              <p className="mx-auto w-full max-w-6xl px-4 text-xs text-ink-faint">
                 {t("footer")}
               </p>
             </footer>

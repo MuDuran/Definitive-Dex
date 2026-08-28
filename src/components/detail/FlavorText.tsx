@@ -26,8 +26,8 @@ export function FlavorText({ nationalId, game }: { nationalId: number; game: Gam
 
   if (speciesQuery.isPending) {
     return (
-      <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-        <h2 className="text-lg font-semibold text-white">{t("flavorTitle")}</h2>
+      <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-ink">{t("flavorTitle")}</h2>
         <div className="mt-4 space-y-2">
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-4 w-3/4" />
@@ -39,7 +39,7 @@ export function FlavorText({ nationalId, game }: { nationalId: number; game: Gam
   if (speciesQuery.isError) {
     return (
       <section className="mt-8">
-        <h2 className="mb-4 text-lg font-semibold text-white">{t("flavorTitle")}</h2>
+        <h2 className="mb-4 text-lg font-semibold text-ink">{t("flavorTitle")}</h2>
         <ErrorRetry onRetry={() => speciesQuery.refetch()} />
       </section>
     );
@@ -62,11 +62,13 @@ export function FlavorText({ nationalId, game }: { nationalId: number; game: Gam
   const text = cleanFlavorText(entry.flavor_text);
 
   return (
-    <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-      <h2 className="text-lg font-semibold text-white">{t("flavorTitle")}</h2>
-      <p className="mt-4 text-sm leading-relaxed text-zinc-200">{text}</p>
+    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-ink">{t("flavorTitle")}</h2>
+      <div className="screen mt-4 rounded-xl p-4">
+        <p className="text-sm leading-relaxed text-ink">{text}</p>
+      </div>
       {locale === "pt" && (
-        <p className="mt-2 text-xs text-zinc-500">{t("flavorEnglishOnly")}</p>
+        <p className="mt-2 text-xs text-ink-faint">{t("flavorEnglishOnly")}</p>
       )}
     </section>
   );

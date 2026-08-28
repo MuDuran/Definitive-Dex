@@ -15,7 +15,7 @@ export function LocaleSwitcher() {
   const query = searchParams?.toString();
 
   return (
-    <div className="flex rounded-full border border-zinc-700 p-0.5 text-xs font-semibold">
+    <div className="flex rounded-full bg-surface p-0.5 text-xs font-semibold">
       {LOCALES.map((l) => (
         <button
           key={l}
@@ -27,8 +27,8 @@ export function LocaleSwitcher() {
           }
           className={
             l === locale
-              ? "rounded-full bg-red-600 px-2.5 py-1 text-white"
-              : "rounded-full px-2.5 py-1 text-zinc-400 hover:text-white"
+              ? "rounded-full bg-brand px-2.5 py-1 text-white"
+              : "rounded-full px-2.5 py-1 text-ink-muted hover:text-ink"
           }
         >
           {l.toUpperCase()}

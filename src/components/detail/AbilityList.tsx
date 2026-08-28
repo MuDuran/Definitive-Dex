@@ -13,15 +13,15 @@ export async function AbilityList({ abilities }: { abilities: string[] }) {
   const t = await getTranslations("detail");
 
   return (
-    <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-      <h2 className="text-lg font-semibold text-white">
+    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-ink">
         {t("abilitiesTitle")}
       </h2>
       <div className="mt-4 flex flex-wrap gap-2">
         {abilities.map((ability) => (
           <span
             key={ability}
-            className="rounded-full border border-zinc-700 bg-zinc-800/60 px-3 py-1 text-sm text-zinc-200"
+            className="rounded-full border border-line bg-sunken px-3 py-1 text-sm text-ink"
           >
             {prettify(ability)}
           </span>

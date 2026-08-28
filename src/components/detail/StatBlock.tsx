@@ -40,29 +40,29 @@ export async function StatBlock({
         ];
 
   return (
-    <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-      <h2 className="text-lg font-semibold text-white">{t("statsTitle")}</h2>
+    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-ink">{t("statsTitle")}</h2>
 
       <div className="mt-4 space-y-2.5">
         {rows.map((row) => (
           <div key={row.label} className="flex items-center gap-3">
-            <span className="w-28 shrink-0 text-sm text-zinc-400">
+            <span className="w-28 shrink-0 text-sm text-ink-muted">
               {row.label}
             </span>
-            <div className="h-2 flex-1 overflow-hidden rounded-full bg-zinc-800">
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-sunken">
               <div
-                className="h-full rounded-full bg-red-600"
+                className="h-full rounded-full bg-brand"
                 style={{ width: `${(row.value / MAX_STAT) * 100}%` }}
               />
             </div>
-            <span className="w-10 shrink-0 text-right font-mono text-sm text-zinc-100">
+            <span className="w-10 shrink-0 text-right font-mono tabular-nums text-sm text-ink">
               {row.value}
             </span>
           </div>
         ))}
       </div>
 
-      <p className="mt-4 text-xs text-zinc-500">
+      <p className="mt-4 text-xs text-ink-faint">
         {t("statsGenNote", { gen })}
       </p>
     </section>

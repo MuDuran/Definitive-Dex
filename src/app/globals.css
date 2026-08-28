@@ -1,19 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #09090b;
-  --foreground: #f4f4f5;
-}
+/* Design system: the Kanto Pokédex device — red shell, white panels, a pale
+ * screen plate, blue accents, black bezel, gray structure.
+ *
+ * Light-first on purpose: the Gen I/II sprites were drawn for the Game Boy's
+ * pale screen, so a dark canvas flattens them. See docs/DESIGN.md for the
+ * usage contract; every token below is exposed as a Tailwind utility through
+ * @theme (--color-surface -> bg-surface / text-surface / border-surface). */
+@theme {
+  /* Pokédex red: primary actions, active states, the device shell. */
+  --color-brand: #dc0a2d;
+  --color-brand-dark: #b00821;
+  --color-brand-soft: #fdeaed;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Pokémon-logo blue: links and secondary accents. */
+  --color-accent: #3d7dca;
+  --color-accent-deep: #003a70;
+  --color-accent-soft: #e8f0fb;
+
+  /* Surfaces, from the page up to the sprite screen. */
+  --color-canvas: #f2f4f7;
+  --color-surface: #ffffff;
+  --color-sunken: #eef1f5;
+  --color-bezel: #0b0c0e;
+
+  /* Structure. */
+  --color-line: #d8dee6;
+  --color-line-strong: #b9c2ce;
+
+  /* Text scale. */
+  --color-ink: #17191c;
+  --color-ink-muted: #5a6472;
+  --color-ink-faint: #8a93a0;
+
+  /* Canonical Pokémon type hues. Rendered by .type-badge as a light tint
+   * with dark same-hue text, so every type stays legible on white.
+   * `unknown` covers the ???-type moves (Curse in Gens I-III). */
+  --color-type-normal: #a8a77a;
+  --color-type-fire: #ee8130;
+  --color-type-water: #6390f0;
+  --color-type-electric: #e0b400;
+  --color-type-grass: #7ac74c;
+  --color-type-ice: #74c7c4;
+  --color-type-fighting: #c22e28;
+  --color-type-poison: #a33ea1;
+  --color-type-ground: #d0a441;
+  --color-type-flying: #a98ff3;
+  --color-type-psychic: #f95587;
+  --color-type-bug: #97a812;
+  --color-type-rock: #b6a136;
+  --color-type-ghost: #735797;
+  --color-type-dragon: #6f35fc;
+  --color-type-dark: #705746;
+  --color-type-steel: #8f8fa8;
+  --color-type-fairy: #d685ad;
+  --color-type-unknown: #5f8f80;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-canvas);
+  color: var(--color-ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Type pill. The hue arrives as --t (set inline by TypeBadge) and is mixed
+ * against white/black here, so one rule covers all 19 types and the contrast
+ * ratio holds for the pale hues (electric, ice, steel) as well as the dark
+ * ones (dragon, ghost). */
+.type-badge {
+  background: color-mix(in srgb, var(--t) 15%, white);
+  color: color-mix(in srgb, var(--t) 72%, black);
+  border: 1px solid color-mix(in srgb, var(--t) 32%, white);
+}
+
+/* Solid variant, for when a type needs to carry a heading (detail hero). */
+.type-badge-solid {
+  background: var(--t);
+  color: white;
+  border: 1px solid color-mix(in srgb, var(--t) 80%, black);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--t) 60%, black);
+}
+
+/* The device screen: pale plate that retro sprites sit on. */
+.screen {
+  background: var(--color-sunken);
+  box-shadow: inset 0 1px 3px rgb(23 25 28 / 0.08);
+}
+
+/* Focus ring, brand-tinted, consistent across links/buttons/inputs. */
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
 }

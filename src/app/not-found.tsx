@@ -5,19 +5,19 @@ import "./globals.css";
 // Rendered without the [locale] layout, so it stands alone.
 export default function GlobalNotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-zinc-950 px-4 text-center">
-      <h1 className="text-5xl font-black text-white">404</h1>
-      <p className="text-zinc-400">This page could not be found.</p>
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas px-4 text-center">
+      <h1 className="text-5xl font-black text-ink">404</h1>
+      <p className="text-ink-muted">This page could not be found.</p>
       <div className="flex gap-3">
         <Link
           href="/en"
-          className="rounded-full bg-red-600 px-5 py-2 text-sm font-semibold text-white hover:bg-red-500"
+          className="rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-dark"
         >
           English
         </Link>
         <Link
           href="/pt"
-          className="rounded-full bg-zinc-800 px-5 py-2 text-sm font-semibold text-white hover:bg-zinc-700"
+          className="rounded-full border border-line bg-surface px-5 py-2 text-sm font-semibold text-ink hover:border-line-strong"
         >
           Português
         </Link>

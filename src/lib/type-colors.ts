@@ -1,21 +1,33 @@
-// Badge colors for Pokémon types on the dark theme.
-export const TYPE_STYLES: Record<string, string> = {
-  normal: "bg-zinc-500/30 text-zinc-200",
-  fighting: "bg-red-900/50 text-red-300",
-  flying: "bg-sky-700/40 text-sky-200",
-  poison: "bg-purple-800/40 text-purple-300",
-  ground: "bg-amber-800/40 text-amber-200",
-  rock: "bg-yellow-900/50 text-yellow-200",
-  bug: "bg-lime-800/40 text-lime-200",
-  ghost: "bg-violet-900/50 text-violet-300",
-  steel: "bg-slate-500/40 text-slate-200",
-  fire: "bg-orange-700/40 text-orange-200",
-  water: "bg-blue-700/40 text-blue-200",
-  grass: "bg-green-700/40 text-green-200",
-  electric: "bg-yellow-600/40 text-yellow-100",
-  psychic: "bg-pink-700/40 text-pink-200",
-  ice: "bg-cyan-600/40 text-cyan-100",
-  dragon: "bg-indigo-700/40 text-indigo-200",
-  dark: "bg-zinc-800/80 text-zinc-300",
-  fairy: "bg-pink-800/40 text-pink-200"
+// Canonical Pokémon type hues, as references to the CSS variables declared in
+// src/app/globals.css. Components never hardcode a type colour: they hand the
+// variable to `.type-badge` / `.type-badge-solid` through the `--t` custom
+// property, and those rules derive the tint, text and border with color-mix()
+// so contrast holds for pale hues (electric, ice, steel) and dark ones
+// (dragon, ghost) alike.
+//
+// `unknown` is the ???-type carried by Curse in Generations I-III.
+export const TYPE_VARS: Record<string, string> = {
+  normal: "var(--color-type-normal)",
+  fighting: "var(--color-type-fighting)",
+  flying: "var(--color-type-flying)",
+  poison: "var(--color-type-poison)",
+  ground: "var(--color-type-ground)",
+  rock: "var(--color-type-rock)",
+  bug: "var(--color-type-bug)",
+  ghost: "var(--color-type-ghost)",
+  steel: "var(--color-type-steel)",
+  fire: "var(--color-type-fire)",
+  water: "var(--color-type-water)",
+  grass: "var(--color-type-grass)",
+  electric: "var(--color-type-electric)",
+  psychic: "var(--color-type-psychic)",
+  ice: "var(--color-type-ice)",
+  dragon: "var(--color-type-dragon)",
+  dark: "var(--color-type-dark)",
+  fairy: "var(--color-type-fairy)",
+  unknown: "var(--color-type-unknown)"
 };
+
+export function typeVar(type: string): string {
+  return TYPE_VARS[type] ?? TYPE_VARS.unknown;
+}

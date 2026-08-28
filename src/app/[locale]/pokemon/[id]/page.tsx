@@ -88,18 +88,20 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   if (!existsInGen(nationalId, game.gen)) {
     return (
       <div className="mx-auto w-full max-w-2xl px-4 py-14 text-center">
-        <p className="text-zinc-300">
-          {t("notInGame", {
-            name: capitalize(entry.name),
-            game: tGames(game.id)
-          })}
-        </p>
-        <Link
-          href={backHref}
-          className="mt-6 inline-block text-sm font-semibold text-red-500 hover:text-red-400"
-        >
-          ← {t("backToDex")}
-        </Link>
+        <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
+          <p className="text-ink-muted">
+            {t("notInGame", {
+              name: capitalize(entry.name),
+              game: tGames(game.id)
+            })}
+          </p>
+          <Link
+            href={backHref}
+            className="mt-6 inline-block text-sm font-semibold text-accent hover:text-accent-deep"
+          >
+            ← {t("backToDex")}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -115,35 +117,37 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
     <div className="mx-auto w-full max-w-2xl px-4 py-14">
       <Link
         href={backHref}
-        className="text-sm font-semibold text-red-500 hover:text-red-400"
+        className="text-sm font-semibold text-accent hover:text-accent-deep"
       >
         ← {t("backToDex")}
       </Link>
 
-      <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8">
-        <span className="font-mono text-sm text-zinc-500">
+      <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-8 shadow-sm">
+        <span className="font-mono text-sm text-ink-faint">
           {gameDexNumber !== undefined
             ? `#${String(gameDexNumber).padStart(3, "0")}`
             : `${t("nationalNumber")} #${String(nationalId).padStart(3, "0")}`}
         </span>
 
-        {sprite ? (
-          <Image
-            src={sprite}
-            alt={entry.name}
-            width={160}
-            height={160}
-            className="h-40 w-40 object-contain"
-          />
-        ) : (
-          <div className="h-40 w-40 rounded-full bg-zinc-800" />
-        )}
+        <div className="screen flex h-44 w-44 items-center justify-center rounded-2xl">
+          {sprite ? (
+            <Image
+              src={sprite}
+              alt={entry.name}
+              width={160}
+              height={160}
+              className="h-40 w-40 object-contain"
+            />
+          ) : (
+            <div className="h-40 w-40 rounded-full bg-sunken" />
+          )}
+        </div>
 
-        <h1 className="text-2xl font-bold text-white">{capitalize(entry.name)}</h1>
+        <h1 className="text-2xl font-bold text-ink">{capitalize(entry.name)}</h1>
 
         <div className="flex flex-wrap justify-center gap-1.5">
           {types.map((type) => (
-            <TypeBadge key={type} type={type} />
+            <TypeBadge key={type} type={type} variant="solid" />
           ))}
         </div>
 

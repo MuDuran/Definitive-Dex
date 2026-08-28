@@ -13,23 +13,6 @@ function prettify(name: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-// `moveForGen`'s curated data can carry an "unknown" type for moves that
-// predate the Dark/Steel split (e.g. Curse in Gen 2). "unknown" has no
-// entry in lib/type-colors and no `types.unknown` translation key, so
-// TypeBadge (which always looks up a type label) can't render it — this
-// renders a plain neutral badge instead, kept local to this table rather
-// than teaching TypeBadge about a type that isn't a real Pokémon type.
-function MoveType({ type }: { type: string }) {
-  if (type === "unknown") {
-    return (
-      <span className="inline-block rounded-full border border-white/10 bg-zinc-700 px-2.5 py-0.5 text-xs font-medium text-zinc-400">
-        —
-      </span>
-    );
-  }
-  return <TypeBadge type={type} />;
-}
-
 const LEARN_METHOD_ORDER = ["level-up", "machine", "tutor", "egg"] as const;
 
 interface MoveEntry {
@@ -78,8 +61,8 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
 
   if (pokemonQuery.isPending) {
     return (
-      <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-        <h2 className="text-lg font-semibold text-white">{t("movesTitle")}</h2>
+      <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-ink">{t("movesTitle")}</h2>
         <div className="mt-4 space-y-2">
           <Skeleton className="h-6 w-full" />
           <Skeleton className="h-6 w-full" />
@@ -92,7 +75,7 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
   if (pokemonQuery.isError) {
     return (
       <section className="mt-8">
-        <h2 className="mb-4 text-lg font-semibold text-white">{t("movesTitle")}</h2>
+        <h2 className="mb-4 text-lg font-semibold text-ink">{t("movesTitle")}</h2>
         <ErrorRetry onRetry={() => pokemonQuery.refetch()} />
       </section>
     );
@@ -105,14 +88,14 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
   });
 
   return (
-    <section className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-      <h2 className="text-lg font-semibold text-white">{t("movesTitle")}</h2>
-      <p className="mt-1 text-xs text-zinc-500">
+    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-ink">{t("movesTitle")}</h2>
+      <p className="mt-1 text-xs text-ink-faint">
         {t("movesGameNote", { game: tGames(game.id) })}
       </p>
 
       {orderedMethods.length === 0 ? (
-        <p className="mt-4 text-sm text-zinc-400">—</p>
+        <p className="mt-4 text-sm text-ink-faint">—</p>
       ) : (
         <div className="mt-4 space-y-6">
           {orderedMethods.map((method) => {
@@ -123,63 +106,64 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
 
             return (
               <div key={method}>
-                <h3 className="text-sm font-semibold text-zinc-300">
+                <h3 className="text-sm font-semibold text-ink">
                   {tMethods(method)}
                 </h3>
-                <div className="mt-2 overflow-x-auto">
+                <div className="mt-2 overflow-x-auto rounded-lg border border-line">
                   <table className="w-full min-w-max border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-zinc-800 text-xs uppercase tracking-wide text-zinc-500">
+                      <tr className="bg-sunken text-xs font-semibold uppercase tracking-wide text-ink-muted">
                         {method === "level-up" && (
-                          <th className="py-2 pr-4">{t("level")}</th>
+                          <th className="py-2 pl-4 pr-4">{t("level")}</th>
                         )}
-                        <th className="py-2 pr-4">{t("move")}</th>
+                        <th className="py-2 pr-4 pl-4">{t("move")}</th>
                         <th className="py-2 pr-4">{t("type")}</th>
                         <th className="py-2 pr-4">{t("category")}</th>
                         <th className="py-2 pr-4 text-right">{t("power")}</th>
                         <th className="py-2 pr-4 text-right">{t("accuracy")}</th>
-                        <th className="py-2 text-right">{t("pp")}</th>
+                        <th className="py-2 pr-4 text-right">{t("pp")}</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody className="divide-y divide-line">
                       {entries.map((entry) => (
-                        <tr
-                          key={`${method}-${entry.name}`}
-                          className="border-b border-zinc-800/60 text-zinc-200"
-                        >
+                        <tr key={`${method}-${entry.name}`} className="text-ink">
                           {method === "level-up" && (
-                            <td className="py-2 pr-4 font-mono text-zinc-400">
+                            <td className="py-2 pl-4 pr-4 font-mono tabular-nums text-ink-muted">
                               {tMethods("atLevel", { level: entry.level })}
                             </td>
                           )}
-                          <td className="py-2 pr-4">{prettify(entry.name)}</td>
+                          <td className="py-2 pr-4 pl-4">{prettify(entry.name)}</td>
                           {entry.data ? (
                             <>
                               <td className="py-2 pr-4">
-                                <MoveType type={entry.data.type} />
+                                <TypeBadge type={entry.data.type} />
                               </td>
                               <td className="py-2 pr-4">
                                 {tClass(entry.data.damageClass)}
                               </td>
-                              <td className="py-2 pr-4 text-right font-mono">
-                                {entry.data.power ?? "—"}
+                              <td className="py-2 pr-4 text-right font-mono tabular-nums">
+                                {entry.data.power ?? (
+                                  <span className="text-ink-faint">—</span>
+                                )}
                               </td>
-                              <td className="py-2 pr-4 text-right font-mono">
-                                {entry.data.accuracy != null
-                                  ? `${entry.data.accuracy}%`
-                                  : "—"}
+                              <td className="py-2 pr-4 text-right font-mono tabular-nums">
+                                {entry.data.accuracy != null ? (
+                                  `${entry.data.accuracy}%`
+                                ) : (
+                                  <span className="text-ink-faint">—</span>
+                                )}
                               </td>
-                              <td className="py-2 text-right font-mono">
+                              <td className="py-2 pr-4 text-right font-mono tabular-nums">
                                 {entry.data.pp}
                               </td>
                             </>
                           ) : (
                             <>
-                              <td className="py-2 pr-4">—</td>
-                              <td className="py-2 pr-4">—</td>
-                              <td className="py-2 pr-4 text-right">—</td>
-                              <td className="py-2 pr-4 text-right">—</td>
-                              <td className="py-2 text-right">—</td>
+                              <td className="py-2 pr-4 text-ink-faint">—</td>
+                              <td className="py-2 pr-4 text-ink-faint">—</td>
+                              <td className="py-2 pr-4 text-right text-ink-faint">—</td>
+                              <td className="py-2 pr-4 text-right text-ink-faint">—</td>
+                              <td className="py-2 pr-4 text-right text-ink-faint">—</td>
                             </>
                           )}
                         </tr>

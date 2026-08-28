@@ -47,14 +47,14 @@ export function HeaderDetails({ nationalId }: { nationalId: number }) {
     species.genera.find((g) => g.language.name === "en")?.genus;
 
   return (
-    <div className="mt-4 flex flex-col items-center gap-2 text-sm text-zinc-400">
-      {genus ? <p className="text-zinc-300">{genus}</p> : null}
+    <div className="mt-4 flex flex-col items-center gap-2 text-sm text-ink-muted">
+      {genus ? <p className="text-ink-muted">{genus}</p> : null}
       <div className="flex gap-6">
         <span>
-          {t("height")}: <span className="text-zinc-100">{heightM} m</span>
+          {t("height")}: <span className="text-ink">{heightM} m</span>
         </span>
         <span>
-          {t("weight")}: <span className="text-zinc-100">{weightKg} kg</span>
+          {t("weight")}: <span className="text-ink">{weightKg} kg</span>
         </span>
       </div>
     </div>

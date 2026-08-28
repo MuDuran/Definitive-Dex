@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 
 export function Skeleton({ className }: { className?: string }) {
   return (
-    <div className={`animate-pulse rounded bg-zinc-800 ${className ?? ""}`} />
+    <div className={`animate-pulse rounded bg-sunken ${className ?? ""}`} />
   );
 }
 
@@ -16,12 +16,12 @@ export function ErrorRetry({ onRetry }: { onRetry: () => void }) {
   const t = useTranslations("common");
 
   return (
-    <div className="flex flex-col items-start gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
-      <p className="text-sm text-zinc-400">{t("error")}</p>
+    <div className="flex flex-col items-start gap-3 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <p className="text-sm text-ink-muted">{t("error")}</p>
       <button
         type="button"
         onClick={onRetry}
-        className="rounded-full bg-red-600 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-red-500"
+        className="rounded-full border border-line bg-surface px-4 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-line-strong"
       >
         {t("retry")}
       </button>

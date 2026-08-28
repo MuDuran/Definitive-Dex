@@ -47,18 +47,18 @@ export default async function GenPage(
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">
-      <p className="text-sm font-medium uppercase tracking-widest text-red-500">
+      <p className="text-sm font-medium uppercase tracking-widest text-brand">
         {t(`home.gen.${gen}`)}
       </p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
         {t(`home.region.${POKEDEX_REGION_KEY[activeGame.pokedex]}`)} Pokédex
       </h1>
-      <p className="mt-3 text-zinc-400">
+      <p className="mt-3 text-ink-muted">
         {t("dex.gameSelected")}{" "}
-        <strong className="text-zinc-100">{t(`games.${activeGame.id}`)}</strong>
+        <strong className="text-ink">{t(`games.${activeGame.id}`)}</strong>
       </p>
 
-      <div className="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 text-sm text-zinc-400">
+      <div className="mt-4 rounded-xl border border-line bg-accent-soft p-4 text-sm text-ink-muted">
         {t("dex.comingSoon")}
       </div>
 
@@ -68,10 +68,10 @@ export default async function GenPage(
         {sections.map((s) => (
           <div
             key={s.title}
-            className="rounded-2xl border border-dashed border-zinc-800 p-6"
+            className="rounded-2xl border border-dashed border-line-strong p-6"
           >
-            <h2 className="font-semibold text-white">{s.title}</h2>
-            <p className="mt-2 text-sm text-zinc-500">{s.body}</p>
+            <h2 className="font-semibold text-ink">{s.title}</h2>
+            <p className="mt-2 text-sm text-ink-faint">{s.body}</p>
           </div>
         ))}
       </div>

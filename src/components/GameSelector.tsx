@@ -11,7 +11,7 @@ import {
 } from "@/lib/games";
 
 const selectCls =
-  "rounded-lg border border-zinc-700 bg-zinc-900 px-2 py-1.5 text-sm text-zinc-100 outline-none focus:border-red-500";
+  "rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink outline-none";
 
 // Global game context picker. The selection lives in the URL (?game=),
 // so any page reads the same value and links stay shareable.
@@ -54,7 +54,7 @@ export function GameSelector() {
     <div className="flex items-center gap-2">
       <label
         htmlFor="gen-select"
-        className="hidden text-xs font-semibold uppercase tracking-wider text-zinc-500 md:block"
+        className="hidden text-xs font-semibold uppercase tracking-wider text-white md:block"
       >
         {t("generation")}
       </label>
