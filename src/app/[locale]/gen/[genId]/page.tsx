@@ -1,0 +1,70 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
+import { DexGrid } from "@/components/DexGrid";
+import {
+  GENERATIONS,
+  getGame,
+  getDefaultGame,
+  type Generation
+} from "@/lib/games";
+
+// Regional dex page. The Pokédex grid is live; TM/HM tables, moves and
+// the type chart land in the following milestones.
+export default async function GenPage(
+  props: PageProps<"/[locale]/gen/[genId]">
+) {
+  const { locale, genId } = await props.params;
+  const parsedGen = Number(genId);
+  if (!(GENERATIONS as readonly number[]).includes(parsedGen)) {
+    notFound();
+  }
+  const gen = parsedGen as Generation;
+  setRequestLocale(locale);
+
+  const search = await props.searchParams;
+  const rawGame = search.game;
+  const gameParam = Array.isArray(rawGame) ? rawGame[0] : rawGame;
+  const game = getGame(gameParam) ?? getDefaultGame(gen);
+  const activeGame = game.gen === gen ? game : getDefaultGame(gen);
+
+  const t = await getTranslations();
+
+  const sections = [
+    { title: t("nav.tms"), body: t("common.comingSoon") },
+    { title: t("nav.moves"), body: t("common.comingSoon") },
+    { title: t("nav.typeChart"), body: t("common.comingSoon") }
+  ];
+
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 py-14">
+      <p className="text-sm font-medium uppercase tracking-widest text-red-500">
+        {t(`home.gen.${gen}`)}
+      </p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
+        {t(`home.region.${activeGame.region}`)} Pokédex
+      </h1>
+      <p className="mt-3 text-zinc-400">
+        {t("dex.gameSelected")}{" "}
+        <strong className="text-zinc-100">{t(`games.${activeGame.id}`)}</strong>
+      </p>
+
+      <div className="mt-4 rounded-xl border border-zinc-800 bg-zinc-900/60 p-4 text-sm text-zinc-400">
+        {t("dex.comingSoon")}
+      </div>
+
+      <DexGrid gen={gen} region={activeGame.region} />
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {sections.map((s) => (
+          <div
+            key={s.title}
+            className="rounded-2xl border border-dashed border-zinc-800 p-6"
+          >
+            <h2 className="font-semibold text-white">{s.title}</h2>
+            <p className="mt-2 text-sm text-zinc-500">{s.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
