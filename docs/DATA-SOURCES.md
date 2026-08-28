@@ -15,7 +15,7 @@ How every piece of per-game data in this project is sourced and validated.
 | Gen 2/3 type charts | Curated (identical 17×17 chart) — *pending, Milestone 6* | Will be cross-checked against Bulbapedia type pages |
 | TM/HM numbers per game | Curated `src/data/tms/*.json` — *pending, Milestone 5* | Will cite Bulbapedia TM/HM list pages per generation |
 | **Base stats per generation (I–III)** | Curated: `src/data/gen/gen1.json`, `gen2.json`, `gen3.json`, seeded from Pokémon Showdown gen mods pinned to SHA `bb179fbf8449e3c31632bd56f671ffb4404fa6e7` | `npm run verify:stats` cross-checks all 386 gen-3 entries against PokeAPI `/pokemon/{id}` current stats: 345/386 agree exactly (two independent sources); the 41 that differ are asserted against a hardcoded, Bulbapedia-verified whitelist (Gen VI/VII stat changes); plus a hardcoded per-stat expectation table and gen1/gen2/gen3 hp/atk/def cross-consistency spot-checks |
-| **Gen-3 abilities (non-hidden)** | Curated: `src/data/gen/gen3.json` `abilities[]`, seeded from the same pinned Showdown SHA | `npm run verify:abilities` cross-checks all 386 entries against PokeAPI `/pokemon/{id}` (current abilities, or `past_abilities` when a documented change applies at gen ≥ 3); named case Gengar (#94) asserted exactly `["levitate"]`; 10 species where PokeAPI's `past_abilities` has a documented gap (see below) are reported as WARN, not FAIL |
+| **Gen-3 abilities (non-hidden)** | Curated: `src/data/gen/gen3.json` `abilities[]`, seeded from the same pinned Showdown SHA, then **filtered by ability debut generation** (PokeAPI `/ability/{name}` → `generation.name`; any ability slot that debuted after Gen III is dropped) | `npm run verify:abilities` cross-checks all 386 entries against PokeAPI `/pokemon/{id}` (current abilities, or `past_abilities` when a documented change applies at gen ≥ 3); a hard check independently re-asserts, from the same cached `/ability/{name}` lookups, that no seeded ability debuted after Gen III; named cases Clefairy (#35) and Clefable (#36) exactly `["cute-charm"]`, Gengar (#94) exactly `["levitate"]`, Blaziken (#257) exactly `["blaze"]`, Pelipper (#279) exactly `["keen-eye"]`; 99 species where PokeAPI's `past_abilities` has a documented gap (see below) are reported as WARN, not FAIL |
 
 ## Why curated corrections exist
 
@@ -38,7 +38,7 @@ PokeAPI's **base stats** and **abilities** are likewise **current-only**
   and a few more changed in Gen VII — see `verify-stats.mjs`'s
   `EXPECTED_DIFF` whitelist (41 species) for the full, Bulbapedia-verified
   list.
-- `past_abilities` (Pokémon abilities): **partially reliable, with two
+- `past_abilities` (Pokémon abilities): **partially reliable, with
   documented gaps**, found empirically while writing `verify-abilities.mjs`:
   1. An entry whose `abilities[].ability` is `null` does **not** mean
      "no ability" — it's PokeAPI's way of recording when a **hidden**
@@ -53,18 +53,60 @@ PokeAPI's **base stats** and **abilities** are likewise **current-only**
      changed). Resolving gen-3 abilities must therefore be done
      **per ability slot**, not by taking a past entry wholesale.
   3. A real gap: PokeAPI never records a species gaining a **brand-new**
-     second non-hidden ability slot in a later generation (as opposed to
-     an existing slot's value changing). 10 species (Jigglypuff family,
-     Koffing/Weezing, Wingull, Pelipper, Torkoal, Feebas, Milotic) gained
-     a second Gen-VI/VIII ability with no corresponding `past_abilities`
-     record. `verify-abilities.mjs` reports these as **WARN**, not FAIL,
-     since the seeded (single-ability) data is correct and PokeAPI simply
-     has nothing to cross-check it against for the added slot.
+     ability slot in a later generation (as opposed to an existing
+     slot's value changing). This affects two distinct families of
+     species, all resolved as **WARN**, not FAIL, in `verify-abilities.mjs`:
+     - **89 species** where Pokémon Showdown's own dex chain (our seed
+       source) also fails to strip the later-added ability — Showdown's
+       battle engine gates abilities by introduction generation at
+       *battle* time via each ability's own metadata, not by stripping
+       them from the historical pokedex.ts snapshots our seeder walks.
+       Example: Clefairy/Clefable (#35/#36) resolved with `magic-guard`
+       (a Gen IV ability) still present in the "gen3" snapshot. Fixed by
+       adding an **intro-gen filter** to `seed-gen-data.mjs`: after
+       resolving each species' gen-3 ability set from the Showdown
+       chain, any slot whose ability debuted (per PokeAPI
+       `/ability/{name}` → `generation.name`) after Gen III is dropped.
+       `verify-abilities.mjs`'s generalized WARN check independently
+       re-derives the same debut-generation fact to classify these as
+       an expected gap rather than hardcoding all 89 species.
+     - **10 species** (Jigglypuff family, Koffing/Weezing, Wingull,
+       Pelipper, Torkoal, Feebas, Milotic) where the *ability itself*
+       predates Gen III (e.g. Drizzle, Drought, Oblivious, Competitive,
+       Neutralizing Gas can't be filtered by debut generation the way
+       Magic Guard can), but **this specific species** gained it as a
+       new slot in a later generation. These 10 were individually
+       checked against Bulbapedia (see the audited list below) and are
+       tracked as `BULBAPEDIA_AUDITED_SLOT_ADDITIONS` in
+       `verify-abilities.mjs` purely for citation/audit-trail purposes —
+       the WARN classification itself doesn't need the map, just the
+       "seeded is a strict ability subset of PokeAPI's current set"
+       shape shared with the 89-species case above.
 
   Named case verified live: Gengar (#94) has a `past_abilities` entry
   for `generation-vi` recording `levitate` (non-hidden) — confirming the
   "valid through this generation, old value" semantics also documented
   above for `past_values`.
+
+  Bulbapedia audit of the 10 species where the added ability itself
+  predates Gen III (Abilities infobox row on each
+  `https://bulbapedia.bulbagarden.net/wiki/<Name>_(Pok%C3%A9mon)` page):
+
+  | # | Species | Gen III ability (seeded) | Added slot | Added in |
+  |---|---|---|---|---|
+  | 39/40/174 | Jigglypuff / Wigglytuff / Igglybuff | Cute Charm | Competitive | Gen VI |
+  | 109/110 | Koffing / Weezing | Levitate | Neutralizing Gas | Gen VIII |
+  | 278 | Wingull | Keen Eye | Hydration | Gen VI/VII |
+  | 279 | Pelipper | Keen Eye | Drizzle | Gen VI |
+  | 324 | Torkoal | White Smoke | Drought | Gen VII |
+  | 349 | Feebas | Swift Swim | Oblivious | Gen VI |
+  | 350 | Milotic | Marvel Scale | Competitive | Gen VI |
+
+  All 10 were confirmed to have had **only** the seeded single ability
+  in Gen III–V (or through Gen VI/VII where noted); no `GEN3_ABILITY_FIXES`
+  curation was needed in `seed-gen-data.mjs` for any of them — Showdown's
+  own chain already resolves their Gen III state correctly (they never
+  had a second ability slot at all until the generation noted above).
 
 ## Verified corrections (Gen I–III scope)
 
@@ -96,7 +138,7 @@ decision in this doc (either as a whitelist/expectation-table entry in
 the verify script, or as a corrections-file entry, whichever the data
 shape calls for). Never resolve a disagreement by trusting one source's
 default behavior — every entry in `EXPECTED_DIFF`
-(`verify-stats.mjs`) and `KNOWN_UNRECORDED_SLOT_ADDITIONS`
+(`verify-stats.mjs`) and `BULBAPEDIA_AUDITED_SLOT_ADDITIONS`
 (`verify-abilities.mjs`) was individually checked this way.
 
 ## Adjudicated move-data disputes (Gen I–III scope)
@@ -146,6 +188,15 @@ favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
   documented above (hidden-slot-introduction `null` markers, per-slot-only
   records, and unrecorded new-slot additions). Cross-checked via
   `verify-abilities.mjs`.
+- Pokémon Showdown's dex data does not itself strip abilities by
+  introduction generation — its battle engine gates them at battle time
+  instead. 89 gen-3 species (e.g. Clefairy/Clefable with Magic Guard, a
+  Gen IV ability) needed an explicit intro-gen filter added to
+  `seed-gen-data.mjs`, sourced from PokeAPI `/ability/{name}` →
+  `generation.name`. Caught via the browser (Clefairy's live page
+  showing Magic Guard for Gen III) — the existing `verify:abilities`
+  gate could not catch it because PokeAPI's `past_abilities` shares the
+  exact same "doesn't record slot additions" blind spot (see above).
 - 41 Gen-3 species have base stats that differ from PokeAPI's current
   stats due to genuine Gen VI/VII buffs (not seed errors) — see
   `verify-stats.mjs`'s `EXPECTED_DIFF`.
@@ -155,7 +206,13 @@ favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
 - Re-run `npm run verify:history` after editing the corrections file.
 - Re-run `npm run verify:stats` / `npm run verify:abilities` after
   re-seeding `src/data/gen/*.json` or bumping the pinned Showdown SHA;
-  extend `EXPECTED_DIFF` / `KNOWN_UNRECORDED_SLOT_ADDITIONS` only after
-  manually confirming the new entry against Bulbapedia.
+  extend `EXPECTED_DIFF` / `GEN3_ABILITY_FIXES`
+  (`seed-gen-data.mjs`) / `BULBAPEDIA_AUDITED_SLOT_ADDITIONS`
+  (`verify-abilities.mjs`) only after manually confirming the new entry
+  against Bulbapedia. If the intro-gen ability filter in
+  `seed-gen-data.mjs` ever leaves a species with zero abilities, the
+  seeder fails loudly and lists them — that means the ability that
+  should remain predates Gen III itself (so the generic filter can't
+  save it) and needs a `GEN3_ABILITY_FIXES` entry.
 - Adding a generation: extend the corrections file + re-validate, and
   add its TM/HM data files with cited sources.

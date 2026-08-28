@@ -25,7 +25,7 @@
 //
 // Run with: npm run seed:gen
 
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -38,6 +38,78 @@ const RAW_BASE = `https://raw.githubusercontent.com/smogon/pokemon-showdown/${SH
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "gen");
 const DEX_DIR = join(__dirname, "..", "src", "data", "dex");
+
+// Cache dir for PokeAPI /ability/{name} lookups, shared with
+// verify-abilities.mjs so both scripts hit the network at most once
+// per ability name across runs.
+const ABILITY_CACHE_DIR =
+  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
+
+// Showdown's dex data (and therefore our full-chain-rollback resolution)
+// does NOT strip abilities that were introduced in a later generation
+// than the one being resolved -- Showdown's battle engine instead lets
+// each ability's own "introduced in gen N" metadata gate it at battle
+// time via the format/mod, so a plain pokedex.ts chain walk (as done
+// above) still leaves e.g. Clefairy's gen3 entry with Magic Guard, a
+// Gen IV ability. PokeAPI's `/ability/{name}` endpoint's
+// `generation.name` field is a reliable, static fact (an ability's
+// debut generation never changes), so we use it here as a second,
+// independent filter: any resolved gen3 ability slot whose ability
+// debuted after Gen III is dropped.
+async function fetchAbilityGen(name) {
+  mkdirSync(ABILITY_CACHE_DIR, { recursive: true });
+  const file = join(ABILITY_CACHE_DIR, `ability-${name}.json`);
+  let data;
+  if (existsSync(file)) {
+    data = JSON.parse(readFileSync(file, "utf8"));
+  } else {
+    const res = await fetch(`https://pokeapi.co/api/v2/ability/${name}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ability/${name}`);
+    data = await res.json();
+    writeFileSync(file, JSON.stringify(data));
+  }
+  const GEN_ORDER = [
+    "generation-i",
+    "generation-ii",
+    "generation-iii",
+    "generation-iv",
+    "generation-v",
+    "generation-vi",
+    "generation-vii",
+    "generation-viii",
+    "generation-ix"
+  ];
+  const gen = GEN_ORDER.indexOf(data.generation.name) + 1;
+  if (gen === 0) throw new Error(`ability/${name}: unrecognized generation "${data.generation.name}"`);
+  return { gen, isMainSeries: data.is_main_series };
+}
+
+async function pool(items, concurrency, fn) {
+  let idx = 0;
+  await Promise.all(
+    Array.from({ length: concurrency }, async () => {
+      while (idx < items.length) {
+        const i = idx++;
+        await fn(items[i]);
+      }
+    })
+  );
+}
+
+// Curated fixes for the (empirically checked, none found needed as of
+// this writing) case where Showdown's gen3 snapshot is missing an
+// ability that genuinely existed in Gen III despite the ability itself
+// having a Gen III-or-earlier introduction date -- i.e. cases the
+// intro-gen filter above cannot catch because it only removes
+// too-recent abilities, it can't add back a wrongly-dropped one. Keyed
+// by national dex id; value replaces the resolved ability list
+// entirely. Every entry here MUST cite a Bulbapedia source in a
+// comment. See docs/DATA-SOURCES.md for the audit trail (the 10
+// candidates checked: Jigglypuff, Wigglytuff, Igglybuff, Koffing,
+// Weezing, Wingull, Pelipper, Torkoal, Feebas, Milotic -- all 10
+// resolved correctly by Showdown's own chain + the intro-gen filter,
+// so this map is currently empty).
+const GEN3_ABILITY_FIXES = new Map();
 
 // Real gen chain, newest to oldest. "gen3" is included but is expected
 // to 404 in this checkout; the script tolerates that (and would happily
@@ -263,21 +335,90 @@ async function main() {
   }
 
   // --- Build gen3.json (with abilities) ---
-  const gen3Out = [];
+  // First pass: resolve the raw (unfiltered) per-species ability lists
+  // straight out of Showdown's chain, and collect the unique set of
+  // ability names across all 386 entries so we can look up each one's
+  // debut generation exactly once.
+  const rawGen3Abilities = new Map(); // id -> string[]
+  const allAbilityNames = new Set();
   for (let id = 1; id <= GEN_MAX_SPECIES[3]; id++) {
     const entry = snapshots.gen3.get(id);
     if (!entry?.baseStats) throw new Error(`gen3: missing baseStats for id ${id}`);
-    const bs = entry.baseStats;
     const abilitiesObj = entry.abilities ?? {};
     const abilities = ["0", "1"]
       .filter((slot) => abilitiesObj[slot] !== undefined)
       .map((slot) => toHyphenatedLower(abilitiesObj[slot]));
+    rawGen3Abilities.set(id, abilities);
+    for (const a of abilities) allAbilityNames.add(a);
+  }
+
+  console.log(
+    `Fetching debut generation for ${allAbilityNames.size} unique gen3 ability names from PokeAPI ...`
+  );
+  const abilityGenByName = new Map();
+  const abilityFetchErrors = [];
+  await pool([...allAbilityNames], 8, async (name) => {
+    try {
+      abilityGenByName.set(name, await fetchAbilityGen(name));
+    } catch (err) {
+      abilityFetchErrors.push(`${name}: ${err.message}`);
+    }
+  });
+  if (abilityFetchErrors.length > 0) {
+    throw new Error(`Failed to resolve debut generation for abilities:\n${abilityFetchErrors.join("\n")}`);
+  }
+
+  // Second pass: apply the intro-gen filter (drop any ability that
+  // debuted after Gen III), then the curated fixes map, then build the
+  // final gen3Out records.
+  const gen3Out = [];
+  const zeroAbilitySpecies = [];
+  const droppedLateAbilities = [];
+  for (let id = 1; id <= GEN_MAX_SPECIES[3]; id++) {
+    const entry = snapshots.gen3.get(id);
+    const bs = entry.baseStats;
+    let abilities = rawGen3Abilities.get(id);
+
+    if (GEN3_ABILITY_FIXES.has(id)) {
+      abilities = GEN3_ABILITY_FIXES.get(id);
+    } else {
+      const filtered = abilities.filter((a) => abilityGenByName.get(a).gen <= 3);
+      if (filtered.length !== abilities.length) {
+        const dropped = abilities.filter((a) => !filtered.includes(a));
+        droppedLateAbilities.push(
+          `#${String(id).padStart(3, "0")} ${idToApiName.get(id)}: dropped ${JSON.stringify(dropped)} (introduced Gen ${dropped
+            .map((a) => abilityGenByName.get(a).gen)
+            .join(", ")}), kept ${JSON.stringify(filtered)}`
+        );
+      }
+      abilities = filtered;
+    }
+
+    if (abilities.length === 0) {
+      zeroAbilitySpecies.push(`#${String(id).padStart(3, "0")} ${idToApiName.get(id)}`);
+    }
+
     gen3Out.push({
       id,
       name: idToApiName.get(id),
       stats: { hp: bs.hp, atk: bs.atk, def: bs.def, spa: bs.spa, spd: bs.spd, spe: bs.spe },
       abilities
     });
+  }
+
+  if (droppedLateAbilities.length > 0) {
+    console.log(
+      `\nDropped ${droppedLateAbilities.length} post-Gen-III ability slot(s) not stripped by Showdown's chain:\n` +
+        droppedLateAbilities.join("\n")
+    );
+  }
+
+  if (zeroAbilitySpecies.length > 0) {
+    throw new Error(
+      `The intro-gen ability filter left the following species with ZERO abilities -- this needs manual ` +
+        `curation (a GEN3_ABILITY_FIXES entry backed by a Bulbapedia citation), not an automatic fix:\n` +
+        zeroAbilitySpecies.join("\n")
+    );
   }
 
   // --- Build gen2.json ---
