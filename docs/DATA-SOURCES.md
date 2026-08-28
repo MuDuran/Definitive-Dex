@@ -99,6 +99,43 @@ default behavior — every entry in `EXPECTED_DIFF`
 (`verify-stats.mjs`) and `KNOWN_UNRECORDED_SLOT_ADDITIONS`
 (`verify-abilities.mjs`) was individually checked this way.
 
+## Adjudicated move-data disputes (Gen I–III scope)
+
+`scripts/seed-moves.mjs` seeds `src/data/moves/gen{1,2,3}.json` from
+PokeAPI `past_values`; `scripts/verify-moves.mjs` cross-checks it
+against Pokémon Showdown's gen mods. 34 genuine disagreements were
+found across ~18 moves and adjudicated against Bulbapedia
+(`https://bulbapedia.bulbagarden.net/wiki/<Move_name>_(move)`,
+infobox `basepp`/`accuracy`/`power` fields and their historical
+tooltips). Fixes live in `src/data/history/move-overrides.json`
+(applied as the final pass in the seeder); the few disputes settled in
+favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
+`verify-moves.mjs`.
+
+| Move | Field | Decision | Winning source | Bulbapedia citation |
+|---|---|---|---|---|
+| rest | pp | 10 (gens 1-3) | Bulbapedia | `basepp={{tt\|5\|10 prior to Generation IX}}` — PokeAPI has no past_values entry, so its Gen 9 value of 5 leaked backward |
+| soft-boiled | pp | 10 (gens 1-3) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
+| milk-drink | pp | 10 (gens 2-3) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
+| slack-off | pp | 10 (gen 3) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
+| struggle | pp | 10 (gen 1 only) | Bulbapedia | `basepp={{tt\|1\|10 in Generation I}}` — already 1 in Gens II-III |
+| struggle | accuracy | 100 (gens 1-3) | Bulbapedia | `accuracy={{tt\|—\|100% in Generations I-III}}` |
+| mimic | accuracy | 100 (gens 1-2) | Bulbapedia | `accuracy={{tt\|—\|100 in Generations I-II}}`; already null (—) in gen 3 |
+| bide | accuracy | 100 (gens 2-3) | Bulbapedia | `accuracy={{tt\|—\|100 in Generation II-III}}`; gen 1 already correct (null) |
+| mind-reader | accuracy | 100 (gens 2-3) | Bulbapedia | `accuracy={{tt\|—\|100 in Generations II-III}}` |
+| mind-reader | pp | 5 (gens 2-3) | Bulbapedia + Showdown | `basepp=5`, no historical tooltip — PokeAPI's 40 came from a spurious `black-white` past_values entry |
+| nightmare | accuracy | null (gens 2-3) | Bulbapedia + Showdown | `accuracy={{tt\|100\|— in Generations II and III}}` — was always-hit in Gens II-III, not 100 |
+| foresight | accuracy | 100 (gens 2-3) | Bulbapedia | `accuracy={{tt\|—\|100% in Generations II-III}}` |
+| lock-on | accuracy | 100 (gens 2-3) | Bulbapedia | `accuracy={{tt\|—\|100 in Generations II-III}}` |
+| pain-split | accuracy | 100 (gen 2 only) | Bulbapedia | `accuracy={{tt\|—\|100 in Generation II}}`; already null (—) in gen 3 |
+| odor-sleuth | accuracy | 100 (gen 3) | Bulbapedia | `accuracy={{tt\|—\|100% in Generation III}}` |
+| memento | accuracy | null (gen 3) | Bulbapedia + Showdown | `accuracy={{tt\|100\|— in Generation III}}` — was always-hit in gen 3, not 100 |
+| luster-purge | power | 70 (gen 3) | Bulbapedia + Showdown | `power={{tt\|95\|70 prior to Generation IX}}`; sibling Mist Ball already seeded correctly via its own past_values entry |
+| hidden-power | power | null (gens 2-3) | Bulbapedia (design decision) | `power={{tt\|60\|Varies in Generations II-V}}` — power was IV-derived (31-70) per Pokémon, no single correct number; we store null rather than PokeAPI's misleading `1` sentinel or Showdown's hardcoded `70` engine default (whitelisted in `verify-moves.mjs`) |
+| nature-power | accuracy | null (gen 3, unchanged) | Bulbapedia (keeps ours) | infobox `accuracy=—` with no tooltip — it calls another move and has no accuracy stat of its own; Showdown's mod value of 95 is unexplained (whitelisted) |
+| curse | type | "unknown" (gens 2-3, unchanged) | Bulbapedia (keeps ours) | Curse was typeless pre-Gen-4; we store `"unknown"`, Showdown's data file stores `"???"` — same fact, different label, whitelisted as a non-dispute. **Note for the UI**: the TypeBadge/type-color map needs an `"unknown"` entry to render Curse correctly for Gens I-III; this is a `src/components`/`src/lib` change out of scope for this data task and is flagged here for the orchestrator. |
+| bide | type | "normal" (gen 1, unchanged) | Bulbapedia (keeps ours) | Bide is Normal-type in every generation (no type tooltip); Showdown's gen1 mod's `"???"` is an internal no-STAB engine quirk, not a real historical type (whitelisted) |
+
 ## Notable source discrepancies found
 
 - PokeAPI `past_types` is broken (see above).

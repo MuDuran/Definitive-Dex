@@ -27,6 +27,44 @@ const RAW_BASE = `https://raw.githubusercontent.com/smogon/pokemon-showdown/${SH
 const CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "gen2", "gen1"];
 const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354 };
 
+// Disputes adjudicated (via Bulbapedia, see docs/DATA-SOURCES.md) in
+// favor of OUR seeded data -- Showdown's data-file value is itself a
+// representation artifact, not a real historical fact. Any remaining
+// dispute NOT in this list must be fixed via
+// src/data/history/move-overrides.json instead (that file adjudicates
+// disputes the other way, in favor of Showdown/PokeAPI's corrected
+// value). Every entry here must cite its reason inline.
+const ADJUDICATED_SKIP = [
+  {
+    name: "bide",
+    field: "type",
+    gens: [1],
+    reason:
+      "Bulbapedia: Bide is Normal-type in every generation (no historical tooltip on the type field). Showdown's gen1 mod stores '???' as an internal no-STAB engine quirk for Gen I Bide, not a real historical type value."
+  },
+  {
+    name: "curse",
+    field: "type",
+    gens: [2, 3],
+    reason:
+      "Both sides agree Curse was typeless in Gens II-III (Bulbapedia's own game-data rows show '???' for these generations). We store the display string 'unknown', Showdown's data file stores '???' -- same fact, different label, not a real disagreement. The UI's type-badge mapping needs an 'unknown' entry to render this correctly (component change, out of scope here -- flagged in docs/DATA-SOURCES.md)."
+  },
+  {
+    name: "nature-power",
+    field: "accuracy",
+    gens: [3],
+    reason:
+      "Bulbapedia infobox: Nature Power's accuracy is '—' in every generation (it calls another move and inherits that move's accuracy at resolution time, it has no accuracy stat of its own). Showdown's gen3 mod value of 95 does not correspond to any documented in-game data."
+  },
+  {
+    name: "hidden-power",
+    field: "power",
+    gens: [2, 3],
+    reason:
+      "Bulbapedia infobox: Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V -- there is no single correct number. move-overrides.json intentionally sets this to null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (a damage-calc engine convenience default, not real per-generation game data)."
+  }
+];
+
 async function fetchText(url) {
   const res = await fetch(url);
   if (res.status === 404) return null;
@@ -177,6 +215,7 @@ async function main() {
   const report = [];
   const failures = [];
   const disputes = [];
+  const adjudicatedNotes = [];
   let unchangedPass = 0;
   let changedChecked = 0;
   let categoryGapCount = 0;
@@ -206,18 +245,35 @@ async function main() {
       const sdPP = sd.pp;
       const sdCategory = sd.category;
 
-      const diffs = [];
+      const rawDiffs = [];
       if (sdType !== undefined && sdType !== ourMove.type) {
-        diffs.push(`type ours=${ourMove.type} showdown=${sdType}`);
+        rawDiffs.push({ field: "type", text: `type ours=${ourMove.type} showdown=${sdType}` });
       }
       if (sdPower !== undefined && sdPower !== ourMove.power) {
-        diffs.push(`power ours=${ourMove.power} showdown=${sdPower}`);
+        rawDiffs.push({ field: "power", text: `power ours=${ourMove.power} showdown=${sdPower}` });
       }
       if (sdAccuracy !== undefined && sdAccuracy !== ourMove.accuracy) {
-        diffs.push(`accuracy ours=${ourMove.accuracy} showdown=${sdAccuracy}`);
+        rawDiffs.push({ field: "accuracy", text: `accuracy ours=${ourMove.accuracy} showdown=${sdAccuracy}` });
       }
       if (sdPP !== undefined && sdPP !== ourMove.pp) {
-        diffs.push(`pp ours=${ourMove.pp} showdown=${sdPP}`);
+        rawDiffs.push({ field: "pp", text: `pp ours=${ourMove.pp} showdown=${sdPP}` });
+      }
+
+      // ADJUDICATED: some disputes are settled in favor of OUR data --
+      // Showdown's cross-check value is itself the artifact (a data-file
+      // representation quirk, not a real historical fact). These are
+      // skipped from failure and printed as a NOTE instead. See
+      // docs/DATA-SOURCES.md, "Adjudicated move-data disputes".
+      const diffs = [];
+      for (const d of rawDiffs) {
+        const adjudication = ADJUDICATED_SKIP.find(
+          (a) => a.name === ourMove.name && a.field === d.field && a.gens.includes(g)
+        );
+        if (adjudication) {
+          adjudicatedNotes.push(`  NOTE gen${g} ${ourMove.name.padEnd(16)} ${d.text} -- ${adjudication.reason}`);
+        } else {
+          diffs.push(d.text);
+        }
       }
       // NOTE: category is intentionally NOT cross-checked against
       // Showdown's `category` field. Investigation (see script header
@@ -283,7 +339,41 @@ async function main() {
     { gen: 2, name: "rock-throw", field: "accuracy", expect: 90 },
     { gen: 1, name: "dig", field: "power", expect: 100 },
     { gen: 2, name: "dig", field: "power", expect: 60 },
-    { gen: 3, name: "dig", field: "power", expect: 60 }
+    { gen: 3, name: "dig", field: "power", expect: 60 },
+
+    // ADJUDICATED (Bulbapedia-settled via move-overrides.json -- see
+    // docs/DATA-SOURCES.md "Adjudicated move-data disputes"). These
+    // pin down the override values explicitly so a regression in
+    // move-overrides.json or its application fails loudly here instead
+    // of only surfacing as a generic Showdown cross-check diff.
+    { gen: 1, name: "rest", field: "pp", expect: 10 },
+    { gen: 3, name: "rest", field: "pp", expect: 10 },
+    { gen: 1, name: "soft-boiled", field: "pp", expect: 10 },
+    { gen: 2, name: "milk-drink", field: "pp", expect: 10 },
+    { gen: 3, name: "slack-off", field: "pp", expect: 10 },
+    { gen: 1, name: "struggle", field: "pp", expect: 10 },
+    { gen: 2, name: "struggle", field: "pp", expect: 1 },
+    { gen: 1, name: "struggle", field: "accuracy", expect: 100 },
+    { gen: 1, name: "mimic", field: "accuracy", expect: 100 },
+    { gen: 3, name: "mimic", field: "accuracy", expect: null },
+    { gen: 2, name: "bide", field: "accuracy", expect: 100 },
+    { gen: 2, name: "mind-reader", field: "pp", expect: 5 },
+    { gen: 2, name: "mind-reader", field: "accuracy", expect: 100 },
+    { gen: 2, name: "nightmare", field: "accuracy", expect: null },
+    { gen: 2, name: "foresight", field: "accuracy", expect: 100 },
+    { gen: 2, name: "lock-on", field: "accuracy", expect: 100 },
+    { gen: 2, name: "pain-split", field: "accuracy", expect: 100 },
+    { gen: 3, name: "pain-split", field: "accuracy", expect: null },
+    { gen: 3, name: "odor-sleuth", field: "accuracy", expect: 100 },
+    { gen: 3, name: "memento", field: "accuracy", expect: null },
+    { gen: 3, name: "luster-purge", field: "power", expect: 70 },
+    { gen: 3, name: "mist-ball", field: "power", expect: 70 },
+    { gen: 2, name: "hidden-power", field: "power", expect: null },
+    { gen: 3, name: "hidden-power", field: "power", expect: null },
+    { gen: 1, name: "bide", field: "type", expect: "normal" },
+    { gen: 2, name: "curse", field: "type", expect: "unknown" },
+    { gen: 3, name: "curse", field: "type", expect: "unknown" },
+    { gen: 3, name: "nature-power", field: "accuracy", expect: null }
   ];
 
   console.log("\nHard assertions:");
@@ -306,10 +396,18 @@ async function main() {
     console.log(report.join("\n"));
   }
 
+  console.log("\nAdjudicated (Bulbapedia-settled, in favor of our data -- see docs/DATA-SOURCES.md):");
+  if (adjudicatedNotes.length === 0) {
+    console.log("  (none)");
+  } else {
+    console.log(adjudicatedNotes.join("\n"));
+  }
+
   console.log("\nSummary:");
   console.log(`  moves with a historical difference from current, matching Showdown: ${changedChecked}`);
   console.log(`  moves unchanged from current, matching Showdown: ${unchangedPass}`);
   console.log(`  disagreements (genuine disputes): ${disputes.length}`);
+  console.log(`  adjudicated (Showdown-side artifacts, skipped as PASS): ${adjudicatedNotes.length}`);
   console.log(
     `  category not cross-checked (Showdown data-file representation gap, see script header): ${categoryGapCount} moves`
   );

@@ -23,6 +23,12 @@
 // (src/data/history/type-changes.json) is applied -- it wins on
 // disagreement. Any disagreement is logged (not fatal).
 //
+// After that, src/data/history/move-overrides.json is applied as a
+// final pass: it force-sets specific (name, field, gens) triples to a
+// cited value. This is where genuine PokeAPI-vs-Showdown disputes
+// adjudicated against Bulbapedia (see scripts/verify-moves.mjs and
+// docs/DATA-SOURCES.md) get baked into the seeded data.
+//
 // damageClass is NOT taken from the API (the physical/special split by
 // move didn't exist before Generation 4). It is derived from the
 // resolved TYPE using the same rule as src/lib/gen-mechanics.ts
@@ -39,6 +45,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "moves");
 const TYPE_CHANGES_PATH = join(__dirname, "..", "src", "data", "history", "type-changes.json");
+const MOVE_OVERRIDES_PATH = join(__dirname, "..", "src", "data", "history", "move-overrides.json");
 const CACHE_DIR =
   "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
 
@@ -153,7 +160,7 @@ function resolveField(fieldName, currentValue, pastValues, g) {
   return currentValue;
 }
 
-function resolveMoveForGen(move, g, typeOverride, disagreements) {
+function resolveMoveForGen(move, g, typeOverride, disagreements, moveOverrides) {
   const pastValues = move.past_values ?? [];
 
   const power = resolveField("power", move.power, pastValues, g);
@@ -186,7 +193,7 @@ function resolveMoveForGen(move, g, typeOverride, disagreements) {
   const currentDamageClass = move.damage_class?.name ?? "status";
   const damageClass = damageClassForType(type, currentDamageClass);
 
-  return {
+  const resolved = {
     id: move.id,
     name: move.name,
     type,
@@ -195,11 +202,42 @@ function resolveMoveForGen(move, g, typeOverride, disagreements) {
     pp,
     damageClass
   };
+
+  // Final pass: curated (name, field, gens) overrides adjudicated
+  // against Bulbapedia -- see src/data/history/move-overrides.json.
+  // These win unconditionally over both the past_values resolution
+  // and the type-changes.json override above.
+  const overridesForMove = moveOverrides.get(move.name);
+  if (overridesForMove) {
+    for (const o of overridesForMove) {
+      if (!o.gens.includes(g)) continue;
+      resolved[fieldToKey(o.field)] = o.value;
+      if (o.field === "type") {
+        resolved.damageClass = damageClassForType(o.value, currentDamageClass);
+      }
+    }
+  }
+
+  return resolved;
+}
+
+// move-overrides.json field names ("power"/"accuracy"/"pp"/"type") map
+// 1:1 onto our output object keys already, but this indirection keeps
+// the override application resilient if that ever changes.
+function fieldToKey(field) {
+  return field;
 }
 
 async function main() {
   const typeChanges = JSON.parse(readFileSync(TYPE_CHANGES_PATH, "utf8"));
   const typeOverride = new Map(typeChanges.moves.map((m) => [m.name, m]));
+
+  const moveOverridesFile = JSON.parse(readFileSync(MOVE_OVERRIDES_PATH, "utf8"));
+  const moveOverrides = new Map();
+  for (const o of moveOverridesFile.overrides) {
+    if (!moveOverrides.has(o.name)) moveOverrides.set(o.name, []);
+    moveOverrides.get(o.name).push(o);
+  }
 
   const ids = Array.from({ length: MAX_ID }, (_, i) => i + 1);
   console.log(`Fetching ${ids.length} moves from PokeAPI (cache: ${CACHE_DIR}) ...`);
@@ -216,7 +254,7 @@ async function main() {
     for (let id = 1; id <= GEN_MAX_MOVE_ID[g]; id++) {
       const move = byId.get(id);
       if (!move) throw new Error(`gen${g}: missing move id ${id} from PokeAPI fetch`);
-      const resolved = resolveMoveForGen(move, g, typeOverride, disagreements);
+      const resolved = resolveMoveForGen(move, g, typeOverride, disagreements, moveOverrides);
       out.push(resolved);
 
       const currentDamageClass = damageClassForType(move.type.name, move.damage_class?.name ?? "status");
