@@ -1,0 +1,82 @@
+// Minimal typed subset of PokeAPI v2 responses.
+// The full API is much larger — only what this app consumes is typed.
+
+export interface PokeApiUrl {
+  name: string;
+  url: string;
+}
+
+export interface PokeApiList<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+}
+
+export interface PokemonSummary {
+  name: string;
+  url: string;
+}
+
+export interface Pokemon {
+  id: number;
+  name: string;
+  height: number;
+  weight: number;
+  base_experience: number | null;
+  is_default: boolean;
+  order: number;
+  types: { slot: number; type: PokeApiUrl }[];
+  stats: { base_stat: number; effort: number; stat: PokeApiUrl }[];
+  abilities: { ability: PokeApiUrl; is_hidden: boolean; slot: number }[];
+  moves: {
+    move: PokeApiUrl;
+    version_group_details: {
+      level_learned_at: number;
+      move_learn_method: PokeApiUrl;
+      version_group: PokeApiUrl;
+    }[];
+  }[];
+  sprites: {
+    front_default: string | null;
+    back_default: string | null;
+    other?: {
+      "official-artwork"?: { front_default: string | null };
+      dream_world?: { front_default: string | null };
+      [key: string]: unknown;
+    };
+  };
+}
+
+export interface PokemonSpecies {
+  id: number;
+  name: string;
+  pokedex_numbers: { pokedex: PokeApiUrl; pokedex_number: number }[];
+  flavor_text_entries: {
+    flavor_text: string;
+    language: PokeApiUrl;
+    version: PokeApiUrl;
+  }[];
+  evolution_chain: { url: string };
+  genus: { language: PokeApiUrl; genus: string }[];
+  names: { language: PokeApiUrl; name: string }[];
+}
+
+export interface Generation {
+  id: number;
+  name: string;
+  main_region: PokeApiUrl;
+  pokemon_species: PokeApiUrl[];
+  version_groups: PokeApiUrl[];
+}
+
+export interface Move {
+  id: number;
+  name: string;
+  power: number | null;
+  pp: number | null;
+  accuracy: number | null;
+  type: PokeApiUrl;
+  damage_class: PokeApiUrl;
+  effect_entries: { effect: string; language: PokeApiUrl }[];
+}
