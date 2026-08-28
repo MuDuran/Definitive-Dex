@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "seed:dex": "node scripts/seed-dex.mjs",
+    "seed:gen": "node scripts/seed-gen-data.mjs",
     "verify:history": "node scripts/verify-history.mjs"
   },
   "dependencies": {
