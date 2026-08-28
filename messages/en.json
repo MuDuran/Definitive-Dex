@@ -52,7 +52,7 @@
   },
   "dex": {
     "gameSelected": "Viewing data for",
-    "comingSoon": "The TM/HM lists, moves and type chart for this game arrive in the next milestones.",
+    "comingSoon": "The moves list and type chart for this game arrive in the next milestones.",
     "speciesCount": "{count} Pokémon",
     "searchPlaceholder": "Search by name or number…",
     "filterType": "Filter by type",
@@ -113,6 +113,19 @@
     "type": "Type",
     "move": "Move",
     "level": "Level"
+  },
+  "tms": {
+    "title": "TMs & HMs",
+    "note": "TM/HM roster for {game}",
+    "columns": {
+      "machine": "Machine",
+      "move": "Move",
+      "type": "Type",
+      "power": "Power",
+      "accuracy": "Accuracy",
+      "pp": "PP"
+    },
+    "hmNote": "HMs teach field moves (like Surf or Cut) needed to explore — unlike TMs, they can't be deleted once taught."
   },
   "learnMethods": {
     "level-up": "By level",

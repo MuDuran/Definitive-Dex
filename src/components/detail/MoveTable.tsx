@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { TypeBadge } from "@/components/TypeBadge";
 import { usePokemon } from "@/lib/pokeapi/hooks";
 import { moveForGen, type GenMove } from "@/lib/moves";
+import { machineForMove } from "@/lib/tms";
 import type { Game, Generation } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
 
@@ -102,6 +103,20 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
             const entries = [...(groups.get(method) ?? [])];
             if (method === "level-up") {
               entries.sort((a, b) => a.level - b.level);
+            } else if (method === "machine") {
+              entries.sort((a, b) => {
+                const machineA = machineForMove(a.name, game.id);
+                const machineB = machineForMove(b.name, game.id);
+                if (machineA && machineB) {
+                  if (machineA.kind !== machineB.kind) {
+                    return machineA.kind === "tm" ? -1 : 1;
+                  }
+                  return machineA.number - machineB.number;
+                }
+                if (machineA) return -1;
+                if (machineB) return 1;
+                return a.name.localeCompare(b.name);
+              });
             }
 
             return (
@@ -125,14 +140,25 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-line">
-                      {entries.map((entry) => (
-                        <tr key={`${method}-${entry.name}`} className="text-ink">
+                      {entries.map((entry, index) => (
+                        <tr key={`${method}-${entry.name}-${entry.level}-${index}`} className="text-ink">
                           {method === "level-up" && (
                             <td className="py-2 pl-4 pr-4 font-mono tabular-nums text-ink-muted">
                               {tMethods("atLevel", { level: entry.level })}
                             </td>
                           )}
-                          <td className="py-2 pr-4 pl-4">{prettify(entry.name)}</td>
+                          <td className="py-2 pr-4 pl-4">
+                            {method === "machine" &&
+                              (() => {
+                                const machine = machineForMove(entry.name, game.id);
+                                return machine ? (
+                                  <span className="mr-2 inline-block rounded-full bg-sunken px-2 py-0.5 font-mono text-xs font-semibold uppercase text-ink-muted">
+                                    {machine.machine}
+                                  </span>
+                                ) : null;
+                              })()}
+                            {prettify(entry.name)}
+                          </td>
                           {entry.data ? (
                             <>
                               <td className="py-2 pr-4">

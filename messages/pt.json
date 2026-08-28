@@ -52,7 +52,7 @@
   },
   "dex": {
     "gameSelected": "Mostrando dados de",
-    "comingSoon": "As listas de TM/HM, os golpes e a tabela de tipos deste jogo chegam nos próximos marcos.",
+    "comingSoon": "A lista de golpes e a tabela de tipos deste jogo chegam nos próximos marcos.",
     "speciesCount": "{count} Pokémon",
     "searchPlaceholder": "Buscar por nome ou número…",
     "filterType": "Filtrar por tipo",
@@ -113,6 +113,19 @@
     "type": "Tipo",
     "move": "Movimento",
     "level": "Nível"
+  },
+  "tms": {
+    "title": "TM e HM",
+    "note": "Lista de TM/HM de {game}",
+    "columns": {
+      "machine": "Máquina",
+      "move": "Golpe",
+      "type": "Tipo",
+      "power": "Poder",
+      "accuracy": "Precisão",
+      "pp": "PP"
+    },
+    "hmNote": "HMs ensinam golpes de campo (como Surf ou Cut) necessários para explorar — ao contrário das TMs, elas não podem ser apagadas depois de ensinadas."
   },
   "learnMethods": {
     "level-up": "Por nível",

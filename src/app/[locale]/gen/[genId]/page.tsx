@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { DexGrid } from "@/components/DexGrid";
+import { TmList } from "@/components/gen/TmList";
 import {
   GENERATIONS,
   getGame,
@@ -40,7 +41,6 @@ export default async function GenPage(
   const t = await getTranslations();
 
   const sections = [
-    { title: t("nav.tms"), body: t("common.comingSoon") },
     { title: t("nav.moves"), body: t("common.comingSoon") },
     { title: t("nav.typeChart"), body: t("common.comingSoon") }
   ];
@@ -66,7 +66,9 @@ export default async function GenPage(
 
       <DexGrid gen={gen} pokedex={activeGame.pokedex} game={activeGame} />
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <TmList game={activeGame} />
+
+      <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {sections.map((s) => (
           <div
             key={s.title}
