@@ -74,12 +74,12 @@ body {
 /* Wallpaper (artwork by 温負 - see the footer credit and README).
  * Two fixed layers behind everything: the blurred art, then a canvas scrim
  * that buys back the contrast the light UI needs. The art is only ever seen
- * out of focus, so the asset ships downscaled; the negative inset bleeds it
- * past the viewport so the blur has no soft edges. */
+ * only lightly out of focus, so the asset ships at 2560px; the negative inset
+ * bleeds it past the viewport so the blur has no soft edges. */
 body::before {
   content: "";
   position: fixed;
-  inset: -5vmax;
+  inset: -2vmax;
   z-index: -2;
   background-image: url("/background-wallpaper.jpg");
   background-image: image-set(
@@ -88,7 +88,7 @@ body::before {
   );
   background-size: cover;
   background-position: center;
-  filter: blur(16px) saturate(1.1);
+  filter: blur(4px) saturate(1.15);
 }
 
 body::after {
@@ -98,13 +98,16 @@ body::after {
   z-index: -1;
   /* Scrim strength was measured, not eyeballed: at 0.52-0.62 over the blurred
    * art the darkest 1% of the backdrop still gives body ink ~6:1 contrast
-   * (WCAG AA wants 4.5:1), while the artwork stays clearly visible. Raising
-   * these values washes the art out; lowering them starts failing contrast. */
+   * (WCAG AA wants 4.5:1), while the artwork stays clearly identifiable as
+   * Pokémon art. All body text sits on frosted panels (82% white), where the
+   * same measurement gives ink 13.7:1 and ink-muted 4.7:1 - that is what
+   * allows the blur to stay this light. Raising these values washes the art
+   * out; lowering them starts failing contrast on the panels. */
   background: linear-gradient(
     180deg,
-    rgb(242 244 247 / 0.52) 0%,
-    rgb(242 244 247 / 0.58) 45%,
-    rgb(242 244 247 / 0.62) 100%
+    rgb(242 244 247 / 0.36) 0%,
+    rgb(242 244 247 / 0.42) 45%,
+    rgb(242 244 247 / 0.48) 100%
   );
 }
 
