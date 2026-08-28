@@ -1,7 +1,7 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-08-28. Branch `master`, 21 commits, working tree clean,
-`npm run verify:all` green (7 gates).
+Status as of 2026-08-28. Branch `master`, 28 commits, working tree clean,
+`npm run verify:all` green (8 gates).
 
 ## What this project is
 
@@ -41,12 +41,14 @@ src/data/        seeded, committed JSON — no runtime API calls for core data
   moves/         gen1 | gen2 | gen3  (power/accuracy/pp/type/damageClass)
   sprites/       one file per game sprite set + default.json
   history/       curated corrections: type-changes.json, move-overrides.json
+  tms/           per-version-group TM/HM lists; FRLG has 7 HMs
 src/lib/         pure resolvers over that data (the "as of gen N" layer)
   history.ts     pokemonTypesForGen / moveTypeForGen
   gen-data.ts    statsForGen / abilitiesForGen  (abilities null before gen 3)
   gen-mechanics.ts GEN_MAX_SPECIES, existsInGen, damageClassForGen
   moves.ts       moveForGen        evolution.ts  filterChainForGen
   sprites.ts     spriteForGame     dex.ts / games.ts  registries
+  tms.ts         tmsForGame / machineForMove
 scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
 ```
 
@@ -62,6 +64,9 @@ scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
 - Each game's Pokédex includes returning species: Kanto 151 / Original Johto
   251 / Hoenn 202. Onix is Johto **#062** in Gold.
 - Gen 1/2 use the `transparent/` sprite variants (the defaults are opaque white).
+- Each game has 50 TMs; HMs are 5 (Gen I), 7 (Gen II), 8 (Gen III) — **except
+  FireRed/LeafGreen, which has only 7 HMs, no HM08 Dive** (RS/Emerald-only;
+  no deep water to use it in FR/LG).
 
 ### Known source traps (all documented in `docs/DATA-SOURCES.md`)
 - PokeAPI `past_types` is **broken** — do not use it.
@@ -72,16 +77,12 @@ scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
 - PokeAPI backfills recent nerfs over history (Rest's PP, Luster Purge's power)
   — 18 such disputes were adjudicated against Bulbapedia and are pinned in
   `src/data/history/move-overrides.json` with citations.
+- PokeAPI `/machine` reports a firered-leafgreen HM08 (Dive) record even
+  though FR/LG never distributes it — Gen III's ROM item tables are shared
+  across the generation. Curated out via `EXCLUDES` in `scripts/seed-tms.mjs`,
+  adjudicated against Bulbapedia "List of TMs and HMs (Generation III)".
 
 ## Remaining work
-
-### Milestone 5 — TM/HM lists per game
-Per-game TM/HM number → move mapping (`src/data/tms/<game>.json`), a resolver,
-a page/section on the gen page, and `verify-tms.mjs`. **Gen 1's TM list is
-game-specific and TM numbering changes across generations** — curate from
-Bulbapedia's per-generation TM lists and cross-check against PokeAPI
-`/machine` + `/item`. Wire into the existing "coming soon" card on the gen page
-(`nav.tms` key already exists).
 
 ### Milestone 6 — Move catalog + type chart
 Searchable move list per game (data already seeded — `src/data/moves/*`, so this
@@ -105,14 +106,14 @@ chart. Source: PokeAPI `/type/{id}` exposes `damage_relations` plus
 
 ```bash
 npm run dev            # develop
-npm run verify:all     # 7 QA gates — run before every commit
+npm run verify:all     # 8 QA gates — run before every commit
 npm run build          # must stay green
 ```
 
 Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
-`verify:abilities` `verify:moves` `verify:evolution`.
+`verify:abilities` `verify:moves` `verify:evolution` `verify:tms`.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
-`seed:moves` `seed:sprites`.
+`seed:moves` `seed:sprites` `seed:tms`.
 
 ## Design
 

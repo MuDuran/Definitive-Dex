@@ -48,7 +48,7 @@ cite which of the sources above were cross-checked against it.
 | **Move types per generation (I–III)** | Curated: same file (7 moves) | Cross-validated 7/7 against Bulbapedia "List of modified moves" §Type changes **and** PokeAPI `past_values` (6/6 spot-checked live) |
 | Gen 1 type effectiveness chart | PokeAPI `/gen-1/type-chart` (live) | — |
 | Gen 2/3 type charts | Curated (identical 17×17 chart) — *pending, Milestone 6* | Will be cross-checked against Bulbapedia type pages |
-| TM/HM numbers per game | Curated `src/data/tms/*.json` — *pending, Milestone 5* | Will cite Bulbapedia TM/HM list pages per generation |
+| **TM/HM numbers per game** | Curated: `src/data/tms/{red-blue,yellow,gold-silver,crystal,ruby-sapphire,emerald,firered-leafgreen}.json` — keyed by PokeAPI version group (paired games like red/blue share one file), seeded from PokeAPI `/machine` (paginated id enumeration + per-machine detail fetch, cached; `npm run seed:tms`) | `npm run verify:tms` (gate 8 of `verify:all`): 71 structural/cross-file/coverage checks (TM/HM counts and contiguity per file, `machine` label format, TM-then-HM sort order, no duplicate labels, move-existence against `src/data/moves/gen{N}.json`, cross-file identity for paired games and Gen III TM-only comparisons, `GAMES` registry ↔ data-file coverage) plus 41 hard assertions transcribed from Bulbapedia's per-generation "List of TMs and HMs" pages. Each game has 50 TMs; HMs are 5 (Gen I), 7 (Gen II), 8 (Gen III) — **except firered-leafgreen, which has only 7**: HM08 Dive is Ruby/Sapphire/Emerald-only (no body of water deep enough in FR/LG to use it), curated out via an `EXCLUDES` entry in `seed-tms.mjs`; PokeAPI's raw `/machine` data reports a firered-leafgreen HM08 record anyway because Gen III's ROM item tables are shared across the whole generation — adjudicated against Bulbapedia "List of TMs and HMs (Generation III)" |
 | **Base stats per generation (I–III)** | Curated: `src/data/gen/gen1.json`, `gen2.json`, `gen3.json`, seeded from Pokémon Showdown gen mods pinned to SHA `bb179fbf8449e3c31632bd56f671ffb4404fa6e7` | `npm run verify:stats` cross-checks all 386 gen-3 entries against PokeAPI `/pokemon/{id}` current stats: 345/386 agree exactly (two independent sources); the 41 that differ are asserted against a hardcoded, Bulbapedia-verified whitelist (Gen VI/VII stat changes); plus a hardcoded per-stat expectation table and gen1/gen2/gen3 hp/atk/def cross-consistency spot-checks. **Third-source pass** (`scripts/lib/pokemondb.mjs`, base-form stats from `pokemondb.net/pokedex/all`): the same 345 species are asserted to also match pokemondb's current stats (345/345 genuine three-source agreement); the 41 whitelisted species are asserted to have pokemondb match PokeAPI's *current* value (confirming pokemondb reflects modern stats and the seeded historical value is a deliberate difference, not a typo) — 41/41 confirmed |
 | **Current types, all 386 base forms (I–III scope)** | PokeAPI `/pokemon/{id}` (cached) vs. pokemondb.net/pokedex/all base-form type cells | `npm run verify:stats` cross-checks PokeAPI's cached current types against pokemondb's parsed types for every base form (alternate formes like Deoxys resolved to their base row via `pickBaseForm()`): 386/386 agree, 0 disagreements. Reads PokeAPI data from the pre-populated `pokeapi-cache` rather than `src/data/dex/*.json` to stay decoupled from that dataset's in-flight per-game rework |
 | **Gen-3 abilities (non-hidden)** | Curated: `src/data/gen/gen3.json` `abilities[]`, seeded from the same pinned Showdown SHA, then **filtered by ability debut generation** (PokeAPI `/ability/{name}` → `generation.name`; any ability slot that debuted after Gen III is dropped) | `npm run verify:abilities` cross-checks all 386 entries against PokeAPI `/pokemon/{id}` (current abilities, or `past_abilities` when a documented change applies at gen ≥ 3); a hard check independently re-asserts, from the same cached `/ability/{name}` lookups, that no seeded ability debuted after Gen III; named cases Clefairy (#35) and Clefable (#36) exactly `["cute-charm"]`, Gengar (#94) exactly `["levitate"]`, Blaziken (#257) exactly `["blaze"]`, Pelipper (#279) exactly `["keen-eye"]`; 99 species where PokeAPI's `past_abilities` has a documented gap (see below) are reported as WARN, not FAIL |
@@ -238,6 +238,13 @@ favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
 - 41 Gen-3 species have base stats that differ from PokeAPI's current
   stats due to genuine Gen VI/VII buffs (not seed errors) — see
   `verify-stats.mjs`'s `EXPECTED_DIFF`.
+- PokeAPI `/machine` reports a firered-leafgreen record for HM08 (Dive)
+  even though FireRed/LeafGreen never distributes it (no body of water
+  deep enough to use it) — Gen III's underlying ROM item-data tables are
+  shared across the whole generation, so the raw API can't distinguish
+  "exists in the shared tables" from "actually obtainable in this game".
+  Adjudicated against Bulbapedia "List of TMs and HMs (Generation III)"
+  and excluded via a curated `EXCLUDES` entry in `scripts/seed-tms.mjs`.
 
 ## Maintenance
 
@@ -254,6 +261,9 @@ favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
   save it) and needs a `GEN3_ABILITY_FIXES` entry.
 - Adding a generation: extend the corrections file + re-validate, and
   add its TM/HM data files with cited sources.
+- Re-run `npm run verify:tms` after `npm run seed:tms` (re-seeding
+  `src/data/tms/*.json`); the FRLG HM08 exclusion lives in
+  `seed-tms.mjs`'s `EXCLUDES`.
 
 ## Sprite transparency (Gen I-III scope)
 
