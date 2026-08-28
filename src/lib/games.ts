@@ -1,6 +1,9 @@
 // The game registry: the single source of truth mapping each playable
-// game to its PokeAPI version group, region dex and curated TM/HM file.
-// Adding Generation 4+ later means appending entries here + data files.
+// game to its PokeAPI version group, region dex and curated TM/HM data.
+// TM/HM data (src/data/tms/) is keyed by version group name, not by
+// game id, so paired games (e.g. red/blue) share one file just like
+// sprites. Adding Generation 4+ later means appending entries here +
+// data files.
 
 import type { PokedexId } from "./dex";
 
@@ -22,7 +25,11 @@ export type GameId =
 export type Region = "kanto" | "johto" | "hoenn";
 
 export interface Game {
-  /** Stable id used in URLs (?game=red) and as the TM data file name. */
+  /**
+   * Stable id used in URLs (?game=red). TM data is NOT keyed by this id
+   * -- it's keyed by versionGroupName in src/data/tms/, shared between
+   * paired games (e.g. red and blue both use red-blue.json).
+   */
   id: GameId;
   gen: Generation;
   /** Region whose Pokédex this game uses (kanto / johto / hoenn). */

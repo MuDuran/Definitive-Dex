@@ -1,0 +1,102 @@
+import redBlue from "@/data/tms/red-blue.json";
+import yellow from "@/data/tms/yellow.json";
+import goldSilver from "@/data/tms/gold-silver.json";
+import crystal from "@/data/tms/crystal.json";
+import rubySapphire from "@/data/tms/ruby-sapphire.json";
+import emerald from "@/data/tms/emerald.json";
+import fireredLeafgreen from "@/data/tms/firered-leafgreen.json";
+import { GAMES } from "@/lib/games";
+import type { GameId } from "@/lib/games";
+
+// TM/HM rosters for Generations I-III.
+//
+// This data is curated/committed rather than fetched at runtime: PokeAPI
+// has no bulk "machines for version group X" endpoint, only a per-machine
+// /machine/{id} record tying one {item, move, version_group} triple
+// together, so building this roster means paginating /machine and
+// /item to enumerate every machine and filtering by version group (see
+// scripts/seed-tms.mjs). Doing that on every page load would mean
+// hundreds of requests; instead it's done once at seed time and the
+// result is committed to src/data/tms/. Bulbapedia's per-generation
+// TM/HM lists were used as a tiebreaker/sanity-check against the
+// PokeAPI-derived roster (see docs/DATA-SOURCES.md).
+//
+// Data is keyed by PokeAPI version group name, not by individual game,
+// since paired games (red/blue, gold/silver, ruby-sapphire) share one
+// TM/HM roster.
+
+export interface TmEntry {
+  machine: string;
+  number: number;
+  kind: "tm" | "hm";
+  move: string;
+}
+
+const FILES_BY_VERSION_GROUP: Record<string, TmEntry[]> = {
+  "red-blue": redBlue as TmEntry[],
+  yellow: yellow as TmEntry[],
+  "gold-silver": goldSilver as TmEntry[],
+  crystal: crystal as TmEntry[],
+  "ruby-sapphire": rubySapphire as TmEntry[],
+  emerald: emerald as TmEntry[],
+  "firered-leafgreen": fireredLeafgreen as TmEntry[]
+};
+
+// This Record<GameId, true> literal is checked for totality by the
+// compiler: if a new GameId variant is ever added to src/lib/games.ts
+// without a corresponding key here, this line fails to compile. Its
+// keys (not its values) are what's used below.
+const ALL_GAME_IDS_TOTALITY_CHECK: Record<GameId, true> = {
+  red: true,
+  blue: true,
+  yellow: true,
+  gold: true,
+  silver: true,
+  crystal: true,
+  "ruby-sapphire": true,
+  emerald: true,
+  firered: true,
+  leafgreen: true
+};
+const ALL_GAME_IDS = Object.keys(ALL_GAME_IDS_TOTALITY_CHECK) as GameId[];
+
+const VERSION_GROUP_BY_GAME_PARTIAL: Partial<Record<GameId, string>> = GAMES.reduce<Partial<Record<GameId, string>>>(
+  (acc, g) => {
+    acc[g.id] = g.versionGroupName;
+    return acc;
+  },
+  {}
+);
+
+// Runtime completeness assertion: every GameId (per the totality check
+// above) must have a versionGroupName supplied by the GAMES registry.
+// Catches a GAMES entry that's missing/misconfigured at module init
+// rather than resolving to `undefined` silently at lookup time.
+for (const id of ALL_GAME_IDS) {
+  if (VERSION_GROUP_BY_GAME_PARTIAL[id] === undefined) {
+    throw new Error(`src/lib/tms.ts: no versionGroupName found for game "${id}" in the GAMES registry`);
+  }
+}
+
+const VERSION_GROUP_BY_GAME = VERSION_GROUP_BY_GAME_PARTIAL as Record<GameId, string>;
+
+const MOVE_MAPS_BY_VERSION_GROUP = new Map<string, Map<string, TmEntry>>(
+  Object.entries(FILES_BY_VERSION_GROUP).map(([vg, entries]) => [
+    vg,
+    new Map(entries.map((e) => [e.move, e]))
+  ])
+);
+
+// Returns the full TM/HM roster for a game, sorted TMs-then-HMs by
+// number (the order the data was seeded in).
+export function tmsForGame(gameId: GameId): TmEntry[] {
+  const vg = VERSION_GROUP_BY_GAME[gameId];
+  return FILES_BY_VERSION_GROUP[vg].slice();
+}
+
+// Looks up which machine (if any) teaches a given move in a game.
+// Returns null if the move isn't taught by any TM/HM in that game.
+export function machineForMove(move: string, gameId: GameId): TmEntry | null {
+  const vg = VERSION_GROUP_BY_GAME[gameId];
+  return MOVE_MAPS_BY_VERSION_GROUP.get(vg)?.get(move) ?? null;
+}

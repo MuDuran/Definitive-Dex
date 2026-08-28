@@ -1,0 +1,312 @@
+// QA gate for the curated TM/HM rosters (src/data/tms/*.json).
+//
+// No network calls. Several independent checks, mirroring the structure
+// of scripts/verify-moves.mjs and scripts/verify-dex.mjs:
+//
+//   1. Structural checks against the seeded JSON files themselves (all
+//      7 version-group files): exactly 50 TMs numbered 1-50
+//      unique/contiguous, correct HM count per game numbered
+//      contiguously from 1, `machine` label matches kind+number, files
+//      sorted TMs-then-HMs ascending, no duplicate machine labels, and
+//      every move name resolves against the matching
+//      src/data/moves/gen{N}.json. A missing data file fails that
+//      file's checks cleanly instead of throwing.
+//
+//   2. Cross-file identity for paired/shared-roster games: red-blue ===
+//      yellow, gold-silver === crystal. Generation III's TM list (TMs
+//      only) is identical across ruby-sapphire / emerald /
+//      firered-leafgreen, but the HM roster is NOT: FireRed/LeafGreen
+//      has only 7 HMs (HM01 Cut .. HM07 Waterfall) -- HM08 Dive is
+//      Ruby/Sapphire/Emerald-only (see Bulbapedia "List of TMs and HMs
+//      (Generation III)", bulbapedia.bulbagarden.net -- FRLG has no
+//      body of water deep enough to use Dive and never distributes it;
+//      PokeAPI's raw /machine/ data reports a firered-leafgreen record
+//      for HM08 anyway because Gen III's ROM item tables are shared
+//      across the whole generation, which is why scripts/seed-tms.mjs
+//      curates it out). So this section compares TMs-only across all
+//      three Gen III files, and separately hard-asserts FRLG's HM
+//      roster shape.
+//
+//   3. Gen 3 file/game coverage: the set of `versionGroupName` values
+//      declared in src/lib/games.ts's GAMES registry must equal the set
+//      of JSON files present in src/data/tms/, so a new game added to
+//      the registry without a corresponding data file (or vice versa)
+//      fails loudly here instead of silently resolving to `undefined`
+//      at runtime.
+//
+//   4. A curated hard-assertion table (source #2) transcribed from
+//      Bulbapedia -- independent of PokeAPI, which is what seeded these
+//      files (see scripts/seed-tms.mjs):
+//        "List of TMs and HMs (Generation I)"
+//        "List of TMs and HMs (Generation II)"
+//        "List of TMs and HMs (Generation III)"
+//      all at bulbapedia.bulbagarden.net.
+//
+// Run with: node scripts/verify-tms.mjs
+
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const TMS_DIR = join(__dirname, "..", "src", "data", "tms");
+const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
+const GAMES_TS_PATH = join(__dirname, "..", "src", "lib", "games.ts");
+
+function tryLoadTms(file) {
+  try {
+    return JSON.parse(readFileSync(join(TMS_DIR, `${file}.json`), "utf8"));
+  } catch (err) {
+    return { __error: err.message };
+  }
+}
+
+function loadMoves(gen) {
+  return JSON.parse(readFileSync(join(MOVES_DIR, `gen${gen}.json`), "utf8"));
+}
+
+const FILES = [
+  { key: "red-blue", gen: 1, hmCount: 5 },
+  { key: "yellow", gen: 1, hmCount: 5 },
+  { key: "gold-silver", gen: 2, hmCount: 7 },
+  { key: "crystal", gen: 2, hmCount: 7 },
+  { key: "ruby-sapphire", gen: 3, hmCount: 8 },
+  { key: "emerald", gen: 3, hmCount: 8 },
+  { key: "firered-leafgreen", gen: 3, hmCount: 7 }
+];
+
+let failures = 0;
+const report = [];
+
+function check(label, ok, detail = "") {
+  report.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+  if (!ok) failures++;
+  return ok;
+}
+
+// ---------------------------------------------------------------------
+// 1. Structural checks (all 7 files)
+// ---------------------------------------------------------------------
+
+const dataByKey = new Map();
+const movesByGen = new Map();
+
+for (const { key, gen, hmCount } of FILES) {
+  const loaded = tryLoadTms(key);
+  if (loaded && loaded.__error) {
+    check(`${key} loads as valid JSON`, false, loaded.__error);
+    dataByKey.set(key, null);
+    continue;
+  }
+  const data = loaded;
+  dataByKey.set(key, data);
+  if (!movesByGen.has(gen)) movesByGen.set(gen, new Set(loadMoves(gen).map((m) => m.name)));
+
+  const tms = data.filter((e) => e.kind === "tm");
+  const hms = data.filter((e) => e.kind === "hm");
+
+  check(`${key} total entries == tms(50) + hms(${hmCount})`, data.length === 50 + hmCount, `got ${data.length}`);
+  check(`${key} exactly 50 TMs`, tms.length === 50, `got ${tms.length}`);
+  check(`${key} exactly ${hmCount} HMs`, hms.length === hmCount, `got ${hms.length}`);
+
+  // TM numbers 1..50 unique/contiguous.
+  const tmNumbers = new Set(tms.map((e) => e.number));
+  let tmContiguous = tmNumbers.size === tms.length;
+  for (let n = 1; n <= 50; n++) if (!tmNumbers.has(n)) tmContiguous = false;
+  check(`${key} TM numbers 1..50 unique/contiguous`, tmContiguous);
+
+  // HM numbers 1..hmCount unique/contiguous.
+  const hmNumbers = new Set(hms.map((e) => e.number));
+  let hmContiguous = hmNumbers.size === hms.length;
+  for (let n = 1; n <= hmCount; n++) if (!hmNumbers.has(n)) hmContiguous = false;
+  check(`${key} HM numbers 1..${hmCount} unique/contiguous`, hmContiguous);
+
+  // machine label == kind + zero-padded number.
+  let labelsOk = true;
+  const badLabels = [];
+  for (const e of data) {
+    const expected = `${e.kind}${String(e.number).padStart(2, "0")}`;
+    if (e.machine !== expected) {
+      labelsOk = false;
+      badLabels.push(`${e.machine} (expected ${expected})`);
+    }
+  }
+  check(`${key} machine label == kind + zero-padded number`, labelsOk, badLabels.join(", "));
+
+  // Sorted TMs-then-HMs ascending.
+  let sortedOk = true;
+  for (let i = 1; i < data.length; i++) {
+    const prev = data[i - 1];
+    const cur = data[i];
+    const prevKey = prev.kind === "tm" ? 0 : 1;
+    const curKey = cur.kind === "tm" ? 0 : 1;
+    if (curKey < prevKey) sortedOk = false;
+    if (curKey === prevKey && cur.number < prev.number) sortedOk = false;
+  }
+  check(`${key} sorted TMs-then-HMs ascending`, sortedOk);
+
+  // No duplicate machine labels.
+  const machineLabels = new Set(data.map((e) => e.machine));
+  check(`${key} no duplicate machine labels`, machineLabels.size === data.length);
+
+  // Move existence against the matching gen's move list.
+  const moveNames = movesByGen.get(gen);
+  const missingMoves = data.filter((e) => !moveNames.has(e.move)).map((e) => `${e.machine}:${e.move}`);
+  check(`${key} every move resolves in gen${gen} moves`, missingMoves.length === 0, missingMoves.join(", "));
+}
+
+// ---------------------------------------------------------------------
+// 2. Cross-file identity (paired/shared-roster games)
+// ---------------------------------------------------------------------
+
+function deepEqual(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function tmsOnly(data) {
+  return data ? data.filter((e) => e.kind === "tm") : null;
+}
+
+if (dataByKey.get("red-blue") && dataByKey.get("yellow")) {
+  check("red-blue === yellow", deepEqual(dataByKey.get("red-blue"), dataByKey.get("yellow")));
+}
+if (dataByKey.get("gold-silver") && dataByKey.get("crystal")) {
+  check("gold-silver === crystal", deepEqual(dataByKey.get("gold-silver"), dataByKey.get("crystal")));
+}
+
+// Generation III: TM lists are identical across all three files, but HM
+// rosters are NOT (FRLG lacks HM08 Dive) -- so compare TMs only here.
+if (dataByKey.get("ruby-sapphire") && dataByKey.get("emerald")) {
+  check(
+    "ruby-sapphire TMs === emerald TMs",
+    deepEqual(tmsOnly(dataByKey.get("ruby-sapphire")), tmsOnly(dataByKey.get("emerald")))
+  );
+}
+if (dataByKey.get("ruby-sapphire") && dataByKey.get("firered-leafgreen")) {
+  check(
+    "ruby-sapphire TMs === firered-leafgreen TMs",
+    deepEqual(tmsOnly(dataByKey.get("ruby-sapphire")), tmsOnly(dataByKey.get("firered-leafgreen")))
+  );
+}
+if (dataByKey.get("emerald") && dataByKey.get("firered-leafgreen")) {
+  check(
+    "emerald TMs === firered-leafgreen TMs",
+    deepEqual(tmsOnly(dataByKey.get("emerald")), tmsOnly(dataByKey.get("firered-leafgreen")))
+  );
+}
+
+// FRLG's HM roster is intentionally a strict subset of RS/Emerald's:
+// exactly 7 HMs, HM01-HM07, no HM08.
+const frlg = dataByKey.get("firered-leafgreen");
+if (frlg) {
+  const frlgHms = frlg.filter((e) => e.kind === "hm");
+  check("firered-leafgreen has exactly 7 HMs", frlgHms.length === 7, `got ${frlgHms.length}`);
+  check(
+    "firered-leafgreen has no hm08",
+    frlg.find((e) => e.machine === "hm08") === undefined
+  );
+}
+
+// ---------------------------------------------------------------------
+// 3. Registry/data-file coverage
+// ---------------------------------------------------------------------
+
+const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
+const versionGroupNames = new Set(
+  [...gamesSource.matchAll(/versionGroupName:\s*"([^"]+)"/g)].map((m) => m[1])
+);
+const tmsFileNames = new Set(
+  readdirSync(TMS_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => f.slice(0, -".json".length))
+);
+
+const missingFiles = [...versionGroupNames].filter((vg) => !tmsFileNames.has(vg));
+const extraFiles = [...tmsFileNames].filter((f) => !versionGroupNames.has(f));
+check(
+  "src/data/tms files == games.ts versionGroupName set",
+  missingFiles.length === 0 && extraFiles.length === 0,
+  `missingFiles=${JSON.stringify(missingFiles)} extraFiles=${JSON.stringify(extraFiles)}`
+);
+
+// ---------------------------------------------------------------------
+// 4. Hard assertions (Bulbapedia-transcribed, source #2)
+// ---------------------------------------------------------------------
+
+const HARD = [
+  // Generation I (red-blue.json / yellow.json share one roster)
+  { file: "red-blue", machine: "tm01", move: "mega-punch" },
+  { file: "red-blue", machine: "tm05", move: "mega-kick" },
+  { file: "red-blue", machine: "tm06", move: "toxic" },
+  { file: "red-blue", machine: "tm11", move: "bubble-beam" },
+  { file: "red-blue", machine: "tm17", move: "submission" },
+  { file: "red-blue", machine: "tm20", move: "rage" },
+  { file: "red-blue", machine: "tm24", move: "thunderbolt" },
+  { file: "red-blue", machine: "tm27", move: "fissure" },
+  { file: "red-blue", machine: "tm28", move: "dig" },
+  { file: "red-blue", machine: "tm34", move: "bide" },
+  { file: "red-blue", machine: "tm37", move: "egg-bomb" },
+  { file: "red-blue", machine: "tm41", move: "soft-boiled" },
+  { file: "red-blue", machine: "tm48", move: "rock-slide" },
+  { file: "red-blue", machine: "tm50", move: "substitute" },
+  { file: "red-blue", machine: "hm01", move: "cut" },
+  { file: "red-blue", machine: "hm03", move: "surf" },
+  { file: "red-blue", machine: "hm04", move: "strength" },
+  { file: "red-blue", machine: "hm05", move: "flash" },
+
+  // Generation II (gold-silver.json / crystal.json share one roster)
+  { file: "gold-silver", machine: "tm02", move: "headbutt" },
+  { file: "gold-silver", machine: "tm03", move: "curse" },
+  { file: "gold-silver", machine: "tm07", move: "zap-cannon" },
+  { file: "gold-silver", machine: "tm08", move: "rock-smash" },
+  { file: "gold-silver", machine: "tm12", move: "sweet-scent" },
+  { file: "gold-silver", machine: "tm21", move: "frustration" },
+  { file: "gold-silver", machine: "tm25", move: "thunder" },
+  { file: "gold-silver", machine: "tm27", move: "return" },
+  { file: "gold-silver", machine: "tm35", move: "sleep-talk" },
+  { file: "gold-silver", machine: "tm49", move: "fury-cutter" },
+  { file: "gold-silver", machine: "hm05", move: "flash" },
+  { file: "gold-silver", machine: "hm06", move: "whirlpool" },
+  { file: "gold-silver", machine: "hm07", move: "waterfall" },
+
+  // Generation III (ruby-sapphire.json's TM list shared with
+  // emerald.json and firered-leafgreen.json; HM list is not -- see
+  // FRLG-specific assertions above)
+  { file: "ruby-sapphire", machine: "tm01", move: "focus-punch" },
+  { file: "ruby-sapphire", machine: "tm03", move: "water-pulse" },
+  { file: "ruby-sapphire", machine: "tm06", move: "toxic" },
+  { file: "ruby-sapphire", machine: "tm26", move: "earthquake" },
+  { file: "ruby-sapphire", machine: "tm29", move: "psychic" },
+  { file: "ruby-sapphire", machine: "tm43", move: "secret-power" },
+  { file: "ruby-sapphire", machine: "tm50", move: "overheat" },
+  { file: "ruby-sapphire", machine: "hm02", move: "fly" },
+  { file: "ruby-sapphire", machine: "hm08", move: "dive" },
+  { file: "firered-leafgreen", machine: "hm02", move: "fly" }
+];
+
+console.log("Hard assertions:");
+let hardFail = 0;
+for (const h of HARD) {
+  const data = dataByKey.get(h.file);
+  const entry = data ? data.find((e) => e.machine === h.machine) : undefined;
+  const actual = entry?.move;
+  const ok = actual === h.move;
+  console.log(`  ${ok ? "PASS" : "FAIL"} ${h.file} ${h.machine} = ${actual} (expected ${h.move})`);
+  if (!ok) hardFail++;
+}
+failures += hardFail;
+
+console.log("\nStructural / cross-file / coverage checks:");
+console.log(report.join("\n"));
+
+console.log("\nSummary:");
+console.log(`  structural/cross-file/coverage checks: ${report.length} (${report.filter((r) => r.startsWith("FAIL")).length} failed)`);
+console.log(`  hard assertions: ${HARD.length} (${hardFail} failed)`);
+
+if (failures === 0) {
+  console.log("\nALL CHECKS PASSED");
+  process.exit(0);
+} else {
+  console.log(`\n${failures} CHECK(S) FAILED`);
+  process.exit(1);
+}
