@@ -9,7 +9,13 @@
     "lint": "eslint",
     "seed:dex": "node scripts/seed-dex.mjs",
     "seed:gen": "node scripts/seed-gen-data.mjs",
-    "verify:history": "node scripts/verify-history.mjs"
+    "verify:history": "node scripts/verify-history.mjs",
+    "seed:moves": "node scripts/seed-moves.mjs",
+    "verify:stats": "node scripts/verify-stats.mjs",
+    "verify:abilities": "node scripts/verify-abilities.mjs",
+    "verify:moves": "node scripts/verify-moves.mjs",
+    "verify:evolution": "node scripts/verify-evolution.mjs",
+    "verify:all": "node scripts/verify-history.mjs && node scripts/verify-stats.mjs && node scripts/verify-abilities.mjs && node scripts/verify-moves.mjs && node scripts/verify-evolution.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.102.8",
