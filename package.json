@@ -15,7 +15,10 @@
     "verify:abilities": "node scripts/verify-abilities.mjs",
     "verify:moves": "node scripts/verify-moves.mjs",
     "verify:evolution": "node scripts/verify-evolution.mjs",
-    "verify:all": "node scripts/verify-history.mjs && node scripts/verify-stats.mjs && node scripts/verify-abilities.mjs && node scripts/verify-moves.mjs && node scripts/verify-evolution.mjs"
+    "verify:all": "node scripts/verify-history.mjs && node scripts/verify-dex.mjs && node scripts/verify-sprites.mjs && node scripts/verify-stats.mjs && node scripts/verify-abilities.mjs && node scripts/verify-moves.mjs && node scripts/verify-evolution.mjs",
+    "seed:sprites": "node scripts/seed-sprites.mjs",
+    "verify:dex": "node scripts/verify-dex.mjs",
+    "verify:sprites": "node scripts/verify-sprites.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.102.8",

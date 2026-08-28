@@ -7,6 +7,16 @@ import {
   getDefaultGame,
   type Generation
 } from "@/lib/games";
+import type { PokedexId } from "@/lib/dex";
+
+// The regional-dex heading still keys off the existing home.region.*
+// messages (kanto/johto/hoenn), which predate the pokedex/region split.
+// Map each pokédex to the message key that already exists for it.
+const POKEDEX_REGION_KEY: Record<PokedexId, "kanto" | "johto" | "hoenn"> = {
+  kanto: "kanto",
+  "original-johto": "johto",
+  hoenn: "hoenn"
+};
 
 // Regional dex page. The Pokédex grid is live; TM/HM tables, moves and
 // the type chart land in the following milestones.
@@ -41,7 +51,7 @@ export default async function GenPage(
         {t(`home.gen.${gen}`)}
       </p>
       <h1 className="mt-2 text-3xl font-bold tracking-tight text-white">
-        {t(`home.region.${activeGame.region}`)} Pokédex
+        {t(`home.region.${POKEDEX_REGION_KEY[activeGame.pokedex]}`)} Pokédex
       </h1>
       <p className="mt-3 text-zinc-400">
         {t("dex.gameSelected")}{" "}
@@ -52,7 +62,7 @@ export default async function GenPage(
         {t("dex.comingSoon")}
       </div>
 
-      <DexGrid gen={gen} region={activeGame.region} />
+      <DexGrid gen={gen} pokedex={activeGame.pokedex} game={activeGame} />
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {sections.map((s) => (

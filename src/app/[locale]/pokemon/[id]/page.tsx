@@ -7,13 +7,12 @@ import { StatBlock } from "@/components/detail/StatBlock";
 import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
-import { DEX_DATA, type DexEntry } from "@/lib/dex";
+import { dexEntry, findSpeciesName, type PokedexId } from "@/lib/dex";
 import { getGame, getDefaultGame } from "@/lib/games";
 import { existsInGen } from "@/lib/gen-mechanics";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
-import { REGION_DEX, dexNumberForGame } from "@/lib/regions";
 import { pokemonTypesForGen } from "@/lib/history";
-import type { Region } from "@/lib/games";
+import { spriteForGame } from "@/lib/sprites";
 
 // Pokémon detail page. Handles id validation, game-context resolution and
 // the "doesn't exist in this game" fork; renders the generation-accurate
@@ -28,15 +27,22 @@ function capitalize(name: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-// Finds which regional dex (kanto/johto/hoenn) a national id belongs to,
-// and the corresponding seeded entry. Gen 1-3 regional dexes fully cover
-// national ids 1-386, so any valid id resolves to exactly one region.
-function findEntry(nationalId: number): { region: Region; entry: DexEntry } | null {
-  for (const region of Object.keys(REGION_DEX) as Region[]) {
-    if (dexNumberForGame(nationalId, region) !== null) {
-      const entry = DEX_DATA[region].find((e) => e.id === nationalId);
-      if (entry) return { region, entry };
-    }
+const POKEDEX_IDS: PokedexId[] = ["kanto", "original-johto", "hoenn"];
+
+// A species' seeded name/types from whichever pokédex happens to contain
+// it. Every national id 1-386 originates in exactly one of the three
+// seeded pokédexes, so this always finds a record for a valid id -- even
+// for a species that isn't part of the currently active game's own dex
+// (e.g. Onix isn't in the Hoenn dex, but it's still findable via the
+// Kanto/Johto dex, and its types don't depend on which dex we found it
+// in). `findSpeciesName` covers the name half of this same lookup;
+// `types` additionally needs the seeded entry itself.
+function findAnySeededEntry(nationalId: number): { name: string; types: string[] } | null {
+  const name = findSpeciesName(nationalId);
+  if (!name) return null;
+  for (const pokedex of POKEDEX_IDS) {
+    const entry = dexEntry(pokedex, nationalId);
+    if (entry) return { name, types: entry.types };
   }
   return null;
 }
@@ -54,15 +60,15 @@ async function loadPageData(props: PageProps<"/[locale]/pokemon/[id]">) {
     notFound();
   }
 
-  const found = findEntry(parsedId);
-  if (!found) {
+  const entry = findAnySeededEntry(parsedId);
+  if (!entry) {
     notFound();
   }
 
   const search = await props.searchParams;
   const game = resolveGame(search);
 
-  return { nationalId: parsedId, ...found, game };
+  return { nationalId: parsedId, entry, game };
 }
 
 export async function generateMetadata(props: PageProps<"/[locale]/pokemon/[id]">) {
@@ -98,8 +104,12 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
     );
   }
 
-  const regionalDexNumber = dexNumberForGame(nationalId, game.region);
+  // Only set when the species is actually part of the active game's own
+  // pokédex (a returning species like Onix is missing from Hoenn's, even
+  // though it exists in Gen 3 -- existsInGen above already confirmed that).
+  const gameDexNumber = dexEntry(game.pokedex, nationalId)?.entryNumber;
   const types = pokemonTypesForGen(nationalId, game.gen, entry.types);
+  const sprite = spriteForGame(nationalId, game);
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-14">
@@ -112,14 +122,14 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
 
       <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-8">
         <span className="font-mono text-sm text-zinc-500">
-          {regionalDexNumber !== null
-            ? `#${String(regionalDexNumber).padStart(3, "0")}`
+          {gameDexNumber !== undefined
+            ? `#${String(gameDexNumber).padStart(3, "0")}`
             : `${t("nationalNumber")} #${String(nationalId).padStart(3, "0")}`}
         </span>
 
-        {entry.sprite ? (
+        {sprite ? (
           <Image
-            src={entry.sprite}
+            src={sprite}
             alt={entry.name}
             width={160}
             height={160}

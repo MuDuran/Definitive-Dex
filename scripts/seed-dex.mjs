@@ -1,56 +1,145 @@
-// Seeds the regional dex JSON files (id, name, types, sprite) used by the
-// dex grid. Keeps the grid fast and filterable without 151 API calls per
-// visit; detail pages still fetch live from PokeAPI.
+// Seeds the regional Pokédex JSON files (entryNumber, id, name, types)
+// used by the dex grid. A regional Pokédex is NOT "species whose region
+// of origin is X" — it is the actual list of species catchable in that
+// game, which includes returning species from earlier generations (e.g.
+// Onix, a Gen 1 species, is Johto Pokédex #62 in Gold/Silver/Crystal).
+// So this seeds straight from PokeAPI's /pokedex/{name} endpoint, which
+// already encodes the real per-game entry list and entry numbers.
+//
+// Sprites are NOT stored here anymore — they live in their own per-game
+// dataset (see src/lib/sprites.ts, spriteForGame()).
 //
 // Run with: npm run seed:dex
-// Keep REGIONS in sync with src/lib/regions.ts.
+//
+// Sources (verified live against PokeAPI, see docs for T9):
+//   kanto (id 2):          151 entries, #1 bulbasaur -> #151 mew
+//   original-johto (id 3): 251 entries, #1 chikorita -> #251 celebi
+//   hoenn (id 4):          202 entries, #1 treecko   -> #202 deoxys
+// Do NOT use "updated-hoenn" (that's the ORAS/Gen 6 Hoenn dex).
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, existsSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const BASE = "https://pokeapi.co/api/v2";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "data", "dex");
+const CACHE = join(
+  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad",
+  "pokeapi-cache"
+);
 
-const REGIONS = {
-  kanto: { offset: 0, count: 151 },
-  johto: { offset: 151, count: 100 },
-  hoenn: { offset: 251, count: 135 }
+const POOL_SIZE = 8;
+const NATIONAL_MAX = 386;
+
+const POKEDEXES = {
+  kanto: { expectedCount: 151, outFile: "kanto.json" },
+  "original-johto": { expectedCount: 251, outFile: "original-johto.json" },
+  hoenn: { expectedCount: 202, outFile: "hoenn.json" }
 };
 
-const POOL_SIZE = 8; // small concurrency to be polite to the API
-
 mkdirSync(OUT, { recursive: true });
+mkdirSync(CACHE, { recursive: true });
 
-for (const [region, { offset, count }] of Object.entries(REGIONS)) {
-  const ids = Array.from({ length: count }, (_, i) => offset + i + 1);
+// Old johto.json used the "species whose region of origin is johto"
+// model. It's replaced by original-johto.json; remove the stale file.
+const staleJohto = join(OUT, "johto.json");
+if (existsSync(staleJohto)) {
+  unlinkSync(staleJohto);
+  console.log("Removed stale src/data/dex/johto.json (replaced by original-johto.json).");
+}
+
+function speciesIdFromUrl(url) {
+  const match = url.match(/\/pokemon-species\/(\d+)\/?$/);
+  if (!match) {
+    throw new Error(`Could not parse species id from url: ${url}`);
+  }
+  return Number(match[1]);
+}
+
+// Reuse a previously cached /pokemon/{id} response if present. Two
+// naming schemes are checked: this script's own "pokemon-{id}.json",
+// and the plain "{id}.json" scheme already populated in the shared
+// scratch cache by other seeding work.
+async function fetchPokemon(id) {
+  const ownCachePath = join(CACHE, `pokemon-${id}.json`);
+  if (existsSync(ownCachePath)) {
+    return JSON.parse(readFileSync(ownCachePath, "utf8"));
+  }
+  const sharedCachePath = join(CACHE, `${id}.json`);
+  if (existsSync(sharedCachePath)) {
+    return JSON.parse(readFileSync(sharedCachePath, "utf8"));
+  }
+  const res = await fetch(`${BASE}/pokemon/${id}`);
+  if (!res.ok) {
+    throw new Error(`pokemon/${id} -> HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  writeFileSync(ownCachePath, JSON.stringify(data));
+  return data;
+}
+
+for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES)) {
+  const res = await fetch(`${BASE}/pokedex/${pokedexName}`);
+  if (!res.ok) {
+    throw new Error(`pokedex/${pokedexName} -> HTTP ${res.status}`);
+  }
+  const dex = await res.json();
+  const rawEntries = dex.pokemon_entries;
+
+  if (rawEntries.length !== expectedCount) {
+    throw new Error(
+      `${pokedexName}: expected ${expectedCount} entries, PokeAPI returned ${rawEntries.length}`
+    );
+  }
+
+  const parsed = rawEntries.map((e) => {
+    const id = speciesIdFromUrl(e.pokemon_species.url);
+    if (id > NATIONAL_MAX) {
+      throw new Error(
+        `${pokedexName}: species "${e.pokemon_species.name}" has national id ${id} > ${NATIONAL_MAX}`
+      );
+    }
+    return {
+      entryNumber: e.entry_number,
+      id,
+      name: e.pokemon_species.name
+    };
+  });
+
   const out = [];
-
-  for (let i = 0; i < ids.length; i += POOL_SIZE) {
-    const chunk = ids.slice(i, i + POOL_SIZE);
+  for (let i = 0; i < parsed.length; i += POOL_SIZE) {
+    const chunk = parsed.slice(i, i + POOL_SIZE);
     const results = await Promise.all(
-      chunk.map(async (id) => {
-        const res = await fetch(`${BASE}/pokemon/${id}`);
-        if (!res.ok) {
-          throw new Error(`pokemon/${id} -> HTTP ${res.status}`);
-        }
-        const p = await res.json();
+      chunk.map(async (entry) => {
+        const p = await fetchPokemon(entry.id);
         return {
-          id: p.id,
-          name: p.name,
-          types: p.types.map((t) => t.type.name),
-          sprite: p.sprites.front_default
+          entryNumber: entry.entryNumber,
+          id: entry.id,
+          name: entry.name,
+          types: p.types.map((t) => t.type.name)
         };
       })
     );
     out.push(...results);
-    process.stdout.write(`  ${region}: ${Math.min(i + POOL_SIZE, count)}/${count}\r`);
+    process.stdout.write(
+      `  ${pokedexName}: ${Math.min(i + POOL_SIZE, parsed.length)}/${parsed.length}\r`
+    );
   }
 
-  out.sort((a, b) => a.id - b.id);
-  writeFileSync(join(OUT, `${region}.json`), JSON.stringify(out));
-  console.log(`${region}: ${out.length} entries -> src/data/dex/${region}.json`);
+  out.sort((a, b) => a.entryNumber - b.entryNumber);
+
+  // Sanity: entryNumber must be contiguous 1..N with no gaps/dupes.
+  for (let i = 0; i < out.length; i++) {
+    if (out[i].entryNumber !== i + 1) {
+      throw new Error(
+        `${pokedexName}: entryNumber gap/dupe at index ${i} (got ${out[i].entryNumber}, expected ${i + 1})`
+      );
+    }
+  }
+
+  writeFileSync(join(OUT, outFile), JSON.stringify(out));
+  console.log(`${pokedexName}: ${out.length} entries -> src/data/dex/${outFile}`);
 }
 
 console.log("Seed complete.");

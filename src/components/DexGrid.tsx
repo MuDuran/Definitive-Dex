@@ -3,10 +3,9 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PokemonCard } from "./PokemonCard";
-import { DEX_DATA, type DexEntry } from "@/lib/dex";
+import { DEX_DATA, type DexEntry, type PokedexId } from "@/lib/dex";
 import { pokemonTypesForGen } from "@/lib/history";
-import { regionalNumber } from "@/lib/regions";
-import type { Region } from "@/lib/games";
+import type { Game } from "@/lib/games";
 
 const PAGE_SIZE = 24;
 
@@ -16,9 +15,20 @@ const fieldCls =
 // Full regional dex: search (name or number), type filter and pagination
 // over the locally seeded data (instant, no API calls). Types are resolved
 // for the selected game's generation (Gen 1-3 differences, see lib/history).
-export function DexGrid({ gen, region }: { gen: number; region: Region }) {
+// `game` is forwarded to each card so it can resolve the game-accurate
+// sprite (lib/sprites.ts); `gen`/`pokedex` mirror game.gen/game.pokedex
+// and drive the filtering logic below.
+export function DexGrid({
+  gen,
+  pokedex,
+  game
+}: {
+  gen: number;
+  pokedex: PokedexId;
+  game: Game;
+}) {
   const t = useTranslations();
-  const entries: DexEntry[] = DEX_DATA[region];
+  const entries: DexEntry[] = DEX_DATA[pokedex];
 
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
@@ -37,14 +47,15 @@ export function DexGrid({ gen, region }: { gen: number; region: Region }) {
     return entries.filter((e) => {
       if (type !== "all" && !pokemonTypesForGen(e.id, gen, e.types).includes(type)) return false;
       if (!q) return true;
-      // A purely numeric query matches the regional (or national) number.
+      // A purely numeric query matches this dex's entry number or the
+      // national id.
       const num = Number(q);
       if (Number.isInteger(num) && num > 0) {
-        return regionalNumber(e.id, region) === num || e.id === num;
+        return e.entryNumber === num || e.id === num;
       }
       return e.name.replace(/-/g, " ").includes(q);
     });
-  }, [entries, query, type, region, gen]);
+  }, [entries, query, type, gen]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, pages);
@@ -125,7 +136,7 @@ export function DexGrid({ gen, region }: { gen: number; region: Region }) {
             <PokemonCard
               key={e.id}
               entry={e}
-              region={region}
+              game={game}
               types={pokemonTypesForGen(e.id, gen, e.types)}
             />
           ))}
