@@ -20,8 +20,9 @@
 
   /* Surfaces, from the page up to the sprite screen. */
   --color-canvas: #f2f4f7;
-  --color-surface: #ffffff;
-  --color-sunken: #eef1f5;
+  --color-surface: rgb(255 255 255 / 0.74);
+  --color-sunken: rgb(237 241 246 / 0.88);
+  --color-surface-solid: #ffffff;
   --color-bezel: #0b0c0e;
 
   /* Structure. */
@@ -60,10 +61,67 @@
   --font-mono: var(--font-geist-mono);
 }
 
-body {
+html {
   background: var(--color-canvas);
+}
+
+body {
+  background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Wallpaper (artwork by 温負 - see the footer credit and README).
+ * Two fixed layers behind everything: the blurred art, then a canvas scrim
+ * that buys back the contrast the light UI needs. The art is only ever seen
+ * out of focus, so the asset ships downscaled; the negative inset bleeds it
+ * past the viewport so the blur has no soft edges. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -5vmax;
+  z-index: -2;
+  background-image: url("/background-wallpaper.jpg");
+  background-image: image-set(
+    url("/background-wallpaper.webp") type("image/webp"),
+    url("/background-wallpaper.jpg") type("image/jpeg")
+  );
+  background-size: cover;
+  background-position: center;
+  filter: blur(24px) saturate(0.8);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgb(242 244 247 / 0.82) 0%,
+    rgb(242 244 247 / 0.88) 45%,
+    rgb(242 244 247 / 0.93) 100%
+  );
+}
+
+/* Frosted glass. --color-surface/--color-sunken are translucent above, so
+ * every panel already lets the wallpaper through; these rules add the blur
+ * that keeps text legible over the busy art. Augments the Tailwind utilities
+ * rather than duplicating them, so no component markup changes. */
+.bg-surface {
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.bg-sunken,
+.screen {
+  backdrop-filter: blur(10px) saturate(1.05);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --color-surface: #ffffff;
+    --color-sunken: #eef1f5;
+  }
 }
 
 /* Type pill. The hue arrives as --t (set inline by TypeBadge) and is mixed
@@ -86,7 +144,7 @@ body {
 
 /* The device screen: pale plate that retro sprites sit on. */
 .screen {
-  background: var(--color-sunken);
+  background: rgb(237 241 246 / 0.9);
   box-shadow: inset 0 1px 3px rgb(23 25 28 / 0.08);
 }
 

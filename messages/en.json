@@ -9,7 +9,8 @@
     "error": "Could not load Pokémon data. Check your connection and try again.",
     "retry": "Try again",
     "notFound": "This page wandered off. Head back home.",
-    "footer": "Pokémon data by PokeAPI (pokeapi.co). Not affiliated with Nintendo or Game Freak."
+    "footer": "Pokémon data by PokeAPI (pokeapi.co). Not affiliated with Nintendo or Game Freak.",
+    "artworkCredit": "Background artwork by {artist}"
   },
   "home": {
     "title": "Choose your generation",

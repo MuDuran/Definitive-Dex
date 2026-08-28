@@ -58,10 +58,21 @@ export default async function LocaleLayout(
           <Providers>
             <Header />
             <main className="flex-1">{props.children}</main>
-            <footer className="border-t border-line py-6">
-              <p className="mx-auto w-full max-w-6xl px-4 text-xs text-ink-faint">
-                {t("footer")}
-              </p>
+            <footer className="border-t border-line bg-surface py-6">
+              <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 text-xs text-ink-faint">
+                <p>{t("footer")}</p>
+                <p>
+                  {t("artworkCredit", { artist: "温負" })}{" "}
+                  <a
+                    href="https://alphacoders.com/author/view/62057"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-accent underline-offset-2 hover:text-accent-deep hover:underline"
+                  >
+                    Alpha Coders
+                  </a>
+                </p>
+              </div>
             </footer>
           </Providers>
         </NextIntlClientProvider>

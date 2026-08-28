@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local debug logs
 Error_logs.txt
+
+# source wallpaper (10MB original; optimized copies live in public/)
+/background-wallpaper.jpg

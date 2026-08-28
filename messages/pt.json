@@ -9,7 +9,8 @@
     "error": "Não foi possível carregar os dados dos Pokémon. Verifique a conexão e tente novamente.",
     "retry": "Tentar novamente",
     "notFound": "Esta página saiu andando. Volte para o início.",
-    "footer": "Dados de Pokémon da PokeAPI (pokeapi.co). Sem afiliação com a Nintendo ou a Game Freak."
+    "footer": "Dados de Pokémon da PokeAPI (pokeapi.co). Sem afiliação com a Nintendo ou a Game Freak.",
+    "artworkCredit": "Arte de fundo por {artist}"
   },
   "home": {
     "title": "Escolha sua geração",
