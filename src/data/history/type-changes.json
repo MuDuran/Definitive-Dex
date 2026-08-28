@@ -1,0 +1,34 @@
+{
+  "comment": "Curated historical type corrections for Generations I-III. Every entry was cross-validated against two independent sources (see docs/DATA-SOURCES.md). Resolver rule: types at generation g = (g < changedInGen) ? typesBefore : current API types. PokeAPI's past_types field is unreliable (empty/garbage) and must not be used.",
+  "pokemon": [
+    { "id": 35, "name": "clefairy", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 36, "name": "clefable", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 39, "name": "jigglypuff", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 40, "name": "wigglytuff", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 81, "name": "magnemite", "changedInGen": 2, "typesBefore": ["electric"] },
+    { "id": 82, "name": "magneton", "changedInGen": 2, "typesBefore": ["electric"] },
+    { "id": 122, "name": "mr-mime", "changedInGen": 6, "typesBefore": ["psychic"] },
+    { "id": 173, "name": "cleffa", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 174, "name": "igglybuff", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 175, "name": "togepi", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 176, "name": "togetic", "changedInGen": 6, "typesBefore": ["normal", "flying"] },
+    { "id": 183, "name": "marill", "changedInGen": 6, "typesBefore": ["water"] },
+    { "id": 184, "name": "azumarill", "changedInGen": 6, "typesBefore": ["water"] },
+    { "id": 209, "name": "snubbull", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 210, "name": "granbull", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 280, "name": "ralts", "changedInGen": 6, "typesBefore": ["psychic"] },
+    { "id": 281, "name": "kirlia", "changedInGen": 6, "typesBefore": ["psychic"] },
+    { "id": 282, "name": "gardevoir", "changedInGen": 6, "typesBefore": ["psychic"] },
+    { "id": 298, "name": "azurill", "changedInGen": 6, "typesBefore": ["normal"] },
+    { "id": 303, "name": "mawile", "changedInGen": 6, "typesBefore": ["steel"] }
+  ],
+  "moves": [
+    { "name": "bite", "changedInGen": 2, "typeBefore": "normal" },
+    { "name": "gust", "changedInGen": 2, "typeBefore": "normal" },
+    { "name": "karate-chop", "changedInGen": 2, "typeBefore": "normal" },
+    { "name": "sand-attack", "changedInGen": 2, "typeBefore": "normal" },
+    { "name": "charm", "changedInGen": 6, "typeBefore": "normal" },
+    { "name": "moonlight", "changedInGen": 6, "typeBefore": "normal" },
+    { "name": "sweet-kiss", "changedInGen": 6, "typeBefore": "normal" }
+  ]
+}
