@@ -2,6 +2,41 @@
 
 How every piece of per-game data in this project is sourced and validated.
 
+## Verification policy
+
+Standing source hierarchy for this project, in order of authority:
+
+1. **PokeAPI** (`https://pokeapi.co/api/v2/...`) — bulk/live source for
+   dex lists, species info, moves, and current (latest-generation) stats
+   and types. Fast and complete, but current-only for several fields
+   (see "Why curated corrections exist" below) — not authoritative for
+   per-generation history.
+2. **Pokémon Showdown gen mods** (pinned SHA, see the base-stats row
+   below) — historical, per-generation source used to seed base stats
+   and Gen III abilities. Its dex-data files are per-generation
+   snapshots, but its battle engine (not its data files) gates some
+   fields like ability availability, which produces gaps documented
+   below.
+3. **pokemondb.net/pokedex/all** (`https://pokemondb.net/pokedex/all`)
+   — a third, independent source, used as a **current-stats and
+   current-types cross-check** alongside PokeAPI (see `scripts/lib/pokemondb.mjs`
+   and `scripts/verify-stats.mjs`). Like PokeAPI, it only reflects
+   current (latest-generation) values, not per-generation history — it
+   corroborates PokeAPI's current data, it does not adjudicate
+   historical disputes.
+4. **Bulbapedia** (`https://bulbapedia.bulbagarden.net/wiki/Browse:Pok%C3%A9dex`
+   and the per-Pokémon / per-move pages it links) — the **primary
+   tiebreaker**. It is the only source with explicit per-generation
+   history (infobox tooltips, "Prior to Generation…" species-page
+   statements, dedicated "stat changes" / "modified moves" list
+   pages). Whenever Showdown, PokeAPI, and/or pokemondb disagree on a
+   per-generation fact, Bulbapedia decides — see "Adjudication rule"
+   below.
+
+**Rule:** every curated dataset in this project must have a
+corresponding `npm run verify:*` gate, and that gate (or this doc) must
+cite which of the sources above were cross-checked against it.
+
 ## Sources
 
 | Data | Source | Validation |
@@ -14,7 +49,8 @@ How every piece of per-game data in this project is sourced and validated.
 | Gen 1 type effectiveness chart | PokeAPI `/gen-1/type-chart` (live) | — |
 | Gen 2/3 type charts | Curated (identical 17×17 chart) — *pending, Milestone 6* | Will be cross-checked against Bulbapedia type pages |
 | TM/HM numbers per game | Curated `src/data/tms/*.json` — *pending, Milestone 5* | Will cite Bulbapedia TM/HM list pages per generation |
-| **Base stats per generation (I–III)** | Curated: `src/data/gen/gen1.json`, `gen2.json`, `gen3.json`, seeded from Pokémon Showdown gen mods pinned to SHA `bb179fbf8449e3c31632bd56f671ffb4404fa6e7` | `npm run verify:stats` cross-checks all 386 gen-3 entries against PokeAPI `/pokemon/{id}` current stats: 345/386 agree exactly (two independent sources); the 41 that differ are asserted against a hardcoded, Bulbapedia-verified whitelist (Gen VI/VII stat changes); plus a hardcoded per-stat expectation table and gen1/gen2/gen3 hp/atk/def cross-consistency spot-checks |
+| **Base stats per generation (I–III)** | Curated: `src/data/gen/gen1.json`, `gen2.json`, `gen3.json`, seeded from Pokémon Showdown gen mods pinned to SHA `bb179fbf8449e3c31632bd56f671ffb4404fa6e7` | `npm run verify:stats` cross-checks all 386 gen-3 entries against PokeAPI `/pokemon/{id}` current stats: 345/386 agree exactly (two independent sources); the 41 that differ are asserted against a hardcoded, Bulbapedia-verified whitelist (Gen VI/VII stat changes); plus a hardcoded per-stat expectation table and gen1/gen2/gen3 hp/atk/def cross-consistency spot-checks. **Third-source pass** (`scripts/lib/pokemondb.mjs`, base-form stats from `pokemondb.net/pokedex/all`): the same 345 species are asserted to also match pokemondb's current stats (345/345 genuine three-source agreement); the 41 whitelisted species are asserted to have pokemondb match PokeAPI's *current* value (confirming pokemondb reflects modern stats and the seeded historical value is a deliberate difference, not a typo) — 41/41 confirmed |
+| **Current types, all 386 base forms (I–III scope)** | PokeAPI `/pokemon/{id}` (cached) vs. pokemondb.net/pokedex/all base-form type cells | `npm run verify:stats` cross-checks PokeAPI's cached current types against pokemondb's parsed types for every base form (alternate formes like Deoxys resolved to their base row via `pickBaseForm()`): 386/386 agree, 0 disagreements. Reads PokeAPI data from the pre-populated `pokeapi-cache` rather than `src/data/dex/*.json` to stay decoupled from that dataset's in-flight per-game rework |
 | **Gen-3 abilities (non-hidden)** | Curated: `src/data/gen/gen3.json` `abilities[]`, seeded from the same pinned Showdown SHA, then **filtered by ability debut generation** (PokeAPI `/ability/{name}` → `generation.name`; any ability slot that debuted after Gen III is dropped) | `npm run verify:abilities` cross-checks all 386 entries against PokeAPI `/pokemon/{id}` (current abilities, or `past_abilities` when a documented change applies at gen ≥ 3); a hard check independently re-asserts, from the same cached `/ability/{name}` lookups, that no seeded ability debuted after Gen III; named cases Clefairy (#35) and Clefable (#36) exactly `["cute-charm"]`, Gengar (#94) exactly `["levitate"]`, Blaziken (#257) exactly `["blaze"]`, Pelipper (#279) exactly `["keen-eye"]`; 99 species where PokeAPI's `past_abilities` has a documented gap (see below) are reported as WARN, not FAIL |
 
 ## Why curated corrections exist
@@ -130,6 +166,8 @@ Notable non-changes (verified, to prevent future "fixes"):
 
 ## Adjudication rule
 
+See "Verification policy" above for the full source hierarchy
+(PokeAPI + Showdown + pokemondb, with Bulbapedia as tiebreaker).
 When Showdown (our seed source) and PokeAPI disagree on a per-generation
 fact, **Bulbapedia decides** — it's the only source with explicit
 per-generation history. Concretely: run the relevant `verify:*` script,

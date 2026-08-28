@@ -16,6 +16,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(__dirname, "..", "src", "data", "gen");
@@ -192,6 +193,99 @@ for (const e of EXPECTATIONS) {
   const line = `expect #${String(e.id).padStart(3, "0")} ${e.name.padEnd(10)} ${e.stat}: seeded=${seededVal} (want ${e.seeded}) current=${currentVal} (want ${e.current})`;
   if (ok) { pass(line); } else { fail(line); }
 }
+
+// -- Check 3rd-source: pokemondb.net/pokedex/all cross-check ------------
+// Third independent source (policy: docs/DATA-SOURCES.md "Verification
+// policy"). We only need pokemondb's base-form stats and types for ids
+// 1-386.
+const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: 386 });
+
+let threeSourceAgreementCount = 0;
+for (const p of gen3) {
+  if (actualDiffIds.has(p.id)) continue; // handled in the whitelisted-diff pass below
+  const rows = pokemondbById.get(p.id);
+  if (!rows) {
+    fail(`pokemondb-3src #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+    continue;
+  }
+  const pdb = pickBaseForm(rows);
+  const api = apiById.get(p.id);
+  const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+  const changed = [];
+  for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+    if (p.stats[seedKey] !== pdb.stats[seedKey]) {
+      changed.push(`${seedKey}: seeded=${p.stats[seedKey]} pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+    }
+  }
+  if (changed.length === 0) {
+    threeSourceAgreementCount++;
+  } else {
+    fail(
+      `pokemondb-3src #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} disagrees with pokemondb (seeded/pokeapi agree with each other): ${changed.join(", ")}`
+    );
+  }
+}
+pass(
+  `three-source agreement: ${threeSourceAgreementCount}/${gen3.length - actualDiffIds.size} non-whitelisted species have seeded gen3 == PokeAPI current == pokemondb base-form stats`
+);
+
+// For the 41 whitelisted species (seeded gen3 deliberately differs from
+// PokeAPI current due to a documented later-gen buff), pokemondb should
+// agree with PokeAPI's CURRENT stats -- confirming pokemondb reflects
+// modern values, and that our seeded historical value is a deliberate
+// difference, not a typo.
+for (const d of actualDiffs) {
+  if (!EXPECTED_DIFF.has(d.id)) continue; // already reported as a hard FAIL above
+  const p = gen3.find((x) => x.id === d.id);
+  const api = apiById.get(d.id);
+  const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+  const rows = pokemondbById.get(d.id);
+  if (!rows) {
+    fail(`pokemondb-whitelist #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+    continue;
+  }
+  const pdb = pickBaseForm(rows);
+  const mismatches = [];
+  for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+    if (apiStats[apiKey] !== pdb.stats[seedKey]) {
+      mismatches.push(`${seedKey}: pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+    }
+  }
+  const summary = Object.keys(STAT_API_KEY)
+    .map((k) => `${k} seeded=${p.stats[k]}/pokeapi=${apiStats[STAT_API_KEY[k]]}/pokemondb=${pdb.stats[k]}`)
+    .join(" ");
+  if (mismatches.length === 0) {
+    report.push(`NOTE/PASS whitelist-3src #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} ${summary}`);
+  } else {
+    fail(`whitelist-3src #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} pokemondb doesn't match PokeAPI current: ${mismatches.join(", ")}`);
+  }
+}
+
+// -- Check 3rd-source: types (all 386 base forms) ------------------------
+// Another agent is actively rewriting src/data/dex/*.json, so to stay
+// decoupled we read current types from the cached PokeAPI responses
+// (already fetched into apiById above) rather than that in-flux data.
+let typeAgreementCount = 0;
+for (const p of gen3) {
+  const api = apiById.get(p.id);
+  const apiTypes = (api.types ?? []).map((t) => t.type.name).sort();
+  const rows = pokemondbById.get(p.id);
+  if (!rows) {
+    fail(`pokemondb-types #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+    continue;
+  }
+  const pdb = pickBaseForm(rows);
+  const pdbTypes = [...pdb.types].sort();
+  const ok = JSON.stringify(apiTypes) === JSON.stringify(pdbTypes);
+  if (ok) {
+    typeAgreementCount++;
+  } else {
+    fail(
+      `pokemondb-types #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} pokeapi=${apiTypes.join("/")} pokemondb=${pdbTypes.join("/")}`
+    );
+  }
+}
+pass(`type agreement: ${typeAgreementCount}/${gen3.length} base forms have PokeAPI current types == pokemondb types`);
 
 // -- Check 3: gen1 shape check ------------------------------------------
 const GEN1_KEYS = ["hp", "atk", "def", "spe", "spc"];
