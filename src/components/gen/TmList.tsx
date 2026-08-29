@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { TypeBadge } from "@/components/TypeBadge";
-import { tmsForGame } from "@/lib/tms";
+import { tmsForGame, type TmEntry } from "@/lib/tms";
 import { moveForGen } from "@/lib/moves";
 import type { Game } from "@/lib/games";
 
@@ -10,11 +10,19 @@ function prettify(name: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+// Group order: TM, then TR (no seeded data has "tr" yet -- Gen I-III
+// predates it -- but the widened TmEntry.kind type must render sanely
+// once a later gen's data introduces it), then HM.
+const KIND_ORDER: Record<TmEntry["kind"], number> = { tm: 0, tr: 1, hm: 2 };
+
 export async function TmList({ game }: { game: Game }) {
   const t = await getTranslations("tms");
   const tGames = await getTranslations("games");
 
-  const entries = tmsForGame(game.id);
+  const entries = tmsForGame(game.id)
+    .map((entry, index) => ({ entry, index }))
+    .sort((a, b) => KIND_ORDER[a.entry.kind] - KIND_ORDER[b.entry.kind] || a.index - b.index)
+    .map(({ entry }) => entry);
 
   return (
     <section id="tms" className="mt-8 scroll-mt-32 rounded-2xl border border-line bg-surface p-5 shadow-sm md:scroll-mt-20">

@@ -35,26 +35,52 @@ export interface Game {
   /** Region whose Pokédex this game uses (kanto / johto / hoenn). */
   region: Region;
   /**
-   * PokeAPI pokédex this game's actual entry list/numbers come from
+   * PokeAPI pokédex(es) this game's actual entry list/numbers come from
    * (src/lib/dex.ts). Distinct from `region`: a regional Pokédex
    * includes returning species from earlier generations (e.g. Onix is
    * in the Johto dex), so this is NOT always "region's own species".
+   * Every game today has exactly one; `pokedexes[0]` is the primary/
+   * only dex used for single-dex UI (DexGrid, dex-number lookups, etc).
+   * A later generation may have games with more than one regional dex.
    */
-  pokedex: PokedexId;
+  pokedexes: PokedexId[];
   /** PokeAPI version-group id — source of this game's per-move data. */
   versionGroupId: number;
   /** PokeAPI version-group name — used to filter a Pokémon's learnset. */
   versionGroupName: string;
   /** PokeAPI version names whose flavor text this game shows. */
   flavorVersions: string[];
+  /** Which mechanics this game's UI should surface (TMs, HMs, TRs, abilities, held items). */
+  capabilities: GameCapabilities;
 }
+
+export interface GameCapabilities {
+  hasAbilities: boolean;
+  hasTms: boolean;
+  hasHeldItems: boolean;
+  hasHms: boolean;
+  hasTrs: boolean;
+}
+
+// Every Gen I-III game shares this capability set today. Capabilities
+// become the sole gating mechanism for abilities (in place of the
+// `gen >= 3` check in gameHasAbilities below) starting in a later
+// milestone, once per-game differences actually exist.
+const DEFAULT_CAPS: GameCapabilities = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: true,
+  hasTrs: false
+};
 
 export const GAMES: Game[] = [
   {
     id: "red",
     gen: 1,
     region: "kanto",
-    pokedex: "kanto",
+    pokedexes: ["kanto"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 1,
     versionGroupName: "red-blue",
     flavorVersions: ["red"]
@@ -63,7 +89,8 @@ export const GAMES: Game[] = [
     id: "blue",
     gen: 1,
     region: "kanto",
-    pokedex: "kanto",
+    pokedexes: ["kanto"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 1,
     versionGroupName: "red-blue",
     flavorVersions: ["blue"]
@@ -72,7 +99,8 @@ export const GAMES: Game[] = [
     id: "yellow",
     gen: 1,
     region: "kanto",
-    pokedex: "kanto",
+    pokedexes: ["kanto"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 2,
     versionGroupName: "yellow",
     flavorVersions: ["yellow"]
@@ -81,7 +109,8 @@ export const GAMES: Game[] = [
     id: "gold",
     gen: 2,
     region: "johto",
-    pokedex: "original-johto",
+    pokedexes: ["original-johto"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 3,
     versionGroupName: "gold-silver",
     flavorVersions: ["gold"]
@@ -90,7 +119,8 @@ export const GAMES: Game[] = [
     id: "silver",
     gen: 2,
     region: "johto",
-    pokedex: "original-johto",
+    pokedexes: ["original-johto"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 3,
     versionGroupName: "gold-silver",
     flavorVersions: ["silver"]
@@ -99,7 +129,8 @@ export const GAMES: Game[] = [
     id: "crystal",
     gen: 2,
     region: "johto",
-    pokedex: "original-johto",
+    pokedexes: ["original-johto"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 4,
     versionGroupName: "crystal",
     flavorVersions: ["crystal"]
@@ -108,7 +139,8 @@ export const GAMES: Game[] = [
     id: "ruby-sapphire",
     gen: 3,
     region: "hoenn",
-    pokedex: "hoenn",
+    pokedexes: ["hoenn"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 5,
     versionGroupName: "ruby-sapphire",
     flavorVersions: ["ruby", "sapphire"]
@@ -117,7 +149,8 @@ export const GAMES: Game[] = [
     id: "emerald",
     gen: 3,
     region: "hoenn",
-    pokedex: "hoenn",
+    pokedexes: ["hoenn"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 6,
     versionGroupName: "emerald",
     flavorVersions: ["emerald"]
@@ -126,7 +159,8 @@ export const GAMES: Game[] = [
     id: "firered",
     gen: 3,
     region: "kanto",
-    pokedex: "kanto",
+    pokedexes: ["kanto"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 21,
     versionGroupName: "firered-leafgreen",
     flavorVersions: ["firered"]
@@ -135,7 +169,8 @@ export const GAMES: Game[] = [
     id: "leafgreen",
     gen: 3,
     region: "kanto",
-    pokedex: "kanto",
+    pokedexes: ["kanto"],
+    capabilities: DEFAULT_CAPS,
     versionGroupId: 21,
     versionGroupName: "firered-leafgreen",
     flavorVersions: ["leafgreen"]
@@ -152,4 +187,12 @@ export function getGame(id: string | null | undefined): Game | undefined {
 
 export function getDefaultGame(gen: Generation): Game {
   return getGamesByGen(gen)[0];
+}
+
+// Whether a game's UI should show abilities. Abilities didn't exist
+// before Generation 3, so the `gen >= 3` check stays authoritative
+// alongside capabilities.hasAbilities for now; capabilities becomes the
+// sole mechanism once per-game differences actually exist.
+export function gameHasAbilities(game: Game): boolean {
+  return game.capabilities.hasAbilities && game.gen >= 3;
 }

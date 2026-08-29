@@ -70,7 +70,7 @@ export default async function GenPage(
           {t(`home.gen.${gen}`)}
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
-          {t(`home.region.${POKEDEX_REGION_KEY[activeGame.pokedex]}`)} Pokédex
+          {t(`home.region.${POKEDEX_REGION_KEY[activeGame.pokedexes[0]]}`)} Pokédex
         </h1>
         <p className="mt-3 text-ink-muted">
           {t("dex.gameSelected")}{" "}
@@ -78,7 +78,7 @@ export default async function GenPage(
         </p>
       </div>
 
-      <DexGrid gen={gen} pokedex={activeGame.pokedex} game={activeGame} />
+      <DexGrid gen={gen} pokedex={activeGame.pokedexes[0]} game={activeGame} />
 
       <TmList game={activeGame} />
 

@@ -402,7 +402,9 @@ async function main() {
       id,
       name: idToApiName.get(id),
       stats: { hp: bs.hp, atk: bs.atk, def: bs.def, spa: bs.spa, spd: bs.spd, spe: bs.spe },
-      abilities
+      // Gen III predates hidden abilities, so isHidden is always false
+      // here -- the shape exists for later gens' data (see gen-data.ts).
+      abilities: abilities.map((name) => ({ name, isHidden: false }))
     });
   }
 

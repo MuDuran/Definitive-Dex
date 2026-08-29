@@ -28,7 +28,7 @@ import type { GameId } from "@/lib/games";
 export interface TmEntry {
   machine: string;
   number: number;
-  kind: "tm" | "hm";
+  kind: "tm" | "hm" | "tr";
   move: string;
 }
 

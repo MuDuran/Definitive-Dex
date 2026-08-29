@@ -8,7 +8,7 @@ import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
 import { dexEntry, findSpeciesName, type PokedexId } from "@/lib/dex";
-import { getGame, getDefaultGame } from "@/lib/games";
+import { getGame, getDefaultGame, gameHasAbilities } from "@/lib/games";
 import { existsInGen } from "@/lib/gen-mechanics";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
@@ -109,7 +109,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   // Only set when the species is actually part of the active game's own
   // pokédex (a returning species like Onix is missing from Hoenn's, even
   // though it exists in Gen 3 -- existsInGen above already confirmed that).
-  const gameDexNumber = dexEntry(game.pokedex, nationalId)?.entryNumber;
+  const gameDexNumber = dexEntry(game.pokedexes[0], nationalId)?.entryNumber;
   const types = pokemonTypesForGen(nationalId, game.gen, entry.types);
   const sprite = spriteForGame(nationalId, game);
 
@@ -163,6 +163,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
       })()}
 
       {(() => {
+        if (!gameHasAbilities(game)) return null;
         const abilities = abilitiesForGen(nationalId, game.gen);
         return abilities ? <AbilityList abilities={abilities} /> : null;
       })()}

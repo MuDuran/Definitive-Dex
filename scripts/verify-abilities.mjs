@@ -37,7 +37,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const gen3 = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen3.json"), "utf8"));
+const gen3Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen3.json"), "utf8"));
+// gen3.json's abilities field is now { name, isHidden }[] (see
+// src/lib/gen-data.ts). This script's checks only ever compare
+// non-hidden ability *names* against PokeAPI, so flatten each entry's
+// abilities to plain name strings here -- every downstream comparison
+// and asserted value is unchanged, only this parsing step is new. (No
+// seeded gen3 ability is currently hidden, so no filtering is needed;
+// isHidden is intentionally ignored, not asserted on.)
+const gen3 = gen3Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
 
 const CACHE_DIR =
   "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";

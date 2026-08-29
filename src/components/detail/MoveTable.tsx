@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { TypeBadge } from "@/components/TypeBadge";
 import { usePokemon } from "@/lib/pokeapi/hooks";
 import { moveForGen, type GenMove } from "@/lib/moves";
-import { machineForMove } from "@/lib/tms";
+import { machineForMove, type TmEntry } from "@/lib/tms";
 import type { Game, Generation } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
 
@@ -15,6 +15,9 @@ function prettify(name: string): string {
 }
 
 const LEARN_METHOD_ORDER = ["level-up", "machine", "tutor", "egg"] as const;
+
+// Same TM/TR/HM group order as TmList: TM, then TR, then HM.
+const MACHINE_KIND_ORDER: Record<TmEntry["kind"], number> = { tm: 0, tr: 1, hm: 2 };
 
 interface MoveEntry {
   name: string;
@@ -109,7 +112,7 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
                 const machineB = machineForMove(b.name, game.id);
                 if (machineA && machineB) {
                   if (machineA.kind !== machineB.kind) {
-                    return machineA.kind === "tm" ? -1 : 1;
+                    return MACHINE_KIND_ORDER[machineA.kind] - MACHINE_KIND_ORDER[machineB.kind];
                   }
                   return machineA.number - machineB.number;
                 }

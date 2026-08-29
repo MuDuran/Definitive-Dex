@@ -16,7 +16,7 @@ const fieldCls =
 // over the locally seeded data (instant, no API calls). Types are resolved
 // for the selected game's generation (Gen 1-3 differences, see lib/history).
 // `game` is forwarded to each card so it can resolve the game-accurate
-// sprite (lib/sprites.ts); `gen`/`pokedex` mirror game.gen/game.pokedex
+// sprite (lib/sprites.ts); `gen`/`pokedex` mirror game.gen/game.pokedexes[0]
 // and drive the filtering logic below.
 export function DexGrid({
   gen,

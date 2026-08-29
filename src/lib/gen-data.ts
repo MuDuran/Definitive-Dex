@@ -41,16 +41,29 @@ interface Gen2Entry {
   stats: ModernStats;
 }
 
+export interface GenAbility {
+  name: string;
+  isHidden: boolean;
+}
+
 interface Gen3Entry {
   id: number;
   name: string;
   stats: ModernStats;
-  abilities: string[];
+  abilities: GenAbility[];
 }
 
 const gen1ById = new Map<number, Gen1Entry>((gen1 as Gen1Entry[]).map((p) => [p.id, p]));
 const gen2ById = new Map<number, Gen2Entry>((gen2 as Gen2Entry[]).map((p) => [p.id, p]));
 const gen3ById = new Map<number, Gen3Entry>((gen3 as Gen3Entry[]).map((p) => [p.id, p]));
+
+// Per-generation ability data files, keyed by generation number. Only
+// gen3 exists today (abilities didn't exist before Gen III); adding a
+// gen4.json later is purely a data+import change here, not a logic
+// change to abilitiesForGen below.
+const ABILITIES_BY_ID_PER_GEN = new Map<number, Map<number, GenAbility[]>>([
+  [3, new Map((gen3 as Gen3Entry[]).map((p) => [p.id, p.abilities]))]
+]);
 
 export function statsForGen(nationalId: number, gen: 1): Gen1Stats | null;
 export function statsForGen(nationalId: number, gen: 2 | 3): ModernStats | null;
@@ -61,9 +74,11 @@ export function statsForGen(nationalId: number, gen: number): Gen1Stats | Modern
   return null;
 }
 
-// Abilities didn't exist before Generation 3.
-export function abilitiesForGen(nationalId: number, gen: number): string[] | null {
+// Abilities didn't exist before Generation 3. Table-driven by
+// ABILITIES_BY_ID_PER_GEN so a future gen's data file is a registry
+// addition, not a new branch here; a gen with no registered data file
+// (e.g. gen >= 4 today) resolves to null gracefully.
+export function abilitiesForGen(nationalId: number, gen: number): GenAbility[] | null {
   if (gen < 3) return null;
-  if (gen === 3) return gen3ById.get(nationalId)?.abilities ?? null;
-  return null;
+  return ABILITIES_BY_ID_PER_GEN.get(gen)?.get(nationalId) ?? null;
 }
