@@ -1,7 +1,8 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-08-29. Branch `master`, 34 commits, working tree clean,
-`npm run verify:all` green (9 gates).
+Status as of 2026-08-29. Branch `master`, 36 commits, working tree clean,
+`npm run verify:all` green (9 gates). **Deployed and live:**
+<https://definitive-dex.vercel.app>.
 
 ## What this project is
 
@@ -94,22 +95,20 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
 
 ## Remaining work
 
-Milestone 7 (header nav, localized evolution item names) shipped in commit
-`eccb48b`. What's left:
+All milestones are complete. The site is live at
+<https://definitive-dex.vercel.app> and auto-deploys on every push to
+`main`. Nothing is blocking; the only standing caveats are:
 
-- **Deploy — the only outstanding task.** Vercel is the natural target;
-  nothing else blocks it.
-
-Two items were weighed and consciously skipped, not forgotten:
 - **SSR prefetch (`HydrationBoundary`) for the detail page** — skipped; the
   client fetch with a 24h `staleTime` stays. Revisit only if detail-page SEO
-  matters once the app is publicly deployed.
+  ever matters.
 - **A better `firered-leafgreen` sprite source** — skipped; the
   same-generation fallback stays (upstream data for that pairing is sparse).
-
-Known pre-existing nit, small and tracked, not a blocker: at a 375px
-viewport the header's control cluster can slightly overflow (~427px scroll
-width).
+- Known pre-existing nit, small and tracked, not a blocker: at a 375px
+  viewport the header's control cluster can slightly overflow (~427px
+  scroll width).
+- The wallpaper's licence — see Design section below — if the project is
+  ever distributed commercially.
 
 ## Commands
 
@@ -124,6 +123,13 @@ Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
 `verify:type-chart`.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
 `seed:moves` `seed:sprites` `seed:tms` `seed:type-chart`.
+
+### Deployment
+
+Vercel (Hobby plan), GitHub-connected — pushes to `main` auto-deploy. Serverless
+functions are pinned to `gru1` (São Paulo) via `vercel.json`'s `regions` field
+(commit `1d5a8db`), confirmed in production via the `x-vercel-id` response
+header. Live at <https://definitive-dex.vercel.app>.
 
 ## Design
 
