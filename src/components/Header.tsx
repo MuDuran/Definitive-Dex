@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { GameSelector } from "./GameSelector";
+import { GenNav } from "./GenNav";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 
 export function Header() {
@@ -16,6 +17,9 @@ export function Header() {
             {t("brand")}
           </span>
         </Link>
+        <Suspense fallback={null}>
+          <GenNav />
+        </Suspense>
         <div className="ml-auto flex items-center gap-3">
           <Suspense fallback={null}>
             <GameSelector />

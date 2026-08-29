@@ -1,14 +1,9 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/routing";
-import {
-  GENERATIONS,
-  getGamesByGen,
-  getGame,
-  type Generation
-} from "@/lib/games";
+import { GENERATIONS, getGamesByGen, getGame, type Generation } from "@/lib/games";
+import { useGameContext } from "@/lib/use-game-context";
 
 const selectCls =
   "rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink outline-none";
@@ -22,23 +17,8 @@ export function GameSelector() {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
-  const searchParams = useSearchParams();
 
-  const selected = getGame(searchParams.get("game"));
-
-  // Prefer the generation shown in the URL, then the selected game's.
-  // Matches both the gen page itself (/gen/2) and its subpages
-  // (/gen/2/moves, /gen/2/type-chart).
-  const pathMatch = pathname.match(/^\/gen\/(\d+)(?:\/|$)/);
-  const pathGen = pathMatch ? Number(pathMatch[1]) : undefined;
-  const gen: Generation =
-    pathGen && (GENERATIONS as readonly number[]).includes(pathGen)
-      ? (pathGen as Generation)
-      : (selected?.gen ?? 1);
-
-  const games = getGamesByGen(gen);
-  const activeGame =
-    selected && selected.gen === gen ? selected : games[0];
+  const { gen, games, activeGame } = useGameContext();
 
   function selectGen(next: Generation) {
     const first = getGamesByGen(next)[0];

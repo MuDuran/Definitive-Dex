@@ -18,21 +18,29 @@ function spriteUrl(speciesId: number): string {
   return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${speciesId}.png`;
 }
 
+// Translates an item slug into its label ("thunder-stone" -> "Thunder
+// Stone"), falling back to a prettified slug when no translation exists
+// (same guard pattern as TypeBadge).
+function itemLabel(slug: string, tItems: ReturnType<typeof useTranslations>): string {
+  return tItems.has(slug) ? tItems(slug) : prettify(slug);
+}
+
 // Translates an evolution method into its label. `t` is scoped to
 // "evolutionMethods" already.
 function methodLabel(
   method: EvoMethod,
-  t: ReturnType<typeof useTranslations>
+  t: ReturnType<typeof useTranslations>,
+  tItems: ReturnType<typeof useTranslations>
 ): string {
   switch (method.kind) {
     case "level":
       return t("level", { level: method.level ?? 0 });
     case "useItem":
-      return t("useItem", { item: method.item ? prettify(method.item) : "" });
+      return t("useItem", { item: method.item ? itemLabel(method.item, tItems) : "" });
     case "trade":
       return t("trade");
     case "tradeItem":
-      return t("tradeItem", { item: method.item ? prettify(method.item) : "" });
+      return t("tradeItem", { item: method.item ? itemLabel(method.item, tItems) : "" });
     case "happiness":
       return t("happiness");
     case "happinessDay":
@@ -95,6 +103,7 @@ export function EvolutionChainView({
 }) {
   const t = useTranslations("detail");
   const tMethod = useTranslations("evolutionMethods");
+  const tItems = useTranslations("items");
 
   const speciesQuery = useSpecies(nationalId);
   const chainQuery = useEvolutionChain(speciesQuery.data?.evolution_chain.url);
@@ -138,7 +147,7 @@ export function EvolutionChainView({
                         <div className="flex flex-col items-center gap-1 text-ink-muted">
                           <span aria-hidden>→</span>
                           <span className="max-w-24 text-center text-xs text-ink-faint">
-                            {methodLabel(stage.method, tMethod)}
+                            {methodLabel(stage.method, tMethod, tItems)}
                           </span>
                         </div>
                       )}

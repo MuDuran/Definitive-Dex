@@ -81,7 +81,7 @@ export function DexGrid({
   }
 
   return (
-    <section className="mt-10">
+    <section id="dex" className="mt-10 scroll-mt-32 md:scroll-mt-20">
       <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-ink">{t("nav.dex")}</h2>

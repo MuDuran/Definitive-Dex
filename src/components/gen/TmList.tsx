@@ -17,7 +17,7 @@ export async function TmList({ game }: { game: Game }) {
   const entries = tmsForGame(game.id);
 
   return (
-    <section className="mt-8 rounded-2xl border border-line bg-surface p-5 shadow-sm">
+    <section id="tms" className="mt-8 scroll-mt-32 rounded-2xl border border-line bg-surface p-5 shadow-sm md:scroll-mt-20">
       <h2 className="text-lg font-semibold text-ink">{t("title")}</h2>
       <p className="mt-1 text-xs text-ink-faint">
         {t("note", { game: tGames(game.id) })}

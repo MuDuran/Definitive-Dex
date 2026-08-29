@@ -44,6 +44,7 @@
     "leafgreen": "Pokémon LeafGreen"
   },
   "nav": {
+    "label": "Seções",
     "dex": "Pokédex",
     "tms": "TM e HM",
     "moves": "Golpes",
@@ -139,7 +140,7 @@
   },
   "evolutionMethods": {
     "level": "Nível {level}",
-    "useItem": "Use {item}",
+    "useItem": "Usar {item}",
     "trade": "Troca",
     "tradeItem": "Troca segurando {item}",
     "happiness": "Amizade alta",
@@ -181,5 +182,20 @@
     },
     "gen1Quirks": "Peculiaridades da Geração I: Pokémon do tipo Psíquico são imunes a golpes do tipo Fantasma por causa de um bug (corrigido a partir da Geração II, quando Fantasma passa a ser superefetivo contra Psíquico); golpes de Inseto e Veneno são superefetivos um contra o outro; golpes de Gelo causam dano neutro contra o tipo Fogo em vez de serem resistidos; e os tipos Sinistro e Aço ainda não existem.",
     "sharedNote": "As Gerações II e III compartilham a mesma tabela de tipos."
+  },
+  "items": {
+    "fire-stone": "Pedra do Fogo",
+    "water-stone": "Pedra da Água",
+    "thunder-stone": "Pedra do Trovão",
+    "leaf-stone": "Pedra da Folha",
+    "moon-stone": "Pedra da Lua",
+    "sun-stone": "Pedra do Sol",
+    "metal-coat": "Revestimento Metálico",
+    "kings-rock": "Pedra do Rei",
+    "dragon-scale": "Escama de Dragão",
+    "up-grade": "Up-Grade",
+    "deep-sea-tooth": "Dente do Mar Profundo",
+    "deep-sea-scale": "Escama do Mar Profundo",
+    "prism-scale": "Escama Prismática"
   }
 }

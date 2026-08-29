@@ -44,6 +44,7 @@
     "leafgreen": "Pokémon LeafGreen"
   },
   "nav": {
+    "label": "Sections",
     "dex": "Pokédex",
     "tms": "TMs & HMs",
     "moves": "Moves",
@@ -181,5 +182,20 @@
     },
     "gen1Quirks": "Generation I quirks: Psychic-types are immune to Ghost-type moves due to a bug (fixed from Gen II onward, where Ghost is super effective against Psychic); Bug and Poison moves are both super effective against each other; Ice moves deal neutral damage to Fire-types instead of being resisted; and Dark and Steel types don't exist yet.",
     "sharedNote": "Generations II and III share this same type chart."
+  },
+  "items": {
+    "fire-stone": "Fire Stone",
+    "water-stone": "Water Stone",
+    "thunder-stone": "Thunder Stone",
+    "leaf-stone": "Leaf Stone",
+    "moon-stone": "Moon Stone",
+    "sun-stone": "Sun Stone",
+    "metal-coat": "Metal Coat",
+    "kings-rock": "King's Rock",
+    "dragon-scale": "Dragon Scale",
+    "up-grade": "Up-Grade",
+    "deep-sea-tooth": "Deep Sea Tooth",
+    "deep-sea-scale": "Deep Sea Scale",
+    "prism-scale": "Prism Scale"
   }
 }
