@@ -132,15 +132,77 @@ M16.
   gains a dormant gen≥4 real-damage-class branch; network verify gates gain
   `--offline` with run/skipped summaries; new gate 10, `verify-capabilities`
   (brace-parses `GAMES`, mutation-tested).
-- **M9 — Gen IV** (Diamond/Pearl/Platinum, HeartGold/SoulSilver).
-- **M10 — Gen V** (Black/White, Black 2/White 2).
-- **M11 — Gen VI** (X/Y, Omega Ruby/Alpha Sapphire).
-- **M12 — Gen VII** (Sun/Moon, Ultra Sun/Ultra Moon).
-- **M13 — Gen VIII** (Sword/Shield).
-- **M14 — Gen IX base** (Scarlet/Violet).
-- **M15 — Gen IX DLC close-out** (full post-DLC TM list).
-- **M16 — Regional forms**, once all nine generations exist: forms move off
-  the species-level model to their own per-form data.
+- **M9 — Gen IV** (Diamond/Pearl/Platinum, HeartGold/SoulSilver): dexes
+  original-sinnoh 151 / extended-sinnoh 210 / updated-johto 256; TMs 92/8
+  per group; sprites keys diamond-pearl, platinum, heartgold-soulsilver;
+  chart gen4 ≡ gen3; new evolution methods (location, gender,
+  physical-stats, party-species…).
+- **M10 — Gen V** (Black/White, Black 2/White 2): hidden abilities debut
+  (isHidden goes live; Dream World waves adjudicated in a new
+  `history/ability-overrides.json`); dexes original-unova 156 /
+  updated-unova 301; TMs 95/6; sprites key black-white (B2W2 maps to it).
+- **M11 — Gen VI** (X/Y, ORAS): **multi-dex tab strip lands** (X/Y =
+  kalos-central 153 / kalos-coastal 153 / kalos-mountain 151;
+  ORAS = updated-hoenn 211); **new 18-type chart** (Fairy; Steel loses
+  Dark/Ghost resists — constant gen 6→9); Fairy retypings added to
+  `history/type-changes.json` (verify-history already has CHANGE_VG 6);
+  TMs 100/5.
+- **M12 — Gen VII** (Sun/Moon, USUM, **Let's Go P/E**): capabilities go
+  live — LGPE has no abilities/held items, TMs 01–60; alola dexes
+  original-alola 302 / updated-alola 403, letsgo-kanto 153; TMs 100/0
+  (verify must allow hm:0); sprites key ultra-sun-ultra-moon (S/M maps to
+  it, LGPE → default).
+- **M13 — Gen VIII part 1** (Sword/Shield + DLC): TRs debut (100 TM +
+  100 TR); dexes galar 400 / isle-of-armor 211 / crown-tundra 210 as tabs;
+  sprites fall through to default.json from here on.
+- **M14 — Gen VIII part 2** (BDSP + **Legends Arceus**): BDSP =
+  original-sinnoh dex, TMs 100/8 (VG brilliant-diamond-and-shining-pearl);
+  PLA = hisui 242, region hisui, capabilities {no abilities/TMs/held
+  items}, PLA evolution overrides (Wyrdeer, Basculegion, Ursaluna…), Hisui
+  species-level caveat banner.
+- **M15 — Gen IX** (Scarlet/Violet + DLC): final widening to
+  GENERATIONS=[1..9]; dexes paldea 400 / kitakami 200 / blueberry 243 as
+  tabs; NATIONAL_MAX 1025; **full post-DLC TM list (TM001–229)**; gen 9
+  stats = Showdown head at the pinned SHA (CHAIN gains a gen9 head layer).
+- **M16 — Regional forms + final polish** (confirm scope with the user
+  first): per-form data (pokemon ids 10000+) for hisui/alola/galar/paldea
+  dexes + LGPE partner forms, verify-forms gate, caveat banners removed.
+
+### Where we stopped (2026-08-29, end of session)
+
+M8 is fully shipped and pushed (commit `721fb05`, 39 commits, 10 gates
+green, deployed). **M9 (Gen IV) has NOT started — it is the next action.**
+Planned step split, each step Sonnet-implements → Opus-reviews → commit:
+
+1. **M9a**: `GENERATIONS = [1,2,3,4]` in `src/lib/games.ts` + fix every
+   compile break it causes (that's the deliberate checklist); 5 new GAMES
+   entries (diamond, pearl, platinum, heartgold, soulsilver — VG ids 8/9/10,
+   Region "sinnoh"); seed the 3 dexes (extend `seed-dex.mjs` POKEDEXES +
+   `gen-config.mjs` GEN_MAX_SPECIES[4]=493); extend verify-dex; i18n keys
+   needed for the build (games.*, home.gen.4/desc.4, region.sinnoh).
+2. **M9b**: `gen4.json` stats+abilities (Showdown gen4 mod overlay via
+   seed-gen-data; abilities filtered to intro-gen ≤ 4, all isHidden:false)
+   + `moves/gen4.json` (GEN_MAX_MOVE_ID[4]=467 — verify live; per-move
+   damage class from PokeAPI, the M8 branch goes live here) + verify-stats /
+   verify-abilities / verify-moves extensions.
+3. **M9c**: TMs (diamond-pearl / platinum / heartgold-soulsilver, 92/8/0
+   each — curate vs Bulbapedia Gen IV TM/HM list) + sprites (3 new KEYS,
+   NATIONAL_MAX 493) + type-chart gen4 (≡ gen3, deep-equal asserted) +
+   their verify extensions with fresh HARD assertions.
+4. **M9d**: evolution method kinds (location, gender, physical-stats,
+   party-species, weather…) + `items.*` i18n (Dawn/Dusk/Shiny Stone, Razor
+   Claw/Fang, Electirizer, Magmarizer, Protector, Dubious Disc, Reaper
+   Cloth…) + Opus browser pass (Platinum 210 entries; Bite = physical in
+   gen 4 vs special in gen 3; HGSS 256 with returning species) + docs row
+   updates + production spot-check after push.
+
+Session-flow notes for the orchestrator: implementer subagents sometimes
+claim to "run in background" and idle — instruct them to work in the
+FOREGROUND of their own session and nudge if they stop without a report;
+never let two implementers touch the same files concurrently. The Opus
+reviewer should keep independently validating curated data against
+real-game knowledge (that standard caught FRLG's phantom HM08 Dive and
+mutation-tested verify-capabilities).
 
 ## Commands
 
