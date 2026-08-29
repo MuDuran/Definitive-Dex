@@ -167,9 +167,12 @@
   },
   "typeChart": {
     "title": "Type Chart",
-    "note": "Rows attack, columns defend — Generation {gen} has {count} types",
+    "note": "Generation {gen} has {count} types.",
+    "axisHint": "Rows attack, columns defend.",
     "attacker": "Attacker",
     "defender": "Defender",
+    "attackerShort": "ATK",
+    "defenderShort": "DEF",
     "legend": {
       "superEffective": "2× — super effective",
       "notVeryEffective": "½× — not very effective",

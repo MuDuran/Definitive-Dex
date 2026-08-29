@@ -167,9 +167,12 @@
   },
   "typeChart": {
     "title": "Tabela de Tipos",
-    "note": "Linhas atacam, colunas defendem — a Geração {gen} tem {count} tipos",
+    "note": "A Geração {gen} tem {count} tipos.",
+    "axisHint": "Linhas atacam, colunas defendem.",
     "attacker": "Atacante",
     "defender": "Defensor",
+    "attackerShort": "ATA",
+    "defenderShort": "DEF",
     "legend": {
       "superEffective": "2× — superefetivo",
       "notVeryEffective": "½× — pouco efetivo",
