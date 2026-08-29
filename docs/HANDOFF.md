@@ -1,8 +1,9 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-08-29. Branch `master`, 36 commits, working tree clean,
-`npm run verify:all` green (9 gates). **Deployed and live:**
-<https://definitive-dex.vercel.app>.
+Status as of 2026-08-29. Branch `master`, 39 commits, working tree clean,
+`npm run verify:all` green (10 gates). **Deployed and live:**
+<https://definitive-dex.vercel.app>. **Phase 2 (Gens IV–IX, all games) is
+now in progress** — Milestone 8 (foundation) shipped.
 
 ## What this project is
 
@@ -52,9 +53,13 @@ src/lib/         pure resolvers over that data (the "as of gen N" layer)
   sprites.ts     spriteForGame     dex.ts / games.ts  registries
   tms.ts         tmsForGame / machineForMove
   type-chart.ts  typesForGen / effectiveness
+  games.ts       Game.pokedexes[] (multi-dex), GameCapabilities /
+                 gameHasAbilities (per-game feature gates)
   use-game-context.ts  useGameContext hook (game/gen from the route + query),
                        extracted from GameSelector so GenNav can share it
 scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
+  lib/gen-config.mjs  single per-gen table (species/move caps, Showdown SHA
+                       + chain) adopted by seeders and verifiers
 src/app/[locale]/gen/[genId]/moves/        move catalog page (search, type +
                                             damage-class filters, 50/page)
 src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
@@ -95,9 +100,9 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
 
 ## Remaining work
 
-All milestones are complete. The site is live at
-<https://definitive-dex.vercel.app> and auto-deploys on every push to
-`main`. Nothing is blocking; the only standing caveats are:
+Phase 1 (Gens I–III, 10 games) is complete and live at
+<https://definitive-dex.vercel.app>, auto-deploying on every push to `main`.
+Standing Phase-1 caveats:
 
 - **SSR prefetch (`HydrationBoundary`) for the detail page** — skipped; the
   client fetch with a 24h `staleTime` stays. Revisit only if detail-page SEO
@@ -110,17 +115,45 @@ All milestones are complete. The site is live at
 - The wallpaper's licence — see Design section below — if the project is
   ever distributed commercially.
 
+### Phase 2 — Gens IV–IX, all games
+
+One milestone per generation, foundation-first. Decisions: widen
+`GENERATIONS` incrementally per milestone (not all at once); a multi-dex tab
+strip drives selection off `Game.pokedexes[]`; the Gen 9 TM list ships full
+post-DLC; Pokémon forms stay species-level (no per-form data split) until
+M16.
+
+- **M8 — Foundation (shipped, `de66774` + `5a6372c`).** `Game.pokedex` →
+  `pokedexes[]`; `GameCapabilities` + `gameHasAbilities` gate per-game
+  features; abilities now `{name, isHidden}[]` (`gen3.json` migrated
+  value-identically, Hidden badge dormant); `abilitiesForGen` is
+  table-driven; `TmEntry.kind` gains `"tr"` (tm→tr→hm order);
+  `scripts/lib/gen-config.mjs` is the single per-gen table; `seed-moves`
+  gains a dormant gen≥4 real-damage-class branch; network verify gates gain
+  `--offline` with run/skipped summaries; new gate 10, `verify-capabilities`
+  (brace-parses `GAMES`, mutation-tested).
+- **M9 — Gen IV** (Diamond/Pearl/Platinum, HeartGold/SoulSilver).
+- **M10 — Gen V** (Black/White, Black 2/White 2).
+- **M11 — Gen VI** (X/Y, Omega Ruby/Alpha Sapphire).
+- **M12 — Gen VII** (Sun/Moon, Ultra Sun/Ultra Moon).
+- **M13 — Gen VIII** (Sword/Shield).
+- **M14 — Gen IX base** (Scarlet/Violet).
+- **M15 — Gen IX DLC close-out** (full post-DLC TM list).
+- **M16 — Regional forms**, once all nine generations exist: forms move off
+  the species-level model to their own per-form data.
+
 ## Commands
 
 ```bash
 npm run dev            # develop
-npm run verify:all     # 9 QA gates — run before every commit
+npm run verify:all     # 10 QA gates — run before every commit
+npm run verify:offline # same gates, network-dependent checks skipped (see summary)
 npm run build          # must stay green
 ```
 
 Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
 `verify:abilities` `verify:moves` `verify:evolution` `verify:tms`
-`verify:type-chart`.
+`verify:type-chart` `verify:capabilities`.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
 `seed:moves` `seed:sprites` `seed:tms` `seed:type-chart`.
 
