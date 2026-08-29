@@ -1,0 +1,237 @@
+// QA gate for the curated type-effectiveness charts (src/data/type-chart/*.json).
+//
+// No network calls. Mirrors the structure of scripts/verify-tms.mjs and
+// scripts/verify-moves.mjs:
+//
+//   1. Structural checks: each gen's attacker-key roster matches the
+//      exact expected type-name set (15 for Gen 1, 17 for Gens 2-3, no
+//      "fairy" anywhere since it doesn't exist until Gen 6), every
+//      multiplier is one of {0, 0.5, 2} (sparse: neutral 1x is omitted),
+//      every defender key is itself a member of that gen's roster, and
+//      gen2.json deep-equals gen3.json (the chart is unchanged across
+//      Gens II-III).
+//
+//   2. Hard assertions transcribed from Bulbapedia "Type chart" / "List
+//      of type charts" (Generation I chart; Generations II-V chart),
+//      bulbapedia.bulbagarden.net -- independent of PokeAPI, which is
+//      what seeded these files (see scripts/seed-type-chart.mjs).
+//      Includes the four documented Gen 1 quirks and their Gen 2
+//      corrections, plus classics shared by both charts.
+//
+//   3. Resolver-facing invariant: every type used by
+//      src/data/moves/gen{N}.json appears in that gen's type-chart
+//      roster. The pseudo-type "unknown" is excluded from this check --
+//      Curse is canonically ???-type in Gens II-IV (Bulbapedia "Curse
+//      (move)") and was never a real attacking/defending type, so it
+//      has no place in the type chart itself.
+//
+// Run with: node scripts/verify-type-chart.mjs
+
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
+const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
+
+function tryLoadChart(gen) {
+  try {
+    return JSON.parse(readFileSync(join(CHART_DIR, `gen${gen}.json`), "utf8"));
+  } catch (err) {
+    return { __error: err.message };
+  }
+}
+
+function loadMoves(gen) {
+  return JSON.parse(readFileSync(join(MOVES_DIR, `gen${gen}.json`), "utf8"));
+}
+
+let failures = 0;
+const report = [];
+
+function check(label, ok, detail = "") {
+  report.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+  if (!ok) failures++;
+  return ok;
+}
+
+function deepEqual(a, b) {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+const GEN1_TYPES = [
+  "bug", "dragon", "electric", "fighting", "fire", "flying", "ghost",
+  "grass", "ground", "ice", "normal", "poison", "psychic", "rock", "water"
+].sort();
+
+const GEN23_TYPES = [...GEN1_TYPES, "dark", "steel"].sort();
+
+const EXPECTED_ROSTER = { 1: GEN1_TYPES, 2: GEN23_TYPES, 3: GEN23_TYPES };
+
+// ---------------------------------------------------------------------
+// 1. Structural checks (all 3 files)
+// ---------------------------------------------------------------------
+
+const chartByGen = new Map();
+
+for (const gen of [1, 2, 3]) {
+  const loaded = tryLoadChart(gen);
+  if (loaded && loaded.__error) {
+    check(`gen${gen} loads as valid JSON`, false, loaded.__error);
+    chartByGen.set(gen, null);
+    continue;
+  }
+  const chart = loaded;
+  chartByGen.set(gen, chart);
+
+  const attackers = Object.keys(chart).sort();
+  const expected = EXPECTED_ROSTER[gen];
+  check(
+    `gen${gen} attacker roster == expected ${expected.length}-type set`,
+    deepEqual(attackers, expected),
+    `got ${JSON.stringify(attackers)}`
+  );
+
+  check(`gen${gen} has no "fairy" type`, !attackers.includes("fairy") && !Object.values(chart).some((row) => "fairy" in row));
+
+  const rosterSet = new Set(expected);
+  let allMultipliersValid = true;
+  let allDefendersInRoster = true;
+  const badMultipliers = [];
+  const badDefenders = [];
+  for (const [attacker, row] of Object.entries(chart)) {
+    for (const [defender, mult] of Object.entries(row)) {
+      if (![0, 0.5, 2].includes(mult)) {
+        allMultipliersValid = false;
+        badMultipliers.push(`${attacker}->${defender}=${mult}`);
+      }
+      if (!rosterSet.has(defender)) {
+        allDefendersInRoster = false;
+        badDefenders.push(`${attacker}->${defender}`);
+      }
+    }
+  }
+  check(`gen${gen} all multipliers in {0, 0.5, 2}`, allMultipliersValid, badMultipliers.join(", "));
+  check(`gen${gen} all defender keys within gen${gen} roster`, allDefendersInRoster, badDefenders.join(", "));
+}
+
+if (chartByGen.get(2) && chartByGen.get(3)) {
+  check("gen2 === gen3 (deep equal)", deepEqual(chartByGen.get(2), chartByGen.get(3)));
+}
+
+// ---------------------------------------------------------------------
+// 2. Hard assertions (Bulbapedia-transcribed)
+// ---------------------------------------------------------------------
+
+function get(chart, attacker, defender) {
+  return chart?.[attacker]?.[defender] ?? 1;
+}
+
+const HARD = [
+  // --- Gen 1 quirks (unique to Generation I) ---
+  { gen: 1, atk: "ghost", def: "psychic", mult: 0 }, // famous Gen 1 bug
+  { gen: 1, atk: "bug", def: "poison", mult: 2 },
+  { gen: 1, atk: "poison", def: "bug", mult: 2 },
+  { gen: 1, atk: "ice", def: "fire", mult: 1 },
+
+  // --- Gen 2 corrections of the above ---
+  { gen: 2, atk: "ghost", def: "psychic", mult: 2 },
+  { gen: 2, atk: "bug", def: "poison", mult: 0.5 },
+  { gen: 2, atk: "poison", def: "bug", mult: 1 },
+  { gen: 2, atk: "ice", def: "fire", mult: 0.5 },
+
+  // --- Classics shared by both Gen 1 and Gen 2/3 charts ---
+  { gen: 1, atk: "fire", def: "grass", mult: 2 },
+  { gen: 2, atk: "fire", def: "grass", mult: 2 },
+  { gen: 1, atk: "water", def: "fire", mult: 2 },
+  { gen: 2, atk: "water", def: "fire", mult: 2 },
+  { gen: 1, atk: "electric", def: "ground", mult: 0 },
+  { gen: 2, atk: "electric", def: "ground", mult: 0 },
+  { gen: 1, atk: "ground", def: "flying", mult: 0 },
+  { gen: 2, atk: "ground", def: "flying", mult: 0 },
+  { gen: 1, atk: "fighting", def: "ghost", mult: 0 },
+  { gen: 2, atk: "fighting", def: "ghost", mult: 0 },
+  { gen: 1, atk: "normal", def: "ghost", mult: 0 },
+  { gen: 2, atk: "normal", def: "ghost", mult: 0 },
+  { gen: 1, atk: "water", def: "grass", mult: 0.5 },
+  { gen: 2, atk: "water", def: "grass", mult: 0.5 },
+  { gen: 1, atk: "grass", def: "water", mult: 2 },
+  { gen: 2, atk: "grass", def: "water", mult: 2 },
+  { gen: 1, atk: "electric", def: "water", mult: 2 },
+  { gen: 2, atk: "electric", def: "water", mult: 2 },
+  { gen: 1, atk: "ice", def: "dragon", mult: 2 },
+  { gen: 2, atk: "ice", def: "dragon", mult: 2 },
+  { gen: 1, atk: "rock", def: "fire", mult: 2 },
+  { gen: 2, atk: "rock", def: "fire", mult: 2 },
+  { gen: 1, atk: "ground", def: "electric", mult: 2 },
+  { gen: 2, atk: "ground", def: "electric", mult: 2 },
+  { gen: 1, atk: "fighting", def: "normal", mult: 2 },
+  { gen: 2, atk: "fighting", def: "normal", mult: 2 },
+  { gen: 1, atk: "psychic", def: "fighting", mult: 2 },
+  { gen: 2, atk: "psychic", def: "fighting", mult: 2 },
+  { gen: 1, atk: "bug", def: "grass", mult: 2 },
+  { gen: 2, atk: "bug", def: "grass", mult: 2 },
+  { gen: 1, atk: "dragon", def: "dragon", mult: 2 },
+  { gen: 2, atk: "dragon", def: "dragon", mult: 2 },
+  { gen: 1, atk: "normal", def: "rock", mult: 0.5 },
+  { gen: 2, atk: "normal", def: "rock", mult: 0.5 },
+
+  // --- Gen 2/3-only (dark/steel additions) ---
+  { gen: 2, atk: "psychic", def: "dark", mult: 0 },
+  { gen: 3, atk: "psychic", def: "dark", mult: 0 },
+  { gen: 2, atk: "dark", def: "ghost", mult: 2 },
+  { gen: 3, atk: "dark", def: "ghost", mult: 2 },
+  { gen: 2, atk: "dark", def: "steel", mult: 0.5 },
+  { gen: 3, atk: "dark", def: "steel", mult: 0.5 },
+  { gen: 2, atk: "ghost", def: "steel", mult: 0.5 },
+  { gen: 3, atk: "ghost", def: "steel", mult: 0.5 },
+  { gen: 2, atk: "steel", def: "water", mult: 0.5 },
+  { gen: 3, atk: "steel", def: "water", mult: 0.5 },
+  { gen: 2, atk: "steel", def: "rock", mult: 2 },
+  { gen: 3, atk: "steel", def: "rock", mult: 2 },
+  { gen: 2, atk: "poison", def: "steel", mult: 0 },
+  { gen: 3, atk: "poison", def: "steel", mult: 0 },
+  { gen: 2, atk: "fighting", def: "dark", mult: 2 },
+  { gen: 3, atk: "fighting", def: "dark", mult: 2 }
+];
+
+console.log("Hard assertions:");
+let hardFail = 0;
+for (const h of HARD) {
+  const chart = chartByGen.get(h.gen);
+  const actual = get(chart, h.atk, h.def);
+  const ok = actual === h.mult;
+  console.log(`  ${ok ? "PASS" : "FAIL"} gen${h.gen} ${h.atk}->${h.def} = ${actual} (expected ${h.mult})`);
+  if (!ok) hardFail++;
+}
+failures += hardFail;
+
+// ---------------------------------------------------------------------
+// 3. Resolver-facing invariant: moves' types resolve within the roster
+// ---------------------------------------------------------------------
+
+for (const gen of [1, 2, 3]) {
+  const chart = chartByGen.get(gen);
+  if (!chart) continue;
+  const rosterSet = new Set(Object.keys(chart));
+  const moveTypes = new Set(loadMoves(gen).map((m) => m.type));
+  moveTypes.delete("unknown"); // Curse is ???-type in Gens II-IV; not a real type
+  const missing = [...moveTypes].filter((t) => !rosterSet.has(t));
+  check(`gen${gen} every move type (excl. "unknown") appears in gen${gen} type-chart roster`, missing.length === 0, missing.join(", "));
+}
+
+console.log("\nStructural / invariant checks:");
+console.log(report.join("\n"));
+
+console.log("\nSummary:");
+console.log(`  structural/invariant checks: ${report.length} (${report.filter((r) => r.startsWith("FAIL")).length} failed)`);
+console.log(`  hard assertions: ${HARD.length} (${hardFail} failed)`);
+
+if (failures === 0) {
+  console.log("\nALL CHECKS PASSED");
+  process.exit(0);
+} else {
+  console.log(`\n${failures} CHECK(S) FAILED`);
+  process.exit(1);
+}

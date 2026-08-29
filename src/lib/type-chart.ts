@@ -1,0 +1,61 @@
+import gen1Chart from "@/data/type-chart/gen1.json";
+import gen2Chart from "@/data/type-chart/gen2.json";
+import gen3Chart from "@/data/type-chart/gen3.json";
+
+// Per-generation type-effectiveness chart for Generations I-III.
+//
+// This data is curated/committed rather than fetched at runtime: PokeAPI
+// only exposes each type's CURRENT damage_relations plus a
+// past_damage_relations history, so reconstructing the chart as it stood
+// in a given past generation means walking that history per type (see
+// scripts/seed-type-chart.mjs). Doing that on every page load would mean
+// dozens of requests plus history-walking logic in the client; instead
+// it's done once at seed time and the result is committed to
+// src/data/type-chart/.
+//
+// Gen 1 has 15 types (no dark, no steel) and several quirks fixed in
+// later generations: Ghost->Psychic was 0x (a bug, fixed to 2x in Gen
+// 2), Bug->Poison was 2x (1/2x from Gen 2), Poison->Bug was 2x (1x from
+// Gen 2), and Ice->Fire was 1x (1/2x from Gen 2). Gens 2-3 share an
+// identical 17-type chart (dark + steel added; Fairy does not exist
+// until Gen 6). Multipliers are always one of 0, 0.5, 1, or 2. See
+// Bulbapedia "Type chart" / "List of type charts" (Generation I chart;
+// Generations II-V chart), bulbapedia.bulbagarden.net.
+//
+// Each JSON file is a sparse attacker -> defender -> multiplier map:
+// only non-neutral (non-1x) entries are stored, and every type of the
+// generation appears as an attacker key (possibly as an empty object).
+
+export type TypeChartGen = 1 | 2 | 3;
+
+type SparseChart = Record<string, Record<string, number>>;
+
+const CHART_BY_GEN: Record<TypeChartGen, SparseChart> = {
+  1: gen1Chart as SparseChart,
+  2: gen2Chart as SparseChart,
+  3: gen3Chart as SparseChart
+};
+
+const ROSTER_BY_GEN: Record<TypeChartGen, string[]> = {
+  1: Object.keys(CHART_BY_GEN[1]).sort(),
+  2: Object.keys(CHART_BY_GEN[2]).sort(),
+  3: Object.keys(CHART_BY_GEN[3]).sort()
+};
+
+// Returns the sorted type roster for a generation (15 types for Gen 1,
+// 17 for Gens 2-3).
+export function typesForGen(gen: TypeChartGen): string[] {
+  return ROSTER_BY_GEN[gen].slice();
+}
+
+// Returns the damage multiplier (0, 0.5, 1, or 2) for an attacking move
+// of `attacker` type against a Pokemon of `defender` type, as of `gen`.
+// Unknown type names (not part of the generation's roster) are treated
+// as neutral (1x) rather than throwing, since callers may pass through
+// arbitrary/legacy data.
+export function effectiveness(attacker: string, defender: string, gen: TypeChartGen): number {
+  const chart = CHART_BY_GEN[gen];
+  const row = chart[attacker];
+  if (!row) return 1;
+  return row[defender] ?? 1;
+}

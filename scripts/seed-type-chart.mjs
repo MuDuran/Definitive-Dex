@@ -1,0 +1,217 @@
+// Seeds src/data/type-chart/gen{1,2,3}.json with the type-effectiveness
+// chart (attacker -> defender -> multiplier) as it stood in each of
+// Generations I-III.
+//
+// PokeAPI's /type/{id} endpoint exposes `damage_relations` (the CURRENT,
+// latest-generation chart) plus `past_damage_relations`, a list of
+// historical snapshots each tagged with a generation name meaning "this
+// damage_relations shape was in effect for all generations up to and
+// including this one". To reconstruct the chart as of a target
+// generation G, for each type we pick the past_damage_relations entry
+// with the smallest tagged generation number that is still >= G (the
+// earliest snapshot that already covers G); if no such entry exists,
+// the type's relations were never revised since gen G, so the CURRENT
+// damage_relations apply.
+//
+// Each type also carries its own `generation` (when it was introduced).
+// A type is included in a target generation's roster only if its
+// `generation` <= G, which is what naturally drops steel/dark for Gen 1
+// and fairy for Gens 1-3. The pseudo-types "unknown", "shadow", and
+// "stellar" are never real attacking/defending types and are excluded
+// unconditionally.
+//
+// This reconstruction was spot-checked against Bulbapedia's "Type
+// chart" / "List of type charts" (Generation I chart; Generations
+// II-V chart) at bulbapedia.bulbagarden.net for the four documented
+// Gen 1 quirks (Ghost->Psychic, Bug->Poison, Poison->Bug, Ice->Fire) and
+// matched PokeAPI's past_damage_relations exactly -- see the OVERRIDES
+// map below, which exists as an escape hatch but is empty because no
+// disagreement was found.
+//
+// Run with: node scripts/seed-type-chart.mjs
+
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const OUT_DIR = join(__dirname, "..", "src", "data", "type-chart");
+const CACHE_DIR =
+  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\f6cad21f-1d2e-4fea-8573-b331b7affc47\\scratchpad\\pokeapi-cache";
+
+const CONCURRENCY = 8;
+
+const PSEUDO_TYPES = new Set(["unknown", "shadow", "stellar"]);
+
+const GENERATION_NUMBER = {
+  "generation-i": 1,
+  "generation-ii": 2,
+  "generation-iii": 3,
+  "generation-iv": 4,
+  "generation-v": 5,
+  "generation-vi": 6,
+  "generation-vii": 7,
+  "generation-viii": 8,
+  "generation-ix": 9
+};
+
+const TARGET_GENS = [1, 2, 3];
+const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17 };
+
+// Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this
+// only if PokeAPI's past_damage_relations reconstruction is ever found to
+// contradict Bulbapedia's per-generation type chart (cite the page in a
+// comment here). Empty: no disagreement was found -- see header comment.
+const OVERRIDES = {};
+
+async function fetchJson(url, cacheKey) {
+  mkdirSync(CACHE_DIR, { recursive: true });
+  const cachePath = join(CACHE_DIR, `${cacheKey}.json`);
+  if (existsSync(cachePath)) {
+    return JSON.parse(readFileSync(cachePath, "utf8"));
+  }
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`fetch ${url} -> HTTP ${res.status}`);
+  }
+  const json = await res.json();
+  writeFileSync(cachePath, JSON.stringify(json));
+  return json;
+}
+
+async function fetchAllTypeIds() {
+  const list = await fetchJson("https://pokeapi.co/api/v2/type?limit=100", "type-list");
+  return list.results.map((r) => {
+    const parts = r.url.split("/").filter(Boolean);
+    return parts[parts.length - 1];
+  });
+}
+
+async function fetchAll(ids) {
+  const results = new Array(ids.length);
+  let next = 0;
+  async function worker() {
+    while (next < ids.length) {
+      const i = next++;
+      results[i] = await fetchJson(`https://pokeapi.co/api/v2/type/${ids[i]}`, `type-${ids[i]}`);
+    }
+  }
+  const workers = Array.from({ length: Math.min(CONCURRENCY, ids.length) }, () => worker());
+  await Promise.all(workers);
+  return results;
+}
+
+function generationNumber(genName) {
+  const n = GENERATION_NUMBER[genName];
+  if (n === undefined) {
+    throw new Error(`unrecognized generation name "${genName}"`);
+  }
+  return n;
+}
+
+// Picks the damage_relations shape in effect for `type` as of gen `g`:
+// the past_damage_relations entry with the smallest tagged generation
+// number >= g, or the current damage_relations if every past entry (if
+// any) is tagged with a generation number < g.
+function relationsAsOfGen(type, g) {
+  let best = null;
+  let bestGen = Infinity;
+  for (const past of type.past_damage_relations) {
+    const genNum = generationNumber(past.generation.name);
+    if (genNum >= g && genNum < bestGen) {
+      best = past.damage_relations;
+      bestGen = genNum;
+    }
+  }
+  return best ?? type.damage_relations;
+}
+
+function buildChartForGen(types, g) {
+  const roster = types
+    .filter((t) => !PSEUDO_TYPES.has(t.name))
+    .filter((t) => generationNumber(t.generation.name) <= g)
+    .map((t) => t.name)
+    .sort();
+
+  if (roster.length !== EXPECTED_ROSTER_SIZE[g]) {
+    throw new Error(`gen${g}: expected ${EXPECTED_ROSTER_SIZE[g]} types, found ${roster.length}: ${roster.join(", ")}`);
+  }
+
+  const rosterSet = new Set(roster);
+  const chart = {};
+
+  for (const type of types) {
+    if (!rosterSet.has(type.name)) continue;
+
+    const relations = relationsAsOfGen(type, g);
+    const multipliers = {};
+    for (const { name } of relations.double_damage_to) multipliers[name] = 2;
+    for (const { name } of relations.half_damage_to) multipliers[name] = 0.5;
+    for (const { name } of relations.no_damage_to) multipliers[name] = 0;
+
+    const overridesForType = OVERRIDES[g]?.[type.name];
+    if (overridesForType) Object.assign(multipliers, overridesForType);
+
+    const entry = {};
+    for (const defender of Object.keys(multipliers).sort()) {
+      if (!rosterSet.has(defender)) continue; // e.g. fairy dropped in gens 1-3
+      const mult = multipliers[defender];
+      if (mult === 1) continue; // sparse: omit neutral
+      if (![0, 0.5, 2].includes(mult)) {
+        throw new Error(`gen${g}: ${type.name}->${defender} has unexpected multiplier ${mult}`);
+      }
+      entry[defender] = mult;
+    }
+    chart[type.name] = entry;
+  }
+
+  // Sanity guards.
+  const attackerKeys = Object.keys(chart).sort();
+  if (attackerKeys.length !== EXPECTED_ROSTER_SIZE[g]) {
+    throw new Error(`gen${g}: expected ${EXPECTED_ROSTER_SIZE[g]} attacker keys, found ${attackerKeys.length}`);
+  }
+  for (const [attacker, defenders] of Object.entries(chart)) {
+    for (const [defender, mult] of Object.entries(defenders)) {
+      if (!rosterSet.has(defender)) {
+        throw new Error(`gen${g}: ${attacker}->${defender}: defender not in roster`);
+      }
+      if (![0, 0.5, 2].includes(mult)) {
+        throw new Error(`gen${g}: ${attacker}->${defender}: unexpected multiplier ${mult}`);
+      }
+    }
+  }
+
+  // Return with attacker keys sorted alphabetically.
+  const sorted = {};
+  for (const key of attackerKeys) sorted[key] = chart[key];
+  return sorted;
+}
+
+async function main() {
+  const ids = await fetchAllTypeIds();
+  console.log(`Fetching ${ids.length} types from PokeAPI (cache: ${CACHE_DIR}) ...`);
+  const types = await fetchAll(ids);
+  console.log("Fetch complete.");
+
+  mkdirSync(OUT_DIR, { recursive: true });
+
+  const charts = {};
+  for (const g of TARGET_GENS) {
+    const chart = buildChartForGen(types, g);
+    charts[g] = chart;
+    writeFileSync(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart));
+    console.log(`gen${g}.json: ${Object.keys(chart).length} attacker types`);
+  }
+
+  if (JSON.stringify(charts[2]) !== JSON.stringify(charts[3])) {
+    throw new Error("gen2 and gen3 charts differ but must be identical (17x17 chart is unchanged across Gens II-III)");
+  }
+  console.log("gen2 === gen3: OK");
+
+  console.log("\nSeed complete.");
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
