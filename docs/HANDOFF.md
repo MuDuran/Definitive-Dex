@@ -1,6 +1,6 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-08-28. Branch `master`, 31 commits, working tree clean,
+Status as of 2026-08-29. Branch `master`, 34 commits, working tree clean,
 `npm run verify:all` green (9 gates).
 
 ## What this project is
@@ -51,6 +51,8 @@ src/lib/         pure resolvers over that data (the "as of gen N" layer)
   sprites.ts     spriteForGame     dex.ts / games.ts  registries
   tms.ts         tmsForGame / machineForMove
   type-chart.ts  typesForGen / effectiveness
+  use-game-context.ts  useGameContext hook (game/gen from the route + query),
+                       extracted from GameSelector so GenNav can share it
 scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
 src/app/[locale]/gen/[genId]/moves/        move catalog page (search, type +
                                             damage-class filters, 50/page)
@@ -92,14 +94,22 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
 
 ## Remaining work
 
-### Milestone 7 — Polish + deploy
-- Header nav actually linking to the dex/TM/moves/type-chart sections.
-- Evolution **item names are not translated** ("Thunder Stone" shows in PT).
-- Consider SSR prefetch (`HydrationBoundary`) for the detail page; currently
-  client-fetched with a 24h `staleTime`.
-- `firered-leafgreen` sprite data is sparse upstream; the same-generation
-  fallback covers it, but a nicer source could be found.
-- Deploy (Vercel is the natural target).
+Milestone 7 (header nav, localized evolution item names) shipped in commit
+`eccb48b`. What's left:
+
+- **Deploy — the only outstanding task.** Vercel is the natural target;
+  nothing else blocks it.
+
+Two items were weighed and consciously skipped, not forgotten:
+- **SSR prefetch (`HydrationBoundary`) for the detail page** — skipped; the
+  client fetch with a 24h `staleTime` stays. Revisit only if detail-page SEO
+  matters once the app is publicly deployed.
+- **A better `firered-leafgreen` sprite source** — skipped; the
+  same-generation fallback stays (upstream data for that pairing is sparse).
+
+Known pre-existing nit, small and tracked, not a blocker: at a 375px
+viewport the header's control cluster can slightly overflow (~427px scroll
+width).
 
 ## Commands
 
