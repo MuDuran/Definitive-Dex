@@ -1,7 +1,7 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-08-28. Branch `master`, 28 commits, working tree clean,
-`npm run verify:all` green (8 gates).
+Status as of 2026-08-28. Branch `master`, 31 commits, working tree clean,
+`npm run verify:all` green (9 gates).
 
 ## What this project is
 
@@ -42,14 +42,19 @@ src/data/        seeded, committed JSON — no runtime API calls for core data
   sprites/       one file per game sprite set + default.json
   history/       curated corrections: type-changes.json, move-overrides.json
   tms/           per-version-group TM/HM lists; FRLG has 7 HMs
+  type-chart/    gen1 | gen2 | gen3  (sparse attacker→defender→multiplier maps)
 src/lib/         pure resolvers over that data (the "as of gen N" layer)
   history.ts     pokemonTypesForGen / moveTypeForGen
   gen-data.ts    statsForGen / abilitiesForGen  (abilities null before gen 3)
   gen-mechanics.ts GEN_MAX_SPECIES, existsInGen, damageClassForGen
-  moves.ts       moveForGen        evolution.ts  filterChainForGen
+  moves.ts       moveForGen / movesForGen  evolution.ts  filterChainForGen
   sprites.ts     spriteForGame     dex.ts / games.ts  registries
   tms.ts         tmsForGame / machineForMove
+  type-chart.ts  typesForGen / effectiveness
 scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
+src/app/[locale]/gen/[genId]/moves/        move catalog page (search, type +
+                                            damage-class filters, 50/page)
+src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
 ```
 
 **The pattern to copy for any new dataset:** `seed → resolver → verify script → doc row`.
@@ -67,6 +72,9 @@ scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
 - Each game has 50 TMs; HMs are 5 (Gen I), 7 (Gen II), 8 (Gen III) — **except
   FireRed/LeafGreen, which has only 7 HMs, no HM08 Dive** (RS/Emerald-only;
   no deep water to use it in FR/LG).
+- Gen 1's type chart has its own quirks, encoded in `src/data/type-chart/gen1.json`:
+  15 types (no Dark/Steel), Ghost→Psychic 0× (the famous bug), Bug→Poison 2×,
+  Poison→Bug 2×, Ice→Fire 1×. Gens 2–3 share an identical 17×17 chart.
 
 ### Known source traps (all documented in `docs/DATA-SOURCES.md`)
 - PokeAPI `past_types` is **broken** — do not use it.
@@ -84,15 +92,6 @@ scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
 
 ## Remaining work
 
-### Milestone 6 — Move catalog + type chart
-Searchable move list per game (data already seeded — `src/data/moves/*`, so this
-is mostly UI), plus the per-generation type effectiveness chart. **Gen 1's chart
-is 15×15 with its own quirks** (no Dark/Steel; Ghost does 0× vs Psychic due to
-the famous bug; Bug vs Poison is 2× in Gen 1 only); Gens 2–3 share a 17×17
-chart. Source: PokeAPI `/type/{id}` exposes `damage_relations` plus
-`past_damage_relations` — validate against Bulbapedia. `nav.moves` and
-`nav.typeChart` keys exist.
-
 ### Milestone 7 — Polish + deploy
 - Header nav actually linking to the dex/TM/moves/type-chart sections.
 - Evolution **item names are not translated** ("Thunder Stone" shows in PT).
@@ -106,14 +105,15 @@ chart. Source: PokeAPI `/type/{id}` exposes `damage_relations` plus
 
 ```bash
 npm run dev            # develop
-npm run verify:all     # 8 QA gates — run before every commit
+npm run verify:all     # 9 QA gates — run before every commit
 npm run build          # must stay green
 ```
 
 Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
-`verify:abilities` `verify:moves` `verify:evolution` `verify:tms`.
+`verify:abilities` `verify:moves` `verify:evolution` `verify:tms`
+`verify:type-chart`.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
-`seed:moves` `seed:sprites` `seed:tms`.
+`seed:moves` `seed:sprites` `seed:tms` `seed:type-chart`.
 
 ## Design
 
