@@ -20,6 +20,7 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { NATIONAL_MAX } from "./lib/gen-config.mjs";
 
 const BASE = "https://pokeapi.co/api/v2";
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -30,7 +31,6 @@ const CACHE = join(
 );
 
 const POOL_SIZE = 8;
-const NATIONAL_MAX = 386;
 
 const POKEDEXES = {
   kanto: { expectedCount: 151, outFile: "kanto.json" },

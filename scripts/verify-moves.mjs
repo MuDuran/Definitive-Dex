@@ -17,15 +17,14 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
 
-const SHOWDOWN_SHA = "bb179fbf8449e3c31632bd56f671ffb4404fa6e7";
 const RAW_BASE = `https://raw.githubusercontent.com/smogon/pokemon-showdown/${SHOWDOWN_SHA}/data`;
 
-const CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "gen2", "gen1"];
-const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354 };
+const CHAIN = SHOWDOWN_CHAIN;
 
 // Disputes adjudicated (via Bulbapedia, see docs/DATA-SOURCES.md) in
 // favor of OUR seeded data -- Showdown's data-file value is itself a
@@ -154,63 +153,10 @@ function toOurAccuracy(accuracy) {
   return accuracy === "always" ? null : accuracy;
 }
 
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
 async function main() {
   console.log(`Pinned Pokemon Showdown commit: ${SHOWDOWN_SHA}`);
-
-  console.log("Fetching current (latest-gen) moves.ts ...");
-  const currentText = await fetchText(`${RAW_BASE}/moves.ts`);
-  if (!currentText) throw new Error("failed to fetch data/moves.ts");
-  const currentEntries = parseEntries(currentText);
-
-  const modTexts = {};
-  for (const gen of CHAIN) {
-    console.log(`Fetching mods/${gen}/moves.ts ...`);
-    modTexts[gen] = await fetchText(`${RAW_BASE}/mods/${gen}/moves.ts`);
-    if (modTexts[gen] === null) console.log(`  (no moves.ts for ${gen} in this checkout -- skipping)`);
-  }
-
-  const resolved = new Map(); // num -> { basePower, accuracy, pp, type, category }
-  const keyToNum = new Map();
-
-  for (const [key, body] of currentEntries) {
-    const num = extractNum(body);
-    if (num === undefined || num < 1) continue;
-    keyToNum.set(key, num);
-    if (!resolved.has(num)) resolved.set(num, extractFields(body));
-  }
-
-  function applyMod(genName) {
-    const text = modTexts[genName];
-    if (!text) return;
-    const entries = parseEntries(text);
-    for (const [key, body] of entries) {
-      const num = keyToNum.get(key);
-      if (num === undefined) continue;
-      const current = resolved.get(num) ?? {};
-      const fields = extractFields(body);
-      resolved.set(num, {
-        basePower: fields.basePower ?? current.basePower,
-        accuracy: fields.accuracy ?? current.accuracy,
-        pp: fields.pp ?? current.pp,
-        type: fields.type ?? current.type,
-        category: fields.category ?? current.category
-      });
-    }
-  }
-
-  function cloneSnapshot() {
-    const copy = new Map();
-    for (const [num, v] of resolved) copy.set(num, { ...v });
-    return copy;
-  }
-
-  const snapshots = {};
-  for (const genName of CHAIN) {
-    applyMod(genName);
-    if (genName === "gen3") snapshots[3] = cloneSnapshot();
-    if (genName === "gen2") snapshots[2] = cloneSnapshot();
-    if (genName === "gen1") snapshots[1] = cloneSnapshot();
-  }
 
   const report = [];
   const failures = [];
@@ -220,103 +166,163 @@ async function main() {
   let changedChecked = 0;
   let categoryGapCount = 0;
 
-  for (const g of [1, 2, 3]) {
-    const ours = JSON.parse(readFileSync(join(MOVES_DIR, `gen${g}.json`), "utf8"));
-    const oursById = new Map(ours.map((m) => [m.id, m]));
-    if (ours.length !== GEN_MAX_MOVE_ID[g]) {
-      failures.push(`gen${g}.json has ${ours.length} entries, expected ${GEN_MAX_MOVE_ID[g]}`);
+  if (OFFLINE) {
+    console.log("SKIPPED (offline): fetching Pokemon Showdown data/moves.ts + mods/*/moves.ts");
+    report.push("SKIPPED (offline): per-move cross-check against Pokemon Showdown data (gens 1-3)");
+  } else {
+    console.log("Fetching current (latest-gen) moves.ts ...");
+    const currentText = await fetchText(`${RAW_BASE}/moves.ts`);
+    if (!currentText) throw new Error("failed to fetch data/moves.ts");
+    const currentEntries = parseEntries(currentText);
+
+    const modTexts = {};
+    for (const gen of CHAIN) {
+      console.log(`Fetching mods/${gen}/moves.ts ...`);
+      modTexts[gen] = await fetchText(`${RAW_BASE}/mods/${gen}/moves.ts`);
+      if (modTexts[gen] === null) console.log(`  (no moves.ts for ${gen} in this checkout -- skipping)`);
     }
 
-    for (let id = 1; id <= GEN_MAX_MOVE_ID[g]; id++) {
-      const ourMove = oursById.get(id);
-      const sd = snapshots[g].get(id);
-      if (!ourMove) {
-        failures.push(`gen${g}: our data missing move id ${id}`);
-        continue;
+    const resolved = new Map(); // num -> { basePower, accuracy, pp, type, category }
+    const keyToNum = new Map();
+
+    for (const [key, body] of currentEntries) {
+      const num = extractNum(body);
+      if (num === undefined || num < 1) continue;
+      keyToNum.set(key, num);
+      if (!resolved.has(num)) resolved.set(num, extractFields(body));
+    }
+
+    function applyMod(genName) {
+      const text = modTexts[genName];
+      if (!text) return;
+      const entries = parseEntries(text);
+      for (const [key, body] of entries) {
+        const num = keyToNum.get(key);
+        if (num === undefined) continue;
+        const current = resolved.get(num) ?? {};
+        const fields = extractFields(body);
+        resolved.set(num, {
+          basePower: fields.basePower ?? current.basePower,
+          accuracy: fields.accuracy ?? current.accuracy,
+          pp: fields.pp ?? current.pp,
+          type: fields.type ?? current.type,
+          category: fields.category ?? current.category
+        });
       }
-      if (!sd) {
-        // No Showdown move with this num -- can't cross-check, skip.
-        continue;
+    }
+
+    function cloneSnapshot() {
+      const copy = new Map();
+      for (const [num, v] of resolved) copy.set(num, { ...v });
+      return copy;
+    }
+
+    const snapshots = {};
+    for (const genName of CHAIN) {
+      applyMod(genName);
+      if (genName === "gen3") snapshots[3] = cloneSnapshot();
+      if (genName === "gen2") snapshots[2] = cloneSnapshot();
+      if (genName === "gen1") snapshots[1] = cloneSnapshot();
+    }
+
+    for (const g of [1, 2, 3]) {
+      const ours = JSON.parse(readFileSync(join(MOVES_DIR, `gen${g}.json`), "utf8"));
+      const oursById = new Map(ours.map((m) => [m.id, m]));
+      if (ours.length !== GEN_MAX_MOVE_ID[g]) {
+        failures.push(`gen${g}.json has ${ours.length} entries, expected ${GEN_MAX_MOVE_ID[g]}`);
       }
 
-      const sdPower = toOurPower(sd.basePower);
-      const sdAccuracy = toOurAccuracy(sd.accuracy);
-      const sdType = sd.type;
-      const sdPP = sd.pp;
-      const sdCategory = sd.category;
-
-      const rawDiffs = [];
-      if (sdType !== undefined && sdType !== ourMove.type) {
-        rawDiffs.push({ field: "type", text: `type ours=${ourMove.type} showdown=${sdType}` });
-      }
-      if (sdPower !== undefined && sdPower !== ourMove.power) {
-        rawDiffs.push({ field: "power", text: `power ours=${ourMove.power} showdown=${sdPower}` });
-      }
-      if (sdAccuracy !== undefined && sdAccuracy !== ourMove.accuracy) {
-        rawDiffs.push({ field: "accuracy", text: `accuracy ours=${ourMove.accuracy} showdown=${sdAccuracy}` });
-      }
-      if (sdPP !== undefined && sdPP !== ourMove.pp) {
-        rawDiffs.push({ field: "pp", text: `pp ours=${ourMove.pp} showdown=${sdPP}` });
-      }
-
-      // ADJUDICATED: some disputes are settled in favor of OUR data --
-      // Showdown's cross-check value is itself the artifact (a data-file
-      // representation quirk, not a real historical fact). These are
-      // skipped from failure and printed as a NOTE instead. See
-      // docs/DATA-SOURCES.md, "Adjudicated move-data disputes".
-      const diffs = [];
-      for (const d of rawDiffs) {
-        const adjudication = ADJUDICATED_SKIP.find(
-          (a) => a.name === ourMove.name && a.field === d.field && a.gens.includes(g)
-        );
-        if (adjudication) {
-          adjudicatedNotes.push(`  NOTE gen${g} ${ourMove.name.padEnd(16)} ${d.text} -- ${adjudication.reason}`);
-        } else {
-          diffs.push(d.text);
+      for (let id = 1; id <= GEN_MAX_MOVE_ID[g]; id++) {
+        const ourMove = oursById.get(id);
+        const sd = snapshots[g].get(id);
+        if (!ourMove) {
+          failures.push(`gen${g}: our data missing move id ${id}`);
+          continue;
         }
-      }
-      // NOTE: category is intentionally NOT cross-checked against
-      // Showdown's `category` field. Investigation (see script header
-      // comment) showed Showdown's data/moves.ts + mods/genN/moves.ts
-      // never override `category` for the type-driven gen1-3 physical/
-      // special split (e.g. fire-punch, gust, razor-leaf, bite, ...);
-      // the field always holds the CURRENT (post-gen4, move-based)
-      // category. Showdown's battle engine applies the real gen1-3
-      // type-derived split in code elsewhere, not in this data file.
-      // Comparing our damageClass to this field produces ~130 false
-      // "disagreements" that are a representation gap in the source,
-      // not real data disputes -- so damageClass is validated by
-      // construction (it's mechanically derived from the resolved
-      // type via the same rule as src/lib/gen-mechanics.ts) instead.
-      if (sdCategory !== undefined && sdCategory !== ourMove.damageClass) {
-        categoryGapCount++;
-      }
+        if (!sd) {
+          // No Showdown move with this num -- can't cross-check, skip.
+          continue;
+        }
 
-      // Is this move historically different from its current (gen-latest)
-      // values, by our own data? Used only for the aggregate summary.
-      const currentEntryBody = [...currentEntries.entries()].find(([k]) => keyToNum.get(k) === id);
-      let historicallyChanged = false;
-      if (currentEntryBody) {
-        const cur = extractFields(currentEntryBody[1]);
-        const curPower = toOurPower(cur.basePower);
-        const curAccuracy = toOurAccuracy(cur.accuracy);
-        historicallyChanged =
-          cur.type !== ourMove.type ||
-          curPower !== ourMove.power ||
-          curAccuracy !== ourMove.accuracy ||
-          cur.pp !== ourMove.pp ||
-          cur.category !== ourMove.damageClass;
-      }
+        const sdPower = toOurPower(sd.basePower);
+        const sdAccuracy = toOurAccuracy(sd.accuracy);
+        const sdType = sd.type;
+        const sdPP = sd.pp;
+        const sdCategory = sd.category;
 
-      if (diffs.length > 0) {
-        const line = `FAIL gen${g} ${ourMove.name.padEnd(16)} ${diffs.join(", ")}`;
-        report.push(line);
-        failures.push(line);
-        disputes.push({ gen: g, name: ourMove.name, diffs });
-      } else if (historicallyChanged) {
-        changedChecked++;
-      } else {
-        unchangedPass++;
+        const rawDiffs = [];
+        if (sdType !== undefined && sdType !== ourMove.type) {
+          rawDiffs.push({ field: "type", text: `type ours=${ourMove.type} showdown=${sdType}` });
+        }
+        if (sdPower !== undefined && sdPower !== ourMove.power) {
+          rawDiffs.push({ field: "power", text: `power ours=${ourMove.power} showdown=${sdPower}` });
+        }
+        if (sdAccuracy !== undefined && sdAccuracy !== ourMove.accuracy) {
+          rawDiffs.push({ field: "accuracy", text: `accuracy ours=${ourMove.accuracy} showdown=${sdAccuracy}` });
+        }
+        if (sdPP !== undefined && sdPP !== ourMove.pp) {
+          rawDiffs.push({ field: "pp", text: `pp ours=${ourMove.pp} showdown=${sdPP}` });
+        }
+
+        // ADJUDICATED: some disputes are settled in favor of OUR data --
+        // Showdown's cross-check value is itself the artifact (a data-file
+        // representation quirk, not a real historical fact). These are
+        // skipped from failure and printed as a NOTE instead. See
+        // docs/DATA-SOURCES.md, "Adjudicated move-data disputes".
+        const diffs = [];
+        for (const d of rawDiffs) {
+          const adjudication = ADJUDICATED_SKIP.find(
+            (a) => a.name === ourMove.name && a.field === d.field && a.gens.includes(g)
+          );
+          if (adjudication) {
+            adjudicatedNotes.push(`  NOTE gen${g} ${ourMove.name.padEnd(16)} ${d.text} -- ${adjudication.reason}`);
+          } else {
+            diffs.push(d.text);
+          }
+        }
+        // NOTE: category is intentionally NOT cross-checked against
+        // Showdown's `category` field. Investigation (see script header
+        // comment) showed Showdown's data/moves.ts + mods/genN/moves.ts
+        // never override `category` for the type-driven gen1-3 physical/
+        // special split (e.g. fire-punch, gust, razor-leaf, bite, ...);
+        // the field always holds the CURRENT (post-gen4, move-based)
+        // category. Showdown's battle engine applies the real gen1-3
+        // type-derived split in code elsewhere, not in this data file.
+        // Comparing our damageClass to this field produces ~130 false
+        // "disagreements" that are a representation gap in the source,
+        // not real data disputes -- so damageClass is validated by
+        // construction (it's mechanically derived from the resolved
+        // type via the same rule as src/lib/gen-mechanics.ts) instead.
+        if (sdCategory !== undefined && sdCategory !== ourMove.damageClass) {
+          categoryGapCount++;
+        }
+
+        // Is this move historically different from its current (gen-latest)
+        // values, by our own data? Used only for the aggregate summary.
+        const currentEntryBody = [...currentEntries.entries()].find(([k]) => keyToNum.get(k) === id);
+        let historicallyChanged = false;
+        if (currentEntryBody) {
+          const cur = extractFields(currentEntryBody[1]);
+          const curPower = toOurPower(cur.basePower);
+          const curAccuracy = toOurAccuracy(cur.accuracy);
+          historicallyChanged =
+            cur.type !== ourMove.type ||
+            curPower !== ourMove.power ||
+            curAccuracy !== ourMove.accuracy ||
+            cur.pp !== ourMove.pp ||
+            cur.category !== ourMove.damageClass;
+        }
+
+        if (diffs.length > 0) {
+          const line = `FAIL gen${g} ${ourMove.name.padEnd(16)} ${diffs.join(", ")}`;
+          report.push(line);
+          failures.push(line);
+          disputes.push({ gen: g, name: ourMove.name, diffs });
+        } else if (historicallyChanged) {
+          changedChecked++;
+        } else {
+          unchangedPass++;
+        }
       }
     }
   }
@@ -412,6 +418,14 @@ async function main() {
     `  category not cross-checked (Showdown data-file representation gap, see script header): ${categoryGapCount} moves`
   );
   console.log(`  hard-assertion failures: ${hardFail}`);
+
+  const perMoveChecksRun = unchangedPass + changedChecked + disputes.length;
+  const checksRun = hard.length + perMoveChecksRun;
+  const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
+  console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
+  if (OFFLINE && checksRun === 0) {
+    console.log("OFFLINE: no local checks for this gate — nothing verified");
+  }
 
   const totalFailures = failures.length + hardFail;
   if (totalFailures === 0) {

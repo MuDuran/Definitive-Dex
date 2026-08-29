@@ -17,6 +17,9 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
+import { GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
+
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataDir = join(__dirname, "..", "src", "data", "gen");
@@ -136,156 +139,161 @@ function pass(line) {
   report.push(`PASS ${line}`);
 }
 
-// -- Deliverable 1 setup: fetch all 386 gen-3 species from PokeAPI ------
-const apiById = new Map();
-await pool(gen3, 8, async (p) => {
-  const data = await fetchPokemon(p.id);
-  apiById.set(p.id, data);
-});
+if (OFFLINE) {
+  report.push("SKIPPED (offline): PokeAPI cross-check (stats agreement, hardcoded expectations)");
+  report.push("SKIPPED (offline): pokemondb.net 3rd-source cross-check (stats and types)");
+} else {
+  // -- Deliverable 1 setup: fetch all 386 gen-3 species from PokeAPI ------
+  const apiById = new Map();
+  await pool(gen3, 8, async (p) => {
+    const data = await fetchPokemon(p.id);
+    apiById.set(p.id, data);
+  });
 
-// -- Check 1: agreement / whitelist ------------------------------------
-let agreementCount = 0;
-const actualDiffs = [];
-for (const p of gen3) {
-  const api = apiById.get(p.id);
-  const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
-  const changed = [];
-  for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
-    if (p.stats[seedKey] !== apiStats[apiKey]) {
-      changed.push(`${seedKey}: ${p.stats[seedKey]}->${apiStats[apiKey]}`);
+  // -- Check 1: agreement / whitelist ------------------------------------
+  let agreementCount = 0;
+  const actualDiffs = [];
+  for (const p of gen3) {
+    const api = apiById.get(p.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const changed = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (p.stats[seedKey] !== apiStats[apiKey]) {
+        changed.push(`${seedKey}: ${p.stats[seedKey]}->${apiStats[apiKey]}`);
+      }
+    }
+    if (changed.length === 0) {
+      agreementCount++;
+    } else {
+      actualDiffs.push({ id: p.id, name: p.name, changed });
     }
   }
-  if (changed.length === 0) {
-    agreementCount++;
-  } else {
-    actualDiffs.push({ id: p.id, name: p.name, changed });
-  }
-}
 
-for (const d of actualDiffs) {
-  if (EXPECTED_DIFF.has(d.id)) {
-    pass(`stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} whitelisted (${d.changed.join(", ")})`);
-  } else {
-    fail(`stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} NOT in whitelist (${d.changed.join(", ")})`);
-  }
-}
-
-// Sanity: every whitelisted id should actually differ (catches a stale
-// whitelist entry if the underlying data ever changes).
-const actualDiffIds = new Set(actualDiffs.map((d) => d.id));
-for (const id of EXPECTED_DIFF) {
-  if (!actualDiffIds.has(id)) {
-    fail(`stat-diff #${String(id).padStart(3, "0")} whitelisted but no longer differs from PokeAPI (stale whitelist entry)`);
-  }
-}
-
-pass(`agreement: ${agreementCount}/${gen3.length} species have seeded gen3 stats == PokeAPI current stats`);
-pass(`documented differences: ${actualDiffs.length} species (whitelist size ${EXPECTED_DIFF.size})`);
-
-// -- Check 2: hardcoded expectation table ------------------------------
-for (const e of EXPECTATIONS) {
-  const p = gen3.find((x) => x.id === e.id);
-  const api = apiById.get(e.id);
-  const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
-  const seededVal = p.stats[e.stat];
-  const currentVal = apiStats[STAT_API_KEY[e.stat]];
-  const ok = p.name === e.name && seededVal === e.seeded && currentVal === e.current && seededVal !== currentVal;
-  const line = `expect #${String(e.id).padStart(3, "0")} ${e.name.padEnd(10)} ${e.stat}: seeded=${seededVal} (want ${e.seeded}) current=${currentVal} (want ${e.current})`;
-  if (ok) { pass(line); } else { fail(line); }
-}
-
-// -- Check 3rd-source: pokemondb.net/pokedex/all cross-check ------------
-// Third independent source (policy: docs/DATA-SOURCES.md "Verification
-// policy"). We only need pokemondb's base-form stats and types for ids
-// 1-386.
-const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: 386 });
-
-let threeSourceAgreementCount = 0;
-for (const p of gen3) {
-  if (actualDiffIds.has(p.id)) continue; // handled in the whitelisted-diff pass below
-  const rows = pokemondbById.get(p.id);
-  if (!rows) {
-    fail(`pokemondb-3src #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
-    continue;
-  }
-  const pdb = pickBaseForm(rows);
-  const api = apiById.get(p.id);
-  const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
-  const changed = [];
-  for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
-    if (p.stats[seedKey] !== pdb.stats[seedKey]) {
-      changed.push(`${seedKey}: seeded=${p.stats[seedKey]} pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+  for (const d of actualDiffs) {
+    if (EXPECTED_DIFF.has(d.id)) {
+      pass(`stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} whitelisted (${d.changed.join(", ")})`);
+    } else {
+      fail(`stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} NOT in whitelist (${d.changed.join(", ")})`);
     }
   }
-  if (changed.length === 0) {
-    threeSourceAgreementCount++;
-  } else {
-    fail(
-      `pokemondb-3src #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} disagrees with pokemondb (seeded/pokeapi agree with each other): ${changed.join(", ")}`
-    );
-  }
-}
-pass(
-  `three-source agreement: ${threeSourceAgreementCount}/${gen3.length - actualDiffIds.size} non-whitelisted species have seeded gen3 == PokeAPI current == pokemondb base-form stats`
-);
 
-// For the 41 whitelisted species (seeded gen3 deliberately differs from
-// PokeAPI current due to a documented later-gen buff), pokemondb should
-// agree with PokeAPI's CURRENT stats -- confirming pokemondb reflects
-// modern values, and that our seeded historical value is a deliberate
-// difference, not a typo.
-for (const d of actualDiffs) {
-  if (!EXPECTED_DIFF.has(d.id)) continue; // already reported as a hard FAIL above
-  const p = gen3.find((x) => x.id === d.id);
-  const api = apiById.get(d.id);
-  const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
-  const rows = pokemondbById.get(d.id);
-  if (!rows) {
-    fail(`pokemondb-whitelist #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
-    continue;
-  }
-  const pdb = pickBaseForm(rows);
-  const mismatches = [];
-  for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
-    if (apiStats[apiKey] !== pdb.stats[seedKey]) {
-      mismatches.push(`${seedKey}: pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+  // Sanity: every whitelisted id should actually differ (catches a stale
+  // whitelist entry if the underlying data ever changes).
+  const actualDiffIds = new Set(actualDiffs.map((d) => d.id));
+  for (const id of EXPECTED_DIFF) {
+    if (!actualDiffIds.has(id)) {
+      fail(`stat-diff #${String(id).padStart(3, "0")} whitelisted but no longer differs from PokeAPI (stale whitelist entry)`);
     }
   }
-  const summary = Object.keys(STAT_API_KEY)
-    .map((k) => `${k} seeded=${p.stats[k]}/pokeapi=${apiStats[STAT_API_KEY[k]]}/pokemondb=${pdb.stats[k]}`)
-    .join(" ");
-  if (mismatches.length === 0) {
-    report.push(`NOTE/PASS whitelist-3src #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} ${summary}`);
-  } else {
-    fail(`whitelist-3src #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} pokemondb doesn't match PokeAPI current: ${mismatches.join(", ")}`);
-  }
-}
 
-// -- Check 3rd-source: types (all 386 base forms) ------------------------
-// Another agent is actively rewriting src/data/dex/*.json, so to stay
-// decoupled we read current types from the cached PokeAPI responses
-// (already fetched into apiById above) rather than that in-flux data.
-let typeAgreementCount = 0;
-for (const p of gen3) {
-  const api = apiById.get(p.id);
-  const apiTypes = (api.types ?? []).map((t) => t.type.name).sort();
-  const rows = pokemondbById.get(p.id);
-  if (!rows) {
-    fail(`pokemondb-types #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
-    continue;
+  pass(`agreement: ${agreementCount}/${gen3.length} species have seeded gen3 stats == PokeAPI current stats`);
+  pass(`documented differences: ${actualDiffs.length} species (whitelist size ${EXPECTED_DIFF.size})`);
+
+  // -- Check 2: hardcoded expectation table ------------------------------
+  for (const e of EXPECTATIONS) {
+    const p = gen3.find((x) => x.id === e.id);
+    const api = apiById.get(e.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const seededVal = p.stats[e.stat];
+    const currentVal = apiStats[STAT_API_KEY[e.stat]];
+    const ok = p.name === e.name && seededVal === e.seeded && currentVal === e.current && seededVal !== currentVal;
+    const line = `expect #${String(e.id).padStart(3, "0")} ${e.name.padEnd(10)} ${e.stat}: seeded=${seededVal} (want ${e.seeded}) current=${currentVal} (want ${e.current})`;
+    if (ok) { pass(line); } else { fail(line); }
   }
-  const pdb = pickBaseForm(rows);
-  const pdbTypes = [...pdb.types].sort();
-  const ok = JSON.stringify(apiTypes) === JSON.stringify(pdbTypes);
-  if (ok) {
-    typeAgreementCount++;
-  } else {
-    fail(
-      `pokemondb-types #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} pokeapi=${apiTypes.join("/")} pokemondb=${pdbTypes.join("/")}`
-    );
+
+  // -- Check 3rd-source: pokemondb.net/pokedex/all cross-check ------------
+  // Third independent source (policy: docs/DATA-SOURCES.md "Verification
+  // policy"). We only need pokemondb's base-form stats and types for ids
+  // 1-386.
+  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: NATIONAL_MAX });
+
+  let threeSourceAgreementCount = 0;
+  for (const p of gen3) {
+    if (actualDiffIds.has(p.id)) continue; // handled in the whitelisted-diff pass below
+    const rows = pokemondbById.get(p.id);
+    if (!rows) {
+      fail(`pokemondb-3src #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseForm(rows);
+    const api = apiById.get(p.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const changed = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (p.stats[seedKey] !== pdb.stats[seedKey]) {
+        changed.push(`${seedKey}: seeded=${p.stats[seedKey]} pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+      }
+    }
+    if (changed.length === 0) {
+      threeSourceAgreementCount++;
+    } else {
+      fail(
+        `pokemondb-3src #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} disagrees with pokemondb (seeded/pokeapi agree with each other): ${changed.join(", ")}`
+      );
+    }
   }
+  pass(
+    `three-source agreement: ${threeSourceAgreementCount}/${gen3.length - actualDiffIds.size} non-whitelisted species have seeded gen3 == PokeAPI current == pokemondb base-form stats`
+  );
+
+  // For the 41 whitelisted species (seeded gen3 deliberately differs from
+  // PokeAPI current due to a documented later-gen buff), pokemondb should
+  // agree with PokeAPI's CURRENT stats -- confirming pokemondb reflects
+  // modern values, and that our seeded historical value is a deliberate
+  // difference, not a typo.
+  for (const d of actualDiffs) {
+    if (!EXPECTED_DIFF.has(d.id)) continue; // already reported as a hard FAIL above
+    const p = gen3.find((x) => x.id === d.id);
+    const api = apiById.get(d.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const rows = pokemondbById.get(d.id);
+    if (!rows) {
+      fail(`pokemondb-whitelist #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseForm(rows);
+    const mismatches = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (apiStats[apiKey] !== pdb.stats[seedKey]) {
+        mismatches.push(`${seedKey}: pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+      }
+    }
+    const summary = Object.keys(STAT_API_KEY)
+      .map((k) => `${k} seeded=${p.stats[k]}/pokeapi=${apiStats[STAT_API_KEY[k]]}/pokemondb=${pdb.stats[k]}`)
+      .join(" ");
+    if (mismatches.length === 0) {
+      report.push(`NOTE/PASS whitelist-3src #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} ${summary}`);
+    } else {
+      fail(`whitelist-3src #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} pokemondb doesn't match PokeAPI current: ${mismatches.join(", ")}`);
+    }
+  }
+
+  // -- Check 3rd-source: types (all 386 base forms) ------------------------
+  // Another agent is actively rewriting src/data/dex/*.json, so to stay
+  // decoupled we read current types from the cached PokeAPI responses
+  // (already fetched into apiById above) rather than that in-flux data.
+  let typeAgreementCount = 0;
+  for (const p of gen3) {
+    const api = apiById.get(p.id);
+    const apiTypes = (api.types ?? []).map((t) => t.type.name).sort();
+    const rows = pokemondbById.get(p.id);
+    if (!rows) {
+      fail(`pokemondb-types #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseForm(rows);
+    const pdbTypes = [...pdb.types].sort();
+    const ok = JSON.stringify(apiTypes) === JSON.stringify(pdbTypes);
+    if (ok) {
+      typeAgreementCount++;
+    } else {
+      fail(
+        `pokemondb-types #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} pokeapi=${apiTypes.join("/")} pokemondb=${pdbTypes.join("/")}`
+      );
+    }
+  }
+  pass(`type agreement: ${typeAgreementCount}/${gen3.length} base forms have PokeAPI current types == pokemondb types`);
 }
-pass(`type agreement: ${typeAgreementCount}/${gen3.length} base forms have PokeAPI current types == pokemondb types`);
 
 // -- Check 3: gen1 shape check ------------------------------------------
 const GEN1_KEYS = ["hp", "atk", "def", "spe", "spc"];
@@ -336,7 +344,7 @@ function seededRandomIds(count, max, seed) {
   return [...ids].sort((a, b) => a - b);
 }
 
-const sampleIds = seededRandomIds(20, 151, 20260828);
+const sampleIds = seededRandomIds(20, GEN_MAX_SPECIES[1], 20260828);
 for (const id of sampleIds) {
   const p1 = gen1.find((x) => x.id === id);
   const p2 = gen2ById.get(id);
@@ -360,6 +368,16 @@ for (const id of sampleIds) {
 }
 
 console.log(report.join("\n"));
+
+const checksRun = report.filter(
+  (l) => l.startsWith("PASS") || l.startsWith("FAIL") || l.startsWith("NOTE/PASS")
+).length;
+const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
+console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
+if (OFFLINE && checksRun === 0) {
+  console.log("OFFLINE: no local checks for this gate — nothing verified");
+}
+
 console.log(
   `\n${failures === 0 ? "ALL CHECKS PASSED" : `${failures} CHECK(S) FAILED`}${
     warnings ? ` (${warnings} warning(s))` : ""

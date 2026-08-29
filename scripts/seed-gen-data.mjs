@@ -28,11 +28,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
 
 // Pinned to a specific commit so re-running this script is reproducible.
 // Obtained via: GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
-const SHOWDOWN_SHA = "bb179fbf8449e3c31632bd56f671ffb4404fa6e7";
-
 const RAW_BASE = `https://raw.githubusercontent.com/smogon/pokemon-showdown/${SHOWDOWN_SHA}/data`;
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -114,9 +113,7 @@ const GEN3_ABILITY_FIXES = new Map();
 // Real gen chain, newest to oldest. "gen3" is included but is expected
 // to 404 in this checkout; the script tolerates that (and would happily
 // pick it up if Showdown ever adds one).
-const CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "gen2", "gen1"];
-
-const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386 };
+const CHAIN = SHOWDOWN_CHAIN;
 
 async function fetchText(url) {
   const res = await fetch(url);
@@ -253,7 +250,7 @@ async function main() {
   }
 
   const misses = [];
-  for (let id = 1; id <= 386; id++) {
+  for (let id = 1; id <= NATIONAL_MAX; id++) {
     const apiName = idToApiName.get(id);
     if (!apiName) {
       misses.push(`id ${id}: missing from dex JSON`);
@@ -482,7 +479,7 @@ async function main() {
       pristineCurrent.set(num, { baseStats: extractBaseStats(body) });
     }
   }
-  const ids386 = Array.from({ length: 386 }, (_, i) => i + 1);
+  const ids386 = Array.from({ length: NATIONAL_MAX }, (_, i) => i + 1);
   const diffFromCurrent = countDiffs(pristineCurrent, snapshots.gen3, ids386);
 
   console.log("\nSummary:");

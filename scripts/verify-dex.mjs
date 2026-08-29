@@ -18,9 +18,12 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { NATIONAL_MAX } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "src", "data", "dex");
+
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 function loadDex(file) {
   return JSON.parse(readFileSync(join(DATA_DIR, file), "utf8"));
@@ -64,10 +67,10 @@ for (const { key, data, expectedCount } of DEXES) {
     seenEntryNumbers.add(e.entryNumber);
     if (seenIds.has(e.id)) idsInRange = false; // dupes not expected within one dex
     seenIds.add(e.id);
-    if (!(e.id >= 1 && e.id <= 386)) idsInRange = false;
+    if (!(e.id >= 1 && e.id <= NATIONAL_MAX)) idsInRange = false;
   }
   check(`${key} entryNumber contiguous 1..${data.length}, no dupes`, contiguous);
-  check(`${key} every id within 1..386, no dupes`, idsInRange);
+  check(`${key} every id within 1..${NATIONAL_MAX}, no dupes`, idsInRange);
 }
 
 // Boundary entries.
@@ -150,6 +153,10 @@ async function fetchPokemonDbEntries(url) {
 
 for (const { key, data } of DEXES) {
   const url = PDB_PAGES[key];
+  if (OFFLINE) {
+    report.push(`SKIPPED (offline): ${key} pokemondb cross-check (${url})`);
+    continue;
+  }
   let pdbEntries;
   try {
     pdbEntries = await fetchPokemonDbEntries(url);
@@ -197,5 +204,13 @@ for (const { key, data } of DEXES) {
 }
 
 console.log(report.join("\n"));
+
+const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
+const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
+console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
+if (OFFLINE && checksRun === 0) {
+  console.log("OFFLINE: no local checks for this gate — nothing verified");
+}
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

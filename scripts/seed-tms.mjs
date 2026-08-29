@@ -46,18 +46,26 @@ const CACHE_DIR =
 
 const CONCURRENCY = 8;
 
-// Version groups this project supports, and the expected HM count for
-// each (TMs are always 50 across gens 1-3).
+// Version groups this project supports, and the expected TM/HM/TR counts
+// for each. TR (Technical Record) is a Gen VIII mechanic -- always 0 here
+// since this project currently only seeds Gens I-III, but the field
+// exists so a later milestone can widen this table without reshaping it.
+//
+// NOTE: this table is intentionally duplicated in verify-tms.mjs's FILES
+// table (rather than imported from here). verify-tms.mjs is meant to be
+// an INDEPENDENT check on the seeded output -- a bug in this seeder that
+// also corrupted TARGET_GROUPS wouldn't be caught if the verifier trusted
+// the same shared constant. Keep the two tables in sync by hand; a
+// mismatch between them is a real signal, not duplication to clean up.
 const TARGET_GROUPS = {
-  "red-blue": 5,
-  yellow: 5,
-  "gold-silver": 7,
-  crystal: 7,
-  "ruby-sapphire": 8,
-  emerald: 8,
-  "firered-leafgreen": 7
+  "red-blue": { tm: 50, hm: 5, tr: 0 },
+  yellow: { tm: 50, hm: 5, tr: 0 },
+  "gold-silver": { tm: 50, hm: 7, tr: 0 },
+  crystal: { tm: 50, hm: 7, tr: 0 },
+  "ruby-sapphire": { tm: 50, hm: 8, tr: 0 },
+  emerald: { tm: 50, hm: 8, tr: 0 },
+  "firered-leafgreen": { tm: 50, hm: 7, tr: 0 }
 };
-const EXPECTED_TM_COUNT = 50;
 
 // Curated exclusions: machines PokeAPI reports for a version group that
 // are not actually obtainable in those games. See the header comment
@@ -105,7 +113,10 @@ async function fetchAll(ids) {
 }
 
 function parseItem(itemName) {
-  const match = /^(tm|hm)(\d+)$/.exec(itemName);
+  // "tr##" (Technical Record, Gen VIII) is dormant today -- no TR games
+  // are seeded yet -- but the parsing branch is real so a later
+  // milestone can widen TARGET_GROUPS without touching this function.
+  const match = /^(tm|hm|tr)(\d+)$/.exec(itemName);
   if (!match) {
     throw new Error(`unrecognized machine item name "${itemName}"`);
   }
@@ -134,7 +145,9 @@ async function main() {
 
   mkdirSync(OUT_DIR, { recursive: true });
 
-  for (const [group, expectedHmCount] of Object.entries(TARGET_GROUPS)) {
+  const KIND_ORDER = { tm: 0, hm: 1, tr: 2 };
+
+  for (const [group, expectedCounts] of Object.entries(TARGET_GROUPS)) {
     const rawEntries = byGroup.get(group);
     if (!rawEntries || rawEntries.length === 0) {
       throw new Error(`no machines found for version group "${group}"`);
@@ -144,21 +157,25 @@ async function main() {
     const entries = rawEntries.filter((e) => !excluded.has(e.machine));
 
     entries.sort((a, b) => {
-      if (a.kind !== b.kind) return a.kind === "tm" ? -1 : 1;
+      if (a.kind !== b.kind) return KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
       return a.number - b.number;
     });
 
     const tmCount = entries.filter((e) => e.kind === "tm").length;
     const hmCount = entries.filter((e) => e.kind === "hm").length;
-    if (tmCount !== EXPECTED_TM_COUNT) {
-      throw new Error(`${group}: expected ${EXPECTED_TM_COUNT} TMs, found ${tmCount}`);
+    const trCount = entries.filter((e) => e.kind === "tr").length;
+    if (tmCount !== expectedCounts.tm) {
+      throw new Error(`${group}: expected ${expectedCounts.tm} TMs, found ${tmCount}`);
     }
-    if (hmCount !== expectedHmCount) {
-      throw new Error(`${group}: expected ${expectedHmCount} HMs, found ${hmCount}`);
+    if (hmCount !== expectedCounts.hm) {
+      throw new Error(`${group}: expected ${expectedCounts.hm} HMs, found ${hmCount}`);
+    }
+    if (trCount !== expectedCounts.tr) {
+      throw new Error(`${group}: expected ${expectedCounts.tr} TRs, found ${trCount}`);
     }
 
     writeFileSync(join(OUT_DIR, `${group}.json`), JSON.stringify(entries));
-    console.log(`${group}.json: ${tmCount} TMs, ${hmCount} HMs`);
+    console.log(`${group}.json: ${tmCount} TMs, ${hmCount} HMs, ${trCount} TRs`);
   }
 
   console.log("\nSeed complete.");

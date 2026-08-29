@@ -65,14 +65,22 @@ function loadMoves(gen) {
   return JSON.parse(readFileSync(join(MOVES_DIR, `gen${gen}.json`), "utf8"));
 }
 
+// Mirrors seed-tms.mjs's TARGET_GROUPS {tm,hm,tr} shape.
+//
+// NOTE: this table is intentionally duplicated from seed-tms.mjs's
+// TARGET_GROUPS rather than imported -- this script is meant to be an
+// INDEPENDENT check on the seeded output (source #2), so it deliberately
+// does not share the seeder's own expectation table. Keep the two in
+// sync by hand; a mismatch between them is a real signal, not
+// duplication to clean up.
 const FILES = [
-  { key: "red-blue", gen: 1, hmCount: 5 },
-  { key: "yellow", gen: 1, hmCount: 5 },
-  { key: "gold-silver", gen: 2, hmCount: 7 },
-  { key: "crystal", gen: 2, hmCount: 7 },
-  { key: "ruby-sapphire", gen: 3, hmCount: 8 },
-  { key: "emerald", gen: 3, hmCount: 8 },
-  { key: "firered-leafgreen", gen: 3, hmCount: 7 }
+  { key: "red-blue", gen: 1, counts: { tm: 50, hm: 5, tr: 0 } },
+  { key: "yellow", gen: 1, counts: { tm: 50, hm: 5, tr: 0 } },
+  { key: "gold-silver", gen: 2, counts: { tm: 50, hm: 7, tr: 0 } },
+  { key: "crystal", gen: 2, counts: { tm: 50, hm: 7, tr: 0 } },
+  { key: "ruby-sapphire", gen: 3, counts: { tm: 50, hm: 8, tr: 0 } },
+  { key: "emerald", gen: 3, counts: { tm: 50, hm: 8, tr: 0 } },
+  { key: "firered-leafgreen", gen: 3, counts: { tm: 50, hm: 7, tr: 0 } }
 ];
 
 let failures = 0;
@@ -91,7 +99,7 @@ function check(label, ok, detail = "") {
 const dataByKey = new Map();
 const movesByGen = new Map();
 
-for (const { key, gen, hmCount } of FILES) {
+for (const { key, gen, counts } of FILES) {
   const loaded = tryLoadTms(key);
   if (loaded && loaded.__error) {
     check(`${key} loads as valid JSON`, false, loaded.__error);
@@ -102,24 +110,38 @@ for (const { key, gen, hmCount } of FILES) {
   dataByKey.set(key, data);
   if (!movesByGen.has(gen)) movesByGen.set(gen, new Set(loadMoves(gen).map((m) => m.name)));
 
+  const { tm: tmCount, hm: hmCount, tr: trCount } = counts;
   const tms = data.filter((e) => e.kind === "tm");
   const hms = data.filter((e) => e.kind === "hm");
+  const trs = data.filter((e) => e.kind === "tr");
 
-  check(`${key} total entries == tms(50) + hms(${hmCount})`, data.length === 50 + hmCount, `got ${data.length}`);
-  check(`${key} exactly 50 TMs`, tms.length === 50, `got ${tms.length}`);
+  check(
+    `${key} total entries == tms(${tmCount}) + hms(${hmCount}) + trs(${trCount})`,
+    data.length === tmCount + hmCount + trCount,
+    `got ${data.length}`
+  );
+  check(`${key} exactly ${tmCount} TMs`, tms.length === tmCount, `got ${tms.length}`);
   check(`${key} exactly ${hmCount} HMs`, hms.length === hmCount, `got ${hms.length}`);
+  check(`${key} exactly ${trCount} TRs`, trs.length === trCount, `got ${trs.length}`);
 
-  // TM numbers 1..50 unique/contiguous.
+  // TM numbers 1..tmCount unique/contiguous.
   const tmNumbers = new Set(tms.map((e) => e.number));
   let tmContiguous = tmNumbers.size === tms.length;
-  for (let n = 1; n <= 50; n++) if (!tmNumbers.has(n)) tmContiguous = false;
-  check(`${key} TM numbers 1..50 unique/contiguous`, tmContiguous);
+  for (let n = 1; n <= tmCount; n++) if (!tmNumbers.has(n)) tmContiguous = false;
+  check(`${key} TM numbers 1..${tmCount} unique/contiguous`, tmContiguous);
 
   // HM numbers 1..hmCount unique/contiguous.
   const hmNumbers = new Set(hms.map((e) => e.number));
   let hmContiguous = hmNumbers.size === hms.length;
   for (let n = 1; n <= hmCount; n++) if (!hmNumbers.has(n)) hmContiguous = false;
   check(`${key} HM numbers 1..${hmCount} unique/contiguous`, hmContiguous);
+
+  // TR numbers 1..trCount unique/contiguous (dormant: trCount is 0 for
+  // every currently-seeded version group, so this trivially passes).
+  const trNumbers = new Set(trs.map((e) => e.number));
+  let trContiguous = trNumbers.size === trs.length;
+  for (let n = 1; n <= trCount; n++) if (!trNumbers.has(n)) trContiguous = false;
+  check(`${key} TR numbers 1..${trCount} unique/contiguous`, trContiguous);
 
   // machine label == kind + zero-padded number.
   let labelsOk = true;
@@ -302,6 +324,12 @@ console.log(report.join("\n"));
 console.log("\nSummary:");
 console.log(`  structural/cross-file/coverage checks: ${report.length} (${report.filter((r) => r.startsWith("FAIL")).length} failed)`);
 console.log(`  hard assertions: ${HARD.length} (${hardFail} failed)`);
+
+// No network calls in this gate (see file header), so there is nothing to
+// skip offline -- --offline / VERIFY_OFFLINE are accepted (for a uniform
+// verify:offline chain) but never change what runs here.
+const checksRun = report.length + HARD.length;
+console.log(`\n${checksRun} checks run, 0 skipped (offline)`);
 
 if (failures === 0) {
   console.log("\nALL CHECKS PASSED");

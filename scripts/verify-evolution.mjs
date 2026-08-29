@@ -20,6 +20,9 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
+
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
 
@@ -250,7 +253,7 @@ async function runNamedCases() {
 // --- sweep: species 1-386 ---
 
 async function runSweep() {
-  const ids = Array.from({ length: 386 }, (_, i) => i + 1);
+  const ids = Array.from({ length: NATIONAL_MAX }, (_, i) => i + 1);
   const seenChains = new Set();
   let chainsFetched = 0;
   let sweepFailures = 0;
@@ -271,7 +274,7 @@ async function runSweep() {
     }
 
     for (const gen of [1, 2, 3]) {
-      const cap = { 1: 151, 2: 251, 3: 386 }[gen];
+      const cap = GEN_MAX_SPECIES[gen];
       let stages;
       try {
         stages = flat(filterChainForGen(chain, gen));
@@ -302,12 +305,26 @@ async function runSweep() {
 
 // --- run ---
 
-await runNamedCases();
-const sweepStats = await runSweep();
+let sweepStats = { chainsFetched: 0, sweepFailures: 0, oddities: [] };
+if (OFFLINE) {
+  report.push("SKIPPED (offline): named-case checks against PokeAPI evolution-chain data");
+  report.push("SKIPPED (offline): sweep of species 1-386 against PokeAPI evolution-chain data");
+} else {
+  await runNamedCases();
+  sweepStats = await runSweep();
+}
 
 console.log(report.join("\n"));
 console.log(
   `\nSweep stats: ${sweepStats.chainsFetched} unique evolution chains checked across species 1-386, ${sweepStats.sweepFailures} violation(s).`
 );
+
+const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
+const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
+console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
+if (OFFLINE && checksRun === 0) {
+  console.log("OFFLINE: no local checks for this gate — nothing verified");
+}
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

@@ -12,9 +12,12 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { NATIONAL_MAX } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "src", "data", "sprites");
+
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 const report = [];
 let failures = 0;
@@ -43,12 +46,12 @@ const KEYS = {
   gold: { pathSeg: "generation-ii/gold", min: 1, max: 251, exact: true },
   silver: { pathSeg: "generation-ii/silver", min: 1, max: 251, exact: true },
   crystal: { pathSeg: "generation-ii/crystal", min: 1, max: 251, exact: true },
-  "ruby-sapphire": { pathSeg: "generation-iii/ruby-sapphire", min: 1, max: 386, exact: true },
-  emerald: { pathSeg: "generation-iii/emerald", min: 1, max: 386, exact: true },
+  "ruby-sapphire": { pathSeg: "generation-iii/ruby-sapphire", min: 1, max: NATIONAL_MAX, exact: true },
+  emerald: { pathSeg: "generation-iii/emerald", min: 1, max: NATIONAL_MAX, exact: true },
   "firered-leafgreen": {
     pathSeg: "generation-iii/firered-leafgreen",
     min: 1,
-    max: 386,
+    max: NATIONAL_MAX,
     exact: false
   }
 };
@@ -106,11 +109,11 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 {
   const ids = Object.keys(defaultData).map(Number);
   const sorted = [...ids].sort((a, b) => a - b);
-  const ok = sorted.length === 386 && sorted[0] === 1 && sorted[385] === 386;
+  const ok = sorted.length === NATIONAL_MAX && sorted[0] === 1 && sorted[NATIONAL_MAX - 1] === NATIONAL_MAX;
   if (ok) {
-    pass("default: exact coverage 1-386");
+    pass(`default: exact coverage 1-${NATIONAL_MAX}`);
   } else {
-    fail(`default: expected exact coverage 1-386, got ${sorted.length} entries`);
+    fail(`default: expected exact coverage 1-${NATIONAL_MAX}, got ${sorted.length} entries`);
   }
   const empties = Object.values(defaultData).filter((url) => !url).length;
   if (empties === 0) {
@@ -141,23 +144,27 @@ const SAMPLE = [
   ["firered-leafgreen", 1] // Bulbasaur
 ];
 
-for (const [key, id] of SAMPLE) {
-  const url = data[key][String(id)];
-  if (!url) {
-    fail(`live check ${key} #${id}: no seeded URL to check`);
-    continue;
-  }
-  try {
-    let res = await fetch(url, { method: "HEAD" });
-    if (!res.ok) res = await fetch(url); // some hosts don't support HEAD well
-    const contentType = res.headers.get("content-type") ?? "";
-    if (res.ok && contentType.includes("image/png")) {
-      pass(`live check ${key} #${id}: HTTP ${res.status}, content-type ${contentType} -> ${url}`);
-    } else {
-      fail(`live check ${key} #${id}: HTTP ${res.status}, content-type ${contentType} -> ${url}`);
+if (OFFLINE) {
+  report.push(`SKIPPED (offline): live HTTP sample (${SAMPLE.length} sprite URLs)`);
+} else {
+  for (const [key, id] of SAMPLE) {
+    const url = data[key][String(id)];
+    if (!url) {
+      fail(`live check ${key} #${id}: no seeded URL to check`);
+      continue;
     }
-  } catch (err) {
-    fail(`live check ${key} #${id}: request error ${err.message} -> ${url}`);
+    try {
+      let res = await fetch(url, { method: "HEAD" });
+      if (!res.ok) res = await fetch(url); // some hosts don't support HEAD well
+      const contentType = res.headers.get("content-type") ?? "";
+      if (res.ok && contentType.includes("image/png")) {
+        pass(`live check ${key} #${id}: HTTP ${res.status}, content-type ${contentType} -> ${url}`);
+      } else {
+        fail(`live check ${key} #${id}: HTTP ${res.status}, content-type ${contentType} -> ${url}`);
+      }
+    } catch (err) {
+      fail(`live check ${key} #${id}: request error ${err.message} -> ${url}`);
+    }
   }
 }
 
@@ -258,6 +265,9 @@ function pngTransparency(buf) {
   return { colorType, hasTrns, transparent: hasTrns || alphaColorType };
 }
 
+if (OFFLINE) {
+  report.push(`SKIPPED (offline): PNG transparency sample (${TRANSPARENCY_SAMPLE.length} sprite URLs)`);
+} else {
 for (const [key, id] of TRANSPARENCY_SAMPLE) {
   const url = data[key][String(id)];
   if (!url) {
@@ -280,6 +290,7 @@ for (const [key, id] of TRANSPARENCY_SAMPLE) {
   } catch (err) {
     fail(`png transparency ${key} #${id}: request/parse error ${err.message} -> ${url}`);
   }
+}
 }
 
 // -- Game -> sprite key mapping totality -------------------------------------
@@ -318,5 +329,13 @@ for (const [gameId, key] of Object.entries(GAME_SPRITE_KEY)) {
 // -- Summary ------------------------------------------------------------
 
 console.log(report.join("\n"));
+
+const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
+const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
+console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
+if (OFFLINE && checksRun === 0) {
+  console.log("OFFLINE: no local checks for this gate — nothing verified");
+}
+
 console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
 process.exit(failures === 0 ? 0 : 1);

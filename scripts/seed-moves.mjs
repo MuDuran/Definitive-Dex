@@ -41,6 +41,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { GEN_MAX_MOVE_ID } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "moves");
@@ -49,8 +50,7 @@ const MOVE_OVERRIDES_PATH = join(__dirname, "..", "src", "data", "history", "mov
 const CACHE_DIR =
   "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
 
-const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354 };
-const MAX_ID = 354;
+const MAX_ID = GEN_MAX_MOVE_ID[3];
 const CONCURRENCY = 8;
 
 // Static version-group name -> generation map. Built from all version
@@ -99,6 +99,50 @@ const SPECIAL_TYPES = new Set([
 function damageClassForType(moveType, currentDamageClass) {
   if (currentDamageClass === "status") return "status";
   return SPECIAL_TYPES.has(moveType) ? "special" : "physical";
+}
+
+// Resolves a move's damageClass as of generation g.
+//
+// Gens 1-3 predate the real physical/special split (it's derived purely
+// from type back then -- see damageClassForType above and the file
+// header comment). Gen 4 onward introduced the real per-move
+// damage_class (physical/special/status independent of type), so this
+// branch must NOT apply the type-derived SPECIAL_TYPES override there.
+//
+// This is dormant for now -- only gens 1-3 are seeded (see the `for (const
+// g of [1, 2, 3])` loop in main()) -- but is reviewed live starting
+// Milestone 9, so it's written as real, exercised-by-shape logic rather
+// than a stub.
+//
+// Checked against PokeAPI's documented /move/{id} schema: `past_values`
+// entries only ever carry accuracy / effect_chance / effect_entries /
+// flavor_text_entries / power / pp / type / version_group -- there is no
+// `damage_class` key in a past_values entry. That matches the real game
+// history too: a move's physical/special/status classification has never
+// changed across Gen IV-IX (unlike type, power, accuracy, or pp, which
+// have). So for gen >= 4 there is no historical damage_class value to
+// resolve -- this function still walks past_values defensively (in case
+// PokeAPI ever adds the field, or a move's data is inconsistent) and
+// falls back to the move's current, real damage_class otherwise.
+function resolveDamageClassForGen(move, type, g, pastValues) {
+  const currentDamageClass = move.damage_class?.name ?? "status";
+
+  if (g <= 3) {
+    return damageClassForType(type, currentDamageClass);
+  }
+
+  // Gen 4+: use the move's real damage_class, respecting past_values IF
+  // it ever carries a damage_class entry for a version group at/after g
+  // (see comment above: this never happens in practice, but the logic is
+  // real and would resolve correctly if PokeAPI's schema ever changed).
+  const entries = pastValues
+    .filter((pv) => pv.damage_class && pv.damage_class.name)
+    .map((pv) => ({ gen: vgGen(pv.version_group.name), value: pv.damage_class.name }))
+    .sort((a, b) => a.gen - b.gen);
+  for (const entry of entries) {
+    if (entry.gen > g) return entry.value;
+  }
+  return currentDamageClass;
 }
 
 function vgGen(vgName) {
@@ -190,8 +234,7 @@ function resolveMoveForGen(move, g, typeOverride, disagreements, moveOverrides) 
     type = override.typeBefore;
   }
 
-  const currentDamageClass = move.damage_class?.name ?? "status";
-  const damageClass = damageClassForType(type, currentDamageClass);
+  const damageClass = resolveDamageClassForGen(move, type, g, pastValues);
 
   const resolved = {
     id: move.id,
@@ -213,7 +256,7 @@ function resolveMoveForGen(move, g, typeOverride, disagreements, moveOverrides) 
       if (!o.gens.includes(g)) continue;
       resolved[fieldToKey(o.field)] = o.value;
       if (o.field === "type") {
-        resolved.damageClass = damageClassForType(o.value, currentDamageClass);
+        resolved.damageClass = resolveDamageClassForGen(move, o.value, g, pastValues);
       }
     }
   }

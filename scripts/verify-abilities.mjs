@@ -47,6 +47,8 @@ const gen3Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "ge
 // isHidden is intentionally ignored, not asserted on.)
 const gen3 = gen3Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
 
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
 const CACHE_DIR =
   "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
 mkdirSync(CACHE_DIR, { recursive: true });
@@ -169,121 +171,133 @@ function warn(line) {
   warnings++;
 }
 
-const apiById = new Map();
-await pool(gen3, 8, async (p) => {
-  apiById.set(p.id, await fetchPokemon(p.id));
-});
-
-// Hard check (a): no seeded gen3 ability may have debuted after Gen
-// III. This is the regression guard for the exact bug this file was
-// written to catch (Clefairy seeded with Magic Guard, a Gen IV
-// ability) — reuses the same cached /ability/{name} lookups as
-// seed-gen-data.mjs's intro-gen filter.
-const allSeededAbilityNames = new Set();
-for (const p of gen3) for (const a of p.abilities) allSeededAbilityNames.add(a);
-// Also pre-fetch every ability PokeAPI currently lists (needed below to
-// classify seeded/PokeAPI mismatches as "unrecorded slot addition" vs
-// real FAIL), not just the ones we kept in the seed.
-const allAbilityNamesNeeded = new Set(allSeededAbilityNames);
-for (const p of gen3) {
-  for (const a of resolveGen3Abilities(apiById.get(p.id))) allAbilityNamesNeeded.add(a);
-}
-const abilityGenByName = new Map();
-const abilityFetchErrors = [];
-await pool([...allAbilityNamesNeeded], 8, async (name) => {
-  try {
-    abilityGenByName.set(name, await fetchAbilityGen(name));
-  } catch (err) {
-    abilityFetchErrors.push(`${name}: ${err.message}`);
-  }
-});
-if (abilityFetchErrors.length > 0) {
-  throw new Error(`Failed to resolve debut generation for abilities:\n${abilityFetchErrors.join("\n")}`);
-}
-
-const lateAbilitiesFound = [];
-for (const p of gen3) {
-  for (const a of p.abilities) {
-    const gen = abilityGenByName.get(a);
-    if (gen > 3) lateAbilitiesFound.push(`#${String(p.id).padStart(3, "0")} ${p.name}: "${a}" (Gen ${gen})`);
-  }
-}
-if (lateAbilitiesFound.length === 0) {
-  pass(`hard-check: no seeded gen3 ability debuted after Gen III (${allSeededAbilityNames.size} unique abilities checked)`);
+if (OFFLINE) {
+  report.push("SKIPPED (offline): PokeAPI cross-check of gen3 abilities (hard checks, named cases, per-species comparison)");
 } else {
-  fail(`hard-check: seeded gen3 abilities that debuted after Gen III:\n  ${lateAbilitiesFound.join("\n  ")}`);
-}
+  const apiById = new Map();
+  await pool(gen3, 8, async (p) => {
+    apiById.set(p.id, await fetchPokemon(p.id));
+  });
 
-// Named hard cases — must match exactly regardless of the WARN
-// downgrade path below.
-const NAMED_CASES = [
-  { id: 35, name: "clefairy", expected: ["cute-charm"] },
-  { id: 36, name: "clefable", expected: ["cute-charm"] },
-  { id: 94, name: "gengar", expected: ["levitate"] },
-  { id: 257, name: "blaziken", expected: ["blaze"] },
-  { id: 279, name: "pelipper", expected: ["keen-eye"] }
-];
-for (const { id, name, expected } of NAMED_CASES) {
-  const p = gen3.find((x) => x.id === id);
-  const ok = p && JSON.stringify([...p.abilities].sort()) === JSON.stringify([...expected].sort());
-  const label = `named-case #${String(id).padStart(3, "0")} ${name} abilities === ${JSON.stringify(expected)}`;
-  if (ok) {
-    pass(label);
-  } else {
-    fail(`${label}, got ${JSON.stringify(p?.abilities)}`);
+  // Hard check (a): no seeded gen3 ability may have debuted after Gen
+  // III. This is the regression guard for the exact bug this file was
+  // written to catch (Clefairy seeded with Magic Guard, a Gen IV
+  // ability) — reuses the same cached /ability/{name} lookups as
+  // seed-gen-data.mjs's intro-gen filter.
+  const allSeededAbilityNames = new Set();
+  for (const p of gen3) for (const a of p.abilities) allSeededAbilityNames.add(a);
+  // Also pre-fetch every ability PokeAPI currently lists (needed below to
+  // classify seeded/PokeAPI mismatches as "unrecorded slot addition" vs
+  // real FAIL), not just the ones we kept in the seed.
+  const allAbilityNamesNeeded = new Set(allSeededAbilityNames);
+  for (const p of gen3) {
+    for (const a of resolveGen3Abilities(apiById.get(p.id))) allAbilityNamesNeeded.add(a);
   }
-}
-
-for (const p of gen3) {
-  const api = apiById.get(p.id);
-  const expected = resolveGen3Abilities(api);
-  const seeded = [...p.abilities].sort();
-  const exp = [...expected].sort();
-  if (JSON.stringify(seeded) === JSON.stringify(exp)) {
-    pass(`#${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} ${JSON.stringify(seeded)}`);
-    continue;
+  const abilityGenByName = new Map();
+  const abilityFetchErrors = [];
+  await pool([...allAbilityNamesNeeded], 8, async (name) => {
+    try {
+      abilityGenByName.set(name, await fetchAbilityGen(name));
+    } catch (err) {
+      abilityFetchErrors.push(`${name}: ${err.message}`);
+    }
+  });
+  if (abilityFetchErrors.length > 0) {
+    throw new Error(`Failed to resolve debut generation for abilities:\n${abilityFetchErrors.join("\n")}`);
   }
 
-  // Generalized "unrecorded slot addition" check: WARN (not FAIL) when
-  // seeded is a strict subset of PokeAPI's current set, and every extra
-  // ability is explained as an unrecorded slot addition either because:
-  //   (a) the ability itself debuted (globally, per PokeAPI's own
-  //       /ability/{name} data) after Gen III — e.g. Magic Guard, a
-  //       Gen IV ability, can't have been on Clefairy in Gen III; or
-  //   (b) the ability predates Gen III (e.g. Drizzle, Drought,
-  //       Oblivious) but Bulbapedia confirms THIS SPECIES specifically
-  //       gained it as a new slot in a later generation — PokeAPI's
-  //       ability-debut-generation check can't catch this case (the
-  //       ability already existed elsewhere in Gen III), so it relies
-  //       on the manually audited BULBAPEDIA_AUDITED_SLOT_ADDITIONS map.
-  const seededMissingFromExp = seeded.filter((a) => !exp.includes(a));
-  const extras = exp.filter((a) => !seeded.includes(a));
-  const extraGens = extras.map((a) => abilityGenByName.get(a));
-  const audited = BULBAPEDIA_AUDITED_SLOT_ADDITIONS.get(p.id);
-  const isAuditedAddition =
-    audited && extras.length === 1 && extras[0] === audited.added && seededMissingFromExp.length === 0;
-  const isUnrecordedAddition =
-    seededMissingFromExp.length === 0 &&
-    extras.length > 0 &&
-    (extraGens.every((g) => g !== undefined && g > 3) || isAuditedAddition);
-
-  if (isUnrecordedAddition) {
-    const citation = isAuditedAddition
-      ? ` (Bulbapedia-audited: gained in Gen ${audited.genAdded} — ability itself predates Gen III but this species' slot addition does not)`
-      : ` — ${JSON.stringify(extras)} debuted Gen ${extraGens.join(",")}`;
-    warn(
-      `#${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} PokeAPI current=${JSON.stringify(
-        exp
-      )}${citation}; past_abilities does not record slot additions`
-    );
+  const lateAbilitiesFound = [];
+  for (const p of gen3) {
+    for (const a of p.abilities) {
+      const gen = abilityGenByName.get(a);
+      if (gen > 3) lateAbilitiesFound.push(`#${String(p.id).padStart(3, "0")} ${p.name}: "${a}" (Gen ${gen})`);
+    }
+  }
+  if (lateAbilitiesFound.length === 0) {
+    pass(`hard-check: no seeded gen3 ability debuted after Gen III (${allSeededAbilityNames.size} unique abilities checked)`);
   } else {
-    fail(
-      `#${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} expected=${JSON.stringify(exp)}`
-    );
+    fail(`hard-check: seeded gen3 abilities that debuted after Gen III:\n  ${lateAbilitiesFound.join("\n  ")}`);
+  }
+
+  // Named hard cases — must match exactly regardless of the WARN
+  // downgrade path below.
+  const NAMED_CASES = [
+    { id: 35, name: "clefairy", expected: ["cute-charm"] },
+    { id: 36, name: "clefable", expected: ["cute-charm"] },
+    { id: 94, name: "gengar", expected: ["levitate"] },
+    { id: 257, name: "blaziken", expected: ["blaze"] },
+    { id: 279, name: "pelipper", expected: ["keen-eye"] }
+  ];
+  for (const { id, name, expected } of NAMED_CASES) {
+    const p = gen3.find((x) => x.id === id);
+    const ok = p && JSON.stringify([...p.abilities].sort()) === JSON.stringify([...expected].sort());
+    const label = `named-case #${String(id).padStart(3, "0")} ${name} abilities === ${JSON.stringify(expected)}`;
+    if (ok) {
+      pass(label);
+    } else {
+      fail(`${label}, got ${JSON.stringify(p?.abilities)}`);
+    }
+  }
+
+  for (const p of gen3) {
+    const api = apiById.get(p.id);
+    const expected = resolveGen3Abilities(api);
+    const seeded = [...p.abilities].sort();
+    const exp = [...expected].sort();
+    if (JSON.stringify(seeded) === JSON.stringify(exp)) {
+      pass(`#${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} ${JSON.stringify(seeded)}`);
+      continue;
+    }
+
+    // Generalized "unrecorded slot addition" check: WARN (not FAIL) when
+    // seeded is a strict subset of PokeAPI's current set, and every extra
+    // ability is explained as an unrecorded slot addition either because:
+    //   (a) the ability itself debuted (globally, per PokeAPI's own
+    //       /ability/{name} data) after Gen III — e.g. Magic Guard, a
+    //       Gen IV ability, can't have been on Clefairy in Gen III; or
+    //   (b) the ability predates Gen III (e.g. Drizzle, Drought,
+    //       Oblivious) but Bulbapedia confirms THIS SPECIES specifically
+    //       gained it as a new slot in a later generation — PokeAPI's
+    //       ability-debut-generation check can't catch this case (the
+    //       ability already existed elsewhere in Gen III), so it relies
+    //       on the manually audited BULBAPEDIA_AUDITED_SLOT_ADDITIONS map.
+    const seededMissingFromExp = seeded.filter((a) => !exp.includes(a));
+    const extras = exp.filter((a) => !seeded.includes(a));
+    const extraGens = extras.map((a) => abilityGenByName.get(a));
+    const audited = BULBAPEDIA_AUDITED_SLOT_ADDITIONS.get(p.id);
+    const isAuditedAddition =
+      audited && extras.length === 1 && extras[0] === audited.added && seededMissingFromExp.length === 0;
+    const isUnrecordedAddition =
+      seededMissingFromExp.length === 0 &&
+      extras.length > 0 &&
+      (extraGens.every((g) => g !== undefined && g > 3) || isAuditedAddition);
+
+    if (isUnrecordedAddition) {
+      const citation = isAuditedAddition
+        ? ` (Bulbapedia-audited: gained in Gen ${audited.genAdded} — ability itself predates Gen III but this species' slot addition does not)`
+        : ` — ${JSON.stringify(extras)} debuted Gen ${extraGens.join(",")}`;
+      warn(
+        `#${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} PokeAPI current=${JSON.stringify(
+          exp
+        )}${citation}; past_abilities does not record slot additions`
+      );
+    } else {
+      fail(
+        `#${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} expected=${JSON.stringify(exp)}`
+      );
+    }
   }
 }
 
 console.log(report.join("\n"));
+
+const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL") || l.startsWith("WARN")).length;
+const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
+console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
+if (OFFLINE && checksRun === 0) {
+  console.log("OFFLINE: no local checks for this gate — nothing verified");
+}
+
 console.log(
   `\n${failures === 0 ? "ALL CHECKS PASSED" : `${failures} CHECK(S) FAILED`}${warnings ? ` (${warnings} WARN(S))` : ""}`
 );

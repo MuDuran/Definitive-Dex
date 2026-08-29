@@ -33,6 +33,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { TARGET_GENS } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -55,7 +56,6 @@ const GENERATION_NUMBER = {
   "generation-ix": 9
 };
 
-const TARGET_GENS = [1, 2, 3];
 const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17 };
 
 // Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this

@@ -30,6 +30,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { TARGET_GENS } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -75,7 +76,7 @@ const EXPECTED_ROSTER = { 1: GEN1_TYPES, 2: GEN23_TYPES, 3: GEN23_TYPES };
 
 const chartByGen = new Map();
 
-for (const gen of [1, 2, 3]) {
+for (const gen of TARGET_GENS) {
   const loaded = tryLoadChart(gen);
   if (loaded && loaded.__error) {
     check(`gen${gen} loads as valid JSON`, false, loaded.__error);
@@ -211,7 +212,7 @@ failures += hardFail;
 // 3. Resolver-facing invariant: moves' types resolve within the roster
 // ---------------------------------------------------------------------
 
-for (const gen of [1, 2, 3]) {
+for (const gen of TARGET_GENS) {
   const chart = chartByGen.get(gen);
   if (!chart) continue;
   const rosterSet = new Set(Object.keys(chart));
@@ -227,6 +228,12 @@ console.log(report.join("\n"));
 console.log("\nSummary:");
 console.log(`  structural/invariant checks: ${report.length} (${report.filter((r) => r.startsWith("FAIL")).length} failed)`);
 console.log(`  hard assertions: ${HARD.length} (${hardFail} failed)`);
+
+// No network calls in this gate (see file header), so there is nothing to
+// skip offline -- --offline / VERIFY_OFFLINE are accepted (for a uniform
+// verify:offline chain) but never change what runs here.
+const checksRun = report.length + HARD.length;
+console.log(`\n${checksRun} checks run, 0 skipped (offline)`);
 
 if (failures === 0) {
   console.log("\nALL CHECKS PASSED");
