@@ -34,3 +34,11 @@ export function moveForGen(name: string, gen: 1 | 2 | 3): GenMove | null {
   if (gen === 2) return gen2ByName.get(name) ?? null;
   return gen3ByName.get(name) ?? null;
 }
+
+// The full seeded move roster for a generation, as a copy (callers are
+// free to sort/filter without mutating the shared source arrays).
+export function movesForGen(gen: 1 | 2 | 3): GenMove[] {
+  if (gen === 1) return (gen1 as GenMove[]).slice();
+  if (gen === 2) return (gen2 as GenMove[]).slice();
+  return (gen3 as GenMove[]).slice();
+}

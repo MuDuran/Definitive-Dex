@@ -5,7 +5,6 @@
     "generation": "Ger.",
     "game": "Jogo",
     "loading": "Carregando…",
-    "comingSoon": "Em breve",
     "error": "Não foi possível carregar os dados dos Pokémon. Verifique a conexão e tente novamente.",
     "retry": "Tentar novamente",
     "notFound": "Esta página saiu andando. Volte para o início.",
@@ -52,7 +51,6 @@
   },
   "dex": {
     "gameSelected": "Mostrando dados de",
-    "comingSoon": "A lista de golpes e a tabela de tipos deste jogo chegam nos próximos marcos.",
     "speciesCount": "{count} Pokémon",
     "searchPlaceholder": "Buscar por nome ou número…",
     "filterType": "Filtrar por tipo",
@@ -149,5 +147,36 @@
     "happinessNight": "Amizade alta, durante a noite",
     "beauty": "Beleza máxima",
     "unknown": "Condição especial"
+  },
+  "genPage": {
+    "movesDesc": "Veja todos os {count} golpes da Geração {gen}, com poder, precisão e PP como funcionavam em {game}.",
+    "typeChartDesc": "Veja todos os confrontos de tipo da Geração {gen} — o que é superefetivo, o que resiste e o que é imune."
+  },
+  "movesPage": {
+    "title": "Catálogo de Golpes",
+    "note": "Todos os golpes da Geração {gen}, como funcionam em {game}",
+    "count": "{count} golpes",
+    "filterClass": "Filtrar por categoria",
+    "allClasses": "Todas as categorias",
+    "results": "{shown} de {total} golpes",
+    "noResults": "Nenhum golpe encontrado.",
+    "columns": {
+      "id": "#",
+      "move": "Golpe"
+    }
+  },
+  "typeChart": {
+    "title": "Tabela de Tipos",
+    "note": "Linhas atacam, colunas defendem — a Geração {gen} tem {count} tipos",
+    "attacker": "Atacante",
+    "defender": "Defensor",
+    "legend": {
+      "superEffective": "2× — superefetivo",
+      "notVeryEffective": "½× — pouco efetivo",
+      "noEffect": "0× — sem efeito",
+      "neutral": "1× — neutro"
+    },
+    "gen1Quirks": "Peculiaridades da Geração I: Pokémon do tipo Psíquico são imunes a golpes do tipo Fantasma por causa de um bug (corrigido a partir da Geração II, quando Fantasma passa a ser superefetivo contra Psíquico); golpes de Inseto e Veneno são superefetivos um contra o outro; golpes de Gelo causam dano neutro contra o tipo Fogo em vez de serem resistidos; e os tipos Sinistro e Aço ainda não existem.",
+    "sharedNote": "As Gerações II e III compartilham a mesma tabela de tipos."
   }
 }

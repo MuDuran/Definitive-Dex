@@ -5,7 +5,6 @@
     "generation": "Gen",
     "game": "Game",
     "loading": "Loading…",
-    "comingSoon": "Coming soon",
     "error": "Could not load Pokémon data. Check your connection and try again.",
     "retry": "Try again",
     "notFound": "This page wandered off. Head back home.",
@@ -52,7 +51,6 @@
   },
   "dex": {
     "gameSelected": "Viewing data for",
-    "comingSoon": "The moves list and type chart for this game arrive in the next milestones.",
     "speciesCount": "{count} Pokémon",
     "searchPlaceholder": "Search by name or number…",
     "filterType": "Filter by type",
@@ -149,5 +147,36 @@
     "happinessNight": "High friendship, nighttime",
     "beauty": "Max Beauty",
     "unknown": "Special condition"
+  },
+  "genPage": {
+    "movesDesc": "Browse all {count} moves of Generation {gen}, with power, accuracy and PP as they worked in {game}.",
+    "typeChartDesc": "See every type matchup for Generation {gen} — what's super effective, what resists, and what's immune."
+  },
+  "movesPage": {
+    "title": "Move Catalog",
+    "note": "All Generation {gen} moves, as they work in {game}",
+    "count": "{count} moves",
+    "filterClass": "Filter by category",
+    "allClasses": "All categories",
+    "results": "{shown} of {total} moves",
+    "noResults": "No moves found.",
+    "columns": {
+      "id": "#",
+      "move": "Move"
+    }
+  },
+  "typeChart": {
+    "title": "Type Chart",
+    "note": "Rows attack, columns defend — Generation {gen} has {count} types",
+    "attacker": "Attacker",
+    "defender": "Defender",
+    "legend": {
+      "superEffective": "2× — super effective",
+      "notVeryEffective": "½× — not very effective",
+      "noEffect": "0× — no effect",
+      "neutral": "1× — neutral"
+    },
+    "gen1Quirks": "Generation I quirks: Psychic-types are immune to Ghost-type moves due to a bug (fixed from Gen II onward, where Ghost is super effective against Psychic); Bug and Poison moves are both super effective against each other; Ice moves deal neutral damage to Fire-types instead of being resisted; and Dark and Steel types don't exist yet.",
+    "sharedNote": "Generations II and III share this same type chart."
   }
 }

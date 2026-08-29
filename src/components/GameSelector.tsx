@@ -27,7 +27,9 @@ export function GameSelector() {
   const selected = getGame(searchParams.get("game"));
 
   // Prefer the generation shown in the URL, then the selected game's.
-  const pathMatch = pathname.match(/^\/gen\/(\d+)$/);
+  // Matches both the gen page itself (/gen/2) and its subpages
+  // (/gen/2/moves, /gen/2/type-chart).
+  const pathMatch = pathname.match(/^\/gen\/(\d+)(?:\/|$)/);
   const pathGen = pathMatch ? Number(pathMatch[1]) : undefined;
   const gen: Generation =
     pathGen && (GENERATIONS as readonly number[]).includes(pathGen)

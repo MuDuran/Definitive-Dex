@@ -1,7 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Link } from "@/i18n/routing";
 import { DexGrid } from "@/components/DexGrid";
 import { TmList } from "@/components/gen/TmList";
+import { movesForGen } from "@/lib/moves";
+import { typesForGen } from "@/lib/type-chart";
 import {
   GENERATIONS,
   getGame,
@@ -19,8 +22,8 @@ const POKEDEX_REGION_KEY: Record<PokedexId, "kanto" | "johto" | "hoenn"> = {
   hoenn: "hoenn"
 };
 
-// Regional dex page. The Pokédex grid is live; TM/HM tables, moves and
-// the type chart land in the following milestones.
+// Regional dex page: the Pokédex grid, TM/HM table, and link cards to
+// the moves catalog and type chart subpages.
 export default async function GenPage(
   props: PageProps<"/[locale]/gen/[genId]">
 ) {
@@ -40,9 +43,24 @@ export default async function GenPage(
 
   const t = await getTranslations();
 
+  const moveCount = movesForGen(gen as 1 | 2 | 3).length;
+  const typeCount = typesForGen(gen as 1 | 2 | 3).length;
+
   const sections = [
-    { title: t("nav.moves"), body: t("common.comingSoon") },
-    { title: t("nav.typeChart"), body: t("common.comingSoon") }
+    {
+      title: t("nav.moves"),
+      body: t("genPage.movesDesc", {
+        count: moveCount,
+        gen,
+        game: t(`games.${activeGame.id}`)
+      }),
+      href: `/gen/${gen}/moves?game=${activeGame.id}`
+    },
+    {
+      title: t("nav.typeChart"),
+      body: t("genPage.typeChartDesc", { count: typeCount, gen }),
+      href: `/gen/${gen}/type-chart?game=${activeGame.id}`
+    }
   ];
 
   return (
@@ -60,23 +78,28 @@ export default async function GenPage(
         </p>
       </div>
 
-      <div className="mt-4 rounded-xl border border-line bg-accent-soft p-4 text-sm text-ink-muted">
-        {t("dex.comingSoon")}
-      </div>
-
       <DexGrid gen={gen} pokedex={activeGame.pokedex} game={activeGame} />
 
       <TmList game={activeGame} />
 
       <div className="mt-10 grid gap-4 sm:grid-cols-2">
         {sections.map((s) => (
-          <div
+          <Link
             key={s.title}
-            className="rounded-2xl border border-dashed border-line-strong bg-surface p-6"
+            href={s.href}
+            className="group rounded-2xl border border-line bg-surface p-6 shadow-sm transition-colors hover:border-line-strong"
           >
-            <h2 className="font-semibold text-ink">{s.title}</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-semibold text-ink">{s.title}</h2>
+              <span
+                aria-hidden
+                className="text-accent transition-transform group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </div>
             <p className="mt-2 text-sm text-ink-faint">{s.body}</p>
-          </div>
+          </Link>
         ))}
       </div>
     </div>
