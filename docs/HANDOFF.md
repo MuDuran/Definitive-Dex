@@ -41,13 +41,14 @@ pt-BR), TanStack Query v5. Scope: Generations I–IV, 15 games.
 
 ```
 src/data/        seeded, committed JSON — no runtime API calls for core data
-  dex/           kanto | original-johto | hoenn  (per-GAME dex, entry numbers)
-  gen/           gen1 | gen2 | gen3  (base stats; gen1 has the single `spc`)
-  moves/         gen1 | gen2 | gen3  (power/accuracy/pp/type/damageClass)
-  sprites/       one file per game sprite set + default.json
+  dex/           kanto | original-johto | hoenn | original-sinnoh |
+                 extended-sinnoh | updated-johto  (per-GAME dex, entry numbers)
+  gen/           gen1..gen4  (base stats + abilities; gen1 has the single `spc`)
+  moves/         gen1..gen4  (power/accuracy/pp/type/damageClass)
+  sprites/       one file per game sprite set + default.json (default 1-493)
   history/       curated corrections: type-changes.json, move-overrides.json
-  tms/           per-version-group TM/HM lists; FRLG has 7 HMs
-  type-chart/    gen1 | gen2 | gen3  (sparse attacker→defender→multiplier maps)
+  tms/           per-version-group TM/HM lists; FRLG has 7 HMs, Gen IV 92+8
+  type-chart/    gen1..gen4  (sparse attacker→defender→multiplier maps)
 src/lib/         pure resolvers over that data (the "as of gen N" layer)
   history.ts     pokemonTypesForGen / moveTypeForGen
   gen-data.ts    statsForGen / abilitiesForGen  (abilities null before gen 3)
@@ -72,20 +73,38 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
 
 ### Gen-accuracy rules already encoded
 - Gen 1 has 5 stats (single **Special**); Gens 2–3 have 6.
-- Abilities do not exist before Gen 3; the Gen-3 set excludes any ability
-  introduced later (89 species were affected — Clefairy has no Magic Guard).
-- Physical/special split is by **type** before Gen 4, never by move.
+- Abilities do not exist before Gen 3, and each generation's set excludes any
+  ability introduced later. Clefairy has no Magic Guard in Gen 3 but **does**
+  in Gen 4 — Magic Guard is a Gen IV ability. 89 species differ between the
+  two sets that way (Tangled Feet on the Pidgey line, Rivalry on the Nidoran
+  lines, …).
+- **Hidden abilities do not exist until Gen V.** Every `isHidden` in gen3.json
+  and gen4.json is `false`, enforced as a hard gate check. The badge goes live
+  in M10.
+- **No base stats changed between Gen III and Gen IV** — gen4.json is asserted
+  byte-equal to gen3.json across all 386 shared ids.
+- Physical/special split is by **type** before Gen 4 and **per move** from Gen
+  4 on. Live proof: Gust is Physical in FireRed, Special in HeartGold;
+  Bite/Crunch/Pursuit go special→physical, Shadow Ball and Sludge Bomb go
+  physical→special, Surf stays special.
 - Evolution chains prune future-gen species and **re-root** when a baby
   pre-evolution didn't exist yet (Pikachu is the Gen 1 root, not Pichu).
 - Each game's Pokédex includes returning species: Kanto 151 / Original Johto
-  251 / Hoenn 202. Onix is Johto **#062** in Gold.
+  251 / Hoenn 202 / Original Sinnoh 151 / Extended Sinnoh 210 / Updated Johto
+  256. Onix is Johto **#062** in Gold and Sinnoh **#034** in Diamond.
 - Gen 1/2 use the `transparent/` sprite variants (the defaults are opaque white).
 - Each game has 50 TMs; HMs are 5 (Gen I), 7 (Gen II), 8 (Gen III) — **except
   FireRed/LeafGreen, which has only 7 HMs, no HM08 Dive** (RS/Emerald-only;
   no deep water to use it in FR/LG).
 - Gen 1's type chart has its own quirks, encoded in `src/data/type-chart/gen1.json`:
   15 types (no Dark/Steel), Ghost→Psychic 0× (the famous bug), Bug→Poison 2×,
-  Poison→Bug 2×, Ice→Fire 1×. Gens 2–3 share an identical 17×17 chart.
+  Poison→Bug 2×, Ice→Fire 1×. Gens 2–4 share an identical 17×17 chart (gen4 was
+  seeded independently and then asserted deep-equal to gen3, never copied).
+- **Curse is typeless (`"unknown"`, rendered `???`) through Gen IV**, becoming
+  Ghost in Gen **V**. M10 must flip it.
+- Gen IV TMs: 92 per game, **identical across DP/Platinum/HGSS**. HMs: 8 each,
+  differing in exactly one slot — **HM05 is Defog in DP/Platinum, Whirlpool in
+  HGSS**.
 
 ### Known source traps (all documented in `docs/DATA-SOURCES.md`)
 - PokeAPI `past_types` is **broken** — do not use it.
@@ -98,8 +117,33 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   `src/data/history/move-overrides.json` with citations.
 - PokeAPI `/machine` reports a firered-leafgreen HM08 (Dive) record even
   though FR/LG never distributes it — Gen III's ROM item tables are shared
-  across the generation. Curated out via `EXCLUDES` in `scripts/seed-tms.mjs`,
-  adjudicated against Bulbapedia "List of TMs and HMs (Generation III)".
+  across the generation. Curated out via `EXCLUDES` in `scripts/seed-tms.mjs`.
+  Gen IV does **not** repeat this: `/machine` is correct per version group
+  there, so the HM05 split is asserted rather than curated.
+- **A Bulbapedia infobox field with no `{{tt}}` tooltip does NOT mean
+  "unchanged in every generation".** Curse's infobox shows an untooltipped
+  `type=Ghost`; the real history sits in the prose below it ("Prior to
+  Generation V, it was a ??? move"). Both this doc and DATA-SOURCES.md
+  asserted the wrong generation for a while off the back of that. Read the
+  prose too.
+- PokeAPI `past_values` has **no damage-class field**, so it structurally
+  cannot record a category change. Gen IV's per-move damage class was
+  therefore cross-checked against Showdown's gen4 mod for all 467 moves
+  (zero disagreements) rather than trusted from the current value.
+- Bulbapedia page titles rot. `List_of_TMs_and_HMs_(Generation_I|II|III)` and
+  `List_of_HMs` now 404. Live equivalents: `List_of_TMs` (per-generation
+  sections) and `HM` (§"HMs by generation", per-region subsections). Prefer
+  the MediaWiki API (`action=parse&prop=wikitext`) over scraping rendered
+  HTML — use `&prop=sections` first to find the section index.
+- `NATIONAL_MAX` in `gen-config.mjs` means **the project's national-id
+  ceiling**, never "the range this dataset covers". Conflating them has
+  broken things twice; the sharpest case computed a Gen IV id list as
+  `GEN_MAX_SPECIES[4] - NATIONAL_MAX`, which silently became an empty array
+  once the ceiling reached 493. Per-dataset bounds read `GEN_MAX_SPECIES[n]`.
+- **The seeders are not covered by any gate.** `seed:gen` was silently
+  unrunnable from M8a until M9b (stale `johto.json` reference) and broke
+  again on the NATIONAL_MAX bump. If you change a shared constant, run the
+  seeders, not just `verify:all`.
 
 ## Remaining work
 
@@ -135,11 +179,14 @@ M16.
   gains a dormant gen≥4 real-damage-class branch; network verify gates gain
   `--offline` with run/skipped summaries; new gate 10, `verify-capabilities`
   (brace-parses `GAMES`, mutation-tested).
-- **M9 — Gen IV** (Diamond/Pearl/Platinum, HeartGold/SoulSilver): dexes
-  original-sinnoh 151 / extended-sinnoh 210 / updated-johto 256; TMs 92/8
-  per group; sprites keys diamond-pearl, platinum, heartgold-soulsilver;
-  chart gen4 ≡ gen3; new evolution methods (location, gender,
-  physical-stats, party-species…).
+- **M9 — Gen IV** (Diamond/Pearl/Platinum, HeartGold/SoulSilver).
+  **M9a–M9c shipped 2026-08-30, committed locally, not pushed** — see the
+  session record below. Dexes original-sinnoh 151 / extended-sinnoh 210 /
+  updated-johto 256; TMs 92 + 8 HMs per group (HM05 Defog vs Whirlpool);
+  sprite keys diamond-pearl, platinum, heartgold-soulsilver; chart gen4 ≡
+  gen3; GENERATIONS widened and all five games registered.
+  **M9d still open**: the new evolution method kinds (location, gender,
+  physical-stats, party-species…) and their `items.*` i18n.
 - **M10 — Gen V** (Black/White, Black 2/White 2): hidden abilities debut
   (isHidden goes live; Dream World waves adjudicated in a new
   `history/ability-overrides.json`); dexes original-unova 156 /
@@ -171,90 +218,129 @@ M16.
   first): per-form data (pokemon ids 10000+) for hisui/alola/galar/paldea
   dexes + LGPE partner forms, verify-forms gate, caveat banners removed.
 
-### Where we stopped (2026-08-30, end of session)
+### Session record — 2026-08-30 (M9a–M9c, Generation IV)
 
-**M9a, M9b and M9c are shipped and committed locally — NOT pushed.**
-`main` auto-deploys to production, so pushing is a deliberate decision.
-10 gates green, 2958 checks. Generation IV is live in the app: all five
-games selectable, all three dexes, stats, abilities, moves, TMs, sprites
-and the type chart.
+**Nine commits, local only, NOT pushed.** `main` auto-deploys to production,
+so pushing was left as a deliberate decision for the user. 10 gates green,
+**2958 checks** (up from 1150 at the start of M9). Generation IV is playable:
+five games selectable, three dexes, stats, abilities, moves, TMs, sprites and
+the type chart, in both locales.
 
-Commits, oldest first: `c3fd1c3` dexes · `81ebb6d` TM/HM adjudication +
-rotted citations · `2e6084d` exhaustive dispatch · `e541751` stats +
-abilities · `13385d1` moves + the physical/special split · `e113463`
-TM/HM data · `60c3244` sprites + type chart + NATIONAL_MAX 493 ·
-plus the flip.
+| Commit | What landed |
+|---|---|
+| `c3fd1c3` | The three Gen IV dexes (151/210/256). verify-dex 40 → 73 checks, incl. full species-set equality against pokemondb's per-game pages |
+| `81ebb6d` | TM/HM adjudication + the rotted-citation fix |
+| `2e6084d` | Exhaustive `Record<Generation, …>` dispatch + mutation test |
+| `e541751` | gen4 stats + abilities (493 species) |
+| `13385d1` | gen4 moves (467) + the physical/special split |
+| `e113463` | Gen IV TM/HM data. verify-tms 126 → 196 |
+| `60c3244` | Sprites + type chart; `NATIONAL_MAX` 386 → 493 |
+| `f85fbf6` | **The flip** — `GENERATIONS = [1,2,3,4]`, five games registered |
 
-**M9d is the next action** — Gen IV evolution method kinds (location,
-gender, physical-stats, party-species, weather, trade-with-item…) and
-their `items.*` i18n. Today an unmodelled method degrades gracefully to
-"Special condition" (verified in-browser: Magneton → Magnezone), so this
-is a completeness gap, not a bug.
+#### What the original plan got wrong
 
-**Known gap, needs a product decision (new in Gen IV).** Seven species
-have complete data but no route to a detail page: Heatran (485),
-Regigigas (486), Cresselia (488), Phione (489), Darkrai (491), Shaymin
-(492) and Arceus (493) — `/pokemon/493` 404s. This is NOT a data bug:
-Bulbapedia states plainly that "seven Generation IV Pokémon are still
-excluded from the Sinnoh Pokédex in Pokémon Platinum", and those are
-exactly these seven. They carry a National Dex number only, and this app
-models per-game regional dexes. Gens I–III had no such case (their three
-dexes cover all 386 species between them), so this is the first time the
-app holds data it cannot display. Options: a National-dex fallback route,
-a "not in this game's Pokédex" page, or accept it. Not decided.
+Worth reading before trusting the M10–M16 sketches above — they were written
+with the same confidence as the M9 plan, and the M9 plan was wrong in three
+places:
 
-Historical note — the original M9 plan below was written before the work
-and two of its assumptions turned out to be wrong (the "92/8/0" TM/HM
-counts, and the claim that compile breaks alone would surface every
-unfed surface — the `if (gen === N)` chains compiled clean and returned
-null silently, which is why `2e6084d` converted them to exhaustive
-`Record<Generation, …>` lookups first). Kept for context:
+1. **“The compile breaks are the checklist” was only half true.** The
+   resolvers dispatched as `if (gen === 1/2/3)` chains falling through to
+   `null`, so widening `GENERATIONS` compiled *clean* and would have rendered
+   blank stats and empty movepools. `moveForGen` was worse — its trailing
+   `return gen3ByName.get(name)` would have served Gen III data for Gen IV.
+   `2e6084d` converted every dispatch to an exhaustive `Record<Generation, …>`
+   first, so the flip produced 11 real compile errors instead. Do this
+   **before** each future widening, not after.
+2. **The Gen IV TM/HM counts were recorded as “92/8/0”.** HGSS has 8 HMs, not
+   0, and HM05 differs between the version groups.
+3. **Curse was recorded as becoming Ghost-type in Gen IV.** It is Gen V. The
+   error was in DATA-SOURCES.md, was repeated in the instruction given to the
+   implementer, and was caught only because the implementer checked the source
+   instead of complying.
 
-1. **M9a**: `GENERATIONS = [1,2,3,4]` in `src/lib/games.ts` + fix every
-   compile break it causes (that's the deliberate checklist); 5 new GAMES
-   entries (diamond, pearl, platinum, heartgold, soulsilver — VG ids 8/9/10,
-   Region "sinnoh"); seed the 3 dexes (extend `seed-dex.mjs` POKEDEXES +
-   `gen-config.mjs` GEN_MAX_SPECIES[4]=493); extend verify-dex; i18n keys
-   needed for the build (games.*, home.gen.4/desc.4, region.sinnoh).
-2. **M9b**: `gen4.json` stats+abilities (Showdown gen4 mod overlay via
-   seed-gen-data; abilities filtered to intro-gen ≤ 4, all isHidden:false)
-   + `moves/gen4.json` (GEN_MAX_MOVE_ID[4]=467 — verify live; per-move
-   damage class from PokeAPI, the M8 branch goes live here) + verify-stats /
-   verify-abilities / verify-moves extensions.
-3. **M9c**: TMs (diamond-pearl / platinum / heartgold-soulsilver —
-   **92 TMs + 8 HMs each**; the earlier "92/8/0" note was wrong, HGSS
-   has HMs too). Adjudicated against Bulbapedia `List_of_TMs` §Generation
-   IV and `HM` §HMs by generation (2026-08-30): TM01–TM92 are *identical*
-   across all three version groups ("This list of TMs is consistent
-   across all Generation 4 games"), and HM01–HM08 differ in exactly one
-   slot — **HM05 is Defog in DP/Platinum and Whirlpool in HGSS**
-   ("Defog lost its HM status in Johto for the return of Whirlpool").
-   Unlike FRLG's phantom HM08 Dive, PokeAPI `/machine` reports these
-   correctly per version group (verified live: defog → diamond-pearl +
-   platinum only, whirlpool → heartgold-soulsilver only), so **no
-   `EXCLUDES` entry is expected** — assert the HM05 split rather than
-   curating it. Plus sprites (3 new KEYS, NATIONAL_MAX 493) + type-chart
-   gen4 (≡ gen3, deep-equal asserted) + their verify extensions with
-   fresh HARD assertions.
-   **NOTE:** the Bulbapedia page titles cited elsewhere in this repo have
-   moved — `List_of_TMs_and_HMs_(Generation_III)` now 404s. The live
-   pages are `List_of_TMs` (one section per generation) and `HM`
-   (§"HMs by generation"); `List_of_HMs` does not exist.
-4. **M9d**: evolution method kinds (location, gender, physical-stats,
-   party-species, weather…) + `items.*` i18n (Dawn/Dusk/Shiny Stone, Razor
-   Claw/Fang, Electirizer, Magmarizer, Protector, Dubious Disc, Reaper
-   Cloth…) + Opus browser pass (Platinum 210 entries; Bite = physical in
-   gen 4 vs special in gen 3; HGSS 256 with returning species) + docs row
-   updates + production spot-check after push.
+#### Other things found along the way
 
-Session-flow notes for the orchestrator: implementer subagents sometimes
-claim to "run in background" and idle — instruct them to work in the
-FOREGROUND of their own session and nudge if they stop without a report;
-never let two implementers touch the same files concurrently. The Opus
-reviewer should keep independently validating curated data against
-real-game knowledge (that standard caught FRLG's phantom HM08 Dive and
-mutation-tested verify-capabilities).
+- `seed:gen` had been **unrunnable since M8a** (a stale `johto.json`
+  reference), and broke again on the `NATIONAL_MAX` bump. No gate covers the
+  seeders.
+- `type-chart.ts` declared its own hardcoded `type TypeChartGen = 1 | 2 | 3`,
+  decoupled from `games.ts` — it would have compiled forever without ever
+  reacting to a widened `GENERATIONS`. Now aliased to `Generation`.
+- Four stale `gen as 1 | 2 | 3` casts in the gen pages and `MoveCatalog` would
+  have silently truncated Gen IV back to Gen III at runtime. They compiled
+  cleanly both before and after the widening, so no tripwire would have caught
+  them.
+- Four new move disputes that only exist from Gen IV: `recover` and `roost`
+  (pp 10 — PokeAPI backfills the Gen IX nerf), `me-first` and `punishment`
+  (power null — PokeAPI returns sentinels).
+- Gen IV sprites are transparent by **two different encodings**: diamond-pearl
+  and heartgold-soulsilver are true RGBA, platinum is palette + `tRNS`. Pinned
+  per key.
 
+## What is missing
+
+### M9d — the rest of Generation IV (next action)
+
+Gen IV evolution **method kinds**: location, gender, physical-stats,
+party-species, weather, trade-with-item, and the rest. Today an unmodelled
+method degrades gracefully to “Special condition” — verified in-browser on
+Magneton → Magnezone — so this is a completeness gap, not a bug. Also needs
+the `items.*` i18n for the Gen IV evolution items (Dawn/Dusk/Shiny Stone,
+Razor Claw/Fang, Electirizer, Magmarizer, Protector, Dubious Disc, Reaper
+Cloth…), a docs row, and a production spot-check **after** a push.
+
+### Open decisions (not the agent's to make)
+
+1. **Push the nine commits?** Nothing is on production yet.
+2. **Seven species have data but no route to a detail page** — Heatran (485),
+   Regigigas (486), Cresselia (488), Phione (489), Darkrai (491), Shaymin
+   (492), Arceus (493). `/pokemon/493` 404s. Not a data bug: Bulbapedia states
+   that exactly these seven are excluded from the Sinnoh Pokédex even in
+   Platinum. They carry a National Dex number only, and this app models
+   per-game regional dexes. **Gens I–III had no such case** — their three
+   dexes cover all 386 species between them — so this is the first time the
+   app holds data it cannot display. Options: a National-dex fallback route, a
+   “not in this game's Pokédex” page, or accept it.
+3. **Stale hardcoded cache paths** in `seed-gen-data.mjs`, `seed-dex.mjs` and
+   `lib/pokemondb.mjs` — all three write HTTP caches into a dead session's
+   temp directory, so caching never hits on another machine. Cosmetic, but
+   spreading.
+
+### M10–M16
+
+Unchanged from the Phase 2 plan above. Two carry-overs from M9 those sketches
+do not yet mention:
+
+- **M10 (Gen V) must flip Curse from `"unknown"` to `ghost`**, and drop
+  `hidden-power`'s null-power override at gen 6 (its tooltip reads “Varies in
+  Generations II-V”). M10 is also where `isHidden` finally goes live, so the
+  hard “every isHidden is false” assertion added in `e541751` has to become
+  generation-aware rather than absolute.
+- **Every future widening should start by hardening dispatch**, the way
+  `2e6084d` did, so that the compile errors are the checklist. Six widenings
+  remain.
+
+### Session-flow notes for the orchestrator
+
+Implementer subagents sometimes claim to “run in background” and idle —
+instruct them to work in the FOREGROUND of their own session and nudge if they
+stop without a report; never let two implementers touch the same files
+concurrently. Give each an explicit owned-files list *and* an explicit
+must-not-touch list.
+
+The reviewer should keep independently validating curated data rather than
+accepting reports. In this session that standard caught the `92/8/0` error,
+proved the stat whitelist complete by enumerating Bulbapedia's categories
+instead of trusting the three diffs reported, mutation-tested the TM coverage
+gate in both directions, and re-ran the `GENERATIONS` mutation test rather
+than trusting the captured output. It also produced one false alarm — a
+lazy-loading sprite grid reported as broken — so check before escalating.
+
+Two things the implementers did that were **right**: one stepped outside its
+owned-files list to fix a genuine blocker and disclosed it clearly; another
+refused an instruction (“force Curse to ghost”) because the source said
+otherwise. Both were correct calls. Prompts should invite that explicitly:
+ask for disagreements to be reported rather than resolved silently.
 ## Commands
 
 ```bash
