@@ -1,6 +1,7 @@
 import gen1Chart from "@/data/type-chart/gen1.json";
 import gen2Chart from "@/data/type-chart/gen2.json";
 import gen3Chart from "@/data/type-chart/gen3.json";
+import type { Generation } from "@/lib/games";
 
 // Per-generation type-effectiveness chart for Generations I-III.
 //
@@ -26,7 +27,14 @@ import gen3Chart from "@/data/type-chart/gen3.json";
 // only non-neutral (non-1x) entries are stored, and every type of the
 // generation appears as an attacker key (possibly as an empty object).
 
-export type TypeChartGen = 1 | 2 | 3;
+// TypeChartGen used to be its own hardcoded `1 | 2 | 3` literal, which
+// meant it silently stopped matching games.ts's Generation type the
+// moment GENERATIONS widened -- CHART_BY_GEN/ROSTER_BY_GEN below would
+// have kept compiling with a stale 3-gen shape instead of erroring.
+// Aliasing it to Generation keeps this module's exported name stable
+// for callers while tying its actual membership to the single
+// GENERATIONS source of truth.
+export type TypeChartGen = Generation;
 
 type SparseChart = Record<string, Record<string, number>>;
 

@@ -18,11 +18,22 @@
 
 import type { ChainLink, EvolutionDetail } from "./pokeapi/types";
 
+// Mirrors src/lib/games.ts's Generation type, redeclared here (rather
+// than imported) because this module must stay free of "@/" path
+// aliases -- see the module comment above. Since it can't import
+// Generation, it can't inherit a compile error automatically when
+// GENERATIONS widens; LocalGeneration (and GEN_MAX_SPECIES_LOCAL below)
+// has to be widened here by hand as part of that milestone. What the
+// explicit Record annotation DOES buy: this object literal must have
+// exactly these keys, so a typo or a dropped/duplicated entry is still
+// a compile error rather than a silent gap.
+type LocalGeneration = 1 | 2 | 3;
+
 // Highest national dex id that exists in each generation's Pokédex.
 // Duplicated from src/lib/gen-mechanics.ts (GEN_MAX_SPECIES) rather than
 // imported, so this module keeps zero runtime imports and can be loaded by
 // plain Node for the verify script.
-const GEN_MAX_SPECIES_LOCAL = { 1: 151, 2: 251, 3: 386 };
+const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = { 1: 151, 2: 251, 3: 386 };
 
 export interface EvoMethod {
   kind:
@@ -123,7 +134,7 @@ function resolveChildren(
   return kept;
 }
 
-export function filterChainForGen(chain: ChainLink, gen: 1 | 2 | 3): EvoStage[][] {
+export function filterChainForGen(chain: ChainLink, gen: LocalGeneration): EvoStage[][] {
   const cap = GEN_MAX_SPECIES_LOCAL[gen];
 
   let current = resolveRoots(chain, cap);
