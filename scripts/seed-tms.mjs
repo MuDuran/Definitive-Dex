@@ -1,33 +1,49 @@
 // Seeds src/data/tms/<version-group>.json with the TM/HM roster (machine
-// number, kind, and taught move) for each of the 7 Generation I-III
+// number, kind, and taught move) for each of the 10 Generation I-IV
 // version groups this project supports.
 //
 // PokeAPI's /machine/{id} endpoint is the source of truth: each machine
 // record ties one {item, move, version_group} triple together, where
-// item.name is "tm01".."tm50"/"hm01".."hm08" and version_group.name is
+// item.name is "tm01".."tm92"/"hm01".."hm08" and version_group.name is
 // the game grouping (e.g. "red-blue", "gold-silver"). There is no bulk
 // "machines for version group X" endpoint, so this script paginates
 // /machine?limit=2000 to enumerate every machine id that exists, then
 // fetches each /machine/{id} individually (cached under CACHE_DIR,
 // CONCURRENCY-way parallel, same pattern as scripts/seed-moves.mjs) and
-// filters down to the 7 version groups this project cares about:
+// filters down to the 10 version groups this project cares about:
 // red-blue, yellow, gold-silver, crystal, ruby-sapphire, emerald,
-// firered-leafgreen.
+// firered-leafgreen, diamond-pearl, platinum, heartgold-soulsilver.
 //
 // Bulbapedia's per-generation TM/HM lists (see docs/DATA-SOURCES.md)
-// were used to sanity-check the expected roster shape: every
-// Generation I-III game has exactly 50 TMs; HM count is 5 for the
-// Generation I games (red-blue, yellow), 7 for the Generation II games
-// (gold-silver, crystal), and 8 for the Generation III games
-// (ruby-sapphire, emerald) -- EXCEPT firered-leafgreen, which has only
-// 7 (HM01 Cut .. HM07 Waterfall). Per Bulbapedia "List of TMs and HMs
-// (Generation III)" (bulbapedia.bulbagarden.net), HM08 Dive is
-// Ruby/Sapphire/Emerald-only -- FireRed/LeafGreen has no body of water
-// deep enough to use it and never distributes it. PokeAPI nonetheless
-// reports a firered-leafgreen /machine/ record for HM08 because Gen
-// III's underlying ROM item-data tables are shared across the whole
-// generation; that record does not reflect an in-game-obtainable HM
-// and is excluded below via a curated allowlist-of-exclusions.
+// were used to sanity-check the expected roster shape:
+// - Every Generation I-III game has exactly 50 TMs; HM count is 5 for
+//   the Generation I games (red-blue, yellow), 7 for the Generation II
+//   games (gold-silver, crystal), and 8 for the Generation III games
+//   (ruby-sapphire, emerald) -- EXCEPT firered-leafgreen, which has
+//   only 7 (HM01 Cut .. HM07 Waterfall). Per Bulbapedia "HM" ->
+//   "HMs by generation" -> "Generation III" -> "Hoenn"/"Kanto"
+//   (bulbapedia.bulbagarden.net), HM08 Dive is Ruby/Sapphire/Emerald-only
+//   -- FireRed/LeafGreen has no body of water deep enough to use it and
+//   never distributes it. PokeAPI nonetheless reports a
+//   firered-leafgreen /machine/ record for HM08 because Gen III's
+//   underlying ROM item-data tables are shared across the whole
+//   generation; that record does not reflect an in-game-obtainable HM
+//   and is excluded below via a curated allowlist-of-exclusions.
+// - Every Generation IV game (diamond-pearl, platinum,
+//   heartgold-soulsilver) has exactly 92 TMs and 8 HMs. Per Bulbapedia
+//   "List_of_TMs" -> "Generation IV", the TM01-TM92 list "is consistent
+//   across all Generation 4 games". Per Bulbapedia "HM" ->
+//   "HMs by generation" -> "Generation IV", which splits into a
+//   "Sinnoh" subsection (Diamond/Pearl/Platinum) and a
+//   "Johto and Kanto" subsection (HeartGold/SoulSilver), the HM roster
+//   is identical across all three EXCEPT HM05: Defog in
+//   diamond-pearl/platinum, Whirlpool in heartgold-soulsilver ("Defog
+//   lost its HM status in Johto for the return of Whirlpool"). Verified
+//   live against PokeAPI /move/{defog,whirlpool,rock-climb}: unlike the
+//   FRLG case above, PokeAPI reports this split correctly per version
+//   group (defog -> diamond-pearl + platinum only; whirlpool ->
+//   heartgold-soulsilver only, among this project's Gen IV groups) --
+//   no EXCLUDES entry is needed for Generation IV.
 //
 // The script throws if a version group's fetched roster (after
 // exclusions) doesn't match the expected TM/HM shape, rather than
@@ -64,7 +80,10 @@ const TARGET_GROUPS = {
   crystal: { tm: 50, hm: 7, tr: 0 },
   "ruby-sapphire": { tm: 50, hm: 8, tr: 0 },
   emerald: { tm: 50, hm: 8, tr: 0 },
-  "firered-leafgreen": { tm: 50, hm: 7, tr: 0 }
+  "firered-leafgreen": { tm: 50, hm: 7, tr: 0 },
+  "diamond-pearl": { tm: 92, hm: 8, tr: 0 },
+  platinum: { tm: 92, hm: 8, tr: 0 },
+  "heartgold-soulsilver": { tm: 92, hm: 8, tr: 0 }
 };
 
 // Curated exclusions: machines PokeAPI reports for a version group that

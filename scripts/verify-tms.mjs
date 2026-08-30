@@ -4,43 +4,69 @@
 // of scripts/verify-moves.mjs and scripts/verify-dex.mjs:
 //
 //   1. Structural checks against the seeded JSON files themselves (all
-//      7 version-group files): exactly 50 TMs numbered 1-50
-//      unique/contiguous, correct HM count per game numbered
-//      contiguously from 1, `machine` label matches kind+number, files
-//      sorted TMs-then-HMs ascending, no duplicate machine labels, and
-//      every move name resolves against the matching
-//      src/data/moves/gen{N}.json. A missing data file fails that
-//      file's checks cleanly instead of throwing.
+//      10 version-group files): exactly 50 (Gen I-III) or 92 (Gen IV)
+//      TMs numbered 1-N unique/contiguous, correct HM count per game
+//      numbered contiguously from 1, `machine` label matches
+//      kind+number, files sorted TMs-then-HMs ascending, no duplicate
+//      machine labels, and every move name resolves against the
+//      matching src/data/moves/gen{N}.json. A missing data file fails
+//      that file's checks cleanly instead of throwing.
 //
 //   2. Cross-file identity for paired/shared-roster games: red-blue ===
-//      yellow, gold-silver === crystal. Generation III's TM list (TMs
-//      only) is identical across ruby-sapphire / emerald /
-//      firered-leafgreen, but the HM roster is NOT: FireRed/LeafGreen
-//      has only 7 HMs (HM01 Cut .. HM07 Waterfall) -- HM08 Dive is
-//      Ruby/Sapphire/Emerald-only (see Bulbapedia "List of TMs and HMs
-//      (Generation III)", bulbapedia.bulbagarden.net -- FRLG has no
-//      body of water deep enough to use Dive and never distributes it;
+//      yellow, gold-silver === crystal, diamond-pearl === platinum.
+//      Generation III's TM list (TMs only) is identical across
+//      ruby-sapphire / emerald / firered-leafgreen, but the HM roster
+//      is NOT: FireRed/LeafGreen has only 7 HMs (HM01 Cut .. HM07
+//      Waterfall) -- HM08 Dive is Ruby/Sapphire/Emerald-only (see
+//      Bulbapedia "HM" -> "HMs by generation" -> "Generation III" ->
+//      "Hoenn"/"Kanto", bulbapedia.bulbagarden.net -- FRLG has no body
+//      of water deep enough to use Dive and never distributes it;
 //      PokeAPI's raw /machine/ data reports a firered-leafgreen record
 //      for HM08 anyway because Gen III's ROM item tables are shared
 //      across the whole generation, which is why scripts/seed-tms.mjs
 //      curates it out). So this section compares TMs-only across all
 //      three Gen III files, and separately hard-asserts FRLG's HM
-//      roster shape.
+//      roster shape. Generation IV's TM list (TMs only) is identical
+//      across all three files (diamond-pearl / platinum /
+//      heartgold-soulsilver), and unlike Gen III's FRLG case, the HM
+//      roster is ALSO identical except for exactly one slot: HM05 is
+//      Defog in diamond-pearl/platinum and Whirlpool in
+//      heartgold-soulsilver (Bulbapedia "HM" -> "HMs by generation" ->
+//      "Generation IV" -> "Sinnoh" vs. "Johto and Kanto" -- "Defog lost
+//      its HM status in Johto for the return of Whirlpool"). Verified
+//      live against PokeAPI's /machine data during seeding: no phantom
+//      records this time (unlike FRLG HM08 Dive), so no EXCLUDES entry
+//      exists in seed-tms.mjs for Generation IV -- this file asserts
+//      the split directly instead of curating it away.
 //
-//   3. Gen 3 file/game coverage: the set of `versionGroupName` values
-//      declared in src/lib/games.ts's GAMES registry must equal the set
-//      of JSON files present in src/data/tms/, so a new game added to
-//      the registry without a corresponding data file (or vice versa)
-//      fails loudly here instead of silently resolving to `undefined`
-//      at runtime.
+//   3. Registry/data-file coverage: the set of `versionGroupName`
+//      values declared in src/lib/games.ts's GAMES registry must be a
+//      SUBSET of the set of JSON files present in src/data/tms/ (every
+//      registered game must have a data file), but the reverse does
+//      NOT hold -- a data file is allowed to exist for a version group
+//      that isn't registered as a game yet, as long as it's on the
+//      PENDING_VERSION_GROUPS allowlist below (e.g. the three
+//      Generation IV files land in M9c before M9's final step
+//      registers diamond/pearl/platinum/heartgold/soulsilver as GAMES
+//      entries). An unregistered file NOT on that allowlist still fails
+//      loudly -- this keeps the gate's original purpose (catch a typo'd
+//      or orphaned data file) while tolerating the specific,
+//      deliberate, temporary orphans this milestone produces. Once a
+//      pending group is registered as a game, remove it from
+//      PENDING_VERSION_GROUPS (its file is then covered by the
+//      subset check like everything else).
 //
 //   4. A curated hard-assertion table (source #2) transcribed from
 //      Bulbapedia -- independent of PokeAPI, which is what seeded these
 //      files (see scripts/seed-tms.mjs):
-//        "List of TMs and HMs (Generation I)"
-//        "List of TMs and HMs (Generation II)"
-//        "List of TMs and HMs (Generation III)"
-//      all at bulbapedia.bulbagarden.net.
+//        "List_of_TMs" (per-generation sections, including
+//        "Generation IV")
+//        "HM" -> "HMs by generation" (per-generation, per-region
+//        subsections)
+//      both at bulbapedia.bulbagarden.net. (These replace the old
+//      "List_of_TMs_and_HMs_(Generation_I|II|III)" page titles, which
+//      404 as of 2026-08-30 -- the underlying facts are unchanged, only
+//      the page titles moved; see docs/DATA-SOURCES.md.)
 //
 // Run with: node scripts/verify-tms.mjs
 
@@ -80,7 +106,10 @@ const FILES = [
   { key: "crystal", gen: 2, counts: { tm: 50, hm: 7, tr: 0 } },
   { key: "ruby-sapphire", gen: 3, counts: { tm: 50, hm: 8, tr: 0 } },
   { key: "emerald", gen: 3, counts: { tm: 50, hm: 8, tr: 0 } },
-  { key: "firered-leafgreen", gen: 3, counts: { tm: 50, hm: 7, tr: 0 } }
+  { key: "firered-leafgreen", gen: 3, counts: { tm: 50, hm: 7, tr: 0 } },
+  { key: "diamond-pearl", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } },
+  { key: "platinum", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } },
+  { key: "heartgold-soulsilver", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } }
 ];
 
 let failures = 0;
@@ -229,9 +258,65 @@ if (frlg) {
   );
 }
 
+// Generation IV: diamond-pearl and platinum share an IDENTICAL roster
+// (TMs and all 8 HMs). heartgold-soulsilver's TM list is identical too,
+// but its HM roster differs from diamond-pearl/platinum in exactly one
+// slot: HM05 is Whirlpool instead of Defog (see header comment).
+if (dataByKey.get("diamond-pearl") && dataByKey.get("platinum")) {
+  check("diamond-pearl === platinum", deepEqual(dataByKey.get("diamond-pearl"), dataByKey.get("platinum")));
+}
+if (dataByKey.get("diamond-pearl") && dataByKey.get("heartgold-soulsilver")) {
+  check(
+    "diamond-pearl TMs === heartgold-soulsilver TMs",
+    deepEqual(tmsOnly(dataByKey.get("diamond-pearl")), tmsOnly(dataByKey.get("heartgold-soulsilver")))
+  );
+}
+if (dataByKey.get("platinum") && dataByKey.get("heartgold-soulsilver")) {
+  check(
+    "platinum TMs === heartgold-soulsilver TMs",
+    deepEqual(tmsOnly(dataByKey.get("platinum")), tmsOnly(dataByKey.get("heartgold-soulsilver")))
+  );
+}
+
+// The HM05 split, asserted directly rather than curated away: every HM
+// slot except HM05 is identical between diamond-pearl and
+// heartgold-soulsilver; HM05 itself is Defog in diamond-pearl/platinum
+// and Whirlpool in heartgold-soulsilver.
+const dpHms = dataByKey.get("diamond-pearl")?.filter((e) => e.kind === "hm");
+const ptHms = dataByKey.get("platinum")?.filter((e) => e.kind === "hm");
+const hgssHms = dataByKey.get("heartgold-soulsilver")?.filter((e) => e.kind === "hm");
+if (dpHms && hgssHms) {
+  check(
+    "diamond-pearl HMs (excl. HM05) === heartgold-soulsilver HMs (excl. HM05)",
+    deepEqual(
+      dpHms.filter((e) => e.number !== 5),
+      hgssHms.filter((e) => e.number !== 5)
+    )
+  );
+  check("diamond-pearl HM05 is Defog", dpHms.find((e) => e.number === 5)?.move === "defog");
+  check(
+    "heartgold-soulsilver HM05 is Whirlpool",
+    hgssHms.find((e) => e.number === 5)?.move === "whirlpool"
+  );
+}
+if (ptHms) {
+  check("platinum HM05 is Defog", ptHms.find((e) => e.number === 5)?.move === "defog");
+}
+
 // ---------------------------------------------------------------------
 // 3. Registry/data-file coverage
 // ---------------------------------------------------------------------
+
+// Version groups with a seeded data file but deliberately no GAMES
+// registry entry yet: the Generation IV milestone (M9c) ships TM/HM
+// data ahead of registering diamond/pearl/platinum/heartgold/soulsilver
+// as games (that registration is M9c's final step). An orphan file is
+// only tolerated here if it's on this explicit allowlist -- anything
+// else still fails, so a genuine typo/stray data file (e.g. a
+// misspelled version group name) is still caught. Remove an entry once
+// its games are registered in games.ts; at that point it's covered by
+// the ordinary subset check below like every other file.
+const PENDING_VERSION_GROUPS = new Set(["diamond-pearl", "platinum", "heartgold-soulsilver"]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
@@ -243,13 +328,36 @@ const tmsFileNames = new Set(
     .map((f) => f.slice(0, -".json".length))
 );
 
+// Every REGISTERED game must have a data file -- this direction is never
+// relaxed. A registered game silently resolving `tmsForGame` to
+// `undefined` at runtime is exactly the bug this check exists to catch.
 const missingFiles = [...versionGroupNames].filter((vg) => !tmsFileNames.has(vg));
-const extraFiles = [...tmsFileNames].filter((f) => !versionGroupNames.has(f));
 check(
-  "src/data/tms files == games.ts versionGroupName set",
-  missingFiles.length === 0 && extraFiles.length === 0,
-  `missingFiles=${JSON.stringify(missingFiles)} extraFiles=${JSON.stringify(extraFiles)}`
+  "every games.ts versionGroupName has a src/data/tms file",
+  missingFiles.length === 0,
+  `missingFiles=${JSON.stringify(missingFiles)}`
 );
+
+// A data file with no matching registered game is tolerated ONLY when
+// it's on PENDING_VERSION_GROUPS; anything else is an orphan/typo and
+// still fails loudly.
+const extraFiles = [...tmsFileNames].filter((f) => !versionGroupNames.has(f));
+const unexpectedExtraFiles = extraFiles.filter((f) => !PENDING_VERSION_GROUPS.has(f));
+check(
+  "every src/data/tms file not yet in games.ts is on PENDING_VERSION_GROUPS",
+  unexpectedExtraFiles.length === 0,
+  `unexpectedExtraFiles=${JSON.stringify(unexpectedExtraFiles)} (tolerated pending=${JSON.stringify(extraFiles.filter((f) => PENDING_VERSION_GROUPS.has(f)))})`
+);
+
+// A pending allowlist entry that's already registered as a game is
+// stale housekeeping, not a hard failure -- but flag it so it gets
+// cleaned up promptly (WARN via console, doesn't affect exit code).
+const stalePending = [...PENDING_VERSION_GROUPS].filter((vg) => versionGroupNames.has(vg));
+if (stalePending.length > 0) {
+  console.log(
+    `WARN: PENDING_VERSION_GROUPS still lists ${JSON.stringify(stalePending)}, which is now registered in games.ts -- remove from the allowlist`
+  );
+}
 
 // ---------------------------------------------------------------------
 // 4. Hard assertions (Bulbapedia-transcribed, source #2)
@@ -303,7 +411,43 @@ const HARD = [
   { file: "ruby-sapphire", machine: "tm50", move: "overheat" },
   { file: "ruby-sapphire", machine: "hm02", move: "fly" },
   { file: "ruby-sapphire", machine: "hm08", move: "dive" },
-  { file: "firered-leafgreen", machine: "hm02", move: "fly" }
+  { file: "firered-leafgreen", machine: "hm02", move: "fly" },
+
+  // Generation IV (diamond-pearl.json's TM list shared with
+  // platinum.json and heartgold-soulsilver.json; HM list is shared
+  // except HM05 -- see the dedicated HM05-split checks above).
+  // Transcribed from Bulbapedia "List_of_TMs" section "Generation IV"
+  // (TMs) and "HM" section "HMs by generation" -> "Generation IV" ->
+  // "Sinnoh" / "Johto and Kanto" (HMs).
+  { file: "diamond-pearl", machine: "tm01", move: "focus-punch" },
+  { file: "diamond-pearl", machine: "tm10", move: "hidden-power" },
+  { file: "diamond-pearl", machine: "tm26", move: "earthquake" },
+  { file: "diamond-pearl", machine: "tm44", move: "rest" },
+  { file: "diamond-pearl", machine: "tm50", move: "overheat" },
+  { file: "diamond-pearl", machine: "tm76", move: "stealth-rock" },
+  { file: "diamond-pearl", machine: "tm92", move: "trick-room" },
+  { file: "diamond-pearl", machine: "hm01", move: "cut" },
+  { file: "diamond-pearl", machine: "hm02", move: "fly" },
+  { file: "diamond-pearl", machine: "hm03", move: "surf" },
+  { file: "diamond-pearl", machine: "hm04", move: "strength" },
+  { file: "diamond-pearl", machine: "hm05", move: "defog" },
+  { file: "diamond-pearl", machine: "hm06", move: "rock-smash" },
+  { file: "diamond-pearl", machine: "hm07", move: "waterfall" },
+  { file: "diamond-pearl", machine: "hm08", move: "rock-climb" },
+  { file: "platinum", machine: "tm01", move: "focus-punch" },
+  { file: "platinum", machine: "tm92", move: "trick-room" },
+  { file: "platinum", machine: "hm05", move: "defog" },
+  { file: "platinum", machine: "hm08", move: "rock-climb" },
+  { file: "heartgold-soulsilver", machine: "tm01", move: "focus-punch" },
+  { file: "heartgold-soulsilver", machine: "tm92", move: "trick-room" },
+  { file: "heartgold-soulsilver", machine: "hm01", move: "cut" },
+  { file: "heartgold-soulsilver", machine: "hm02", move: "fly" },
+  { file: "heartgold-soulsilver", machine: "hm03", move: "surf" },
+  { file: "heartgold-soulsilver", machine: "hm04", move: "strength" },
+  { file: "heartgold-soulsilver", machine: "hm05", move: "whirlpool" },
+  { file: "heartgold-soulsilver", machine: "hm06", move: "rock-smash" },
+  { file: "heartgold-soulsilver", machine: "hm07", move: "waterfall" },
+  { file: "heartgold-soulsilver", machine: "hm08", move: "rock-climb" }
 ];
 
 console.log("Hard assertions:");
