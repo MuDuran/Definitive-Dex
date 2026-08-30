@@ -33,6 +33,23 @@ Standing source hierarchy for this project, in order of authority:
    per-generation fact, Bulbapedia decides — see "Adjudication rule"
    below.
 
+   **Page titles moved (re-checked 2026-08-30).** Several citations in
+   this doc and in `scripts/*-tms.mjs` name pages that now **404**:
+   `List_of_TMs_and_HMs_(Generation_I|II|III)` and `List_of_HMs` no
+   longer exist. The live equivalents are **`List_of_TMs`** (one section
+   per generation; §Generation IV confirms TM01–TM92 are identical
+   across DP/Platinum/HGSS) and **`HM`** §"HMs by generation" (per-region
+   subsections — Gen III splits Hoenn/Kanto, which is where FRLG's 7-HM
+   fact lives; Gen IV splits Sinnoh / "Johto and Kanto", giving HM05 =
+   Defog in DP/Pt vs Whirlpool in HGSS). The adjudicated *facts* recorded
+   below were re-confirmed against these pages and stand unchanged — only
+   the URLs rotted. Prefer the MediaWiki API for transcription
+   (`/w/api.php?action=parse&page=<Title>&prop=wikitext&format=json`,
+   with `&prop=sections` first to find the section index): it returns
+   the source tables rather than rendered HTML and is far more stable to
+   parse. `Browse:Pokédex` and `pokemondb.net/pokedex/all` both still
+   resolve (HTTP 200, verified same date).
+
 **Rule:** every curated dataset in this project must have a
 corresponding `npm run verify:*` gate, and that gate (or this doc) must
 cite which of the sources above were cross-checked against it.

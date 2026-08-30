@@ -185,10 +185,25 @@ Planned step split, each step Sonnet-implements → Opus-reviews → commit:
    + `moves/gen4.json` (GEN_MAX_MOVE_ID[4]=467 — verify live; per-move
    damage class from PokeAPI, the M8 branch goes live here) + verify-stats /
    verify-abilities / verify-moves extensions.
-3. **M9c**: TMs (diamond-pearl / platinum / heartgold-soulsilver, 92/8/0
-   each — curate vs Bulbapedia Gen IV TM/HM list) + sprites (3 new KEYS,
-   NATIONAL_MAX 493) + type-chart gen4 (≡ gen3, deep-equal asserted) +
-   their verify extensions with fresh HARD assertions.
+3. **M9c**: TMs (diamond-pearl / platinum / heartgold-soulsilver —
+   **92 TMs + 8 HMs each**; the earlier "92/8/0" note was wrong, HGSS
+   has HMs too). Adjudicated against Bulbapedia `List_of_TMs` §Generation
+   IV and `HM` §HMs by generation (2026-08-30): TM01–TM92 are *identical*
+   across all three version groups ("This list of TMs is consistent
+   across all Generation 4 games"), and HM01–HM08 differ in exactly one
+   slot — **HM05 is Defog in DP/Platinum and Whirlpool in HGSS**
+   ("Defog lost its HM status in Johto for the return of Whirlpool").
+   Unlike FRLG's phantom HM08 Dive, PokeAPI `/machine` reports these
+   correctly per version group (verified live: defog → diamond-pearl +
+   platinum only, whirlpool → heartgold-soulsilver only), so **no
+   `EXCLUDES` entry is expected** — assert the HM05 split rather than
+   curating it. Plus sprites (3 new KEYS, NATIONAL_MAX 493) + type-chart
+   gen4 (≡ gen3, deep-equal asserted) + their verify extensions with
+   fresh HARD assertions.
+   **NOTE:** the Bulbapedia page titles cited elsewhere in this repo have
+   moved — `List_of_TMs_and_HMs_(Generation_III)` now 404s. The live
+   pages are `List_of_TMs` (one section per generation) and `HM`
+   (§"HMs by generation"); `List_of_HMs` does not exist.
 4. **M9d**: evolution method kinds (location, gender, physical-stats,
    party-species, weather…) + `items.*` i18n (Dawn/Dusk/Shiny Stone, Razor
    Claw/Fang, Electirizer, Magmarizer, Protector, Dubious Disc, Reaper
