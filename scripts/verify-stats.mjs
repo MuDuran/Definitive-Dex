@@ -27,6 +27,7 @@ const dataDir = join(__dirname, "..", "src", "data", "gen");
 const gen1 = JSON.parse(readFileSync(join(dataDir, "gen1.json"), "utf8"));
 const gen2 = JSON.parse(readFileSync(join(dataDir, "gen2.json"), "utf8"));
 const gen3 = JSON.parse(readFileSync(join(dataDir, "gen3.json"), "utf8"));
+const gen4 = JSON.parse(readFileSync(join(dataDir, "gen4.json"), "utf8"));
 
 const CACHE_DIR =
   "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
@@ -105,6 +106,41 @@ const EXPECTED_DIFF = new Set([
   358, // Chimecho
 ]);
 
+// ---------------------------------------------------------------------
+// Whitelist of species 387-493 (Gen IV, M9b) whose seeded gen4 stats
+// legitimately differ from PokeAPI's current stats. RE-DERIVED for this
+// range from the actual data diff (not copied from EXPECTED_DIFF above),
+// then individually adjudicated against Bulbapedia's species pages
+// (2026-08-30):
+//   - Staraptor (#398): Special Defense 50 (Gens IV-V) -> 60 (Gen VI
+//     onward) -- https://bulbapedia.bulbagarden.net/wiki/Staraptor_(Pok%C3%A9mon)
+//     "Base stats" section, separate IV-V / VI-onward tables.
+//   - Roserade (#407): Defense 55 (Gens IV-V) -> 65 (Gen VI onward) --
+//     https://bulbapedia.bulbagarden.net/wiki/Roserade_(Pok%C3%A9mon)
+//     "Base stats" section, same IV-V / VI-onward split.
+//   - Cresselia (#488): Defense 120 -> 110 and Special Defense 130 -> 120,
+//     both in Generation IX (a rare *decrease*, not a buff) --
+//     https://bulbapedia.bulbagarden.net/wiki/Cresselia_(Pok%C3%A9mon)
+//     "Base stats" section, separate "Generations IV-VIII" / "Generation
+//     IX" tables.
+// 3 species total (of 107 in the 387-493 range).
+// ---------------------------------------------------------------------
+const EXPECTED_DIFF_GEN4 = new Set([
+  398, // Staraptor
+  407, // Roserade
+  488, // Cresselia
+]);
+
+// Hardcoded expectation table for the Gen IV whitelist above, mirroring
+// EXPECTATIONS's role for Gen I-III: pins the exact seeded/current values
+// so a future re-seed can't silently drift the whitelist's meaning.
+const EXPECTATIONS_GEN4 = [
+  { id: 398, name: "staraptor", stat: "spd", seeded: 50, current: 60 },
+  { id: 407, name: "roserade", stat: "def", seeded: 55, current: 65 },
+  { id: 488, name: "cresselia", stat: "def", seeded: 120, current: 110 },
+  { id: 488, name: "cresselia", stat: "spd", seeded: 130, current: 120 },
+];
+
 // Hardcoded expectation table (Bulbapedia-documented single-stat
 // assertions). All verified against the seeded gen3.json and live
 // PokeAPI data before hardcoding; no corrections were needed.
@@ -117,6 +153,33 @@ const EXPECTATIONS = [
   { id: 26, name: "raichu", stat: "spe", seeded: 100, current: 110 },
   { id: 65, name: "alakazam", stat: "spd", seeded: 85, current: 95 },
 ];
+
+// pickBaseForm() (scripts/lib/pokemondb.mjs, not owned by this task) only
+// has a fallback for species whose "default" row on pokemondb.net carries
+// a "Normal Forme"/"Normal Form" qualifier. Four Gen IV species have
+// multiple pokemondb rows but no such label, and would otherwise throw:
+// Burmy/Wormadam (Plant/Sandy/Trash Cloak -- Plant Cloak is the default,
+// suffixless Showdown/PokeAPI key), Giratina (Altered/Origin Forme --
+// Altered is the default; Origin is a separate Showdown key with its own
+// baseSpecies, skipped when building `resolved`/`nameToNum` in
+// seed-gen-data.mjs), and Shaymin (Land/Sky Forme -- Land is the
+// default). This local override map picks the same default forme our
+// seeded gen4.json and PokeAPI's /pokemon/{id} both resolve to.
+const POKEMONDB_BASE_FORM_OVERRIDES = new Map([
+  [412, "Plant Cloak"], // Burmy
+  [413, "Plant Cloak"], // Wormadam
+  [487, "Altered Forme"], // Giratina
+  [492, "Land Forme"], // Shaymin
+]);
+
+function pickBaseFormGen4(rows, id) {
+  const overrideLabel = POKEMONDB_BASE_FORM_OVERRIDES.get(id);
+  if (overrideLabel) {
+    const row = rows.find((r) => r.qualifier === overrideLabel);
+    if (row) return row;
+  }
+  return pickBaseForm(rows);
+}
 
 const STAT_API_KEY = {
   hp: "hp",
@@ -142,12 +205,22 @@ function pass(line) {
 if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check (stats agreement, hardcoded expectations)");
   report.push("SKIPPED (offline): pokemondb.net 3rd-source cross-check (stats and types)");
+  report.push("SKIPPED (offline): Gen IV (387-493) PokeAPI cross-check (stats agreement, hardcoded expectations)");
+  report.push("SKIPPED (offline): Gen IV (387-493) pokemondb.net 3rd-source cross-check (stats)");
 } else {
   // -- Deliverable 1 setup: fetch all 386 gen-3 species from PokeAPI ------
   const apiById = new Map();
   await pool(gen3, 8, async (p) => {
     const data = await fetchPokemon(p.id);
     apiById.set(p.id, data);
+  });
+
+  // Extend to the Gen IV range (387-493, M9b). Bound is GEN_MAX_SPECIES[4],
+  // NOT NATIONAL_MAX -- NATIONAL_MAX stays pinned at 386 until M9c (see
+  // gen-config.mjs).
+  const gen4ExtraIds = gen4.filter((p) => p.id > NATIONAL_MAX).map((p) => p.id);
+  await pool(gen4ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
   });
 
   // -- Check 1: agreement / whitelist ------------------------------------
@@ -189,6 +262,45 @@ if (OFFLINE) {
   pass(`agreement: ${agreementCount}/${gen3.length} species have seeded gen3 stats == PokeAPI current stats`);
   pass(`documented differences: ${actualDiffs.length} species (whitelist size ${EXPECTED_DIFF.size})`);
 
+  // -- Check 1b: Gen IV (387-493) agreement / whitelist -------------------
+  // Mirrors Check 1 above but scoped to the new M9b species range, using
+  // EXPECTED_DIFF_GEN4 (re-derived, not copied, from EXPECTED_DIFF -- see
+  // its header comment).
+  const gen4Range = gen4.filter((p) => p.id > NATIONAL_MAX);
+  let agreementCountGen4 = 0;
+  const actualDiffsGen4 = [];
+  for (const p of gen4Range) {
+    const api = apiById.get(p.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const changed = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (p.stats[seedKey] !== apiStats[apiKey]) {
+        changed.push(`${seedKey}: ${p.stats[seedKey]}->${apiStats[apiKey]}`);
+      }
+    }
+    if (changed.length === 0) {
+      agreementCountGen4++;
+    } else {
+      actualDiffsGen4.push({ id: p.id, name: p.name, changed });
+    }
+  }
+
+  for (const d of actualDiffsGen4) {
+    if (EXPECTED_DIFF_GEN4.has(d.id)) {
+      pass(`gen4-stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} whitelisted (${d.changed.join(", ")})`);
+    } else {
+      fail(`gen4-stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} NOT in whitelist (${d.changed.join(", ")})`);
+    }
+  }
+  const actualDiffIdsGen4 = new Set(actualDiffsGen4.map((d) => d.id));
+  for (const id of EXPECTED_DIFF_GEN4) {
+    if (!actualDiffIdsGen4.has(id)) {
+      fail(`gen4-stat-diff #${String(id).padStart(3, "0")} whitelisted but no longer differs from PokeAPI (stale whitelist entry)`);
+    }
+  }
+  pass(`gen4 agreement: ${agreementCountGen4}/${gen4Range.length} species (387-493) have seeded gen4 stats == PokeAPI current stats`);
+  pass(`gen4 documented differences: ${actualDiffsGen4.length} species (whitelist size ${EXPECTED_DIFF_GEN4.size})`);
+
   // -- Check 2: hardcoded expectation table ------------------------------
   for (const e of EXPECTATIONS) {
     const p = gen3.find((x) => x.id === e.id);
@@ -201,11 +313,25 @@ if (OFFLINE) {
     if (ok) { pass(line); } else { fail(line); }
   }
 
+  // -- Check 2b: Gen IV hardcoded expectation table -----------------------
+  for (const e of EXPECTATIONS_GEN4) {
+    const p = gen4.find((x) => x.id === e.id);
+    const api = apiById.get(e.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const seededVal = p.stats[e.stat];
+    const currentVal = apiStats[STAT_API_KEY[e.stat]];
+    const ok = p.name === e.name && seededVal === e.seeded && currentVal === e.current && seededVal !== currentVal;
+    const line = `gen4-expect #${String(e.id).padStart(3, "0")} ${e.name.padEnd(10)} ${e.stat}: seeded=${seededVal} (want ${e.seeded}) current=${currentVal} (want ${e.current})`;
+    if (ok) { pass(line); } else { fail(line); }
+  }
+
   // -- Check 3rd-source: pokemondb.net/pokedex/all cross-check ------------
   // Third independent source (policy: docs/DATA-SOURCES.md "Verification
-  // policy"). We only need pokemondb's base-form stats and types for ids
-  // 1-386.
-  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: NATIONAL_MAX });
+  // policy"). Extended to GEN_MAX_SPECIES[4] (493) in M9b to also cover
+  // the new Gen IV species range (387-493); pokemondb.mjs's parser is
+  // generation-agnostic (see its header comment) so no change was needed
+  // there, only a wider maxId here.
+  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: GEN_MAX_SPECIES[4] });
 
   let threeSourceAgreementCount = 0;
   for (const p of gen3) {
@@ -268,7 +394,70 @@ if (OFFLINE) {
     }
   }
 
+  // -- Check 3rd-source (Gen IV range, 387-493): pokemondb agreement ------
+  let threeSourceAgreementCountGen4 = 0;
+  for (const p of gen4Range) {
+    if (actualDiffIdsGen4.has(p.id)) continue; // handled in the whitelisted-diff pass below
+    const rows = pokemondbById.get(p.id);
+    if (!rows) {
+      fail(`pokemondb-3src-gen4 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseFormGen4(rows, p.id);
+    const api = apiById.get(p.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const changed = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (p.stats[seedKey] !== pdb.stats[seedKey]) {
+        changed.push(`${seedKey}: seeded=${p.stats[seedKey]} pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+      }
+    }
+    if (changed.length === 0) {
+      threeSourceAgreementCountGen4++;
+    } else {
+      fail(
+        `pokemondb-3src-gen4 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} disagrees with pokemondb (seeded/pokeapi agree with each other): ${changed.join(", ")}`
+      );
+    }
+  }
+  pass(
+    `gen4 three-source agreement: ${threeSourceAgreementCountGen4}/${gen4Range.length - actualDiffIdsGen4.size} non-whitelisted species (387-493) have seeded gen4 == PokeAPI current == pokemondb base-form stats`
+  );
+
+  // For the 3 Gen-IV-range whitelisted species, pokemondb should agree
+  // with PokeAPI's CURRENT stats -- same corroboration logic as the Gen
+  // I-III whitelist-3src pass above (pokemondb is current-only, it
+  // corroborates PokeAPI's current value, never adjudicates history).
+  for (const d of actualDiffsGen4) {
+    if (!EXPECTED_DIFF_GEN4.has(d.id)) continue; // already reported as a hard FAIL above
+    const p = gen4.find((x) => x.id === d.id);
+    const api = apiById.get(d.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const rows = pokemondbById.get(d.id);
+    if (!rows) {
+      fail(`pokemondb-whitelist-gen4 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseFormGen4(rows, d.id);
+    const mismatches = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (apiStats[apiKey] !== pdb.stats[seedKey]) {
+        mismatches.push(`${seedKey}: pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+      }
+    }
+    const summary = Object.keys(STAT_API_KEY)
+      .map((k) => `${k} seeded=${p.stats[k]}/pokeapi=${apiStats[STAT_API_KEY[k]]}/pokemondb=${pdb.stats[k]}`)
+      .join(" ");
+    if (mismatches.length === 0) {
+      report.push(`NOTE/PASS whitelist-3src-gen4 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} ${summary}`);
+    } else {
+      fail(`whitelist-3src-gen4 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} pokemondb doesn't match PokeAPI current: ${mismatches.join(", ")}`);
+    }
+  }
+
   // -- Check 3rd-source: types (all 386 base forms) ------------------------
+  // Gen IV types/dex work is out of scope for this task (M9b covers only
+  // stats + abilities) -- intentionally NOT extended to 387-493 here.
   // Another agent is actively rewriting src/data/dex/*.json, so to stay
   // decoupled we read current types from the cached PokeAPI responses
   // (already fetched into apiById above) rather than that in-flux data.
@@ -307,6 +496,47 @@ for (const p of gen1) {
   }
 }
 if (shapeFailures === 0) pass(`gen1-shape: all ${gen1.length} entries have exactly {hp,atk,def,spe,spc}`);
+
+// -- Check 3b: gen4 shape check (6 stats, ModernStats -- NOT the gen1
+// single-`spc` shape) + exact species count ------------------------------
+const GEN4_KEYS = ["hp", "atk", "def", "spa", "spd", "spe"];
+let gen4ShapeFailures = 0;
+for (const p of gen4) {
+  const keys = Object.keys(p.stats).sort();
+  const expectedKeys = [...GEN4_KEYS].sort();
+  if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) {
+    fail(`gen4-shape #${String(p.id).padStart(3, "0")} ${p.name} has stat keys [${keys.join(",")}], expected [${expectedKeys.join(",")}]`);
+    gen4ShapeFailures++;
+  }
+}
+if (gen4ShapeFailures === 0) pass(`gen4-shape: all ${gen4.length} entries have exactly {hp,atk,def,spa,spd,spe}`);
+
+if (gen4.length === GEN_MAX_SPECIES[4]) {
+  pass(`gen4-count: gen4.json has exactly ${GEN_MAX_SPECIES[4]} species (1-${GEN_MAX_SPECIES[4]})`);
+} else {
+  fail(`gen4-count: gen4.json has ${gen4.length} species, expected ${GEN_MAX_SPECIES[4]}`);
+}
+
+// -- Check 3c: gen3 == gen4 stats for ids 1-386 --------------------------
+// Nothing changed between Gen III and Gen IV for existing species' base
+// stats (see seed-gen-data.mjs's header comment: there is no separate
+// data/mods/gen3/pokedex.ts, so the "gen3" and "gen4" snapshots are
+// resolved from literally the same chain step) -- assert that invariant
+// directly rather than only trusting the seeder's internal reasoning.
+const gen3ByIdForCrossCheck = new Map(gen3.map((p) => [p.id, p]));
+const gen4ById = new Map(gen4.map((p) => [p.id, p]));
+let gen3Gen4Mismatches = 0;
+for (let id = 1; id <= NATIONAL_MAX; id++) {
+  const p3 = gen3ByIdForCrossCheck.get(id);
+  const p4 = gen4ById.get(id);
+  if (!p3 || !p4 || JSON.stringify(p3.stats) !== JSON.stringify(p4.stats)) {
+    fail(`gen3-gen4-stats #${String(id).padStart(3, "0")} stats differ: gen3=${JSON.stringify(p3?.stats)} gen4=${JSON.stringify(p4?.stats)}`);
+    gen3Gen4Mismatches++;
+  }
+}
+if (gen3Gen4Mismatches === 0) {
+  pass(`gen3-gen4-stats: all ${NATIONAL_MAX} species (1-${NATIONAL_MAX}) have identical gen3 and gen4 base stats`);
+}
 
 const GEN1_SPC_ASSERTIONS = [
   { id: 65, name: "alakazam", spc: 135 },

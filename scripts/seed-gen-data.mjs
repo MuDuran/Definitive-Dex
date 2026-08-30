@@ -242,7 +242,11 @@ async function main() {
 
   // Cross-validate id mapping against the curated dex JSON files for
   // ids 1-386 (national dex names, PokeAPI style).
-  const dexRegions = ["kanto", "johto", "hoenn"];
+  // "johto" was renamed to "original-johto" in M8a (multi-dex pokedexes[]
+  // support, to disambiguate from the Gen IV "updated-johto" dex) -- this
+  // reference had gone stale since seed:gen wasn't re-run after that
+  // rename until now.
+  const dexRegions = ["kanto", "original-johto", "hoenn"];
   const idToApiName = new Map();
   for (const region of dexRegions) {
     const list = JSON.parse(readFileSync(join(DEX_DIR, `${region}.json`), "utf8"));
@@ -283,6 +287,84 @@ async function main() {
     throw new Error(`Unresolved species while cross-validating dex data:\n${misses.join("\n")}`);
   }
   console.log(`Cross-validated all 386 national ids against curated dex JSON.`);
+
+  // --- Extend id -> name mapping for the Gen IV species range (387-493) ---
+  // The three Gen IV per-game dex files (M9a) are regional dexes, not a
+  // contiguous 1-493 national block -- e.g. several Sinnoh legendaries
+  // (Heatran, Regigigas, Cresselia, Phione, Darkrai, Shaymin, Arceus) are
+  // obtained only post-National-Dex and are absent from all three. Union
+  // the three files for names, then fall back to a live PokeAPI
+  // /pokemon/{id} name lookup for any national id still missing.
+  const gen4DexRegions = ["original-sinnoh", "extended-sinnoh", "updated-johto"];
+  for (const region of gen4DexRegions) {
+    const list = JSON.parse(readFileSync(join(DEX_DIR, `${region}.json`), "utf8"));
+    for (const p of list) {
+      if (p.id <= NATIONAL_MAX) continue; // ids 1-386 already sourced above -- don't override
+      if (!idToApiName.has(p.id)) idToApiName.set(p.id, p.name);
+    }
+  }
+
+  // PokeAPI /pokemon-species/{id} cache, used ONLY as a name fallback
+  // here -- deliberately a distinct resource (and cache filename) from
+  // the /pokemon/{id} cache verify-stats.mjs/verify-abilities.mjs share
+  // (same `${id}.json` convention, same ABILITY_CACHE_DIR). /pokemon/{id}
+  // returns a specific VARIETY's name (e.g. id 492 -> "shaymin-land", its
+  // default variety), which would leak a form suffix into idToApiName
+  // that no other id in this map carries; /pokemon-species/{id} always
+  // returns the bare species name ("shaymin").
+  async function fetchPokemonSpeciesName(id) {
+    const file = join(ABILITY_CACHE_DIR, `species-${id}.json`);
+    if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")).name;
+    mkdirSync(ABILITY_CACHE_DIR, { recursive: true });
+    const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status} for pokemon-species/${id}`);
+    const data = await res.json();
+    writeFileSync(file, JSON.stringify(data));
+    return data.name;
+  }
+
+  const gen4Ids = Array.from(
+    { length: GEN_MAX_SPECIES[4] - NATIONAL_MAX },
+    (_, i) => NATIONAL_MAX + 1 + i
+  );
+  const missingFromDexUnion = gen4Ids.filter((id) => !idToApiName.has(id));
+  if (missingFromDexUnion.length > 0) {
+    console.log(
+      `Fetching ${missingFromDexUnion.length} Gen IV species name(s) from PokeAPI (not present in any ` +
+        `regional dex JSON): ${missingFromDexUnion.join(", ")}`
+    );
+    await pool(missingFromDexUnion, 8, async (id) => {
+      idToApiName.set(id, await fetchPokemonSpeciesName(id));
+    });
+  }
+
+  // Cross-validate ids 387-493 the same way ids 1-386 were validated
+  // above. Bound is GEN_MAX_SPECIES[4], NOT NATIONAL_MAX -- NATIONAL_MAX
+  // stays pinned at 386 until M9c (see the comment on it in
+  // gen-config.mjs); per-generation species caps are read from
+  // GEN_MAX_SPECIES directly instead.
+  const gen4Misses = [];
+  for (const id of gen4Ids) {
+    const apiName = idToApiName.get(id);
+    if (!apiName) {
+      gen4Misses.push(`id ${id}: missing name (dex JSON union + PokeAPI fallback both failed)`);
+      continue;
+    }
+    if (!resolved.has(id)) {
+      gen4Misses.push(`id ${id} (${apiName}): not found in Showdown current pokedex`);
+      continue;
+    }
+    const candidateKeys = [...nameToNum.entries()].filter(([, n]) => n === id).map(([k]) => k);
+    if (candidateKeys.length === 0) {
+      gen4Misses.push(`id ${id} (${apiName}): no Showdown key resolves to this num`);
+    }
+  }
+  if (gen4Misses.length > 0) {
+    throw new Error(`Unresolved species while cross-validating Gen IV dex data:\n${gen4Misses.join("\n")}`);
+  }
+  console.log(
+    `Cross-validated all ${gen4Ids.length} Gen IV national ids (387-${GEN_MAX_SPECIES[4]}) against dex JSON + PokeAPI fallback.`
+  );
 
   // Snapshot storage, taken after applying each named boundary.
   const snapshots = {};
@@ -336,21 +418,33 @@ async function main() {
   // straight out of Showdown's chain, and collect the unique set of
   // ability names across all 386 entries so we can look up each one's
   // debut generation exactly once.
-  const rawGen3Abilities = new Map(); // id -> string[]
+  // Raw (unfiltered) per-species ability lists straight out of Showdown's
+  // chain, computed over the FULL 1-493 range in one pass: snapshots.gen3
+  // (the map resolved right after applying the "gen4" mod step) already
+  // covers every species Showdown knows about, and -- per the file-header
+  // note that there is no separate gen3 mod -- its per-species baseStats
+  // and abilities are simultaneously the correct Gen III *and* Gen IV
+  // historical values for every id, old (1-386) and new (387-493) alike.
+  // Only the intro-gen filter's cutoff (<=3 vs <=4) differs between the
+  // two outputs built from this shared raw map.
+  const rawAbilitiesAll = new Map(); // id -> string[], ids 1..GEN_MAX_SPECIES[4]
   const allAbilityNames = new Set();
-  for (let id = 1; id <= GEN_MAX_SPECIES[3]; id++) {
+  for (let id = 1; id <= GEN_MAX_SPECIES[4]; id++) {
     const entry = snapshots.gen3.get(id);
-    if (!entry?.baseStats) throw new Error(`gen3: missing baseStats for id ${id}`);
+    if (!entry?.baseStats) throw new Error(`gen3/gen4 chain: missing baseStats for id ${id}`);
     const abilitiesObj = entry.abilities ?? {};
     const abilities = ["0", "1"]
       .filter((slot) => abilitiesObj[slot] !== undefined)
       .map((slot) => toHyphenatedLower(abilitiesObj[slot]));
-    rawGen3Abilities.set(id, abilities);
+    rawAbilitiesAll.set(id, abilities);
     for (const a of abilities) allAbilityNames.add(a);
   }
+  const rawGen3Abilities = new Map(
+    [...rawAbilitiesAll].filter(([id]) => id <= GEN_MAX_SPECIES[3])
+  );
 
   console.log(
-    `Fetching debut generation for ${allAbilityNames.size} unique gen3 ability names from PokeAPI ...`
+    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3+gen4 range) from PokeAPI ...`
   );
   const abilityGenByName = new Map();
   const abilityFetchErrors = [];
@@ -420,6 +514,78 @@ async function main() {
     );
   }
 
+  // --- Build gen4.json (with abilities, intro-gen filter <=4) ---
+  // Curated fixes analogous to GEN3_ABILITY_FIXES, for the case where the
+  // <=4 intro-gen filter would leave a species with zero abilities despite
+  // it genuinely having had one as of Gen IV. Every entry here MUST cite a
+  // Bulbapedia source in a comment (see docs/DATA-SOURCES.md). Empty as of
+  // this writing -- no species needed one (see the seed run's report).
+  const GEN4_ABILITY_FIXES = new Map();
+
+  const gen4Out = [];
+  const zeroAbilitySpeciesGen4 = [];
+  const droppedLateAbilitiesGen4 = [];
+  for (let id = 1; id <= GEN_MAX_SPECIES[4]; id++) {
+    const entry = snapshots.gen3.get(id);
+    const bs = entry?.baseStats;
+    if (!bs) throw new Error(`gen4: missing baseStats for id ${id}`);
+    let abilities = rawAbilitiesAll.get(id);
+
+    if (GEN4_ABILITY_FIXES.has(id)) {
+      abilities = GEN4_ABILITY_FIXES.get(id);
+    } else {
+      const filtered = abilities.filter((a) => abilityGenByName.get(a).gen <= 4);
+      if (filtered.length !== abilities.length) {
+        const dropped = abilities.filter((a) => !filtered.includes(a));
+        droppedLateAbilitiesGen4.push(
+          `#${String(id).padStart(3, "0")} ${idToApiName.get(id)}: dropped ${JSON.stringify(dropped)} (introduced Gen ${dropped
+            .map((a) => abilityGenByName.get(a).gen)
+            .join(", ")}), kept ${JSON.stringify(filtered)}`
+        );
+      }
+      abilities = filtered;
+    }
+
+    if (abilities.length === 0) {
+      zeroAbilitySpeciesGen4.push(`#${String(id).padStart(3, "0")} ${idToApiName.get(id)}`);
+    }
+
+    gen4Out.push({
+      id,
+      name: idToApiName.get(id),
+      stats: { hp: bs.hp, atk: bs.atk, def: bs.def, spa: bs.spa, spd: bs.spd, spe: bs.spe },
+      // Hidden abilities debut in Gen V (Dream World); every Gen IV
+      // ability slot is non-hidden.
+      abilities: abilities.map((name) => ({ name, isHidden: false }))
+    });
+  }
+
+  if (droppedLateAbilitiesGen4.length > 0) {
+    console.log(
+      `\nDropped ${droppedLateAbilitiesGen4.length} post-Gen-IV ability slot(s) not stripped by Showdown's chain:\n` +
+        droppedLateAbilitiesGen4.join("\n")
+    );
+  }
+
+  if (zeroAbilitySpeciesGen4.length > 0) {
+    throw new Error(
+      `The intro-gen (<=4) ability filter left the following species with ZERO abilities -- this needs manual ` +
+        `curation (a GEN4_ABILITY_FIXES entry backed by a Bulbapedia citation), not an automatic fix:\n` +
+        zeroAbilitySpeciesGen4.join("\n")
+    );
+  }
+
+  const gen4HiddenCount = gen4Out.reduce(
+    (n, p) => n + p.abilities.filter((a) => a.isHidden).length,
+    0
+  );
+  if (gen4HiddenCount > 0) {
+    throw new Error(
+      `gen4: ${gen4HiddenCount} ability slot(s) came out isHidden:true -- hidden abilities debut in Gen V, ` +
+        `every Gen IV entry must be isHidden:false`
+    );
+  }
+
   // --- Build gen2.json ---
   const gen2Out = [];
   for (let id = 1; id <= GEN_MAX_SPECIES[2]; id++) {
@@ -457,6 +623,7 @@ async function main() {
   writeFileSync(join(OUT_DIR, "gen1.json"), JSON.stringify(gen1Out));
   writeFileSync(join(OUT_DIR, "gen2.json"), JSON.stringify(gen2Out));
   writeFileSync(join(OUT_DIR, "gen3.json"), JSON.stringify(gen3Out));
+  writeFileSync(join(OUT_DIR, "gen4.json"), JSON.stringify(gen4Out));
 
   // --- Summary ---
   function countDiffs(a, b, ids) {
@@ -481,13 +648,22 @@ async function main() {
   }
   const ids386 = Array.from({ length: NATIONAL_MAX }, (_, i) => i + 1);
   const diffFromCurrent = countDiffs(pristineCurrent, snapshots.gen3, ids386);
+  const ids493 = Array.from({ length: GEN_MAX_SPECIES[4] }, (_, i) => i + 1);
+  const diffFromCurrentGen4 = countDiffs(pristineCurrent, snapshots.gen3, ids493);
 
   console.log("\nSummary:");
   console.log(`  gen1.json: ${gen1Out.length} species`);
   console.log(`  gen2.json: ${gen2Out.length} species`);
   console.log(`  gen3.json: ${gen3Out.length} species`);
+  console.log(`  gen4.json: ${gen4Out.length} species`);
   console.log(
     `  species (of 386) whose gen3 base stats differ from current API stats: ${diffFromCurrent}`
+  );
+  console.log(
+    `  species (of ${GEN_MAX_SPECIES[4]}) whose gen4 base stats differ from current (Showdown head) stats: ${diffFromCurrentGen4}`
+  );
+  console.log(
+    `  gen4 ability slots isHidden:true: ${gen4HiddenCount} (must always be 0 -- Gen IV predates hidden abilities)`
   );
   console.log("Seed complete.");
 }

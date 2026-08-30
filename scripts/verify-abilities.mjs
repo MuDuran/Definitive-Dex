@@ -47,6 +47,12 @@ const gen3Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "ge
 // isHidden is intentionally ignored, not asserted on.)
 const gen3 = gen3Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
 
+// gen4.json (M9b): same { name, isHidden }[] shape. Unlike gen3, isHidden
+// is asserted here (hard check, not ignored) -- Gen IV predates hidden
+// abilities (Gen V/Dream World), so every entry must be isHidden:false.
+const gen4Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen4.json"), "utf8"));
+const gen4 = gen4Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
+
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 const CACHE_DIR =
@@ -106,10 +112,14 @@ function genNum(name) {
   return GEN_ORDER.indexOf(name) + 1;
 }
 
-// Resolve the gen-3-accurate set of non-hidden abilities from a PokeAPI
+// Resolve the gen-accurate set of non-hidden abilities from a PokeAPI
 // /pokemon payload, per-slot (see file header for why this must be
-// per-slot rather than "take the whole past_abilities entry").
-function resolveGen3Abilities(api) {
+// per-slot rather than "take the whole past_abilities entry"). `cutoff`
+// is the generation being resolved (3 for gen3.json, 4 for gen4.json):
+// only past_abilities entries at or after that generation are eligible,
+// mirroring "the value valid through this generation, before whatever
+// it later changed to".
+function resolveAbilitiesForGen(api, cutoff) {
   const currentBySlot = new Map();
   for (const a of api.abilities) {
     if (!a.is_hidden) currentBySlot.set(a.slot, a.ability.name);
@@ -117,7 +127,7 @@ function resolveGen3Abilities(api) {
   const pastForSlot = new Map(); // slot -> { gen, name }
   for (const pa of api.past_abilities ?? []) {
     const gen = genNum(pa.generation.name);
-    if (gen < 3) continue;
+    if (gen < cutoff) continue;
     for (const a of pa.abilities) {
       if (a.is_hidden || !a.ability) continue; // null ability = hidden-slot-introduction marker, not a real value
       const existing = pastForSlot.get(a.slot);
@@ -131,6 +141,12 @@ function resolveGen3Abilities(api) {
     result.push(past ? past.name : currentBySlot.get(slot));
   }
   return result.filter(Boolean);
+}
+function resolveGen3Abilities(api) {
+  return resolveAbilitiesForGen(api, 3);
+}
+function resolveGen4Abilities(api) {
+  return resolveAbilitiesForGen(api, 4);
 }
 
 // Named species individually checked against Bulbapedia
@@ -171,12 +187,35 @@ function warn(line) {
   warnings++;
 }
 
+// Hard check (offline-safe, no network needed): every gen4 ability slot
+// must be isHidden:false. Hidden abilities debut in Gen V (Dream World);
+// a single `true` here is a data bug even if every other check passes.
+const hiddenGen4 = [];
+for (const p of gen4Raw) {
+  for (const a of p.abilities) {
+    if (a.isHidden) hiddenGen4.push(`#${String(p.id).padStart(3, "0")} ${p.name}: "${a.name}"`);
+  }
+}
+if (hiddenGen4.length === 0) {
+  pass(`hard-check: all ${gen4Raw.length} gen4 species have isHidden:false on every ability slot`);
+} else {
+  fail(`hard-check: gen4 ability slot(s) with isHidden:true (Gen IV predates hidden abilities):\n  ${hiddenGen4.join("\n  ")}`);
+}
+
 if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check of gen3 abilities (hard checks, named cases, per-species comparison)");
+  report.push("SKIPPED (offline): PokeAPI cross-check of gen4 abilities (hard checks, named cases, per-species comparison)");
 } else {
   const apiById = new Map();
   await pool(gen3, 8, async (p) => {
     apiById.set(p.id, await fetchPokemon(p.id));
+  });
+  // gen4 covers 1-493; only fetch the extra 387-493 range here (1-386 is
+  // already cached above under the same ids -- shared PokeAPI ids across
+  // generations, not per-gen).
+  const gen4ExtraIds = gen4.filter((p) => !apiById.has(p.id)).map((p) => p.id);
+  await pool(gen4ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
   });
 
   // Hard check (a): no seeded gen3 ability may have debuted after Gen
@@ -286,6 +325,131 @@ if (OFFLINE) {
         `#${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} expected=${JSON.stringify(exp)}`
       );
     }
+  }
+
+  // =======================================================================
+  // Gen IV (M9b): same checks as above, cutoff <=4, full 1-493 range.
+  // =======================================================================
+
+  // Hard check (a): no seeded gen4 ability may have debuted after Gen IV.
+  const allSeededAbilityNamesGen4 = new Set();
+  for (const p of gen4) for (const a of p.abilities) allSeededAbilityNamesGen4.add(a);
+  const allAbilityNamesNeededGen4 = new Set(allSeededAbilityNamesGen4);
+  for (const p of gen4) {
+    for (const a of resolveGen4Abilities(apiById.get(p.id))) allAbilityNamesNeededGen4.add(a);
+  }
+  const newAbilityNamesGen4 = [...allAbilityNamesNeededGen4].filter((n) => !abilityGenByName.has(n));
+  const abilityFetchErrorsGen4 = [];
+  await pool(newAbilityNamesGen4, 8, async (name) => {
+    try {
+      abilityGenByName.set(name, await fetchAbilityGen(name));
+    } catch (err) {
+      abilityFetchErrorsGen4.push(`${name}: ${err.message}`);
+    }
+  });
+  if (abilityFetchErrorsGen4.length > 0) {
+    throw new Error(`Failed to resolve debut generation for abilities:\n${abilityFetchErrorsGen4.join("\n")}`);
+  }
+
+  const lateAbilitiesFoundGen4 = [];
+  for (const p of gen4) {
+    for (const a of p.abilities) {
+      const gen = abilityGenByName.get(a);
+      if (gen > 4) lateAbilitiesFoundGen4.push(`#${String(p.id).padStart(3, "0")} ${p.name}: "${a}" (Gen ${gen})`);
+    }
+  }
+  if (lateAbilitiesFoundGen4.length === 0) {
+    pass(`hard-check: no seeded gen4 ability debuted after Gen IV (${allSeededAbilityNamesGen4.size} unique abilities checked)`);
+  } else {
+    fail(`hard-check: seeded gen4 abilities that debuted after Gen IV:\n  ${lateAbilitiesFoundGen4.join("\n  ")}`);
+  }
+
+  // Named hard cases for Gen IV -- Clefairy/Clefable now legitimately
+  // carry Magic Guard (it debuted in Gen IV itself), unlike the gen3
+  // cutoff above.
+  const NAMED_CASES_GEN4 = [
+    { id: 35, name: "clefairy", expected: ["cute-charm", "magic-guard"] },
+    { id: 36, name: "clefable", expected: ["cute-charm", "magic-guard"] },
+    { id: 94, name: "gengar", expected: ["levitate"] },
+    { id: 257, name: "blaziken", expected: ["blaze"] },
+    { id: 279, name: "pelipper", expected: ["keen-eye"] },
+  ];
+  for (const { id, name, expected } of NAMED_CASES_GEN4) {
+    const p = gen4.find((x) => x.id === id);
+    const ok = p && JSON.stringify([...p.abilities].sort()) === JSON.stringify([...expected].sort());
+    const label = `named-case-gen4 #${String(id).padStart(3, "0")} ${name} abilities === ${JSON.stringify(expected)}`;
+    if (ok) {
+      pass(label);
+    } else {
+      fail(`${label}, got ${JSON.stringify(p?.abilities)}`);
+    }
+  }
+
+  let gen4ExactMatchCount = 0;
+  let gen4WarnCount = 0;
+  for (const p of gen4) {
+    const api = apiById.get(p.id);
+    const expected = resolveGen4Abilities(api);
+    const seeded = [...p.abilities].sort();
+    const exp = [...expected].sort();
+    if (JSON.stringify(seeded) === JSON.stringify(exp)) {
+      gen4ExactMatchCount++;
+      pass(`gen4 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} ${JSON.stringify(seeded)}`);
+      continue;
+    }
+
+    // Same generalized "unrecorded slot addition" WARN as the gen3 pass
+    // above, cutoff shifted to >4. BULBAPEDIA_AUDITED_SLOT_ADDITIONS is
+    // reused as-is: all 10 audited additions happened in Gen VI-VIII,
+    // which is later than Gen IV too, so the same audit trail still
+    // applies at this cutoff.
+    const seededMissingFromExp = seeded.filter((a) => !exp.includes(a));
+    const extras = exp.filter((a) => !seeded.includes(a));
+    const extraGens = extras.map((a) => abilityGenByName.get(a));
+    const audited = BULBAPEDIA_AUDITED_SLOT_ADDITIONS.get(p.id);
+    const isAuditedAddition =
+      audited && extras.length === 1 && extras[0] === audited.added && seededMissingFromExp.length === 0;
+    const isUnrecordedAddition =
+      seededMissingFromExp.length === 0 &&
+      extras.length > 0 &&
+      (extraGens.every((g) => g !== undefined && g > 4) || isAuditedAddition);
+
+    if (isUnrecordedAddition) {
+      gen4WarnCount++;
+      const citation = isAuditedAddition
+        ? ` (Bulbapedia-audited: gained in Gen ${audited.genAdded} — ability itself predates Gen IV but this species' slot addition does not)`
+        : ` — ${JSON.stringify(extras)} debuted Gen ${extraGens.join(",")}`;
+      warn(
+        `gen4 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} PokeAPI current=${JSON.stringify(
+          exp
+        )}${citation}; past_abilities does not record slot additions`
+      );
+    } else {
+      fail(
+        `gen4 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} expected=${JSON.stringify(exp)}`
+      );
+    }
+  }
+  pass(`gen4 summary: ${gen4ExactMatchCount}/${gen4.length} exact matches, ${gen4WarnCount} unrecorded-slot-addition WARNs`);
+
+  // Cross-file consistency: for ids 1-386, gen4's ability set must be a
+  // superset of (or equal to) gen3's -- the cutoff-4 filter is strictly
+  // more permissive than cutoff-3, so it can only ever ADD slots (e.g.
+  // Magic Guard on Clefairy), never remove one gen3 already kept.
+  let gen4SupersetMismatches = 0;
+  const gen4ById = new Map(gen4.map((p) => [p.id, p]));
+  for (const p3 of gen3) {
+    const p4 = gen4ById.get(p3.id);
+    const missing = p3.abilities.filter((a) => !p4.abilities.includes(a));
+    if (missing.length > 0) {
+      fail(
+        `gen3-gen4-superset #${String(p3.id).padStart(3, "0")} ${p3.name.padEnd(12)} gen3=${JSON.stringify(p3.abilities)} gen4=${JSON.stringify(p4.abilities)} missing from gen4: ${JSON.stringify(missing)}`
+      );
+      gen4SupersetMismatches++;
+    }
+  }
+  if (gen4SupersetMismatches === 0) {
+    pass(`gen3-gen4-superset: all ${gen3.length} species (1-386) have gen4 abilities ⊇ gen3 abilities`);
   }
 }
 
