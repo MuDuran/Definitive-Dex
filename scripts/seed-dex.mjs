@@ -16,11 +16,26 @@
 //   original-johto (id 3): 251 entries, #1 chikorita -> #251 celebi
 //   hoenn (id 4):          202 entries, #1 treecko   -> #202 deoxys
 // Do NOT use "updated-hoenn" (that's the ORAS/Gen 6 Hoenn dex).
+//
+// Gen IV additions (M9a), cross-checked live against PokeAPI + pokemondb.net
+// (docs/DATA-SOURCES.md third source) + Bulbapedia (per-dex "Pokédex" pages):
+//   original-sinnoh (id 7):  151 entries, #1 turtwig -> #151 manaphy (D/P)
+//   extended-sinnoh (id 8):  210 entries, #1 turtwig -> #210 giratina (Platinum)
+//   updated-johto (id 9):    256 entries, #1 chikorita -> #256 celebi (HG/SS)
 
 import { mkdirSync, writeFileSync, readFileSync, existsSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NATIONAL_MAX } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+
+// The bound for validating a species' national id while seeding a dex.
+// NOT the same as gen-config's NATIONAL_MAX (that constant is pinned to
+// 386 -- the species range with fully-seeded sprites/stats -- see the
+// comment on NATIONAL_MAX in gen-config.mjs). The three new Gen IV
+// per-game dexes seeded below legitimately include national ids up to
+// 493 (e.g. Manaphy #490 closes out original-sinnoh), so this script
+// bounds against the widest known species cap instead.
+const MAX_SEEDABLE_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 
 const BASE = "https://pokeapi.co/api/v2";
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -35,7 +50,10 @@ const POOL_SIZE = 8;
 const POKEDEXES = {
   kanto: { expectedCount: 151, outFile: "kanto.json" },
   "original-johto": { expectedCount: 251, outFile: "original-johto.json" },
-  hoenn: { expectedCount: 202, outFile: "hoenn.json" }
+  hoenn: { expectedCount: 202, outFile: "hoenn.json" },
+  "original-sinnoh": { expectedCount: 151, outFile: "original-sinnoh.json" },
+  "extended-sinnoh": { expectedCount: 210, outFile: "extended-sinnoh.json" },
+  "updated-johto": { expectedCount: 256, outFile: "updated-johto.json" }
 };
 
 mkdirSync(OUT, { recursive: true });
@@ -95,9 +113,9 @@ for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES
 
   const parsed = rawEntries.map((e) => {
     const id = speciesIdFromUrl(e.pokemon_species.url);
-    if (id > NATIONAL_MAX) {
+    if (id > MAX_SEEDABLE_NATIONAL_ID) {
       throw new Error(
-        `${pokedexName}: species "${e.pokemon_species.name}" has national id ${id} > ${NATIONAL_MAX}`
+        `${pokedexName}: species "${e.pokemon_species.name}" has national id ${id} > ${MAX_SEEDABLE_NATIONAL_ID}`
       );
     }
     return {

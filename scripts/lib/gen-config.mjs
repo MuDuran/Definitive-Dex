@@ -13,11 +13,29 @@
 // the per-gen species cap table (documented constraint) -- do not import
 // this module from there.
 
-export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386 };
+export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493 };
 
 export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354 };
 
-export const NATIONAL_MAX = Math.max(...Object.values(GEN_MAX_SPECIES));
+// NATIONAL_MAX is deliberately NOT `Math.max(...Object.values(GEN_MAX_SPECIES))`
+// anymore. It used to be, until M9a added GEN_MAX_SPECIES[4] = 493 for the
+// three new Gen IV per-game dexes -- that would have silently widened
+// NATIONAL_MAX from 386 to 493 and, with it, several exact-coverage
+// assertions that are NOT ready to widen yet:
+//   - verify-sprites.mjs: ruby-sapphire/emerald/default.json are asserted
+//     to have EXACT coverage 1..NATIONAL_MAX (currently 386 real entries
+//     each). Gen IV sprites don't exist until M9c.
+//   - verify-stats.mjs: cross-validates ids 1..NATIONAL_MAX against
+//     src/data/dex/{kanto,johto,hoenn}.json and pokemondb, which only
+//     cover species 1-386. Gen IV stats don't land until M9b.
+// Widening NATIONAL_MAX today would turn those into false FAILs (missing
+// species 387-493), not a real strengthening. Per-generation species caps
+// (needed to bound the new Gen IV dex entries, which DO include national
+// ids up to 493) should be read from GEN_MAX_SPECIES directly, e.g.
+// `Math.max(...Object.values(GEN_MAX_SPECIES))`, rather than from this
+// constant. NATIONAL_MAX will be deliberately bumped to 493 in M9c, once
+// sprites/stats actually cover the Gen IV species range.
+export const NATIONAL_MAX = 386;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master

@@ -3,9 +3,10 @@
 // A real regional Pokédex is NOT "species whose region of origin is X":
 // it's the actual per-game entry list, which includes returning species
 // from earlier generations (e.g. Onix, a Gen 1 species, is Johto
-// Pokédex #62 in Gold/Silver/Crystal). This gate asserts:
+// Pokédex #62 in Gold/Silver/Crystal, and #34 in the Gen IV Sinnoh
+// dexes -- both cross-checked below). This gate asserts:
 //
-//   1. Structural correctness of the three seeded files: counts,
+//   1. Structural correctness of the six seeded files: counts,
 //      contiguous entryNumber, national id range, boundary entries, and
 //      the specific Onix regression this milestone fixes.
 //   2. A second-source cross-check against pokemondb.net's per-game
@@ -13,17 +14,39 @@
 //      handful of entry numbers match, and the full species-name SET
 //      matches (robust to any layout/markup differences).
 //
+// Gen IV dexes (M9a) sources: PokeAPI `/pokedex/{original-sinnoh,
+// extended-sinnoh,updated-johto}` (live, seed-dex.mjs), cross-checked
+// against pokemondb.net's per-game pages below AND against Bulbapedia
+// (https://bulbapedia.bulbagarden.net/wiki/Sinnoh_Pok%C3%A9dex --
+// "the Sinnoh Pokédex contains 151 Pokémon [...] Manaphy is not
+// required" for original-sinnoh #151; its "Platinum expansion"
+// subsection is explicitly "#152 - #210 Rotom - Giratina" for
+// extended-sinnoh #210; its table lists Onix at "#034" / national
+// "#0095" -- and https://bulbapedia.bulbagarden.net/wiki/Johto_Pok%C3%A9dex
+// -- "The Johto Pokédex contains 256 Pokémon", its "#202 - #256
+// Mantine - Celebi" subsection for updated-johto #256, and its table
+// listing Onix at "#062" / national "#0095"). All three counts and
+// every boundary/Onix entry number below were confirmed identical
+// across PokeAPI, pokemondb, and Bulbapedia -- no adjudication needed.
+//
 // Run with: node scripts/verify-dex.mjs
 
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NATIONAL_MAX } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "src", "data", "dex");
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
+// Bound for the "every id in range" structural check below. NOT
+// gen-config's NATIONAL_MAX (pinned at 386 -- see the comment on that
+// constant in gen-config.mjs -- because sprites/stats don't cover Gen
+// IV species yet); the three new Gen IV dexes legitimately include
+// national ids up to 493 (Manaphy #490 closes out original-sinnoh).
+const MAX_SEEDED_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 
 function loadDex(file) {
   return JSON.parse(readFileSync(join(DATA_DIR, file), "utf8"));
@@ -32,6 +55,9 @@ function loadDex(file) {
 const kanto = loadDex("kanto.json");
 const originalJohto = loadDex("original-johto.json");
 const hoenn = loadDex("hoenn.json");
+const originalSinnoh = loadDex("original-sinnoh.json");
+const extendedSinnoh = loadDex("extended-sinnoh.json");
+const updatedJohto = loadDex("updated-johto.json");
 
 let failures = 0;
 const report = [];
@@ -49,7 +75,10 @@ function check(label, ok, detail = "") {
 const DEXES = [
   { key: "kanto", data: kanto, expectedCount: 151 },
   { key: "original-johto", data: originalJohto, expectedCount: 251 },
-  { key: "hoenn", data: hoenn, expectedCount: 202 }
+  { key: "hoenn", data: hoenn, expectedCount: 202 },
+  { key: "original-sinnoh", data: originalSinnoh, expectedCount: 151 },
+  { key: "extended-sinnoh", data: extendedSinnoh, expectedCount: 210 },
+  { key: "updated-johto", data: updatedJohto, expectedCount: 256 }
 ];
 
 for (const { key, data, expectedCount } of DEXES) {
@@ -67,10 +96,10 @@ for (const { key, data, expectedCount } of DEXES) {
     seenEntryNumbers.add(e.entryNumber);
     if (seenIds.has(e.id)) idsInRange = false; // dupes not expected within one dex
     seenIds.add(e.id);
-    if (!(e.id >= 1 && e.id <= NATIONAL_MAX)) idsInRange = false;
+    if (!(e.id >= 1 && e.id <= MAX_SEEDED_NATIONAL_ID)) idsInRange = false;
   }
   check(`${key} entryNumber contiguous 1..${data.length}, no dupes`, contiguous);
-  check(`${key} every id within 1..${NATIONAL_MAX}, no dupes`, idsInRange);
+  check(`${key} every id within 1..${MAX_SEEDED_NATIONAL_ID}, no dupes`, idsInRange);
 }
 
 // Boundary entries.
@@ -97,6 +126,58 @@ check(
 check(
   "hoenn #202 == deoxys",
   hoenn.find((e) => e.entryNumber === 202)?.name === "deoxys"
+);
+check(
+  "original-sinnoh #1 == turtwig",
+  originalSinnoh.find((e) => e.entryNumber === 1)?.name === "turtwig"
+);
+check(
+  "original-sinnoh #151 == manaphy",
+  originalSinnoh.find((e) => e.entryNumber === 151)?.name === "manaphy"
+);
+check(
+  "extended-sinnoh #1 == turtwig",
+  extendedSinnoh.find((e) => e.entryNumber === 1)?.name === "turtwig"
+);
+check(
+  "extended-sinnoh #210 == giratina",
+  extendedSinnoh.find((e) => e.entryNumber === 210)?.name === "giratina"
+);
+check(
+  "updated-johto #1 == chikorita",
+  updatedJohto.find((e) => e.entryNumber === 1)?.name === "chikorita"
+);
+check(
+  "updated-johto #256 == celebi",
+  updatedJohto.find((e) => e.entryNumber === 256)?.name === "celebi"
+);
+
+// Returning-species proof for the Gen IV dexes (same model as the Onix
+// check below): Onix (national #95, a Gen I species) shows up in BOTH
+// Sinnoh dexes at #034 -- confirmed identical across PokeAPI, pokemondb,
+// and Bulapedia's Sinnoh Pokédex table ("#034" / "#0095") -- and in the
+// updated Johto dex at #062, the same entry number as the classic
+// original-johto Onix fact above, confirmed against Bulbapedia's Johto
+// Pokédex table ("#062" / "#0095"). This is what makes these per-GAME
+// dexes rather than per-region species lists: a Kanto-native species
+// legitimately appears in Sinnoh- and Johto-labelled Pokédexes.
+const onixOriginalSinnoh = originalSinnoh.find((e) => e.id === 95);
+const onixExtendedSinnoh = extendedSinnoh.find((e) => e.id === 95);
+const onixUpdatedJohto = updatedJohto.find((e) => e.id === 95);
+check(
+  "onix present in original-sinnoh dex at #34",
+  onixOriginalSinnoh?.entryNumber === 34,
+  `got ${onixOriginalSinnoh?.entryNumber}`
+);
+check(
+  "onix present in extended-sinnoh dex at #34",
+  onixExtendedSinnoh?.entryNumber === 34,
+  `got ${onixExtendedSinnoh?.entryNumber}`
+);
+check(
+  "onix present in updated-johto dex at #62",
+  onixUpdatedJohto?.entryNumber === 62,
+  `got ${onixUpdatedJohto?.entryNumber}`
 );
 
 // The Onix regression this milestone fixes: Onix (national #95) is a
@@ -132,7 +213,10 @@ check("hoenn dex excludes onix (a non-returning gen 1/2 species)", onixHoenn ===
 const PDB_PAGES = {
   kanto: "https://pokemondb.net/pokedex/game/red-blue-yellow",
   "original-johto": "https://pokemondb.net/pokedex/game/gold-silver-crystal",
-  hoenn: "https://pokemondb.net/pokedex/game/ruby-sapphire-emerald"
+  hoenn: "https://pokemondb.net/pokedex/game/ruby-sapphire-emerald",
+  "original-sinnoh": "https://pokemondb.net/pokedex/game/diamond-pearl",
+  "extended-sinnoh": "https://pokemondb.net/pokedex/game/platinum",
+  "updated-johto": "https://pokemondb.net/pokedex/game/heartgold-soulsilver"
 };
 
 const ENTRY_PATTERN =
