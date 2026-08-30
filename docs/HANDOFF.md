@@ -228,14 +228,14 @@ the type chart, in both locales.
 
 | Commit | What landed |
 |---|---|
-| `c3fd1c3` | The three Gen IV dexes (151/210/256). verify-dex 40 → 73 checks, incl. full species-set equality against pokemondb's per-game pages |
-| `81ebb6d` | TM/HM adjudication + the rotted-citation fix |
-| `2e6084d` | Exhaustive `Record<Generation, …>` dispatch + mutation test |
-| `e541751` | gen4 stats + abilities (493 species) |
-| `13385d1` | gen4 moves (467) + the physical/special split |
-| `e113463` | Gen IV TM/HM data. verify-tms 126 → 196 |
-| `60c3244` | Sprites + type chart; `NATIONAL_MAX` 386 → 493 |
-| `f85fbf6` | **The flip** — `GENERATIONS = [1,2,3,4]`, five games registered |
+| `4d51954` | The three Gen IV dexes (151/210/256). verify-dex 40 → 73 checks, incl. full species-set equality against pokemondb's per-game pages |
+| `3b41414` | TM/HM adjudication + the rotted-citation fix |
+| `a95b7bc` | Exhaustive `Record<Generation, …>` dispatch + mutation test |
+| `2ebb1d9` | gen4 stats + abilities (493 species) |
+| `be8e2c5` | gen4 moves (467) + the physical/special split |
+| `fa3f8da` | Gen IV TM/HM data. verify-tms 126 → 196 |
+| `a50c04c` | Sprites + type chart; `NATIONAL_MAX` 386 → 493 |
+| `4f79f22` | **The flip** — `GENERATIONS = [1,2,3,4]`, five games registered |
 
 #### What the original plan got wrong
 
@@ -248,7 +248,7 @@ places:
    `null`, so widening `GENERATIONS` compiled *clean* and would have rendered
    blank stats and empty movepools. `moveForGen` was worse — its trailing
    `return gen3ByName.get(name)` would have served Gen III data for Gen IV.
-   `2e6084d` converted every dispatch to an exhaustive `Record<Generation, …>`
+   `a95b7bc` converted every dispatch to an exhaustive `Record<Generation, …>`
    first, so the flip produced 11 real compile errors instead. Do this
    **before** each future widening, not after.
 2. **The Gen IV TM/HM counts were recorded as “92/8/0”.** HGSS has 8 HMs, not
@@ -314,10 +314,10 @@ do not yet mention:
 - **M10 (Gen V) must flip Curse from `"unknown"` to `ghost`**, and drop
   `hidden-power`'s null-power override at gen 6 (its tooltip reads “Varies in
   Generations II-V”). M10 is also where `isHidden` finally goes live, so the
-  hard “every isHidden is false” assertion added in `e541751` has to become
+  hard “every isHidden is false” assertion added in `2ebb1d9` has to become
   generation-aware rather than absolute.
 - **Every future widening should start by hardening dispatch**, the way
-  `2e6084d` did, so that the compile errors are the checklist. Six widenings
+  `a95b7bc` did, so that the compile errors are the checklist. Six widenings
   remain.
 
 ### Session-flow notes for the orchestrator
@@ -358,10 +358,47 @@ Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
 
 ### Deployment
 
-Vercel (Hobby plan), GitHub-connected — pushes to `main` auto-deploy. Serverless
+Vercel (Hobby plan), GitHub-connected — pushes to `main` auto-deploy, **but
+only if the commit author is linked to an authorized GitHub account** (see the
+hard-won note below). Serverless
 functions are pinned to `gru1` (São Paulo) via `vercel.json`'s `regions` field
 (commit `1d5a8db`), confirmed in production via the `x-vercel-id` response
 header. Live at <https://definitive-dex.vercel.app>.
+
+#### Deployments silently blocked for ~26h (2026-08-29 → 08-30)
+
+**Symptom:** pushes reached GitHub, Vercel created a Production deployment for
+each, and every one came back **Blocked** — not "Error". The build never ran,
+so there was nothing in any build log. Production kept serving the last good
+deployment with a stale cache (`Age: 95289`), so the site looked merely
+out-of-date rather than broken.
+
+**Cause:** the global git identity wrote `92951229+MuDuran@users.noreply.github.com` as
+the commit author. That address is attached to **no GitHub account**, so
+GitHub could not link the commits to a user (`.author` was `null` via the
+API), and Vercel's Hobby plan refuses to deploy a commit whose author it
+cannot verify as an authorized contributor. In the dashboard the blocked rows
+show a generic avatar; the last good one showed a real user.
+
+**Fix:** a repo-local identity using GitHub's noreply address, which always
+links:
+
+```bash
+git config --local user.email "92951229+MuDuran@users.noreply.github.com"
+```
+
+Set it **locally**, not globally — the global work email is correct for the
+Wildlife repos on this machine. The nine M9 commits were re-authored and
+force-pushed; the very next deployment went green in ~20s. Consider a
+`includeIf "gitdir:.../Documents/OpenCode/"` block in `~/.gitconfig` so
+personal projects pick the right identity automatically.
+
+**Check before blaming the code:** `gh api repos/<owner>/<repo>/commits/<sha>
+--jq '.author.login'`. If it returns `null`, the author is unlinked and Vercel
+will block the deploy regardless of whether the build is green.
+
+**Unexplained:** `1d5a8db` deployed successfully while also being unlinked, so
+the rule may have been enforced from a point in time rather than always.
 
 ## Design
 
