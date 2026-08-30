@@ -2,10 +2,10 @@
 
 Status as of 2026-08-30. Branch `main` (not `master` — the doc said so for a
 while), working tree clean, `npm run verify:all` green (10 gates, 2958
-checks). **Deployed and live:** <https://definitive-dex.vercel.app>, though
-the M9 commits below are LOCAL ONLY and not yet pushed. **Phase 2 (Gens
-IV–IX, all games) is in progress** — M8 (foundation) and M9a–M9c (Gen IV)
-shipped; Generation IV is playable in the app.
+checks). **Deployed and live:** <https://definitive-dex.vercel.app> — pushed
+and verified in production on 2026-08-30. **Phase 2 (Gens IV–IX, all games) is
+in progress** — M8 (foundation) and M9a–M9c (Gen IV) shipped; Generation IV is
+playable in the app.
 
 ## What this project is
 
@@ -220,11 +220,22 @@ M16.
 
 ### Session record — 2026-08-30 (M9a–M9c, Generation IV)
 
-**Nine commits, local only, NOT pushed.** `main` auto-deploys to production,
-so pushing was left as a deliberate decision for the user. 10 gates green,
-**2958 checks** (up from 1150 at the start of M9). Generation IV is playable:
-five games selectable, three dexes, stats, abilities, moves, TMs, sprites and
-the type chart, in both locales.
+**Nine commits, pushed and live in production.** 10 gates green, **2958
+checks** (up from 1150 at the start of M9). Generation IV is playable: five
+games selectable, three dexes, stats, abilities, moves, TMs, sprites and the
+type chart, in both locales.
+
+Note the hashes below are POST-REWRITE. The nine commits were originally
+authored with an email that blocked deployment (see Deployment above), so they
+were re-authored and force-pushed; content was verified byte-identical against
+the local tag `backup-pre-author-rewrite` first. That tag is local-only and
+safe to delete once you are happy: `git tag -d backup-pre-author-rewrite`.
+
+**Verified in production** after deploy, not just locally: `/pt/gen/4` returns
+200; the dexes read 151 / 210 / 256 for Diamond / Platinum / HeartGold; the
+type chart reports "Generation 4 has 17 types"; **HM05 renders Defog under
+`?game=diamond` and Whirlpool under `?game=heartgold`**; functions still serve
+from `gru1`.
 
 | Commit | What landed |
 |---|---|
@@ -287,12 +298,12 @@ method degrades gracefully to “Special condition” — verified in-browser on
 Magneton → Magnezone — so this is a completeness gap, not a bug. Also needs
 the `items.*` i18n for the Gen IV evolution items (Dawn/Dusk/Shiny Stone,
 Razor Claw/Fang, Electirizer, Magmarizer, Protector, Dubious Disc, Reaper
-Cloth…), a docs row, and a production spot-check **after** a push.
+Cloth…), a docs row, and its own production spot-check after pushing (M9c's
+spot-check is already done — see the session record).
 
 ### Open decisions (not the agent's to make)
 
-1. **Push the nine commits?** Nothing is on production yet.
-2. **Seven species have data but no route to a detail page** — Heatran (485),
+1. **Seven species have data but no route to a detail page** — Heatran (485),
    Regigigas (486), Cresselia (488), Phione (489), Darkrai (491), Shaymin
    (492), Arceus (493). `/pokemon/493` 404s. Not a data bug: Bulbapedia states
    that exactly these seven are excluded from the Sinnoh Pokédex even in
@@ -301,10 +312,15 @@ Cloth…), a docs row, and a production spot-check **after** a push.
    dexes cover all 386 species between them — so this is the first time the
    app holds data it cannot display. Options: a National-dex fallback route, a
    “not in this game's Pokédex” page, or accept it.
-3. **Stale hardcoded cache paths** in `seed-gen-data.mjs`, `seed-dex.mjs` and
+2. **Stale hardcoded cache paths** in `seed-gen-data.mjs`, `seed-dex.mjs` and
    `lib/pokemondb.mjs` — all three write HTTP caches into a dead session's
    temp directory, so caching never hits on another machine. Cosmetic, but
    spreading.
+3. **The global git identity is still the work email.** This repo has a local
+   override, so it is fine — but any *other* personal project on this machine
+   will hit the same silent Vercel block. An `includeIf` block in
+   `~/.gitconfig` scoped to `C:/Users/muril/Documents/OpenCode/` would fix it
+   once for all of them. Not done.
 
 ### M10–M16
 
