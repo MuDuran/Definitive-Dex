@@ -17,17 +17,20 @@
     "gen": {
       "1": "Generation I",
       "2": "Generation II",
-      "3": "Generation III"
+      "3": "Generation III",
+      "4": "Generation IV"
     },
     "region": {
       "kanto": "Kanto",
       "johto": "Johto",
-      "hoenn": "Hoenn"
+      "hoenn": "Hoenn",
+      "sinnoh": "Sinnoh"
     },
     "desc": {
       "1": "Red, Blue & Yellow — the journey begins in Kanto.",
       "2": "Gold, Silver & Crystal — a new region awaits in Johto.",
-      "3": "Ruby, Sapphire & Emerald in Hoenn, plus FireRed & LeafGreen."
+      "3": "Ruby, Sapphire & Emerald in Hoenn, plus FireRed & LeafGreen.",
+      "4": "Diamond, Pearl & Platinum in Sinnoh, plus HeartGold & SoulSilver."
     },
     "explore": "Explore"
   },
@@ -41,7 +44,12 @@
     "ruby-sapphire": "Pokémon Ruby / Sapphire",
     "emerald": "Pokémon Emerald",
     "firered": "Pokémon FireRed",
-    "leafgreen": "Pokémon LeafGreen"
+    "leafgreen": "Pokémon LeafGreen",
+    "diamond": "Pokémon Diamond",
+    "pearl": "Pokémon Pearl",
+    "platinum": "Pokémon Platinum",
+    "heartgold": "Pokémon HeartGold",
+    "soulsilver": "Pokémon SoulSilver"
   },
   "nav": {
     "label": "Sections",
@@ -182,7 +190,7 @@
       "neutral": "1× — neutral"
     },
     "gen1Quirks": "Generation I quirks: Psychic-types are immune to Ghost-type moves due to a bug (fixed from Gen II onward, where Ghost is super effective against Psychic); Bug and Poison moves are both super effective against each other; Ice moves deal neutral damage to Fire-types instead of being resisted; and Dark and Steel types don't exist yet.",
-    "sharedNote": "Generations II and III share this same type chart."
+    "sharedNote": "Generations II through IV share this same type chart."
   },
   "items": {
     "fire-stone": "Fire Stone",

@@ -231,13 +231,18 @@ const HARD_GAMES = [
   { id: "ruby-sapphire", versionGroupName: "ruby-sapphire", gen: 3 },
   { id: "emerald", versionGroupName: "emerald", gen: 3 },
   { id: "firered", versionGroupName: "firered-leafgreen", gen: 3 },
-  { id: "leafgreen", versionGroupName: "firered-leafgreen", gen: 3 }
+  { id: "leafgreen", versionGroupName: "firered-leafgreen", gen: 3 },
+  { id: "diamond", versionGroupName: "diamond-pearl", gen: 4 },
+  { id: "pearl", versionGroupName: "diamond-pearl", gen: 4 },
+  { id: "platinum", versionGroupName: "platinum", gen: 4 },
+  { id: "heartgold", versionGroupName: "heartgold-soulsilver", gen: 4 },
+  { id: "soulsilver", versionGroupName: "heartgold-soulsilver", gen: 4 }
 ];
 
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));
 
 check(
-  "GAMES array contains exactly the 10 expected game ids",
+  `GAMES array contains exactly the ${HARD_GAMES.length} expected game ids`,
   parsedGames.length === HARD_GAMES.length &&
     HARD_GAMES.every((h) => parsedById.has(h.id)) &&
     parsedGames.every((g) => HARD_GAMES.some((h) => h.id === g.id)),

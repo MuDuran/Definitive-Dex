@@ -23,7 +23,7 @@ function prettify(name: string): string {
 export function MoveCatalog({ gen }: { gen: Generation }) {
   const t = useTranslations();
   const tTypes = useTranslations("types");
-  const moves: GenMove[] = useMemo(() => movesForGen(gen as 1 | 2 | 3), [gen]);
+  const moves: GenMove[] = useMemo(() => movesForGen(gen), [gen]);
 
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");

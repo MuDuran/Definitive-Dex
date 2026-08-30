@@ -308,15 +308,18 @@ if (ptHms) {
 // ---------------------------------------------------------------------
 
 // Version groups with a seeded data file but deliberately no GAMES
-// registry entry yet: the Generation IV milestone (M9c) ships TM/HM
-// data ahead of registering diamond/pearl/platinum/heartgold/soulsilver
-// as games (that registration is M9c's final step). An orphan file is
-// only tolerated here if it's on this explicit allowlist -- anything
-// else still fails, so a genuine typo/stray data file (e.g. a
-// misspelled version group name) is still caught. Remove an entry once
-// its games are registered in games.ts; at that point it's covered by
-// the ordinary subset check below like every other file.
-const PENDING_VERSION_GROUPS = new Set(["diamond-pearl", "platinum", "heartgold-soulsilver"]);
+// registry entry yet. Empty as of M9c part 3: diamond/pearl/platinum/
+// heartgold/soulsilver are now registered in games.ts (the Generation IV
+// files that used to sit here as pending are covered by the ordinary
+// subset check below like every other file). Kept as an allowlist
+// rather than deleted so a future milestone that ships data ahead of its
+// GAMES registration (the way M9c did) has a documented place to add its
+// own temporary entries -- an orphan file is only tolerated here if it's
+// on this explicit allowlist; anything else still fails loudly, so a
+// genuine typo/stray data file (e.g. a misspelled version group name) is
+// still caught. Remove an entry once its games are registered in
+// games.ts.
+const PENDING_VERSION_GROUPS = new Set([]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(

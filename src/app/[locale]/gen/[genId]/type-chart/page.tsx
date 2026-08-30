@@ -27,7 +27,7 @@ export default async function TypeChartPage(
   const activeGame = game.gen === gen ? game : getDefaultGame(gen);
 
   const t = await getTranslations();
-  const typeCount = typesForGen(gen as 1 | 2 | 3).length;
+  const typeCount = typesForGen(gen).length;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">

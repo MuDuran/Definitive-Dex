@@ -7,7 +7,7 @@
 
 import type { PokedexId } from "./dex";
 
-export const GENERATIONS = [1, 2, 3] as const;
+export const GENERATIONS = [1, 2, 3, 4] as const;
 export type Generation = (typeof GENERATIONS)[number];
 
 export type GameId =
@@ -20,9 +20,14 @@ export type GameId =
   | "ruby-sapphire"
   | "emerald"
   | "firered"
-  | "leafgreen";
+  | "leafgreen"
+  | "diamond"
+  | "pearl"
+  | "platinum"
+  | "heartgold"
+  | "soulsilver";
 
-export type Region = "kanto" | "johto" | "hoenn";
+export type Region = "kanto" | "johto" | "hoenn" | "sinnoh";
 
 export interface Game {
   /**
@@ -174,6 +179,58 @@ export const GAMES: Game[] = [
     versionGroupId: 21,
     versionGroupName: "firered-leafgreen",
     flavorVersions: ["leafgreen"]
+  },
+  {
+    id: "diamond",
+    gen: 4,
+    region: "sinnoh",
+    pokedexes: ["original-sinnoh"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 8,
+    versionGroupName: "diamond-pearl",
+    flavorVersions: ["diamond"]
+  },
+  {
+    id: "pearl",
+    gen: 4,
+    region: "sinnoh",
+    pokedexes: ["original-sinnoh"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 8,
+    versionGroupName: "diamond-pearl",
+    flavorVersions: ["pearl"]
+  },
+  {
+    id: "platinum",
+    gen: 4,
+    region: "sinnoh",
+    pokedexes: ["extended-sinnoh"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 9,
+    versionGroupName: "platinum",
+    flavorVersions: ["platinum"]
+  },
+  {
+    id: "heartgold",
+    gen: 4,
+    // HeartGold/SoulSilver are Johto games (they use the updated-johto
+    // dex), not Sinnoh -- unlike DP/Platinum above.
+    region: "johto",
+    pokedexes: ["updated-johto"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 10,
+    versionGroupName: "heartgold-soulsilver",
+    flavorVersions: ["heartgold"]
+  },
+  {
+    id: "soulsilver",
+    gen: 4,
+    region: "johto",
+    pokedexes: ["updated-johto"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 10,
+    versionGroupName: "heartgold-soulsilver",
+    flavorVersions: ["soulsilver"]
   }
 ];
 

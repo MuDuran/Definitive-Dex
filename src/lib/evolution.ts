@@ -27,13 +27,13 @@ import type { ChainLink, EvolutionDetail } from "./pokeapi/types";
 // explicit Record annotation DOES buy: this object literal must have
 // exactly these keys, so a typo or a dropped/duplicated entry is still
 // a compile error rather than a silent gap.
-type LocalGeneration = 1 | 2 | 3;
+type LocalGeneration = 1 | 2 | 3 | 4;
 
 // Highest national dex id that exists in each generation's Pokédex.
 // Duplicated from src/lib/gen-mechanics.ts (GEN_MAX_SPECIES) rather than
 // imported, so this module keeps zero runtime imports and can be loaded by
 // plain Node for the verify script.
-const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = { 1: 151, 2: 251, 3: 386 };
+const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = { 1: 151, 2: 251, 3: 386, 4: 493 };
 
 export interface EvoMethod {
   kind:

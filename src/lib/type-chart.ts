@@ -1,6 +1,7 @@
 import gen1Chart from "@/data/type-chart/gen1.json";
 import gen2Chart from "@/data/type-chart/gen2.json";
 import gen3Chart from "@/data/type-chart/gen3.json";
+import gen4Chart from "@/data/type-chart/gen4.json";
 import type { Generation } from "@/lib/games";
 
 // Per-generation type-effectiveness chart for Generations I-III.
@@ -41,13 +42,15 @@ type SparseChart = Record<string, Record<string, number>>;
 const CHART_BY_GEN: Record<TypeChartGen, SparseChart> = {
   1: gen1Chart as SparseChart,
   2: gen2Chart as SparseChart,
-  3: gen3Chart as SparseChart
+  3: gen3Chart as SparseChart,
+  4: gen4Chart as SparseChart
 };
 
 const ROSTER_BY_GEN: Record<TypeChartGen, string[]> = {
   1: Object.keys(CHART_BY_GEN[1]).sort(),
   2: Object.keys(CHART_BY_GEN[2]).sort(),
-  3: Object.keys(CHART_BY_GEN[3]).sort()
+  3: Object.keys(CHART_BY_GEN[3]).sort(),
+  4: Object.keys(CHART_BY_GEN[4]).sort()
 };
 
 // Returns the sorted type roster for a generation (15 types for Gen 1,

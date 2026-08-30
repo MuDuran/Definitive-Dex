@@ -9,6 +9,9 @@ import redBlue from "@/data/sprites/red-blue.json";
 import rubySapphire from "@/data/sprites/ruby-sapphire.json";
 import silver from "@/data/sprites/silver.json";
 import yellow from "@/data/sprites/yellow.json";
+import diamondPearl from "@/data/sprites/diamond-pearl.json";
+import platinum from "@/data/sprites/platinum.json";
+import heartgoldSoulsilver from "@/data/sprites/heartgold-soulsilver.json";
 
 // Per-game sprite resolution for Generations I-III.
 //
@@ -55,7 +58,10 @@ export type SpriteKey =
   | "crystal"
   | "ruby-sapphire"
   | "emerald"
-  | "firered-leafgreen";
+  | "firered-leafgreen"
+  | "diamond-pearl"
+  | "platinum"
+  | "heartgold-soulsilver";
 
 const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "red-blue": redBlue as Record<string, string>,
@@ -65,7 +71,10 @@ const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   crystal: crystal as Record<string, string>,
   "ruby-sapphire": rubySapphire as Record<string, string>,
   emerald: emerald as Record<string, string>,
-  "firered-leafgreen": fireredLeafgreen as Record<string, string>
+  "firered-leafgreen": fireredLeafgreen as Record<string, string>,
+  "diamond-pearl": diamondPearl as Record<string, string>,
+  platinum: platinum as Record<string, string>,
+  "heartgold-soulsilver": heartgoldSoulsilver as Record<string, string>
 };
 
 const DEFAULT_SPRITES: Record<string, string> = defaultSprites as Record<string, string>;
@@ -82,7 +91,12 @@ const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
   "ruby-sapphire": "ruby-sapphire",
   emerald: "emerald",
   firered: "firered-leafgreen",
-  leafgreen: "firered-leafgreen"
+  leafgreen: "firered-leafgreen",
+  diamond: "diamond-pearl",
+  pearl: "diamond-pearl",
+  platinum: "platinum",
+  heartgold: "heartgold-soulsilver",
+  soulsilver: "heartgold-soulsilver"
 };
 
 // Same-generation sprite keys, each list ordered starting from the key
@@ -91,7 +105,8 @@ const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
 const GENERATION_KEYS: SpriteKey[][] = [
   ["red-blue", "yellow"],
   ["gold", "silver", "crystal"],
-  ["ruby-sapphire", "emerald", "firered-leafgreen"]
+  ["ruby-sapphire", "emerald", "firered-leafgreen"],
+  ["diamond-pearl", "platinum", "heartgold-soulsilver"]
 ];
 
 const SIBLING_KEYS: Record<SpriteKey, SpriteKey[]> = Object.fromEntries(

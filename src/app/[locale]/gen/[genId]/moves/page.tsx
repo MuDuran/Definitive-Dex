@@ -27,7 +27,7 @@ export default async function MovesPage(
   const activeGame = game.gen === gen ? game : getDefaultGame(gen);
 
   const t = await getTranslations();
-  const moveCount = movesForGen(gen as 1 | 2 | 3).length;
+  const moveCount = movesForGen(gen).length;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">

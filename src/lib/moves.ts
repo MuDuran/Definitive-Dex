@@ -1,6 +1,7 @@
 import gen1 from "@/data/moves/gen1.json";
 import gen2 from "@/data/moves/gen2.json";
 import gen3 from "@/data/moves/gen3.json";
+import gen4 from "@/data/moves/gen4.json";
 import type { Generation } from "@/lib/games";
 
 // Generation-accurate move resolution for Generations I-III.
@@ -27,6 +28,7 @@ export interface GenMove {
 const gen1ByName = new Map<string, GenMove>((gen1 as GenMove[]).map((m) => [m.name, m]));
 const gen2ByName = new Map<string, GenMove>((gen2 as GenMove[]).map((m) => [m.name, m]));
 const gen3ByName = new Map<string, GenMove>((gen3 as GenMove[]).map((m) => [m.name, m]));
+const gen4ByName = new Map<string, GenMove>((gen4 as GenMove[]).map((m) => [m.name, m]));
 
 // Keyed by the same Generation type GENERATIONS (src/lib/games.ts)
 // produces, so widening GENERATIONS without adding this generation's
@@ -35,18 +37,20 @@ const gen3ByName = new Map<string, GenMove>((gen3 as GenMove[]).map((m) => [m.na
 const MOVES_BY_NAME_BY_GEN: Record<Generation, Map<string, GenMove>> = {
   1: gen1ByName,
   2: gen2ByName,
-  3: gen3ByName
+  3: gen3ByName,
+  4: gen4ByName
 };
 
 const MOVES_ARRAY_BY_GEN: Record<Generation, GenMove[]> = {
   1: gen1 as GenMove[],
   2: gen2 as GenMove[],
-  3: gen3 as GenMove[]
+  3: gen3 as GenMove[],
+  4: gen4 as GenMove[]
 };
 
 // Resolves a move's generation-accurate data by name. Returns null if
 // the move doesn't exist yet in the given generation.
-export function moveForGen(name: string, gen: 1 | 2 | 3): GenMove | null {
+export function moveForGen(name: string, gen: Generation): GenMove | null {
   return MOVES_BY_NAME_BY_GEN[gen].get(name) ?? null;
 }
 
@@ -54,6 +58,6 @@ export function moveForGen(name: string, gen: 1 | 2 | 3): GenMove | null {
 // free to sort/filter without mutating the shared source arrays). The
 // `.slice()` happens per call, against the shared source array in the
 // table above, so every call still gets its own fresh copy.
-export function movesForGen(gen: 1 | 2 | 3): GenMove[] {
+export function movesForGen(gen: Generation): GenMove[] {
   return MOVES_ARRAY_BY_GEN[gen].slice();
 }

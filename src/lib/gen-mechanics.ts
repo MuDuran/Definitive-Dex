@@ -4,7 +4,8 @@ import type { Generation } from "@/lib/games";
 export const GEN_MAX_SPECIES: Record<Generation, number> = {
   1: 151,
   2: 251,
-  3: 386
+  3: 386,
+  4: 493
 };
 
 export function existsInGen(nationalId: number, gen: Generation): boolean {

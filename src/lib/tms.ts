@@ -5,6 +5,9 @@ import crystal from "@/data/tms/crystal.json";
 import rubySapphire from "@/data/tms/ruby-sapphire.json";
 import emerald from "@/data/tms/emerald.json";
 import fireredLeafgreen from "@/data/tms/firered-leafgreen.json";
+import diamondPearl from "@/data/tms/diamond-pearl.json";
+import platinum from "@/data/tms/platinum.json";
+import heartgoldSoulsilver from "@/data/tms/heartgold-soulsilver.json";
 import { GAMES } from "@/lib/games";
 import type { GameId } from "@/lib/games";
 
@@ -39,7 +42,10 @@ const FILES_BY_VERSION_GROUP: Record<string, TmEntry[]> = {
   crystal: crystal as TmEntry[],
   "ruby-sapphire": rubySapphire as TmEntry[],
   emerald: emerald as TmEntry[],
-  "firered-leafgreen": fireredLeafgreen as TmEntry[]
+  "firered-leafgreen": fireredLeafgreen as TmEntry[],
+  "diamond-pearl": diamondPearl as TmEntry[],
+  platinum: platinum as TmEntry[],
+  "heartgold-soulsilver": heartgoldSoulsilver as TmEntry[]
 };
 
 // This Record<GameId, true> literal is checked for totality by the
@@ -56,7 +62,12 @@ const ALL_GAME_IDS_TOTALITY_CHECK: Record<GameId, true> = {
   "ruby-sapphire": true,
   emerald: true,
   firered: true,
-  leafgreen: true
+  leafgreen: true,
+  diamond: true,
+  pearl: true,
+  platinum: true,
+  heartgold: true,
+  soulsilver: true
 };
 const ALL_GAME_IDS = Object.keys(ALL_GAME_IDS_TOTALITY_CHECK) as GameId[];
 

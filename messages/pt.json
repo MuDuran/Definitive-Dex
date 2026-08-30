@@ -17,17 +17,20 @@
     "gen": {
       "1": "1ª Geração",
       "2": "2ª Geração",
-      "3": "3ª Geração"
+      "3": "3ª Geração",
+      "4": "4ª Geração"
     },
     "region": {
       "kanto": "Kanto",
       "johto": "Johto",
-      "hoenn": "Hoenn"
+      "hoenn": "Hoenn",
+      "sinnoh": "Sinnoh"
     },
     "desc": {
       "1": "Red, Blue e Yellow — a jornada começa em Kanto.",
       "2": "Gold, Silver e Crystal — uma nova região aguarda em Johto.",
-      "3": "Ruby, Sapphire e Emerald em Hoenn, além de FireRed e LeafGreen."
+      "3": "Ruby, Sapphire e Emerald em Hoenn, além de FireRed e LeafGreen.",
+      "4": "Diamond, Pearl e Platinum em Sinnoh, além de HeartGold e SoulSilver."
     },
     "explore": "Explorar"
   },
@@ -41,7 +44,12 @@
     "ruby-sapphire": "Pokémon Ruby / Sapphire",
     "emerald": "Pokémon Emerald",
     "firered": "Pokémon FireRed",
-    "leafgreen": "Pokémon LeafGreen"
+    "leafgreen": "Pokémon LeafGreen",
+    "diamond": "Pokémon Diamond",
+    "pearl": "Pokémon Pearl",
+    "platinum": "Pokémon Platinum",
+    "heartgold": "Pokémon HeartGold",
+    "soulsilver": "Pokémon SoulSilver"
   },
   "nav": {
     "label": "Seções",
@@ -182,7 +190,7 @@
       "neutral": "1× — neutro"
     },
     "gen1Quirks": "Peculiaridades da Geração I: Pokémon do tipo Psíquico são imunes a golpes do tipo Fantasma por causa de um bug (corrigido a partir da Geração II, quando Fantasma passa a ser superefetivo contra Psíquico); golpes de Inseto e Veneno são superefetivos um contra o outro; golpes de Gelo causam dano neutro contra o tipo Fogo em vez de serem resistidos; e os tipos Sinistro e Aço ainda não existem.",
-    "sharedNote": "As Gerações II e III compartilham a mesma tabela de tipos."
+    "sharedNote": "As Gerações II a IV compartilham a mesma tabela de tipos."
   },
   "items": {
     "fire-stone": "Pedra do Fogo",

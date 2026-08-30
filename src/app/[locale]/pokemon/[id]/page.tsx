@@ -9,7 +9,7 @@ import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
 import { dexEntry, findSpeciesName, type PokedexId } from "@/lib/dex";
 import { getGame, getDefaultGame, gameHasAbilities } from "@/lib/games";
-import { existsInGen } from "@/lib/gen-mechanics";
+import { existsInGen, GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
@@ -27,13 +27,26 @@ function capitalize(name: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-const POKEDEX_IDS: PokedexId[] = ["kanto", "original-johto", "hoenn"];
+const POKEDEX_IDS: PokedexId[] = [
+  "kanto",
+  "original-johto",
+  "hoenn",
+  "original-sinnoh",
+  "extended-sinnoh",
+  "updated-johto"
+];
+
+// Highest national id seeded across every generation's data, used to
+// bound the id param below. NOT a fixed literal: it tracks
+// GEN_MAX_SPECIES (src/lib/gen-mechanics.ts) so a future generation
+// widens this automatically once its entry is added there.
+const MAX_SEEDED_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 
 // A species' seeded name/types from whichever pokédex happens to contain
-// it. Every national id 1-386 originates in exactly one of the three
-// seeded pokédexes, so this always finds a record for a valid id -- even
-// for a species that isn't part of the currently active game's own dex
-// (e.g. Onix isn't in the Hoenn dex, but it's still findable via the
+// it. Every national id 1-493 originates in exactly one of the seeded
+// pokédexes, so this always finds a record for a valid id -- even for a
+// species that isn't part of the currently active game's own dex (e.g.
+// Onix isn't in the Hoenn dex, but it's still findable via the
 // Kanto/Johto dex, and its types don't depend on which dex we found it
 // in). `findSpeciesName` covers the name half of this same lookup;
 // `types` additionally needs the seeded entry itself.
@@ -56,7 +69,7 @@ function resolveGame(search: Record<string, string | string[] | undefined>) {
 async function loadPageData(props: PageProps<"/[locale]/pokemon/[id]">) {
   const { id } = await props.params;
   const parsedId = Number(id);
-  if (!Number.isInteger(parsedId) || parsedId < 1 || parsedId > 386) {
+  if (!Number.isInteger(parsedId) || parsedId < 1 || parsedId > MAX_SEEDED_NATIONAL_ID) {
     notFound();
   }
 

@@ -1,6 +1,7 @@
 import gen1 from "@/data/gen/gen1.json";
 import gen2 from "@/data/gen/gen2.json";
 import gen3 from "@/data/gen/gen3.json";
+import gen4 from "@/data/gen/gen4.json";
 import type { Generation } from "@/lib/games";
 
 // Historical base-stat (and, for gen3, ability) resolution for
@@ -57,6 +58,8 @@ interface Gen3Entry {
 const gen1ById = new Map<number, Gen1Entry>((gen1 as Gen1Entry[]).map((p) => [p.id, p]));
 const gen2ById = new Map<number, Gen2Entry>((gen2 as Gen2Entry[]).map((p) => [p.id, p]));
 const gen3ById = new Map<number, Gen3Entry>((gen3 as Gen3Entry[]).map((p) => [p.id, p]));
+// Gen 4 shares gen3's entry shape (ModernStats + abilities: GenAbility[]).
+const gen4ById = new Map<number, Gen3Entry>((gen4 as Gen3Entry[]).map((p) => [p.id, p]));
 
 // One stats lookup per generation, keyed by the SAME Generation type
 // `GENERATIONS` (src/lib/games.ts) produces. Record<Generation, ...> is
@@ -67,11 +70,12 @@ const gen3ById = new Map<number, Gen3Entry>((gen3 as Gen3Entry[]).map((p) => [p.
 const STATS_BY_GEN: Record<Generation, (nationalId: number) => Gen1Stats | ModernStats | null> = {
   1: (nationalId) => gen1ById.get(nationalId)?.stats ?? null,
   2: (nationalId) => gen2ById.get(nationalId)?.stats ?? null,
-  3: (nationalId) => gen3ById.get(nationalId)?.stats ?? null
+  3: (nationalId) => gen3ById.get(nationalId)?.stats ?? null,
+  4: (nationalId) => gen4ById.get(nationalId)?.stats ?? null
 };
 
 export function statsForGen(nationalId: number, gen: 1): Gen1Stats | null;
-export function statsForGen(nationalId: number, gen: 2 | 3): ModernStats | null;
+export function statsForGen(nationalId: number, gen: 2 | 3 | 4): ModernStats | null;
 export function statsForGen(nationalId: number, gen: Generation): Gen1Stats | ModernStats | null {
   return STATS_BY_GEN[gen](nationalId);
 }
@@ -88,7 +92,8 @@ const NO_ABILITIES = () => null;
 const ABILITIES_BY_GEN: Record<Generation, (nationalId: number) => GenAbility[] | null> = {
   1: NO_ABILITIES,
   2: NO_ABILITIES,
-  3: (nationalId) => gen3ById.get(nationalId)?.abilities ?? null
+  3: (nationalId) => gen3ById.get(nationalId)?.abilities ?? null,
+  4: (nationalId) => gen4ById.get(nationalId)?.abilities ?? null
 };
 
 export function abilitiesForGen(nationalId: number, gen: Generation): GenAbility[] | null {

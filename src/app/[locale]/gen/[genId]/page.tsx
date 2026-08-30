@@ -16,10 +16,13 @@ import type { PokedexId } from "@/lib/dex";
 // The regional-dex heading still keys off the existing home.region.*
 // messages (kanto/johto/hoenn), which predate the pokedex/region split.
 // Map each pokédex to the message key that already exists for it.
-const POKEDEX_REGION_KEY: Record<PokedexId, "kanto" | "johto" | "hoenn"> = {
+const POKEDEX_REGION_KEY: Record<PokedexId, "kanto" | "johto" | "hoenn" | "sinnoh"> = {
   kanto: "kanto",
   "original-johto": "johto",
-  hoenn: "hoenn"
+  hoenn: "hoenn",
+  "original-sinnoh": "sinnoh",
+  "extended-sinnoh": "sinnoh",
+  "updated-johto": "johto"
 };
 
 // Regional dex page: the Pokédex grid, TM/HM table, and link cards to
@@ -43,8 +46,8 @@ export default async function GenPage(
 
   const t = await getTranslations();
 
-  const moveCount = movesForGen(gen as 1 | 2 | 3).length;
-  const typeCount = typesForGen(gen as 1 | 2 | 3).length;
+  const moveCount = movesForGen(gen).length;
+  const typeCount = typesForGen(gen).length;
 
   const sections = [
     {

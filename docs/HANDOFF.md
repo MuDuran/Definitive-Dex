@@ -1,9 +1,11 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-08-29. Branch `master`, 39 commits, working tree clean,
-`npm run verify:all` green (10 gates). **Deployed and live:**
-<https://definitive-dex.vercel.app>. **Phase 2 (Gens IV–IX, all games) is
-now in progress** — Milestone 8 (foundation) shipped.
+Status as of 2026-08-30. Branch `main` (not `master` — the doc said so for a
+while), working tree clean, `npm run verify:all` green (10 gates, 2958
+checks). **Deployed and live:** <https://definitive-dex.vercel.app>, though
+the M9 commits below are LOCAL ONLY and not yet pushed. **Phase 2 (Gens
+IV–IX, all games) is in progress** — M8 (foundation) and M9a–M9c (Gen IV)
+shipped; Generation IV is playable in the app.
 
 ## What this project is
 
@@ -18,12 +20,13 @@ showed as Fairy in Red — it was Normal until Gen VI.
 
 **Stack:** Next.js 16 (App Router, typed routes, `src/proxy.ts` instead of
 middleware), React 19, Tailwind 4 (CSS-first `@theme`), next-intl v4 (en +
-pt-BR), TanStack Query v5. Scope: Generations I–III, 10 games.
+pt-BR), TanStack Query v5. Scope: Generations I–IV, 15 games.
 
 ## Non-negotiable working rules
 
 1. **Every data surface must match its generation's spec.** If you add a
-   surface, ask what it looked like in Gen I/II/III before shipping it.
+   surface, ask what it looked like in each supported generation before
+   shipping it.
 2. **Multi-source validation.** Source hierarchy (see `docs/DATA-SOURCES.md`):
    PokeAPI (bulk/current) → Pokémon Showdown gen mods (historical, pinned SHA
    `bb179fbf8449e3c31632bd56f671ffb4404fa6e7`) → `pokemondb.net/pokedex/all`
@@ -168,11 +171,44 @@ M16.
   first): per-form data (pokemon ids 10000+) for hisui/alola/galar/paldea
   dexes + LGPE partner forms, verify-forms gate, caveat banners removed.
 
-### Where we stopped (2026-08-29, end of session)
+### Where we stopped (2026-08-30, end of session)
 
-M8 is fully shipped and pushed (commit `721fb05`, 39 commits, 10 gates
-green, deployed). **M9 (Gen IV) has NOT started — it is the next action.**
-Planned step split, each step Sonnet-implements → Opus-reviews → commit:
+**M9a, M9b and M9c are shipped and committed locally — NOT pushed.**
+`main` auto-deploys to production, so pushing is a deliberate decision.
+10 gates green, 2958 checks. Generation IV is live in the app: all five
+games selectable, all three dexes, stats, abilities, moves, TMs, sprites
+and the type chart.
+
+Commits, oldest first: `c3fd1c3` dexes · `81ebb6d` TM/HM adjudication +
+rotted citations · `2e6084d` exhaustive dispatch · `e541751` stats +
+abilities · `13385d1` moves + the physical/special split · `e113463`
+TM/HM data · `60c3244` sprites + type chart + NATIONAL_MAX 493 ·
+plus the flip.
+
+**M9d is the next action** — Gen IV evolution method kinds (location,
+gender, physical-stats, party-species, weather, trade-with-item…) and
+their `items.*` i18n. Today an unmodelled method degrades gracefully to
+"Special condition" (verified in-browser: Magneton → Magnezone), so this
+is a completeness gap, not a bug.
+
+**Known gap, needs a product decision (new in Gen IV).** Seven species
+have complete data but no route to a detail page: Heatran (485),
+Regigigas (486), Cresselia (488), Phione (489), Darkrai (491), Shaymin
+(492) and Arceus (493) — `/pokemon/493` 404s. This is NOT a data bug:
+Bulbapedia states plainly that "seven Generation IV Pokémon are still
+excluded from the Sinnoh Pokédex in Pokémon Platinum", and those are
+exactly these seven. They carry a National Dex number only, and this app
+models per-game regional dexes. Gens I–III had no such case (their three
+dexes cover all 386 species between them), so this is the first time the
+app holds data it cannot display. Options: a National-dex fallback route,
+a "not in this game's Pokédex" page, or accept it. Not decided.
+
+Historical note — the original M9 plan below was written before the work
+and two of its assumptions turned out to be wrong (the "92/8/0" TM/HM
+counts, and the claim that compile breaks alone would surface every
+unfed surface — the `if (gen === N)` chains compiled clean and returned
+null silently, which is why `2e6084d` converted them to exhaustive
+`Record<Generation, …>` lookups first). Kept for context:
 
 1. **M9a**: `GENERATIONS = [1,2,3,4]` in `src/lib/games.ts` + fix every
    compile break it causes (that's the deliberate checklist); 5 new GAMES
