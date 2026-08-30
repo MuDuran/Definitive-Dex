@@ -12,7 +12,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NATIONAL_MAX } from "./lib/gen-config.mjs";
+import { NATIONAL_MAX, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "src", "data", "sprites");
@@ -40,19 +40,36 @@ function loadJson(name) {
 // seed-sprites.mjs. This is real upstream data, not a seeding bug, so
 // the check here asserts "non-empty subset of 1-386" for it instead of
 // exact coverage.
+// NOTE on bounds: ruby-sapphire/emerald/firered-leafgreen are Gen III
+// games and bound against GEN_MAX_SPECIES[3] (386), NOT NATIONAL_MAX
+// (493 since M9c part 2) -- their sprite sets legitimately stop at 386
+// and must never be expected to cover the Gen IV species range. Only
+// default.json (below) genuinely covers the full NATIONAL_MAX range.
+// diamond-pearl/platinum/heartgold-soulsilver are Gen IV games and bound
+// against GEN_MAX_SPECIES[4] (== NATIONAL_MAX today, but written
+// explicitly since these are a per-generation dataset, not "whatever the
+// project's national ceiling happens to be").
 const KEYS = {
   "red-blue": { pathSeg: "generation-i/red-blue", min: 1, max: 151, exact: true },
   yellow: { pathSeg: "generation-i/yellow", min: 1, max: 151, exact: true },
   gold: { pathSeg: "generation-ii/gold", min: 1, max: 251, exact: true },
   silver: { pathSeg: "generation-ii/silver", min: 1, max: 251, exact: true },
   crystal: { pathSeg: "generation-ii/crystal", min: 1, max: 251, exact: true },
-  "ruby-sapphire": { pathSeg: "generation-iii/ruby-sapphire", min: 1, max: NATIONAL_MAX, exact: true },
-  emerald: { pathSeg: "generation-iii/emerald", min: 1, max: NATIONAL_MAX, exact: true },
+  "ruby-sapphire": { pathSeg: "generation-iii/ruby-sapphire", min: 1, max: GEN_MAX_SPECIES[3], exact: true },
+  emerald: { pathSeg: "generation-iii/emerald", min: 1, max: GEN_MAX_SPECIES[3], exact: true },
   "firered-leafgreen": {
     pathSeg: "generation-iii/firered-leafgreen",
     min: 1,
-    max: NATIONAL_MAX,
+    max: GEN_MAX_SPECIES[3],
     exact: false
+  },
+  "diamond-pearl": { pathSeg: "generation-iv/diamond-pearl", min: 1, max: GEN_MAX_SPECIES[4], exact: true },
+  platinum: { pathSeg: "generation-iv/platinum", min: 1, max: GEN_MAX_SPECIES[4], exact: true },
+  "heartgold-soulsilver": {
+    pathSeg: "generation-iv/heartgold-soulsilver",
+    min: 1,
+    max: GEN_MAX_SPECIES[4],
+    exact: true
   }
 };
 
@@ -141,7 +158,13 @@ const SAMPLE = [
   ["ruby-sapphire", 386], // Deoxys
   ["emerald", 386], // Deoxys
   ["firered-leafgreen", 386], // Deoxys
-  ["firered-leafgreen", 1] // Bulbasaur
+  ["firered-leafgreen", 1], // Bulbasaur
+  ["diamond-pearl", 1], // Bulbasaur
+  ["diamond-pearl", 493], // Arceus
+  ["platinum", 1], // Bulbasaur
+  ["platinum", 493], // Arceus
+  ["heartgold-soulsilver", 1], // Bulbasaur
+  ["heartgold-soulsilver", 152] // Chikorita
 ];
 
 if (OFFLINE) {
@@ -212,6 +235,20 @@ for (const key of TRANSPARENT_PREFERRED_KEYS) {
 // are genuinely transparent. This downloads each sampled sprite's actual
 // bytes and inspects the PNG structure directly -- no dependencies.
 //
+// Gen IV (added M9c part 2), verified empirically rather than assumed:
+// PokeAPI's per-pokemon response exposes NO front_transparent field at all
+// for diamond-pearl/platinum/heartgold-soulsilver (checked the raw JSON
+// shape directly), so seed-sprites.mjs correctly does not set
+// transparentPreferred for these three keys -- same shape as Gen III. But
+// unlike Gen III (uniformly colorType 6 RGBA), a byte-level sample found
+// Gen IV is NOT uniform: diamond-pearl and heartgold-soulsilver front_default
+// PNGs are colorType 6 (truecolor+alpha), while platinum's are colorType 3
+// (palette) with a tRNS chunk -- the same mechanism Gen I/II's
+// front_transparent variant uses, just applied directly to front_default.
+// Both mechanisms are genuinely transparent, so the shared `transparent`
+// predicate below (hasTrns || alphaColorType) covers both without a
+// per-key branch; the sample below deliberately includes both encodings.
+//
 // Parsing recipe:
 //   - byte 25 (0-indexed) of the file is the IHDR color type:
 //       0 = grayscale, 2 = RGB, 3 = palette, 4 = grayscale+alpha, 6 = RGBA
@@ -243,12 +280,33 @@ const TRANSPARENCY_SAMPLE = [
   ["ruby-sapphire", 386], // Deoxys
   ["emerald", 386], // Deoxys
   ["firered-leafgreen", 386], // Deoxys
-  ["firered-leafgreen", 1] // Bulbasaur
+  ["firered-leafgreen", 1], // Bulbasaur
+  ["diamond-pearl", 1], // Bulbasaur -- colorType 6 (RGBA)
+  ["diamond-pearl", 95], // Onix -- colorType 6 (RGBA)
+  ["diamond-pearl", 490], // Manaphy (Gen IV) -- colorType 6 (RGBA)
+  ["heartgold-soulsilver", 1], // Bulbasaur -- colorType 6 (RGBA)
+  ["heartgold-soulsilver", 152], // Chikorita -- colorType 6 (RGBA)
+  ["platinum", 1], // Bulbasaur -- colorType 3 + tRNS (palette)
+  ["platinum", 493] // Arceus (Gen IV) -- colorType 3 + tRNS (palette)
 ];
 
 function readUInt32BE(buf, off) {
   return (buf[off] << 24) | (buf[off + 1] << 16) | (buf[off + 2] << 8) | buf[off + 3];
 }
+
+// Empirically-determined PNG color type per Gen IV sprite key (see the
+// header comment above this sample for the byte-level investigation).
+// Gen III keys and Gen I/II are intentionally NOT pinned here -- Gen III
+// was already documented as uniformly colorType 6 in the existing
+// transparency check above, and Gen I/II's transparency comes from a
+// tRNS chunk on a palette (colorType 3) image by design (front_transparent),
+// not asserted per-colorType here since the "/transparent/" URL check and
+// the generic transparency check already cover that case.
+const EXPECTED_COLOR_TYPE = {
+  "diamond-pearl": 6, // truecolor+alpha (RGBA)
+  "heartgold-soulsilver": 6, // truecolor+alpha (RGBA)
+  platinum: 3 // palette, transparency via tRNS chunk
+};
 
 function pngTransparency(buf) {
   const colorType = buf[25];
@@ -286,6 +344,15 @@ for (const [key, id] of TRANSPARENCY_SAMPLE) {
       pass(`png transparency ${key} #${id}: colorType=${colorType} tRNS=${hasTrns} -> transparent -> ${url}`);
     } else {
       fail(`png transparency ${key} #${id}: colorType=${colorType} tRNS=${hasTrns} -> OPAQUE -> ${url}`);
+    }
+
+    const expected = EXPECTED_COLOR_TYPE[key];
+    if (expected !== undefined) {
+      if (colorType === expected) {
+        pass(`png colorType ${key} #${id}: colorType=${colorType} matches the empirically-determined expectation for this key`);
+      } else {
+        fail(`png colorType ${key} #${id}: colorType=${colorType}, expected ${expected} (this key's encoding may have changed upstream)`);
+      }
     }
   } catch (err) {
     fail(`png transparency ${key} #${id}: request/parse error ${err.message} -> ${url}`);

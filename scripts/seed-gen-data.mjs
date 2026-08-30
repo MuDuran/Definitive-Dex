@@ -28,7 +28,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
 
 // Pinned to a specific commit so re-running this script is reproducible.
 // Obtained via: GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
@@ -254,7 +254,10 @@ async function main() {
   }
 
   const misses = [];
-  for (let id = 1; id <= NATIONAL_MAX; id++) {
+  // Bound is GEN_MAX_SPECIES[3]: this loop cross-validates against the
+  // Gen I-III dex files above, which only cover 1-386. NATIONAL_MAX
+  // became 493 in M9c part 2 and no longer means "the Gen III cap".
+  for (let id = 1; id <= GEN_MAX_SPECIES[3]; id++) {
     const apiName = idToApiName.get(id);
     if (!apiName) {
       misses.push(`id ${id}: missing from dex JSON`);
@@ -299,7 +302,7 @@ async function main() {
   for (const region of gen4DexRegions) {
     const list = JSON.parse(readFileSync(join(DEX_DIR, `${region}.json`), "utf8"));
     for (const p of list) {
-      if (p.id <= NATIONAL_MAX) continue; // ids 1-386 already sourced above -- don't override
+      if (p.id <= GEN_MAX_SPECIES[3]) continue; // ids 1-386 already sourced above -- don't override
       if (!idToApiName.has(p.id)) idToApiName.set(p.id, p.name);
     }
   }
@@ -323,9 +326,13 @@ async function main() {
     return data.name;
   }
 
+  // 387-493. Both bounds are GEN_MAX_SPECIES[3], not NATIONAL_MAX: once
+  // NATIONAL_MAX became 493 (M9c part 2) this expression evaluated to
+  // `{ length: 0 }` starting at 494, silently producing an EMPTY Gen IV
+  // id list and skipping every Gen IV name resolution below.
   const gen4Ids = Array.from(
-    { length: GEN_MAX_SPECIES[4] - NATIONAL_MAX },
-    (_, i) => NATIONAL_MAX + 1 + i
+    { length: GEN_MAX_SPECIES[4] - GEN_MAX_SPECIES[3] },
+    (_, i) => GEN_MAX_SPECIES[3] + 1 + i
   );
   const missingFromDexUnion = gen4Ids.filter((id) => !idToApiName.has(id));
   if (missingFromDexUnion.length > 0) {
@@ -339,10 +346,10 @@ async function main() {
   }
 
   // Cross-validate ids 387-493 the same way ids 1-386 were validated
-  // above. Bound is GEN_MAX_SPECIES[4], NOT NATIONAL_MAX -- NATIONAL_MAX
-  // stays pinned at 386 until M9c (see the comment on it in
-  // gen-config.mjs); per-generation species caps are read from
-  // GEN_MAX_SPECIES directly instead.
+  // above. Every bound in this file reads from GEN_MAX_SPECIES rather
+  // than NATIONAL_MAX: NATIONAL_MAX means "the project's national-id
+  // ceiling" (493 since M9c part 2) and never meant "this dataset's
+  // range", which is what each of these sites actually needs.
   const gen4Misses = [];
   for (const id of gen4Ids) {
     const apiName = idToApiName.get(id);
@@ -646,7 +653,7 @@ async function main() {
       pristineCurrent.set(num, { baseStats: extractBaseStats(body) });
     }
   }
-  const ids386 = Array.from({ length: NATIONAL_MAX }, (_, i) => i + 1);
+  const ids386 = Array.from({ length: GEN_MAX_SPECIES[3] }, (_, i) => i + 1);
   const diffFromCurrent = countDiffs(pristineCurrent, snapshots.gen3, ids386);
   const ids493 = Array.from({ length: GEN_MAX_SPECIES[4] }, (_, i) => i + 1);
   const diffFromCurrentGen4 = countDiffs(pristineCurrent, snapshots.gen3, ids493);

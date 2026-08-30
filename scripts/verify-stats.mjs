@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
-import { GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
@@ -215,10 +215,14 @@ if (OFFLINE) {
     apiById.set(p.id, data);
   });
 
-  // Extend to the Gen IV range (387-493, M9b). Bound is GEN_MAX_SPECIES[4],
-  // NOT NATIONAL_MAX -- NATIONAL_MAX stays pinned at 386 until M9c (see
-  // gen-config.mjs).
-  const gen4ExtraIds = gen4.filter((p) => p.id > NATIONAL_MAX).map((p) => p.id);
+  // Extend to the Gen IV range (387-493, M9b). Bound is GEN_MAX_SPECIES[3]
+  // (the Gen III species cap, i.e. "everything NOT already covered by the
+  // gen3 loop above") -- NOT NATIONAL_MAX. Since M9c part 2 bumped
+  // NATIONAL_MAX to 493 (the project's new national-id ceiling), it no
+  // longer equals "the Gen III species cap"; this call site always meant
+  // the latter, so it now reads GEN_MAX_SPECIES[3] directly (see the
+  // audit note on NATIONAL_MAX in gen-config.mjs).
+  const gen4ExtraIds = gen4.filter((p) => p.id > GEN_MAX_SPECIES[3]).map((p) => p.id);
   await pool(gen4ExtraIds, 8, async (id) => {
     apiById.set(id, await fetchPokemon(id));
   });
@@ -266,7 +270,7 @@ if (OFFLINE) {
   // Mirrors Check 1 above but scoped to the new M9b species range, using
   // EXPECTED_DIFF_GEN4 (re-derived, not copied, from EXPECTED_DIFF -- see
   // its header comment).
-  const gen4Range = gen4.filter((p) => p.id > NATIONAL_MAX);
+  const gen4Range = gen4.filter((p) => p.id > GEN_MAX_SPECIES[3]);
   let agreementCountGen4 = 0;
   const actualDiffsGen4 = [];
   for (const p of gen4Range) {
@@ -523,10 +527,13 @@ if (gen4.length === GEN_MAX_SPECIES[4]) {
 // data/mods/gen3/pokedex.ts, so the "gen3" and "gen4" snapshots are
 // resolved from literally the same chain step) -- assert that invariant
 // directly rather than only trusting the seeder's internal reasoning.
+// Bound is GEN_MAX_SPECIES[3] (386, gen3.json's own coverage), NOT
+// NATIONAL_MAX (493 since M9c part 2) -- gen3.json only has entries for
+// 1-386, so this cross-check is inherently scoped to that overlap.
 const gen3ByIdForCrossCheck = new Map(gen3.map((p) => [p.id, p]));
 const gen4ById = new Map(gen4.map((p) => [p.id, p]));
 let gen3Gen4Mismatches = 0;
-for (let id = 1; id <= NATIONAL_MAX; id++) {
+for (let id = 1; id <= GEN_MAX_SPECIES[3]; id++) {
   const p3 = gen3ByIdForCrossCheck.get(id);
   const p4 = gen4ById.get(id);
   if (!p3 || !p4 || JSON.stringify(p3.stats) !== JSON.stringify(p4.stats)) {
@@ -535,7 +542,7 @@ for (let id = 1; id <= NATIONAL_MAX; id++) {
   }
 }
 if (gen3Gen4Mismatches === 0) {
-  pass(`gen3-gen4-stats: all ${NATIONAL_MAX} species (1-${NATIONAL_MAX}) have identical gen3 and gen4 base stats`);
+  pass(`gen3-gen4-stats: all ${GEN_MAX_SPECIES[3]} species (1-${GEN_MAX_SPECIES[3]}) have identical gen3 and gen4 base stats`);
 }
 
 const GEN1_SPC_ASSERTIONS = [

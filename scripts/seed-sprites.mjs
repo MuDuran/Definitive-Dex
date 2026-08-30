@@ -12,7 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NATIONAL_MAX } from "./lib/gen-config.mjs";
+import { NATIONAL_MAX, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "data", "sprites");
@@ -55,15 +55,33 @@ const POOL_SIZE = 8;
 // this change: a missing front_transparent must not turn into a missing
 // sprite. Gen III keys and default.json are untouched -- they only ever
 // read front_default, and must keep doing so.
+// Gen IV (diamond-pearl, platinum, heartgold-soulsilver), added M9c part 2:
+// verified empirically (see docs/DATA-SOURCES.md "Sprite transparency")
+// that PokeAPI exposes NO front_transparent field at all for any of the
+// three generation-iv sprite keys (unlike Gen I/II) -- so
+// transparentPreferred is correctly omitted/false, same shape as the Gen
+// III keys below. But Gen IV's front_default is NOT uniformly RGBA like
+// Gen III's: a byte-level PNG inspection (colorType + tRNS, the same
+// check verify-sprites.mjs runs) found diamond-pearl and
+// heartgold-soulsilver are colorType 6 (truecolor+alpha, real RGBA, like
+// Gen III), while platinum is colorType 3 (palette) WITH a tRNS chunk
+// (the same transparency mechanism used by Gen I/II's front_transparent
+// variant) -- a different PNG encoding achieving the same real
+// transparency. All three are genuinely transparent either way, just not
+// by an identical byte-level mechanism, so no per-key special-casing is
+// needed here, only in the verify gate's assertions.
 const KEYS = {
   "red-blue": { gen: "generation-i", maxId: 151, transparentPreferred: true },
   yellow: { gen: "generation-i", maxId: 151, transparentPreferred: true },
   gold: { gen: "generation-ii", maxId: 251, transparentPreferred: true },
   silver: { gen: "generation-ii", maxId: 251, transparentPreferred: true },
   crystal: { gen: "generation-ii", maxId: 251, transparentPreferred: true },
-  "ruby-sapphire": { gen: "generation-iii", maxId: 386 },
-  emerald: { gen: "generation-iii", maxId: 386 },
-  "firered-leafgreen": { gen: "generation-iii", maxId: 386, sparse: true }
+  "ruby-sapphire": { gen: "generation-iii", maxId: GEN_MAX_SPECIES[3] },
+  emerald: { gen: "generation-iii", maxId: GEN_MAX_SPECIES[3] },
+  "firered-leafgreen": { gen: "generation-iii", maxId: GEN_MAX_SPECIES[3], sparse: true },
+  "diamond-pearl": { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
+  platinum: { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
+  "heartgold-soulsilver": { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] }
 };
 
 mkdirSync(OUT, { recursive: true });

@@ -4,19 +4,23 @@
 // scripts/verify-moves.mjs:
 //
 //   1. Structural checks: each gen's attacker-key roster matches the
-//      exact expected type-name set (15 for Gen 1, 17 for Gens 2-3, no
+//      exact expected type-name set (15 for Gen 1, 17 for Gens 2-4, no
 //      "fairy" anywhere since it doesn't exist until Gen 6), every
 //      multiplier is one of {0, 0.5, 2} (sparse: neutral 1x is omitted),
-//      every defender key is itself a member of that gen's roster, and
-//      gen2.json deep-equals gen3.json (the chart is unchanged across
-//      Gens II-III).
+//      every defender key is itself a member of that gen's roster,
+//      gen2.json deep-equals gen3.json, and gen4.json deep-equals
+//      gen3.json (the chart is unchanged across Gens II-V; gen4.json is
+//      independently seeded from PokeAPI, not copied, so this is a real
+//      cross-check).
 //
 //   2. Hard assertions transcribed from Bulbapedia "Type chart" / "List
 //      of type charts" (Generation I chart; Generations II-V chart),
 //      bulbapedia.bulbagarden.net -- independent of PokeAPI, which is
 //      what seeded these files (see scripts/seed-type-chart.mjs).
 //      Includes the four documented Gen 1 quirks and their Gen 2
-//      corrections, plus classics shared by both charts.
+//      corrections, plus classics shared by all of Gens 2-4's charts,
+//      plus a Gen IV-specific block re-transcribed independently (added
+//      M9c part 2).
 //
 //   3. Resolver-facing invariant: every type used by
 //      src/data/moves/gen{N}.json appears in that gen's type-chart
@@ -68,7 +72,10 @@ const GEN1_TYPES = [
 
 const GEN23_TYPES = [...GEN1_TYPES, "dark", "steel"].sort();
 
-const EXPECTED_ROSTER = { 1: GEN1_TYPES, 2: GEN23_TYPES, 3: GEN23_TYPES };
+// Gen IV added no new types (Fairy debuts in Gen VI) -- same 17-type
+// roster as Gens II-III (Bulbapedia "List of type charts": the
+// Generation II-V chart is one unchanged 17x17 table).
+const EXPECTED_ROSTER = { 1: GEN1_TYPES, 2: GEN23_TYPES, 3: GEN23_TYPES, 4: GEN23_TYPES };
 
 // ---------------------------------------------------------------------
 // 1. Structural checks (all 3 files)
@@ -119,6 +126,14 @@ for (const gen of TARGET_GENS) {
 
 if (chartByGen.get(2) && chartByGen.get(3)) {
   check("gen2 === gen3 (deep equal)", deepEqual(chartByGen.get(2), chartByGen.get(3)));
+}
+
+// gen4 is independently seeded from PokeAPI (scripts/seed-type-chart.mjs),
+// NOT copied from gen3.json -- this is a genuine cross-check, not a
+// tautology: it would catch a real disagreement if PokeAPI's Gen IV
+// reconstruction ever diverged from Gen III's.
+if (chartByGen.get(3) && chartByGen.get(4)) {
+  check("gen3 === gen4 (deep equal, independently seeded)", deepEqual(chartByGen.get(3), chartByGen.get(4)));
 }
 
 // ---------------------------------------------------------------------
@@ -194,7 +209,52 @@ const HARD = [
   { gen: 2, atk: "poison", def: "steel", mult: 0 },
   { gen: 3, atk: "poison", def: "steel", mult: 0 },
   { gen: 2, atk: "fighting", def: "dark", mult: 2 },
-  { gen: 3, atk: "fighting", def: "dark", mult: 2 }
+  { gen: 3, atk: "fighting", def: "dark", mult: 2 },
+
+  // --- Gen IV (added M9c part 2) ---
+  // Transcribed from Bulbapedia "List of type charts"
+  // (https://bulbapedia.bulbagarden.net/wiki/List_of_type_charts),
+  // "Generations II-V" chart -- explicitly a single unchanged 17x17 table
+  // spanning Gens II through V, i.e. Gen IV has no type-chart changes
+  // relative to Gen III. Re-transcribed by hand for Gen IV specifically
+  // (not just inherited via the gen3===gen4 deep-equal check above) per
+  // this gate's convention of citing hard assertions independently of the
+  // structural cross-file check.
+  { gen: 4, atk: "ghost", def: "psychic", mult: 2 }, // the Gen 1 bug stays fixed
+  { gen: 4, atk: "fire", def: "grass", mult: 2 },
+  { gen: 4, atk: "water", def: "fire", mult: 2 },
+  { gen: 4, atk: "electric", def: "ground", mult: 0 },
+  { gen: 4, atk: "ground", def: "flying", mult: 0 },
+  { gen: 4, atk: "fighting", def: "ghost", mult: 0 },
+  { gen: 4, atk: "normal", def: "ghost", mult: 0 },
+  { gen: 4, atk: "water", def: "grass", mult: 0.5 },
+  { gen: 4, atk: "grass", def: "water", mult: 2 },
+  { gen: 4, atk: "electric", def: "water", mult: 2 },
+  { gen: 4, atk: "ice", def: "dragon", mult: 2 },
+  { gen: 4, atk: "ice", def: "fire", mult: 0.5 }, // NOT the Gen 1 quirk (1x) -- Gen 2 already fixed this
+  { gen: 4, atk: "bug", def: "poison", mult: 0.5 }, // NOT the Gen 1 quirk (2x)
+  { gen: 4, atk: "poison", def: "bug", mult: 1 }, // NOT the Gen 1 quirk (2x)
+  { gen: 4, atk: "rock", def: "fire", mult: 2 },
+  { gen: 4, atk: "ground", def: "electric", mult: 2 },
+  { gen: 4, atk: "fighting", def: "normal", mult: 2 },
+  { gen: 4, atk: "psychic", def: "fighting", mult: 2 },
+  { gen: 4, atk: "bug", def: "grass", mult: 2 },
+  { gen: 4, atk: "dragon", def: "dragon", mult: 2 },
+  { gen: 4, atk: "normal", def: "rock", mult: 0.5 },
+  // Dark/Steel additions (introduced Gen II, unchanged through Gen IV;
+  // Steel's Gen VI resistance losses to Dark/Ghost have not happened yet):
+  { gen: 4, atk: "psychic", def: "dark", mult: 0 },
+  { gen: 4, atk: "dark", def: "ghost", mult: 2 },
+  { gen: 4, atk: "dark", def: "steel", mult: 0.5 },
+  { gen: 4, atk: "ghost", def: "steel", mult: 0.5 },
+  { gen: 4, atk: "steel", def: "water", mult: 0.5 },
+  { gen: 4, atk: "steel", def: "rock", mult: 2 },
+  { gen: 4, atk: "poison", def: "steel", mult: 0 },
+  { gen: 4, atk: "fighting", def: "dark", mult: 2 },
+  // Fairy does not exist yet (debuts Gen VI) -- a Fairy-involving lookup
+  // must resolve to the sparse-omission default of neutral (1x), not a
+  // real multiplier, since "fairy" is never a valid roster member here.
+  { gen: 4, atk: "dragon", def: "fairy", mult: 1 }
 ];
 
 console.log("Hard assertions:");

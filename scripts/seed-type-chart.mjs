@@ -1,6 +1,9 @@
-// Seeds src/data/type-chart/gen{1,2,3}.json with the type-effectiveness
+// Seeds src/data/type-chart/gen{1,2,3,4}.json with the type-effectiveness
 // chart (attacker -> defender -> multiplier) as it stood in each of
-// Generations I-III.
+// Generations I-IV. Gen IV (added M9c part 2) is identical to Gen III --
+// 17 types, no Fairy, no Gen VI Steel resistance changes -- seeded
+// independently from the same PokeAPI reconstruction rather than copied,
+// then asserted deep-equal to gen3 (see the end of main() below).
 //
 // PokeAPI's /type/{id} endpoint exposes `damage_relations` (the CURRENT,
 // latest-generation chart) plus `past_damage_relations`, a list of
@@ -56,7 +59,11 @@ const GENERATION_NUMBER = {
   "generation-ix": 9
 };
 
-const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17 };
+// Gen IV added no new types (Fairy debuts in Gen VI) and made no changes
+// to type effectiveness (Bulbapedia's "List of type charts": the
+// Generation II-V chart is a single unchanged 17x17 table) -- so gen4's
+// roster size is 17, same as gens 2-3.
+const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17 };
 
 // Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this
 // only if PokeAPI's past_damage_relations reconstruction is ever found to
@@ -207,6 +214,17 @@ async function main() {
     throw new Error("gen2 and gen3 charts differ but must be identical (17x17 chart is unchanged across Gens II-III)");
   }
   console.log("gen2 === gen3: OK");
+
+  // Gen IV made no changes to the type chart either (Bulbapedia: the
+  // Generation II-V chart is one unchanged 17x17 table) -- gen4.json is
+  // seeded independently from PokeAPI's past_damage_relations above (NOT
+  // copied from gen3.json), so this deep-equal assertion is a genuine
+  // cross-check rather than a tautology: if PokeAPI's reconstruction ever
+  // disagreed with gen3 for gen4, this would catch it.
+  if (charts[4] && JSON.stringify(charts[3]) !== JSON.stringify(charts[4])) {
+    throw new Error("gen3 and gen4 charts differ but must be identical (17x17 chart is unchanged across Gens II-V)");
+  }
+  if (charts[4]) console.log("gen3 === gen4: OK (independently seeded, deep-equal confirmed)");
 
   console.log("\nSeed complete.");
 }

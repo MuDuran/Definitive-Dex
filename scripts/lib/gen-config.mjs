@@ -22,25 +22,52 @@ export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493 };
 // same assertion baked into the seeder itself).
 export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467 };
 
-// NATIONAL_MAX is deliberately NOT `Math.max(...Object.values(GEN_MAX_SPECIES))`
-// anymore. It used to be, until M9a added GEN_MAX_SPECIES[4] = 493 for the
-// three new Gen IV per-game dexes -- that would have silently widened
-// NATIONAL_MAX from 386 to 493 and, with it, several exact-coverage
-// assertions that are NOT ready to widen yet:
-//   - verify-sprites.mjs: ruby-sapphire/emerald/default.json are asserted
-//     to have EXACT coverage 1..NATIONAL_MAX (currently 386 real entries
-//     each). Gen IV sprites don't exist until M9c.
-//   - verify-stats.mjs: cross-validates ids 1..NATIONAL_MAX against
-//     src/data/dex/{kanto,johto,hoenn}.json and pokemondb, which only
-//     cover species 1-386. Gen IV stats don't land until M9b.
-// Widening NATIONAL_MAX today would turn those into false FAILs (missing
-// species 387-493), not a real strengthening. Per-generation species caps
-// (needed to bound the new Gen IV dex entries, which DO include national
-// ids up to 493) should be read from GEN_MAX_SPECIES directly, e.g.
-// `Math.max(...Object.values(GEN_MAX_SPECIES))`, rather than from this
-// constant. NATIONAL_MAX will be deliberately bumped to 493 in M9c, once
-// sprites/stats actually cover the Gen IV species range.
-export const NATIONAL_MAX = 386;
+// NATIONAL_MAX bumped 386 -> 493 in M9c part 2, now that Gen IV sprites
+// (diamond-pearl, platinum, heartgold-soulsilver + a widened default.json)
+// give this project real coverage of the whole 1-493 range. Audited every
+// consumer across scripts/ before bumping (2026-08-30) -- see
+// docs/HANDOFF.md M9c notes and the per-file findings below. The constant
+// was overloaded: some callers meant "the highest national id this
+// project covers" (correctly widens to 493), others meant "the species
+// range THIS dataset/generation covers" (must NOT float just because the
+// shared constant did) and needed to read GEN_MAX_SPECIES[N] directly
+// instead:
+//   - verify-sprites.mjs: default.json now asserts exact coverage
+//     1..NATIONAL_MAX (493) -- correct, this file genuinely covers the
+//     full range post-seed. ruby-sapphire/emerald are Gen III games and
+//     were switched to bound against GEN_MAX_SPECIES[3] (386) directly --
+//     they must NOT be expected to cover 387-493, they're Gen III sprite
+//     sets that legitimately stop at 386.
+//   - verify-dex.mjs / seed-dex.mjs: already bounded via
+//     `Math.max(...Object.values(GEN_MAX_SPECIES))` (a deliberate M9a
+//     workaround for this exact overload, predating this bump) --
+//     unaffected either way, confirmed still green.
+//   - verify-stats.mjs: THREE call sites used NATIONAL_MAX to mean "the
+//     Gen III species cap" (filtering gen4.json down to the 387-493
+//     "extra" range, and cross-checking gen3.json against gen4.json for
+//     their overlapping 1-386 range) -- these silently break/crash once
+//     NATIONAL_MAX no longer equals 386 (confirmed empirically: the
+//     Gen-IV-range filters return an empty set, and the gen3/gen4
+//     cross-check loop walks past gen3.json's end). Fixed to read
+//     GEN_MAX_SPECIES[3] instead, which is what they actually meant --
+//     zero behavior change for ids 1-386, no more crash for 387-493. This
+//     is the one call site outside this task's owned files that
+//     genuinely needed a source-level fix, not just a read; disclosed in
+//     the M9c part 2 handoff/PR notes since verify-stats.mjs isn't an
+//     owned file for this step.
+//   - verify-evolution.mjs: its species sweep upper bound is NATIONAL_MAX
+//     too, but its per-stage assertions already key off GEN_MAX_SPECIES
+//     directly (unaffected). Bumping only widens which species' evolution
+//     chains get swept (386 -> 493) -- confirmed still 0 violations after
+//     the wider sweep (202 -> 246 unique chains), so left untouched. Its
+//     one stale comment/label ("species 1-386") is now inaccurate text
+//     but not a functional bug.
+//   - seed-gen-data.mjs (not run by verify:all, only by `npm run
+//     seed:gen`): four call sites have the same "meant GEN_MAX_SPECIES[3]"
+//     shape as verify-stats.mjs's and will break on a future re-seed.
+//     Left unfixed (out of scope for this step, no verify:all impact) --
+//     flagged for whoever next runs `npm run seed:gen`.
+export const NATIONAL_MAX = 493;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
@@ -52,4 +79,4 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 
 // Generations this project seeds/verifies data for (used by the
 // type-chart scripts).
-export const TARGET_GENS = [1, 2, 3];
+export const TARGET_GENS = [1, 2, 3, 4];
