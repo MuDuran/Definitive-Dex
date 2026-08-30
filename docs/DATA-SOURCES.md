@@ -196,12 +196,13 @@ default behavior — every entry in `EXPECTED_DIFF`
 (`verify-stats.mjs`) and `BULBAPEDIA_AUDITED_SLOT_ADDITIONS`
 (`verify-abilities.mjs`) was individually checked this way.
 
-## Adjudicated move-data disputes (Gen I–III scope)
+## Adjudicated move-data disputes (Gens I–IV)
 
 `scripts/seed-moves.mjs` seeds `src/data/moves/gen{1,2,3}.json` from
 PokeAPI `past_values`; `scripts/verify-moves.mjs` cross-checks it
 against Pokémon Showdown's gen mods. 34 genuine disagreements were
-found across ~18 moves and adjudicated against Bulbapedia
+found across ~18 moves for Gens I–III, and 4 more moves surfaced when
+Gen IV was seeded in M9b — all adjudicated against Bulbapedia
 (`https://bulbapedia.bulbagarden.net/wiki/<Move_name>_(move)`,
 infobox `basepp`/`accuracy`/`power` fields and their historical
 tooltips). Fixes live in `src/data/history/move-overrides.json`
@@ -211,27 +212,31 @@ favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
 
 | Move | Field | Decision | Winning source | Bulbapedia citation |
 |---|---|---|---|---|
-| rest | pp | 10 (gens 1-3) | Bulbapedia | `basepp={{tt\|5\|10 prior to Generation IX}}` — PokeAPI has no past_values entry, so its Gen 9 value of 5 leaked backward |
-| soft-boiled | pp | 10 (gens 1-3) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
-| milk-drink | pp | 10 (gens 2-3) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
-| slack-off | pp | 10 (gen 3) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
+| rest | pp | 10 (gens 1-4) | Bulbapedia | `basepp={{tt\|5\|10 prior to Generation IX}}` — PokeAPI has no past_values entry, so its Gen 9 value of 5 leaked backward |
+| soft-boiled | pp | 10 (gens 1-4) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
+| milk-drink | pp | 10 (gens 2-4) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
+| slack-off | pp | 10 (gens 3-4) | Bulbapedia | same Gen 9 PP-nerf pattern as Rest |
 | struggle | pp | 10 (gen 1 only) | Bulbapedia | `basepp={{tt\|1\|10 in Generation I}}` — already 1 in Gens II-III |
 | struggle | accuracy | 100 (gens 1-3) | Bulbapedia | `accuracy={{tt\|—\|100% in Generations I-III}}` |
 | mimic | accuracy | 100 (gens 1-2) | Bulbapedia | `accuracy={{tt\|—\|100 in Generations I-II}}`; already null (—) in gen 3 |
 | bide | accuracy | 100 (gens 2-3) | Bulbapedia | `accuracy={{tt\|—\|100 in Generation II-III}}`; gen 1 already correct (null) |
 | mind-reader | accuracy | 100 (gens 2-3) | Bulbapedia | `accuracy={{tt\|—\|100 in Generations II-III}}` |
-| mind-reader | pp | 5 (gens 2-3) | Bulbapedia + Showdown | `basepp=5`, no historical tooltip — PokeAPI's 40 came from a spurious `black-white` past_values entry |
+| mind-reader | pp | 5 (gens 2-4) | Bulbapedia + Showdown | `basepp=5`, no historical tooltip — PokeAPI's 40 came from a spurious `black-white` past_values entry |
 | nightmare | accuracy | null (gens 2-3) | Bulbapedia + Showdown | `accuracy={{tt\|100\|— in Generations II and III}}` — was always-hit in Gens II-III, not 100 |
 | foresight | accuracy | 100 (gens 2-3) | Bulbapedia | `accuracy={{tt\|—\|100% in Generations II-III}}` |
 | lock-on | accuracy | 100 (gens 2-3) | Bulbapedia | `accuracy={{tt\|—\|100 in Generations II-III}}` |
 | pain-split | accuracy | 100 (gen 2 only) | Bulbapedia | `accuracy={{tt\|—\|100 in Generation II}}`; already null (—) in gen 3 |
 | odor-sleuth | accuracy | 100 (gen 3) | Bulbapedia | `accuracy={{tt\|—\|100% in Generation III}}` |
 | memento | accuracy | null (gen 3) | Bulbapedia + Showdown | `accuracy={{tt\|100\|— in Generation III}}` — was always-hit in gen 3, not 100 |
-| luster-purge | power | 70 (gen 3) | Bulbapedia + Showdown | `power={{tt\|95\|70 prior to Generation IX}}`; sibling Mist Ball already seeded correctly via its own past_values entry |
-| hidden-power | power | null (gens 2-3) | Bulbapedia (design decision) | `power={{tt\|60\|Varies in Generations II-V}}` — power was IV-derived (31-70) per Pokémon, no single correct number; we store null rather than PokeAPI's misleading `1` sentinel or Showdown's hardcoded `70` engine default (whitelisted in `verify-moves.mjs`) |
+| luster-purge | power | 70 (gens 3-4) | Bulbapedia + Showdown | `power={{tt\|95\|70 prior to Generation IX}}`; sibling Mist Ball already seeded correctly via its own past_values entry |
+| hidden-power | power | null (gens 2-4) | Bulbapedia (design decision) | `power={{tt\|60\|Varies in Generations II-V}}` — power was IV-derived (31-70) per Pokémon, no single correct number; we store null rather than PokeAPI's misleading `1` sentinel or Showdown's hardcoded `70` engine default (whitelisted in `verify-moves.mjs`) |
 | nature-power | accuracy | null (gen 3, unchanged) | Bulbapedia (keeps ours) | infobox `accuracy=—` with no tooltip — it calls another move and has no accuracy stat of its own; Showdown's mod value of 95 is unexplained (whitelisted) |
-| curse | type | "unknown" (gens 2-3, unchanged) | Bulbapedia (keeps ours) | Curse was typeless pre-Gen-4; we store `"unknown"`, Showdown's data file stores `"???"` — same fact, different label, whitelisted as a non-dispute. **Note for the UI**: the TypeBadge/type-color map needs an `"unknown"` entry to render Curse correctly for Gens I-III; this is a `src/components`/`src/lib` change out of scope for this data task and is flagged here for the orchestrator. |
+| curse | type | "unknown" (gens 2-4, unchanged) | Bulbapedia (keeps ours) | **Corrected in M9b:** this row previously said "typeless pre-Gen-4". It is **pre-Gen-5**. Bulbapedia's prose (not its infobox, which shows an untooltipped `type=Ghost`) reads "Prior to Generation V, it was a ??? move, and the only move of that type", and PokeAPI's `past_values` records the change at `black-white` storing old value `unknown` — so Curse is still typeless in Gen IV. We store `"unknown"`, Showdown's data file stores `"???"` — same fact, different label, whitelisted as a non-dispute. **Lesson:** an infobox field with no `{{tt}}` tooltip does NOT mean "unchanged in every generation"; check the prose too. **Note for the UI**: the TypeBadge/type-color map needs an `"unknown"` entry to render Curse correctly for Gens I-III; this is a `src/components`/`src/lib` change out of scope for this data task and is flagged here for the orchestrator. |
 | bide | type | "normal" (gen 1, unchanged) | Bulbapedia (keeps ours) | Bide is Normal-type in every generation (no type tooltip); Showdown's gen1 mod's `"???"` is an internal no-STAB engine quirk, not a real historical type (whitelisted) |
+| recover | pp | 10 (gen 4) | Bulbapedia | `basepp={{tt\|5\|20 in Generations I-III; 10 in Generations IV-VIII}}` — PokeAPI's only `past_values` entry is `@diamond-pearl: 20` and it never records the Gen IX nerf, so gen 4 would otherwise resolve to the current 5. Gens 1-3 were already correct at 20 |
+| roost | pp | 10 (gen 4) | Bulbapedia | `basepp={{tt\|5\|10 prior to Generation IX}}` — same Gen IX backfill as Rest; PokeAPI has no `past_values` entry at all. Roost debuts in Gen IV |
+| me-first | power | null (gen 4) | Bulbapedia | `power=—`, no tooltip — Me First copies the target's move at 1.5×, so it has never had a fixed power; PokeAPI's `0` is a sentinel, not a value |
+| punishment | power | null (gen 4) | Bulbapedia | `power=—`, no tooltip — power scales with the target's stat boosts; PokeAPI's `60` is a sentinel, not a value |
 
 ## Notable source discrepancies found
 

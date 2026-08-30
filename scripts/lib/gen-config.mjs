@@ -15,7 +15,12 @@
 
 export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493 };
 
-export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354 };
+// GEN_MAX_MOVE_ID[4] = 467 (Shadow Force) -- confirmed live against
+// PokeAPI /generation/4 `.moves`: exactly 113 moves introduced in
+// Generation IV, ids 355-467, contiguous, no gaps (re-verified
+// 2026-08-30; see scripts/seed-moves.mjs's live cap check for the
+// same assertion baked into the seeder itself).
+export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467 };
 
 // NATIONAL_MAX is deliberately NOT `Math.max(...Object.values(GEN_MAX_SPECIES))`
 // anymore. It used to be, until M9a added GEN_MAX_SPECIES[4] = 493 for the

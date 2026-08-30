@@ -1,7 +1,7 @@
-// Seeds src/data/moves/gen{1,2,3}.json with generation-accurate move
+// Seeds src/data/moves/gen{1,2,3,4}.json with generation-accurate move
 // data (type, power, accuracy, pp, damageClass) for the moves that
 // exist in each generation (gen1: ids 1-165, gen2: ids 1-251, gen3:
-// ids 1-354).
+// ids 1-354, gen4: ids 1-467).
 //
 // PokeAPI's /move/{id} endpoint only exposes CURRENT power/accuracy/
 // pp/type, plus a `past_values` array. Each past_values entry names
@@ -50,7 +50,7 @@ const MOVE_OVERRIDES_PATH = join(__dirname, "..", "src", "data", "history", "mov
 const CACHE_DIR =
   "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
 
-const MAX_ID = GEN_MAX_MOVE_ID[3];
+const MAX_ID = GEN_MAX_MOVE_ID[4];
 const CONCURRENCY = 8;
 
 // Static version-group name -> generation map. Built from all version
@@ -271,7 +271,52 @@ function fieldToKey(field) {
   return field;
 }
 
+// GEN_MAX_MOVE_ID[4] (467, Shadow Force) is asserted live against
+// PokeAPI /generation/4, rather than just trusted as a hardcoded
+// constant: fetches the generation's move list and fails loudly if the
+// live data disagrees on count, contiguity, or the id range. This
+// mirrors the standing project rule that curated caps be re-verified
+// against the source, not just carried forward from a prior milestone.
+async function verifyGen4MoveCap() {
+  const res = await fetch("https://pokeapi.co/api/v2/generation/4");
+  if (!res.ok) {
+    throw new Error(`fetch generation/4 -> HTTP ${res.status}`);
+  }
+  const json = await res.json();
+  const ids = json.moves
+    .map((m) => Number(m.url.match(/\/move\/(\d+)\//)?.[1]))
+    .filter((id) => Number.isInteger(id))
+    .sort((a, b) => a - b);
+
+  if (ids.length !== json.moves.length) {
+    throw new Error(
+      `generation/4 live check: failed to parse a move id out of ${json.moves.length - ids.length} URL(s)`
+    );
+  }
+  if (ids.length !== 113) {
+    throw new Error(`generation/4 live check: expected 113 moves introduced in Gen IV, PokeAPI returned ${ids.length}`);
+  }
+  const min = ids[0];
+  const max = ids[ids.length - 1];
+  if (min !== 355) {
+    throw new Error(`generation/4 live check: expected the lowest gen4 move id to be 355, got ${min}`);
+  }
+  if (max !== GEN_MAX_MOVE_ID[4]) {
+    throw new Error(
+      `generation/4 live check: GEN_MAX_MOVE_ID[4]=${GEN_MAX_MOVE_ID[4]} but PokeAPI's highest gen4 move id is ${max} -- update gen-config.mjs`
+    );
+  }
+  for (let id = min; id <= max; id++) {
+    if (!ids.includes(id)) {
+      throw new Error(`generation/4 live check: move id ${id} is missing from the gen4 introduced-moves range (${min}-${max})`);
+    }
+  }
+  console.log(`Live check OK: PokeAPI generation/4 reports 113 moves, ids ${min}-${max}, contiguous.`);
+}
+
 async function main() {
+  await verifyGen4MoveCap();
+
   const typeChanges = JSON.parse(readFileSync(TYPE_CHANGES_PATH, "utf8"));
   const typeOverride = new Map(typeChanges.moves.map((m) => [m.name, m]));
 
@@ -291,7 +336,7 @@ async function main() {
   const disagreements = [];
   mkdirSync(OUT_DIR, { recursive: true });
 
-  for (const g of [1, 2, 3]) {
+  for (const g of [1, 2, 3, 4]) {
     const out = [];
     let diffCount = 0;
     for (let id = 1; id <= GEN_MAX_MOVE_ID[g]; id++) {

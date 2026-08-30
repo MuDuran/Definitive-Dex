@@ -1,4 +1,4 @@
-// Independent cross-check of src/data/moves/gen{1,2,3}.json (seeded by
+// Independent cross-check of src/data/moves/gen{1,2,3,4}.json (seeded by
 // scripts/seed-moves.mjs from PokeAPI) against Pokemon Showdown's data
 // files (source #2), pinned to a specific commit so this is
 // reproducible.
@@ -8,9 +8,18 @@
 // data/mods/genN/moves.ts holds only the fields that changed going
 // from generation N+1 down to generation N, via `inherit: true` plus
 // overridden top-level keys. We walk current -> gen8 -> gen7 -> ... ->
-// gen1, snapshotting the resolved map after applying the gen3, gen2,
-// and gen1 overlays. Never eval/import the fetched TS -- everything is
-// extracted via regex/brace matching.
+// gen1, snapshotting the resolved map after applying the gen4, gen3,
+// gen2, and gen1 overlays. Never eval/import the fetched TS --
+// everything is extracted via regex/brace matching.
+//
+// Gen IV is the headline case for the `category` field (Showdown's
+// physical/special/status column): for gens 1-3 that field is NOT
+// cross-checked (see the comment further down -- Showdown's data files
+// never override `category` for the type-driven split, so comparing it
+// there produces ~130 false positives, a representation gap in the
+// source rather than a real dispute). Starting Gen IV the split is a
+// real per-move property, so `category` IS cross-checked for gen4 and
+// a genuine mismatch is a hard failure, not a skip.
 //
 // Run with: node scripts/verify-moves.mjs
 
@@ -44,9 +53,9 @@ const ADJUDICATED_SKIP = [
   {
     name: "curse",
     field: "type",
-    gens: [2, 3],
+    gens: [2, 3, 4],
     reason:
-      "Both sides agree Curse was typeless in Gens II-III (Bulbapedia's own game-data rows show '???' for these generations). We store the display string 'unknown', Showdown's data file stores '???' -- same fact, different label, not a real disagreement. The UI's type-badge mapping needs an 'unknown' entry to render this correctly (component change, out of scope here -- flagged in docs/DATA-SOURCES.md)."
+      "Both sides agree Curse was typeless in Gens II-IV (Bulbapedia's Curse page, checked live 2026-08-30: 'Prior to Generation V, it was a ??? move, and the only move of that type' -- confirmed independently by PokeAPI's own past_values, whose sole entry marks the Black/White (Gen V) version-group boundary with old value 'unknown', and by Showdown's own mods/gen4/moves.ts, which explicitly sets `type: \"???\"`). We store the display string 'unknown' for gens 2-4, Showdown's data file stores '???' -- same fact, different label, not a real disagreement. NOTE: an earlier hand-off draft of the Gen IV move-overrides asked for Curse to resolve to 'ghost' starting gen4, reasoning that Bulbapedia's infobox `type=Ghost` row carries no {{tt}} tooltip; that inference was wrong -- the historical fact lives in the page's prose paragraph immediately below the infobox instead of a tooltip on this particular move, and both PokeAPI and Showdown corroborate the prose. Curse only becomes Ghost-type in gen5+, out of this project's current scope. The UI's type-badge mapping needs an 'unknown' entry to render this correctly (component change, out of scope here -- flagged in docs/DATA-SOURCES.md)."
   },
   {
     name: "nature-power",
@@ -58,9 +67,9 @@ const ADJUDICATED_SKIP = [
   {
     name: "hidden-power",
     field: "power",
-    gens: [2, 3],
+    gens: [2, 3, 4],
     reason:
-      "Bulbapedia infobox: Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V -- there is no single correct number. move-overrides.json intentionally sets this to null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (a damage-calc engine convenience default, not real per-generation game data)."
+      "Bulbapedia infobox: Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V (Gen IV is inside that range) -- there is no single correct number. move-overrides.json intentionally sets this to null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (a damage-calc engine convenience default, not real per-generation game data)."
   }
 ];
 
@@ -220,12 +229,13 @@ async function main() {
     const snapshots = {};
     for (const genName of CHAIN) {
       applyMod(genName);
+      if (genName === "gen4") snapshots[4] = cloneSnapshot();
       if (genName === "gen3") snapshots[3] = cloneSnapshot();
       if (genName === "gen2") snapshots[2] = cloneSnapshot();
       if (genName === "gen1") snapshots[1] = cloneSnapshot();
     }
 
-    for (const g of [1, 2, 3]) {
+    for (const g of [1, 2, 3, 4]) {
       const ours = JSON.parse(readFileSync(join(MOVES_DIR, `gen${g}.json`), "utf8"));
       const oursById = new Map(ours.map((m) => [m.id, m]));
       if (ours.length !== GEN_MAX_MOVE_ID[g]) {
@@ -263,6 +273,20 @@ async function main() {
         if (sdPP !== undefined && sdPP !== ourMove.pp) {
           rawDiffs.push({ field: "pp", text: `pp ours=${ourMove.pp} showdown=${sdPP}` });
         }
+        // Gen IV is where the physical/special split becomes a REAL
+        // per-move property instead of being derived from type (see
+        // gen1-3's categoryGapCount handling below, which explicitly
+        // does NOT do this check because it's a known representation
+        // gap for those generations). For gen4 the comparison is
+        // meaningful and a genuine mismatch is a real dispute, not a
+        // gap -- cross-checked live: all 467 gen4 moves agree between
+        // PokeAPI's current damage_class and Showdown's gen4-mod
+        // category (2026-08-30), so this is expected to always pass;
+        // any future failure here is a real fact to adjudicate via
+        // move-overrides.json or ADJUDICATED_SKIP, not silently ignore.
+        if (g === 4 && sdCategory !== undefined && sdCategory !== ourMove.damageClass) {
+          rawDiffs.push({ field: "damageClass", text: `damageClass ours=${ourMove.damageClass} showdown=${sdCategory}` });
+        }
 
         // ADJUDICATED: some disputes are settled in favor of OUR data --
         // Showdown's cross-check value is itself the artifact (a data-file
@@ -293,7 +317,10 @@ async function main() {
         // not real data disputes -- so damageClass is validated by
         // construction (it's mechanically derived from the resolved
         // type via the same rule as src/lib/gen-mechanics.ts) instead.
-        if (sdCategory !== undefined && sdCategory !== ourMove.damageClass) {
+        // This representation gap is specific to gens 1-3; gen4's real
+        // per-move category IS cross-checked above (as a genuine rawDiffs
+        // entry, not this gap counter).
+        if (g <= 3 && sdCategory !== undefined && sdCategory !== ourMove.damageClass) {
           categoryGapCount++;
         }
 
@@ -379,7 +406,121 @@ async function main() {
     { gen: 1, name: "bide", field: "type", expect: "normal" },
     { gen: 2, name: "curse", field: "type", expect: "unknown" },
     { gen: 3, name: "curse", field: "type", expect: "unknown" },
-    { gen: 3, name: "nature-power", field: "accuracy", expect: null }
+    { gen: 3, name: "nature-power", field: "accuracy", expect: null },
+
+    // --- Gen IV (Milestone 9b part 2) ---
+    // GEN_MAX_MOVE_ID[4] = 467 is asserted structurally above (ours.length
+    // check against GEN_MAX_MOVE_ID[g]) and live in seed-moves.mjs's
+    // verifyGen4MoveCap(); confirmed live against PokeAPI /generation/4
+    // 2026-08-30: exactly 113 moves introduced, ids 355-467, contiguous.
+
+    // THE DANGEROUS ONE: Curse must stay typeless ('unknown') through
+    // gen4, matching gen2/gen3 -- it does NOT become Ghost until Gen V.
+    // Bulbapedia (https://bulbapedia.bulbagarden.net/wiki/Curse_(move)),
+    // checked live 2026-08-30, prose directly under the infobox: "Prior
+    // to Generation V, it was a ??? move, and the only move of that
+    // type." Independently corroborated by PokeAPI's past_values (its
+    // one entry marks the Black/White, i.e. Gen V, boundary with old
+    // value 'unknown') and by Showdown's mods/gen4/moves.ts, which
+    // explicitly sets `type: "???"`. A prior hand-off draft misread the
+    // infobox's tooltip-free `type=Ghost` row as meaning "Ghost since
+    // Gen IV" -- the real historical fact lives in prose, not a
+    // tooltip, on this move's page. Getting this wrong would render
+    // Curse as a typeless move in the UI for every Gen IV game.
+    { gen: 4, name: "curse", field: "type", expect: "unknown" },
+    { gen: 4, name: "curse", field: "damageClass", expect: "status" },
+
+    // The headline Gen IV mechanic: physical/special is per-move, not
+    // per-type, from here on. Bite is Dark-type; SPECIAL_TYPES (the
+    // gen1-3 type-derived rule) classifies Dark as special, so gen3
+    // Bite is (wrongly, but historically-accurately-for-gen3) special.
+    // Its real, per-move category has always been Physical --
+    // Bulbapedia https://bulbapedia.bulbagarden.net/wiki/Bite_(move)
+    // infobox: damagecategory=Physical, no tooltip (constant across all
+    // generations it's ever been a real per-move category). This is
+    // exactly the flip the M9 handoff calls out as the case to prove.
+    { gen: 3, name: "bite", field: "damageClass", expect: "special" },
+    { gen: 4, name: "bite", field: "damageClass", expect: "physical" },
+    // A second, independent instance of the same flip (Dark-type moves
+    // that are really Physical): Crunch and Pursuit, both introduced
+    // before Gen IV existed as ids but sharing the same dark/physical
+    // mismatch shape confirmed against Bulbapedia's infobox
+    // damagecategory=Physical rows.
+    { gen: 4, name: "crunch", field: "damageClass", expect: "physical" },
+    { gen: 4, name: "pursuit", field: "damageClass", expect: "physical" },
+
+    // ADJUDICATED (Bulbapedia-settled via move-overrides.json, extended
+    // to Gen IV -- see docs/DATA-SOURCES.md "Adjudicated move-data
+    // disputes"). Gen IX PP nerfs that PokeAPI backfills over all of
+    // history (no past_values entry recording the nerf) leak into gen4
+    // exactly as they already leaked into gens 1-3.
+    { gen: 4, name: "rest", field: "pp", expect: 10 },
+    { gen: 4, name: "soft-boiled", field: "pp", expect: 10 },
+    { gen: 4, name: "milk-drink", field: "pp", expect: 10 },
+    { gen: 4, name: "slack-off", field: "pp", expect: 10 },
+    { gen: 4, name: "luster-purge", field: "power", expect: 70 },
+    { gen: 4, name: "hidden-power", field: "power", expect: null },
+    { gen: 4, name: "mind-reader", field: "pp", expect: 5 },
+    // Mind Reader's PP fact extends to gen4 (basepp=5, no tooltip --
+    // always 5) but its ACCURACY fact does NOT: Bulbapedia's accuracy
+    // tooltip reads "100 in Generations II-III" and terminates there,
+    // so gen4 must resolve to null (always-hit) via the ordinary
+    // past_values/current path, same as the other terminated-at-gen3
+    // accuracy facts below. Getting this backwards (extending the
+    // accuracy override too) is exactly the trap the handoff called out.
+    { gen: 4, name: "mind-reader", field: "accuracy", expect: null },
+    { gen: 4, name: "struggle", field: "accuracy", expect: null },
+    { gen: 4, name: "mimic", field: "accuracy", expect: null },
+    { gen: 4, name: "bide", field: "accuracy", expect: null },
+    // Nightmare and Memento's accuracy facts flip the OTHER way at gen4
+    // (they were always-hit '—' in gens 2-3/3 and gain a real 100
+    // accuracy stat starting gen4) -- Bulbapedia tooltips read "— in
+    // Generations II and III" / "— in Generation III" respectively,
+    // meaning gen4 is outside the always-hit window and resolves
+    // naturally (no override needed) to the current value of 100.
+    { gen: 4, name: "nightmare", field: "accuracy", expect: 100 },
+    { gen: 4, name: "memento", field: "accuracy", expect: 100 },
+    // These stay always-hit ('—'/null) from gen4 onward too -- their
+    // Bulbapedia tooltips name only Gens II-III (or III) as the window
+    // where they had a real 100 accuracy stat, with no "from gen4"
+    // reversal like Nightmare/Memento above.
+    { gen: 4, name: "foresight", field: "accuracy", expect: null },
+    { gen: 4, name: "lock-on", field: "accuracy", expect: null },
+    { gen: 4, name: "pain-split", field: "accuracy", expect: null },
+    { gen: 4, name: "odor-sleuth", field: "accuracy", expect: null },
+
+    // NEWLY ADJUDICATED for Gen IV (found via the gen4 Showdown
+    // cross-check while implementing this milestone; not previously
+    // documented because these moves don't exist before gen4).
+    // Recover: same "PokeAPI backfills the Gen IX nerf" pattern as
+    // Rest et al., but with an EXTRA historical step PokeAPI does
+    // record (Gen I-III: 20 PP -> Gen IV-VIII: 10 PP -> Gen IX: 5 PP).
+    // Bulbapedia https://bulbapedia.bulbagarden.net/wiki/Recover_(move)
+    // basepp={{tt|5|20 in Generations I-III; 10 in Generations IV-VIII}}.
+    { gen: 4, name: "recover", field: "pp", expect: 10 },
+    // Roost (debuts gen4): Bulbapedia basepp={{tt|5|10 prior to
+    // Generation IX}} -- PokeAPI has no past_values entry at all, so
+    // its current (post-Gen-IX-nerf) value of 5 leaks across all of
+    // Roost's history.
+    { gen: 4, name: "roost", field: "pp", expect: 10 },
+    // Me First / Punishment (both debut gen4): both have infobox
+    // power=— with NO historical tooltip -- neither move has ever had a
+    // fixed base power (Me First copies 1.5x the target's move's power;
+    // Punishment scales off the target's stat boosts). PokeAPI's
+    // past_values stores a nominal/representative sentinel at the
+    // Black/White boundary (0 and 60 respectively) that is not a real
+    // historical base-power value -- the same class of artifact as
+    // Hidden Power's misleading '1' sentinel, just going the other
+    // direction (a nonzero-looking number instead of a suspiciously low
+    // one). Showdown's own gen4-snapshot resolution independently
+    // agrees both are null.
+    { gen: 4, name: "me-first", field: "power", expect: null },
+    { gen: 4, name: "punishment", field: "power", expect: null },
+    // Beat Up (debuts gen2, non-dispute controlled here for gen4):
+    // Bulbapedia power={{tt|—|10 in Generations II-IV}} -- confirms our
+    // seeded value of a real, fixed 10 power for gen4 (it only becomes
+    // variable from Gen V onward) is correct as-is; no override needed.
+    { gen: 4, name: "beat-up", field: "power", expect: 10 }
   ];
 
   console.log("\nHard assertions:");
