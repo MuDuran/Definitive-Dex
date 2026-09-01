@@ -150,13 +150,31 @@
   "evolutionMethods": {
     "level": "Level {level}",
     "useItem": "Use {item}",
+    "useItemGender": "Use {item} ({gender})",
     "trade": "Trade",
     "tradeItem": "Trade holding {item}",
+    "tradeSpecies": "Trade for {species}",
     "happiness": "High friendship",
     "happinessDay": "High friendship, daytime",
     "happinessNight": "High friendship, nighttime",
     "beauty": "Max Beauty",
+    "levelHoldingItem": "Level up holding {item}",
+    "levelHoldingItemDay": "Level up holding {item}, daytime",
+    "levelHoldingItemNight": "Level up holding {item}, nighttime",
+    "knownMove": "Level up knowing {move}",
+    "knownMoveType": "Level up knowing a {type}-type move",
+    "location": "Level up at {location}",
+    "levelGender": "Level {level} ({gender})",
+    "statsAtkGtDef": "Level {level}, Attack > Defense",
+    "statsAtkLtDef": "Level {level}, Attack < Defense",
+    "statsAtkEqDef": "Level {level}, Attack = Defense",
+    "partySpecies": "Level up with {species} in party",
+    "shed": "Evolves alongside Ninjask (empty party slot + Poké Ball)",
     "unknown": "Special condition"
+  },
+  "gender": {
+    "male": "male",
+    "female": "female"
   },
   "genPage": {
     "movesDesc": "Browse all {count} moves of Generation {gen}, with power, accuracy and PP as they worked in {game}.",
@@ -205,6 +223,22 @@
     "up-grade": "Up-Grade",
     "deep-sea-tooth": "Deep Sea Tooth",
     "deep-sea-scale": "Deep Sea Scale",
-    "prism-scale": "Prism Scale"
+    "prism-scale": "Prism Scale",
+    "dawn-stone": "Dawn Stone",
+    "dusk-stone": "Dusk Stone",
+    "shiny-stone": "Shiny Stone",
+    "oval-stone": "Oval Stone",
+    "razor-claw": "Razor Claw",
+    "razor-fang": "Razor Fang",
+    "electirizer": "Electirizer",
+    "magmarizer": "Magmarizer",
+    "protector": "Protector",
+    "dubious-disc": "Dubious Disc",
+    "reaper-cloth": "Reaper Cloth"
+  },
+  "locations": {
+    "mt-coronet": "Mt. Coronet",
+    "eterna-forest": "Eterna Forest",
+    "sinnoh-route-217": "Route 217"
   }
 }

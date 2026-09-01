@@ -1,21 +1,25 @@
 // QA gate: validates src/lib/evolution.ts's filterChainForGen() against live
-// PokeAPI data for Gens I-III.
+// PokeAPI data for Gens I-IV.
 //
 // Run with: node scripts/verify-evolution.mjs
 //   (or, when this Node build doesn't strip TypeScript types by default,
 //   this script re-execs itself with --experimental-strip-types
 //   automatically -- no manual flag needed either way.)
 //
-// Two layers of checks:
+// Three layers of checks:
 //   1. Named cases -- hand-picked chains whose gen-by-gen shape is known
 //      (babies added later, evolutions added later, branching, item/trade/
-//      happiness/beauty methods).
-//   2. Sweep -- every species id 1-386: for each gen, every stage returned
+//      happiness/beauty/location/gender/stats/party-species/shed methods).
+//   2. Sweep -- every species id 1-493: for each gen, every stage returned
 //      by filterChainForGen must have a speciesId within that gen's cap.
+//   3. Unknown-kind gate -- for every gen in GEN_MAX_SPECIES, resolves every
+//      cached chain under that gen's own default version group and asserts
+//      no stage's method.kind is "unknown". A newly-appearing PokeAPI field
+//      shows up here as a named failure instead of silently degrading.
 //
 // Responses are cached to disk (scripts/lib/cache.mjs's CACHE_DIR, override
-// with POKEAPI_CACHE_DIR) since the sweep touches ~200 unique evolution
-// chains plus up to 386 species lookups.
+// with POKEAPI_CACHE_DIR) since the sweep touches ~250 unique evolution
+// chains plus up to 493 species lookups.
 
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -25,6 +29,15 @@ import { GEN_MAX_SPECIES, NATIONAL_MAX, TARGET_GENS } from "./lib/gen-config.mjs
 import { fetchJsonCached } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
+// Each generation's own default version group -- used both to pick the
+// "native" evolution_details entry when sweeping for unmodelled methods and
+// as the versionGroupName argument for named cases below.
+const GEN_DEFAULT_VG = { 1: "red-blue", 2: "gold-silver", 3: "ruby-sapphire", 4: "diamond-pearl" };
+
+// Each generation's own default region -- the region argument paired with
+// GEN_DEFAULT_VG above for the sweep/unknown-kind gate's "native" call.
+const GEN_DEFAULT_REGION = { 1: "kanto", 2: "johto", 3: "hoenn", 4: "sinnoh" };
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
 
@@ -49,7 +62,7 @@ async function loadEvolutionLib() {
   }
 }
 
-const { filterChainForGen } = await loadEvolutionLib();
+const { filterChainForGen, LOCATION_REGION } = await loadEvolutionLib();
 
 // --- caching fetch ---
 
@@ -110,14 +123,14 @@ async function runNamedCases() {
   // Onix (species 95): onix -> steelix (trade + metal-coat)
   {
     const { chain } = await getChainForSpeciesId(95);
-    const gen1 = filterChainForGen(chain, 1);
+    const gen1 = filterChainForGen(chain, 1, GEN_DEFAULT_VG[1]);
     check(
       "Onix gen1 == [[onix]]",
       gen1.length === 1 && gen1[0].length === 1 && gen1[0][0].speciesId === 95,
       JSON.stringify(gen1)
     );
 
-    const gen2 = filterChainForGen(chain, 2);
+    const gen2 = filterChainForGen(chain, 2, GEN_DEFAULT_VG[2]);
     const steelix = findStage(gen2, 208);
     check(
       "Onix gen2 includes steelix (tradeItem/metal-coat)",
@@ -129,7 +142,7 @@ async function runNamedCases() {
   // Pikachu (species 25): pichu -> pikachu -> raichu
   {
     const { chain } = await getChainForSpeciesId(25);
-    const gen1 = filterChainForGen(chain, 1);
+    const gen1 = filterChainForGen(chain, 1, GEN_DEFAULT_VG[1]);
     check(
       "Pikachu gen1 roots at pikachu == [[pikachu],[raichu]]",
       gen1.length === 2 &&
@@ -141,7 +154,7 @@ async function runNamedCases() {
       JSON.stringify(gen1)
     );
 
-    const gen2 = filterChainForGen(chain, 2);
+    const gen2 = filterChainForGen(chain, 2, GEN_DEFAULT_VG[2]);
     const pikachuStage = findStage(gen2, 25);
     check(
       "Pikachu gen2 == [[pichu],[pikachu],[raichu]] with pichu->pikachu happiness",
@@ -157,14 +170,14 @@ async function runNamedCases() {
   // Golbat (species 42): zubat -> golbat -> crobat (happiness)
   {
     const { chain } = await getChainForSpeciesId(42);
-    const gen1 = filterChainForGen(chain, 1);
+    const gen1 = filterChainForGen(chain, 1, GEN_DEFAULT_VG[1]);
     check(
       "Golbat gen1 == [[zubat],[golbat]]",
       gen1.length === 2 && gen1[0][0]?.speciesId === 41 && gen1[1][0]?.speciesId === 42,
       JSON.stringify(gen1)
     );
 
-    const gen2 = filterChainForGen(chain, 2);
+    const gen2 = filterChainForGen(chain, 2, GEN_DEFAULT_VG[2]);
     const crobat = findStage(gen2, 169);
     check(
       "Golbat gen2 adds crobat (happiness)",
@@ -176,14 +189,14 @@ async function runNamedCases() {
   // Eevee (species 133): branching chain
   {
     const { chain } = await getChainForSpeciesId(133);
-    const gen1 = filterChainForGen(chain, 1);
+    const gen1 = filterChainForGen(chain, 1, GEN_DEFAULT_VG[1]);
     check(
       "Eevee gen1 has 3 branches",
       gen1.length === 2 && gen1[1].length === 3,
       JSON.stringify(gen1.map((c) => c.length))
     );
 
-    const gen2 = filterChainForGen(chain, 2);
+    const gen2 = filterChainForGen(chain, 2, GEN_DEFAULT_VG[2]);
     const espeon = findStage(gen2, 196);
     const umbreon = findStage(gen2, 197);
     check(
@@ -195,7 +208,7 @@ async function runNamedCases() {
       JSON.stringify({ branches: gen2[1]?.length, espeon, umbreon })
     );
 
-    const gen3 = filterChainForGen(chain, 3);
+    const gen3 = filterChainForGen(chain, 3, GEN_DEFAULT_VG[3]);
     check(
       "Eevee gen3 still has 5 branches",
       gen3.length === 2 && gen3[1].length === 5,
@@ -206,14 +219,14 @@ async function runNamedCases() {
   // Marill (species 183): azurill (298, gen3 baby) -> marill -> azumarill
   {
     const { chain } = await getChainForSpeciesId(183);
-    const gen2 = filterChainForGen(chain, 2);
+    const gen2 = filterChainForGen(chain, 2, GEN_DEFAULT_VG[2]);
     check(
       "Marill gen2 roots at marill",
       gen2[0]?.length === 1 && gen2[0][0].speciesId === 183 && gen2[0][0].method === null,
       JSON.stringify(gen2[0])
     );
 
-    const gen3 = filterChainForGen(chain, 3);
+    const gen3 = filterChainForGen(chain, 3, GEN_DEFAULT_VG[3]);
     check(
       "Marill gen3 roots at azurill",
       gen3[0]?.length === 1 && gen3[0][0].speciesId === 298 && gen3[0][0].method === null,
@@ -224,7 +237,7 @@ async function runNamedCases() {
   // Feebas (species 349): feebas -> milotic (beauty)
   {
     const { chain } = await getChainForSpeciesId(349);
-    const gen3 = filterChainForGen(chain, 3);
+    const gen3 = filterChainForGen(chain, 3, GEN_DEFAULT_VG[3]);
     const milotic = findStage(gen3, 350);
     check(
       "Feebas gen3 milotic evolves via beauty",
@@ -232,9 +245,239 @@ async function runNamedCases() {
       JSON.stringify(milotic)
     );
   }
+
+  // --- M9d: Gen IV evolution method kinds ---
+
+  // Tyrogue (species 236): three-way physical-stats branch, gen2
+  {
+    const { chain } = await getChainForSpeciesId(236);
+    const gen2 = filterChainForGen(chain, 2, GEN_DEFAULT_VG[2]);
+    const hitmonlee = findStage(gen2, 106);
+    const hitmonchan = findStage(gen2, 107);
+    const hitmontop = findStage(gen2, 237);
+    check(
+      "Tyrogue gen2: Hitmonlee atk>def, Hitmonchan atk<def, Hitmontop atk=def",
+      hitmonlee?.method?.kind === "stats" &&
+        hitmonlee.method.stats === "atk>def" &&
+        hitmonchan?.method?.kind === "stats" &&
+        hitmonchan.method.stats === "atk<def" &&
+        hitmontop?.method?.kind === "stats" &&
+        hitmontop.method.stats === "atk=def",
+      JSON.stringify({ hitmonlee, hitmonchan, hitmontop })
+    );
+  }
+
+  // Shedinja (species 292): Nincada -> Ninjask + Shedinja (trigger: shed), gen3
+  {
+    const { chain } = await getChainForSpeciesId(292);
+    const gen3 = filterChainForGen(chain, 3, GEN_DEFAULT_VG[3]);
+    const shedinja = findStage(gen3, 292);
+    check(
+      "Shedinja gen3 evolves via shed",
+      !!shedinja && shedinja.method?.kind === "shed",
+      JSON.stringify(shedinja)
+    );
+  }
+
+  // Gallade (species 475) / Froslass (species 478): use-item + gender, gen4
+  {
+    const { chain } = await getChainForSpeciesId(475);
+    const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
+    const gallade = findStage(gen4, 475);
+    check(
+      "Gallade gen4 evolves via useItemGender male dawn-stone",
+      !!gallade &&
+        gallade.method?.kind === "useItemGender" &&
+        gallade.method.item === "dawn-stone" &&
+        gallade.method.gender === "male",
+      JSON.stringify(gallade)
+    );
+  }
+  {
+    const { chain } = await getChainForSpeciesId(478);
+    const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
+    const froslass = findStage(gen4, 478);
+    check(
+      "Froslass gen4 evolves via useItemGender female dawn-stone",
+      !!froslass &&
+        froslass.method?.kind === "useItemGender" &&
+        froslass.method.item === "dawn-stone" &&
+        froslass.method.gender === "female",
+      JSON.stringify(froslass)
+    );
+  }
+
+  // Magnezone (species 462): location method, and version-group-first
+  // detail selection -- proven by asking for gen4 under sword-shield's own
+  // version group name and getting sword-shield's useItem method back even
+  // though sword-shield is a Gen VIII version group.
+  {
+    const { chain } = await getChainForSpeciesId(462);
+    const gen4Diamond = filterChainForGen(chain, 4, "diamond-pearl");
+    const magnezoneDiamond = findStage(gen4Diamond, 462);
+    check(
+      "Magnezone gen4/diamond-pearl evolves via location mt-coronet",
+      !!magnezoneDiamond &&
+        magnezoneDiamond.method?.kind === "location" &&
+        magnezoneDiamond.method.location === "mt-coronet",
+      JSON.stringify(magnezoneDiamond)
+    );
+
+    const gen4SwordShield = filterChainForGen(chain, 4, "sword-shield");
+    const magnezoneSwordShield = findStage(gen4SwordShield, 462);
+    check(
+      "Magnezone filterChainForGen(chain, 4, 'sword-shield') proves VG-first selection: useItem thunder-stone",
+      !!magnezoneSwordShield &&
+        magnezoneSwordShield.method?.kind === "useItem" &&
+        magnezoneSwordShield.method.item === "thunder-stone",
+      JSON.stringify(magnezoneSwordShield)
+    );
+  }
+
+  // Weavile (species 461): level up holding razor-claw at night, gen4
+  {
+    const { chain } = await getChainForSpeciesId(461);
+    const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
+    const weavile = findStage(gen4, 461);
+    check(
+      "Weavile gen4 evolves via levelHoldingItem razor-claw at night",
+      !!weavile &&
+        weavile.method?.kind === "levelHoldingItem" &&
+        weavile.method.item === "razor-claw" &&
+        weavile.method.time === "night",
+      JSON.stringify(weavile)
+    );
+  }
+
+  // Chansey (species 113): Happiny -> Chansey, level up holding oval-stone by day, gen4
+  {
+    const { chain } = await getChainForSpeciesId(113);
+    const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
+    const chansey = findStage(gen4, 113);
+    check(
+      "Chansey gen4 evolves via levelHoldingItem oval-stone by day",
+      !!chansey &&
+        chansey.method?.kind === "levelHoldingItem" &&
+        chansey.method.item === "oval-stone" &&
+        chansey.method.time === "day",
+      JSON.stringify(chansey)
+    );
+  }
+
+  // Burmy (species 412): Wormadam (female) / Mothim (male), gen4
+  {
+    const { chain } = await getChainForSpeciesId(413);
+    const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
+    const wormadam = findStage(gen4, 413);
+    const mothim = findStage(gen4, 414);
+    check(
+      "Wormadam female / Mothim male, both levelGender, gen4",
+      !!wormadam &&
+        wormadam.method?.kind === "levelGender" &&
+        wormadam.method.gender === "female" &&
+        !!mothim &&
+        mothim.method?.kind === "levelGender" &&
+        mothim.method.gender === "male",
+      JSON.stringify({ wormadam, mothim })
+    );
+  }
+
+  // Mamoswine (species 473): Piloswine -> Mamoswine, knownMove ancient-power, gen4
+  {
+    const { chain } = await getChainForSpeciesId(473);
+    const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
+    const mamoswine = findStage(gen4, 473);
+    check(
+      "Mamoswine gen4 evolves via knownMove ancient-power",
+      !!mamoswine && mamoswine.method?.kind === "knownMove" && mamoswine.method.move === "ancient-power",
+      JSON.stringify(mamoswine)
+    );
+  }
+
+  // Mantine (species 458 chain root -> Mantyke pruned pre-gen4): partySpecies
+  // remoraid at gen4, and re-rooted at Mantine (Mantyke pruned) at gen2.
+  {
+    const { chain } = await getChainForSpeciesId(458);
+    const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
+    const mantine4 = findStage(gen4, 226);
+    check(
+      "Mantine gen4 evolves via partySpecies remoraid",
+      !!mantine4 && mantine4.method?.kind === "partySpecies" && mantine4.method.species === "remoraid",
+      JSON.stringify(mantine4)
+    );
+
+    const gen2 = filterChainForGen(chain, 2, GEN_DEFAULT_VG[2]);
+    check(
+      "Mantine gen2 re-roots at Mantine (Mantyke pruned, doesn't exist until gen4)",
+      gen2.length === 1 && gen2[0].length === 1 && gen2[0][0].speciesId === 226 && gen2[0][0].method === null,
+      JSON.stringify(gen2)
+    );
+  }
+
+  // Pikachu still the root at gen1 (regression -- unaffected by the M9d
+  // detail-selection rewrite).
+  {
+    const { chain } = await getChainForSpeciesId(25);
+    const gen1 = filterChainForGen(chain, 1, GEN_DEFAULT_VG[1]);
+    check(
+      "Pikachu still roots at gen1 after M9d rewrite (regression)",
+      gen1[0]?.length === 1 && gen1[0][0].speciesId === 25 && gen1[0][0].method === null,
+      JSON.stringify(gen1[0])
+    );
+  }
+
+  // --- reviewer follow-up: HGSS has no Sinnoh location-evolution sites ---
+  // (Ice Rock/Mt. Coronet/Eterna Forest don't exist there), so location
+  // evolutions must be PRUNED (not shown with a Sinnoh-only location) when
+  // the game's own region isn't Sinnoh and the detail wasn't an exact
+  // version-group match.
+
+  // Eevee (species 133) under gen4/heartgold-soulsilver/johto: still 5
+  // branches (vaporeon/jolteon/flareon/espeon/umbreon), no location branch
+  // (leafeon/glaceon pruned -- Eterna Forest/Route 217 don't exist in HGSS).
+  {
+    const { chain } = await getChainForSpeciesId(133);
+    const gen4Johto = filterChainForGen(chain, 4, "heartgold-soulsilver", "johto");
+    const branches = gen4Johto[1] ?? [];
+    check(
+      "Eevee gen4/heartgold-soulsilver/johto has exactly 5 branches, none location",
+      gen4Johto.length === 2 &&
+        branches.length === 5 &&
+        branches.every((s) => s.method?.kind !== "location"),
+      JSON.stringify(branches.map((s) => ({ name: s.name, kind: s.method?.kind })))
+    );
+  }
+
+  // Eevee under gen4/diamond-pearl/sinnoh: still 7 branches (leafeon and
+  // glaceon included -- Sinnoh has both sites).
+  {
+    const { chain } = await getChainForSpeciesId(133);
+    const gen4Sinnoh = filterChainForGen(chain, 4, "diamond-pearl", "sinnoh");
+    const branches = gen4Sinnoh[1] ?? [];
+    check(
+      "Eevee gen4/diamond-pearl/sinnoh still has 7 branches",
+      gen4Sinnoh.length === 2 && branches.length === 7,
+      JSON.stringify(branches.map((s) => s.name))
+    );
+  }
+
+  // Magneton (species 82) under gen4/heartgold-soulsilver/johto: no
+  // children at all -- Magnezone's only Gen IV evolution site is Mt.
+  // Coronet, which doesn't exist in HGSS.
+  {
+    const { chain } = await getChainForSpeciesId(82);
+    const gen4Johto = filterChainForGen(chain, 4, "heartgold-soulsilver", "johto");
+    const magneton = findStage(gen4Johto, 82);
+    const magnezone = findStage(gen4Johto, 462);
+    check(
+      "Magneton gen4/heartgold-soulsilver/johto has no children (Mt. Coronet doesn't exist in HGSS)",
+      !!magneton && !magnezone,
+      JSON.stringify({ columnsAfterMagneton: gen4Johto.length, magnezone })
+    );
+  }
 }
 
-// --- sweep: species 1-386 ---
+// --- sweep: species 1-493 ---
 
 async function runSweep() {
   const ids = Array.from({ length: NATIONAL_MAX }, (_, i) => i + 1);
@@ -257,11 +500,11 @@ async function runSweep() {
       return;
     }
 
-    for (const gen of [1, 2, 3]) {
+    for (const gen of TARGET_GENS) {
       const cap = GEN_MAX_SPECIES[gen];
       let stages;
       try {
-        stages = flat(filterChainForGen(chain, gen));
+        stages = flat(filterChainForGen(chain, gen, GEN_DEFAULT_VG[gen], GEN_DEFAULT_REGION[gen]));
       } catch (err) {
         sweepFailures++;
         oddities.push(`chain for species ${id} gen${gen}: threw -- ${err.message}`);
@@ -279,12 +522,109 @@ async function runSweep() {
   });
 
   check(
-    `Sweep: species 1-386 -> ${chainsFetched} unique chains, all stages within gen caps`,
+    `Sweep: species 1-${NATIONAL_MAX} -> ${chainsFetched} unique chains, all stages within gen caps`,
     sweepFailures === 0,
     sweepFailures === 0 ? undefined : `${sweepFailures} violation(s): ${oddities.slice(0, 10).join("; ")}`
   );
 
   return { chainsFetched, sweepFailures, oddities };
+}
+
+// --- unknown-kind gate: for every gen, no stage's method.kind may be
+// "unknown" when resolved under that gen's own default version group. This
+// is the completeness gate M9d exists to satisfy -- an unmodelled PokeAPI
+// field must fail here by name (species + gen + raw detail) instead of
+// silently degrading to the "Special condition" UI fallback. ---
+//
+// KNOWN EXCEPTION -- species 490 (Manaphy): PokeAPI groups Phione (489) and
+// Manaphy (490) into one evolution_chain, but Manaphy's evolution_details is
+// a genuinely EMPTY array -- no trigger, no version_group, nothing to model.
+// This isn't an unmodelled *kind*; it's PokeAPI declining to describe a
+// mechanism at all, because there isn't a real "Phione evolves into Manaphy"
+// relationship in the games (Manaphy's egg + an egg move produces Phione,
+// which isn't an evolution). Neither species has a detail route in this app
+// yet (see docs/HANDOFF.md's "seven species with data but no route" open
+// decision), so this doesn't reach the UI today. Flagged here rather than
+// silently special-cased so it stays visible if that changes.
+const UNKNOWN_KIND_EXCEPTIONS = new Set([490]);
+
+// Every "location" slug encountered anywhere in the sweep must be a known
+// key of LOCATION_REGION -- otherwise a newly-appearing Gen V+ location
+// evolution would silently bypass the region-pruning fix instead of failing
+// loudly (the exact bug this gate exists to catch, one layer up).
+let unmappedLocationCount = 0;
+const unmappedLocationOffenders = [];
+
+async function runUnknownKindGate() {
+  const ids = Array.from({ length: NATIONAL_MAX }, (_, i) => i + 1);
+  const seenChains = new Set();
+  let unknownCount = 0;
+  const offenders = [];
+
+  await mapPool(ids, 8, async (id) => {
+    let chain;
+    try {
+      const result = await getChainForSpeciesId(id);
+      chain = result.chain;
+      if (seenChains.has(result.chainId)) return;
+      seenChains.add(result.chainId);
+    } catch {
+      return;
+    }
+
+    for (const gen of TARGET_GENS) {
+      const stages = flat(filterChainForGen(chain, gen, GEN_DEFAULT_VG[gen], GEN_DEFAULT_REGION[gen]));
+      for (const stage of stages) {
+        if (stage.method?.kind === "location" && !(stage.method.location in LOCATION_REGION)) {
+          unmappedLocationCount++;
+          unmappedLocationOffenders.push(
+            `species ${stage.name} (#${stage.speciesId}) gen${gen}: location "${stage.method.location}" is not a key of LOCATION_REGION`
+          );
+        }
+        if (stage.method?.kind === "unknown") {
+          if (UNKNOWN_KIND_EXCEPTIONS.has(stage.speciesId)) continue;
+          unknownCount++;
+          const rawDetail = findRawDetail(chain, stage.speciesId);
+          offenders.push(
+            `species ${stage.name} (#${stage.speciesId}) gen${gen}: method.kind="unknown" -- raw detail: ${JSON.stringify(rawDetail)}`
+          );
+        }
+      }
+    }
+  });
+
+  check(
+    `Unknown-kind gate: no stage resolves to method.kind "unknown" across gens ${TARGET_GENS.join(",")}`,
+    unknownCount === 0,
+    unknownCount === 0 ? undefined : `${unknownCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+
+  check(
+    "Unknown-kind gate: every 'location' slug encountered is a key of evolution.ts's LOCATION_REGION",
+    unmappedLocationCount === 0,
+    unmappedLocationCount === 0
+      ? undefined
+      : `${unmappedLocationCount} offender(s): ${unmappedLocationOffenders.slice(0, 10).join("; ")}`
+  );
+
+  return { unknownCount, offenders };
+}
+
+// Finds the raw evolution_details[0] for a given target species id anywhere
+// in a chain -- used only to enrich unknown-kind gate failure messages.
+function findRawDetail(link, targetId) {
+  const id = speciesIdFromChainLink(link);
+  if (id === targetId) return link.evolution_details[0] ?? null;
+  for (const child of link.evolves_to) {
+    const found = findRawDetail(child, targetId);
+    if (found !== undefined) return found;
+  }
+  return undefined;
+}
+
+function speciesIdFromChainLink(link) {
+  const match = link.species.url.match(/\/pokemon-species\/(\d+)\/?$/);
+  return match ? Number(match[1]) : NaN;
 }
 
 // --- structural cap gate (offline-safe) ---
@@ -383,6 +723,45 @@ function runStructuralCapGate() {
       `gen-mechanics=${JSON.stringify(mechCaps)} gen-config=${JSON.stringify(GEN_MAX_SPECIES)}`
     );
   }
+
+  // src/lib/version-groups.ts's VERSION_GROUP_GEN vs scripts/seed-moves.mjs's
+  // VG_GEN -- the M9d task explicitly calls these two "sibling tables" that
+  // must be kept in sync by hand (version-groups.ts can't import
+  // seed-moves.mjs, and vice versa). Parses each object literal's
+  // "key": value / key: value entries (quoted or bare identifier keys, since
+  // "x-y" needs quotes but crystal doesn't) and asserts identical key sets
+  // and values.
+  function parseVgGenLiteral(src, declName) {
+    const match = src.match(new RegExp(`${declName}[^{]*=\\s*\\{([\\s\\S]*?)\\n\\};`));
+    if (!match) return null;
+    const table = {};
+    for (const m of match[1].matchAll(/["']?([\w-]+)["']?\s*:\s*(\d+)/g)) {
+      table[m[1]] = Number(m[2]);
+    }
+    return table;
+  }
+
+  const versionGroupsSrc = read("src/lib/version-groups.ts");
+  const seedMovesSrc = read("scripts/seed-moves.mjs");
+  const versionGroupsTable = parseVgGenLiteral(versionGroupsSrc, "VERSION_GROUP_GEN");
+  const vgGenTable = parseVgGenLiteral(seedMovesSrc, "VG_GEN");
+
+  if (!versionGroupsTable) {
+    check("Structural: VERSION_GROUP_GEN literal found in version-groups.ts", false);
+  } else if (!vgGenTable) {
+    check("Structural: VG_GEN literal found in seed-moves.mjs", false);
+  } else {
+    const vgKeys = Object.keys(versionGroupsTable).sort();
+    const seedKeys = Object.keys(vgGenTable).sort();
+    const keysMatch =
+      vgKeys.length === seedKeys.length && vgKeys.every((k, i) => k === seedKeys[i]);
+    const valuesMatch = vgKeys.every((k) => versionGroupsTable[k] === vgGenTable[k]);
+    check(
+      "Structural: version-groups.ts VERSION_GROUP_GEN matches seed-moves.mjs VG_GEN",
+      keysMatch && valuesMatch,
+      `version-groups=${JSON.stringify(versionGroupsTable)} seed-moves=${JSON.stringify(vgGenTable)}`
+    );
+  }
 }
 
 runStructuralCapGate();
@@ -390,18 +769,22 @@ runStructuralCapGate();
 // --- run ---
 
 let sweepStats = { chainsFetched: 0, sweepFailures: 0, oddities: [] };
+let unknownStats = { unknownCount: 0, offenders: [] };
 if (OFFLINE) {
   report.push("SKIPPED (offline): named-case checks against PokeAPI evolution-chain data");
-  report.push("SKIPPED (offline): sweep of species 1-386 against PokeAPI evolution-chain data");
+  report.push(`SKIPPED (offline): sweep of species 1-${NATIONAL_MAX} against PokeAPI evolution-chain data`);
+  report.push("SKIPPED (offline): unknown-kind gate against PokeAPI evolution-chain data");
 } else {
   await runNamedCases();
   sweepStats = await runSweep();
+  unknownStats = await runUnknownKindGate();
 }
 
 console.log(report.join("\n"));
 console.log(
-  `\nSweep stats: ${sweepStats.chainsFetched} unique evolution chains checked across species 1-386, ${sweepStats.sweepFailures} violation(s).`
+  `\nSweep stats: ${sweepStats.chainsFetched} unique evolution chains checked across species 1-${NATIONAL_MAX}, ${sweepStats.sweepFailures} violation(s).`
 );
+console.log(`Unknown-kind gate: ${unknownStats.unknownCount} offender(s).`);
 
 const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
 const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;

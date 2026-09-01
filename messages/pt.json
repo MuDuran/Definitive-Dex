@@ -150,13 +150,31 @@
   "evolutionMethods": {
     "level": "Nível {level}",
     "useItem": "Usar {item}",
+    "useItemGender": "Usar {item} ({gender})",
     "trade": "Troca",
     "tradeItem": "Troca segurando {item}",
+    "tradeSpecies": "Trocar por {species}",
     "happiness": "Amizade alta",
     "happinessDay": "Amizade alta, durante o dia",
     "happinessNight": "Amizade alta, durante a noite",
     "beauty": "Beleza máxima",
+    "levelHoldingItem": "Subir de nível segurando {item}",
+    "levelHoldingItemDay": "Subir de nível segurando {item}, durante o dia",
+    "levelHoldingItemNight": "Subir de nível segurando {item}, durante a noite",
+    "knownMove": "Subir de nível sabendo {move}",
+    "knownMoveType": "Subir de nível sabendo um golpe do tipo {type}",
+    "location": "Subir de nível em {location}",
+    "levelGender": "Nível {level} ({gender})",
+    "statsAtkGtDef": "Nível {level}, Ataque > Defesa",
+    "statsAtkLtDef": "Nível {level}, Ataque < Defesa",
+    "statsAtkEqDef": "Nível {level}, Ataque = Defesa",
+    "partySpecies": "Subir de nível com {species} na equipe",
+    "shed": "Evolui junto com Ninjask (espaço vazio na equipe + Poké Bola)",
     "unknown": "Condição especial"
+  },
+  "gender": {
+    "male": "macho",
+    "female": "fêmea"
   },
   "genPage": {
     "movesDesc": "Veja todos os {count} golpes da Geração {gen}, com poder, precisão e PP como funcionavam em {game}.",
@@ -205,6 +223,22 @@
     "up-grade": "Up-Grade",
     "deep-sea-tooth": "Dente do Mar Profundo",
     "deep-sea-scale": "Escama do Mar Profundo",
-    "prism-scale": "Escama Prismática"
+    "prism-scale": "Escama Prismática",
+    "dawn-stone": "Pedra da Alvorada",
+    "dusk-stone": "Pedra do Crepúsculo",
+    "shiny-stone": "Pedra Brilhante",
+    "oval-stone": "Pedra Oval",
+    "razor-claw": "Garra Afiada",
+    "razor-fang": "Presa Afiada",
+    "electirizer": "Eletrizador",
+    "magmarizer": "Magmatizador",
+    "protector": "Protetor",
+    "dubious-disc": "Disco Suspeito",
+    "reaper-cloth": "Pano do Ceifador"
+  },
+  "locations": {
+    "mt-coronet": "Monte Coroa",
+    "eterna-forest": "Floresta Eterna",
+    "sinnoh-route-217": "Rota 217"
   }
 }

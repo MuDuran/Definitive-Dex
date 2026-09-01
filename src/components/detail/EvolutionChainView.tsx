@@ -25,22 +25,61 @@ function itemLabel(slug: string, tItems: ReturnType<typeof useTranslations>): st
   return tItems.has(slug) ? tItems(slug) : prettify(slug);
 }
 
+// Translates a location slug ("mt-coronet" -> "Mt. Coronet"), falling back
+// to a prettified slug (no live /location fetches -- only the slugs
+// reachable for gens <= 4 are translated).
+function locationLabel(slug: string, tLocations: ReturnType<typeof useTranslations>): string {
+  return tLocations.has(slug) ? tLocations(slug) : prettify(slug);
+}
+
+// Translates a move-type slug ("fairy" -> "Fairy") using the existing
+// "types" i18n namespace (the same one TypeBadge draws from), falling back
+// to a prettified slug for any type it doesn't recognize.
+function typeLabel(slug: string, tTypes: ReturnType<typeof useTranslations>): string {
+  return tTypes.has(slug) ? tTypes(slug) : prettify(slug);
+}
+
+// No move-name i18n namespace exists yet, so moves/species always fall
+// back to a prettified slug (same shape as itemLabel's fallback).
+function moveLabel(slug: string): string {
+  return prettify(slug);
+}
+
+function speciesLabel(slug: string): string {
+  return prettify(slug);
+}
+
+function genderLabel(gender: "male" | "female" | undefined, tGender: ReturnType<typeof useTranslations>): string {
+  if (!gender) return "";
+  return tGender(gender);
+}
+
 // Translates an evolution method into its label. `t` is scoped to
 // "evolutionMethods" already.
 function methodLabel(
   method: EvoMethod,
   t: ReturnType<typeof useTranslations>,
-  tItems: ReturnType<typeof useTranslations>
+  tItems: ReturnType<typeof useTranslations>,
+  tLocations: ReturnType<typeof useTranslations>,
+  tGender: ReturnType<typeof useTranslations>,
+  tTypes: ReturnType<typeof useTranslations>
 ): string {
   switch (method.kind) {
     case "level":
       return t("level", { level: method.level ?? 0 });
     case "useItem":
       return t("useItem", { item: method.item ? itemLabel(method.item, tItems) : "" });
+    case "useItemGender":
+      return t("useItemGender", {
+        item: method.item ? itemLabel(method.item, tItems) : "",
+        gender: genderLabel(method.gender, tGender)
+      });
     case "trade":
       return t("trade");
     case "tradeItem":
       return t("tradeItem", { item: method.item ? itemLabel(method.item, tItems) : "" });
+    case "tradeSpecies":
+      return t("tradeSpecies", { species: method.species ? speciesLabel(method.species) : "" });
     case "happiness":
       return t("happiness");
     case "happinessDay":
@@ -49,6 +88,28 @@ function methodLabel(
       return t("happinessNight");
     case "beauty":
       return t("beauty");
+    case "levelHoldingItem": {
+      const item = method.item ? itemLabel(method.item, tItems) : "";
+      if (method.time === "day") return t("levelHoldingItemDay", { item });
+      if (method.time === "night") return t("levelHoldingItemNight", { item });
+      return t("levelHoldingItem", { item });
+    }
+    case "knownMove":
+      return t("knownMove", { move: method.move ? moveLabel(method.move) : "" });
+    case "knownMoveType":
+      return t("knownMoveType", { type: method.moveType ? typeLabel(method.moveType, tTypes) : "" });
+    case "location":
+      return t("location", { location: method.location ? locationLabel(method.location, tLocations) : "" });
+    case "levelGender":
+      return t("levelGender", { level: method.level ?? 0, gender: genderLabel(method.gender, tGender) });
+    case "stats":
+      if (method.stats === "atk>def") return t("statsAtkGtDef", { level: method.level ?? 0 });
+      if (method.stats === "atk<def") return t("statsAtkLtDef", { level: method.level ?? 0 });
+      return t("statsAtkEqDef", { level: method.level ?? 0 });
+    case "partySpecies":
+      return t("partySpecies", { species: method.species ? speciesLabel(method.species) : "" });
+    case "shed":
+      return t("shed");
     default:
       return t("unknown");
   }
@@ -104,6 +165,9 @@ export function EvolutionChainView({
   const t = useTranslations("detail");
   const tMethod = useTranslations("evolutionMethods");
   const tItems = useTranslations("items");
+  const tLocations = useTranslations("locations");
+  const tGender = useTranslations("gender");
+  const tTypes = useTranslations("types");
 
   const speciesQuery = useSpecies(nationalId);
   const chainQuery = useEvolutionChain(speciesQuery.data?.evolution_chain.url);
@@ -131,7 +195,12 @@ export function EvolutionChainView({
         </div>
       ) : (
         (() => {
-          const columns = filterChainForGen(chainQuery.data!.chain, game.gen);
+          const columns = filterChainForGen(
+            chainQuery.data!.chain,
+            game.gen,
+            game.versionGroupName,
+            game.region
+          );
 
           if (columns.length <= 1 && (columns[0]?.length ?? 0) <= 1) {
             return <p className="mt-4 text-sm text-ink-muted">{t("noEvolution")}</p>;
@@ -146,8 +215,8 @@ export function EvolutionChainView({
                       {colIndex > 0 && stage.method && (
                         <div className="flex flex-col items-center gap-1 text-ink-muted">
                           <span aria-hidden>→</span>
-                          <span className="max-w-24 text-center text-xs text-ink-faint">
-                            {methodLabel(stage.method, tMethod, tItems)}
+                          <span className="max-w-24 text-center text-xs leading-tight text-ink-faint">
+                            {methodLabel(stage.method, tMethod, tItems, tLocations, tGender, tTypes)}
                           </span>
                         </div>
                       )}

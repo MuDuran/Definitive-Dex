@@ -74,12 +74,26 @@ export interface Generation {
 // determine the trigger/method for a species transition.
 export interface EvolutionDetail {
   trigger: { name: string };
+  version_group: { name: string; url: string };
+  is_default: boolean;
   min_level: number | null;
   item: { name: string } | null;
   held_item: { name: string } | null;
   time_of_day: string;
   min_happiness: number | null;
   min_beauty: number | null;
+  gender: number | null;
+  known_move: { name: string } | null;
+  known_move_type: { name: string } | null;
+  location: { name: string } | null;
+  min_affection: number | null;
+  needs_overworld_rain: boolean | null;
+  party_species: { name: string } | null;
+  party_type: { name: string } | null;
+  relative_physical_stats: number | null;
+  trade_species: { name: string } | null;
+  turn_upside_down: boolean | null;
+  near_special_rock: boolean | null;
 }
 
 export interface ChainLink {
