@@ -41,12 +41,13 @@ import { GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
 import { CACHE_DIR } from "./lib/cache.mjs";
 
 // The bound for validating a species' national id while seeding a dex.
-// NOT the same as gen-config's NATIONAL_MAX (that constant is pinned to
-// 386 -- the species range with fully-seeded sprites/stats -- see the
-// comment on NATIONAL_MAX in gen-config.mjs). The three new Gen IV
-// per-game dexes seeded below legitimately include national ids up to
-// 493 (e.g. Manaphy #490 closes out original-sinnoh), so this script
-// bounds against the widest known species cap instead.
+// NOT the same as gen-config's NATIONAL_MAX (that constant is 493
+// -- the project's national-id ceiling, not "the range this
+// dataset covers" -- see the comment on NATIONAL_MAX in
+// gen-config.mjs). The three new Gen IV per-game dexes seeded
+// below legitimately include national ids up to 493 (e.g. Manaphy
+// #490 closes out original-sinnoh), so this script bounds against
+// the widest known species cap instead.
 const MAX_SEEDABLE_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 
 const BASE = "https://pokeapi.co/api/v2";

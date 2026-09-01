@@ -69,6 +69,8 @@ cite which of the sources above were cross-checked against it.
 | **Current types, all 386 base forms (I–III scope)** | PokeAPI `/pokemon/{id}` (cached) vs. pokemondb.net/pokedex/all base-form type cells | `npm run verify:stats` cross-checks PokeAPI's cached current types against pokemondb's parsed types for every base form (alternate formes like Deoxys resolved to their base row via `pickBaseForm()`): 386/386 agree, 0 disagreements. Reads PokeAPI data from the pre-populated `pokeapi-cache` rather than `src/data/dex/*.json` to stay decoupled from that dataset's in-flight per-game rework |
 | **Gen-3 abilities (non-hidden)** | Curated: `src/data/gen/gen3.json` `abilities[]`, seeded from the same pinned Showdown SHA, then **filtered by ability debut generation** (PokeAPI `/ability/{name}` → `generation.name`; any ability slot that debuted after Gen III is dropped) | `npm run verify:abilities` cross-checks all 386 entries against PokeAPI `/pokemon/{id}` (current abilities, or `past_abilities` when a documented change applies at gen ≥ 3); a hard check independently re-asserts, from the same cached `/ability/{name}` lookups, that no seeded ability debuted after Gen III; named cases Clefairy (#35) and Clefable (#36) exactly `["cute-charm"]`, Gengar (#94) exactly `["levitate"]`, Blaziken (#257) exactly `["blaze"]`, Pelipper (#279) exactly `["keen-eye"]`; 99 species where PokeAPI's `past_abilities` has a documented gap (see below) are reported as WARN, not FAIL |
 | **Per-game capability flags (`GameCapabilities`, e.g. `gameHasAbilities`) and the `Game.pokedexes[]` shape** | Structural, no external source — these are internal invariants of the `GAMES` registry (`src/lib/games.ts`), not seeded data | `npm run verify:capabilities` (gate 10 of 10 in `verify:all`, added in M8b): offline-only, brace-parses `GAMES` out of `games.ts` and cross-checks each game's capability flags against its actual data files (e.g. a game flagged `gameHasAbilities` must have non-empty abilities in its gen data); mutation-tested to confirm the gate actually fails when a flag/data pair is broken |
+| **Evolution methods per game (Gens I–IV)** | PokeAPI `/evolution-chain/{id}` `evolution_details[]`, selected per stage via `filterChainForGen`'s `pickDetail`: exact version-group match → nearest gen ≤ the target → `is_default` → first entry. 18 modelled method kinds (location, gender, held item + time of day, known move / move type, party species, relative stats (Tyrogue), shed (Shedinja), trade / trade species / trade item, use item (+ gender), level, level + gender, happiness (+ day/night), beauty, …) — the 19th union member, `unknown`, is the un-modelled fallback the unknown-kind gate forbids. Sinnoh-only location evolutions (Glaceon/Route 217, Leafeon/Eterna Forest, Magnezone-Probopass/Mt. Coronet) are pruned when the active game's region isn't Sinnoh, via the hand-kept `LOCATION_REGION` table in `src/lib/evolution.ts` | `npm run verify:evolution` (gate 7 of 10 in `verify:all`, 36 checks = 31 + 5 structural): an unknown-kind sweep over species 1–`NATIONAL_MAX` for every gen (0 offenders; Manaphy #490's genuinely empty `evolution_details` is carved out as a documented, non-silent exception — see below), 15 named cases (Onix trade+item, Pikachu/pichu re-rooting, Golbat→Crobat happiness, Eevee's branches incl. gen-locked Espeon/Umbreon, Marill/Azurill re-rooting, Feebas beauty, Tyrogue's atk/def split, Shedinja, Gallade/Froslass use-item+gender, Magnezone location + VG-first selection, Weavile held-item+time, Chansey held-item+time-of-day, Wormadam/Mothim gender, Mamoswine known-move, Mantine party-species, plus the HGSS location-pruning regressions), and a five-check structural gate (`evolution.ts`'s `GEN_MAX_SPECIES_LOCAL`, `evolution.ts`'s `LocalGeneration` union, `games.ts`'s `GENERATIONS`, `gen-mechanics.ts`'s `GEN_MAX_SPECIES`, plus `version-groups.ts`'s `VERSION_GROUP_GEN` matching `scripts/seed-moves.mjs`'s `VG_GEN` table key-for-key). Bulbapedia citations confirmed for the three location/held-item facts: "The Ice Rock is not present in HeartGold and SoulSilver, so Eevee cannot evolve into Glaceon in these games" (Glaceon page — Route 217 only; same reasoning covers Leafeon/Eterna Forest and Magnezone/Probopass/Mt. Coronet); Happiny evolves into Chansey by leveling up while holding an Oval Stone during the day; Tyrogue evolves at level 20 into Hitmonlee/Hitmonchan/Hitmontop by comparing Attack and Defense. |
+| **National Pokédex fallback** | `src/data/dex/national.json`, seeded from PokeAPI `/pokedex/national` (id 1), sliced to entries with `entry_number <= NATIONAL_MAX`; `entry_number == species id` asserted for every row (unlike the six regional dexes, where entry number is a per-game position distinct from the national id) | `npm run verify:dex` (73 → 84 checks in M9d): national entry count, contiguity (`id == index+1`), named boundaries (#1 bulbasaur, #151 mew, #493 arceus), and a regional↔national cross-check asserting every regional dex's id/name/types agree with the national row for that same national id. Purpose: the detail-page fallback for species that exist in a game's generation but aren't part of any of that game's own regional dexes (Heatran, Regigigas, Cresselia, Phione, Darkrai, Shaymin, Arceus — see HANDOFF.md). PokeAPI pokedex ids (verified live 2026-09-01): kanto 2, original-johto 3, hoenn 4, original-sinnoh 5, extended-sinnoh 6, updated-johto 7, original-unova 8, updated-unova 9. |
 
 ## Why curated corrections exist
 
@@ -267,6 +269,16 @@ favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
   "exists in the shared tables" from "actually obtainable in this game".
   Adjudicated against Bulbapedia "List of TMs and HMs (Generation III)"
   and excluded via a curated `EXCLUDES` entry in `scripts/seed-tms.mjs`.
+- PokeAPI `/evolution-chain/{id}`'s `evolution_details` for Manaphy (490)
+  is a genuinely empty array — there is no in-game evolution mechanism
+  between Phione and Manaphy (Manaphy's egg plus an egg move produces
+  Phione; that isn't an evolution). It's a documented carve-out in
+  `verify-evolution.mjs`'s unknown-kind gate (`UNKNOWN_KIND_EXCEPTIONS`),
+  not a silent skip. Separately, `evolution_details[]` holds **one entry
+  per version group**, not one entry per species transition — `[0]` is
+  never "the" evolution method; `filterChainForGen`'s `pickDetail` must
+  select per the active game's version group (exact match → nearest gen
+  → `is_default` → first).
 - PokeAPI `past_damage_relations` proved accurate for the per-generation
   type-effectiveness charts: the reconstructed Gen 1/2/3 charts matched
   Bulbapedia's "Type chart" pages on every hard-assertion spot check
@@ -294,6 +306,13 @@ favor of our *existing* data are whitelisted as `ADJUDICATED_SKIP` in
   `seed-tms.mjs`'s `EXCLUDES`.
 - Re-run `npm run verify:type-chart` after `npm run seed:type-chart`
   (re-seeding `src/data/type-chart/*.json`).
+- All seeders and verifiers share one on-disk HTTP cache
+  (`scripts/lib/cache.mjs`), overridable via the `POKEAPI_CACHE_DIR` env
+  var; there is no longer a per-script hardcoded cache path.
+- `npm run verify:all` is `scripts/verify-all.mjs` — a single ordered
+  runner over every `verify:*` gate (replacing the old duplicated `&&`
+  chains in `package.json`), with `--offline` forwarded to every gate and
+  a PASS/FAIL/SKIP summary table.
 
 ## Sprite transparency (Gens I–IV)
 

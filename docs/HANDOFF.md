@@ -1,11 +1,12 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-08-30. Branch `main` (not `master` — the doc said so for a
-while), working tree clean, `npm run verify:all` green (10 gates, 2958
+Status as of 2026-09-01. Branch `main` (not `master` — the doc said so for a
+while), working tree clean, `npm run verify:all` green (10 gates, 2993
 checks). **Deployed and live:** <https://definitive-dex.vercel.app> — pushed
-and verified in production on 2026-08-30. **Phase 2 (Gens IV–IX, all games) is
-in progress** — M8 (foundation) and M9a–M9c (Gen IV) shipped; Generation IV is
-playable in the app.
+and verified in production on 2026-08-30 (M9d not yet pushed — see below).
+**Phase 2 (Gens IV–IX, all games) is in progress** — M8 (foundation), M9a–M9c
+(Gen IV foundation) and **M9d (Gen IV completeness — `5aa585f`, `14e276b`,
+`2a94d78`) shipped**. **Generation IV is complete.**
 
 ## What this project is
 
@@ -43,6 +44,7 @@ pt-BR), TanStack Query v5. Scope: Generations I–IV, 15 games.
 src/data/        seeded, committed JSON — no runtime API calls for core data
   dex/           kanto | original-johto | hoenn | original-sinnoh |
                  extended-sinnoh | updated-johto  (per-GAME dex, entry numbers)
+                 national.json  (M9d) — National Dex fallback, 1..NATIONAL_MAX
   gen/           gen1..gen4  (base stats + abilities; gen1 has the single `spc`)
   moves/         gen1..gen4  (power/accuracy/pp/type/damageClass)
   sprites/       one file per game sprite set + default.json (default 1-493)
@@ -54,6 +56,9 @@ src/lib/         pure resolvers over that data (the "as of gen N" layer)
   gen-data.ts    statsForGen / abilitiesForGen  (abilities null before gen 3)
   gen-mechanics.ts GEN_MAX_SPECIES, existsInGen, damageClassForGen
   moves.ts       moveForGen / movesForGen  evolution.ts  filterChainForGen
+  version-groups.ts  VERSION_GROUP_GEN (PokeAPI version-group name -> gen);
+                     sibling table to scripts/seed-moves.mjs's VG_GEN, kept
+                     in sync by hand and structurally gated
   sprites.ts     spriteForGame     dex.ts / games.ts  registries
   tms.ts         tmsForGame / machineForMove
   type-chart.ts  typesForGen / effectiveness
@@ -62,8 +67,13 @@ src/lib/         pure resolvers over that data (the "as of gen N" layer)
   use-game-context.ts  useGameContext hook (game/gen from the route + query),
                        extracted from GameSelector so GenNav can share it
 scripts/         seed-*.mjs (regenerate data) + verify-*.mjs (QA gates)
+  verify-all.mjs single ordered runner over every verify:* gate (replaces
+                 the old duplicated && chains in package.json); forwards
+                 --offline, prints a PASS/FAIL/SKIP summary
   lib/gen-config.mjs  single per-gen table (species/move caps, Showdown SHA
                        + chain) adopted by seeders and verifiers
+  lib/cache.mjs  single on-disk HTTP cache (POKEAPI_CACHE_DIR) shared by
+                 every seeder and verifier
 src/app/[locale]/gen/[genId]/moves/        move catalog page (search, type +
                                             damage-class filters, 50/page)
 src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
@@ -105,6 +115,19 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
 - Gen IV TMs: 92 per game, **identical across DP/Platinum/HGSS**. HMs: 8 each,
   differing in exactly one slot — **HM05 is Defog in DP/Platinum, Whirlpool in
   HGSS**.
+- **Evolution method selection is per version group, not `evolution_details[0]`.**
+  `filterChainForGen` picks the entry for the active game via exact
+  version-group match → nearest gen ≤ target → `is_default` → first (18
+  modelled method kinds; see DATA-SOURCES.md).
+- **Sinnoh-only location evolutions are pruned in HGSS.** HeartGold/SoulSilver
+  has no Mt. Coronet, Eterna Forest, or Route 217, so Glaceon/Leafeon (and any
+  other Sinnoh-location evolution) don't appear when the active game's region
+  isn't Sinnoh — hand-kept in `LOCATION_REGION` (`src/lib/evolution.ts`).
+- **Valid national ids never 404.** A species that exists in the game's
+  generation but isn't part of that game's own regional dex (Heatran,
+  Regigigas, Cresselia, Phione, Darkrai, Shaymin, Arceus in the Sinnoh games)
+  still renders full detail-page data via the National Dex fallback, plus a
+  "not in this game's Pokédex" banner.
 
 ### Known source traps (all documented in `docs/DATA-SOURCES.md`)
 - PokeAPI `past_types` is **broken** — do not use it.
@@ -144,6 +167,27 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   unrunnable from M8a until M9b (stale `johto.json` reference) and broke
   again on the NATIONAL_MAX bump. If you change a shared constant, run the
   seeders, not just `verify:all`.
+- **`evolution_details` is per version group, not per species transition.**
+  `evolution_details[0]` is never "the" evolution method — it must be
+  selected for the active game's version group (see `filterChainForGen`).
+- **Manaphy (490)'s `evolution_details` is genuinely empty** — PokeAPI groups
+  it into Phione's evolution chain but there's no real evolution mechanism
+  between them. It's a documented, named exception in
+  `verify-evolution.mjs`'s unknown-kind gate, not a silent skip.
+- **`allowImportingTsExtensions` in `tsconfig.json` is load-bearing — do not
+  remove it.** `evolution.ts` is loaded raw by Node (via
+  `--experimental-strip-types`, for `scripts/verify-evolution.mjs`) and
+  imports `./version-groups.ts` with the literal `.ts` extension, because
+  Node's ESM resolver needs an exact existing extension for a relative
+  specifier. Safe here because the project already runs with `noEmit: true`.
+- **`verify-evolution`'s structural gate now polices four hand-kept
+  literals** — `evolution.ts`'s `GEN_MAX_SPECIES_LOCAL` and `LocalGeneration`
+  union, `games.ts`'s `GENERATIONS`, `gen-mechanics.ts`'s `GEN_MAX_SPECIES` —
+  **plus the VG table parity**: `version-groups.ts`'s `VERSION_GROUP_GEN`
+  against `scripts/seed-moves.mjs`'s `VG_GEN`. All read as plain text and
+  regex-parsed, since none of these files can import the single source of
+  truth (`gen-config.mjs`) without breaking their own no-imports/no-"@/"
+  constraints.
 
 ## Remaining work
 
@@ -290,48 +334,95 @@ places:
 
 ## What is missing
 
-### M9d — the rest of Generation IV (next action)
+### Session record — 2026-09-01 (M9d, Generation IV completeness)
 
-Gen IV evolution **method kinds**: location, gender, physical-stats,
-party-species, weather, trade-with-item, and the rest. Today an unmodelled
-method degrades gracefully to “Special condition” — verified in-browser on
-Magneton → Magnezone — so this is a completeness gap, not a bug. Also needs
-the `items.*` i18n for the Gen IV evolution items (Dawn/Dusk/Shiny Stone,
-Razor Claw/Fang, Electirizer, Magmarizer, Protector, Dubious Disc, Reaper
-Cloth…), a docs row, and its own production spot-check after pushing (M9c's
-spot-check is already done — see the session record).
+**Three commits, committed locally, not yet pushed** — `5aa585f` (M9d-0,
+hardening: gate per-gen constants, shared cache dir, `verify-all.mjs`
+runner), `14e276b` (M9d-1, version-group-aware evolution method kinds),
+`2a94d78` (M9d-2, National Pokédex fallback). `npm run verify:all` green,
+**10 gates, 2993 checks** (up from 2958 at the end of M9a–M9c). **Generation
+IV is now complete.**
+
+What landed:
+- 19 evolution method kinds modelled (location, gender, held item + time of
+  day, known move/move type, party species, relative stats, shed, trade
+  variants, use item + gender, level variants, happiness variants, beauty),
+  selected per the active game's version group rather than
+  `evolution_details[0]`.
+- Sinnoh-only location evolutions correctly pruned in HGSS.
+- A National Pokédex fallback (`src/data/dex/national.json`) so the seven
+  Sinnoh-Pokédex-excluded species (Heatran, Regigigas, Cresselia, Phione,
+  Darkrai, Shaymin, Arceus) render full data plus a "not in this game's
+  Pokédex" banner instead of 404ing — resolves open decision #1 below.
+- Hardening: a structural gate policing four hand-kept literals plus the
+  version-group table parity (see Known traps above), a single shared
+  `POKEAPI_CACHE_DIR` cache, and `scripts/verify-all.mjs` replacing the
+  duplicated `&&` chains in `package.json`.
+
+What the reviewer caught along the way: an HGSS location-evolution leak
+(Sinnoh-only sites like Mt. Coronet rendering as available in HGSS before
+`LOCATION_REGION` pruning was added); a phantom-`0` in the structural gate's
+list parsers (`Number("")` is `0`, so a prettier-style trailing comma or
+leading `|` produced a false-alarm FAIL; the parsers now use
+`matchAll(/\d+/g)`); and dead hardcoded cache paths surviving in three
+more seeders (`seed-sprites`, `seed-tms`, `seed-type-chart`) beyond the
+ones fixed in M9d-0's first pass.
 
 ### Open decisions (not the agent's to make)
 
-1. **Seven species have data but no route to a detail page** — Heatran (485),
-   Regigigas (486), Cresselia (488), Phione (489), Darkrai (491), Shaymin
-   (492), Arceus (493). `/pokemon/493` 404s. Not a data bug: Bulbapedia states
-   that exactly these seven are excluded from the Sinnoh Pokédex even in
-   Platinum. They carry a National Dex number only, and this app models
-   per-game regional dexes. **Gens I–III had no such case** — their three
-   dexes cover all 386 species between them — so this is the first time the
-   app holds data it cannot display. Options: a National-dex fallback route, a
-   “not in this game's Pokédex” page, or accept it.
-2. **Stale hardcoded cache paths** in `seed-gen-data.mjs`, `seed-dex.mjs` and
-   `lib/pokemondb.mjs` — all three write HTTP caches into a dead session's
-   temp directory, so caching never hits on another machine. Cosmetic, but
-   spreading.
+1. ~~Seven species have data but no route to a detail page~~ — **resolved
+   by M9d-2's National Pokédex fallback.** Heatran (485), Regigigas (486),
+   Cresselia (488), Phione (489), Darkrai (491), Shaymin (492), Arceus (493)
+   now render via the National Dex entry plus a banner instead of 404ing.
+2. ~~Stale hardcoded cache paths~~ — **resolved in M9d-0** via
+   `scripts/lib/cache.mjs` and the shared `POKEAPI_CACHE_DIR`.
 3. **The global git identity is still the work email.** This repo has a local
    override, so it is fine — but any *other* personal project on this machine
    will hit the same silent Vercel block. An `includeIf` block in
    `~/.gitconfig` scoped to `C:/Users/muril/Documents/OpenCode/` would fix it
-   once for all of them. Not done.
+   once for all of them. Not done. Still open.
 
-### M10–M16
+### Corrections to the M9–M9d plan sketches (read before trusting M10–M16)
 
-Unchanged from the Phase 2 plan above. Two carry-overs from M9 those sketches
-do not yet mention:
+- Fairy retypings (Clefairy, Sylveon-line species, Mawile, …) are **already**
+  curated in `src/data/history/type-changes.json` from Phase 1 — M11 needs
+  an *assertion* that the Gen VI Fairy chart lines up with that existing
+  data, not new type-change data.
+- **Hidden-power's null-power override spans gens 2–5**, not "2–4, drop at
+  gen 6" — extend the override at M10 (gens 2–5 all need it once Gen V is
+  in scope); there's nothing to drop at M11, since gen 6 was never in the
+  override's range to begin with.
+- **Curse→ghost falls out of `past_values` automatically at gen 5** — no
+  manual flip needed; the existing `past_values`-driven resolver already
+  produces the right value once Gen V's data is seeded. Confirm this when
+  M10 lands rather than hand-writing the transition.
 
-- **M10 (Gen V) must flip Curse from `"unknown"` to `ghost`**, and drop
-  `hidden-power`'s null-power override at gen 6 (its tooltip reads “Varies in
-  Generations II-V”). M10 is also where `isHidden` finally goes live, so the
-  hard “every isHidden is false” assertion added in `2ebb1d9` has to become
-  generation-aware rather than absolute.
+### M10 (Gen V) — next action
+
+Black/White, Black 2/White 2. Before the Gen V data work itself, land the
+hardening prerequisites the M9d review flagged (items A4/A7/A8/A10 from the
+hardening plan):
+- `tms.ts`'s `FILES_BY_VERSION_GROUP` typed by a `VersionGroupName` union
+  instead of loose strings.
+- `verify-capabilities` switched from baseline assertions to allowlists, so
+  a newly-added capability doesn't silently pass by matching "today's
+  baseline".
+- `seed-moves`'s cap assertion parametrised per gen via a `GEN_MOVE_RANGE`
+  table instead of a hardcoded number.
+- `--dry-run` added to every seeder, plus a `verify-seeders` gate — closing
+  the "seeders are not covered by any gate" trap noted above.
+
+Then the Gen V data items already listed in the Phase 2 plan: hidden
+abilities go live (`isHidden` badge, Dream World waves adjudicated in a new
+`history/ability-overrides.json`); **Curse→ghost falls out of `past_values`
+automatically** (see correction above — verify, don't hand-flip); extend
+`hidden-power`'s null-power override to cover gens 2–5 per the correction
+above; `seed-gen-data` restructured into a per-gen loop; dexes
+original-unova 156 / updated-unova 301; TMs 95/6; sprites key black-white
+(B2W2 maps to it).
+
+### M10–M16 (unchanged beyond the corrections above)
+
 - **Every future widening should start by hardening dispatch**, the way
   `a95b7bc` did, so that the compile errors are the checklist. Six widenings
   remain.
@@ -371,6 +462,11 @@ Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
 `verify:type-chart` `verify:capabilities`.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
 `seed:moves` `seed:sprites` `seed:tms` `seed:type-chart`.
+
+`verify:all` is `scripts/verify-all.mjs` — a single ordered runner over
+every gate above (replacing the old duplicated `&&` chains in
+`package.json`), printing a PASS/FAIL/SKIP summary. `verify:offline`
+forwards `--offline` to every gate in that same runner.
 
 ### Deployment
 
