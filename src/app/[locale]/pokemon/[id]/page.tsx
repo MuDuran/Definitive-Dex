@@ -7,7 +7,7 @@ import { StatBlock } from "@/components/detail/StatBlock";
 import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
-import { dexEntry, findSpeciesName, ALL_POKEDEX_IDS } from "@/lib/dex";
+import { nationalEntry, dexNumberForGame } from "@/lib/dex";
 import { getGame, getDefaultGame, gameHasAbilities } from "@/lib/games";
 import { existsInGen, GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
@@ -33,24 +33,6 @@ function capitalize(name: string): string {
 // widens this automatically once its entry is added there.
 const MAX_SEEDED_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 
-// A species' seeded name/types from whichever pokédex happens to contain
-// it. Every national id 1-493 originates in exactly one of the seeded
-// pokédexes, so this always finds a record for a valid id -- even for a
-// species that isn't part of the currently active game's own dex (e.g.
-// Onix isn't in the Hoenn dex, but it's still findable via the
-// Kanto/Johto dex, and its types don't depend on which dex we found it
-// in). `findSpeciesName` covers the name half of this same lookup;
-// `types` additionally needs the seeded entry itself.
-function findAnySeededEntry(nationalId: number): { name: string; types: string[] } | null {
-  const name = findSpeciesName(nationalId);
-  if (!name) return null;
-  for (const pokedex of ALL_POKEDEX_IDS) {
-    const entry = dexEntry(pokedex, nationalId);
-    if (entry) return { name, types: entry.types };
-  }
-  return null;
-}
-
 function resolveGame(search: Record<string, string | string[] | undefined>) {
   const raw = search.game;
   const gameParam = Array.isArray(raw) ? raw[0] : raw;
@@ -64,7 +46,7 @@ async function loadPageData(props: PageProps<"/[locale]/pokemon/[id]">) {
     notFound();
   }
 
-  const entry = findAnySeededEntry(parsedId);
+  const entry = nationalEntry(parsedId);
   if (!entry) {
     notFound();
   }
@@ -110,10 +92,15 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
     );
   }
 
-  // Only set when the species is actually part of the active game's own
-  // pokédex (a returning species like Onix is missing from Hoenn's, even
-  // though it exists in Gen 3 -- existsInGen above already confirmed that).
-  const gameDexNumber = dexEntry(game.pokedexes[0], nationalId)?.entryNumber;
+  // Only set when the species is actually part of one of the active
+  // game's own pokédexes (a returning species like Onix is missing from
+  // Hoenn's, even though it exists in Gen 3 -- existsInGen above already
+  // confirmed that). Undefined here means the species exists in this
+  // generation but isn't part of any of this game's regional dexes (the
+  // seven Sinnoh-excluded species, e.g. Arceus in Platinum) -- rendered
+  // with the National number and a banner below instead of a game number.
+  const gameDex = dexNumberForGame(game, nationalId);
+  const gameDexNumber = gameDex?.entryNumber;
   const types = pokemonTypesForGen(nationalId, game.gen, entry.types);
   const sprite = spriteForGame(nationalId, game);
 
@@ -157,6 +144,15 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
 
         <HeaderDetails nationalId={nationalId} />
       </div>
+
+      {gameDexNumber === undefined && (
+        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+          {t("notInGameDex", {
+            name: capitalize(entry.name),
+            game: tGames(game.id)
+          })}
+        </div>
+      )}
 
       {(() => {
         const stats =

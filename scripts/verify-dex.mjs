@@ -34,7 +34,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "src", "data", "dex");
@@ -58,6 +58,7 @@ const hoenn = loadDex("hoenn.json");
 const originalSinnoh = loadDex("original-sinnoh.json");
 const extendedSinnoh = loadDex("extended-sinnoh.json");
 const updatedJohto = loadDex("updated-johto.json");
+const national = loadDex("national.json");
 
 let failures = 0;
 const report = [];
@@ -195,6 +196,50 @@ check("onix absent from hoenn dex", onixHoenn === undefined, `got entry ${JSON.s
 const pikachuHoenn = hoenn.find((e) => e.id === 25);
 check("hoenn dex contains returning species pikachu (#25)", pikachuHoenn !== undefined);
 check("hoenn dex excludes onix (a non-returning gen 1/2 species)", onixHoenn === undefined);
+
+// ---------------------------------------------------------------------
+// 1b. National dex (M9d, fallback for species outside every regional
+// dex -- Heatran, Regigigas, Cresselia, Phione, Darkrai, Shaymin, Arceus).
+// Unlike the six regional dexes, entryNumber here equals the species'
+// national id for every entry (asserted by the seeder too).
+// ---------------------------------------------------------------------
+
+check(`national entry count == NATIONAL_MAX (${NATIONAL_MAX})`, national.length === NATIONAL_MAX, `got ${national.length}`);
+
+let nationalContiguous = true;
+for (let i = 0; i < national.length; i++) {
+  if (national[i].id !== i + 1) nationalContiguous = false;
+}
+check("national entry[i].id == i+1 for every entry", nationalContiguous);
+
+check("national #1 == bulbasaur", national.find((e) => e.id === 1)?.name === "bulbasaur");
+check("national #151 == mew", national.find((e) => e.id === 151)?.name === "mew");
+check("national #493 == arceus", national.find((e) => e.id === 493)?.name === "arceus");
+
+// Cross-file consistency: every entry in every regional dex must agree
+// with national's row for that same national id on id/name/types.
+const nationalById = new Map(national.map((e) => [e.id, e]));
+for (const { key, data } of DEXES) {
+  let consistent = true;
+  const mismatches = [];
+  for (const entry of data) {
+    const natEntry = nationalById.get(entry.id);
+    if (
+      !natEntry ||
+      natEntry.id !== entry.id ||
+      natEntry.name !== entry.name ||
+      JSON.stringify(natEntry.types) !== JSON.stringify(entry.types)
+    ) {
+      consistent = false;
+      mismatches.push(entry.id);
+    }
+  }
+  check(
+    `${key} entries match national dex on id/name/types`,
+    consistent,
+    mismatches.length ? `mismatched ids: ${JSON.stringify(mismatches)}` : ""
+  );
+}
 
 // ---------------------------------------------------------------------
 // 2. Second-source cross-check: pokemondb.net's per-game Pokédex pages

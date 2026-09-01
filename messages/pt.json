@@ -112,6 +112,7 @@
     "weight": "Peso",
     "nationalNumber": "Nº Nacional",
     "notInGame": "{name} não existe em {game}.",
+    "notInGameDex": "{name} não está na Pokédex de {game}. Exibindo dados da Pokédex Nacional.",
     "backToDex": "Voltar para a Pokédex",
     "loadError": "Não foi possível carregar os dados deste Pokémon.",
     "power": "Poder",

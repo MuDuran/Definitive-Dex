@@ -5,6 +5,8 @@ import hoenn from "@/data/dex/hoenn.json";
 import originalSinnoh from "@/data/dex/original-sinnoh.json";
 import extendedSinnoh from "@/data/dex/extended-sinnoh.json";
 import updatedJohto from "@/data/dex/updated-johto.json";
+import national from "@/data/dex/national.json";
+import type { Game } from "./games";
 
 // A regional Pokédex, keyed by its PokeAPI pokedex name. This is NOT
 // "species whose region of origin is X" — it's the real per-game entry
@@ -60,13 +62,38 @@ export function dexEntry(pokedex: PokedexId, nationalId: number): DexEntry | und
   return DEX_DATA[pokedex].find((e) => e.id === nationalId);
 }
 
-// A species' name looked up by national id across every seeded pokédex.
-// Needed by the detail page for species that exist in the active game's
-// generation but aren't part of that game's own dex (dexEntry() misses).
-export function findSpeciesName(nationalId: number): string | undefined {
-  for (const pokedex of ALL_POKEDEX_IDS) {
-    const entry = DEX_DATA[pokedex].find((e) => e.id === nationalId);
-    if (entry) return entry.name;
+// The National Pokédex (src/data/dex/national.json, seeded by
+// scripts/seed-dex.mjs's national block). Every national id 1..NATIONAL_MAX
+// has exactly one row here, keyed by `id` (== `entryNumber` for this
+// dataset specifically -- see the seeder comment). This is NOT a
+// PokedexId: "a game's dex" is one of the six regional lists above; the
+// national dex isn't tied to any single game and exists purely as the
+// fallback dataset for species outside every regional dex (Heatran,
+// Regigigas, Cresselia, Phione, Darkrai, Shaymin, Arceus).
+export const NATIONAL: DexEntry[] = national;
+
+// A species' National Pokédex entry (name/types), regardless of whether
+// it's part of any game's own regional dex. Used by the detail page as
+// the fallback lookup for the seven species that Bulbapedia documents as
+// excluded from every Sinnoh dex variant, and by dexNumberForGame's
+// callers as the source of a species' name/types when no regional entry
+// applies.
+export function nationalEntry(nationalId: number): DexEntry | undefined {
+  return NATIONAL.find((e) => e.id === nationalId);
+}
+
+// The first pokédex in `game.pokedexes` (in declared order) that contains
+// this species, and the entry number the species holds there -- i.e. the
+// game-specific dex number shown on the detail page. Returns undefined
+// when the species exists in the game's generation but isn't part of any
+// of that game's own regional dexes (the fallback-to-National-dex case).
+export function dexNumberForGame(
+  game: Game,
+  nationalId: number
+): { pokedex: PokedexId; entryNumber: number } | undefined {
+  for (const pokedex of game.pokedexes) {
+    const entry = dexEntry(pokedex, nationalId);
+    if (entry) return { pokedex, entryNumber: entry.entryNumber };
   }
   return undefined;
 }

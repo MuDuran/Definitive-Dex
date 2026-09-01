@@ -19,14 +19,25 @@
 //
 // Gen IV additions (M9a), cross-checked live against PokeAPI + pokemondb.net
 // (docs/DATA-SOURCES.md third source) + Bulbapedia (per-dex "Pokédex" pages):
-//   original-sinnoh (id 7):  151 entries, #1 turtwig -> #151 manaphy (D/P)
-//   extended-sinnoh (id 8):  210 entries, #1 turtwig -> #210 giratina (Platinum)
-//   updated-johto (id 9):    256 entries, #1 chikorita -> #256 celebi (HG/SS)
+//   original-sinnoh (id 5):  151 entries, #1 turtwig -> #151 manaphy (D/P)
+//   extended-sinnoh (id 6):  210 entries, #1 turtwig -> #210 giratina (Platinum)
+//   updated-johto (id 7):    256 entries, #1 chikorita -> #256 celebi (HG/SS)
+// (Doc nit fixed M9d: these three were previously mislabeled 7/8/9 --
+// PokeAPI ids 8/9 are actually original-unova/updated-unova. Re-verified
+// live against `GET /api/v2/pokedex/{5,6,7,8,9}` before writing this.)
+//
+// National dex (M9d, national-dex fallback): PokeAPI `/pokedex/national`
+// (id 1) has 1025 entries as of this writing; only entries with
+// entry_number <= NATIONAL_MAX (gen-config.mjs) are kept, since this
+// project's data only covers species up to that ceiling. The national
+// dex's entry_number equals the species' national id for every entry
+// (asserted below) -- unlike the six regional dexes, where entryNumber is
+// a per-game position distinct from the species' national id.
 
 import { mkdirSync, writeFileSync, readFileSync, existsSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
 import { CACHE_DIR } from "./lib/cache.mjs";
 
 // The bound for validating a species' national id while seeding a dex.
@@ -156,6 +167,66 @@ for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES
 
   writeFileSync(join(OUT, outFile), JSON.stringify(out));
   console.log(`${pokedexName}: ${out.length} entries -> src/data/dex/${outFile}`);
+}
+
+// ---------------------------------------------------------------------
+// National dex (M9d): the fallback dataset used to render a detail page
+// for species that have data but aren't part of ANY of the six regional
+// dexes above (Heatran, Regigigas, Cresselia, Phione, Darkrai, Shaymin,
+// Arceus -- Bulbapedia: excluded from the Sinnoh dex even in Platinum).
+// Unlike the six regional dexes, entryNumber here is not a per-game
+// position -- PokeAPI's national dex entry_number equals the species'
+// national id for every entry, asserted below rather than assumed.
+{
+  const res = await fetch(`${BASE}/pokedex/national`);
+  if (!res.ok) {
+    throw new Error(`pokedex/national -> HTTP ${res.status}`);
+  }
+  const dex = await res.json();
+  const kept = dex.pokemon_entries.filter((e) => e.entry_number <= NATIONAL_MAX);
+
+  if (kept.length !== NATIONAL_MAX) {
+    throw new Error(`national: expected ${NATIONAL_MAX} entries <= NATIONAL_MAX, got ${kept.length}`);
+  }
+
+  const parsed = kept.map((e) => {
+    const id = speciesIdFromUrl(e.pokemon_species.url);
+    if (id !== e.entry_number) {
+      throw new Error(
+        `national: entry_number ${e.entry_number} != species id ${id} for "${e.pokemon_species.name}"`
+      );
+    }
+    return { entryNumber: e.entry_number, id, name: e.pokemon_species.name };
+  });
+
+  const out = [];
+  for (let i = 0; i < parsed.length; i += POOL_SIZE) {
+    const chunk = parsed.slice(i, i + POOL_SIZE);
+    const results = await Promise.all(
+      chunk.map(async (entry) => {
+        const p = await fetchPokemon(entry.id);
+        return {
+          entryNumber: entry.entryNumber,
+          id: entry.id,
+          name: entry.name,
+          types: p.types.map((t) => t.type.name)
+        };
+      })
+    );
+    out.push(...results);
+    process.stdout.write(`  national: ${Math.min(i + POOL_SIZE, parsed.length)}/${parsed.length}\r`);
+  }
+
+  out.sort((a, b) => a.id - b.id);
+
+  for (let i = 0; i < out.length; i++) {
+    if (out[i].id !== i + 1) {
+      throw new Error(`national: id gap/dupe at index ${i} (got ${out[i].id}, expected ${i + 1})`);
+    }
+  }
+
+  writeFileSync(join(OUT, "national.json"), JSON.stringify(out));
+  console.log(`national: ${out.length} entries -> src/data/dex/national.json`);
 }
 
 console.log("Seed complete.");
