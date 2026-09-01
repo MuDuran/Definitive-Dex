@@ -42,13 +42,12 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GEN_MAX_MOVE_ID } from "./lib/gen-config.mjs";
+import { CACHE_DIR } from "./lib/cache.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "moves");
 const TYPE_CHANGES_PATH = join(__dirname, "..", "src", "data", "history", "type-changes.json");
 const MOVE_OVERRIDES_PATH = join(__dirname, "..", "src", "data", "history", "move-overrides.json");
-const CACHE_DIR =
-  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
 
 const MAX_ID = GEN_MAX_MOVE_ID[4];
 const CONCURRENCY = 8;

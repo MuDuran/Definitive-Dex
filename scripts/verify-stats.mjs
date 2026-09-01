@@ -13,11 +13,12 @@
 //
 // Run with: node scripts/verify-stats.mjs
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
 import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
@@ -29,9 +30,7 @@ const gen2 = JSON.parse(readFileSync(join(dataDir, "gen2.json"), "utf8"));
 const gen3 = JSON.parse(readFileSync(join(dataDir, "gen3.json"), "utf8"));
 const gen4 = JSON.parse(readFileSync(join(dataDir, "gen4.json"), "utf8"));
 
-const CACHE_DIR =
-  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
-mkdirSync(CACHE_DIR, { recursive: true });
+ensureCacheDir(CACHE_DIR);
 
 async function fetchPokemon(id) {
   const file = join(CACHE_DIR, `${id}.json`);

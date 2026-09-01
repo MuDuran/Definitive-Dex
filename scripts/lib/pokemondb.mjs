@@ -14,12 +14,12 @@
 // parsing, fetchPokemondbAll() throws rather than silently returning
 // wrong/partial data.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { CACHE_DIR, ensureCacheDir } from "./cache.mjs";
 
 const SOURCE_URL = "https://pokemondb.net/pokedex/all";
-const CACHE_FILE =
-  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokemondb-all.html";
+const CACHE_FILE = join(CACHE_DIR, "pokemondb-all.html");
 
 // A handful of ids (currently just Deoxys, #386) have no single row that's
 // free of a "Forme"/qualifier suffix -- every row names a specific forme.
@@ -48,7 +48,7 @@ async function fetchRawHtml() {
     throw new Error(`pokemondb.mjs: HTTP ${res.status} fetching ${SOURCE_URL}`);
   }
   const html = await res.text();
-  mkdirSync(dirname(CACHE_FILE), { recursive: true });
+  ensureCacheDir();
   writeFileSync(CACHE_FILE, html, "utf8");
   return html;
 }

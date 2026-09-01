@@ -1,0 +1,73 @@
+// Single ordered runner for every verify:* gate, replacing the duplicated
+// "&&"-chained package.json scripts (which meant editing two near-
+// identical lines any time a gate was added/reordered, and gave no timing
+// or summary output). Same semantics as the old chains: run each gate in
+// order, stop at the first non-zero exit and propagate that exit code,
+// forward --offline to every gate.
+//
+// Run with: node scripts/verify-all.mjs [--offline]
+
+import { spawnSync } from "node:child_process";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
+// Same order as the previous verify:all / verify:offline "&&" chains in
+// package.json.
+const GATES = [
+  "history",
+  "dex",
+  "sprites",
+  "stats",
+  "abilities",
+  "moves",
+  "evolution",
+  "tms",
+  "type-chart",
+  "capabilities"
+];
+
+const results = [];
+let failedGate = null;
+let failedCode = 0;
+
+for (const gate of GATES) {
+  const scriptPath = join(__dirname, `verify-${gate}.mjs`);
+  const args = OFFLINE ? [scriptPath, "--offline"] : [scriptPath];
+
+  const start = Date.now();
+  const result = spawnSync(process.execPath, args, { stdio: "inherit" });
+  const seconds = (Date.now() - start) / 1000;
+
+  const status = result.status ?? 1;
+  results.push({ gate, status, seconds });
+
+  if (status !== 0) {
+    failedGate = gate;
+    failedCode = status;
+    break;
+  }
+}
+
+// --- summary table ---
+
+console.log("\nverify:all summary");
+console.log("-------------------");
+for (const { gate, status, seconds } of results) {
+  const label = status === 0 ? "PASS" : "FAIL";
+  console.log(`${label.padEnd(4)} ${gate.padEnd(12)} ${seconds.toFixed(2)}s`);
+}
+if (failedGate) {
+  const skipped = GATES.slice(results.length);
+  for (const gate of skipped) {
+    console.log(`SKIP ${gate.padEnd(12)} (not run -- ${failedGate} failed first)`);
+  }
+  console.log(`\n${failedGate} gate failed (exit ${failedCode}) -- stopping.`);
+  process.exit(failedCode);
+}
+
+console.log(`\nAll ${GATES.length} gates passed.`);
+process.exit(0);

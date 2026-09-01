@@ -20,8 +20,8 @@
     "verify:tms": "node scripts/verify-tms.mjs",
     "verify:type-chart": "node scripts/verify-type-chart.mjs",
     "verify:capabilities": "node scripts/verify-capabilities.mjs",
-    "verify:all": "node scripts/verify-history.mjs && node scripts/verify-dex.mjs && node scripts/verify-sprites.mjs && node scripts/verify-stats.mjs && node scripts/verify-abilities.mjs && node scripts/verify-moves.mjs && node scripts/verify-evolution.mjs && node scripts/verify-tms.mjs && node scripts/verify-type-chart.mjs && node scripts/verify-capabilities.mjs",
-    "verify:offline": "node scripts/verify-history.mjs --offline && node scripts/verify-dex.mjs --offline && node scripts/verify-sprites.mjs --offline && node scripts/verify-stats.mjs --offline && node scripts/verify-abilities.mjs --offline && node scripts/verify-moves.mjs --offline && node scripts/verify-evolution.mjs --offline && node scripts/verify-tms.mjs --offline && node scripts/verify-type-chart.mjs --offline && node scripts/verify-capabilities.mjs --offline",
+    "verify:all": "node scripts/verify-all.mjs",
+    "verify:offline": "node scripts/verify-all.mjs --offline",
     "seed:sprites": "node scripts/seed-sprites.mjs",
     "verify:dex": "node scripts/verify-dex.mjs",
     "verify:sprites": "node scripts/verify-sprites.mjs"

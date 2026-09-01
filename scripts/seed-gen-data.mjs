@@ -29,6 +29,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { CACHE_DIR } from "./lib/cache.mjs";
 
 // Pinned to a specific commit so re-running this script is reproducible.
 // Obtained via: GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
@@ -39,10 +40,10 @@ const OUT_DIR = join(__dirname, "..", "src", "data", "gen");
 const DEX_DIR = join(__dirname, "..", "src", "data", "dex");
 
 // Cache dir for PokeAPI /ability/{name} lookups, shared with
-// verify-abilities.mjs so both scripts hit the network at most once
-// per ability name across runs.
-const ABILITY_CACHE_DIR =
-  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
+// verify-abilities.mjs and verify-stats.mjs (scripts/lib/cache.mjs) so
+// all three scripts hit the network at most once per ability
+// name/species id across runs.
+const ABILITY_CACHE_DIR = CACHE_DIR;
 
 // Showdown's dex data (and therefore our full-chain-rollback resolution)
 // does NOT strip abilities that were introduced in a later generation

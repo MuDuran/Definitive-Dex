@@ -1,3 +1,4 @@
+import type { Region } from "./games";
 import kanto from "@/data/dex/kanto.json";
 import originalJohto from "@/data/dex/original-johto.json";
 import hoenn from "@/data/dex/hoenn.json";
@@ -38,7 +39,20 @@ export const DEX_DATA: Record<PokedexId, DexEntry[]> = {
   "updated-johto": updatedJohto
 };
 
-const ALL_POKEDEX_IDS = Object.keys(DEX_DATA) as PokedexId[];
+export const ALL_POKEDEX_IDS = Object.keys(DEX_DATA) as PokedexId[];
+
+// The region whose Pokédex each PokedexId belongs to. Not "the region a
+// species originates from" — see the PokedexId comment above; this just
+// maps each dex variant back to its region for message-key lookups (e.g.
+// the gen page's regional-dex heading).
+export const POKEDEX_REGION_KEY: Record<PokedexId, Region> = {
+  kanto: "kanto",
+  "original-johto": "johto",
+  hoenn: "hoenn",
+  "original-sinnoh": "sinnoh",
+  "extended-sinnoh": "sinnoh",
+  "updated-johto": "johto"
+};
 
 // The entry for a national id within a specific pokédex, or undefined if
 // that species isn't part of this game's dex (e.g. Onix in Hoenn).

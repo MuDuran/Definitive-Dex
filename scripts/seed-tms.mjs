@@ -54,11 +54,10 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CACHE_DIR } from "./lib/cache.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "tms");
-const CACHE_DIR =
-  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\f6cad21f-1d2e-4fea-8573-b331b7affc47\\scratchpad\\pokeapi-cache";
 
 const CONCURRENCY = 8;
 

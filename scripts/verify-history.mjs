@@ -20,18 +20,45 @@ const data = JSON.parse(
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 // Version group where each generation's changes took effect.
-const CHANGE_VG = { 2: "gold-silver", 6: "x-y" };
+const CHANGE_VG = {
+  2: "gold-silver",
+  4: "diamond-pearl",
+  5: "black-white",
+  6: "x-y",
+  7: "sun-moon",
+  8: "sword-shield",
+  9: "scarlet-violet"
+};
 
 let failures = 0;
 const report = [];
+
+// Offline-safe coverage check: every curated move's changedInGen must have
+// a CHANGE_VG entry. Hoisted above the OFFLINE branch so a gap here is
+// caught even without network access, rather than silently producing
+// `undefined` (and failing open) only when someone happens to run online.
+const movesMissingVg = [];
+for (const m of data.moves) {
+  if (!CHANGE_VG[m.changedInGen]) {
+    movesMissingVg.push(m);
+    report.push(
+      `FAIL move ${m.name.padEnd(12)} unknown changedInGen=${m.changedInGen} -- no entry in CHANGE_VG, add the version-group mapping before trusting this gate`
+    );
+    failures++;
+  }
+}
+if (movesMissingVg.length === 0) {
+  report.push(`PASS CHANGE_VG covers changedInGen for all ${data.moves.length} curated moves`);
+}
 
 if (OFFLINE) {
   report.push(`SKIPPED (offline): move type-change cross-check against PokeAPI (${data.moves.length} moves)`);
   report.push(`SKIPPED (offline): pokemon type-change cross-check against PokeAPI (${data.pokemon.length} pokemon)`);
 } else {
   for (const m of data.moves) {
-    const p = await (await fetch(`https://pokeapi.co/api/v2/move/${m.name}`)).json();
     const vg = CHANGE_VG[m.changedInGen];
+    if (!vg) continue; // already reported by the hoisted coverage check above
+    const p = await (await fetch(`https://pokeapi.co/api/v2/move/${m.name}`)).json();
     const match = (p.past_values ?? []).find(
       (v) => v.version_group?.name === vg && v.type?.name === m.typeBefore
     );

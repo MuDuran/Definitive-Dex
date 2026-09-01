@@ -7,7 +7,7 @@ import { StatBlock } from "@/components/detail/StatBlock";
 import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
-import { dexEntry, findSpeciesName, type PokedexId } from "@/lib/dex";
+import { dexEntry, findSpeciesName, ALL_POKEDEX_IDS } from "@/lib/dex";
 import { getGame, getDefaultGame, gameHasAbilities } from "@/lib/games";
 import { existsInGen, GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
@@ -27,15 +27,6 @@ function capitalize(name: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-const POKEDEX_IDS: PokedexId[] = [
-  "kanto",
-  "original-johto",
-  "hoenn",
-  "original-sinnoh",
-  "extended-sinnoh",
-  "updated-johto"
-];
-
 // Highest national id seeded across every generation's data, used to
 // bound the id param below. NOT a fixed literal: it tracks
 // GEN_MAX_SPECIES (src/lib/gen-mechanics.ts) so a future generation
@@ -53,7 +44,7 @@ const MAX_SEEDED_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 function findAnySeededEntry(nationalId: number): { name: string; types: string[] } | null {
   const name = findSpeciesName(nationalId);
   if (!name) return null;
-  for (const pokedex of POKEDEX_IDS) {
+  for (const pokedex of ALL_POKEDEX_IDS) {
     const entry = dexEntry(pokedex, nationalId);
     if (entry) return { name, types: entry.types };
   }

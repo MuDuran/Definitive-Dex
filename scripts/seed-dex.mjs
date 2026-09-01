@@ -27,6 +27,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, unlinkSync } from "
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { CACHE_DIR } from "./lib/cache.mjs";
 
 // The bound for validating a species' national id while seeding a dex.
 // NOT the same as gen-config's NATIONAL_MAX (that constant is pinned to
@@ -40,10 +41,7 @@ const MAX_SEEDABLE_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 const BASE = "https://pokeapi.co/api/v2";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "data", "dex");
-const CACHE = join(
-  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad",
-  "pokeapi-cache"
-);
+const CACHE = CACHE_DIR;
 
 const POOL_SIZE = 8;
 

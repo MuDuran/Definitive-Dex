@@ -13,14 +13,13 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NATIONAL_MAX, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { CACHE_DIR } from "./lib/cache.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "data", "sprites");
 const BASE = "https://pokeapi.co/api/v2";
 
 // Raw-response cache shared with the other seed/verify scripts.
-const CACHE_DIR =
-  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
 
 const TOTAL = NATIONAL_MAX;
 const POOL_SIZE = 8;

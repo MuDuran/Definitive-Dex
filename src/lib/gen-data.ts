@@ -75,7 +75,7 @@ const STATS_BY_GEN: Record<Generation, (nationalId: number) => Gen1Stats | Moder
 };
 
 export function statsForGen(nationalId: number, gen: 1): Gen1Stats | null;
-export function statsForGen(nationalId: number, gen: 2 | 3 | 4): ModernStats | null;
+export function statsForGen(nationalId: number, gen: Exclude<Generation, 1>): ModernStats | null;
 export function statsForGen(nationalId: number, gen: Generation): Gen1Stats | ModernStats | null {
   return STATS_BY_GEN[gen](nationalId);
 }

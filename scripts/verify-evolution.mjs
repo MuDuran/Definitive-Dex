@@ -13,14 +13,16 @@
 //   2. Sweep -- every species id 1-386: for each gen, every stage returned
 //      by filterChainForGen must have a speciesId within that gen's cap.
 //
-// Responses are cached to disk (scratchpad/pokeapi-cache) since the sweep
-// touches ~200 unique evolution chains plus up to 386 species lookups.
+// Responses are cached to disk (scripts/lib/cache.mjs's CACHE_DIR, override
+// with POKEAPI_CACHE_DIR) since the sweep touches ~200 unique evolution
+// chains plus up to 386 species lookups.
 
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES, NATIONAL_MAX, TARGET_GENS } from "./lib/gen-config.mjs";
+import { fetchJsonCached } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
@@ -51,29 +53,11 @@ const { filterChainForGen } = await loadEvolutionLib();
 
 // --- caching fetch ---
 
-const CACHE_DIR =
-  "C:\\Users\\muril\\AppData\\Local\\Temp\\claude\\C--Users-muril-Documents-Claude\\6bfa6c81-224d-459b-a26c-8b96e750da95\\scratchpad\\pokeapi-cache";
-mkdirSync(CACHE_DIR, { recursive: true });
-
-async function fetchCached(cacheKey, url) {
-  const cachePath = join(CACHE_DIR, `${cacheKey}.json`);
-  if (existsSync(cachePath)) {
-    return JSON.parse(readFileSync(cachePath, "utf8"));
-  }
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`fetch failed (${res.status}): ${url}`);
-  }
-  const data = await res.json();
-  writeFileSync(cachePath, JSON.stringify(data));
-  return data;
-}
-
 const fetchSpecies = (id) =>
-  fetchCached(`species-${id}`, `https://pokeapi.co/api/v2/pokemon-species/${id}`);
+  fetchJsonCached(`https://pokeapi.co/api/v2/pokemon-species/${id}`, `species-${id}`);
 
 const fetchChain = (id) =>
-  fetchCached(`evo-${id}`, `https://pokeapi.co/api/v2/evolution-chain/${id}`);
+  fetchJsonCached(`https://pokeapi.co/api/v2/evolution-chain/${id}`, `evo-${id}`);
 
 function chainIdFromUrl(url) {
   const match = url.match(/\/evolution-chain\/(\d+)\/?$/);
@@ -302,6 +286,106 @@ async function runSweep() {
 
   return { chainsFetched, sweepFailures, oddities };
 }
+
+// --- structural cap gate (offline-safe) ---
+//
+// src/lib/evolution.ts intentionally hand-copies LocalGeneration and
+// GEN_MAX_SPECIES_LOCAL (see the module comment at its top) instead of
+// importing gen-config.mjs, because it's loaded raw by Node's TS
+// type-stripping and must stay free of "@/" imports / JSON imports. That
+// means nothing type-checks it against the single source of truth
+// (gen-config.mjs's GEN_MAX_SPECIES/TARGET_GENS) -- a manual edit there
+// that isn't mirrored everywhere else silently desyncs. This block reads
+// the relevant source files as plain text and regex-parses out each
+// hand-maintained copy, then asserts they all agree. Runs even under
+// --offline: it never touches the network.
+function runStructuralCapGate() {
+  const repoRoot = fileURLToPath(new URL("..", import.meta.url));
+  const read = (relPath) => readFileSync(join(repoRoot, relPath), "utf8");
+
+  // evolution.ts: GEN_MAX_SPECIES_LOCAL literal, e.g.
+  //   const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = { 1: 151, 2: 251, 3: 386, 4: 493 };
+  const evolutionSrc = read("src/lib/evolution.ts");
+  const capMatch = evolutionSrc.match(
+    /GEN_MAX_SPECIES_LOCAL:\s*Record<LocalGeneration,\s*number>\s*=\s*\{([^}]*)\}/
+  );
+  if (!capMatch) {
+    check("Structural: GEN_MAX_SPECIES_LOCAL literal found in evolution.ts", false);
+  } else {
+    const localCaps = {};
+    for (const m of capMatch[1].matchAll(/(\d+)\s*:\s*(\d+)/g)) {
+      localCaps[Number(m[1])] = Number(m[2]);
+    }
+    const genConfigGens = Object.keys(GEN_MAX_SPECIES).map(Number);
+    const localGens = Object.keys(localCaps).map(Number);
+    const keysMatch =
+      genConfigGens.length === localGens.length &&
+      genConfigGens.every((g) => localGens.includes(g));
+    const valuesMatch = genConfigGens.every((g) => localCaps[g] === GEN_MAX_SPECIES[g]);
+    check(
+      "Structural: evolution.ts GEN_MAX_SPECIES_LOCAL matches gen-config.mjs GEN_MAX_SPECIES",
+      keysMatch && valuesMatch,
+      `local=${JSON.stringify(localCaps)} gen-config=${JSON.stringify(GEN_MAX_SPECIES)}`
+    );
+  }
+
+  // evolution.ts: LocalGeneration union literal, e.g. "type LocalGeneration = 1 | 2 | 3 | 4;"
+  const unionMatch = evolutionSrc.match(/type LocalGeneration\s*=\s*([0-9|\s]+);/);
+  if (!unionMatch) {
+    check("Structural: LocalGeneration union literal found in evolution.ts", false);
+  } else {
+    const localGensFromUnion = [...unionMatch[1].matchAll(/\d+/g)]
+      .map((m) => Number(m[0]))
+      .sort((a, b) => a - b);
+    const expectedGens = [...TARGET_GENS].sort((a, b) => a - b);
+    check(
+      "Structural: evolution.ts LocalGeneration union matches gen-config.mjs TARGET_GENS",
+      JSON.stringify(localGensFromUnion) === JSON.stringify(expectedGens),
+      `LocalGeneration=[${localGensFromUnion.join(",")}] TARGET_GENS=[${expectedGens.join(",")}]`
+    );
+  }
+
+  // games.ts: GENERATIONS = [...] literal.
+  const gamesSrc = read("src/lib/games.ts");
+  const generationsMatch = gamesSrc.match(/GENERATIONS\s*=\s*\[([^\]]*)\]/);
+  if (!generationsMatch) {
+    check("Structural: GENERATIONS literal found in games.ts", false);
+  } else {
+    const generationsGens = [...generationsMatch[1].matchAll(/\d+/g)]
+      .map((m) => Number(m[0]))
+      .sort((a, b) => a - b);
+    const expectedGens = [...TARGET_GENS].sort((a, b) => a - b);
+    check(
+      "Structural: games.ts GENERATIONS matches gen-config.mjs TARGET_GENS",
+      JSON.stringify(generationsGens) === JSON.stringify(expectedGens),
+      `GENERATIONS=[${generationsGens.join(",")}] TARGET_GENS=[${expectedGens.join(",")}]`
+    );
+  }
+
+  // gen-mechanics.ts: GEN_MAX_SPECIES record literal.
+  const genMechanicsSrc = read("src/lib/gen-mechanics.ts");
+  const mechMatch = genMechanicsSrc.match(/GEN_MAX_SPECIES:\s*Record<Generation,\s*number>\s*=\s*\{([^}]*)\}/);
+  if (!mechMatch) {
+    check("Structural: GEN_MAX_SPECIES literal found in gen-mechanics.ts", false);
+  } else {
+    const mechCaps = {};
+    for (const m of mechMatch[1].matchAll(/(\d+)\s*:\s*(\d+)/g)) {
+      mechCaps[Number(m[1])] = Number(m[2]);
+    }
+    const genConfigGens = Object.keys(GEN_MAX_SPECIES).map(Number);
+    const mechGens = Object.keys(mechCaps).map(Number);
+    const keysMatch =
+      genConfigGens.length === mechGens.length && genConfigGens.every((g) => mechGens.includes(g));
+    const valuesMatch = genConfigGens.every((g) => mechCaps[g] === GEN_MAX_SPECIES[g]);
+    check(
+      "Structural: gen-mechanics.ts GEN_MAX_SPECIES matches gen-config.mjs GEN_MAX_SPECIES",
+      keysMatch && valuesMatch,
+      `gen-mechanics=${JSON.stringify(mechCaps)} gen-config=${JSON.stringify(GEN_MAX_SPECIES)}`
+    );
+  }
+}
+
+runStructuralCapGate();
 
 // --- run ---
 
