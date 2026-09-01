@@ -344,7 +344,7 @@ runner), `14e276b` (M9d-1, version-group-aware evolution method kinds),
 IV is now complete.**
 
 What landed:
-- 19 evolution method kinds modelled (location, gender, held item + time of
+- 18 evolution method kinds modelled (location, gender, held item + time of
   day, known move/move type, party species, relative stats, shed, trade
   variants, use item + gender, level variants, happiness variants, beauty),
   selected per the active game's version group rather than
