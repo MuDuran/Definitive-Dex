@@ -236,7 +236,11 @@ const HARD_GAMES = [
   { id: "pearl", versionGroupName: "diamond-pearl", gen: 4 },
   { id: "platinum", versionGroupName: "platinum", gen: 4 },
   { id: "heartgold", versionGroupName: "heartgold-soulsilver", gen: 4 },
-  { id: "soulsilver", versionGroupName: "heartgold-soulsilver", gen: 4 }
+  { id: "soulsilver", versionGroupName: "heartgold-soulsilver", gen: 4 },
+  { id: "black", versionGroupName: "black-white", gen: 5 },
+  { id: "white", versionGroupName: "black-white", gen: 5 },
+  { id: "black-2", versionGroupName: "black-2-white-2", gen: 5 },
+  { id: "white-2", versionGroupName: "black-2-white-2", gen: 5 }
 ];
 
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));

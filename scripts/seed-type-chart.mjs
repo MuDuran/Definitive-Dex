@@ -36,7 +36,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TYPE_CHART_GENS } from "./lib/gen-config.mjs";
+import { TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -210,7 +210,7 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
   const charts = {};
-  for (const g of TYPE_CHART_GENS) {
+  for (const g of TARGET_GENS) {
     const chart = buildChartForGen(types, g);
     charts[g] = chart;
     writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart), DRY_RUN);

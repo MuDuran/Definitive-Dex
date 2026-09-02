@@ -390,11 +390,6 @@ for (const [key, id] of TRANSPARENCY_SAMPLE) {
 // still runs correctly even if sprites.ts's formatting changes -- if the
 // two maps ever drift, the tsc gate on sprites.ts's own GameId-keyed
 // Record type will catch a missing/extra GameId at compile time).
-// NOTE: black-white is deliberately absent here -- no GameId exists for
-// it yet (M10's flip step, not this task, registers Black/White/Black 2/
-// White 2 as games). src/lib/sprites.ts's GAME_SPRITE_KEY carries the
-// matching comment; both maps gain a "black" / "white" (etc.) entry at
-// the flip, mirroring how diamond-pearl was added here in M9c.
 const GAME_SPRITE_KEY = {
   red: "red-blue",
   blue: "red-blue",
@@ -405,7 +400,11 @@ const GAME_SPRITE_KEY = {
   "ruby-sapphire": "ruby-sapphire",
   emerald: "emerald",
   firered: "firered-leafgreen",
-  leafgreen: "firered-leafgreen"
+  leafgreen: "firered-leafgreen",
+  black: "black-white",
+  white: "black-white",
+  "black-2": "black-white",
+  "white-2": "black-white"
 };
 
 for (const [gameId, key] of Object.entries(GAME_SPRITE_KEY)) {

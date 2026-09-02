@@ -333,7 +333,7 @@ if (dataByKey.get("black-white") && dataByKey.get("black-2-white-2")) {
 // genuine typo/stray data file (e.g. a misspelled version group name) is
 // still caught. Remove an entry once its games are registered in
 // games.ts.
-const PENDING_VERSION_GROUPS = new Set(["black-white", "black-2-white-2"]);
+const PENDING_VERSION_GROUPS = new Set([]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(

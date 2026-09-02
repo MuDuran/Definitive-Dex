@@ -27,7 +27,7 @@ function itemLabel(slug: string, tItems: ReturnType<typeof useTranslations>): st
 
 // Translates a location slug ("mt-coronet" -> "Mt. Coronet"), falling back
 // to a prettified slug (no live /location fetches -- only the slugs
-// reachable for gens <= 4 are translated).
+// reachable for gens 1-5 are translated).
 function locationLabel(slug: string, tLocations: ReturnType<typeof useTranslations>): string {
   return tLocations.has(slug) ? tLocations(slug) : prettify(slug);
 }

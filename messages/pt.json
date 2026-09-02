@@ -18,7 +18,8 @@
       "1": "1ª Geração",
       "2": "2ª Geração",
       "3": "3ª Geração",
-      "4": "4ª Geração"
+      "4": "4ª Geração",
+      "5": "5ª Geração"
     },
     "region": {
       "kanto": "Kanto",
@@ -31,7 +32,8 @@
       "1": "Red, Blue e Yellow — a jornada começa em Kanto.",
       "2": "Gold, Silver e Crystal — uma nova região aguarda em Johto.",
       "3": "Ruby, Sapphire e Emerald em Hoenn, além de FireRed e LeafGreen.",
-      "4": "Diamond, Pearl e Platinum em Sinnoh, além de HeartGold e SoulSilver."
+      "4": "Diamond, Pearl e Platinum em Sinnoh, além de HeartGold e SoulSilver.",
+      "5": "Black, White, Black 2 e White 2 — aventure-se em Unova."
     },
     "explore": "Explorar"
   },
@@ -50,7 +52,11 @@
     "pearl": "Pokémon Pearl",
     "platinum": "Pokémon Platinum",
     "heartgold": "Pokémon HeartGold",
-    "soulsilver": "Pokémon SoulSilver"
+    "soulsilver": "Pokémon SoulSilver",
+    "black": "Pokémon Black",
+    "white": "Pokémon White",
+    "black-2": "Pokémon Black 2",
+    "white-2": "Pokémon White 2"
   },
   "nav": {
     "label": "Seções",
@@ -241,6 +247,9 @@
   "locations": {
     "mt-coronet": "Monte Coroa",
     "eterna-forest": "Floresta Eterna",
-    "sinnoh-route-217": "Rota 217"
+    "sinnoh-route-217": "Rota 217",
+    "chargestone-cave": "Caverna Pedra-Ímã",
+    "pinwheel-forest": "Floresta Cata-Vento",
+    "twist-mountain": "Montanha Retorcida"
   }
 }

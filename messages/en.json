@@ -18,7 +18,8 @@
       "1": "Generation I",
       "2": "Generation II",
       "3": "Generation III",
-      "4": "Generation IV"
+      "4": "Generation IV",
+      "5": "Generation V"
     },
     "region": {
       "kanto": "Kanto",
@@ -31,7 +32,8 @@
       "1": "Red, Blue & Yellow — the journey begins in Kanto.",
       "2": "Gold, Silver & Crystal — a new region awaits in Johto.",
       "3": "Ruby, Sapphire & Emerald in Hoenn, plus FireRed & LeafGreen.",
-      "4": "Diamond, Pearl & Platinum in Sinnoh, plus HeartGold & SoulSilver."
+      "4": "Diamond, Pearl & Platinum in Sinnoh, plus HeartGold & SoulSilver.",
+      "5": "Black, White, Black 2 & White 2 — venture into Unova."
     },
     "explore": "Explore"
   },
@@ -50,7 +52,11 @@
     "pearl": "Pokémon Pearl",
     "platinum": "Pokémon Platinum",
     "heartgold": "Pokémon HeartGold",
-    "soulsilver": "Pokémon SoulSilver"
+    "soulsilver": "Pokémon SoulSilver",
+    "black": "Pokémon Black",
+    "white": "Pokémon White",
+    "black-2": "Pokémon Black 2",
+    "white-2": "Pokémon White 2"
   },
   "nav": {
     "label": "Sections",
@@ -241,6 +247,9 @@
   "locations": {
     "mt-coronet": "Mt. Coronet",
     "eterna-forest": "Eterna Forest",
-    "sinnoh-route-217": "Route 217"
+    "sinnoh-route-217": "Route 217",
+    "chargestone-cave": "Chargestone Cave",
+    "pinwheel-forest": "Pinwheel Forest",
+    "twist-mountain": "Twist Mountain"
   }
 }

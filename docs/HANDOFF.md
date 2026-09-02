@@ -1,12 +1,15 @@
 # Handoff — Generation-Accurate Pokédex
 
 Status as of 2026-09-01. Branch `main` (not `master` — the doc said so for a
-while), working tree clean, `npm run verify:all` green (10 gates, 2993
-checks). **Deployed and live:** <https://definitive-dex.vercel.app> — pushed
-and verified in production on 2026-08-30 (M9d not yet pushed — see below).
-**Phase 2 (Gens IV–IX, all games) is in progress** — M8 (foundation), M9a–M9c
-(Gen IV foundation) and **M9d (Gen IV completeness — `5aa585f`, `14e276b`,
-`2a94d78`) shipped**. **Generation IV is complete.**
+while), working tree has the M10 flip committed as the fifth M10 commit,
+locally (not yet pushed — see below). `npm run verify:all` green (**11 gates, 4630 checks**, up from
+2993 at the end of M9d). `npm run lint`, `npx tsc --noEmit`, `npm run build`
+and `npm run verify:seeders` all green too. **Deployed and live:**
+<https://definitive-dex.vercel.app> — pushed and verified in production on
+2026-08-30 (M9d and M10 not yet pushed — see below). **Phase 2 (Gens IV–IX,
+all games) is in progress** — M8 (foundation), M9a–M9c (Gen IV foundation),
+**M9d (Gen IV completeness)** and **M10 (Gen V — Black/White/Black 2/White 2)
+shipped**. **Generations IV and V are complete.**
 
 ## What this project is
 
@@ -21,7 +24,7 @@ showed as Fairy in Red — it was Normal until Gen VI.
 
 **Stack:** Next.js 16 (App Router, typed routes, `src/proxy.ts` instead of
 middleware), React 19, Tailwind 4 (CSS-first `@theme`), next-intl v4 (en +
-pt-BR), TanStack Query v5. Scope: Generations I–IV, 15 games.
+pt-BR), TanStack Query v5. Scope: Generations I–V, 19 games.
 
 ## Non-negotiable working rules
 
@@ -45,12 +48,18 @@ src/data/        seeded, committed JSON — no runtime API calls for core data
   dex/           kanto | original-johto | hoenn | original-sinnoh |
                  extended-sinnoh | updated-johto  (per-GAME dex, entry numbers)
                  national.json  (M9d) — National Dex fallback, 1..NATIONAL_MAX
-  gen/           gen1..gen4  (base stats + abilities; gen1 has the single `spc`)
-  moves/         gen1..gen4  (power/accuracy/pp/type/damageClass)
-  sprites/       one file per game sprite set + default.json (default 1-493)
-  history/       curated corrections: type-changes.json, move-overrides.json
-  tms/           per-version-group TM/HM lists; FRLG has 7 HMs, Gen IV 92+8
-  type-chart/    gen1..gen4  (sparse attacker→defender→multiplier maps)
+  gen/           gen1..gen5  (base stats + abilities; gen1 has the single `spc`;
+                 gen5 has real isHidden:true entries)
+  moves/         gen1..gen5  (power/accuracy/pp/type/damageClass)
+  sprites/       one file per game sprite set + default.json (default 1-493;
+                 black-white covers the Gen V sprite key, B2W2 maps to it)
+  history/       curated corrections: type-changes.json, move-overrides.json,
+                 ability-overrides.json (Dream World hidden-ability waves)
+  tms/           per-version-group TM/HM lists; FRLG has 7 HMs, Gen IV 92+8,
+                 Gen V 95+6 (identical between black-white and
+                 black-2-white-2)
+  type-chart/    gen1..gen5  (sparse attacker→defender→multiplier maps;
+                 gen5 ≡ gen4, 17 types, Fairy doesn't exist until Gen VI)
 src/lib/         pure resolvers over that data (the "as of gen N" layer)
   history.ts     pokemonTypesForGen / moveTypeForGen
   gen-data.ts    statsForGen / abilitiesForGen  (abilities null before gen 3)
@@ -89,8 +98,16 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   two sets that way (Tangled Feet on the Pidgey line, Rivalry on the Nidoran
   lines, …).
 - **Hidden abilities do not exist until Gen V.** Every `isHidden` in gen3.json
-  and gen4.json is `false`, enforced as a hard gate check. The badge goes live
-  in M10.
+  and gen4.json is `false`, enforced as a hard gate check. **The badge is live
+  as of M10** — gen5.json has real `isHidden: true` entries (adjudicated
+  Dream World waves, `src/data/history/ability-overrides.json`), and
+  `AbilityList.tsx` renders a "Hidden" pill next to any hidden ability
+  unconditionally off the `isHidden` flag (no gen-gating needed in the
+  component — the data already gates it for gens 1–4).
+- **Curse is typeless (`"unknown"`) through Gen IV, Ghost from Gen V on** —
+  this fell out of `past_values` automatically once gen5.json was seeded,
+  no manual flip needed (confirmed by `verify-moves`'s `gen5 curse.type =
+  ghost` check).
 - **No base stats changed between Gen III and Gen IV** — gen4.json is asserted
   byte-equal to gen3.json across all 386 shared ids.
 - Physical/special split is by **type** before Gen 4 and **per move** from Gen
@@ -110,8 +127,7 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   15 types (no Dark/Steel), Ghost→Psychic 0× (the famous bug), Bug→Poison 2×,
   Poison→Bug 2×, Ice→Fire 1×. Gens 2–4 share an identical 17×17 chart (gen4 was
   seeded independently and then asserted deep-equal to gen3, never copied).
-- **Curse is typeless (`"unknown"`, rendered `???`) through Gen IV**, becoming
-  Ghost in Gen **V**. M10 must flip it.
+- Gens 2–5 share the same 17-type chart (Fairy doesn't exist until Gen VI).
 - Gen IV TMs: 92 per game, **identical across DP/Platinum/HGSS**. HMs: 8 each,
   differing in exactly one slot — **HM05 is Defog in DP/Platinum, Whirlpool in
   HGSS**.
@@ -231,10 +247,12 @@ M16.
   gen3; GENERATIONS widened and all five games registered.
   **M9d still open**: the new evolution method kinds (location, gender,
   physical-stats, party-species…) and their `items.*` i18n.
-- **M10 — Gen V** (Black/White, Black 2/White 2): hidden abilities debut
-  (isHidden goes live; Dream World waves adjudicated in a new
-  `history/ability-overrides.json`); dexes original-unova 156 /
-  updated-unova 301; TMs 95/6; sprites key black-white (B2W2 maps to it).
+- **M10 — Gen V** (Black/White, Black 2/White 2) — **shipped 2026-09-01**:
+  hidden abilities live (isHidden badge rendering, Dream World waves
+  adjudicated in `history/ability-overrides.json`); dexes original-unova
+  156 / updated-unova 301; TMs 95+6 HMs (identical BW/B2W2); sprites key
+  black-white (B2W2 maps to it); Curse→Ghost falls out of `past_values`
+  automatically. See the session record below.
 - **M11 — Gen VI** (X/Y, ORAS): **multi-dex tab strip lands** (X/Y =
   kalos-central 153 / kalos-coastal 153 / kalos-mountain 151;
   ORAS = updated-hoenn 211); **new 18-type chart** (Fairy; Steel loses
@@ -397,35 +415,102 @@ ones fixed in M9d-0's first pass.
   produces the right value once Gen V's data is seeded. Confirm this when
   M10 lands rather than hand-writing the transition.
 
-### M10 (Gen V) — next action
+### Session record — 2026-09-01 (M10, Generation V — the flip)
 
-Black/White, Black 2/White 2. Before the Gen V data work itself, land the
-hardening prerequisites the M9d review flagged (items A4/A7/A8/A10 from the
-hardening plan):
-- `tms.ts`'s `FILES_BY_VERSION_GROUP` typed by a `VersionGroupName` union
-  instead of loose strings.
-- `verify-capabilities` switched from baseline assertions to allowlists, so
-  a newly-added capability doesn't silently pass by matching "today's
-  baseline".
-- `seed-moves`'s cap assertion parametrised per gen via a `GEN_MOVE_RANGE`
-  table instead of a hardcoded number.
-- `--dry-run` added to every seeder, plus a `verify-seeders` gate — closing
-  the "seeders are not covered by any gate" trap noted above.
+**`npm run verify:all` green, 11 gates, 4630 checks** (up from 2993 at the
+end of M9d). `npm run lint`, `npx tsc --noEmit`, `npm run build` and
+`npm run verify:seeders` all green. Committed locally (`045682e`, `ea0d336`,
+`b29b886`, `98ce4d8` for the M10 Tasks a–c data staging, plus this commit for
+Task d, the flip) — **not yet pushed**.
 
-Then the Gen V data items already listed in the Phase 2 plan: hidden
-abilities go live (`isHidden` badge, Dream World waves adjudicated in a new
-`history/ability-overrides.json`); **Curse→ghost falls out of `past_values`
-automatically** (see correction above — verify, don't hand-flip); extend
-`hidden-power`'s null-power override to cover gens 2–5 per the correction
-above; `seed-gen-data` restructured into a per-gen loop; dexes
-original-unova 156 / updated-unova 301; TMs 95/6; sprites key black-white
-(B2W2 maps to it).
+What landed in the flip itself:
+- `GENERATIONS = [1,2,3,4,5]` in `games.ts`; `TARGET_GENS` in
+  `scripts/lib/gen-config.mjs` widened to match (the separate `TYPE_CHART_GENS`
+  constant, which had already been widened ahead of the flip, was deleted and
+  every caller switched to `TARGET_GENS` — they're the same array now).
+- `tsc --noEmit` came back **clean, 0 errors** — every dispatch site across
+  `gen-data.ts` / `moves.ts` / `type-chart.ts` was already an exhaustive
+  `Record<Generation, …>` holding a staged `Generation | 5` superset (from
+  M10 Tasks a–c), so removing the `StagedGeneration`/`StagedTypeChartGen`
+  aliases and re-pointing those Records at the real `Generation` type was the
+  entire diff; no branch needed adding. A grep for the historically dangerous
+  patterns (`as 1 |`, `[1, 2, 3, 4]`, `=== 4`/`<= 4` outside gen-config) found
+  none — the four `gen as Generation` casts that exist (route params in the
+  `gen/[genId]` pages, `GameSelector`, `MoveTable`) all validate against
+  `GENERATIONS` first, so they widened automatically.
+- `evolution.ts`'s hand-kept `LocalGeneration`/`GEN_MAX_SPECIES_LOCAL`
+  literals and `gen-mechanics.ts`'s `GEN_MAX_SPECIES` gained `5: 649` by hand,
+  per the structural gate's requirement.
+- `tms.ts`'s `STAGED_FILES` merged into `FILES_BY_VERSION_GROUP` and deleted;
+  `sprites.ts`'s `GAME_SPRITE_KEY` and its `verify-sprites.mjs` duplicate both
+  gained black/white/black-2/white-2 → `black-white`.
+- Four games registered: `black`/`white` (version group `black-white`,
+  PokeAPI id 11, dex `original-unova`), `black-2`/`white-2` (version group
+  `black-2-white-2`, PokeAPI id 14, dex `updated-unova`); all four use
+  `DEFAULT_CAPS` (abilities, TMs, HMs, held items, no TRs — TRs don't exist
+  until Gen VIII). `verify-capabilities.mjs`'s `HARD_GAMES` and
+  `verify-tms.mjs`'s `PENDING_VERSION_GROUPS` updated to match.
+- The Hidden-ability badge (`AbilityList.tsx`) and `detail.hiddenAbility`
+  i18n key were **already in place** from earlier M10 work — nothing to add
+  there; verified live in the browser (Pikachu/Lightning Rod, Clefairy/Friend
+  Guard, Chandelure/Shadow Tag in pt-BR as "Oculta").
+- One new gate failure the flip surfaced: `verify-evolution`'s unknown-kind
+  gate flagged four Gen V location-gated evolutions (Magnezone/Probopass via
+  Chargestone Cave, Leafeon via Pinwheel Forest, Glaceon via Twist Mountain)
+  whose location slugs weren't yet keys of `evolution.ts`'s
+  `LOCATION_REGION` table. Added all three as `"unova"` — since every Gen V
+  game shares that one region, this doesn't prune anything today, but the
+  gate requires the key to exist and it documents the sites for a
+  hypothetical future region split.
+- i18n: `home.gen["5"]` / `home.desc["5"]` and the four `games.*` names added
+  to both `en.json` and `pt.json` (pt keeps English game names, matching the
+  existing convention).
 
-### M10–M16 (unchanged beyond the corrections above)
+Browser-verified in both locales: `/en/gen/5?game=black` (156, #000 Victini,
+95 TMs + 6 HMs), `/en/gen/5?game=white-2` (301), `/en/pokemon/25?game=black`
+(Pikachu — "not in Pokémon Black's Pokédex" banner, Static + Lightning Rod
+HIDDEN), `/en/pokemon/25?game=diamond` (Static only, no Hidden), `/pt/pokemon/609?game=black`
+(Chandelure — Shadow Tag OCULTA), `/en/pokemon/35?game=black` (Clefairy —
+Cute Charm, Magic Guard, Friend Guard HIDDEN), `/en/gen/5/moves?game=black`
+("curse" → Ghost/Status; "hurricane" → Flying/Special/120), `/en/gen/5/type-chart`
+(17 types, no Fairy), `/en/pokemon/494?game=black` (Victini #000),
+`/en/pokemon/649?game=white-2` (Genesect #300), `/en/pokemon/494?game=platinum`
+(hard "does not exist in Pokémon Platinum" stop, no National Dex fallback —
+correct, since Victini genuinely doesn't exist pre-Gen-V).
+
+No disagreements to report this time — the staging work from M10 Tasks a–c
+left the flip itself almost mechanical, which is exactly what that staging
+was for.
+
+### M11 (Gen VI) — next action
+
+X/Y, Omega Ruby/Alpha Sapphire. Prerequisite hardening (M11-0), flagged
+during M10 but out of scope for it:
+- `src/data/gen/gen3.json`'s pretty-print special case (it's formatted
+  differently from gen1/gen2/gen4/gen5) should be reformatted compact to
+  match the others, cleaning up a long-standing inconsistency before adding
+  a sixth file to the pattern.
+- `seed-gen-data.mjs` should be refactored into a `buildGen(n)` loop (it
+  currently has substantially duplicated per-gen blocks going back to M9);
+  do this before adding a Gen VI block on top of the duplication.
+- Anything else the M10 flip taught you about the seed→resolver→verify→doc
+  pattern that would make M11 smoother — re-read this session record first.
+
+Then the Gen VI data items from the Phase 2 plan: multi-dex tab strip lands
+(X/Y = kalos-central 153 / kalos-coastal 153 / kalos-mountain 151; ORAS =
+updated-hoenn 211); new 18-type chart (Fairy joins; Steel loses its
+Dark/Ghost resistances — a change that holds constant from Gen VI through
+Gen IX); Fairy retypings are **already** curated in
+`history/type-changes.json` from Phase 1 — M11 needs an assertion that the
+Gen VI chart lines up with that existing data, not new type-change data;
+TMs 100 + 5 HMs; ~30 Gen VI stat changes to adjudicate against Bulbapedia;
+x-y/omega-ruby-alpha-sapphire TM counts (100/5 and 100/7 respectively) need
+verification; kalos dexes ×3 plus updated-hoenn.
 
 - **Every future widening should start by hardening dispatch**, the way
-  `a95b7bc` did, so that the compile errors are the checklist. Six widenings
-  remain.
+  `a95b7bc` did (M9) and the Task a–c staging pattern did (M10), so that the
+  compile errors (or, as M10 showed, their absence) are the checklist. Five
+  widenings remain after Gen VI.
 
 ### Session-flow notes for the orchestrator
 

@@ -42,7 +42,19 @@ import { VERSION_GROUP_GEN } from "./version-groups.ts";
 const LOCATION_REGION: Record<string, string> = {
   "mt-coronet": "sinnoh",
   "eterna-forest": "sinnoh",
-  "sinnoh-route-217": "sinnoh"
+  "sinnoh-route-217": "sinnoh",
+  // Gen V location-gated evolutions (Magnezone/Probopass via Chargestone
+  // Cave, Leafeon via Pinwheel Forest, Glaceon via Twist Mountain) --
+  // three sites gating four evolutions total. All four Unova games
+  // (Black/White/Black 2/White 2) share region "unova" and all three
+  // sites exist in every one of them, so this entry never actually
+  // prunes anything today; it exists so the unknown-kind
+  // gate's LOCATION_REGION-membership check passes and so a future
+  // region split (there is none currently) has a documented place to
+  // land.
+  "chargestone-cave": "unova",
+  "pinwheel-forest": "unova",
+  "twist-mountain": "unova"
 };
 
 // Mirrors src/lib/games.ts's Generation type, redeclared here (rather
@@ -54,13 +66,13 @@ const LOCATION_REGION: Record<string, string> = {
 // explicit Record annotation DOES buy: this object literal must have
 // exactly these keys, so a typo or a dropped/duplicated entry is still
 // a compile error rather than a silent gap.
-type LocalGeneration = 1 | 2 | 3 | 4;
+type LocalGeneration = 1 | 2 | 3 | 4 | 5;
 
 // Highest national dex id that exists in each generation's Pokédex.
 // Duplicated from src/lib/gen-mechanics.ts (GEN_MAX_SPECIES) rather than
 // imported, so this module keeps zero runtime imports and can be loaded by
 // plain Node for the verify script.
-const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = { 1: 151, 2: 251, 3: 386, 4: 493 };
+const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649 };
 
 export interface EvoMethod {
   kind:

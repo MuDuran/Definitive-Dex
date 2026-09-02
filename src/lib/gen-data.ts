@@ -5,21 +5,6 @@ import gen4 from "@/data/gen/gen4.json";
 import gen5 from "@/data/gen/gen5.json";
 import type { Generation } from "@/lib/games";
 
-// Gen V's stats+abilities data is seeded and stored here (M10 Task b),
-// but games.ts's GENERATIONS/Generation type stays [1,2,3,4] until the
-// M10 flip milestone (moves/type-chart/evolution/dexes all need to land
-// first -- see docs/HANDOFF.md). Data is allowed to lead the flip
-// switch; the public API must not be. StagedGeneration is a strict
-// superset of Generation used ONLY for the two lookup-table object
-// literals below, so they can hold a "5" entry (satisfying
-// Record<StagedGeneration, ...>'s exhaustiveness) while every EXPORTED
-// function keeps the real, narrower `Generation` type on its signature
-// -- so `statsForGen(id, 5)` is a compile error for every caller today,
-// even though the gen5 data is sitting right there ready for the day
-// GENERATIONS widens (at which point only this type alias needs to
-// change, not the lookup tables or the resolver bodies).
-type StagedGeneration = Generation | 5;
-
 // Historical base-stat (and, for gen3, ability) resolution for
 // Generations I-III.
 //
@@ -87,7 +72,7 @@ const gen5ById = new Map<number, Gen3Entry>((gen5 as Gen3Entry[]).map((p) => [p.
 // into a compile error on this object literal (a missing key) instead
 // of a silently-added `if` branch that nobody remembers to write. See
 // docs/HANDOFF.md -- this project has shipped that exact bug before.
-const STATS_BY_GEN: Record<StagedGeneration, (nationalId: number) => Gen1Stats | ModernStats | null> = {
+const STATS_BY_GEN: Record<Generation, (nationalId: number) => Gen1Stats | ModernStats | null> = {
   1: (nationalId) => gen1ById.get(nationalId)?.stats ?? null,
   2: (nationalId) => gen2ById.get(nationalId)?.stats ?? null,
   3: (nationalId) => gen3ById.get(nationalId)?.stats ?? null,
@@ -110,7 +95,7 @@ export function statsForGen(nationalId: number, gen: Generation): Gen1Stats | Mo
 // (real data, or NO_ABILITIES if it turns out that gen has none either).
 const NO_ABILITIES = () => null;
 
-const ABILITIES_BY_GEN: Record<StagedGeneration, (nationalId: number) => GenAbility[] | null> = {
+const ABILITIES_BY_GEN: Record<Generation, (nationalId: number) => GenAbility[] | null> = {
   1: NO_ABILITIES,
   2: NO_ABILITIES,
   3: (nationalId) => gen3ById.get(nationalId)?.abilities ?? null,

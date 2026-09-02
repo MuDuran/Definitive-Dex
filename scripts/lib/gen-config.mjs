@@ -13,8 +13,9 @@
 // the per-gen species cap table (documented constraint) -- do not import
 // this module from there.
 
-// [5] is staged and unflipped: TARGET_GENS (below) stays [1,2,3,4] until Gen V's
-// remaining data (moves/stats/abilities/type-chart/evolution) lands and flips it.
+// TARGET_GENS (below) is [1,2,3,4,5] as of the M10 flip -- Gen V's
+// moves/stats/abilities/type-chart/evolution data all landed and GENERATIONS
+// widened to match.
 export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649 };
 
 // GEN_MAX_MOVE_ID[4] = 467 (Shadow Force) -- confirmed live against
@@ -132,30 +133,9 @@ export const SHOWDOWN_SHA = "bb179fbf8449e3c31632bd56f671ffb4404fa6e7";
 // be added here in Milestone 15.
 export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "gen2", "gen1"];
 
-// Generations this project seeds/verifies data for (used by the
-// type-chart scripts).
-// NOT widened to include 5 as part of this step (despite the task brief
-// saying "TARGET_GENS gains 5") -- TARGET_GENS drives seed-moves.mjs /
-// seed-type-chart.mjs / verify-moves.mjs / verify-type-chart.mjs, none
-// of which have Gen V data yet (src/data/{moves,type-chart} are explicit
-// must-not-touch files for this step, owned by a separate M10 task), and
-// verify-evolution.mjs's structural gate hard-asserts games.ts's
-// GENERATIONS literally equals this array -- widening it while
-// GENERATIONS stays [1,2,3,4] (also explicitly out of scope here) fails
-// that gate outright. Left at [1,2,3,4]; whoever lands Gen V
-// moves/type-chart data should widen it then. See the M10 Task a report
-// for the full disagreement writeup.
-export const TARGET_GENS = [1, 2, 3, 4];
-
-// Generations the type-chart scripts (seed-type-chart.mjs /
-// verify-type-chart.mjs) seed/verify. Gen V's type chart is genuinely
-// independent, own-file data (src/data/type-chart/gen5.json), unrelated
-// to the moves/dex/evolution work TARGET_GENS gates -- so it gets its
-// own, WIDER constant here rather than reusing (and thereby widening)
-// TARGET_GENS itself, which stays [1,2,3,4] per the M10 Task c brief
-// (verify-evolution.mjs's structural gate hard-asserts TARGET_GENS ===
-// games.ts's GENERATIONS literally, and GENERATIONS is a must-not-touch
-// widening reserved for the M10 flip milestone). Widen this array (not
-// TARGET_GENS) whenever a future milestone's type-chart-only data lands
-// ahead of its generation's full flip.
-export const TYPE_CHART_GENS = [1, 2, 3, 4, 5];
+// Generations this project seeds/verifies data for. Widened to include 5
+// as part of the M10 flip (games.ts's GENERATIONS is now [1,2,3,4,5] too
+// -- verify-evolution.mjs's structural gate hard-asserts the two stay
+// equal). Drives seed-moves.mjs / seed-type-chart.mjs / verify-moves.mjs /
+// verify-type-chart.mjs.
+export const TARGET_GENS = [1, 2, 3, 4, 5];

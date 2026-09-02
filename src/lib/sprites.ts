@@ -84,16 +84,6 @@ const DEFAULT_SPRITES: Record<string, string> = defaultSprites as Record<string,
 
 // Game id -> its sprite key. Kept here (not on Game in games.ts) because
 // this is purely a sprite-lookup concern, not part of the game registry.
-//
-// NOTE (M10 Task c): black/white/black-2/white-2 are not GameId members
-// yet (that's the M10 flip step, not this task -- games.ts is a
-// must-not-touch file here), so this Record<GameId, SpriteKey> cannot
-// gain a "black-white" entry today even though the sprite data and
-// SpriteKey member both already exist above. spriteForGame is
-// unreachable for those games until the flip; at that point add
-// `black: "black-white", white: "black-white", black2: "black-white",
-// white2: "black-white"` here, mirroring how diamond/pearl were added in
-// M9c.
 const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
   red: "red-blue",
   blue: "red-blue",
@@ -109,7 +99,11 @@ const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
   pearl: "diamond-pearl",
   platinum: "platinum",
   heartgold: "heartgold-soulsilver",
-  soulsilver: "heartgold-soulsilver"
+  soulsilver: "heartgold-soulsilver",
+  black: "black-white",
+  white: "black-white",
+  "black-2": "black-white",
+  "white-2": "black-white"
 };
 
 // Same-generation sprite keys, each list ordered starting from the key

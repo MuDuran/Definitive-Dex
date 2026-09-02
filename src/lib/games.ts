@@ -7,7 +7,7 @@
 
 import type { PokedexId } from "./dex";
 
-export const GENERATIONS = [1, 2, 3, 4] as const;
+export const GENERATIONS = [1, 2, 3, 4, 5] as const;
 export type Generation = (typeof GENERATIONS)[number];
 
 export type GameId =
@@ -25,15 +25,15 @@ export type GameId =
   | "pearl"
   | "platinum"
   | "heartgold"
-  | "soulsilver";
+  | "soulsilver"
+  | "black"
+  | "white"
+  | "black-2"
+  | "white-2";
 
-// "unova" is added here (M10 Task a) for the two new dexes below in
-// dex.ts to type-check (POKEDEX_REGION_KEY) even though no Gen V game is
-// registered in GAMES yet -- GENERATIONS/GAMES stay [1,2,3,4] until a
-// later M10 step actually widens them.
 export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova";
 
-// The 10 PokeAPI version-group names used by today's 15 games. Keyed
+// The 12 PokeAPI version-group names used by today's 19 games. Keyed
 // off of, not derived from, the GAMES array below (that array is
 // literal data, not a type-level source) -- so registering a new game
 // whose version group isn't in this union is a compile error in
@@ -50,7 +50,9 @@ export type VersionGroupName =
   | "firered-leafgreen"
   | "diamond-pearl"
   | "platinum"
-  | "heartgold-soulsilver";
+  | "heartgold-soulsilver"
+  | "black-white"
+  | "black-2-white-2";
 
 export interface Game {
   /**
@@ -254,6 +256,46 @@ export const GAMES: Game[] = [
     versionGroupId: 10,
     versionGroupName: "heartgold-soulsilver",
     flavorVersions: ["soulsilver"]
+  },
+  {
+    id: "black",
+    gen: 5,
+    region: "unova",
+    pokedexes: ["original-unova"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 11,
+    versionGroupName: "black-white",
+    flavorVersions: ["black"]
+  },
+  {
+    id: "white",
+    gen: 5,
+    region: "unova",
+    pokedexes: ["original-unova"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 11,
+    versionGroupName: "black-white",
+    flavorVersions: ["white"]
+  },
+  {
+    id: "black-2",
+    gen: 5,
+    region: "unova",
+    pokedexes: ["updated-unova"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 14,
+    versionGroupName: "black-2-white-2",
+    flavorVersions: ["black-2"]
+  },
+  {
+    id: "white-2",
+    gen: 5,
+    region: "unova",
+    pokedexes: ["updated-unova"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 14,
+    versionGroupName: "black-2-white-2",
+    flavorVersions: ["white-2"]
   }
 ];
 
