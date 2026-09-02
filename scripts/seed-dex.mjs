@@ -38,7 +38,9 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, unlinkSync } from "
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GEN_MAX_SPECIES, NATIONAL_MAX } from "./lib/gen-config.mjs";
-import { CACHE_DIR } from "./lib/cache.mjs";
+import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
+
+const DRY_RUN = isDryRun();
 
 // The bound for validating a species' national id while seeding a dex.
 // NOT the same as gen-config's NATIONAL_MAX (that constant is 493
@@ -73,9 +75,15 @@ mkdirSync(CACHE, { recursive: true });
 // model. It's replaced by original-johto.json; remove the stale file.
 const staleJohto = join(OUT, "johto.json");
 if (existsSync(staleJohto)) {
-  unlinkSync(staleJohto);
-  console.log("Removed stale src/data/dex/johto.json (replaced by original-johto.json).");
+  if (DRY_RUN) {
+    console.log(`[dry-run] would remove stale ${staleJohto}`);
+  } else {
+    unlinkSync(staleJohto);
+    console.log("Removed stale src/data/dex/johto.json (replaced by original-johto.json).");
+  }
 }
+
+try {
 
 function speciesIdFromUrl(url) {
   const match = url.match(/\/pokemon-species\/(\d+)\/?$/);
@@ -98,6 +106,9 @@ async function fetchPokemon(id) {
   if (existsSync(sharedCachePath)) {
     return JSON.parse(readFileSync(sharedCachePath, "utf8"));
   }
+  if (DRY_RUN) {
+    throw new DryRunNetworkNeeded(`${BASE}/pokemon/${id}`);
+  }
   const res = await fetch(`${BASE}/pokemon/${id}`);
   if (!res.ok) {
     throw new Error(`pokemon/${id} -> HTTP ${res.status}`);
@@ -107,12 +118,29 @@ async function fetchPokemon(id) {
   return data;
 }
 
-for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES)) {
-  const res = await fetch(`${BASE}/pokedex/${pokedexName}`);
-  if (!res.ok) {
-    throw new Error(`pokedex/${pokedexName} -> HTTP ${res.status}`);
+// Fetches a /pokedex/{name} list endpoint, cache-backed (keyed
+// `pokedex-{name}`) same as fetchPokemon above -- so a warm cache lets
+// --dry-run run this seeder's whole body instead of aborting at the
+// first statement.
+async function fetchPokedex(name) {
+  const cachePath = join(CACHE, `pokedex-${name}.json`);
+  if (existsSync(cachePath)) {
+    return JSON.parse(readFileSync(cachePath, "utf8"));
   }
-  const dex = await res.json();
+  if (DRY_RUN) {
+    throw new DryRunNetworkNeeded(`${BASE}/pokedex/${name}`);
+  }
+  const res = await fetch(`${BASE}/pokedex/${name}`);
+  if (!res.ok) {
+    throw new Error(`pokedex/${name} -> HTTP ${res.status}`);
+  }
+  const data = await res.json();
+  writeFileSync(cachePath, JSON.stringify(data));
+  return data;
+}
+
+for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES)) {
+  const dex = await fetchPokedex(pokedexName);
   const rawEntries = dex.pokemon_entries;
 
   if (rawEntries.length !== expectedCount) {
@@ -166,7 +194,7 @@ for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES
     }
   }
 
-  writeFileSync(join(OUT, outFile), JSON.stringify(out));
+  writeOut(join(OUT, outFile), JSON.stringify(out), DRY_RUN);
   console.log(`${pokedexName}: ${out.length} entries -> src/data/dex/${outFile}`);
 }
 
@@ -179,11 +207,7 @@ for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES
 // position -- PokeAPI's national dex entry_number equals the species'
 // national id for every entry, asserted below rather than assumed.
 {
-  const res = await fetch(`${BASE}/pokedex/national`);
-  if (!res.ok) {
-    throw new Error(`pokedex/national -> HTTP ${res.status}`);
-  }
-  const dex = await res.json();
+  const dex = await fetchPokedex("national");
   const kept = dex.pokemon_entries.filter((e) => e.entry_number <= NATIONAL_MAX);
 
   if (kept.length !== NATIONAL_MAX) {
@@ -226,8 +250,12 @@ for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES
     }
   }
 
-  writeFileSync(join(OUT, "national.json"), JSON.stringify(out));
+  writeOut(join(OUT, "national.json"), JSON.stringify(out), DRY_RUN);
   console.log(`national: ${out.length} entries -> src/data/dex/national.json`);
 }
 
 console.log("Seed complete.");
+
+} catch (err) {
+  handleSeedResult(err, DRY_RUN);
+}

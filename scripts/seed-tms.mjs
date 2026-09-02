@@ -54,7 +54,9 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CACHE_DIR } from "./lib/cache.mjs";
+import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
+
+const DRY_RUN = isDryRun();
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "tms");
@@ -98,6 +100,9 @@ async function fetchJson(url, cacheKey) {
   const cachePath = join(CACHE_DIR, `${cacheKey}.json`);
   if (existsSync(cachePath)) {
     return JSON.parse(readFileSync(cachePath, "utf8"));
+  }
+  if (DRY_RUN) {
+    throw new DryRunNetworkNeeded(url);
   }
   const res = await fetch(url);
   if (!res.ok) {
@@ -192,7 +197,7 @@ async function main() {
       throw new Error(`${group}: expected ${expectedCounts.tr} TRs, found ${trCount}`);
     }
 
-    writeFileSync(join(OUT_DIR, `${group}.json`), JSON.stringify(entries));
+    writeOut(join(OUT_DIR, `${group}.json`), JSON.stringify(entries), DRY_RUN);
     console.log(`${group}.json: ${tmCount} TMs, ${hmCount} HMs, ${trCount} TRs`);
   }
 
@@ -200,6 +205,5 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(err);
-  process.exit(1);
+  handleSeedResult(err, DRY_RUN);
 });

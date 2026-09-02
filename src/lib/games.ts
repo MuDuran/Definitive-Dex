@@ -29,6 +29,25 @@ export type GameId =
 
 export type Region = "kanto" | "johto" | "hoenn" | "sinnoh";
 
+// The 10 PokeAPI version-group names used by today's 15 games. Keyed
+// off of, not derived from, the GAMES array below (that array is
+// literal data, not a type-level source) -- so registering a new game
+// whose version group isn't in this union is a compile error in
+// src/lib/tms.ts's FILES_BY_VERSION_GROUP until this union (and that
+// map) are both widened. This is the ONE narrowing this project makes
+// to Game -- see the A4 note in docs/HANDOFF.md.
+export type VersionGroupName =
+  | "red-blue"
+  | "yellow"
+  | "gold-silver"
+  | "crystal"
+  | "ruby-sapphire"
+  | "emerald"
+  | "firered-leafgreen"
+  | "diamond-pearl"
+  | "platinum"
+  | "heartgold-soulsilver";
+
 export interface Game {
   /**
    * Stable id used in URLs (?game=red). TM data is NOT keyed by this id
@@ -52,7 +71,7 @@ export interface Game {
   /** PokeAPI version-group id — source of this game's per-move data. */
   versionGroupId: number;
   /** PokeAPI version-group name — used to filter a Pokémon's learnset. */
-  versionGroupName: string;
+  versionGroupName: VersionGroupName;
   /** PokeAPI version names whose flavor text this game shows. */
   flavorVersions: string[];
   /** Which mechanics this game's UI should surface (TMs, HMs, TRs, abilities, held items). */

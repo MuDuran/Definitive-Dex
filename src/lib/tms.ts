@@ -9,7 +9,7 @@ import diamondPearl from "@/data/tms/diamond-pearl.json";
 import platinum from "@/data/tms/platinum.json";
 import heartgoldSoulsilver from "@/data/tms/heartgold-soulsilver.json";
 import { GAMES } from "@/lib/games";
-import type { GameId } from "@/lib/games";
+import type { GameId, VersionGroupName } from "@/lib/games";
 
 // TM/HM rosters for Generations I-III.
 //
@@ -35,7 +35,7 @@ export interface TmEntry {
   move: string;
 }
 
-const FILES_BY_VERSION_GROUP: Record<string, TmEntry[]> = {
+const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   "red-blue": redBlue as TmEntry[],
   yellow: yellow as TmEntry[],
   "gold-silver": goldSilver as TmEntry[],
@@ -71,7 +71,7 @@ const ALL_GAME_IDS_TOTALITY_CHECK: Record<GameId, true> = {
 };
 const ALL_GAME_IDS = Object.keys(ALL_GAME_IDS_TOTALITY_CHECK) as GameId[];
 
-const VERSION_GROUP_BY_GAME_PARTIAL: Partial<Record<GameId, string>> = GAMES.reduce<Partial<Record<GameId, string>>>(
+const VERSION_GROUP_BY_GAME_PARTIAL: Partial<Record<GameId, VersionGroupName>> = GAMES.reduce<Partial<Record<GameId, VersionGroupName>>>(
   (acc, g) => {
     acc[g.id] = g.versionGroupName;
     return acc;
@@ -89,7 +89,7 @@ for (const id of ALL_GAME_IDS) {
   }
 }
 
-const VERSION_GROUP_BY_GAME = VERSION_GROUP_BY_GAME_PARTIAL as Record<GameId, string>;
+const VERSION_GROUP_BY_GAME = VERSION_GROUP_BY_GAME_PARTIAL as Record<GameId, VersionGroupName>;
 
 const MOVE_MAPS_BY_VERSION_GROUP = new Map<string, Map<string, TmEntry>>(
   Object.entries(FILES_BY_VERSION_GROUP).map(([vg, entries]) => [

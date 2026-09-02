@@ -26,7 +26,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, TARGET_GENS } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
@@ -235,7 +235,7 @@ async function main() {
       if (genName === "gen1") snapshots[1] = cloneSnapshot();
     }
 
-    for (const g of [1, 2, 3, 4]) {
+    for (const g of TARGET_GENS) {
       const ours = JSON.parse(readFileSync(join(MOVES_DIR, `gen${g}.json`), "utf8"));
       const oursById = new Map(ours.map((m) => [m.id, m]));
       if (ours.length !== GEN_MAX_MOVE_ID[g]) {
@@ -411,7 +411,7 @@ async function main() {
     // --- Gen IV (Milestone 9b part 2) ---
     // GEN_MAX_MOVE_ID[4] = 467 is asserted structurally above (ours.length
     // check against GEN_MAX_MOVE_ID[g]) and live in seed-moves.mjs's
-    // verifyGen4MoveCap(); confirmed live against PokeAPI /generation/4
+    // verifyMoveCap(gen); confirmed live against PokeAPI /generation/4
     // 2026-08-30: exactly 113 moves introduced, ids 355-467, contiguous.
 
     // THE DANGEROUS ONE: Curse must stay typeless ('unknown') through

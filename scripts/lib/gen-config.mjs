@@ -22,6 +22,17 @@ export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493 };
 // same assertion baked into the seeder itself).
 export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467 };
 
+// Per-generation move-id range for the "live cap" assertion (verifyMoveCap
+// in seed-moves.mjs / verify-moves.mjs): `min` is the lowest move id
+// introduced in generation `gen`, `count` is how many moves that
+// generation introduces (min..min+count-1 must be contiguous with no
+// gaps, per PokeAPI /generation/{gen}). Only gen 4 is populated today --
+// gens 1-3 don't need this shape (their "introduced" range is just
+// 1..GEN_MAX_MOVE_ID[gen], no lower bound to check) and gen 5 is the
+// next milestone's job, not this one's -- do NOT add a gen 5 entry here
+// as part of M10 Task 0.
+export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 } };
+
 // NATIONAL_MAX bumped 386 -> 493 in M9c part 2, now that Gen IV sprites
 // (diamond-pearl, platinum, heartgold-soulsilver + a widened default.json)
 // give this project real coverage of the whole 1-493 range. Audited every

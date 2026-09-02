@@ -41,15 +41,20 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEN_MAX_MOVE_ID } from "./lib/gen-config.mjs";
-import { CACHE_DIR } from "./lib/cache.mjs";
+import { GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, TARGET_GENS } from "./lib/gen-config.mjs";
+import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "moves");
 const TYPE_CHANGES_PATH = join(__dirname, "..", "src", "data", "history", "type-changes.json");
 const MOVE_OVERRIDES_PATH = join(__dirname, "..", "src", "data", "history", "move-overrides.json");
 
-const MAX_ID = GEN_MAX_MOVE_ID[4];
+const DRY_RUN = isDryRun();
+// The highest move id this project seeds data for, across every
+// generation it covers -- derived from GEN_MAX_MOVE_ID rather than
+// hardcoded to gen 4, so widening that table (a future milestone) is
+// enough on its own to widen what this seeder fetches.
+const MAX_ID = Math.max(...Object.values(GEN_MAX_MOVE_ID));
 const CONCURRENCY = 8;
 
 // Static version-group name -> generation map. Built from all version
@@ -159,6 +164,9 @@ async function fetchMove(id) {
     return JSON.parse(readFileSync(cachePath, "utf8"));
   }
   const url = `https://pokeapi.co/api/v2/move/${id}`;
+  if (DRY_RUN) {
+    throw new DryRunNetworkNeeded(url);
+  }
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`fetch ${url} -> HTTP ${res.status}`);
@@ -270,18 +278,35 @@ function fieldToKey(field) {
   return field;
 }
 
-// GEN_MAX_MOVE_ID[4] (467, Shadow Force) is asserted live against
-// PokeAPI /generation/4, rather than just trusted as a hardcoded
-// constant: fetches the generation's move list and fails loudly if the
-// live data disagrees on count, contiguity, or the id range. This
-// mirrors the standing project rule that curated caps be re-verified
-// against the source, not just carried forward from a prior milestone.
-async function verifyGen4MoveCap() {
-  const res = await fetch("https://pokeapi.co/api/v2/generation/4");
-  if (!res.ok) {
-    throw new Error(`fetch generation/4 -> HTTP ${res.status}`);
+// GEN_MAX_MOVE_ID[gen] is asserted live against PokeAPI /generation/{gen}
+// rather than just trusted as a hardcoded constant: fetches the
+// generation's move list and fails loudly if the live data disagrees on
+// count, contiguity, or the id range. This mirrors the standing project
+// rule that curated caps be re-verified against the source, not just
+// carried forward from a prior milestone. Only generations present in
+// GEN_MOVE_RANGE (gen-config.mjs) are checked this way today (gen 4) --
+// widening that table is a later milestone's job.
+async function verifyMoveCap(gen) {
+  const range = GEN_MOVE_RANGE[gen];
+  if (!range) return; // no live-cap range configured for this gen yet
+
+  const url = `https://pokeapi.co/api/v2/generation/${gen}`;
+  const cachePath = join(CACHE_DIR, `generation-${gen}.json`);
+  let json;
+  if (existsSync(cachePath)) {
+    json = JSON.parse(readFileSync(cachePath, "utf8"));
+  } else {
+    if (DRY_RUN) {
+      throw new DryRunNetworkNeeded(url);
+    }
+    mkdirSync(CACHE_DIR, { recursive: true });
+    const res = await fetch(url);
+    if (!res.ok) {
+      throw new Error(`fetch generation/${gen} -> HTTP ${res.status}`);
+    }
+    json = await res.json();
+    writeFileSync(cachePath, JSON.stringify(json));
   }
-  const json = await res.json();
   const ids = json.moves
     .map((m) => Number(m.url.match(/\/move\/(\d+)\//)?.[1]))
     .filter((id) => Number.isInteger(id))
@@ -289,32 +314,34 @@ async function verifyGen4MoveCap() {
 
   if (ids.length !== json.moves.length) {
     throw new Error(
-      `generation/4 live check: failed to parse a move id out of ${json.moves.length - ids.length} URL(s)`
+      `generation/${gen} live check: failed to parse a move id out of ${json.moves.length - ids.length} URL(s)`
     );
   }
-  if (ids.length !== 113) {
-    throw new Error(`generation/4 live check: expected 113 moves introduced in Gen IV, PokeAPI returned ${ids.length}`);
+  if (ids.length !== range.count) {
+    throw new Error(`generation/${gen} live check: expected ${range.count} moves introduced in Gen ${gen}, PokeAPI returned ${ids.length}`);
   }
   const min = ids[0];
   const max = ids[ids.length - 1];
-  if (min !== 355) {
-    throw new Error(`generation/4 live check: expected the lowest gen4 move id to be 355, got ${min}`);
+  if (min !== range.min) {
+    throw new Error(`generation/${gen} live check: expected the lowest gen${gen} move id to be ${range.min}, got ${min}`);
   }
-  if (max !== GEN_MAX_MOVE_ID[4]) {
+  if (max !== GEN_MAX_MOVE_ID[gen]) {
     throw new Error(
-      `generation/4 live check: GEN_MAX_MOVE_ID[4]=${GEN_MAX_MOVE_ID[4]} but PokeAPI's highest gen4 move id is ${max} -- update gen-config.mjs`
+      `generation/${gen} live check: GEN_MAX_MOVE_ID[${gen}]=${GEN_MAX_MOVE_ID[gen]} but PokeAPI's highest gen${gen} move id is ${max} -- update gen-config.mjs`
     );
   }
   for (let id = min; id <= max; id++) {
     if (!ids.includes(id)) {
-      throw new Error(`generation/4 live check: move id ${id} is missing from the gen4 introduced-moves range (${min}-${max})`);
+      throw new Error(`generation/${gen} live check: move id ${id} is missing from the gen${gen} introduced-moves range (${min}-${max})`);
     }
   }
-  console.log(`Live check OK: PokeAPI generation/4 reports 113 moves, ids ${min}-${max}, contiguous.`);
+  console.log(`Live check OK: PokeAPI generation/${gen} reports ${range.count} moves, ids ${min}-${max}, contiguous.`);
 }
 
 async function main() {
-  await verifyGen4MoveCap();
+  for (const g of TARGET_GENS) {
+    await verifyMoveCap(g);
+  }
 
   const typeChanges = JSON.parse(readFileSync(TYPE_CHANGES_PATH, "utf8"));
   const typeOverride = new Map(typeChanges.moves.map((m) => [m.name, m]));
@@ -335,7 +362,7 @@ async function main() {
   const disagreements = [];
   mkdirSync(OUT_DIR, { recursive: true });
 
-  for (const g of [1, 2, 3, 4]) {
+  for (const g of TARGET_GENS) {
     const out = [];
     let diffCount = 0;
     for (let id = 1; id <= GEN_MAX_MOVE_ID[g]; id++) {
@@ -354,7 +381,7 @@ async function main() {
       if (differs) diffCount++;
     }
     out.sort((a, b) => a.id - b.id);
-    writeFileSync(join(OUT_DIR, `gen${g}.json`), JSON.stringify(out));
+    writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(out), DRY_RUN);
     console.log(`gen${g}.json: ${out.length} moves, ${diffCount} differ from current API values`);
   }
 
@@ -366,7 +393,4 @@ async function main() {
   console.log("\nSeed complete.");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main().catch((err) => handleSeedResult(err, DRY_RUN));

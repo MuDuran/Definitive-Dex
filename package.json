@@ -20,6 +20,7 @@
     "verify:tms": "node scripts/verify-tms.mjs",
     "verify:type-chart": "node scripts/verify-type-chart.mjs",
     "verify:capabilities": "node scripts/verify-capabilities.mjs",
+    "verify:seeders": "node scripts/verify-seeders.mjs",
     "verify:all": "node scripts/verify-all.mjs",
     "verify:offline": "node scripts/verify-all.mjs --offline",
     "seed:sprites": "node scripts/seed-sprites.mjs",

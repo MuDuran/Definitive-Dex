@@ -13,7 +13,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NATIONAL_MAX, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
-import { CACHE_DIR } from "./lib/cache.mjs";
+import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
+
+const DRY_RUN = isDryRun();
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "data", "sprites");
@@ -89,6 +91,9 @@ mkdirSync(CACHE_DIR, { recursive: true });
 async function fetchPokemon(id) {
   const file = join(CACHE_DIR, `${id}.json`);
   if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8"));
+  if (DRY_RUN) {
+    throw new DryRunNetworkNeeded(`${BASE}/pokemon/${id}`);
+  }
   const res = await fetch(`${BASE}/pokemon/${id}`);
   if (!res.ok) throw new Error(`HTTP ${res.status} for pokemon/${id}`);
   const data = await res.json();
@@ -123,6 +128,8 @@ for (const [key, { transparentPreferred }] of Object.entries(KEYS)) {
     fallbackIds[key] = [];
   }
 }
+
+try {
 
 let done = 0;
 await pool(ids, POOL_SIZE, async (id) => {
@@ -209,9 +216,9 @@ for (const [id, url] of Object.entries(defaultSprites)) {
 // --- Write + report --------------------------------------------------------
 
 for (const key of Object.keys(KEYS)) {
-  writeFileSync(join(OUT, `${key}.json`), JSON.stringify(out[key]));
+  writeOut(join(OUT, `${key}.json`), JSON.stringify(out[key]), DRY_RUN);
 }
-writeFileSync(join(OUT, "default.json"), JSON.stringify(defaultSprites));
+writeOut(join(OUT, "default.json"), JSON.stringify(defaultSprites), DRY_RUN);
 
 console.log("Per-key coverage:");
 for (const key of Object.keys(KEYS)) {
@@ -219,3 +226,7 @@ for (const key of Object.keys(KEYS)) {
 }
 console.log(`  ${"default".padEnd(18)} ${Object.keys(defaultSprites).length}`);
 console.log("Seed complete.");
+
+} catch (err) {
+  handleSeedResult(err, DRY_RUN);
+}

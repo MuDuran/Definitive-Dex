@@ -29,7 +29,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
-import { CACHE_DIR } from "./lib/cache.mjs";
+import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult, fetchTextCached } from "./lib/cache.mjs";
+
+const DRY_RUN = isDryRun();
 
 // Pinned to a specific commit so re-running this script is reproducible.
 // Obtained via: GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
@@ -63,6 +65,9 @@ async function fetchAbilityGen(name) {
   if (existsSync(file)) {
     data = JSON.parse(readFileSync(file, "utf8"));
   } else {
+    if (DRY_RUN) {
+      throw new DryRunNetworkNeeded(`https://pokeapi.co/api/v2/ability/${name}`);
+    }
     const res = await fetch(`https://pokeapi.co/api/v2/ability/${name}`);
     if (!res.ok) throw new Error(`HTTP ${res.status} for ability/${name}`);
     data = await res.json();
@@ -116,13 +121,8 @@ const GEN3_ABILITY_FIXES = new Map();
 // pick it up if Showdown ever adds one).
 const CHAIN = SHOWDOWN_CHAIN;
 
-async function fetchText(url) {
-  const res = await fetch(url);
-  if (res.status === 404) return null;
-  if (!res.ok) {
-    throw new Error(`fetch ${url} -> HTTP ${res.status}`);
-  }
-  return res.text();
+async function fetchText(url, key) {
+  return fetchTextCached(url, key, CACHE_DIR, { tolerate404: true });
 }
 
 // Extracts top-level `key: { ... },` species blocks from a Showdown
@@ -206,14 +206,14 @@ async function main() {
   console.log(`Pinned Pokemon Showdown commit: ${SHOWDOWN_SHA}`);
 
   console.log("Fetching current (latest-gen) pokedex.ts ...");
-  const currentText = await fetchText(`${RAW_BASE}/pokedex.ts`);
+  const currentText = await fetchText(`${RAW_BASE}/pokedex.ts`, "showdown-pokedex");
   if (!currentText) throw new Error("failed to fetch data/pokedex.ts");
   const currentEntries = parseEntries(currentText);
 
   const modTexts = {};
   for (const gen of CHAIN) {
     console.log(`Fetching mods/${gen}/pokedex.ts ...`);
-    modTexts[gen] = await fetchText(`${RAW_BASE}/mods/${gen}/pokedex.ts`);
+    modTexts[gen] = await fetchText(`${RAW_BASE}/mods/${gen}/pokedex.ts`, `showdown-mods-${gen}-pokedex`);
     if (modTexts[gen] === null) {
       console.log(`  (no pokedex.ts for ${gen} in this checkout -- skipping)`);
     }
@@ -319,6 +319,9 @@ async function main() {
   async function fetchPokemonSpeciesName(id) {
     const file = join(ABILITY_CACHE_DIR, `species-${id}.json`);
     if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")).name;
+    if (DRY_RUN) {
+      throw new DryRunNetworkNeeded(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
+    }
     mkdirSync(ABILITY_CACHE_DIR, { recursive: true });
     const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
     if (!res.ok) throw new Error(`HTTP ${res.status} for pokemon-species/${id}`);
@@ -628,10 +631,10 @@ async function main() {
   }
 
   mkdirSync(OUT_DIR, { recursive: true });
-  writeFileSync(join(OUT_DIR, "gen1.json"), JSON.stringify(gen1Out));
-  writeFileSync(join(OUT_DIR, "gen2.json"), JSON.stringify(gen2Out));
-  writeFileSync(join(OUT_DIR, "gen3.json"), JSON.stringify(gen3Out));
-  writeFileSync(join(OUT_DIR, "gen4.json"), JSON.stringify(gen4Out));
+  writeOut(join(OUT_DIR, "gen1.json"), JSON.stringify(gen1Out), DRY_RUN);
+  writeOut(join(OUT_DIR, "gen2.json"), JSON.stringify(gen2Out), DRY_RUN);
+  writeOut(join(OUT_DIR, "gen3.json"), JSON.stringify(gen3Out), DRY_RUN);
+  writeOut(join(OUT_DIR, "gen4.json"), JSON.stringify(gen4Out), DRY_RUN);
 
   // --- Summary ---
   function countDiffs(a, b, ids) {
@@ -676,7 +679,4 @@ async function main() {
   console.log("Seed complete.");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main().catch((err) => handleSeedResult(err, DRY_RUN));

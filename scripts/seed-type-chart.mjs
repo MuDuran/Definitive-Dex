@@ -37,7 +37,9 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TARGET_GENS } from "./lib/gen-config.mjs";
-import { CACHE_DIR } from "./lib/cache.mjs";
+import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
+
+const DRY_RUN = isDryRun();
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -75,6 +77,9 @@ async function fetchJson(url, cacheKey) {
   const cachePath = join(CACHE_DIR, `${cacheKey}.json`);
   if (existsSync(cachePath)) {
     return JSON.parse(readFileSync(cachePath, "utf8"));
+  }
+  if (DRY_RUN) {
+    throw new DryRunNetworkNeeded(url);
   }
   const res = await fetch(url);
   if (!res.ok) {
@@ -205,7 +210,7 @@ async function main() {
   for (const g of TARGET_GENS) {
     const chart = buildChartForGen(types, g);
     charts[g] = chart;
-    writeFileSync(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart));
+    writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart), DRY_RUN);
     console.log(`gen${g}.json: ${Object.keys(chart).length} attacker types`);
   }
 
@@ -228,7 +233,4 @@ async function main() {
   console.log("\nSeed complete.");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main().catch((err) => handleSeedResult(err, DRY_RUN));

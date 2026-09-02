@@ -242,19 +242,39 @@ const HARD_GAMES = [
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));
 
 check(
-  `GAMES array contains exactly the ${HARD_GAMES.length} expected game ids`,
+  `GAMES array contains exactly the ${HARD_GAMES.length} expected game ids (update HARD_GAMES when registering games)`,
   parsedGames.length === HARD_GAMES.length &&
     HARD_GAMES.every((h) => parsedById.has(h.id)) &&
     parsedGames.every((g) => HARD_GAMES.some((h) => h.id === g.id)),
   `got [${parsedGames.map((g) => g.id).join(", ")}]`
 );
 
+// A game with a bespoke inline capabilities object (rather than
+// DEFAULT_CAPS) is expected once LGPE/PLA (M12/M14) register games
+// whose capabilities genuinely differ -- so "resolves to DEFAULT_CAPS"
+// can't be a blanket assertion over HARD_GAMES forever. Every game
+// whose PARSED capabilities is inline must be listed here, and every
+// listed id must actually be inline -- checked both directions, same
+// shape as the EXPECTED_NO_* allowlists above. Empty today.
+const EXPECTED_INLINE_CAPS = [];
+
 for (const h of HARD_GAMES) {
   const g = parsedById.get(h.id);
   if (!check(`games.ts has an entry for id "${h.id}"`, !!g)) continue;
   check(`${h.id}: versionGroupName === "${h.versionGroupName}"`, g.versionGroupName === h.versionGroupName, `got ${g.versionGroupName}`);
   check(`${h.id}: gen === ${h.gen}`, g.gen === h.gen, `got ${g.gen}`);
-  check(`${h.id}: capabilities resolves to DEFAULT_CAPS`, g.capabilitiesRaw === "DEFAULT_CAPS", `got ${g.capabilitiesRaw}`);
+
+  const listedInline = EXPECTED_INLINE_CAPS.includes(h.id);
+  const expectedRaw = listedInline ? "inline" : "DEFAULT_CAPS";
+  check(
+    `${h.id}: capabilities resolves to ${expectedRaw} (${listedInline ? "listed" : "not listed"} in EXPECTED_INLINE_CAPS -- update that list when registering a game with bespoke capabilities)`,
+    g.capabilitiesRaw === expectedRaw,
+    `got ${g.capabilitiesRaw}`
+  );
+}
+
+for (const id of EXPECTED_INLINE_CAPS) {
+  check(`EXPECTED_INLINE_CAPS entry "${id}" exists in GAMES`, parsedById.has(id));
 }
 
 // ---------------------------------------------------------------------
@@ -297,12 +317,85 @@ for (const [vg, hasTms] of vgHasTms) {
   }
 }
 
-const versionGroupsWithoutTms = [...vgHasTms.entries()].filter(([, hasTms]) => !hasTms).map(([vg]) => vg);
-check(
-  "no game currently declares hasTms:false (today's baseline)",
-  versionGroupsWithoutTms.length === 0,
-  `got ${JSON.stringify(versionGroupsWithoutTms)}`
-);
+// ---------------------------------------------------------------------
+// 3b. Explicit per-capability allowlists, replacing the old hardcoded
+// "today's baseline" assertions ("no game declares hasTms:false", "every
+// game has abilities/HMs", "no game declares TRs"). Those baselines
+// break BY DESIGN once LGPE (no abilities/held items, M12) and Legends
+// Arceus (no TMs, M14) are registered -- an allowlist that must be
+// updated in the same PR that registers such a game is the point, a
+// silent pass/fail flip is not. Every game whose PARSED capabilities
+// flag is false/true (see `expectedWhenListed` per call) must appear in
+// the matching allowlist below, and every id in an allowlist must
+// actually have that flag -- checked both directions. All four are
+// empty today: no game diverges from the Gen I-IV baseline yet.
+// ---------------------------------------------------------------------
+
+const EXPECTED_NO_TMS = [];
+const EXPECTED_NO_ABILITIES = [];
+const EXPECTED_NO_HMS = [];
+const EXPECTED_TRS = [];
+
+function checkAllowlist(capField, allowlist, expectedWhenListed) {
+  const listedSet = new Set(allowlist);
+  for (const g of parsedGames) {
+    if (!g.capabilities) continue;
+    const value = g.capabilities[capField];
+    const listed = listedSet.has(g.id);
+    const expected = listed ? expectedWhenListed : !expectedWhenListed;
+    check(
+      `${g.id}: capabilities.${capField} === ${expected} (${listed ? "listed" : "not listed"} in EXPECTED list for ${capField})`,
+      value === expected,
+      `got ${value}`
+    );
+  }
+  for (const id of allowlist) {
+    check(`allowlist entry "${id}" (for ${capField}) exists in GAMES`, parsedById.has(id));
+  }
+}
+
+checkAllowlist("hasTms", EXPECTED_NO_TMS, false);
+checkAllowlist("hasAbilities", EXPECTED_NO_ABILITIES, false);
+checkAllowlist("hasHms", EXPECTED_NO_HMS, false);
+checkAllowlist("hasTrs", EXPECTED_TRS, true);
+
+// ---------------------------------------------------------------------
+// 3c. Cross-check capabilities against the actual TM/HM data content
+// (kind:"tr" / kind:"hm" entries), grouped by version group since TM
+// files are keyed by version group, not by individual game.
+// ---------------------------------------------------------------------
+
+function loadTmFile(vg) {
+  if (!tmsFileNames.has(vg)) return [];
+  return JSON.parse(readFileSync(join(TMS_DIR, `${vg}.json`), "utf8"));
+}
+
+const vgToGames = new Map();
+for (const g of parsedGames) {
+  if (!g.versionGroupName) continue;
+  if (!vgToGames.has(g.versionGroupName)) vgToGames.set(g.versionGroupName, []);
+  vgToGames.get(g.versionGroupName).push(g);
+}
+
+for (const [vg, games] of vgToGames) {
+  const entries = loadTmFile(vg);
+  const hasTrEntries = entries.some((e) => e.kind === "tr");
+  const hasHmEntries = entries.some((e) => e.kind === "hm");
+
+  for (const g of games) {
+    if (!g.capabilities) continue;
+    check(
+      `${g.id} (${vg}): capabilities.hasTrs === ${g.capabilities.hasTrs}, TM file has kind:"tr" entries === ${hasTrEntries}`,
+      g.capabilities.hasTrs === hasTrEntries,
+      `hasTrs=${g.capabilities.hasTrs} fileHasTr=${hasTrEntries}`
+    );
+    check(
+      `${g.id} (${vg}): capabilities.hasHms === ${g.capabilities.hasHms}, TM file has kind:"hm" entries === ${hasHmEntries}`,
+      g.capabilities.hasHms === hasHmEntries,
+      `hasHms=${g.capabilities.hasHms} fileHasHm=${hasHmEntries}`
+    );
+  }
+}
 
 // ---------------------------------------------------------------------
 // 4. gameHasAbilities()'s `gen >= 3` guard is still present alongside

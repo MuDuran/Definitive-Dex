@@ -27,7 +27,8 @@ const GATES = [
   "evolution",
   "tms",
   "type-chart",
-  "capabilities"
+  "capabilities",
+  "seeders"
 ];
 
 const results = [];
