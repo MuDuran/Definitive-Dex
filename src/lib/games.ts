@@ -27,7 +27,11 @@ export type GameId =
   | "heartgold"
   | "soulsilver";
 
-export type Region = "kanto" | "johto" | "hoenn" | "sinnoh";
+// "unova" is added here (M10 Task a) for the two new dexes below in
+// dex.ts to type-check (POKEDEX_REGION_KEY) even though no Gen V game is
+// registered in GAMES yet -- GENERATIONS/GAMES stay [1,2,3,4] until a
+// later M10 step actually widens them.
+export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova";
 
 // The 10 PokeAPI version-group names used by today's 15 games. Keyed
 // off of, not derived from, the GAMES array below (that array is

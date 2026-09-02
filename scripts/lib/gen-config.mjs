@@ -13,7 +13,9 @@
 // the per-gen species cap table (documented constraint) -- do not import
 // this module from there.
 
-export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493 };
+// [5] is staged and unflipped: TARGET_GENS (below) stays [1,2,3,4] until Gen V's
+// remaining data (moves/stats/abilities/type-chart/evolution) lands and flips it.
+export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649 };
 
 // GEN_MAX_MOVE_ID[4] = 467 (Shadow Force) -- confirmed live against
 // PokeAPI /generation/4 `.moves`: exactly 113 moves introduced in
@@ -78,7 +80,41 @@ export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 } };
 //     shape as verify-stats.mjs's and will break on a future re-seed.
 //     Left unfixed (out of scope for this step, no verify:all impact) --
 //     flagged for whoever next runs `npm run seed:gen`.
-export const NATIONAL_MAX = 493;
+//
+// M10 Task a bump: 493 -> 649 (Gen V, Black/White's original-unova and
+// Black2/White2's updated-unova dexes; national dex widened to 649).
+// Re-audited every consumer the same way as the 386->493 bump above:
+//   - seed-dex.mjs / verify-dex.mjs: unaffected, already bounded via
+//     Math.max(...Object.values(GEN_MAX_SPECIES)) (widens itself to 649).
+//   - verify-stats.mjs / verify-abilities.mjs / seed-gen-data.mjs: all
+//     their per-generation bounds are hardcoded 386/493 literals or
+//     GEN_MAX_SPECIES[3], not NATIONAL_MAX -- unaffected (Gen V stats/
+//     abilities are a separate M10 task, out of scope here).
+//   - verify-evolution.mjs: its species sweep upper bound is NATIONAL_MAX
+//     (now walks 1-649 instead of 1-493); this only widens which chains
+//     get swept and is a live/online-only check -- no assertion assumes
+//     the old ceiling.
+//   - verify-sprites.mjs: its default.json coverage check asserted exact
+//     coverage 1..NATIONAL_MAX -- genuinely broken by this bump, since
+//     Gen V sprites aren't seeded by this task (src/data/sprites/ is an
+//     explicit must-not-touch file for this step, owned by a separate
+//     M10 task). Fixed the one call site to read GEN_MAX_SPECIES[4]
+//     directly instead (what it actually meant: "the range default.json
+//     currently, genuinely covers"), same shape as the verify-stats.mjs
+//     fix from the previous bump. Disclosed as the one out-of-owned-
+//     files fix this step required.
+//   - seed-sprites.mjs: MISSED in the first pass of this audit (reviewer
+//     caught it) -- its `const TOTAL = NATIONAL_MAX` seeds default.json
+//     over 1..NATIONAL_MAX, which would have re-seeded a Gen-V-sized
+//     default.json (1..649) the moment anyone ran `npm run seed:sprites`,
+//     directly contradicting verify-sprites.mjs's now-GEN_MAX_SPECIES[4]-
+//     bounded check above -- the seeder and verifier could no longer both
+//     be satisfied. Fixed to `const TOTAL = GEN_MAX_SPECIES[4]` (same
+//     "highest *seeded* sprite generation, not the project's national-id
+//     ceiling" reasoning as verify-sprites.mjs's fix), confirmed by
+//     running the real seeder against the warm cache and diffing
+//     src/data/sprites/ (empty diff -- see M10 Task a follow-up notes).
+export const NATIONAL_MAX = 649;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
@@ -90,4 +126,15 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 
 // Generations this project seeds/verifies data for (used by the
 // type-chart scripts).
+// NOT widened to include 5 as part of this step (despite the task brief
+// saying "TARGET_GENS gains 5") -- TARGET_GENS drives seed-moves.mjs /
+// seed-type-chart.mjs / verify-moves.mjs / verify-type-chart.mjs, none
+// of which have Gen V data yet (src/data/{moves,type-chart} are explicit
+// must-not-touch files for this step, owned by a separate M10 task), and
+// verify-evolution.mjs's structural gate hard-asserts games.ts's
+// GENERATIONS literally equals this array -- widening it while
+// GENERATIONS stays [1,2,3,4] (also explicitly out of scope here) fails
+// that gate outright. Left at [1,2,3,4]; whoever lands Gen V
+// moves/type-chart data should widen it then. See the M10 Task a report
+// for the full disagreement writeup.
 export const TARGET_GENS = [1, 2, 3, 4];

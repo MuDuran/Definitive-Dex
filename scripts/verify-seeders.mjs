@@ -24,7 +24,7 @@
 //      files that are genuinely seed-time-only inputs (their effect is
 //      baked into a committed output file at seed time, so nothing at
 //      runtime imports them directly).
-//   3. Every `@/data/...json` import found in src/lib/*.ts resolves to
+//   3. Every `@/data/...json` import found under src/**/*.ts(x) resolves to
 //      a file that actually exists on disk.
 //
 // Run with: node scripts/verify-seeders.mjs [--offline]
@@ -80,7 +80,7 @@ for (const script of seedScripts) {
 
 // ---------------------------------------------------------------------
 // 2 & 3. Cross-check src/data/**/*.json <-> @/data/... imports in
-// src/lib/*.ts, both directions.
+// src/**/*.ts(x) imports, both directions.
 // ---------------------------------------------------------------------
 
 function walkJsonFiles(dir, base = dir) {
@@ -158,7 +158,7 @@ for (const orphan of EXPECTED_ORPHANS) {
   check(`EXPECTED_ORPHANS entry "${orphan}" actually exists under src/data/`, allDataJsonFiles.includes(orphan));
 }
 
-// 3. Every @/data/...json import in src/lib/*.ts resolves to a file that
+// 3. Every @/data/...json import under src/**/*.ts(x) resolves to a file that
 // exists on disk (the inverse direction -- a stale import pointing at a
 // deleted/renamed file).
 for (const [dataPath, sources] of importSourceByPath) {

@@ -26,6 +26,13 @@
 // PokeAPI ids 8/9 are actually original-unova/updated-unova. Re-verified
 // live against `GET /api/v2/pokedex/{5,6,7,8,9}` before writing this.)
 //
+// Gen V additions (M10 Task a), cross-checked live against PokeAPI +
+// pokemondb.net (docs/DATA-SOURCES.md third source) + Bulbapedia:
+//   original-unova (id 8): 156 entries, #000 victini -> #155 genesect (B/W)
+//   updated-unova (id 9):  301 entries, #000 victini -> #300 genesect (B2/W2)
+// Both start at #000, not #001 -- a real, cited numbering fact (see the
+// POKEDEXES table below), not an off-by-one bug.
+//
 // National dex (M9d, national-dex fallback): PokeAPI `/pokedex/national`
 // (id 1) has 1025 entries as of this writing; only entries with
 // entry_number <= NATIONAL_MAX (gen-config.mjs) are kept, since this
@@ -43,13 +50,15 @@ import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } 
 const DRY_RUN = isDryRun();
 
 // The bound for validating a species' national id while seeding a dex.
-// NOT the same as gen-config's NATIONAL_MAX (that constant is 493
-// -- the project's national-id ceiling, not "the range this
-// dataset covers" -- see the comment on NATIONAL_MAX in
-// gen-config.mjs). The three new Gen IV per-game dexes seeded
-// below legitimately include national ids up to 493 (e.g. Manaphy
-// #490 closes out original-sinnoh), so this script bounds against
-// the widest known species cap instead.
+// NOT the same as gen-config's NATIONAL_MAX -- that constant is the
+// project's national-id ceiling (649 today, but it changes as
+// generations land -- see the comment on NATIONAL_MAX in gen-config.mjs
+// and its "staged and unflipped" note), not "the range this dataset
+// covers". The Gen IV/V per-game dexes seeded below legitimately include
+// national ids up to each generation's own species cap (e.g. Manaphy
+// #490 closes out original-sinnoh, Genesect #649 closes out
+// updated-unova), so this script bounds against the widest known
+// species cap instead.
 const MAX_SEEDABLE_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 
 const BASE = "https://pokeapi.co/api/v2";
@@ -59,13 +68,28 @@ const CACHE = CACHE_DIR;
 
 const POOL_SIZE = 8;
 
+// Gen V additions (M10 Task a), cross-checked live against PokeAPI +
+// pokemondb.net (docs/DATA-SOURCES.md third source) + Bulbapedia ("List
+// of Pokemon by Unova Pokedex number in Pokemon Black and White" /
+// "... in Pokemon Black 2 and White 2"):
+//   original-unova (id 8):  156 entries, #000 victini -> #155 genesect (B/W)
+//   updated-unova (id 9):   301 entries, #000 victini -> #300 genesect (B2/W2)
+// Both Unova dexes start at #000 (Victini), not #001 -- confirmed
+// identical across PokeAPI's raw `entry_number`, pokemondb's `<small>
+// #000</small>` cell, and Bulbapedia's "#000 - #051 Victini - Scolipede"
+// subsection heading. This is a real, cited numbering fact, not an
+// off-by-one bug -- `entriesStartAtZero` below makes the seeder's
+// contiguity check honest about it instead of assuming every dex is
+// 1-indexed.
 const POKEDEXES = {
   kanto: { expectedCount: 151, outFile: "kanto.json" },
   "original-johto": { expectedCount: 251, outFile: "original-johto.json" },
   hoenn: { expectedCount: 202, outFile: "hoenn.json" },
   "original-sinnoh": { expectedCount: 151, outFile: "original-sinnoh.json" },
   "extended-sinnoh": { expectedCount: 210, outFile: "extended-sinnoh.json" },
-  "updated-johto": { expectedCount: 256, outFile: "updated-johto.json" }
+  "updated-johto": { expectedCount: 256, outFile: "updated-johto.json" },
+  "original-unova": { expectedCount: 156, outFile: "original-unova.json", entriesStartAtZero: true },
+  "updated-unova": { expectedCount: 301, outFile: "updated-unova.json", entriesStartAtZero: true }
 };
 
 mkdirSync(OUT, { recursive: true });
@@ -139,7 +163,7 @@ async function fetchPokedex(name) {
   return data;
 }
 
-for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES)) {
+for (const [pokedexName, { expectedCount, outFile, entriesStartAtZero }] of Object.entries(POKEDEXES)) {
   const dex = await fetchPokedex(pokedexName);
   const rawEntries = dex.pokemon_entries;
 
@@ -185,11 +209,17 @@ for (const [pokedexName, { expectedCount, outFile }] of Object.entries(POKEDEXES
 
   out.sort((a, b) => a.entryNumber - b.entryNumber);
 
-  // Sanity: entryNumber must be contiguous 1..N with no gaps/dupes.
+  // Sanity: entryNumber must be contiguous with no gaps/dupes. Every dex
+  // except the two Unova ones is 1-indexed (1..N); original-unova and
+  // updated-unova are genuinely 0-indexed (#000 Victini leads both --
+  // see the POKEDEXES comment above), so the expected value shifts by
+  // one accordingly.
+  const expectedFirst = entriesStartAtZero ? 0 : 1;
   for (let i = 0; i < out.length; i++) {
-    if (out[i].entryNumber !== i + 1) {
+    const expected = i + expectedFirst;
+    if (out[i].entryNumber !== expected) {
       throw new Error(
-        `${pokedexName}: entryNumber gap/dupe at index ${i} (got ${out[i].entryNumber}, expected ${i + 1})`
+        `${pokedexName}: entryNumber gap/dupe at index ${i} (got ${out[i].entryNumber}, expected ${expected})`
       );
     }
   }

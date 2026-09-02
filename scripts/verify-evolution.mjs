@@ -639,6 +639,23 @@ function speciesIdFromChainLink(link) {
 // the relevant source files as plain text and regex-parses out each
 // hand-maintained copy, then asserts they all agree. Runs even under
 // --offline: it never touches the network.
+//
+// Staging rule (added M10 Task a follow-up): gen-config.mjs's
+// GEN_MAX_SPECIES may legitimately LEAD games.ts's GENERATIONS by one
+// generation while that generation's non-dex data (moves, stats,
+// abilities, type chart, evolution overrides, ...) is still landing --
+// e.g. Gen V's species cap (649) is seeded for the dex work before Gen V
+// is a playable generation. TARGET_GENS is the flip switch: it stays at
+// the OLD generation list until everything for the new generation is
+// ready, at which point widening it is what forces GENERATIONS and both
+// hand-kept TS literals to move together (the compile-error checklist
+// HANDOFF.md describes). So the TS-literal-vs-gen-config comparisons
+// below are restricted to the keys in TARGET_GENS (ignoring any
+// gen-config keys beyond it, which are staged/unflipped), while the
+// key-SET of each literal is still asserted to equal TARGET_GENS exactly
+// -- so once TARGET_GENS itself widens, every literal that hasn't moved
+// yet still fails loudly instead of silently diffing against a
+// leading gen-config value.
 function runStructuralCapGate() {
   const repoRoot = fileURLToPath(new URL("..", import.meta.url));
   const read = (relPath) => readFileSync(join(repoRoot, relPath), "utf8");
@@ -656,16 +673,22 @@ function runStructuralCapGate() {
     for (const m of capMatch[1].matchAll(/(\d+)\s*:\s*(\d+)/g)) {
       localCaps[Number(m[1])] = Number(m[2]);
     }
-    const genConfigGens = Object.keys(GEN_MAX_SPECIES).map(Number);
-    const localGens = Object.keys(localCaps).map(Number);
-    const keysMatch =
-      genConfigGens.length === localGens.length &&
-      genConfigGens.every((g) => localGens.includes(g));
-    const valuesMatch = genConfigGens.every((g) => localCaps[g] === GEN_MAX_SPECIES[g]);
+    const localGens = Object.keys(localCaps).map(Number).sort((a, b) => a - b);
+    const expectedGens = [...TARGET_GENS].sort((a, b) => a - b);
+    // Values are compared only for the TARGET_GENS-flipped generations --
+    // gen-config's GEN_MAX_SPECIES may already carry a staged, unflipped
+    // key beyond TARGET_GENS (see the staging-rule comment above), which
+    // this literal isn't expected to mirror yet.
+    const valuesMatch = expectedGens.every((g) => localCaps[g] === GEN_MAX_SPECIES[g]);
     check(
-      "Structural: evolution.ts GEN_MAX_SPECIES_LOCAL matches gen-config.mjs GEN_MAX_SPECIES",
-      keysMatch && valuesMatch,
-      `local=${JSON.stringify(localCaps)} gen-config=${JSON.stringify(GEN_MAX_SPECIES)}`
+      "Structural: evolution.ts GEN_MAX_SPECIES_LOCAL matches gen-config.mjs GEN_MAX_SPECIES (restricted to TARGET_GENS)",
+      valuesMatch,
+      `local=${JSON.stringify(localCaps)} gen-config=${JSON.stringify(GEN_MAX_SPECIES)} TARGET_GENS=[${expectedGens.join(",")}]`
+    );
+    check(
+      "Structural: evolution.ts GEN_MAX_SPECIES_LOCAL key set matches gen-config.mjs TARGET_GENS",
+      JSON.stringify(localGens) === JSON.stringify(expectedGens),
+      `local keys=[${localGens.join(",")}] TARGET_GENS=[${expectedGens.join(",")}]`
     );
   }
 
@@ -712,15 +735,20 @@ function runStructuralCapGate() {
     for (const m of mechMatch[1].matchAll(/(\d+)\s*:\s*(\d+)/g)) {
       mechCaps[Number(m[1])] = Number(m[2]);
     }
-    const genConfigGens = Object.keys(GEN_MAX_SPECIES).map(Number);
-    const mechGens = Object.keys(mechCaps).map(Number);
-    const keysMatch =
-      genConfigGens.length === mechGens.length && genConfigGens.every((g) => mechGens.includes(g));
-    const valuesMatch = genConfigGens.every((g) => mechCaps[g] === GEN_MAX_SPECIES[g]);
+    const mechGens = Object.keys(mechCaps).map(Number).sort((a, b) => a - b);
+    const expectedGens = [...TARGET_GENS].sort((a, b) => a - b);
+    // Same staging rule as evolution.ts above: compare values only for
+    // the TARGET_GENS-flipped generations.
+    const valuesMatch = expectedGens.every((g) => mechCaps[g] === GEN_MAX_SPECIES[g]);
     check(
-      "Structural: gen-mechanics.ts GEN_MAX_SPECIES matches gen-config.mjs GEN_MAX_SPECIES",
-      keysMatch && valuesMatch,
-      `gen-mechanics=${JSON.stringify(mechCaps)} gen-config=${JSON.stringify(GEN_MAX_SPECIES)}`
+      "Structural: gen-mechanics.ts GEN_MAX_SPECIES matches gen-config.mjs GEN_MAX_SPECIES (restricted to TARGET_GENS)",
+      valuesMatch,
+      `gen-mechanics=${JSON.stringify(mechCaps)} gen-config=${JSON.stringify(GEN_MAX_SPECIES)} TARGET_GENS=[${expectedGens.join(",")}]`
+    );
+    check(
+      "Structural: gen-mechanics.ts GEN_MAX_SPECIES key set matches gen-config.mjs TARGET_GENS",
+      JSON.stringify(mechGens) === JSON.stringify(expectedGens),
+      `gen-mechanics keys=[${mechGens.join(",")}] TARGET_GENS=[${expectedGens.join(",")}]`
     );
   }
 

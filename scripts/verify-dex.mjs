@@ -29,6 +29,25 @@
 // every boundary/Onix entry number below were confirmed identical
 // across PokeAPI, pokemondb, and Bulbapedia -- no adjudication needed.
 //
+// Gen V dexes (M10 Task a) sources: PokeAPI `/pokedex/{original-unova,
+// updated-unova}` (live, seed-dex.mjs), cross-checked against
+// pokemondb.net's per-game pages below (game slugs black-white and
+// black-white-2 -- NOT "black-2-white-2", which 404s) AND against
+// Bulbapedia's "List of Pokemon by Unova Pokedex number in Pokemon
+// Black and White" / "... in Pokemon Black 2 and White 2" (the
+// un-suffixed "Unova Pokedex" page is a disambiguation redirect to
+// these two). All three sources agree: original-unova has 156 entries
+// #000 victini -> #155 genesect; updated-unova has 301 entries #000
+// victini -> #300 genesect. Both dexes are genuinely 0-indexed --
+// Victini leads at #000, not #001 (Bulbapedia's own subsection heading:
+// "#000 - #051 Victini - Scolipede") -- confirmed identical across all
+// three sources, so `entriesStartAtZero` below is asserted rather than
+// assumed. Returning-species proof for updated-unova: Psyduck (national
+// #54) is #028, Riolu (national #447) is #033 -- both confirmed
+// identical across PokeAPI/pokemondb/Bulbapedia. Pikachu is genuinely
+// ABSENT from updated-unova (all three sources agree) -- not a seeding
+// bug.
+//
 // Run with: node scripts/verify-dex.mjs
 
 import { readFileSync } from "node:fs";
@@ -42,10 +61,13 @@ const DATA_DIR = join(__dirname, "..", "src", "data", "dex");
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 // Bound for the "every id in range" structural check below. NOT
-// gen-config's NATIONAL_MAX (pinned at 386 -- see the comment on that
-// constant in gen-config.mjs -- because sprites/stats don't cover Gen
-// IV species yet); the three new Gen IV dexes legitimately include
-// national ids up to 493 (Manaphy #490 closes out original-sinnoh).
+// gen-config's NATIONAL_MAX -- that constant is the project's
+// national-id ceiling (649 today, but it changes as generations land --
+// see the comment on that constant in gen-config.mjs and its "staged and
+// unflipped" note), which doesn't necessarily match what THIS dataset
+// covers; the Gen IV/V dexes legitimately include national ids up to
+// each generation's own species cap (Manaphy #490 closes out
+// original-sinnoh, Genesect #649 closes out updated-unova).
 const MAX_SEEDED_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 
 function loadDex(file) {
@@ -58,6 +80,8 @@ const hoenn = loadDex("hoenn.json");
 const originalSinnoh = loadDex("original-sinnoh.json");
 const extendedSinnoh = loadDex("extended-sinnoh.json");
 const updatedJohto = loadDex("updated-johto.json");
+const originalUnova = loadDex("original-unova.json");
+const updatedUnova = loadDex("updated-unova.json");
 const national = loadDex("national.json");
 
 let failures = 0;
@@ -79,27 +103,36 @@ const DEXES = [
   { key: "hoenn", data: hoenn, expectedCount: 202 },
   { key: "original-sinnoh", data: originalSinnoh, expectedCount: 151 },
   { key: "extended-sinnoh", data: extendedSinnoh, expectedCount: 210 },
-  { key: "updated-johto", data: updatedJohto, expectedCount: 256 }
+  { key: "updated-johto", data: updatedJohto, expectedCount: 256 },
+  // Both Unova dexes are genuinely 0-indexed (#000 Victini leads) --
+  // see the sources note above -- so their contiguity check starts at 0.
+  { key: "original-unova", data: originalUnova, expectedCount: 156, entriesStartAtZero: true },
+  { key: "updated-unova", data: updatedUnova, expectedCount: 301, entriesStartAtZero: true }
 ];
 
-for (const { key, data, expectedCount } of DEXES) {
+for (const { key, data, expectedCount, entriesStartAtZero } of DEXES) {
   check(`${key} entry count == ${expectedCount}`, data.length === expectedCount, `got ${data.length}`);
 
-  // entryNumber contiguous 1..N, no gaps/dupes (data is stored sorted).
+  // entryNumber contiguous 1..N (or 0..N-1 for the Unova dexes), no
+  // gaps/dupes (data is stored sorted).
+  const expectedFirst = entriesStartAtZero ? 0 : 1;
   let contiguous = true;
   const seenEntryNumbers = new Set();
   const seenIds = new Set();
   let idsInRange = true;
   for (let i = 0; i < data.length; i++) {
     const e = data[i];
-    if (e.entryNumber !== i + 1) contiguous = false;
+    if (e.entryNumber !== i + expectedFirst) contiguous = false;
     if (seenEntryNumbers.has(e.entryNumber)) contiguous = false;
     seenEntryNumbers.add(e.entryNumber);
     if (seenIds.has(e.id)) idsInRange = false; // dupes not expected within one dex
     seenIds.add(e.id);
     if (!(e.id >= 1 && e.id <= MAX_SEEDED_NATIONAL_ID)) idsInRange = false;
   }
-  check(`${key} entryNumber contiguous 1..${data.length}, no dupes`, contiguous);
+  check(
+    `${key} entryNumber contiguous ${expectedFirst}..${data.length - 1 + expectedFirst}, no dupes`,
+    contiguous
+  );
   check(`${key} every id within 1..${MAX_SEEDED_NATIONAL_ID}, no dupes`, idsInRange);
 }
 
@@ -151,6 +184,48 @@ check(
 check(
   "updated-johto #256 == celebi",
   updatedJohto.find((e) => e.entryNumber === 256)?.name === "celebi"
+);
+
+// Unova boundary entries + the Victini numbering fact (M10 Task a).
+// Named assertion for the fact recorded in the sources note above: both
+// Unova dexes are genuinely 0-indexed, so their FIRST entry is #000, not
+// #001. Confirmed identical across PokeAPI's raw entry_number, pokemondb's
+// "<small>#000</small>" cell, and Bulbapedia's "#000 - #051 Victini -
+// Scolipede" subsection heading -- this is a real fact, not an off-by-one
+// left over from the seeder.
+check(
+  "original-unova #000 == victini (Unova dexes are 0-indexed, not 1-indexed)",
+  originalUnova.find((e) => e.entryNumber === 0)?.name === "victini"
+);
+check(
+  "original-unova #155 == genesect",
+  originalUnova.find((e) => e.entryNumber === 155)?.name === "genesect"
+);
+check(
+  "updated-unova #000 == victini (Unova dexes are 0-indexed, not 1-indexed)",
+  updatedUnova.find((e) => e.entryNumber === 0)?.name === "victini"
+);
+check(
+  "updated-unova #300 == genesect",
+  updatedUnova.find((e) => e.entryNumber === 300)?.name === "genesect"
+);
+
+// Returning-species proof for updated-unova: Psyduck (national #54) and
+// Riolu (national #447) both return from earlier generations, confirmed
+// at the same entry numbers across PokeAPI/pokemondb/Bulbapedia. Pikachu
+// is genuinely ABSENT from updated-unova -- all three sources agree --
+// so its absence is asserted as a fact, not silently ignored.
+check(
+  "updated-unova contains returning species psyduck (#54) at #028",
+  updatedUnova.find((e) => e.id === 54)?.entryNumber === 28
+);
+check(
+  "updated-unova contains returning species riolu (#447) at #033",
+  updatedUnova.find((e) => e.id === 447)?.entryNumber === 33
+);
+check(
+  "updated-unova genuinely excludes pikachu (#25) -- confirmed across all 3 sources",
+  updatedUnova.find((e) => e.id === 25) === undefined
 );
 
 // Returning-species proof for the Gen IV dexes (same model as the Onix
@@ -215,6 +290,7 @@ check("national entry[i].id == i+1 for every entry", nationalContiguous);
 check("national #1 == bulbasaur", national.find((e) => e.id === 1)?.name === "bulbasaur");
 check("national #151 == mew", national.find((e) => e.id === 151)?.name === "mew");
 check("national #493 == arceus", national.find((e) => e.id === 493)?.name === "arceus");
+check("national #649 == genesect", national.find((e) => e.id === 649)?.name === "genesect");
 
 // Cross-file consistency: every entry in every regional dex must agree
 // with national's row for that same national id on id/name/types.
@@ -261,7 +337,11 @@ const PDB_PAGES = {
   hoenn: "https://pokemondb.net/pokedex/game/ruby-sapphire-emerald",
   "original-sinnoh": "https://pokemondb.net/pokedex/game/diamond-pearl",
   "extended-sinnoh": "https://pokemondb.net/pokedex/game/platinum",
-  "updated-johto": "https://pokemondb.net/pokedex/game/heartgold-soulsilver"
+  "updated-johto": "https://pokemondb.net/pokedex/game/heartgold-soulsilver",
+  // NOTE: the B2W2 slug is "black-white-2", NOT "black-2-white-2" (which
+  // 404s) -- confirmed live before writing this (M10 Task a).
+  "original-unova": "https://pokemondb.net/pokedex/game/black-white",
+  "updated-unova": "https://pokemondb.net/pokedex/game/black-white-2"
 };
 
 const ENTRY_PATTERN =

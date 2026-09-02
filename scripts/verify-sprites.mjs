@@ -12,7 +12,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NATIONAL_MAX, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = join(__dirname, "..", "src", "data", "sprites");
@@ -122,15 +122,27 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 }
 
 // -- default.json -----------------------------------------------------------
+//
+// Bound is GEN_MAX_SPECIES[4] (493), NOT NATIONAL_MAX, as of the M10
+// Task a bump (NATIONAL_MAX 493 -> 649 for Gen V's dex data). This is
+// the same overload trap documented on NATIONAL_MAX in gen-config.mjs:
+// default.json genuinely, currently covers only 1-493 -- Gen V sprites
+// are a separate, not-yet-landed M10 task (src/data/sprites/ is a
+// must-not-touch file for the dex step) -- so this call site always
+// meant "the range this dataset actually covers", which floated off of
+// NATIONAL_MAX the moment that constant stopped meaning "493". Fixed the
+// same way verify-stats.mjs was fixed on the previous (386->493) bump.
 
 {
+  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[4];
   const ids = Object.keys(defaultData).map(Number);
   const sorted = [...ids].sort((a, b) => a - b);
-  const ok = sorted.length === NATIONAL_MAX && sorted[0] === 1 && sorted[NATIONAL_MAX - 1] === NATIONAL_MAX;
+  const ok =
+    sorted.length === DEFAULT_COVERAGE_MAX && sorted[0] === 1 && sorted[DEFAULT_COVERAGE_MAX - 1] === DEFAULT_COVERAGE_MAX;
   if (ok) {
-    pass(`default: exact coverage 1-${NATIONAL_MAX}`);
+    pass(`default: exact coverage 1-${DEFAULT_COVERAGE_MAX}`);
   } else {
-    fail(`default: expected exact coverage 1-${NATIONAL_MAX}, got ${sorted.length} entries`);
+    fail(`default: expected exact coverage 1-${DEFAULT_COVERAGE_MAX}, got ${sorted.length} entries`);
   }
   const empties = Object.values(defaultData).filter((url) => !url).length;
   if (empties === 0) {

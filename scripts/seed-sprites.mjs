@@ -12,7 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NATIONAL_MAX, GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -23,7 +23,12 @@ const BASE = "https://pokeapi.co/api/v2";
 
 // Raw-response cache shared with the other seed/verify scripts.
 
-const TOTAL = NATIONAL_MAX;
+// default.json's range is the highest *seeded* sprite generation, NOT
+// gen-config's NATIONAL_MAX (which may lead by one staged/unflipped
+// generation while that generation's sprites havent been seeded yet --
+// see verify-sprites.mjs's matching bound and gen-config.mjs's
+// NATIONAL_MAX consumer audit list.
+const TOTAL = GEN_MAX_SPECIES[4];
 const POOL_SIZE = 8;
 
 // Sprite key -> [generation bucket, expected id coverage].
