@@ -1,12 +1,13 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-01. Branch `main` (not `master` — the doc said so for a
-while), working tree has the M10 flip committed as the fifth M10 commit,
-locally (not yet pushed — see below). `npm run verify:all` green (**11 gates, 4630 checks**, up from
-2993 at the end of M9d). `npm run lint`, `npx tsc --noEmit`, `npm run build`
-and `npm run verify:seeders` all green too. **Deployed and live:**
-<https://definitive-dex.vercel.app> — pushed and verified in production on
-2026-08-30 (M9d and M10 not yet pushed — see below). **Phase 2 (Gens IV–IX,
+Status as of 2026-09-02. Branch `main`, working tree clean, everything
+pushed. Head is `675f9a4` (the M10 flip). `npm run verify:all` green
+(**11 gates, 4630 checks**, up from 2993 at the end of M9d). `npm run lint`,
+`npx tsc --noEmit`, `npm run build` and `npm run verify:seeders` all green
+too. **Deployed and live:** <https://definitive-dex.vercel.app> — M9d and M10
+pushed and verified in production on 2026-09-01 (Pikachu under Black shows
+the Hidden Lightning Rod badge; White 2's grid starts at #000; Curse is
+Ghost in the Gen V move catalog). **Phase 2 (Gens IV–IX,
 all games) is in progress** — M8 (foundation), M9a–M9c (Gen IV foundation),
 **M9d (Gen IV completeness)** and **M10 (Gen V — Black/White/Black 2/White 2)
 shipped**. **Generations IV and V are complete.**
@@ -394,11 +395,13 @@ ones fixed in M9d-0's first pass.
    now render via the National Dex entry plus a banner instead of 404ing.
 2. ~~Stale hardcoded cache paths~~ — **resolved in M9d-0** via
    `scripts/lib/cache.mjs` and the shared `POKEAPI_CACHE_DIR`.
-3. **The global git identity is still the work email.** This repo has a local
-   override, so it is fine — but any *other* personal project on this machine
-   will hit the same silent Vercel block. An `includeIf` block in
-   `~/.gitconfig` scoped to `C:/Users/muril/Documents/OpenCode/` would fix it
-   once for all of them. Not done. Still open.
+3. ~~The global git identity is still the work email~~ — **resolved
+   2026-09-01.** `~/.gitconfig` now has
+   `[includeIf "gitdir/i:C:/Users/muril/Documents/OpenCode/"]` pointing at
+   `~/.gitconfig-personal` (GitHub noreply address), verified with a
+   throwaway repo. The work email stays global for everything else.
+
+No open decisions remain. The next user decision point is the end of M11.
 
 ### Corrections to the M9–M9d plan sketches (read before trusting M10–M16)
 
@@ -533,6 +536,36 @@ owned-files list to fix a genuine blocker and disclosed it clearly; another
 refused an instruction (“force Curse to ghost”) because the source said
 otherwise. Both were correct calls. Prompts should invite that explicitly:
 ask for disagreements to be reported rather than resolved silently.
+
+**Model roles (user decision, 2026-09-01):** implementers are Sonnet 5
+subagents; every task is followed by an Opus 5 reviewer subagent that
+re-runs the gates itself, opens the cited Bulbapedia pages, and
+mutation-tests every new gate both directions. The main session only
+orchestrates (prompts, relaying fix lists, commits, pushes, the milestone
+report). The user gets a report and a go/no-go at the end of every
+milestone. The per-milestone plan lives at
+`~/.claude/plans/c-users-muril-documents-opencode-projec-effervescent-wind.md`.
+
+Lessons from M9d–M10 worth keeping:
+
+- **A process restart can lose an implementer mid-fix.** When resuming,
+  `git status` + grep for the fix markers first; hand the remaining list to
+  a fresh implementer with "check whether each item is already done".
+- **Data lands before the flip.** `GEN_MAX_SPECIES`/`NATIONAL_MAX` in
+  gen-config may lead `GENERATIONS` by one generation; `TARGET_GENS` is the
+  switch; the `src/lib` Records hold the new key behind a `StagedGeneration`
+  alias until the flip removes it. The structural gate in verify-evolution
+  encodes this rule.
+- **Bump a shared constant → run every seeder**, not just the gates. M10-a's
+  `NATIONAL_MAX` bump broke `seed-sprites` vs `verify-sprites` silently; the
+  reviewer caught it, `verify:seeders --dry-run` did not (it stops before
+  that assertion).
+- Reviewers should be told what the implementer *claimed* and asked to
+  verify it: one flip implementer wrote a false "not audited" note into the
+  docs about a whitelist that existed.
+- Implementers must not create files outside the repo (one left a
+  `.claude/launch.json` in the orchestrator's working directory to run the
+  dev server).
 ## Commands
 
 ```bash
@@ -586,9 +619,11 @@ git config --local user.email "92951229+MuDuran@users.noreply.github.com"
 
 Set it **locally**, not globally — the global work email is correct for the
 Wildlife repos on this machine. The nine M9 commits were re-authored and
-force-pushed; the very next deployment went green in ~20s. Consider a
-`includeIf "gitdir:.../Documents/OpenCode/"` block in `~/.gitconfig` so
-personal projects pick the right identity automatically.
+force-pushed; the very next deployment went green in ~20s. Since 2026-09-01
+an `includeIf "gitdir/i:C:/Users/muril/Documents/OpenCode/"` block in
+`~/.gitconfig` applies the noreply identity to every personal repo under
+`OpenCode/` automatically, so new projects there no longer need the local
+override.
 
 **Check before blaming the code:** `gh api repos/<owner>/<repo>/commits/<sha>
 --jq '.author.login'`. If it returns `null`, the author is unlinked and Vercel
