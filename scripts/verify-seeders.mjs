@@ -142,7 +142,12 @@ const EXPECTED_ORPHANS = [
   // scripts/seed-moves.mjs while building src/data/moves/gen{1..4}.json.
   // The correction is baked into those committed move files at seed
   // time; nothing at runtime re-reads the override table itself.
-  "history/move-overrides.json"
+  "history/move-overrides.json",
+  // Same shape, added M10 Task b: (id, gen) ability corrections applied
+  // by scripts/seed-gen-data.mjs while building src/data/gen/gen5.json.
+  // Baked into that committed file at seed time; nothing at runtime
+  // re-reads this table either.
+  "history/ability-overrides.json"
 ];
 
 for (const dataPath of allDataJsonFiles) {

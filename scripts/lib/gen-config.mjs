@@ -22,18 +22,26 @@ export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649 };
 // Generation IV, ids 355-467, contiguous, no gaps (re-verified
 // 2026-08-30; see scripts/seed-moves.mjs's live cap check for the
 // same assertion baked into the seeder itself).
-export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467 };
+//
+// GEN_MAX_MOVE_ID[5] = 559 (M10 Task b) -- confirmed live against
+// PokeAPI /generation/5 `.moves`: exactly 92 moves introduced in
+// Generation V, ids 468-559, contiguous, no gaps (seed-moves.mjs's
+// verifyMoveCap() re-asserts this every run via GEN_MOVE_RANGE below,
+// same pattern as gen 4).
+export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559 };
 
 // Per-generation move-id range for the "live cap" assertion (verifyMoveCap
 // in seed-moves.mjs / verify-moves.mjs): `min` is the lowest move id
 // introduced in generation `gen`, `count` is how many moves that
 // generation introduces (min..min+count-1 must be contiguous with no
-// gaps, per PokeAPI /generation/{gen}). Only gen 4 is populated today --
-// gens 1-3 don't need this shape (their "introduced" range is just
-// 1..GEN_MAX_MOVE_ID[gen], no lower bound to check) and gen 5 is the
-// next milestone's job, not this one's -- do NOT add a gen 5 entry here
-// as part of M10 Task 0.
-export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 } };
+// gaps, per PokeAPI /generation/{gen}). Gens 1-3 don't need this shape
+// (their "introduced" range is just 1..GEN_MAX_MOVE_ID[gen], no lower
+// bound to check). gen 5 added as part of M10 Task b -- the callers that
+// loop over "which gens have a live-cap range" now read
+// Object.keys(GEN_MOVE_RANGE) rather than TARGET_GENS, so this table
+// (not TARGET_GENS) is what actually drives which gens get the live
+// check, decoupled from the GENERATIONS flip switch.
+export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 }, 5: { min: 468, count: 92 } };
 
 // NATIONAL_MAX bumped 386 -> 493 in M9c part 2, now that Gen IV sprites
 // (diamond-pearl, platinum, heartgold-soulsilver + a widened default.json)

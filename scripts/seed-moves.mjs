@@ -41,7 +41,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, TARGET_GENS } from "./lib/gen-config.mjs";
+import { GEN_MAX_MOVE_ID, GEN_MOVE_RANGE } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -338,8 +338,17 @@ async function verifyMoveCap(gen) {
   console.log(`Live check OK: PokeAPI generation/${gen} reports ${range.count} moves, ids ${min}-${max}, contiguous.`);
 }
 
+// Gens to seed: every key in GEN_MAX_MOVE_ID, not TARGET_GENS. Data is
+// allowed to lead the TARGET_GENS/GENERATIONS flip switch (see
+// gen-config.mjs's staging-rule comments) -- gen 5's move data can be
+// seeded and verified here before games.ts's GENERATIONS widens to
+// include it.
+const SEED_GENS = Object.keys(GEN_MAX_MOVE_ID).map(Number);
+
 async function main() {
-  for (const g of TARGET_GENS) {
+  // Only gens with a configured live-cap range get the live PokeAPI
+  // /generation/{gen} assertion (today: 4 and 5).
+  for (const g of Object.keys(GEN_MOVE_RANGE).map(Number)) {
     await verifyMoveCap(g);
   }
 
@@ -362,7 +371,7 @@ async function main() {
   const disagreements = [];
   mkdirSync(OUT_DIR, { recursive: true });
 
-  for (const g of TARGET_GENS) {
+  for (const g of SEED_GENS) {
     const out = [];
     let diffCount = 0;
     for (let id = 1; id <= GEN_MAX_MOVE_ID[g]; id++) {

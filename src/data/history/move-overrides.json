@@ -4,7 +4,7 @@
     {
       "name": "rest",
       "field": "pp",
-      "gens": [1, 2, 3, 4],
+      "gens": [1, 2, 3, 4, 5],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Rest_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- PP was 10 in every generation before IX. PokeAPI has no past_values entry for this move (the Gen 9 nerf to 5 isn't recorded), so its current value of 5 was leaking backward into Gens I-IV."
@@ -12,7 +12,7 @@
     {
       "name": "soft-boiled",
       "field": "pp",
-      "gens": [1, 2, 3, 4],
+      "gens": [1, 2, 3, 4, 5],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Soft-Boiled_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- same Gen 9 PP nerf pattern as Rest; PokeAPI's past_values omits it and backfills 5 across all generations."
@@ -20,7 +20,7 @@
     {
       "name": "milk-drink",
       "field": "pp",
-      "gens": [2, 3, 4],
+      "gens": [2, 3, 4, 5],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Milk_Drink_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}}. Milk Drink debuts in Generation II, so gens 2-4 apply."
@@ -28,7 +28,7 @@
     {
       "name": "slack-off",
       "field": "pp",
-      "gens": [3, 4],
+      "gens": [3, 4, 5],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Slack_Off_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}}. Slack Off debuts in Generation III, so gens 3-4 apply."
@@ -132,7 +132,7 @@
     {
       "name": "luster-purge",
       "field": "power",
-      "gens": [3, 4],
+      "gens": [3, 4, 5],
       "value": 70,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Luster_Purge_(move)",
       "reason": "Infobox: power={{tt|95|70 prior to Generation IX}} -- Luster Purge (debuts Gen III) had base power 70 until the Gen IX buff to 95. PokeAPI has no past_values entry for this move, so the current (post-buff) value of 95 was leaking backward. (Sibling move Mist Ball carries the identical tooltip and was already seeded correctly at 70 via its own past_values entry -- no override needed there.)"
@@ -140,15 +140,15 @@
     {
       "name": "hidden-power",
       "field": "power",
-      "gens": [2, 3, 4],
+      "gens": [2, 3, 4, 5],
       "value": null,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Hidden_Power_(move)",
-      "reason": "Infobox: power={{tt|60|Varies in Generations II-V}} -- Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V (Gen IV is inside that range); there is no single correct number to store. We store null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (its damage-calc convenience default). See docs/DATA-SOURCES.md and the ADJUDICATED whitelist note in verify-moves.mjs."
+      "reason": "Infobox: power={{tt|60|Varies in Generations II-V}} -- Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V (extended to gen5 in M10 Task b per the HANDOFF.md correction: the override spans gens 2-5, not 2-4); there is no single correct number to store. We store null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (its damage-calc convenience default). See docs/DATA-SOURCES.md and the ADJUDICATED whitelist note in verify-moves.mjs."
     },
     {
       "name": "recover",
       "field": "pp",
-      "gens": [4],
+      "gens": [4, 5],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Recover_(move)",
       "reason": "Infobox: basepp={{tt|5|20 in Generations I-III; 10 in Generations IV-VIII}} -- PP was 20 in Gens I-III, 10 in Gens IV-VIII, and only nerfed to 5 in Generation IX. PokeAPI's past_values only records the Gen III-to-IV boundary (old value 20, at the diamond-pearl version group); it has no entry for the later Gen VIII-to-IX nerf, so the current (post-Gen-IX) value of 5 was leaking backward into Gen IV, the same 'PokeAPI backfills recent nerfs' pattern as Rest/Soft-Boiled/Milk Drink/Slack Off (see docs/DATA-SOURCES.md)."
@@ -156,7 +156,7 @@
     {
       "name": "roost",
       "field": "pp",
-      "gens": [4],
+      "gens": [4, 5],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Roost_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- Roost (debuts Gen IV) had 10 PP until the Gen IX nerf to 5. PokeAPI has no past_values entry at all for this move, so the current (post-nerf) value of 5 was leaking backward across its entire history -- same pattern as Rest/Soft-Boiled/Milk Drink/Slack Off/Recover."

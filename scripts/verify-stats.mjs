@@ -29,6 +29,7 @@ const gen1 = JSON.parse(readFileSync(join(dataDir, "gen1.json"), "utf8"));
 const gen2 = JSON.parse(readFileSync(join(dataDir, "gen2.json"), "utf8"));
 const gen3 = JSON.parse(readFileSync(join(dataDir, "gen3.json"), "utf8"));
 const gen4 = JSON.parse(readFileSync(join(dataDir, "gen4.json"), "utf8"));
+const gen5 = JSON.parse(readFileSync(join(dataDir, "gen5.json"), "utf8"));
 
 ensureCacheDir(CACHE_DIR);
 
@@ -201,11 +202,71 @@ function pass(line) {
   report.push(`PASS ${line}`);
 }
 
+// ---------------------------------------------------------------------
+// Gen V (M10 Task b). No Gen III/IV-style stat changes exist between
+// Gen IV and Gen V for pre-existing species (ids 1-493): gen5's base
+// stats are asserted byte-for-byte identical to gen4's (Check 3e below,
+// offline/structural, 0 mismatches). This whitelist is for the NEW
+// species range (494-649, Unova) whose seeded gen5 stats differ from
+// PokeAPI's CURRENT stats due to a documented later-gen buff -- derived
+// from the actual data diff, then individually adjudicated against
+// Bulbapedia's per-species "Base stats" section (2026-09-01), which
+// splits these into separate "Generations V-VI"/"Generation VII
+// onward" (or "V"/"VI onward") tables:
+//   - Stoutland (#508): Attack 100 (Gen V-VI) -> 110 (Gen VII onward)
+//   - Unfezant (#521): Attack 105 (Gen V-VI) -> 115 (Gen VII onward)
+//   - Gigalith (#526): Special Defense 70 (Gen V-VI) -> 80 (Gen VII onward)
+//   - Woobat (#527): HP 55 (Gen V-VI) -> 65 (Gen VII onward)
+//   - Seismitoad (#537): Attack 85 (Gen V-VI) -> 95 (Gen VII onward)
+//   - Leavanny (#542): Special Defense 70 (Gen V-VI) -> 80 (Gen VII onward)
+//   - Scolipede (#545): Attack 90 (Gen V-VI) -> 100 (Gen VII onward)
+//   - Krookodile (#553): Defense 70 (Gen V-VI) -> 80 (Gen VII onward)
+//   - Crustle (#558): Attack 95 (Gen V-VI) -> 105 (Gen VII onward)
+//   - Beartic (#614): Attack 110 (Gen V-VI) -> 130 (Gen VII onward) --
+//     confirmed live via Bulbapedia (2026-09-01): "Generations V-VI"
+//     table shows Attack 110, "Generation VII onward" shows 130.
+//   - Cryogonal (#615): HP 70, Defense 30 (Gen V-VI) -> HP 80, Defense 50
+//     (Gen VII onward) -- confirmed live via Bulbapedia (2026-09-01):
+//     same V-VI / VII-onward split, two stats changed together.
+// 11 species total (of 156 in the 494-649 range) -- all are the same
+// "Gen V Pokemon retroactively buffed" pattern as the existing Gen
+// III/IV whitelists above, just landing in Gen VII instead of Gen VI.
+// ---------------------------------------------------------------------
+const EXPECTED_DIFF_GEN5 = new Set([
+  508, // Stoutland
+  521, // Unfezant
+  526, // Gigalith
+  527, // Woobat
+  537, // Seismitoad
+  542, // Leavanny
+  545, // Scolipede
+  553, // Krookodile
+  558, // Crustle
+  614, // Beartic
+  615, // Cryogonal
+]);
+const EXPECTATIONS_GEN5 = [
+  { id: 508, name: "stoutland", stat: "atk", seeded: 100, current: 110 },
+  { id: 521, name: "unfezant", stat: "atk", seeded: 105, current: 115 },
+  { id: 526, name: "gigalith", stat: "spd", seeded: 70, current: 80 },
+  { id: 527, name: "woobat", stat: "hp", seeded: 55, current: 65 },
+  { id: 537, name: "seismitoad", stat: "atk", seeded: 85, current: 95 },
+  { id: 542, name: "leavanny", stat: "spd", seeded: 70, current: 80 },
+  { id: 545, name: "scolipede", stat: "atk", seeded: 90, current: 100 },
+  { id: 553, name: "krookodile", stat: "def", seeded: 70, current: 80 },
+  { id: 558, name: "crustle", stat: "atk", seeded: 95, current: 105 },
+  { id: 614, name: "beartic", stat: "atk", seeded: 110, current: 130 },
+  { id: 615, name: "cryogonal", stat: "hp", seeded: 70, current: 80 },
+  { id: 615, name: "cryogonal", stat: "def", seeded: 30, current: 50 },
+];
+
 if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check (stats agreement, hardcoded expectations)");
   report.push("SKIPPED (offline): pokemondb.net 3rd-source cross-check (stats and types)");
   report.push("SKIPPED (offline): Gen IV (387-493) PokeAPI cross-check (stats agreement, hardcoded expectations)");
   report.push("SKIPPED (offline): Gen IV (387-493) pokemondb.net 3rd-source cross-check (stats)");
+  report.push("SKIPPED (offline): Gen V (494-649) PokeAPI cross-check (stats agreement, hardcoded expectations)");
+  report.push("SKIPPED (offline): Gen V (494-649) pokemondb.net 3rd-source cross-check (stats)");
 } else {
   // -- Deliverable 1 setup: fetch all 386 gen-3 species from PokeAPI ------
   const apiById = new Map();
@@ -223,6 +284,14 @@ if (OFFLINE) {
   // audit note on NATIONAL_MAX in gen-config.mjs).
   const gen4ExtraIds = gen4.filter((p) => p.id > GEN_MAX_SPECIES[3]).map((p) => p.id);
   await pool(gen4ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
+  });
+
+  // Gen V range (494-649, M10 Task b), same reasoning as the Gen IV
+  // extension above -- bound is GEN_MAX_SPECIES[4], "everything NOT
+  // already covered by gen3/gen4".
+  const gen5ExtraIds = gen5.filter((p) => p.id > GEN_MAX_SPECIES[4]).map((p) => p.id);
+  await pool(gen5ExtraIds, 8, async (id) => {
     apiById.set(id, await fetchPokemon(id));
   });
 
@@ -304,6 +373,42 @@ if (OFFLINE) {
   pass(`gen4 agreement: ${agreementCountGen4}/${gen4Range.length} species (387-493) have seeded gen4 stats == PokeAPI current stats`);
   pass(`gen4 documented differences: ${actualDiffsGen4.length} species (whitelist size ${EXPECTED_DIFF_GEN4.size})`);
 
+  // -- Check 1c: Gen V (494-649) agreement / whitelist --------------------
+  const gen5Range = gen5.filter((p) => p.id > GEN_MAX_SPECIES[4]);
+  let agreementCountGen5 = 0;
+  const actualDiffsGen5 = [];
+  for (const p of gen5Range) {
+    const api = apiById.get(p.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const changed = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (p.stats[seedKey] !== apiStats[apiKey]) {
+        changed.push(`${seedKey}: ${p.stats[seedKey]}->${apiStats[apiKey]}`);
+      }
+    }
+    if (changed.length === 0) {
+      agreementCountGen5++;
+    } else {
+      actualDiffsGen5.push({ id: p.id, name: p.name, changed });
+    }
+  }
+
+  for (const d of actualDiffsGen5) {
+    if (EXPECTED_DIFF_GEN5.has(d.id)) {
+      pass(`gen5-stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} whitelisted (${d.changed.join(", ")})`);
+    } else {
+      fail(`gen5-stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} NOT in whitelist (${d.changed.join(", ")})`);
+    }
+  }
+  const actualDiffIdsGen5 = new Set(actualDiffsGen5.map((d) => d.id));
+  for (const id of EXPECTED_DIFF_GEN5) {
+    if (!actualDiffIdsGen5.has(id)) {
+      fail(`gen5-stat-diff #${String(id).padStart(3, "0")} whitelisted but no longer differs from PokeAPI (stale whitelist entry)`);
+    }
+  }
+  pass(`gen5 agreement: ${agreementCountGen5}/${gen5Range.length} species (494-649) have seeded gen5 stats == PokeAPI current stats`);
+  pass(`gen5 documented differences: ${actualDiffsGen5.length} species (whitelist size ${EXPECTED_DIFF_GEN5.size})`);
+
   // -- Check 2: hardcoded expectation table ------------------------------
   for (const e of EXPECTATIONS) {
     const p = gen3.find((x) => x.id === e.id);
@@ -328,13 +433,25 @@ if (OFFLINE) {
     if (ok) { pass(line); } else { fail(line); }
   }
 
+  // -- Check 2c: Gen V hardcoded expectation table ------------------------
+  for (const e of EXPECTATIONS_GEN5) {
+    const p = gen5.find((x) => x.id === e.id);
+    const api = apiById.get(e.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const seededVal = p.stats[e.stat];
+    const currentVal = apiStats[STAT_API_KEY[e.stat]];
+    const ok = p.name === e.name && seededVal === e.seeded && currentVal === e.current && seededVal !== currentVal;
+    const line = `gen5-expect #${String(e.id).padStart(3, "0")} ${e.name.padEnd(10)} ${e.stat}: seeded=${seededVal} (want ${e.seeded}) current=${currentVal} (want ${e.current})`;
+    if (ok) { pass(line); } else { fail(line); }
+  }
+
   // -- Check 3rd-source: pokemondb.net/pokedex/all cross-check ------------
   // Third independent source (policy: docs/DATA-SOURCES.md "Verification
   // policy"). Extended to GEN_MAX_SPECIES[4] (493) in M9b to also cover
   // the new Gen IV species range (387-493); pokemondb.mjs's parser is
   // generation-agnostic (see its header comment) so no change was needed
   // there, only a wider maxId here.
-  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: GEN_MAX_SPECIES[4] });
+  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: GEN_MAX_SPECIES[5] });
 
   let threeSourceAgreementCount = 0;
   for (const p of gen3) {
@@ -458,6 +575,94 @@ if (OFFLINE) {
     }
   }
 
+  // -- Check 3rd-source (Gen V range, 494-649): pokemondb agreement -------
+  const POKEMONDB_BASE_FORM_OVERRIDES_GEN5 = new Map([
+    // Basculin (#550): Red-Striped/Blue-Striped/White-Striped Forms, none
+    // labeled "Normal Forme/Form" -- Red-Striped is the default, suffixless
+    // Showdown/PokeAPI key (confirmed: PokeAPI's base /pokemon/550 variety
+    // is "basculin-red-striped").
+    [550, "Red-Striped Form"],
+    // Darmanitan (#555): Standard Mode is the default, suffixless key
+    // (Zen Mode / Galarian formes are separate Showdown keys with their
+    // own baseSpecies, skipped when building resolved/nameToNum).
+    [555, "Standard Mode"],
+    // Tornadus/Thundurus/Landorus (#641-643): Incarnate Forme is the
+    // default, suffixless key; Therian Forme is a separate Showdown key.
+    [641, "Incarnate Forme"],
+    [642, "Incarnate Forme"],
+    [645, "Incarnate Forme"],
+    // Keldeo (#647): Ordinary Form is the default, suffixless key
+    // (Resolute Form is cosmetic-only in the games but a separate
+    // Showdown key here).
+    [647, "Ordinary Form"],
+    // Meloetta (#648): Aria Forme is the default, suffixless key.
+    [648, "Aria Forme"],
+  ]);
+  function pickBaseFormGen5(rows, id) {
+    const overrideLabel = POKEMONDB_BASE_FORM_OVERRIDES_GEN5.get(id);
+    if (overrideLabel) {
+      const row = rows.find((r) => r.qualifier === overrideLabel);
+      if (row) return row;
+    }
+    return pickBaseForm(rows);
+  }
+
+  let threeSourceAgreementCountGen5 = 0;
+  for (const p of gen5Range) {
+    if (actualDiffIdsGen5.has(p.id)) continue;
+    const rows = pokemondbById.get(p.id);
+    if (!rows) {
+      fail(`pokemondb-3src-gen5 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseFormGen5(rows, p.id);
+    const api = apiById.get(p.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const changed = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (p.stats[seedKey] !== pdb.stats[seedKey]) {
+        changed.push(`${seedKey}: seeded=${p.stats[seedKey]} pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+      }
+    }
+    if (changed.length === 0) {
+      threeSourceAgreementCountGen5++;
+    } else {
+      fail(
+        `pokemondb-3src-gen5 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} disagrees with pokemondb (seeded/pokeapi agree with each other): ${changed.join(", ")}`
+      );
+    }
+  }
+  pass(
+    `gen5 three-source agreement: ${threeSourceAgreementCountGen5}/${gen5Range.length - actualDiffIdsGen5.size} non-whitelisted species (494-649) have seeded gen5 == PokeAPI current == pokemondb base-form stats`
+  );
+
+  for (const d of actualDiffsGen5) {
+    if (!EXPECTED_DIFF_GEN5.has(d.id)) continue;
+    const p = gen5.find((x) => x.id === d.id);
+    const api = apiById.get(d.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const rows = pokemondbById.get(d.id);
+    if (!rows) {
+      fail(`pokemondb-whitelist-gen5 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseFormGen5(rows, d.id);
+    const mismatches = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (apiStats[apiKey] !== pdb.stats[seedKey]) {
+        mismatches.push(`${seedKey}: pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+      }
+    }
+    const summary = Object.keys(STAT_API_KEY)
+      .map((k) => `${k} seeded=${p.stats[k]}/pokeapi=${apiStats[STAT_API_KEY[k]]}/pokemondb=${pdb.stats[k]}`)
+      .join(" ");
+    if (mismatches.length === 0) {
+      report.push(`NOTE/PASS whitelist-3src-gen5 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} ${summary}`);
+    } else {
+      fail(`whitelist-3src-gen5 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} pokemondb doesn't match PokeAPI current: ${mismatches.join(", ")}`);
+    }
+  }
+
   // -- Check 3rd-source: types (all 386 base forms) ------------------------
   // Gen IV types/dex work is out of scope for this task (M9b covers only
   // stats + abilities) -- intentionally NOT extended to 387-493 here.
@@ -542,6 +747,41 @@ for (let id = 1; id <= GEN_MAX_SPECIES[3]; id++) {
 }
 if (gen3Gen4Mismatches === 0) {
   pass(`gen3-gen4-stats: all ${GEN_MAX_SPECIES[3]} species (1-${GEN_MAX_SPECIES[3]}) have identical gen3 and gen4 base stats`);
+}
+
+// -- Check 3d: gen5 shape check + exact species count --------------------
+let gen5ShapeFailures = 0;
+for (const p of gen5) {
+  const keys = Object.keys(p.stats).sort();
+  const expectedKeys = [...GEN4_KEYS].sort();
+  if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) {
+    fail(`gen5-shape #${String(p.id).padStart(3, "0")} ${p.name} has stat keys [${keys.join(",")}], expected [${expectedKeys.join(",")}]`);
+    gen5ShapeFailures++;
+  }
+}
+if (gen5ShapeFailures === 0) pass(`gen5-shape: all ${gen5.length} entries have exactly {hp,atk,def,spa,spd,spe}`);
+
+if (gen5.length === GEN_MAX_SPECIES[5]) {
+  pass(`gen5-count: gen5.json has exactly ${GEN_MAX_SPECIES[5]} species (1-${GEN_MAX_SPECIES[5]})`);
+} else {
+  fail(`gen5-count: gen5.json has ${gen5.length} species, expected ${GEN_MAX_SPECIES[5]}`);
+}
+
+// -- Check 3e: gen4 == gen5 stats for ids 1-493 (Bulbapedia: no Gen V
+// stat changes for pre-existing species; the "List of Pokemon with stat
+// changes" page's earliest entries are Gen VI, none are Gen V) ----------
+const gen5ByIdForCrossCheck = new Map(gen5.map((p) => [p.id, p]));
+let gen4Gen5Mismatches = 0;
+for (let id = 1; id <= GEN_MAX_SPECIES[4]; id++) {
+  const p4 = gen4ById.get(id);
+  const p5 = gen5ByIdForCrossCheck.get(id);
+  if (!p4 || !p5 || JSON.stringify(p4.stats) !== JSON.stringify(p5.stats)) {
+    fail(`gen4-gen5-stats #${String(id).padStart(3, "0")} stats differ: gen4=${JSON.stringify(p4?.stats)} gen5=${JSON.stringify(p5?.stats)}`);
+    gen4Gen5Mismatches++;
+  }
+}
+if (gen4Gen5Mismatches === 0) {
+  pass(`gen4-gen5-stats: all ${GEN_MAX_SPECIES[4]} species (1-${GEN_MAX_SPECIES[4]}) have identical gen4 and gen5 base stats`);
 }
 
 const GEN1_SPC_ASSERTIONS = [

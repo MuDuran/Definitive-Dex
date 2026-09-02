@@ -26,7 +26,12 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, TARGET_GENS } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID } from "./lib/gen-config.mjs";
+
+// Gens this gate cross-checks: every key in GEN_MAX_MOVE_ID (data can
+// lead TARGET_GENS/GENERATIONS -- see gen-config.mjs's staging-rule
+// comments), not TARGET_GENS itself.
+const CHECK_GENS = Object.keys(GEN_MAX_MOVE_ID).map(Number);
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
@@ -67,9 +72,9 @@ const ADJUDICATED_SKIP = [
   {
     name: "hidden-power",
     field: "power",
-    gens: [2, 3, 4],
+    gens: [2, 3, 4, 5],
     reason:
-      "Bulbapedia infobox: Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V (Gen IV is inside that range) -- there is no single correct number. move-overrides.json intentionally sets this to null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (a damage-calc engine convenience default, not real per-generation game data)."
+      "Bulbapedia infobox: Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V (extended to gen5 in M10 Task b) -- there is no single correct number. move-overrides.json intentionally sets this to null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (a damage-calc engine convenience default, not real per-generation game data)."
   }
 ];
 
@@ -229,13 +234,14 @@ async function main() {
     const snapshots = {};
     for (const genName of CHAIN) {
       applyMod(genName);
+      if (genName === "gen5") snapshots[5] = cloneSnapshot();
       if (genName === "gen4") snapshots[4] = cloneSnapshot();
       if (genName === "gen3") snapshots[3] = cloneSnapshot();
       if (genName === "gen2") snapshots[2] = cloneSnapshot();
       if (genName === "gen1") snapshots[1] = cloneSnapshot();
     }
 
-    for (const g of TARGET_GENS) {
+    for (const g of CHECK_GENS) {
       const ours = JSON.parse(readFileSync(join(MOVES_DIR, `gen${g}.json`), "utf8"));
       const oursById = new Map(ours.map((m) => [m.id, m]));
       if (ours.length !== GEN_MAX_MOVE_ID[g]) {
@@ -284,7 +290,7 @@ async function main() {
         // category (2026-08-30), so this is expected to always pass;
         // any future failure here is a real fact to adjudicate via
         // move-overrides.json or ADJUDICATED_SKIP, not silently ignore.
-        if (g === 4 && sdCategory !== undefined && sdCategory !== ourMove.damageClass) {
+        if (g >= 4 && sdCategory !== undefined && sdCategory !== ourMove.damageClass) {
           rawDiffs.push({ field: "damageClass", text: `damageClass ours=${ourMove.damageClass} showdown=${sdCategory}` });
         }
 
@@ -520,7 +526,38 @@ async function main() {
     // Bulbapedia power={{tt|—|10 in Generations II-IV}} -- confirms our
     // seeded value of a real, fixed 10 power for gen4 (it only becomes
     // variable from Gen V onward) is correct as-is; no override needed.
-    { gen: 4, name: "beat-up", field: "power", expect: 10 }
+    { gen: 4, name: "beat-up", field: "power", expect: 10 },
+
+    // --- Gen V (M10 Task b) ---
+    // Curse flips from typeless ("unknown") to Ghost exactly at gen5,
+    // and it falls out AUTOMATICALLY from past_values -- no manual
+    // override was needed (confirmed per the HANDOFF.md correction:
+    // "Curse->ghost falls out of past_values automatically at gen 5").
+    // PokeAPI's sole past_values entry for Curse marks the black-white
+    // (gen5) version-group boundary storing the OLD value "unknown";
+    // resolveField's rule (take the old value from the earliest entry
+    // whose vg-gen is STRICTLY GREATER than g) means gen4 and below see
+    // that old value, and gen5 (not strictly less than the boundary
+    // gen) sees the move's current type, Ghost. Bulbapedia:
+    // https://bulbapedia.bulbagarden.net/wiki/Curse_(move) prose: "Prior
+    // to Generation V, it was a ??? move" -- i.e. FROM Generation V it
+    // is Ghost.
+    { gen: 4, name: "curse", field: "type", expect: "unknown" },
+    { gen: 5, name: "curse", field: "type", expect: "ghost" },
+
+    // Hidden Power's null-power override now spans gens 2-5 (extended
+    // from 2-4 in M10 Task b, per the HANDOFF.md correction "there's
+    // nothing to drop at M11" -- the override's upper end was always
+    // meant to be gen5, the boundary where Hidden Power's power stops
+    // varying by IV and becomes a real fixed 60).
+    { gen: 5, name: "hidden-power", field: "power", expect: null },
+
+    // Hidden abilities and TRs are the headline Gen V mechanics but
+    // don't touch moves.json; the two facts above are the only Gen-V-
+    // specific move disputes this milestone's brief calls out by name.
+    // GEN_MAX_MOVE_ID[5] = 559 (92 new moves, ids 468-559) is asserted
+    // structurally below (ours.length check) and live in
+    // seed-moves.mjs's verifyMoveCap(5).
   ];
 
   console.log("\nHard assertions:");

@@ -1,0 +1,4 @@
+{
+  "comment": "Curated ability corrections applied as the final pass in scripts/seed-gen-data.mjs, for generations where Pokemon Showdown's chain-resolved snapshot (our seed source) and/or PokeAPI's past_abilities disagree with Bulbapedia's per-species Abilities infobox row. Introduced in M10 Task b (Gen V hidden abilities). Each entry replaces a species' FULL abilities array (regular + hidden) for the named generation wholesale -- keyed by (id, gen). Every entry MUST cite the exact Bulbapedia page.",
+  "overrides": []
+}
