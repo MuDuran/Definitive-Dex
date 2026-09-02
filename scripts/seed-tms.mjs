@@ -44,6 +44,23 @@
 //   group (defog -> diamond-pearl + platinum only; whirlpool ->
 //   heartgold-soulsilver only, among this project's Gen IV groups) --
 //   no EXCLUDES entry is needed for Generation IV.
+// - Generation V (black-white, black-2-white-2 -- M10 Task c) has
+//   exactly 95 TMs and 6 HMs, identical roster across both version
+//   groups. Per Bulbapedia "List_of_TMs" -> "Generation V": "This list
+//   of TMs is consistent across all Generation 5 games, including
+//   Pokemon Black, White, Black 2, and White 2." Per Bulbapedia "HM" ->
+//   "HMs by generation" -> "Generation V": "HMs were reduced to six in
+//   Generation V; HM07 and HM08 no longer exist in the coding of Black
+//   and White. Dive returns for use in Unova" -- HM01 Cut, HM02 Fly,
+//   HM03 Surf, HM04 Strength, HM05 Waterfall, HM06 Dive (only the
+//   in-game *locations* differ between BW and B2W2, not the roster).
+//   TM70 Flash still exists as an ordinary TM (not an HM) in Gen V.
+//   TM95 Snarl is the last TM slot. Verified live against PokeAPI
+//   /machine: both black-white and black-2-white-2 report exactly 95
+//   TM + 6 HM machine records apiece, with an identical
+//   {item, move} roster between the two groups -- no phantom/extra
+//   records like FRLG's HM08 Dive, so no EXCLUDES entry is needed for
+//   Generation V either.
 //
 // The script throws if a version group's fetched roster (after
 // exclusions) doesn't match the expected TM/HM shape, rather than
@@ -84,7 +101,9 @@ const TARGET_GROUPS = {
   "firered-leafgreen": { tm: 50, hm: 7, tr: 0 },
   "diamond-pearl": { tm: 92, hm: 8, tr: 0 },
   platinum: { tm: 92, hm: 8, tr: 0 },
-  "heartgold-soulsilver": { tm: 92, hm: 8, tr: 0 }
+  "heartgold-soulsilver": { tm: 92, hm: 8, tr: 0 },
+  "black-white": { tm: 95, hm: 6, tr: 0 },
+  "black-2-white-2": { tm: 95, hm: 6, tr: 0 }
 };
 
 // Curated exclusions: machines PokeAPI reports for a version group that
@@ -94,6 +113,15 @@ const TARGET_GROUPS = {
 const EXCLUDES = {
   "firered-leafgreen": ["hm08"]
 };
+
+// Curated supplements: machines Bulbapedia documents as obtainable in a
+// version group that PokeAPI's raw /machine data is missing (the mirror
+// image of EXCLUDES above). Escape hatch only -- empty today. Not needed
+// for Generation V: PokeAPI's black-white/black-2-white-2 machine data
+// matched Bulbapedia's 95 TM + 6 HM roster exactly (see the header
+// comment), so no version group has ever needed this. Shape, if used:
+// { [group]: [{ machine: "tm95", number: 95, kind: "tm", move: "snarl" }] }.
+const SUPPLEMENTS = {};
 
 async function fetchJson(url, cacheKey) {
   mkdirSync(CACHE_DIR, { recursive: true });
@@ -177,7 +205,7 @@ async function main() {
     }
 
     const excluded = new Set(EXCLUDES[group] ?? []);
-    const entries = rawEntries.filter((e) => !excluded.has(e.machine));
+    const entries = rawEntries.filter((e) => !excluded.has(e.machine)).concat(SUPPLEMENTS[group] ?? []);
 
     entries.sort((a, b) => {
       if (a.kind !== b.kind) return KIND_ORDER[a.kind] - KIND_ORDER[b.kind];

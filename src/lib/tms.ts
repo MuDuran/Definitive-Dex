@@ -8,6 +8,8 @@ import fireredLeafgreen from "@/data/tms/firered-leafgreen.json";
 import diamondPearl from "@/data/tms/diamond-pearl.json";
 import platinum from "@/data/tms/platinum.json";
 import heartgoldSoulsilver from "@/data/tms/heartgold-soulsilver.json";
+import blackWhite from "@/data/tms/black-white.json";
+import black2White2 from "@/data/tms/black-2-white-2.json";
 import { GAMES } from "@/lib/games";
 import type { GameId, VersionGroupName } from "@/lib/games";
 
@@ -47,6 +49,26 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   platinum: platinum as TmEntry[],
   "heartgold-soulsilver": heartgoldSoulsilver as TmEntry[]
 };
+
+// Generation V's TM/HM data is seeded and stored here (M10 Task c), but
+// black-white/black-2-white-2 are not yet registered in games.ts's
+// VersionGroupName union (that widening -- plus registering the actual
+// GAMES entries -- is the M10 flip step). FILES_BY_VERSION_GROUP above
+// is typed Record<VersionGroupName, TmEntry[]>, so it structurally
+// cannot hold these two keys yet; a separate, narrower staged map holds
+// them instead, the same "data may lead the flip switch, the public API
+// may not" shape as src/lib/gen-data.ts's StagedGeneration and
+// src/lib/moves.ts's StagedGeneration. Once the flip lands, merge this
+// into FILES_BY_VERSION_GROUP (VersionGroupName will already include
+// both keys by then) and delete this map -- tmsForGame/machineForMove
+// keep their current signatures unchanged either way.
+const STAGED_FILES: Record<"black-white" | "black-2-white-2", TmEntry[]> = {
+  "black-white": blackWhite as TmEntry[],
+  "black-2-white-2": black2White2 as TmEntry[]
+};
+// Referenced so the staged data is exercised by tsc/lint even though no
+// exported function reads it yet (the flip step is what wires it up).
+void STAGED_FILES;
 
 // This Record<GameId, true> literal is checked for totality by the
 // compiler: if a new GameId variant is ever added to src/lib/games.ts

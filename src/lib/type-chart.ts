@@ -2,7 +2,21 @@ import gen1Chart from "@/data/type-chart/gen1.json";
 import gen2Chart from "@/data/type-chart/gen2.json";
 import gen3Chart from "@/data/type-chart/gen3.json";
 import gen4Chart from "@/data/type-chart/gen4.json";
+import gen5Chart from "@/data/type-chart/gen5.json";
 import type { Generation } from "@/lib/games";
+
+// Gen V's type chart is seeded and stored here (M10 Task c), same
+// staging approach as src/lib/gen-data.ts's and src/lib/moves.ts's
+// StagedGeneration: games.ts's GENERATIONS/Generation type stays
+// [1,2,3,4] until the M10 flip, so StagedGeneration (a strict superset
+// used only for the two lookup-table object literals below) lets those
+// object literals hold a "5" entry while typesForGen/effectiveness keep
+// their real, narrower `Generation` (aliased here as TypeChartGen)
+// parameter type -- `typesForGen(5)` is a compile error for every caller
+// today, even though gen5.json is sitting right there ready for the day
+// GENERATIONS widens (at which point only this type alias needs to
+// change, not the lookup tables or the resolver bodies).
+type StagedTypeChartGen = Generation | 5;
 
 // Per-generation type-effectiveness chart for Generations I-III.
 //
@@ -39,18 +53,20 @@ export type TypeChartGen = Generation;
 
 type SparseChart = Record<string, Record<string, number>>;
 
-const CHART_BY_GEN: Record<TypeChartGen, SparseChart> = {
+const CHART_BY_GEN: Record<StagedTypeChartGen, SparseChart> = {
   1: gen1Chart as SparseChart,
   2: gen2Chart as SparseChart,
   3: gen3Chart as SparseChart,
-  4: gen4Chart as SparseChart
+  4: gen4Chart as SparseChart,
+  5: gen5Chart as SparseChart
 };
 
-const ROSTER_BY_GEN: Record<TypeChartGen, string[]> = {
+const ROSTER_BY_GEN: Record<StagedTypeChartGen, string[]> = {
   1: Object.keys(CHART_BY_GEN[1]).sort(),
   2: Object.keys(CHART_BY_GEN[2]).sort(),
   3: Object.keys(CHART_BY_GEN[3]).sort(),
-  4: Object.keys(CHART_BY_GEN[4]).sort()
+  4: Object.keys(CHART_BY_GEN[4]).sort(),
+  5: Object.keys(CHART_BY_GEN[5]).sort()
 };
 
 // Returns the sorted type roster for a generation (15 types for Gen 1,

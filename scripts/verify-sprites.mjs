@@ -70,7 +70,8 @@ const KEYS = {
     min: 1,
     max: GEN_MAX_SPECIES[4],
     exact: true
-  }
+  },
+  "black-white": { pathSeg: "generation-v/black-white", min: 1, max: GEN_MAX_SPECIES[5], exact: true }
 };
 
 const data = {};
@@ -123,18 +124,20 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 
 // -- default.json -----------------------------------------------------------
 //
-// Bound is GEN_MAX_SPECIES[4] (493), NOT NATIONAL_MAX, as of the M10
-// Task a bump (NATIONAL_MAX 493 -> 649 for Gen V's dex data). This is
-// the same overload trap documented on NATIONAL_MAX in gen-config.mjs:
-// default.json genuinely, currently covers only 1-493 -- Gen V sprites
-// are a separate, not-yet-landed M10 task (src/data/sprites/ is a
-// must-not-touch file for the dex step) -- so this call site always
-// meant "the range this dataset actually covers", which floated off of
-// NATIONAL_MAX the moment that constant stopped meaning "493". Fixed the
-// same way verify-stats.mjs was fixed on the previous (386->493) bump.
+// Bound is GEN_MAX_SPECIES[5] (649) as of M10 Task c, which actually
+// seeds Gen V sprites (default.json's own coverage was widened to 649 by
+// scripts/seed-sprites.mjs in this same task). Before this task the
+// bound read GEN_MAX_SPECIES[4] (493), because NATIONAL_MAX had already
+// bumped to 649 (M10 Task a, dex data) while default.json genuinely
+// still only covered 1-493 -- the same overload trap documented on
+// NATIONAL_MAX in gen-config.mjs. Kept reading GEN_MAX_SPECIES[N]
+// (highest *seeded* sprite generation) rather than NATIONAL_MAX
+// directly, so this bound and seed-sprites.mjs's TOTAL constant stay in
+// lockstep by construction the next time NATIONAL_MAX leads a not-yet-
+// seeded generation.
 
 {
-  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[4];
+  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[5];
   const ids = Object.keys(defaultData).map(Number);
   const sorted = [...ids].sort((a, b) => a - b);
   const ok =
@@ -176,7 +179,11 @@ const SAMPLE = [
   ["platinum", 1], // Bulbasaur
   ["platinum", 493], // Arceus
   ["heartgold-soulsilver", 1], // Bulbasaur
-  ["heartgold-soulsilver", 152] // Chikorita
+  ["heartgold-soulsilver", 152], // Chikorita
+  ["black-white", 1], // Bulbasaur
+  ["black-white", 493], // Arceus
+  ["black-white", 494], // Victini (first Gen V species)
+  ["black-white", 649] // Genesect (last Gen V species)
 ];
 
 if (OFFLINE) {
@@ -299,7 +306,11 @@ const TRANSPARENCY_SAMPLE = [
   ["heartgold-soulsilver", 1], // Bulbasaur -- colorType 6 (RGBA)
   ["heartgold-soulsilver", 152], // Chikorita -- colorType 6 (RGBA)
   ["platinum", 1], // Bulbasaur -- colorType 3 + tRNS (palette)
-  ["platinum", 493] // Arceus (Gen IV) -- colorType 3 + tRNS (palette)
+  ["platinum", 493], // Arceus (Gen IV) -- colorType 3 + tRNS (palette)
+  ["black-white", 1], // Bulbasaur -- colorType 3 + tRNS (palette)
+  ["black-white", 493], // Arceus -- colorType 3 + tRNS (palette)
+  ["black-white", 494], // Victini (Gen V) -- colorType 3 + tRNS (palette)
+  ["black-white", 649] // Genesect (Gen V) -- colorType 3 + tRNS (palette)
 ];
 
 function readUInt32BE(buf, off) {
@@ -317,7 +328,8 @@ function readUInt32BE(buf, off) {
 const EXPECTED_COLOR_TYPE = {
   "diamond-pearl": 6, // truecolor+alpha (RGBA)
   "heartgold-soulsilver": 6, // truecolor+alpha (RGBA)
-  platinum: 3 // palette, transparency via tRNS chunk
+  platinum: 3, // palette, transparency via tRNS chunk
+  "black-white": 3 // palette, transparency via tRNS chunk (same mechanism as platinum)
 };
 
 function pngTransparency(buf) {
@@ -378,6 +390,11 @@ for (const [key, id] of TRANSPARENCY_SAMPLE) {
 // still runs correctly even if sprites.ts's formatting changes -- if the
 // two maps ever drift, the tsc gate on sprites.ts's own GameId-keyed
 // Record type will catch a missing/extra GameId at compile time).
+// NOTE: black-white is deliberately absent here -- no GameId exists for
+// it yet (M10's flip step, not this task, registers Black/White/Black 2/
+// White 2 as games). src/lib/sprites.ts's GAME_SPRITE_KEY carries the
+// matching comment; both maps gain a "black" / "white" (etc.) entry at
+// the flip, mirroring how diamond-pearl was added here in M9c.
 const GAME_SPRITE_KEY = {
   red: "red-blue",
   blue: "red-blue",

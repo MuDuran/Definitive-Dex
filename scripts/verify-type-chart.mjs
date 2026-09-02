@@ -34,7 +34,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TARGET_GENS } from "./lib/gen-config.mjs";
+import { TYPE_CHART_GENS } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -74,16 +74,18 @@ const GEN23_TYPES = [...GEN1_TYPES, "dark", "steel"].sort();
 
 // Gen IV added no new types (Fairy debuts in Gen VI) -- same 17-type
 // roster as Gens II-III (Bulbapedia "List of type charts": the
-// Generation II-V chart is one unchanged 17x17 table).
-const EXPECTED_ROSTER = { 1: GEN1_TYPES, 2: GEN23_TYPES, 3: GEN23_TYPES, 4: GEN23_TYPES };
+// Generation II-V chart is one unchanged 17x17 table). Gen V (M10 Task
+// c) is explicitly part of that same "Generations II-V" span, so it
+// shares the identical 17-type roster too.
+const EXPECTED_ROSTER = { 1: GEN1_TYPES, 2: GEN23_TYPES, 3: GEN23_TYPES, 4: GEN23_TYPES, 5: GEN23_TYPES };
 
 // ---------------------------------------------------------------------
-// 1. Structural checks (all 3 files)
+// 1. Structural checks (all 5 files)
 // ---------------------------------------------------------------------
 
 const chartByGen = new Map();
 
-for (const gen of TARGET_GENS) {
+for (const gen of TYPE_CHART_GENS) {
   const loaded = tryLoadChart(gen);
   if (loaded && loaded.__error) {
     check(`gen${gen} loads as valid JSON`, false, loaded.__error);
@@ -134,6 +136,13 @@ if (chartByGen.get(2) && chartByGen.get(3)) {
 // reconstruction ever diverged from Gen III's.
 if (chartByGen.get(3) && chartByGen.get(4)) {
   check("gen3 === gen4 (deep equal, independently seeded)", deepEqual(chartByGen.get(3), chartByGen.get(4)));
+}
+
+// gen5 is likewise independently seeded (M10 Task c) and must deep-equal
+// gen4 -- Bulbapedia's "Generations II-V chart" explicitly spans through
+// Gen V with no revisions.
+if (chartByGen.get(4) && chartByGen.get(5)) {
+  check("gen4 === gen5 (deep equal, independently seeded)", deepEqual(chartByGen.get(4), chartByGen.get(5)));
 }
 
 // ---------------------------------------------------------------------
@@ -254,7 +263,45 @@ const HARD = [
   // Fairy does not exist yet (debuts Gen VI) -- a Fairy-involving lookup
   // must resolve to the sparse-omission default of neutral (1x), not a
   // real multiplier, since "fairy" is never a valid roster member here.
-  { gen: 4, atk: "dragon", def: "fairy", mult: 1 }
+  { gen: 4, atk: "dragon", def: "fairy", mult: 1 },
+
+  // --- Gen V (added M10 Task c) ---
+  // Transcribed independently from Bulbapedia "List of type charts"
+  // (https://bulbapedia.bulbagarden.net/wiki/List_of_type_charts),
+  // "Generations II-V" chart -- Gen V has no type-chart changes relative
+  // to Gen III/IV, per this gate's convention of re-transcribing hard
+  // assertions independently of the structural deep-equal check above.
+  { gen: 5, atk: "ghost", def: "psychic", mult: 2 },
+  { gen: 5, atk: "fire", def: "grass", mult: 2 },
+  { gen: 5, atk: "water", def: "fire", mult: 2 },
+  { gen: 5, atk: "electric", def: "ground", mult: 0 },
+  { gen: 5, atk: "ground", def: "flying", mult: 0 },
+  { gen: 5, atk: "fighting", def: "ghost", mult: 0 },
+  { gen: 5, atk: "normal", def: "ghost", mult: 0 },
+  { gen: 5, atk: "water", def: "grass", mult: 0.5 },
+  { gen: 5, atk: "grass", def: "water", mult: 2 },
+  { gen: 5, atk: "electric", def: "water", mult: 2 },
+  { gen: 5, atk: "ice", def: "dragon", mult: 2 },
+  { gen: 5, atk: "ice", def: "fire", mult: 0.5 },
+  { gen: 5, atk: "bug", def: "poison", mult: 0.5 },
+  { gen: 5, atk: "poison", def: "bug", mult: 1 },
+  { gen: 5, atk: "rock", def: "fire", mult: 2 },
+  { gen: 5, atk: "ground", def: "electric", mult: 2 },
+  { gen: 5, atk: "fighting", def: "normal", mult: 2 },
+  { gen: 5, atk: "psychic", def: "fighting", mult: 2 },
+  { gen: 5, atk: "bug", def: "grass", mult: 2 },
+  { gen: 5, atk: "dragon", def: "dragon", mult: 2 },
+  { gen: 5, atk: "normal", def: "rock", mult: 0.5 },
+  { gen: 5, atk: "psychic", def: "dark", mult: 0 },
+  { gen: 5, atk: "dark", def: "ghost", mult: 2 },
+  { gen: 5, atk: "dark", def: "steel", mult: 0.5 },
+  { gen: 5, atk: "ghost", def: "steel", mult: 0.5 },
+  { gen: 5, atk: "steel", def: "water", mult: 0.5 },
+  { gen: 5, atk: "steel", def: "rock", mult: 2 },
+  { gen: 5, atk: "poison", def: "steel", mult: 0 },
+  { gen: 5, atk: "fighting", def: "dark", mult: 2 },
+  // Fairy does not exist yet (debuts Gen VI).
+  { gen: 5, atk: "dragon", def: "fairy", mult: 1 }
 ];
 
 console.log("Hard assertions:");
@@ -272,14 +319,28 @@ failures += hardFail;
 // 3. Resolver-facing invariant: moves' types resolve within the roster
 // ---------------------------------------------------------------------
 
-for (const gen of TARGET_GENS) {
+// Curse is ???-type ("unknown") through Gen IV, becoming real Ghost-type
+// in Gen V (Bulbapedia "Curse (move)": "Prior to Generation V, it was a
+// ??? move"). So gens <= 4 exclude "unknown" from this check (it was
+// never a real attacking/defending type), but Gen V must have ZERO
+// "unknown" move types at all -- a lingering "unknown" there would mean
+// Curse's flip silently didn't happen. This is the "Curse -> Ghost falls
+// out of past_values automatically at gen 5" correction from
+// docs/HANDOFF.md's M9d session record: verified here, not hand-flipped.
+for (const gen of TYPE_CHART_GENS) {
   const chart = chartByGen.get(gen);
   if (!chart) continue;
   const rosterSet = new Set(Object.keys(chart));
   const moveTypes = new Set(loadMoves(gen).map((m) => m.type));
-  moveTypes.delete("unknown"); // Curse is ???-type in Gens II-IV; not a real type
-  const missing = [...moveTypes].filter((t) => !rosterSet.has(t));
-  check(`gen${gen} every move type (excl. "unknown") appears in gen${gen} type-chart roster`, missing.length === 0, missing.join(", "));
+  if (gen <= 4) {
+    moveTypes.delete("unknown"); // Curse is ???-type in Gens I-IV; not a real type
+    const missing = [...moveTypes].filter((t) => !rosterSet.has(t));
+    check(`gen${gen} every move type (excl. "unknown") appears in gen${gen} type-chart roster`, missing.length === 0, missing.join(", "));
+  } else {
+    check(`gen${gen} has zero "unknown" move types (Curse is Ghost from Gen V on)`, !moveTypes.has("unknown"));
+    const missing = [...moveTypes].filter((t) => !rosterSet.has(t));
+    check(`gen${gen} every move type appears in gen${gen} type-chart roster`, missing.length === 0, missing.join(", "));
+  }
 }
 
 console.log("\nStructural / invariant checks:");

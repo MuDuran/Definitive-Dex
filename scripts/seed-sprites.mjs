@@ -27,8 +27,12 @@ const BASE = "https://pokeapi.co/api/v2";
 // gen-config's NATIONAL_MAX (which may lead by one staged/unflipped
 // generation while that generation's sprites havent been seeded yet --
 // see verify-sprites.mjs's matching bound and gen-config.mjs's
-// NATIONAL_MAX consumer audit list.
-const TOTAL = GEN_MAX_SPECIES[4];
+// NATIONAL_MAX consumer audit list. Bumped to GEN_MAX_SPECIES[5] (649)
+// in M10 Task c now that black-white sprite data is seeded too -- keep
+// this and verify-sprites.mjs's matching DEFAULT_COVERAGE_MAX bound in
+// lockstep (the trap the previous 493 bump caught: a diverging seeder
+// and verifier can no longer both be satisfied).
+const TOTAL = GEN_MAX_SPECIES[5];
 const POOL_SIZE = 8;
 
 // Sprite key -> [generation bucket, expected id coverage].
@@ -76,6 +80,16 @@ const POOL_SIZE = 8;
 // transparency. All three are genuinely transparent either way, just not
 // by an identical byte-level mechanism, so no per-key special-casing is
 // needed here, only in the verify gate's assertions.
+// Gen V (black-white), added M10 Task c: verified empirically (byte-level
+// PNG inspection, same check verify-sprites.mjs runs) that PokeAPI's
+// generation-v/black-white front_default is colorType 3 (palette) WITH a
+// tRNS chunk -- the same encoding platinum uses, not the RGBA encoding
+// diamond-pearl/heartgold-soulsilver use. No front_transparent field
+// exists for this key either (checked the raw JSON shape directly, same
+// as Gen III/IV), so transparentPreferred is correctly omitted here too.
+// Coverage is a full, non-sparse 1-649: verified live against the API,
+// every one of ids 1-649 (including the new Gen V species 494-649) has a
+// real front_default under this key, no nulls.
 const KEYS = {
   "red-blue": { gen: "generation-i", maxId: 151, transparentPreferred: true },
   yellow: { gen: "generation-i", maxId: 151, transparentPreferred: true },
@@ -87,7 +101,8 @@ const KEYS = {
   "firered-leafgreen": { gen: "generation-iii", maxId: GEN_MAX_SPECIES[3], sparse: true },
   "diamond-pearl": { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
   platinum: { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
-  "heartgold-soulsilver": { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] }
+  "heartgold-soulsilver": { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
+  "black-white": { gen: "generation-v", maxId: GEN_MAX_SPECIES[5] }
 };
 
 mkdirSync(OUT, { recursive: true });

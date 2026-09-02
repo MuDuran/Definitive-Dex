@@ -36,7 +36,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TARGET_GENS } from "./lib/gen-config.mjs";
+import { TYPE_CHART_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -63,8 +63,11 @@ const GENERATION_NUMBER = {
 // Gen IV added no new types (Fairy debuts in Gen VI) and made no changes
 // to type effectiveness (Bulbapedia's "List of type charts": the
 // Generation II-V chart is a single unchanged 17x17 table) -- so gen4's
-// roster size is 17, same as gens 2-3.
-const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17 };
+// roster size is 17, same as gens 2-3. Gen V (M10 Task c) is the same
+// unchanged 17x17 table too -- Bulbapedia's page title for this chart is
+// literally "Generations II-V chart", i.e. Gen V is explicitly included
+// in the span with no revisions.
+const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17 };
 
 // Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this
 // only if PokeAPI's past_damage_relations reconstruction is ever found to
@@ -207,7 +210,7 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
   const charts = {};
-  for (const g of TARGET_GENS) {
+  for (const g of TYPE_CHART_GENS) {
     const chart = buildChartForGen(types, g);
     charts[g] = chart;
     writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart), DRY_RUN);
@@ -229,6 +232,16 @@ async function main() {
     throw new Error("gen3 and gen4 charts differ but must be identical (17x17 chart is unchanged across Gens II-V)");
   }
   if (charts[4]) console.log("gen3 === gen4: OK (independently seeded, deep-equal confirmed)");
+
+  // Gen V (M10 Task c): Bulbapedia's "List of type charts" names the span
+  // spanning Generations II-V as one single unchanged 17x17 table, so
+  // gen5.json must deep-equal gen4.json too -- seeded independently from
+  // PokeAPI's past_damage_relations above (not copied), so this is a real
+  // cross-check, same reasoning as the gen3/gen4 comparison above.
+  if (charts[5] && JSON.stringify(charts[4]) !== JSON.stringify(charts[5])) {
+    throw new Error("gen4 and gen5 charts differ but must be identical (17x17 chart is unchanged across Gens II-V)");
+  }
+  if (charts[5]) console.log("gen4 === gen5: OK (independently seeded, deep-equal confirmed)");
 
   console.log("\nSeed complete.");
 }

@@ -146,3 +146,16 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 // moves/type-chart data should widen it then. See the M10 Task a report
 // for the full disagreement writeup.
 export const TARGET_GENS = [1, 2, 3, 4];
+
+// Generations the type-chart scripts (seed-type-chart.mjs /
+// verify-type-chart.mjs) seed/verify. Gen V's type chart is genuinely
+// independent, own-file data (src/data/type-chart/gen5.json), unrelated
+// to the moves/dex/evolution work TARGET_GENS gates -- so it gets its
+// own, WIDER constant here rather than reusing (and thereby widening)
+// TARGET_GENS itself, which stays [1,2,3,4] per the M10 Task c brief
+// (verify-evolution.mjs's structural gate hard-asserts TARGET_GENS ===
+// games.ts's GENERATIONS literally, and GENERATIONS is a must-not-touch
+// widening reserved for the M10 flip milestone). Widen this array (not
+// TARGET_GENS) whenever a future milestone's type-chart-only data lands
+// ahead of its generation's full flip.
+export const TYPE_CHART_GENS = [1, 2, 3, 4, 5];

@@ -109,7 +109,9 @@ const FILES = [
   { key: "firered-leafgreen", gen: 3, counts: { tm: 50, hm: 7, tr: 0 } },
   { key: "diamond-pearl", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } },
   { key: "platinum", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } },
-  { key: "heartgold-soulsilver", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } }
+  { key: "heartgold-soulsilver", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } },
+  { key: "black-white", gen: 5, counts: { tm: 95, hm: 6, tr: 0 } },
+  { key: "black-2-white-2", gen: 5, counts: { tm: 95, hm: 6, tr: 0 } }
 ];
 
 let failures = 0;
@@ -303,6 +305,18 @@ if (ptHms) {
   check("platinum HM05 is Defog", ptHms.find((e) => e.number === 5)?.move === "defog");
 }
 
+// Generation V: black-white and black-2-white-2 share an IDENTICAL
+// roster -- both TMs and all 6 HMs (Bulbapedia "HM" -> "HMs by
+// generation" -> "Generation V": only the in-game *locations* differ
+// between the two version groups, not the machine/move roster itself;
+// unlike Gen IV's HM05 split, Gen V has no per-group slot difference).
+if (dataByKey.get("black-white") && dataByKey.get("black-2-white-2")) {
+  check(
+    "black-white === black-2-white-2",
+    deepEqual(dataByKey.get("black-white"), dataByKey.get("black-2-white-2"))
+  );
+}
+
 // ---------------------------------------------------------------------
 // 3. Registry/data-file coverage
 // ---------------------------------------------------------------------
@@ -319,7 +333,7 @@ if (ptHms) {
 // genuine typo/stray data file (e.g. a misspelled version group name) is
 // still caught. Remove an entry once its games are registered in
 // games.ts.
-const PENDING_VERSION_GROUPS = new Set([]);
+const PENDING_VERSION_GROUPS = new Set(["black-white", "black-2-white-2"]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
@@ -450,7 +464,28 @@ const HARD = [
   { file: "heartgold-soulsilver", machine: "hm05", move: "whirlpool" },
   { file: "heartgold-soulsilver", machine: "hm06", move: "rock-smash" },
   { file: "heartgold-soulsilver", machine: "hm07", move: "waterfall" },
-  { file: "heartgold-soulsilver", machine: "hm08", move: "rock-climb" }
+  { file: "heartgold-soulsilver", machine: "hm08", move: "rock-climb" },
+
+  // Generation V (black-white.json's roster shared byte-for-byte with
+  // black-2-white-2.json -- see the deep-equal check above). Transcribed
+  // from Bulbapedia "List_of_TMs" section "Generation V" (TMs) and "HM"
+  // section "HMs by generation" -> "Generation V" (HMs).
+  { file: "black-white", machine: "tm01", move: "hone-claws" },
+  { file: "black-white", machine: "tm10", move: "hidden-power" },
+  { file: "black-white", machine: "tm26", move: "earthquake" },
+  { file: "black-white", machine: "tm44", move: "rest" },
+  { file: "black-white", machine: "tm50", move: "overheat" },
+  { file: "black-white", machine: "tm70", move: "flash" },
+  { file: "black-white", machine: "tm95", move: "snarl" },
+  { file: "black-white", machine: "hm01", move: "cut" },
+  { file: "black-white", machine: "hm02", move: "fly" },
+  { file: "black-white", machine: "hm03", move: "surf" },
+  { file: "black-white", machine: "hm04", move: "strength" },
+  { file: "black-white", machine: "hm05", move: "waterfall" },
+  { file: "black-white", machine: "hm06", move: "dive" },
+  { file: "black-2-white-2", machine: "tm01", move: "hone-claws" },
+  { file: "black-2-white-2", machine: "tm95", move: "snarl" },
+  { file: "black-2-white-2", machine: "hm06", move: "dive" }
 ];
 
 console.log("Hard assertions:");

@@ -12,6 +12,7 @@ import yellow from "@/data/sprites/yellow.json";
 import diamondPearl from "@/data/sprites/diamond-pearl.json";
 import platinum from "@/data/sprites/platinum.json";
 import heartgoldSoulsilver from "@/data/sprites/heartgold-soulsilver.json";
+import blackWhite from "@/data/sprites/black-white.json";
 
 // Per-game sprite resolution for Generations I-III.
 //
@@ -61,7 +62,8 @@ export type SpriteKey =
   | "firered-leafgreen"
   | "diamond-pearl"
   | "platinum"
-  | "heartgold-soulsilver";
+  | "heartgold-soulsilver"
+  | "black-white";
 
 const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "red-blue": redBlue as Record<string, string>,
@@ -74,13 +76,24 @@ const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "firered-leafgreen": fireredLeafgreen as Record<string, string>,
   "diamond-pearl": diamondPearl as Record<string, string>,
   platinum: platinum as Record<string, string>,
-  "heartgold-soulsilver": heartgoldSoulsilver as Record<string, string>
+  "heartgold-soulsilver": heartgoldSoulsilver as Record<string, string>,
+  "black-white": blackWhite as Record<string, string>
 };
 
 const DEFAULT_SPRITES: Record<string, string> = defaultSprites as Record<string, string>;
 
 // Game id -> its sprite key. Kept here (not on Game in games.ts) because
 // this is purely a sprite-lookup concern, not part of the game registry.
+//
+// NOTE (M10 Task c): black/white/black-2/white-2 are not GameId members
+// yet (that's the M10 flip step, not this task -- games.ts is a
+// must-not-touch file here), so this Record<GameId, SpriteKey> cannot
+// gain a "black-white" entry today even though the sprite data and
+// SpriteKey member both already exist above. spriteForGame is
+// unreachable for those games until the flip; at that point add
+// `black: "black-white", white: "black-white", black2: "black-white",
+// white2: "black-white"` here, mirroring how diamond/pearl were added in
+// M9c.
 const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
   red: "red-blue",
   blue: "red-blue",
@@ -102,11 +115,16 @@ const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
 // Same-generation sprite keys, each list ordered starting from the key
 // itself; used to build each key's sibling fallback chain (itself
 // excluded, order preserved) below.
+// Generation V (added M10 Task c): only one sprite key exists so far
+// (black-white; black-2-white-2 games map to it once registered, same
+// as diamond/pearl sharing diamond-pearl above), so its group is a
+// single-element list with no siblings to fall back through yet.
 const GENERATION_KEYS: SpriteKey[][] = [
   ["red-blue", "yellow"],
   ["gold", "silver", "crystal"],
   ["ruby-sapphire", "emerald", "firered-leafgreen"],
-  ["diamond-pearl", "platinum", "heartgold-soulsilver"]
+  ["diamond-pearl", "platinum", "heartgold-soulsilver"],
+  ["black-white"]
 ];
 
 const SIBLING_KEYS: Record<SpriteKey, SpriteKey[]> = Object.fromEntries(
