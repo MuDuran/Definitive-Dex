@@ -77,7 +77,80 @@ const GEN23_TYPES = [...GEN1_TYPES, "dark", "steel"].sort();
 // Generation II-V chart is one unchanged 17x17 table). Gen V (M10 Task
 // c) is explicitly part of that same "Generations II-V" span, so it
 // shares the identical 17-type roster too.
-const EXPECTED_ROSTER = { 1: GEN1_TYPES, 2: GEN23_TYPES, 3: GEN23_TYPES, 4: GEN23_TYPES, 5: GEN23_TYPES };
+const EXPECTED_ROSTER = {
+  1: GEN1_TYPES,
+  2: GEN23_TYPES,
+  3: GEN23_TYPES,
+  4: GEN23_TYPES,
+  5: GEN23_TYPES,
+  // Gen VI adds Fairy (18 types). Dormant while TARGET_GENS stops at 5 --
+  // included now so the roster table doesn't need touching again the day
+  // gen 6 actually lands.
+  6: [...GEN23_TYPES, "fairy"].sort()
+};
+
+// Known Bulbapedia-cited (gen, attacker, defender) cells where gen N's
+// chart differs from gen N-1's, used by the generic "differs exactly on
+// this whitelist" check below in place of a plain deep-equal once a gen
+// has an entry here. Cells whose attacker or defender is a type that's
+// new in gen N (e.g. every Fairy row/column for gen 6) are excluded from
+// the "no other cell may differ" side of that check, since a brand new
+// type obviously can't have existed in gen N-1's chart to compare against.
+//
+// gen 6 (X/Y, M11): only the two non-Fairy Steel changes are populated so
+// far -- Steel loses its Dark and Ghost resistances (both go from x0.5 to
+// x1). The full Fairy attacking/defending row set (Fairy weak to Poison
+// and Steel; Fairy resists Bug, Dark, Fighting; Fairy immune to Dragon;
+// Dragon/Dark/Fighting take x2 from Fairy; Steel/Poison/Fire resist Fairy)
+// is intentionally left for a later task per the M11-0 brief -- this gen
+// is dormant (not in TARGET_GENS yet) so an incomplete list here changes
+// no current behavior.
+const EXPECTED_CHART_DIFFS = {
+  6: [
+    { atk: "steel", def: "dark", mult: 1 }, // was 0.5 in gen 2-5
+    { atk: "steel", def: "ghost", mult: 1 } // was 0.5 in gen 2-5
+  ]
+};
+
+// Generic "differs exactly on the cited whitelist" check: asserts every
+// (attacker, defender) cell present in BOTH gen N-1 and gen N's rosters
+// (i.e. excluding any cell touching a type that's new in gen N) is either
+// unchanged, or listed in EXPECTED_CHART_DIFFS[gen] with the exact new
+// multiplier that genuinely differs from gen N-1's multiplier for that
+// cell -- and that every listed diff cell was actually compared (both its
+// types are members of gen N-1's roster) and really did change.
+function assertChartDiffs(gen, prevChart, chart, diffs) {
+  const newTypesInGen = new Set(EXPECTED_ROSTER[gen].filter((t) => !EXPECTED_ROSTER[gen - 1].includes(t)));
+  const diffMap = new Map(diffs.map((d) => [`${d.atk}->${d.def}`, d.mult]));
+  const unexpected = [];
+  const seenDiffKeys = new Set();
+
+  for (const attacker of EXPECTED_ROSTER[gen - 1]) {
+    if (newTypesInGen.has(attacker)) continue;
+    for (const defender of EXPECTED_ROSTER[gen - 1]) {
+      if (newTypesInGen.has(defender)) continue;
+      const prevMult = get(prevChart, attacker, defender);
+      const curMult = get(chart, attacker, defender);
+      const key = `${attacker}->${defender}`;
+      if (diffMap.has(key)) {
+        seenDiffKeys.add(key);
+        if (curMult !== diffMap.get(key)) {
+          unexpected.push(`${key}: expected whitelisted mult ${diffMap.get(key)}, got ${curMult}`);
+        } else if (prevMult === diffMap.get(key)) {
+          unexpected.push(`${key}: listed as a diff but gen${gen - 1} already had this multiplier`);
+        }
+      } else if (prevMult !== curMult) {
+        unexpected.push(`${key}: gen${gen - 1}=${prevMult} gen${gen}=${curMult} (not in EXPECTED_CHART_DIFFS[${gen}])`);
+      }
+    }
+  }
+  const missingDiffs = [...diffMap.keys()].filter((k) => !seenDiffKeys.has(k));
+  check(
+    `gen${gen} vs gen${gen - 1}: differs exactly on the ${diffs.length}-cell EXPECTED_CHART_DIFFS[${gen}] whitelist`,
+    unexpected.length === 0 && missingDiffs.length === 0,
+    [...unexpected, ...missingDiffs.map((k) => `${k}: listed as a diff but that cell was never compared (typo'd type name?)`)].join("; ")
+  );
+}
 
 // ---------------------------------------------------------------------
 // 1. Structural checks (all 5 files)
@@ -103,7 +176,13 @@ for (const gen of TARGET_GENS) {
     `got ${JSON.stringify(attackers)}`
   );
 
-  check(`gen${gen} has no "fairy" type`, !attackers.includes("fairy") && !Object.values(chart).some((row) => "fairy" in row));
+  if (!EXPECTED_ROSTER[gen].includes("fairy")) {
+    check(`gen${gen} has no "fairy" type`, !attackers.includes("fairy") && !Object.values(chart).some((row) => "fairy" in row));
+  } else {
+    const fairyAsDefender = Object.values(chart).some((row) => "fairy" in row);
+    check(`gen${gen} has "fairy" as an attacker`, attackers.includes("fairy"));
+    check(`gen${gen} has "fairy" as a defender in at least one row`, fairyAsDefender);
+  }
 
   const rosterSet = new Set(expected);
   let allMultipliersValid = true;
@@ -143,6 +222,22 @@ if (chartByGen.get(3) && chartByGen.get(4)) {
 // Gen V with no revisions.
 if (chartByGen.get(4) && chartByGen.get(5)) {
   check("gen4 === gen5 (deep equal, independently seeded)", deepEqual(chartByGen.get(4), chartByGen.get(5)));
+}
+
+// Gens beyond 5: use the "differs exactly on the cited whitelist" check
+// when EXPECTED_CHART_DIFFS has an entry for that gen, otherwise fall back
+// to the same plain deep-equal used for gens 2-5 above. Dormant today
+// (TARGET_GENS stops at 5) -- this only starts running the day TARGET_GENS
+// widens to include 6.
+for (const gen of TARGET_GENS.filter((g) => g > 5)) {
+  const prevChart = chartByGen.get(gen - 1);
+  const chart = chartByGen.get(gen);
+  if (!prevChart || !chart) continue;
+  if (EXPECTED_CHART_DIFFS[gen]) {
+    assertChartDiffs(gen, prevChart, chart, EXPECTED_CHART_DIFFS[gen]);
+  } else {
+    check(`gen${gen - 1} === gen${gen} (deep equal)`, deepEqual(prevChart, chart));
+  }
 }
 
 // ---------------------------------------------------------------------

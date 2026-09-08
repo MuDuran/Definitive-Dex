@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
-import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES, TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
@@ -719,10 +719,54 @@ for (const p of gen4) {
 }
 if (gen4ShapeFailures === 0) pass(`gen4-shape: all ${gen4.length} entries have exactly {hp,atk,def,spa,spd,spe}`);
 
-if (gen4.length === GEN_MAX_SPECIES[4]) {
-  pass(`gen4-count: gen4.json has exactly ${GEN_MAX_SPECIES[4]} species (1-${GEN_MAX_SPECIES[4]})`);
-} else {
-  fail(`gen4-count: gen4.json has ${gen4.length} species, expected ${GEN_MAX_SPECIES[4]}`);
+// -- Check 3-count: gen{N}-count for every gen in TARGET_GENS >= 3 -------
+// Was two hand-written gen4-count/gen5-count blocks; generalized to a
+// loop over TARGET_GENS so a future gen (6+) gets this check for free
+// instead of needing a new hand-written block.
+const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5 };
+for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
+  const arr = genArraysByGen[gen];
+  if (arr.length === GEN_MAX_SPECIES[gen]) {
+    pass(`gen${gen}-count: gen${gen}.json has exactly ${GEN_MAX_SPECIES[gen]} species (1-${GEN_MAX_SPECIES[gen]})`);
+  } else {
+    fail(`gen${gen}-count: gen${gen}.json has ${arr.length} species, expected ${GEN_MAX_SPECIES[gen]}`);
+  }
+}
+
+// -- assertStatDiffs(genA, genB, whitelist): "ids differ <=> id in
+// whitelist" for the overlapping id range 1..GEN_MAX_SPECIES[genA] (genA
+// is always the earlier/smaller-cap gen of the pair). Extracted from what
+// used to be two near-identical hand-written blocks (gen3==gen4, aka
+// "Check 3c", and gen4==gen5, aka "Check 3e") -- both called this with an
+// empty whitelist (neither pair has ever had a real documented stat
+// change), so behavior is unchanged; a future whitelisted diff just needs
+// a non-empty Set passed in, not a new copy-pasted block. ---------------
+function assertStatDiffs(genA, genB, whitelist) {
+  const arrA = genArraysByGen[genA];
+  const arrB = genArraysByGen[genB];
+  const byIdA = new Map(arrA.map((p) => [p.id, p]));
+  const byIdB = new Map(arrB.map((p) => [p.id, p]));
+  let mismatches = 0;
+  for (let id = 1; id <= GEN_MAX_SPECIES[genA]; id++) {
+    const pA = byIdA.get(id);
+    const pB = byIdB.get(id);
+    const differs = !pA || !pB || JSON.stringify(pA.stats) !== JSON.stringify(pB.stats);
+    const shouldDiffer = whitelist.has(id);
+    if (differs !== shouldDiffer) {
+      fail(
+        `gen${genA}-gen${genB}-stats #${String(id).padStart(3, "0")}: ${
+          shouldDiffer ? "whitelisted but stats are identical (stale whitelist entry)" : "stats differ unexpectedly"
+        } (gen${genA}=${JSON.stringify(pA?.stats)} gen${genB}=${JSON.stringify(pB?.stats)})`
+      );
+      mismatches++;
+    }
+  }
+  if (mismatches === 0) {
+    pass(
+      `gen${genA}-gen${genB}-stats: all ${GEN_MAX_SPECIES[genA]} species (1-${GEN_MAX_SPECIES[genA]}) differ from gen${genB} ` +
+        `iff whitelisted (whitelist size ${whitelist.size})`
+    );
+  }
 }
 
 // -- Check 3c: gen3 == gen4 stats for ids 1-386 --------------------------
@@ -734,20 +778,7 @@ if (gen4.length === GEN_MAX_SPECIES[4]) {
 // Bound is GEN_MAX_SPECIES[3] (386, gen3.json's own coverage), NOT
 // NATIONAL_MAX (493 since M9c part 2) -- gen3.json only has entries for
 // 1-386, so this cross-check is inherently scoped to that overlap.
-const gen3ByIdForCrossCheck = new Map(gen3.map((p) => [p.id, p]));
-const gen4ById = new Map(gen4.map((p) => [p.id, p]));
-let gen3Gen4Mismatches = 0;
-for (let id = 1; id <= GEN_MAX_SPECIES[3]; id++) {
-  const p3 = gen3ByIdForCrossCheck.get(id);
-  const p4 = gen4ById.get(id);
-  if (!p3 || !p4 || JSON.stringify(p3.stats) !== JSON.stringify(p4.stats)) {
-    fail(`gen3-gen4-stats #${String(id).padStart(3, "0")} stats differ: gen3=${JSON.stringify(p3?.stats)} gen4=${JSON.stringify(p4?.stats)}`);
-    gen3Gen4Mismatches++;
-  }
-}
-if (gen3Gen4Mismatches === 0) {
-  pass(`gen3-gen4-stats: all ${GEN_MAX_SPECIES[3]} species (1-${GEN_MAX_SPECIES[3]}) have identical gen3 and gen4 base stats`);
-}
+assertStatDiffs(3, 4, new Set());
 
 // -- Check 3d: gen5 shape check + exact species count --------------------
 let gen5ShapeFailures = 0;
@@ -761,28 +792,10 @@ for (const p of gen5) {
 }
 if (gen5ShapeFailures === 0) pass(`gen5-shape: all ${gen5.length} entries have exactly {hp,atk,def,spa,spd,spe}`);
 
-if (gen5.length === GEN_MAX_SPECIES[5]) {
-  pass(`gen5-count: gen5.json has exactly ${GEN_MAX_SPECIES[5]} species (1-${GEN_MAX_SPECIES[5]})`);
-} else {
-  fail(`gen5-count: gen5.json has ${gen5.length} species, expected ${GEN_MAX_SPECIES[5]}`);
-}
-
 // -- Check 3e: gen4 == gen5 stats for ids 1-493 (Bulbapedia: no Gen V
 // stat changes for pre-existing species; the "List of Pokemon with stat
 // changes" page's earliest entries are Gen VI, none are Gen V) ----------
-const gen5ByIdForCrossCheck = new Map(gen5.map((p) => [p.id, p]));
-let gen4Gen5Mismatches = 0;
-for (let id = 1; id <= GEN_MAX_SPECIES[4]; id++) {
-  const p4 = gen4ById.get(id);
-  const p5 = gen5ByIdForCrossCheck.get(id);
-  if (!p4 || !p5 || JSON.stringify(p4.stats) !== JSON.stringify(p5.stats)) {
-    fail(`gen4-gen5-stats #${String(id).padStart(3, "0")} stats differ: gen4=${JSON.stringify(p4?.stats)} gen5=${JSON.stringify(p5?.stats)}`);
-    gen4Gen5Mismatches++;
-  }
-}
-if (gen4Gen5Mismatches === 0) {
-  pass(`gen4-gen5-stats: all ${GEN_MAX_SPECIES[4]} species (1-${GEN_MAX_SPECIES[4]}) have identical gen4 and gen5 base stats`);
-}
+assertStatDiffs(4, 5, new Set());
 
 const GEN1_SPC_ASSERTIONS = [
   { id: 65, name: "alakazam", spc: 135 },

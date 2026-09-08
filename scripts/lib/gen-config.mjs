@@ -139,3 +139,16 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 // equal). Drives seed-moves.mjs / seed-type-chart.mjs / verify-moves.mjs /
 // verify-type-chart.mjs.
 export const TARGET_GENS = [1, 2, 3, 4, 5];
+
+// Regional dex JSON files (src/data/dex/*.json) that provide national-id
+// -> name coverage for the species range a generation ADDS (gen 3's entry
+// covers the whole 1-386 base range since gens 1-3 share one dex-name
+// pool; gen 4/5's entries cover only their own new range, 387-493 /
+// 494-649). Used by seed-gen-data.mjs's per-gen id/name cross-validation
+// loop (buildGen refactor, M11-0). "johto" was renamed to
+// "original-johto" in M8a to disambiguate from Gen IV's "updated-johto".
+export const GEN_DEX_REGIONS = {
+  3: ["kanto", "original-johto", "hoenn"],
+  4: ["original-sinnoh", "extended-sinnoh", "updated-johto"],
+  5: ["original-unova", "updated-unova"]
+};

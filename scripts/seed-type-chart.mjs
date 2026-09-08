@@ -67,7 +67,12 @@ const GENERATION_NUMBER = {
 // unchanged 17x17 table too -- Bulbapedia's page title for this chart is
 // literally "Generations II-V chart", i.e. Gen V is explicitly included
 // in the span with no revisions.
-const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17 };
+// Gen VI adds Fairy (18 types); TARGET_GENS doesn't include 6 yet (M11 is
+// still ahead), so this entry is dormant preparation only -- it doesn't
+// change any current gen's behavior, and the charts[4]!==charts[5] deep-
+// equal throw below is deliberately NOT extended to gen 6 (gen 6's chart
+// genuinely differs from gen 5's: Fairy plus the Steel resist changes).
+const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17, 6: 18 };
 
 // Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this
 // only if PokeAPI's past_damage_relations reconstruction is ever found to

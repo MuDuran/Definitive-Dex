@@ -30,14 +30,29 @@ import { fetchJsonCached } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
-// Each generation's own default version group -- used both to pick the
-// "native" evolution_details entry when sweeping for unmodelled methods and
-// as the versionGroupName argument for named cases below.
+// Each generation's own default version group -- used as the
+// versionGroupName argument for named cases below (the sweep/unknown-kind
+// gate uses SWEEP_VGS instead, see below).
 const GEN_DEFAULT_VG = { 1: "red-blue", 2: "gold-silver", 3: "ruby-sapphire", 4: "diamond-pearl" };
 
-// Each generation's own default region -- the region argument paired with
-// GEN_DEFAULT_VG above for the sweep/unknown-kind gate's "native" call.
-const GEN_DEFAULT_REGION = { 1: "kanto", 2: "johto", 3: "hoenn", 4: "sinnoh" };
+// Per-version-group sweep table for the sweep/unknown-kind gate below.
+// GEN_DEFAULT_VG/GEN_DEFAULT_REGION (one entry per GEN) used to double as
+// the sweep's driver table too, via `for (const gen of TARGET_GENS)` --
+// that silently ran the gen 5 sweep pass with GEN_DEFAULT_VG[5] ===
+// undefined once TARGET_GENS widened to include 5 (M10). A version group
+// is the real unit filterChainForGen prunes against (not "a generation"),
+// and a generation can have more than one that matters here -- gen 4's
+// heartgold-soulsilver, unlike diamond-pearl, prunes Sinnoh-only evolution
+// locations, so it needs its own sweep pass under region "johto" to catch
+// an HGSS-specific regression the diamond-pearl pass alone can't see.
+const SWEEP_VGS = {
+  "red-blue": { gen: 1, region: "kanto" },
+  "gold-silver": { gen: 2, region: "johto" },
+  "ruby-sapphire": { gen: 3, region: "hoenn" },
+  "diamond-pearl": { gen: 4, region: "sinnoh" },
+  "heartgold-soulsilver": { gen: 4, region: "johto" },
+  "black-white": { gen: 5, region: "unova" }
+};
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
 
@@ -500,21 +515,21 @@ async function runSweep() {
       return;
     }
 
-    for (const gen of TARGET_GENS) {
+    for (const [vg, { gen, region }] of Object.entries(SWEEP_VGS)) {
       const cap = GEN_MAX_SPECIES[gen];
       let stages;
       try {
-        stages = flat(filterChainForGen(chain, gen, GEN_DEFAULT_VG[gen], GEN_DEFAULT_REGION[gen]));
+        stages = flat(filterChainForGen(chain, gen, vg, region));
       } catch (err) {
         sweepFailures++;
-        oddities.push(`chain for species ${id} gen${gen}: threw -- ${err.message}`);
+        oddities.push(`chain for species ${id} ${vg} (gen${gen}): threw -- ${err.message}`);
         continue;
       }
       for (const stage of stages) {
         if (!(stage.speciesId >= 1 && stage.speciesId <= cap)) {
           sweepFailures++;
           oddities.push(
-            `chain for species ${id} gen${gen}: stage ${stage.name} (#${stage.speciesId}) out of cap ${cap}`
+            `chain for species ${id} ${vg} (gen${gen}): stage ${stage.name} (#${stage.speciesId}) out of cap ${cap}`
           );
         }
       }
@@ -572,13 +587,13 @@ async function runUnknownKindGate() {
       return;
     }
 
-    for (const gen of TARGET_GENS) {
-      const stages = flat(filterChainForGen(chain, gen, GEN_DEFAULT_VG[gen], GEN_DEFAULT_REGION[gen]));
+    for (const [vg, { gen, region }] of Object.entries(SWEEP_VGS)) {
+      const stages = flat(filterChainForGen(chain, gen, vg, region));
       for (const stage of stages) {
         if (stage.method?.kind === "location" && !(stage.method.location in LOCATION_REGION)) {
           unmappedLocationCount++;
           unmappedLocationOffenders.push(
-            `species ${stage.name} (#${stage.speciesId}) gen${gen}: location "${stage.method.location}" is not a key of LOCATION_REGION`
+            `species ${stage.name} (#${stage.speciesId}) ${vg} (gen${gen}): location "${stage.method.location}" is not a key of LOCATION_REGION`
           );
         }
         if (stage.method?.kind === "unknown") {
@@ -586,7 +601,7 @@ async function runUnknownKindGate() {
           unknownCount++;
           const rawDetail = findRawDetail(chain, stage.speciesId);
           offenders.push(
-            `species ${stage.name} (#${stage.speciesId}) gen${gen}: method.kind="unknown" -- raw detail: ${JSON.stringify(rawDetail)}`
+            `species ${stage.name} (#${stage.speciesId}) ${vg} (gen${gen}): method.kind="unknown" -- raw detail: ${JSON.stringify(rawDetail)}`
           );
         }
       }
@@ -594,7 +609,7 @@ async function runUnknownKindGate() {
   });
 
   check(
-    `Unknown-kind gate: no stage resolves to method.kind "unknown" across gens ${TARGET_GENS.join(",")}`,
+    `Unknown-kind gate: no stage resolves to method.kind "unknown" across version groups ${Object.keys(SWEEP_VGS).join(",")}`,
     unknownCount === 0,
     unknownCount === 0 ? undefined : `${unknownCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
   );
@@ -793,6 +808,21 @@ function runStructuralCapGate() {
 }
 
 runStructuralCapGate();
+
+// Every gen in TARGET_GENS must be covered by at least one SWEEP_VGS entry
+// -- otherwise widening TARGET_GENS without adding a matching sweep VG
+// would silently stop sweeping/gating that generation at all (the exact
+// failure mode GEN_DEFAULT_VG[5] === undefined caused before this table
+// existed).
+{
+  const coveredGens = new Set(Object.values(SWEEP_VGS).map((v) => v.gen));
+  const missingGens = TARGET_GENS.filter((g) => !coveredGens.has(g));
+  check(
+    `Structural: every gen in TARGET_GENS (${TARGET_GENS.join(",")}) has >= 1 SWEEP_VGS entry`,
+    missingGens.length === 0,
+    missingGens.length === 0 ? undefined : `gen(s) with no sweep VG: ${missingGens.join(", ")}`
+  );
+}
 
 // --- run ---
 

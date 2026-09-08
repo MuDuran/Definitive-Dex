@@ -331,44 +331,94 @@ for (const { key, data } of DEXES) {
 // farfetchd, mr-mime, ho-oh all agree) -- so slug comparison is a
 // reliable, layout-independent cross-check.
 
+// Values are { url, section? }. `section` (1-based) picks out ONE of
+// possibly several per-region sections on a single pokemondb page -- e.g.
+// https://pokemondb.net/pokedex/game/x-y renders Central/Coastal/Mountain
+// Kalos as three separate sections on one page, each restarting its own
+// entry numbering at #001 (confirmed live, M11-0 prep; no gen 6 dex is
+// actually seeded/wired up yet, so no key below uses `section` today).
+// When `section` is omitted the page is expected to have EXACTLY ONE
+// section (this is asserted, not assumed -- see splitPokemonDbSections
+// below); every existing single-dex page checked live has zero
+// `<h2 id="dex-...">` markers at all, which counts as one section (the
+// whole page).
 const PDB_PAGES = {
-  kanto: "https://pokemondb.net/pokedex/game/red-blue-yellow",
-  "original-johto": "https://pokemondb.net/pokedex/game/gold-silver-crystal",
-  hoenn: "https://pokemondb.net/pokedex/game/ruby-sapphire-emerald",
-  "original-sinnoh": "https://pokemondb.net/pokedex/game/diamond-pearl",
-  "extended-sinnoh": "https://pokemondb.net/pokedex/game/platinum",
-  "updated-johto": "https://pokemondb.net/pokedex/game/heartgold-soulsilver",
+  kanto: { url: "https://pokemondb.net/pokedex/game/red-blue-yellow" },
+  "original-johto": { url: "https://pokemondb.net/pokedex/game/gold-silver-crystal" },
+  hoenn: { url: "https://pokemondb.net/pokedex/game/ruby-sapphire-emerald" },
+  "original-sinnoh": { url: "https://pokemondb.net/pokedex/game/diamond-pearl" },
+  "extended-sinnoh": { url: "https://pokemondb.net/pokedex/game/platinum" },
+  "updated-johto": { url: "https://pokemondb.net/pokedex/game/heartgold-soulsilver" },
   // NOTE: the B2W2 slug is "black-white-2", NOT "black-2-white-2" (which
   // 404s) -- confirmed live before writing this (M10 Task a).
-  "original-unova": "https://pokemondb.net/pokedex/game/black-white",
-  "updated-unova": "https://pokemondb.net/pokedex/game/black-white-2"
+  "original-unova": { url: "https://pokemondb.net/pokedex/game/black-white" },
+  "updated-unova": { url: "https://pokemondb.net/pokedex/game/black-white-2" }
 };
 
 const ENTRY_PATTERN =
   /<small>#(\d+)<\/small><br>\s*<a class="ent-name" href="\/pokedex\/([a-z0-9-]+)">/g;
 
-async function fetchPokemonDbEntries(url) {
+// Splits a pokemondb per-game page into per-region sections. Each region
+// section on a multi-dex page (e.g. x-y) starts with its own
+// `<h2 id="dex-...">` heading followed by an `infocard-list` block
+// (confirmed live against https://pokemondb.net/pokedex/game/x-y, M11-0:
+// three `<h2 id="dex-central-kalos|coastal-kalos|mountain-kalos">`
+// headings, each immediately followed by its own
+// `<div class="infocard-list infocard-list-pkmn-lg">`). A page with no
+// such heading at all (every single-dex page checked live) is treated as
+// one section spanning the whole page.
+function splitPokemonDbSections(html) {
+  const marker = /<h2 id="dex-[^"]*"[^>]*>/g;
+  const starts = [...html.matchAll(marker)].map((m) => m.index);
+  if (starts.length === 0) return [html];
+  starts.push(html.length);
+  const sections = [];
+  for (let i = 0; i < starts.length - 1; i++) {
+    sections.push(html.slice(starts[i], starts[i + 1]));
+  }
+  return sections;
+}
+
+async function fetchPokemonDbEntries(url, section) {
   const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
   if (!res.ok) {
     throw new Error(`${url} -> HTTP ${res.status}`);
   }
   const html = await res.text();
+  const sections = splitPokemonDbSections(html);
+  if (section === undefined) {
+    if (sections.length !== 1) {
+      throw new Error(
+        `${url}: no section specified but page has ${sections.length} dex sections -- pass a "section" for this PDB_PAGES entry`
+      );
+    }
+  } else if (sections.length <= 1) {
+    // A `section` was specified but this page genuinely has only one (or
+    // zero) dex sections -- that's a config bug on the PDB_PAGES entry
+    // itself (either this page stopped being multi-dex, or `section` was
+    // added to an entry that never needed it), not something to silently
+    // tolerate by just returning the one section anyway.
+    throw new Error(`${url}: section ${section} specified but page has only ${sections.length} dex section(s)`);
+  } else if (section < 1 || section > sections.length) {
+    throw new Error(`${url}: section ${section} out of range (page has ${sections.length} section(s))`);
+  }
+  const html_ = section === undefined ? sections[0] : sections[section - 1];
   const entries = [];
-  for (const match of html.matchAll(ENTRY_PATTERN)) {
+  for (const match of html_.matchAll(ENTRY_PATTERN)) {
     entries.push({ entryNumber: Number(match[1]), name: match[2] });
   }
   return entries;
 }
 
 for (const { key, data } of DEXES) {
-  const url = PDB_PAGES[key];
+  const { url, section } = PDB_PAGES[key];
   if (OFFLINE) {
     report.push(`SKIPPED (offline): ${key} pokemondb cross-check (${url})`);
     continue;
   }
   let pdbEntries;
   try {
-    pdbEntries = await fetchPokemonDbEntries(url);
+    pdbEntries = await fetchPokemonDbEntries(url, section);
   } catch (err) {
     check(`${key} pokemondb fetch (${url})`, false, err.message);
     continue;

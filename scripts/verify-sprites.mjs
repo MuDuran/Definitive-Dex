@@ -385,11 +385,13 @@ for (const [key, id] of TRANSPARENCY_SAMPLE) {
 }
 
 // -- Game -> sprite key mapping totality -------------------------------------
-// This mirrors the GAME_SPRITE_KEY map in src/lib/sprites.ts (duplicated
-// here deliberately, rather than parsed out of that file, so this check
-// still runs correctly even if sprites.ts's formatting changes -- if the
-// two maps ever drift, the tsc gate on sprites.ts's own GameId-keyed
-// Record type will catch a missing/extra GameId at compile time).
+// This mirrors the GAME_SPRITE_KEY map in src/lib/sprites.ts (kept as a
+// local copy so this check still runs correctly even if sprites.ts's
+// formatting changes). A structural check just below regex-parses the
+// real GAME_SPRITE_KEY object out of sprites.ts as text and asserts the
+// two are identical in both directions, so the two can no longer
+// silently drift the way they did until M11-0 (this local copy was
+// missing diamond/pearl/platinum/heartgold/soulsilver entirely).
 const GAME_SPRITE_KEY = {
   red: "red-blue",
   blue: "red-blue",
@@ -401,11 +403,52 @@ const GAME_SPRITE_KEY = {
   emerald: "emerald",
   firered: "firered-leafgreen",
   leafgreen: "firered-leafgreen",
+  diamond: "diamond-pearl",
+  pearl: "diamond-pearl",
+  platinum: "platinum",
+  heartgold: "heartgold-soulsilver",
+  soulsilver: "heartgold-soulsilver",
   black: "black-white",
   white: "black-white",
   "black-2": "black-white",
   "white-2": "black-white"
 };
+
+// -- Structural check: local GAME_SPRITE_KEY copy vs src/lib/sprites.ts -----
+{
+  const spritesTsPath = join(__dirname, "..", "src", "lib", "sprites.ts");
+  const spritesTsText = readFileSync(spritesTsPath, "utf8");
+  const objMatch = /const GAME_SPRITE_KEY[^=]*=\s*\{([\s\S]*?)\n\};/.exec(spritesTsText);
+  if (!objMatch) {
+    fail("structural: could not find GAME_SPRITE_KEY object literal in src/lib/sprites.ts");
+  } else {
+    const body = objMatch[1];
+    const entryRe = /"?([a-zA-Z0-9-]+)"?:\s*"([a-zA-Z0-9-]+)"/g;
+    const liveMap = {};
+    let em;
+    while ((em = entryRe.exec(body))) {
+      liveMap[em[1]] = em[2];
+    }
+    const localKeys = Object.keys(GAME_SPRITE_KEY);
+    const liveKeys = Object.keys(liveMap);
+    const missingFromLocal = liveKeys.filter((k) => !(k in GAME_SPRITE_KEY));
+    const missingFromLive = localKeys.filter((k) => !(k in liveMap));
+    const valueMismatches = localKeys.filter((k) => k in liveMap && liveMap[k] !== GAME_SPRITE_KEY[k]);
+    if (missingFromLocal.length === 0 && missingFromLive.length === 0 && valueMismatches.length === 0) {
+      pass(`structural: local GAME_SPRITE_KEY copy matches src/lib/sprites.ts exactly (${liveKeys.length} entries)`);
+    } else {
+      if (missingFromLocal.length > 0) fail(`structural: sprites.ts has GameId(s) missing from this file's copy: ${missingFromLocal.join(", ")}`);
+      if (missingFromLive.length > 0) fail(`structural: this file's copy has GameId(s) missing from sprites.ts: ${missingFromLive.join(", ")}`);
+      if (valueMismatches.length > 0) {
+        fail(
+          `structural: GAME_SPRITE_KEY value mismatch for ${valueMismatches.join(", ")} (` +
+            valueMismatches.map((k) => `${k}: local="${GAME_SPRITE_KEY[k]}" sprites.ts="${liveMap[k]}"`).join("; ") +
+            ")"
+        );
+      }
+    }
+  }
+}
 
 for (const [gameId, key] of Object.entries(GAME_SPRITE_KEY)) {
   const map = data[key];
