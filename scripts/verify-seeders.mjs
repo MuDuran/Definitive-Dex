@@ -162,7 +162,19 @@ const EXPECTED_ORPHANS = [
   // nothing in src/lib reads either file yet. Staged for M11-d; remove
   // when gen-data.ts / moves.ts import them.
   "gen/gen6.json",
-  "moves/gen6.json"
+  "moves/gen6.json",
+  // M11 Task c: TMs/HMs (x-y, omega-ruby-alpha-sapphire), sprites (x-y,
+  // omegaruby-alphasapphire), and the gen6 type chart are seeded and
+  // verified now, same staging pattern as the dex/gen/moves files above
+  // -- src/lib/tms.ts, src/lib/sprites.ts, and src/lib/type-chart.ts
+  // don't import any of these yet (that wiring, plus registering the
+  // two games in games.ts, is Task M11-d). Staged for M11-d; remove
+  // each when its consuming src/lib file imports it.
+  "tms/x-y.json",
+  "tms/omega-ruby-alpha-sapphire.json",
+  "sprites/x-y.json",
+  "sprites/omegaruby-alphasapphire.json",
+  "type-chart/gen6.json"
 ];
 
 for (const dataPath of allDataJsonFiles) {

@@ -61,6 +61,34 @@
 //   {item, move} roster between the two groups -- no phantom/extra
 //   records like FRLG's HM08 Dive, so no EXCLUDES entry is needed for
 //   Generation V either.
+// - Generation VI (x-y, omega-ruby-alpha-sapphire -- M11 Task c) has
+//   exactly 100 TMs and 5 HMs (x-y) / 7 HMs (omega-ruby-alpha-sapphire).
+//   Per Bulbapedia "List_of_TMs" -> "Generation VI": "This list of TMs
+//   is consistent across all Generation 6 games, including Pokemon X,
+//   Y, Omega Ruby, and Alpha Sapphire" -- BUT the TM94 table row itself
+//   carries per-game superscripts ({{sup/6|XY}} / {{sup/6|ORAS}})
+//   showing TM94 is Rock Smash in X/Y and Secret Power in Omega
+//   Ruby/Alpha Sapphire, contradicting that blurb -- verified live
+//   against PokeAPI's raw /machine data too (x-y tm94 -> rock-smash,
+//   omega-ruby-alpha-sapphire tm94 -> secret-power; every other TM01-100
+//   slot matches byte-for-byte between the two groups). This mirrors the
+//   FRLG HM08 case (Gen III): the generic "consistent across all
+//   generation N games" intro text is imprecise, and the per-cell
+//   footnote/table detail is what's actually authoritative. Per
+//   Bulbapedia "HM" -> "HMs by generation" -> "Generation VI" ->
+//   "Kalos" / "Hoenn": "HMs were reduced to five in Kalos like in
+//   Generation I. The HMs are the same as Generation V, except HM06 was
+//   removed" (x-y: HM01 Cut, HM02 Fly, HM03 Surf, HM04 Strength, HM05
+//   Waterfall -- Rock Smash usable outside battle but not an HM); "HMs
+//   were increased to seven in Hoenn. Rock Smash and Dive regained
+//   their HM status" (omega-ruby-alpha-sapphire: HM01 Cut, HM02 Fly,
+//   HM03 Surf, HM04 Strength, HM05 Waterfall, HM06 Rock Smash, HM07
+//   Dive). Verified live against PokeAPI /machine: x-y reports exactly
+//   100 TM + 5 HM records, omega-ruby-alpha-sapphire exactly 100 TM + 7
+//   HM records -- no phantom/extra records for either group (unlike
+//   FRLG's HM08 Dive), so no EXCLUDES entry is needed for Generation VI
+//   either. The TM94 split is a real, asserted fact (see
+//   verify-tms.mjs), not curated away.
 //
 // The script throws if a version group's fetched roster (after
 // exclusions) doesn't match the expected TM/HM shape, rather than
@@ -103,7 +131,9 @@ const TARGET_GROUPS = {
   platinum: { tm: 92, hm: 8, tr: 0 },
   "heartgold-soulsilver": { tm: 92, hm: 8, tr: 0 },
   "black-white": { tm: 95, hm: 6, tr: 0 },
-  "black-2-white-2": { tm: 95, hm: 6, tr: 0 }
+  "black-2-white-2": { tm: 95, hm: 6, tr: 0 },
+  "x-y": { tm: 100, hm: 5, tr: 0 },
+  "omega-ruby-alpha-sapphire": { tm: 100, hm: 7, tr: 0 }
 };
 
 // Curated exclusions: machines PokeAPI reports for a version group that

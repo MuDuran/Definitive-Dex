@@ -206,6 +206,16 @@ function buildChartForGen(types, g) {
   return sorted;
 }
 
+// Generations this seeder actually writes a gen{N}.json for. TARGET_GENS
+// itself stays [1,2,3,4,5] (games.ts's GENERATIONS flip switch, a
+// must-not-touch widening reserved for the M11-d milestone) -- gen 6's
+// type chart is genuinely independent, own-file data
+// (src/data/type-chart/gen6.json), unrelated to the moves/dex/evolution
+// work TARGET_GENS gates, so it gets appended to a local, WIDER knob
+// here instead, the same STAT_ABILITY_GENS-style pattern
+// seed-gen-data.mjs used for M11 Task b's gen6.json (stats/abilities).
+const TYPE_CHART_SEED_GENS = [...TARGET_GENS, 6];
+
 async function main() {
   const ids = await fetchAllTypeIds();
   console.log(`Fetching ${ids.length} types from PokeAPI (cache: ${CACHE_DIR}) ...`);
@@ -215,7 +225,7 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
   const charts = {};
-  for (const g of TARGET_GENS) {
+  for (const g of TYPE_CHART_SEED_GENS) {
     const chart = buildChartForGen(types, g);
     charts[g] = chart;
     writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart), DRY_RUN);
@@ -247,6 +257,34 @@ async function main() {
     throw new Error("gen4 and gen5 charts differ but must be identical (17x17 chart is unchanged across Gens II-V)");
   }
   if (charts[5]) console.log("gen4 === gen5: OK (independently seeded, deep-equal confirmed)");
+
+  // Gen VI (M11 Task c): Fairy debuts (18 types) and Steel loses its
+  // Dark/Ghost resistances -- so gen6.json must NOT deep-equal gen5.json
+  // (unlike every prior gen-to-gen comparison above, which asserted
+  // identity). Report the full diff over the 17 pre-existing types (any
+  // cell touching Fairy is new by construction, not a "change") so it can
+  // be cross-checked against Bulbapedia by hand (see
+  // verify-type-chart.mjs's EXPECTED_CHART_DIFFS[6] for the curated,
+  // asserted version of this same fact).
+  if (charts[6]) {
+    const gen5 = charts[5];
+    const sharedTypes = Object.keys(gen5);
+    const diffs = [];
+    for (const atk of sharedTypes) {
+      for (const def of sharedTypes) {
+        const before = gen5[atk]?.[def] ?? 1;
+        const after = charts[6][atk]?.[def] ?? 1;
+        if (before !== after) diffs.push({ atk, def, before, after });
+      }
+    }
+    console.log(`gen5 vs gen6 (excl. fairy): ${diffs.length} cell(s) differ:`);
+    for (const d of diffs) {
+      console.log(`  ${d.atk} -> ${d.def}: ${d.before} -> ${d.after}`);
+    }
+    if (diffs.length === 0) {
+      throw new Error("gen6: expected at least the Steel resistance changes vs gen5, found 0 diffs");
+    }
+  }
 
   console.log("\nSeed complete.");
 }

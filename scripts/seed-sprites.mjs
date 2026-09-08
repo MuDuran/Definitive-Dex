@@ -31,8 +31,10 @@ const BASE = "https://pokeapi.co/api/v2";
 // in M10 Task c now that black-white sprite data is seeded too -- keep
 // this and verify-sprites.mjs's matching DEFAULT_COVERAGE_MAX bound in
 // lockstep (the trap the previous 493 bump caught: a diverging seeder
-// and verifier can no longer both be satisfied).
-const TOTAL = GEN_MAX_SPECIES[5];
+// and verifier can no longer both be satisfied). Bumped to
+// GEN_MAX_SPECIES[6] (721) in M11 Task c now that x-y/
+// omegaruby-alphasapphire sprite data is seeded too.
+const TOTAL = GEN_MAX_SPECIES[6];
 const POOL_SIZE = 8;
 
 // Sprite key -> [generation bucket, expected id coverage].
@@ -90,6 +92,31 @@ const POOL_SIZE = 8;
 // Coverage is a full, non-sparse 1-649: verified live against the API,
 // every one of ids 1-649 (including the new Gen V species 494-649) has a
 // real front_default under this key, no nulls.
+// Gen VI (x-y, omegaruby-alphasapphire), added M11 Task c: this is the
+// FIRST generation where the sprite key does NOT equal the version
+// group name -- PokeAPI's sprites.versions["generation-vi"] object has
+// keys "x-y" and "omegaruby-alphasapphire" (verified live against
+// /pokemon/25), the latter unhyphenated unlike every version group name
+// elsewhere in this project ("black-2-white-2", "diamond-pearl", etc).
+// These are used here verbatim as our own SpriteKey names too (the
+// URL path segment generation-vi/omegaruby-alphasapphire is what
+// verify-sprites.mjs pins), since a future game->sprite-key translation
+// layer (src/lib/sprites.ts's GAME_SPRITE_KEY, wired at the M11-d flip)
+// is the natural place to bridge "omega-ruby-alpha-sapphire" (the
+// version group / GameId convention) to "omegaruby-alphasapphire" (this
+// sprite key) -- not this seeder. Coverage is a full, non-sparse 1-721
+// for both keys, verified live against the API (every one of ids 1-721
+// has a real front_default under both keys, no nulls) and every sampled
+// PNG (colorType 3+tRNS or colorType 6 truecolor+alpha, spot-checked
+// across the full range) is genuinely transparent either way -- but
+// UNLIKE every prior generation's sprite key, colorType is not uniform
+// per key: x-y is colorType 3 for all but 3 species (92 Gastly, 720
+// Hoopa, 721 Volcanion, which are colorType 6) and
+// omegaruby-alphasapphire is a genuine per-species mix (212 species
+// colorType 3, 509 colorType 6, no discoverable pattern e.g. by species
+// id range) -- see verify-sprites.mjs's ALLOWED_COLOR_TYPES set, which
+// replaces the single-value EXPECTED_COLOR_TYPE pin used for every
+// earlier generation's keys.
 const KEYS = {
   "red-blue": { gen: "generation-i", maxId: 151, transparentPreferred: true },
   yellow: { gen: "generation-i", maxId: 151, transparentPreferred: true },
@@ -102,7 +129,9 @@ const KEYS = {
   "diamond-pearl": { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
   platinum: { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
   "heartgold-soulsilver": { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
-  "black-white": { gen: "generation-v", maxId: GEN_MAX_SPECIES[5] }
+  "black-white": { gen: "generation-v", maxId: GEN_MAX_SPECIES[5] },
+  "x-y": { gen: "generation-vi", maxId: GEN_MAX_SPECIES[6] },
+  "omegaruby-alphasapphire": { gen: "generation-vi", maxId: GEN_MAX_SPECIES[6] }
 };
 
 mkdirSync(OUT, { recursive: true });
@@ -154,7 +183,20 @@ try {
 let done = 0;
 await pool(ids, POOL_SIZE, async (id) => {
   const p = await fetchPokemon(id);
-  for (const [key, { gen, transparentPreferred }] of Object.entries(KEYS)) {
+  for (const [key, { gen, maxId, transparentPreferred }] of Object.entries(KEYS)) {
+    // Gate on this key's own maxId, not just TOTAL/the loop bound. This
+    // was previously implicit (every key's genuine PokeAPI coverage
+    // happened to stop exactly at its own maxId, so no id past that
+    // range ever produced a URL) -- discovered broken by M11 Task c's
+    // TOTAL bump to 721: PokeAPI's generation-v/black-white sprite data
+    // unexpectedly ALSO resolves (non-null front_default) for ids past
+    // 649, e.g. id 650 (Chespin, a genuinely Gen VI species that never
+    // appeared in Black/White) -- verified live against
+    // /pokemon/650.sprites.versions["generation-v"]["black-white"].
+    // Without this gate, raising TOTAL for a later generation's new
+    // sprite keys would silently smuggle spurious out-of-range entries
+    // into every earlier key's file too. Explicit is now required.
+    if (id > maxId) continue;
     const versionSprites = p.sprites?.versions?.[gen]?.[key];
     let url;
     if (transparentPreferred) {

@@ -111,7 +111,9 @@ const FILES = [
   { key: "platinum", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } },
   { key: "heartgold-soulsilver", gen: 4, counts: { tm: 92, hm: 8, tr: 0 } },
   { key: "black-white", gen: 5, counts: { tm: 95, hm: 6, tr: 0 } },
-  { key: "black-2-white-2", gen: 5, counts: { tm: 95, hm: 6, tr: 0 } }
+  { key: "black-2-white-2", gen: 5, counts: { tm: 95, hm: 6, tr: 0 } },
+  { key: "x-y", gen: 6, counts: { tm: 100, hm: 5, tr: 0 } },
+  { key: "omega-ruby-alpha-sapphire", gen: 6, counts: { tm: 100, hm: 7, tr: 0 } }
 ];
 
 let failures = 0;
@@ -317,6 +319,50 @@ if (dataByKey.get("black-white") && dataByKey.get("black-2-white-2")) {
   );
 }
 
+// Generation VI: x-y and omega-ruby-alpha-sapphire share an IDENTICAL
+// TM list EXCEPT for exactly one slot -- TM94 is Rock Smash in x-y and
+// Secret Power in omega-ruby-alpha-sapphire (Bulbapedia "List_of_TMs"
+// section "Generation VI": the table's TM94 row carries per-game
+// superscripts {{sup/6|XY}}/{{sup/6|ORAS}} showing this split, even
+// though the section's own intro blurb claims "consistent across all
+// Generation 6 games" -- the same "imprecise blurb, precise per-cell
+// footnote" shape as FRLG's HM08 case in Gen III. Verified live against
+// PokeAPI's raw /machine data: every other TM01-100 slot matches
+// byte-for-byte between the two groups; only tm94 differs. The two
+// groups' HM rosters are NOT comparable at all -- x-y has 5 HMs
+// (HM06/HM07 removed), omega-ruby-alpha-sapphire has 7 (HM06 Rock
+// Smash, HM07 Dive restored) -- see the dedicated HM checks below.
+const xy = dataByKey.get("x-y");
+const oras = dataByKey.get("omega-ruby-alpha-sapphire");
+if (xy && oras) {
+  const xyTms = tmsOnly(xy);
+  const orasTms = tmsOnly(oras);
+  check(
+    "x-y TMs (excl. TM94) === omega-ruby-alpha-sapphire TMs (excl. TM94)",
+    deepEqual(
+      xyTms.filter((e) => e.number !== 94),
+      orasTms.filter((e) => e.number !== 94)
+    )
+  );
+  check("x-y TM94 is Rock Smash", xyTms.find((e) => e.number === 94)?.move === "rock-smash");
+  check(
+    "omega-ruby-alpha-sapphire TM94 is Secret Power",
+    orasTms.find((e) => e.number === 94)?.move === "secret-power"
+  );
+  check("x-y has exactly 5 HMs", xy.filter((e) => e.kind === "hm").length === 5);
+  check(
+    "omega-ruby-alpha-sapphire has exactly 7 HMs",
+    oras.filter((e) => e.kind === "hm").length === 7
+  );
+  check(
+    "x-y HMs (HM01-05) === omega-ruby-alpha-sapphire HMs (HM01-05)",
+    deepEqual(
+      xy.filter((e) => e.kind === "hm"),
+      oras.filter((e) => e.kind === "hm" && e.number <= 5)
+    )
+  );
+}
+
 // ---------------------------------------------------------------------
 // 3. Registry/data-file coverage
 // ---------------------------------------------------------------------
@@ -332,8 +378,11 @@ if (dataByKey.get("black-white") && dataByKey.get("black-2-white-2")) {
 // on this explicit allowlist; anything else still fails loudly, so a
 // genuine typo/stray data file (e.g. a misspelled version group name) is
 // still caught. Remove an entry once its games are registered in
-// games.ts.
-const PENDING_VERSION_GROUPS = new Set([]);
+// games.ts. M11 Task c: x-y / omega-ruby-alpha-sapphire land here now
+// (games are registered at the M11-d flip, mirroring the M10 Task c ->
+// M10 flip pattern for black-white/black-2-white-2) -- remove both once
+// x-y/omega-ruby-alpha-sapphire are registered in games.ts.
+const PENDING_VERSION_GROUPS = new Set(["x-y", "omega-ruby-alpha-sapphire"]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
@@ -485,7 +534,35 @@ const HARD = [
   { file: "black-white", machine: "hm06", move: "dive" },
   { file: "black-2-white-2", machine: "tm01", move: "hone-claws" },
   { file: "black-2-white-2", machine: "tm95", move: "snarl" },
-  { file: "black-2-white-2", machine: "hm06", move: "dive" }
+  { file: "black-2-white-2", machine: "hm06", move: "dive" },
+
+  // Generation VI (x-y.json's roster shared with
+  // omega-ruby-alpha-sapphire.json except TM94 -- see the dedicated
+  // TM94-split checks above). Transcribed from Bulbapedia "List_of_TMs"
+  // section "Generation VI" (TMs) and "HM" section "HMs by generation"
+  // -> "Generation VI" -> "Kalos" / "Hoenn" (HMs).
+  { file: "x-y", machine: "tm01", move: "hone-claws" },
+  { file: "x-y", machine: "tm10", move: "hidden-power" },
+  { file: "x-y", machine: "tm26", move: "earthquake" },
+  { file: "x-y", machine: "tm44", move: "rest" },
+  { file: "x-y", machine: "tm50", move: "overheat" },
+  { file: "x-y", machine: "tm94", move: "rock-smash" },
+  { file: "x-y", machine: "tm100", move: "confide" },
+  { file: "x-y", machine: "hm01", move: "cut" },
+  { file: "x-y", machine: "hm02", move: "fly" },
+  { file: "x-y", machine: "hm03", move: "surf" },
+  { file: "x-y", machine: "hm04", move: "strength" },
+  { file: "x-y", machine: "hm05", move: "waterfall" },
+  { file: "omega-ruby-alpha-sapphire", machine: "tm01", move: "hone-claws" },
+  { file: "omega-ruby-alpha-sapphire", machine: "tm94", move: "secret-power" },
+  { file: "omega-ruby-alpha-sapphire", machine: "tm100", move: "confide" },
+  { file: "omega-ruby-alpha-sapphire", machine: "hm01", move: "cut" },
+  { file: "omega-ruby-alpha-sapphire", machine: "hm02", move: "fly" },
+  { file: "omega-ruby-alpha-sapphire", machine: "hm03", move: "surf" },
+  { file: "omega-ruby-alpha-sapphire", machine: "hm04", move: "strength" },
+  { file: "omega-ruby-alpha-sapphire", machine: "hm05", move: "waterfall" },
+  { file: "omega-ruby-alpha-sapphire", machine: "hm06", move: "rock-smash" },
+  { file: "omega-ruby-alpha-sapphire", machine: "hm07", move: "dive" }
 ];
 
 console.log("Hard assertions:");

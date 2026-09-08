@@ -71,7 +71,21 @@ const KEYS = {
     max: GEN_MAX_SPECIES[4],
     exact: true
   },
-  "black-white": { pathSeg: "generation-v/black-white", min: 1, max: GEN_MAX_SPECIES[5], exact: true }
+  "black-white": { pathSeg: "generation-v/black-white", min: 1, max: GEN_MAX_SPECIES[5], exact: true },
+  // Generation VI (M11 Task c): the first sprite key that does NOT equal
+  // its version group's name -- PokeAPI's sprites.versions["generation-vi"]
+  // exposes "x-y" and "omegaruby-alphasapphire" (the latter unhyphenated,
+  // unlike the "omega-ruby-alpha-sapphire" version-group/GameId
+  // convention used everywhere else in this project). Verified live
+  // against /pokemon/25. Both keys have full, non-sparse 1-721 coverage
+  // (verified live against the API, 0 missing ids either key).
+  "x-y": { pathSeg: "generation-vi/x-y", min: 1, max: GEN_MAX_SPECIES[6], exact: true },
+  "omegaruby-alphasapphire": {
+    pathSeg: "generation-vi/omegaruby-alphasapphire",
+    min: 1,
+    max: GEN_MAX_SPECIES[6],
+    exact: true
+  }
 };
 
 const data = {};
@@ -124,12 +138,12 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 
 // -- default.json -----------------------------------------------------------
 //
-// Bound is GEN_MAX_SPECIES[5] (649) as of M10 Task c, which actually
-// seeds Gen V sprites (default.json's own coverage was widened to 649 by
-// scripts/seed-sprites.mjs in this same task). Before this task the
-// bound read GEN_MAX_SPECIES[4] (493), because NATIONAL_MAX had already
-// bumped to 649 (M10 Task a, dex data) while default.json genuinely
-// still only covered 1-493 -- the same overload trap documented on
+// Bound is GEN_MAX_SPECIES[6] (721) as of M11 Task c, which actually
+// seeds Gen VI sprites (default.json's own coverage was widened to 721
+// by scripts/seed-sprites.mjs in this same task). Before this task the
+// bound read GEN_MAX_SPECIES[5] (649), because NATIONAL_MAX had already
+// bumped to 721 (M11-a, dex data) while default.json genuinely still
+// only covered 1-649 -- the same overload trap documented on
 // NATIONAL_MAX in gen-config.mjs. Kept reading GEN_MAX_SPECIES[N]
 // (highest *seeded* sprite generation) rather than NATIONAL_MAX
 // directly, so this bound and seed-sprites.mjs's TOTAL constant stay in
@@ -137,7 +151,7 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 // seeded generation.
 
 {
-  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[5];
+  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[6];
   const ids = Object.keys(defaultData).map(Number);
   const sorted = [...ids].sort((a, b) => a - b);
   const ok =
@@ -183,7 +197,14 @@ const SAMPLE = [
   ["black-white", 1], // Bulbasaur
   ["black-white", 493], // Arceus
   ["black-white", 494], // Victini (first Gen V species)
-  ["black-white", 649] // Genesect (last Gen V species)
+  ["black-white", 649], // Genesect (last Gen V species)
+  ["x-y", 1], // Bulbasaur
+  ["x-y", 649], // Genesect
+  ["x-y", 650], // Chespin (first Gen VI species)
+  ["x-y", 721], // Volcanion (last Gen VI species)
+  ["omegaruby-alphasapphire", 1], // Bulbasaur
+  ["omegaruby-alphasapphire", 650], // Chespin
+  ["omegaruby-alphasapphire", 721] // Volcanion
 ];
 
 if (OFFLINE) {
@@ -310,7 +331,28 @@ const TRANSPARENCY_SAMPLE = [
   ["black-white", 1], // Bulbasaur -- colorType 3 + tRNS (palette)
   ["black-white", 493], // Arceus -- colorType 3 + tRNS (palette)
   ["black-white", 494], // Victini (Gen V) -- colorType 3 + tRNS (palette)
-  ["black-white", 649] // Genesect (Gen V) -- colorType 3 + tRNS (palette)
+  ["black-white", 649], // Genesect (Gen V) -- colorType 3 + tRNS (palette)
+  // Generation VI (x-y, omegaruby-alphasapphire), added M11 Task c:
+  // UNLIKE every earlier generation's sprite key, colorType is genuinely
+  // NOT uniform per key here -- verified empirically across the full
+  // 1-721 range (see seed-sprites.mjs's header comment). x-y is
+  // colorType 3 for all but 3 species (92 Gastly, 720 Hoopa, 721
+  // Volcanion, sampled below), omegaruby-alphasapphire is close to an
+  // even mix (212 colorType-3 / 509 colorType-6, no discoverable
+  // pattern). Every one of the 1,442 sampled bytes (both keys, full
+  // 1-721 range) is genuinely transparent either way (tRNS chunk or a
+  // real alpha channel) -- 0 opaque. The sample below intentionally
+  // includes both colorTypes for each key.
+  ["x-y", 1], // Bulbasaur -- colorType 3 + tRNS (palette)
+  ["x-y", 92], // Gastly -- colorType 6 (RGBA), one of x-y's 3 exceptions
+  ["x-y", 493], // Arceus -- colorType 3 + tRNS (palette)
+  ["x-y", 650], // Chespin (Gen VI) -- colorType 3 + tRNS (palette)
+  ["x-y", 721], // Volcanion (Gen VI, last species) -- colorType 6 (RGBA)
+  ["omegaruby-alphasapphire", 1], // Bulbasaur -- colorType 3 + tRNS (palette)
+  ["omegaruby-alphasapphire", 251], // Celebi -- colorType 6 (RGBA)
+  ["omegaruby-alphasapphire", 493], // Arceus -- colorType 6 (RGBA)
+  ["omegaruby-alphasapphire", 650], // Chespin (Gen VI) -- colorType 6 (RGBA)
+  ["omegaruby-alphasapphire", 721] // Volcanion (Gen VI, last species) -- colorType 6 (RGBA)
 ];
 
 function readUInt32BE(buf, off) {
@@ -330,6 +372,20 @@ const EXPECTED_COLOR_TYPE = {
   "heartgold-soulsilver": 6, // truecolor+alpha (RGBA)
   platinum: 3, // palette, transparency via tRNS chunk
   "black-white": 3 // palette, transparency via tRNS chunk (same mechanism as platinum)
+};
+
+// Generation VI keys (x-y, omegaruby-alphasapphire), added M11 Task c:
+// UNLIKE every key in EXPECTED_COLOR_TYPE above, colorType is genuinely
+// NOT uniform per key for these two -- verified empirically across the
+// full 1-721 range (see seed-sprites.mjs's header comment and the
+// TRANSPARENCY_SAMPLE comment above). So these two keys are checked
+// against an allowed SET of color types rather than pinned to one
+// exact value; the generic `transparent` predicate (hasTrns ||
+// alphaColorType) still asserts genuine transparency regardless of
+// which encoding a given species happens to use.
+const ALLOWED_COLOR_TYPES = {
+  "x-y": [3, 6],
+  "omegaruby-alphasapphire": [3, 6]
 };
 
 function pngTransparency(buf) {
@@ -371,11 +427,18 @@ for (const [key, id] of TRANSPARENCY_SAMPLE) {
     }
 
     const expected = EXPECTED_COLOR_TYPE[key];
+    const allowed = ALLOWED_COLOR_TYPES[key];
     if (expected !== undefined) {
       if (colorType === expected) {
         pass(`png colorType ${key} #${id}: colorType=${colorType} matches the empirically-determined expectation for this key`);
       } else {
         fail(`png colorType ${key} #${id}: colorType=${colorType}, expected ${expected} (this key's encoding may have changed upstream)`);
+      }
+    } else if (allowed !== undefined) {
+      if (allowed.includes(colorType)) {
+        pass(`png colorType ${key} #${id}: colorType=${colorType} is within this key's allowed set ${JSON.stringify(allowed)} (not uniform per-species)`);
+      } else {
+        fail(`png colorType ${key} #${id}: colorType=${colorType}, not in this key's allowed set ${JSON.stringify(allowed)}`);
       }
     }
   } catch (err) {

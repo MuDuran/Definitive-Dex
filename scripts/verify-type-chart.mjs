@@ -36,6 +36,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TARGET_GENS } from "./lib/gen-config.mjs";
 
+// Generations this gate actually checks a gen{N}.json for. TARGET_GENS
+// itself stays [1,2,3,4,5] (must-not-touch until the M11-d flip) -- gen
+// 6's type chart is genuinely independent, own-file data, seeded now by
+// scripts/seed-type-chart.mjs's own local TYPE_CHART_SEED_GENS knob, so
+// this file gets a matching local, WIDER knob rather than widening
+// TARGET_GENS itself. Same STAT_ABILITY_GENS-style pattern
+// seed-gen-data.mjs/verify-stats.mjs use for gen 6's stats/abilities.
+const TYPE_CHART_GENS = [...TARGET_GENS, 6];
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
 const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
@@ -83,9 +92,9 @@ const EXPECTED_ROSTER = {
   3: GEN23_TYPES,
   4: GEN23_TYPES,
   5: GEN23_TYPES,
-  // Gen VI adds Fairy (18 types). Dormant while TARGET_GENS stops at 5 --
-  // included now so the roster table doesn't need touching again the day
-  // gen 6 actually lands.
+  // Gen VI adds Fairy (18 types) -- seeded and checked now via
+  // TYPE_CHART_GENS (M11 Task c), while TARGET_GENS itself stays at 5
+  // until the M11-d flip.
   6: [...GEN23_TYPES, "fairy"].sort()
 };
 
@@ -97,18 +106,34 @@ const EXPECTED_ROSTER = {
 // the "no other cell may differ" side of that check, since a brand new
 // type obviously can't have existed in gen N-1's chart to compare against.
 //
-// gen 6 (X/Y, M11): only the two non-Fairy Steel changes are populated so
-// far -- Steel loses its Dark and Ghost resistances (both go from x0.5 to
-// x1). The full Fairy attacking/defending row set (Fairy weak to Poison
-// and Steel; Fairy resists Bug, Dark, Fighting; Fairy immune to Dragon;
-// Dragon/Dark/Fighting take x2 from Fairy; Steel/Poison/Fire resist Fairy)
-// is intentionally left for a later task per the M11-0 brief -- this gen
-// is dormant (not in TARGET_GENS yet) so an incomplete list here changes
-// no current behavior.
+// gen 6 (X/Y, M11 Task c): only the two non-Fairy Steel changes belong
+// here -- Steel loses its Dark and Ghost resistances (both go from x0.5
+// to x1), confirmed by an independent re-seed diff against gen5.json
+// (see seed-type-chart.mjs's own gen5-vs-gen6 diff report, which found
+// exactly these two cells and no others). Every Fairy row/column cell is
+// excluded from this whitelist by construction (fairy is a brand-new
+// type in gen 6, so assertChartDiffs's newTypesInGen exclusion already
+// skips every cell touching it) -- the full Fairy fact set is instead
+// hard-asserted directly below (source #2), transcribed from
+// Bulbapedia's "Type chart" / "List of type charts" Generation VI-onward
+// table.
+// CORRECTION (M11 Task c): the two cells below were previously recorded
+// backwards -- { atk: "steel", def: "dark" } / { atk: "steel", def:
+// "ghost" } -- which isn't even a real cell change (steel's own
+// attacking row never included dark or ghost as a defender in any gen;
+// "Steel loses its Dark/Ghost resistances" means STEEL AS DEFENDER
+// resists Dark/Ghost LESS, i.e. the attacker/defender pair is
+// (dark, steel) and (ghost, steel), not (steel, dark) / (steel, ghost)).
+// Caught by running the real seeder (scripts/seed-type-chart.mjs's
+// independent gen5-vs-gen6 diff report) and cross-checked against
+// gen5.json directly: dark->steel and ghost->steel are both 0.5 through
+// gen 5, and steel->dark / steel->ghost were never populated cells at
+// all (1x neutral, sparsely omitted) in any generation's chart. Fixed
+// to the correct orientation.
 const EXPECTED_CHART_DIFFS = {
   6: [
-    { atk: "steel", def: "dark", mult: 1 }, // was 0.5 in gen 2-5
-    { atk: "steel", def: "ghost", mult: 1 } // was 0.5 in gen 2-5
+    { atk: "dark", def: "steel", mult: 1 }, // was 0.5 in gen 2-5
+    { atk: "ghost", def: "steel", mult: 1 } // was 0.5 in gen 2-5
   ]
 };
 
@@ -158,7 +183,7 @@ function assertChartDiffs(gen, prevChart, chart, diffs) {
 
 const chartByGen = new Map();
 
-for (const gen of TARGET_GENS) {
+for (const gen of TYPE_CHART_GENS) {
   const loaded = tryLoadChart(gen);
   if (loaded && loaded.__error) {
     check(`gen${gen} loads as valid JSON`, false, loaded.__error);
@@ -229,7 +254,7 @@ if (chartByGen.get(4) && chartByGen.get(5)) {
 // to the same plain deep-equal used for gens 2-5 above. Dormant today
 // (TARGET_GENS stops at 5) -- this only starts running the day TARGET_GENS
 // widens to include 6.
-for (const gen of TARGET_GENS.filter((g) => g > 5)) {
+for (const gen of TYPE_CHART_GENS.filter((g) => g > 5)) {
   const prevChart = chartByGen.get(gen - 1);
   const chart = chartByGen.get(gen);
   if (!prevChart || !chart) continue;
@@ -396,7 +421,48 @@ const HARD = [
   { gen: 5, atk: "poison", def: "steel", mult: 0 },
   { gen: 5, atk: "fighting", def: "dark", mult: 2 },
   // Fairy does not exist yet (debuts Gen VI).
-  { gen: 5, atk: "dragon", def: "fairy", mult: 1 }
+  { gen: 5, atk: "dragon", def: "fairy", mult: 1 },
+
+  // --- Gen VI (added M11 Task c) ---
+  // Non-Fairy carryover from gen 5, re-transcribed independently (per
+  // this gate's convention) rather than only relying on the
+  // EXPECTED_CHART_DIFFS whitelist check above.
+  { gen: 6, atk: "ghost", def: "psychic", mult: 2 },
+  { gen: 6, atk: "fire", def: "grass", mult: 2 },
+  { gen: 6, atk: "water", def: "fire", mult: 2 },
+  { gen: 6, atk: "electric", def: "ground", mult: 0 },
+  { gen: 6, atk: "ground", def: "flying", mult: 0 },
+  { gen: 6, atk: "fighting", def: "ghost", mult: 0 },
+  { gen: 6, atk: "normal", def: "ghost", mult: 0 },
+  { gen: 6, atk: "psychic", def: "dark", mult: 0 },
+  { gen: 6, atk: "dark", def: "ghost", mult: 2 },
+  { gen: 6, atk: "steel", def: "water", mult: 0.5 },
+  { gen: 6, atk: "steel", def: "rock", mult: 2 },
+  { gen: 6, atk: "poison", def: "steel", mult: 0 },
+  { gen: 6, atk: "fighting", def: "dark", mult: 2 },
+  // The two Gen VI Steel resistance changes (0.5 -> 1) -- the only
+  // non-Fairy differences from gen 5 -- see EXPECTED_CHART_DIFFS[6] and
+  // seed-type-chart.mjs's independent gen5-vs-gen6 diff report, both of
+  // which found exactly these two cells.
+  { gen: 6, atk: "dark", def: "steel", mult: 1 }, // was 0.5 through gen 5
+  { gen: 6, atk: "ghost", def: "steel", mult: 1 }, // was 0.5 through gen 5
+  // Fairy debuts in Gen VI (Bulbapedia "Type chart" / "List of type
+  // charts", Generation VI-onward table). Full attacking/defending row
+  // set, cross-checked against the independently-seeded gen6.json
+  // (scripts/seed-type-chart.mjs's PokeAPI past_damage_relations
+  // reconstruction) before transcription here:
+  { gen: 6, atk: "fairy", def: "dragon", mult: 2 },
+  { gen: 6, atk: "fairy", def: "fighting", mult: 2 },
+  { gen: 6, atk: "fairy", def: "dark", mult: 2 },
+  { gen: 6, atk: "fairy", def: "fire", mult: 0.5 },
+  { gen: 6, atk: "fairy", def: "poison", mult: 0.5 },
+  { gen: 6, atk: "fairy", def: "steel", mult: 0.5 },
+  { gen: 6, atk: "dragon", def: "fairy", mult: 0 },
+  { gen: 6, atk: "fighting", def: "fairy", mult: 0.5 },
+  { gen: 6, atk: "bug", def: "fairy", mult: 0.5 },
+  { gen: 6, atk: "dark", def: "fairy", mult: 0.5 },
+  { gen: 6, atk: "poison", def: "fairy", mult: 2 },
+  { gen: 6, atk: "steel", def: "fairy", mult: 2 }
 ];
 
 console.log("Hard assertions:");
@@ -422,7 +488,7 @@ failures += hardFail;
 // Curse's flip silently didn't happen. This is the "Curse -> Ghost falls
 // out of past_values automatically at gen 5" correction from
 // docs/HANDOFF.md's M9d session record: verified here, not hand-flipped.
-for (const gen of TARGET_GENS) {
+for (const gen of TYPE_CHART_GENS) {
   const chart = chartByGen.get(gen);
   if (!chart) continue;
   const rosterSet = new Set(Object.keys(chart));
