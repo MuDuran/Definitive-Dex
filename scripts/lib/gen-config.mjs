@@ -32,7 +32,15 @@ export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649, 6: 721 
 // Generation V, ids 468-559, contiguous, no gaps (seed-moves.mjs's
 // verifyMoveCap() re-asserts this every run via GEN_MOVE_RANGE below,
 // same pattern as gen 4).
-export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559 };
+// GEN_MAX_MOVE_ID[6] = 621 (M11 Task b) -- confirmed live against
+// PokeAPI /generation/6 `.moves`: exactly 62 moves introduced in
+// Generation VI, ids 560-621, contiguous, no gaps (verified 2026-09-08;
+// matches Bulbapedia's Generation VI article, which states X/Y added 58
+// new moves (bringing the running total to 617) and Omega Ruby/Alpha
+// Sapphire added 4 more -- Precipice Blades, Origin Pulse, Dragon
+// Ascent, Hyperspace Fury -- bringing the total to 621; 58+4=62 matches
+// the live PokeAPI count exactly).
+export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559, 6: 621 };
 
 // Per-generation move-id range for the "live cap" assertion (verifyMoveCap
 // in seed-moves.mjs / verify-moves.mjs): `min` is the lowest move id
@@ -45,7 +53,8 @@ export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559 };
 // Object.keys(GEN_MOVE_RANGE) rather than TARGET_GENS, so this table
 // (not TARGET_GENS) is what actually drives which gens get the live
 // check, decoupled from the GENERATIONS flip switch.
-export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 }, 5: { min: 468, count: 92 } };
+// gen 6 added as part of M11 Task b, same live-cap shape as gen 4/5.
+export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 }, 5: { min: 468, count: 92 }, 6: { min: 560, count: 62 } };
 
 // NATIONAL_MAX bumped 386 -> 493 in M9c part 2, now that Gen IV sprites
 // (diamond-pearl, platinum, heartgold-soulsilver + a widened default.json)

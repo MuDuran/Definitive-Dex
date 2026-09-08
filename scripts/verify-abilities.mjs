@@ -63,6 +63,10 @@ const gen4 = gen4Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.nam
 const gen5Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen5.json"), "utf8"));
 const gen5 = gen5Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
 
+// gen6.json (M11 Task b): same shape as gen5, hidden abilities stay live.
+const gen6Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen6.json"), "utf8"));
+const gen6 = gen6Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
+
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 ensureCacheDir(CACHE_DIR);
@@ -248,10 +252,41 @@ if (gen5HiddenDupesRegular.length === 0) {
 const gen5HiddenTotal = gen5Raw.reduce((n, p) => n + p.abilities.filter((a) => a.isHidden).length, 0);
 pass(`gen5 hidden-ability count: ${gen5HiddenTotal}/${gen5Raw.length} species have a hidden ability slot`);
 
+// gen6 (M11 Task b): same offline structural checks as gen5 above (at
+// most one hidden slot; hidden never duplicates a regular slot).
+const gen6MultiHidden = [];
+const gen6HiddenDupesRegular = [];
+for (const p of gen6Raw) {
+  const hiddenSlots = p.abilities.filter((a) => a.isHidden);
+  if (hiddenSlots.length > 1) {
+    gen6MultiHidden.push(`#${String(p.id).padStart(3, "0")} ${p.name}: ${JSON.stringify(hiddenSlots.map((a) => a.name))}`);
+  }
+  if (hiddenSlots.length === 1) {
+    const hiddenName = hiddenSlots[0].name;
+    const regularNames = p.abilities.filter((a) => !a.isHidden).map((a) => a.name);
+    if (regularNames.includes(hiddenName)) {
+      gen6HiddenDupesRegular.push(`#${String(p.id).padStart(3, "0")} ${p.name}: hidden "${hiddenName}" duplicates a regular slot`);
+    }
+  }
+}
+if (gen6MultiHidden.length === 0) {
+  pass(`hard-check: all ${gen6Raw.length} gen6 species have at most one isHidden:true ability slot`);
+} else {
+  fail(`hard-check: gen6 species with more than one hidden ability slot:\n  ${gen6MultiHidden.join("\n  ")}`);
+}
+if (gen6HiddenDupesRegular.length === 0) {
+  pass(`hard-check: no gen6 species has its hidden ability duplicate one of its own regular ability slots`);
+} else {
+  fail(`hard-check: gen6 hidden ability duplicates a regular slot:\n  ${gen6HiddenDupesRegular.join("\n  ")}`);
+}
+const gen6HiddenTotal = gen6Raw.reduce((n, p) => n + p.abilities.filter((a) => a.isHidden).length, 0);
+pass(`gen6 hidden-ability count: ${gen6HiddenTotal}/${gen6Raw.length} species have a hidden ability slot`);
+
 if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check of gen3 abilities (hard checks, named cases, per-species comparison)");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen4 abilities (hard checks, named cases, per-species comparison)");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen5 abilities, incl. hidden-slot debut-generation hard check + named cases");
+  report.push("SKIPPED (offline): PokeAPI cross-check of gen6 abilities, incl. hidden-slot debut-generation hard check + named cases");
 } else {
   const apiById = new Map();
   await pool(gen3, 8, async (p) => {
@@ -718,6 +753,157 @@ if (OFFLINE) {
     }
   }
   pass(`gen5 summary: ${gen5ExactMatchCount}/${gen5.length} exact matches, ${gen5WarnCount} unrecorded-slot-addition WARNs`);
+
+  // =======================================================================
+  // Gen VI (M11 Task b): same checks as Gen V above, cutoff <=6, full
+  // 1-721 range. resolveGen5AbilitiesFull/resolveAbilitiesForGen are
+  // generation-agnostic (their `cutoff` parameter), so reused as-is.
+  // =======================================================================
+  const gen6ExtraIds = gen6.filter((p) => !apiById.has(p.id)).map((p) => p.id);
+  await pool(gen6ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
+  });
+
+  const allSeededAbilityNamesGen6 = new Set();
+  for (const p of gen6Raw) for (const a of p.abilities) allSeededAbilityNamesGen6.add(a.name);
+  const allAbilityNamesNeededGen6 = new Set(allSeededAbilityNamesGen6);
+  for (const p of gen6) {
+    const resolved = resolveGen5AbilitiesFull(apiById.get(p.id), 6);
+    for (const a of resolved.regular) allAbilityNamesNeededGen6.add(a);
+    if (resolved.hidden) allAbilityNamesNeededGen6.add(resolved.hidden);
+  }
+  const newAbilityNamesGen6 = [...allAbilityNamesNeededGen6].filter((n) => !abilityGenByName.has(n));
+  const abilityFetchErrorsGen6 = [];
+  await pool(newAbilityNamesGen6, 8, async (name) => {
+    try {
+      abilityGenByName.set(name, await fetchAbilityGen(name));
+    } catch (err) {
+      abilityFetchErrorsGen6.push(`${name}: ${err.message}`);
+    }
+  });
+  if (abilityFetchErrorsGen6.length > 0) {
+    throw new Error(`Failed to resolve debut generation for abilities:\n${abilityFetchErrorsGen6.join("\n")}`);
+  }
+
+  const lateAbilitiesFoundGen6 = [];
+  for (const p of gen6Raw) {
+    for (const a of p.abilities) {
+      const gen = abilityGenByName.get(a.name);
+      if (gen > 6) lateAbilitiesFoundGen6.push(`#${String(p.id).padStart(3, "0")} ${p.name}: "${a.name}" (${a.isHidden ? "hidden" : "regular"}, Gen ${gen})`);
+    }
+  }
+  if (lateAbilitiesFoundGen6.length === 0) {
+    pass(`hard-check: no seeded gen6 ability (regular or hidden) debuted after Gen VI (${allSeededAbilityNamesGen6.size} unique abilities checked)`);
+  } else {
+    fail(`hard-check: seeded gen6 abilities that debuted after Gen VI:\n  ${lateAbilitiesFoundGen6.join("\n  ")}`);
+  }
+
+  // Named hard cases -- adjudicated against Bulbapedia and the task's
+  // required named checks. Chandelure's Gen VI hidden ability (Infiltrator,
+  // replacing Gen V's Shadow Tag -- see the gen5 NAMED_CASES_GEN5 comment
+  // above for the citation) falls out of Showdown's gen6-mod chain
+  // rollback with NO ability-overrides.json entry needed: confirmed by
+  // running the seeder and inspecting gen6.json directly (2026-09-08).
+  const NAMED_CASES_GEN6 = [
+    { id: 609, name: "chandelure", expectedRegular: ["flash-fire", "flame-body"], expectedHidden: "infiltrator" },
+    { id: 35, name: "clefairy", expectedRegular: ["cute-charm", "magic-guard"], expectedHidden: "friend-guard" },
+    { id: 700, name: "sylveon", expectedRegular: ["cute-charm"], expectedHidden: "pixilate" },
+    { id: 681, name: "aegislash", expectedRegular: ["stance-change"], expectedHidden: null },
+  ];
+  for (const { id, name, expectedRegular, expectedHidden } of NAMED_CASES_GEN6) {
+    const p = gen6Raw.find((x) => x.id === id);
+    const regular = p ? p.abilities.filter((a) => !a.isHidden).map((a) => a.name).sort() : [];
+    const hidden = p ? (p.abilities.find((a) => a.isHidden)?.name ?? null) : null;
+    const ok =
+      p &&
+      JSON.stringify(regular) === JSON.stringify([...expectedRegular].sort()) &&
+      hidden === expectedHidden;
+    const label = `named-case-gen6 #${String(id).padStart(3, "0")} ${name} regular=${JSON.stringify(expectedRegular)} hidden=${JSON.stringify(expectedHidden)}`;
+    if (ok) {
+      pass(label);
+    } else {
+      fail(`${label}, got regular=${JSON.stringify(regular)} hidden=${JSON.stringify(hidden)}`);
+    }
+  }
+
+  // Per-species comparison against PokeAPI, same generalized WARN path as
+  // gen5 above, cutoff shifted to >6. Reuses the same auditedGen5-shaped
+  // map (all entries there are Gen VII/VIII additions, i.e. still later
+  // than Gen VI) plus Gothita's Gen VI Competitive addition (found live
+  // while seeding gen6.json -- seed-gen-data.mjs's dropped-ability log
+  // reported it as dropped from the RAW pre-Gen-VI ability set, meaning
+  // PokeAPI's past_abilities has no record of it either).
+  const auditedGen6 = new Map([
+    // Wingull/Pelipper/Torkoal: BULBAPEDIA_AUDITED_SLOT_ADDITIONS above
+    // (an M9 map, gen3/gen4-scoped) labels these "VI"/"VI"/"VII" -- at
+    // gen6 cutoff the VI/VII distinction actually matters (unlike at
+    // gen3/gen4/gen5 cutoffs, where "later than this gen" was true either
+    // way), so this was re-verified live against each species' own
+    // Bulbapedia infobox (2026-09-08): Wingull's Hydration, Pelipper's
+    // Drizzle, and Torkoal's Drought are ALL marked "Generation VII+"
+    // (not VI) -- i.e. the M9 map's "VI" labels for Wingull/Pelipper were
+    // wrong (Torkoal's "VII" was already correct). Corrected here;
+    // src/data/history/ability-overrides.json is NOT the right place for
+    // this since it's a documentation-only citation fix, not a seeded
+    // value that disagrees with Bulbapedia.
+    [278, { name: "wingull", added: ["hydration"], genAdded: "VII" }],
+    [279, { name: "pelipper", added: ["drizzle"], genAdded: "VII" }],
+    [324, { name: "torkoal", added: ["drought"], genAdded: "VII" }],
+    [109, { name: "koffing", added: ["neutralizing-gas", "stench"], genAdded: "VIII" }],
+    [110, { name: "weezing", added: ["neutralizing-gas", "stench"], genAdded: "VIII" }],
+    [524, { name: "roggenrola", added: ["weak-armor"], genAdded: "VII" }],
+    [525, { name: "boldore", added: ["weak-armor"], genAdded: "VII" }],
+    [526, { name: "gigalith", added: ["sand-stream"], genAdded: "VII" }],
+    [582, { name: "vanillite", added: ["snow-cloak"], genAdded: "VII" }],
+    [583, { name: "vanillish", added: ["snow-cloak"], genAdded: "VII" }],
+    [584, { name: "vanilluxe", added: ["snow-warning"], genAdded: "VII" }],
+  ]);
+
+  let gen6ExactMatchCount = 0;
+  let gen6WarnCount = 0;
+  for (const p of gen6) {
+    const api = apiById.get(p.id);
+    const resolved = resolveGen5AbilitiesFull(api, 6);
+    const expected = [...resolved.regular, ...(resolved.hidden ? [resolved.hidden] : [])];
+    const seeded = [...p.abilities].sort();
+    const exp = [...expected].sort();
+    if (JSON.stringify(seeded) === JSON.stringify(exp)) {
+      gen6ExactMatchCount++;
+      pass(`gen6 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} ${JSON.stringify(seeded)}`);
+      continue;
+    }
+
+    const seededMissingFromExp = seeded.filter((a) => !exp.includes(a));
+    const extras = exp.filter((a) => !seeded.includes(a));
+    const extraGens = extras.map((a) => abilityGenByName.get(a));
+    const audited = auditedGen6.get(p.id);
+    const isAuditedAddition =
+      audited &&
+      extras.length === audited.added.length &&
+      extras.every((a) => audited.added.includes(a)) &&
+      seededMissingFromExp.length === 0;
+    const isUnrecordedAddition =
+      seededMissingFromExp.length === 0 &&
+      extras.length > 0 &&
+      (extraGens.every((g) => g !== undefined && g > 6) || isAuditedAddition);
+
+    if (isUnrecordedAddition) {
+      gen6WarnCount++;
+      const citation = isAuditedAddition
+        ? ` (Bulbapedia-audited: gained in Gen ${audited.genAdded} -- ability itself predates Gen VI but this species' slot addition does not)`
+        : ` — ${JSON.stringify(extras)} debuted Gen ${extraGens.join(",")}`;
+      warn(
+        `gen6 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} PokeAPI current=${JSON.stringify(
+          exp
+        )}${citation}; past_abilities does not record slot additions`
+      );
+    } else {
+      fail(
+        `gen6 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} expected=${JSON.stringify(exp)}`
+      );
+    }
+  }
+  pass(`gen6 summary: ${gen6ExactMatchCount}/${gen6.length} exact matches, ${gen6WarnCount} unrecorded-slot-addition WARNs`);
 }
 
 console.log(report.join("\n"));

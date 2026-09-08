@@ -155,7 +155,14 @@ const EXPECTED_ORPHANS = [
   "dex/kalos-central.json",
   "dex/kalos-coastal.json",
   "dex/kalos-mountain.json",
-  "dex/updated-hoenn.json"
+  "dex/updated-hoenn.json",
+  // M11 Task b: gen6.json (stats/abilities) and moves/gen6.json are
+  // seeded and verified now, staged the same way M10 Task b staged
+  // gen5.json before its flip -- TARGET_GENS stays [1,2,3,4,5], so
+  // nothing in src/lib reads either file yet. Staged for M11-d; remove
+  // when gen-data.ts / moves.ts import them.
+  "gen/gen6.json",
+  "moves/gen6.json"
 ];
 
 for (const dataPath of allDataJsonFiles) {

@@ -261,7 +261,19 @@ async function main() {
     return data.name;
   }
 
-  for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
+  // Gen VI (M11 Task b) is staged into this seeder WITHOUT widening
+  // TARGET_GENS -- TARGET_GENS stays [1,2,3,4,5] until the M11 flip, same
+  // staging shape M10 Task b used for gen 5 before ITS flip: gen6.json /
+  // moves/gen6.json land now as orphaned data files (verified by their
+  // own gates), but nothing in src/lib reads them yet (see
+  // verify-seeders.mjs's EXPECTED_ORPHANS). STAT_ABILITY_GENS is this
+  // file's own local "which gens get stats/abilities built" list,
+  // decoupled from TARGET_GENS for exactly this reason -- mirrors
+  // GEN_MOVE_RANGE's rationale in gen-config.mjs, which already decouples
+  // the move-cap live-check gens from TARGET_GENS the same way.
+  const STAT_ABILITY_GENS = [...TARGET_GENS, 6];
+
+  for (const gen of STAT_ABILITY_GENS.filter((g) => g >= 3)) {
     // Bounds always read GEN_MAX_SPECIES, never NATIONAL_MAX: NATIONAL_MAX
     // means "the project's national-id ceiling", not "this generation's
     // own species range" (see the NATIONAL_MAX overload note above).
@@ -376,6 +388,11 @@ async function main() {
     // BEFORE the "gen4" mod is applied (CHAIN order is
     // gen8,gen7,gen6,gen5,gen4,gen3,gen2,gen1), unlike gen3/gen4 below
     // which deliberately share one snapshot.
+    // Gen VI (M11 Task b): snapshot the resolved map right after applying
+    // the "gen6" mod step, BEFORE "gen5" is applied (CHAIN order is
+    // gen8,gen7,gen6,gen5,gen4,gen3,gen2,gen1) -- same reasoning as the
+    // gen5 snapshot below, one step earlier in the chain.
+    if (genName === "gen6") snapshots.gen6 = cloneSnapshot();
     if (genName === "gen5") snapshots.gen5 = cloneSnapshot();
     if (genName === "gen4") snapshots.gen3 = cloneSnapshot(); // gen3 has no own overlay
     if (genName === "gen2") snapshots.gen2 = cloneSnapshot();
@@ -432,8 +449,26 @@ async function main() {
     if (hidden) allAbilityNames.add(hidden);
   }
 
+  // Gen VI (M11 Task b) raw ability lists, resolved from snapshots.gen6 --
+  // the real Generation VI (X/Y or ORAS-era, whichever the Showdown gen6
+  // mod snapshot represents) historical state, same "hidden slot" shape
+  // as gen5's above (hidden abilities stay live from gen 5 onward).
+  const rawAbilitiesAllGen6 = new Map(); // id -> { regular: string[], hidden: string|undefined }
+  for (let id = 1; id <= GEN_MAX_SPECIES[6]; id++) {
+    const entry = snapshots.gen6.get(id);
+    if (!entry?.baseStats) throw new Error(`gen6 chain: missing baseStats for id ${id}`);
+    const abilitiesObj = entry.abilities ?? {};
+    const regular = ["0", "1"]
+      .filter((slot) => abilitiesObj[slot] !== undefined)
+      .map((slot) => toHyphenatedLower(abilitiesObj[slot]));
+    const hidden = abilitiesObj["H"] !== undefined ? toHyphenatedLower(abilitiesObj["H"]) : undefined;
+    rawAbilitiesAllGen6.set(id, { regular, hidden });
+    for (const a of regular) allAbilityNames.add(a);
+    if (hidden) allAbilityNames.add(hidden);
+  }
+
   console.log(
-    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3+gen4+gen5 range) from PokeAPI ...`
+    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3+gen4+gen5+gen6 range) from PokeAPI ...`
   );
   const abilityGenByName = new Map();
   const abilityFetchErrors = [];
@@ -457,6 +492,7 @@ async function main() {
   const abilityOverridesFor = (gen) =>
     new Map(abilityOverridesFile.overrides.filter((o) => o.gen === gen).map((o) => [o.id, o.abilities]));
   const abilityOverridesGen5 = abilityOverridesFor(5);
+  const abilityOverridesGen6 = abilityOverridesFor(6);
 
   // Curated fixes, one Map per gen whose intro-gen ability filter could
   // leave a species with zero regular abilities despite it genuinely
@@ -469,7 +505,10 @@ async function main() {
   // Milotic) all resolved correctly by Showdown's own chain + the
   // intro-gen filter; gen4/gen5 had none reported as of their respective
   // milestones either.
-  const ABILITY_FIXES = { 3: new Map(), 4: new Map(), 5: new Map() };
+  // gen6's zero-checked-candidates set (M11 Task b): empty as of this
+  // writing -- no species resolved with zero regular abilities after the
+  // gen6 intro-gen filter across the full 1-721 range.
+  const ABILITY_FIXES = { 3: new Map(), 4: new Map(), 5: new Map(), 6: new Map() };
 
   // One build function drives gen1/2/3/4/5's output arrays. Each gen
   // reads baseStats from its own resolved-chain snapshot; gens 3-5 also
@@ -635,11 +674,21 @@ async function main() {
     abilityOverrides: abilityOverridesFor(5),
     statShape: "six"
   });
+  const gen6Out = buildGen(6, {
+    snapshot: snapshots.gen6,
+    hasAbilities: true,
+    hiddenAllowed: true,
+    rawAbilities: rawAbilitiesAllGen6,
+    abilityFixes: ABILITY_FIXES[6],
+    abilityOverrides: abilityOverridesFor(6),
+    statShape: "six"
+  });
   const gen2Out = buildGen(2, { snapshot: snapshots.gen2, hasAbilities: false, statShape: "six" });
   const gen1Out = buildGen(1, { snapshot: snapshots.gen1, hasAbilities: false, statShape: "five-spc" });
 
   const gen4HiddenCount = gen4Out.hiddenCount;
   const gen5HiddenCount = gen5Out.hiddenCount;
+  const gen6HiddenCount = gen6Out.hiddenCount;
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeOut(join(OUT_DIR, "gen1.json"), JSON.stringify(gen1Out), DRY_RUN);
@@ -652,6 +701,11 @@ async function main() {
   writeOut(join(OUT_DIR, "gen3.json"), JSON.stringify(gen3Out), DRY_RUN);
   writeOut(join(OUT_DIR, "gen4.json"), JSON.stringify(gen4Out), DRY_RUN);
   writeOut(join(OUT_DIR, "gen5.json"), JSON.stringify(gen5Out), DRY_RUN);
+  // gen6.json (M11 Task b) -- orphaned data file, not yet read by
+  // src/lib (see the STAT_ABILITY_GENS note above); verified by
+  // verify-stats.mjs / verify-abilities.mjs, flagged in
+  // verify-seeders.mjs's EXPECTED_ORPHANS until the M11 flip.
+  writeOut(join(OUT_DIR, "gen6.json"), JSON.stringify(gen6Out), DRY_RUN);
 
   // --- Summary ---
   function countDiffs(a, b, ids) {
@@ -685,8 +739,11 @@ async function main() {
   console.log(`  gen3.json: ${gen3Out.length} species`);
   console.log(`  gen4.json: ${gen4Out.length} species`);
   console.log(`  gen5.json: ${gen5Out.length} species`);
+  console.log(`  gen6.json: ${gen6Out.length} species`);
   console.log(`  gen5 ability slots isHidden:true: ${gen5HiddenCount}`);
   console.log(`  gen5 ability-overrides.json applied: ${abilityOverridesGen5.size} species`);
+  console.log(`  gen6 ability slots isHidden:true: ${gen6HiddenCount}`);
+  console.log(`  gen6 ability-overrides.json applied: ${abilityOverridesGen6.size} species`);
   console.log(
     `  species (of 386) whose gen3 base stats differ from current API stats: ${diffFromCurrent}`
   );

@@ -234,6 +234,7 @@ async function main() {
     const snapshots = {};
     for (const genName of CHAIN) {
       applyMod(genName);
+      if (genName === "gen6") snapshots[6] = cloneSnapshot();
       if (genName === "gen5") snapshots[5] = cloneSnapshot();
       if (genName === "gen4") snapshots[4] = cloneSnapshot();
       if (genName === "gen3") snapshots[3] = cloneSnapshot();
@@ -558,6 +559,51 @@ async function main() {
     // GEN_MAX_MOVE_ID[5] = 559 (92 new moves, ids 468-559) is asserted
     // structurally below (ours.length check) and live in
     // seed-moves.mjs's verifyMoveCap(5).
+
+    // --- Gen VI (M11 Task b) ---
+    // Fairy type joins at gen6; Charm/Moonlight/Sweet Kiss flip from
+    // Normal to Fairy exactly at gen6, falling out of past_values
+    // automatically (no manual override needed -- confirmed by running
+    // the seeder and diffing gen5.json vs gen6.json directly, 2026-09-08,
+    // matching the same "no hand-flip" pattern Curse's ghost flip used at
+    // gen5). Bulbapedia's Generation VI article, "Alterations from
+    // Generation V": these three moves are explicitly named as changing
+    // from Normal to Fairy.
+    { gen: 5, name: "charm", field: "type", expect: "normal" },
+    { gen: 6, name: "charm", field: "type", expect: "fairy" },
+    { gen: 5, name: "moonlight", field: "type", expect: "normal" },
+    { gen: 6, name: "moonlight", field: "type", expect: "fairy" },
+    { gen: 5, name: "sweet-kiss", field: "type", expect: "normal" },
+    { gen: 6, name: "sweet-kiss", field: "type", expect: "fairy" },
+
+    // Curse stays Ghost at gen6 (unchanged since its gen5 flip above).
+    { gen: 6, name: "curse", field: "type", expect: "ghost" },
+
+    // Hidden Power's null-power override (gens 2-5) does NOT extend to
+    // gen6 -- it becomes a real, fixed base power of 60 starting
+    // Generation VI (the IV-based variable-power mechanic ends at gen5).
+    // Bulbapedia infobox: power={{tt|60|Varies in Generations II-V}} --
+    // the tooltip terminates at V, meaning gen6 resolves to the plain
+    // value 60 with no override, exactly like Curse's ghost flip above.
+    { gen: 6, name: "hidden-power", field: "power", expect: 60 },
+
+    // Knock Off's Gen VI buff (20 -> 65 power) is the headline Gen VI
+    // move change -- Bulbapedia infobox: power={{tt|65|20 prior to
+    // Generation VI}}. Falls out of past_values automatically (PokeAPI
+    // records the black-white/x-y boundary), no override needed.
+    { gen: 5, name: "knock-off", field: "power", expect: 20 },
+    { gen: 6, name: "knock-off", field: "power", expect: 65 },
+
+    // Water Shuriken (debuts gen6): ADJUDICATED via move-overrides.json
+    // -- see that file's entry and scripts/verify-moves.mjs's
+    // ADJUDICATED_SKIP-adjacent ordinary override mechanism (this one is
+    // a genuine PokeAPI-vs-reality dispute settled the "normal" override
+    // way, not an ADJUDICATED_SKIP-style Showdown-artifact dismissal).
+    { gen: 6, name: "water-shuriken", field: "damageClass", expect: "physical" },
+
+    // GEN_MAX_MOVE_ID[6] = 621 (62 new moves, ids 560-621) is asserted
+    // structurally below (ours.length check) and live in
+    // seed-moves.mjs's verifyMoveCap(6).
   ];
 
   console.log("\nHard assertions:");
