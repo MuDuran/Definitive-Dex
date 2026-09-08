@@ -62,7 +62,7 @@ const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE
 
 // Bound for the "every id in range" structural check below. NOT
 // gen-config's NATIONAL_MAX -- that constant is the project's
-// national-id ceiling (649 today, but it changes as generations land --
+// national-id ceiling (721 today, but it changes as generations land --
 // see the comment on that constant in gen-config.mjs and its "staged and
 // unflipped" note), which doesn't necessarily match what THIS dataset
 // covers; the Gen IV/V dexes legitimately include national ids up to
@@ -82,6 +82,10 @@ const extendedSinnoh = loadDex("extended-sinnoh.json");
 const updatedJohto = loadDex("updated-johto.json");
 const originalUnova = loadDex("original-unova.json");
 const updatedUnova = loadDex("updated-unova.json");
+const kalosCentral = loadDex("kalos-central.json");
+const kalosCoastal = loadDex("kalos-coastal.json");
+const kalosMountain = loadDex("kalos-mountain.json");
+const updatedHoenn = loadDex("updated-hoenn.json");
 const national = loadDex("national.json");
 
 let failures = 0;
@@ -107,7 +111,11 @@ const DEXES = [
   // Both Unova dexes are genuinely 0-indexed (#000 Victini leads) --
   // see the sources note above -- so their contiguity check starts at 0.
   { key: "original-unova", data: originalUnova, expectedCount: 156, entriesStartAtZero: true },
-  { key: "updated-unova", data: updatedUnova, expectedCount: 301, entriesStartAtZero: true }
+  { key: "updated-unova", data: updatedUnova, expectedCount: 301, entriesStartAtZero: true },
+  { key: "kalos-central", data: kalosCentral, expectedCount: 153 },
+  { key: "kalos-coastal", data: kalosCoastal, expectedCount: 153 },
+  { key: "kalos-mountain", data: kalosMountain, expectedCount: 151 },
+  { key: "updated-hoenn", data: updatedHoenn, expectedCount: 211 }
 ];
 
 for (const { key, data, expectedCount, entriesStartAtZero } of DEXES) {
@@ -210,6 +218,100 @@ check(
   updatedUnova.find((e) => e.entryNumber === 300)?.name === "genesect"
 );
 
+// Gen VI boundary entries (M11-a), confirmed live against PokeAPI
+// /pokedex/{12,13,14,15}.
+check(
+  "kalos-central #1 == chespin",
+  kalosCentral.find((e) => e.entryNumber === 1)?.name === "chespin"
+);
+check(
+  "kalos-central #153 == volcanion",
+  kalosCentral.find((e) => e.entryNumber === 153)?.name === "volcanion"
+);
+check(
+  "kalos-coastal #1 == drifloon",
+  kalosCoastal.find((e) => e.entryNumber === 1)?.name === "drifloon"
+);
+check(
+  "kalos-coastal #153 == moltres",
+  kalosCoastal.find((e) => e.entryNumber === 153)?.name === "moltres"
+);
+check(
+  "kalos-mountain #1 == diglett",
+  kalosMountain.find((e) => e.entryNumber === 1)?.name === "diglett"
+);
+check(
+  "kalos-mountain #151 == mewtwo",
+  kalosMountain.find((e) => e.entryNumber === 151)?.name === "mewtwo"
+);
+check(
+  "updated-hoenn #1 == treecko",
+  updatedHoenn.find((e) => e.entryNumber === 1)?.name === "treecko"
+);
+check(
+  "updated-hoenn #211 == deoxys",
+  updatedHoenn.find((e) => e.entryNumber === 211)?.name === "deoxys"
+);
+
+// Central Kalos tail, #150-#153 (Haxorus + the three event mythicals),
+// identical across PokeAPI, pokemondb and Bulbapedia.
+check(
+  "kalos-central #150 == haxorus",
+  kalosCentral.find((e) => e.entryNumber === 150)?.name === "haxorus"
+);
+check(
+  "kalos-central #151 == diancie",
+  kalosCentral.find((e) => e.entryNumber === 151)?.name === "diancie"
+);
+check(
+  "kalos-central #152 == hoopa",
+  kalosCentral.find((e) => e.entryNumber === 152)?.name === "hoopa"
+);
+
+// Returning-species proof per Gen VI dex: Pikachu is Central Kalos #036
+// (confirmed live against both PokeAPI and pokemondb); Kyogre/Groudon
+// (national #382/#383) return in updated-hoenn at #207/#208 (confirmed
+// live against pokemondb's omega-ruby-alpha-sapphire page).
+check(
+  "kalos-central contains returning species pikachu (#25) at #036",
+  kalosCentral.find((e) => e.id === 25)?.entryNumber === 36
+);
+check(
+  "updated-hoenn contains returning species kyogre (#382) at #207",
+  updatedHoenn.find((e) => e.id === 382)?.entryNumber === 207
+);
+check(
+  "updated-hoenn contains returning species groudon (#383) at #208",
+  updatedHoenn.find((e) => e.id === 383)?.entryNumber === 208
+);
+
+// No species appears in two of the three Kalos dexes (Central/Coastal/
+// Mountain are three disjoint per-game regions within X/Y, unlike the
+// Sinnoh/Johto pattern above where a species CAN legitimately appear in
+// more than one dex).
+{
+  const kalosIdSets = [
+    { key: "kalos-central", ids: new Set(kalosCentral.map((e) => e.id)) },
+    { key: "kalos-coastal", ids: new Set(kalosCoastal.map((e) => e.id)) },
+    { key: "kalos-mountain", ids: new Set(kalosMountain.map((e) => e.id)) }
+  ];
+  const overlaps = [];
+  for (let i = 0; i < kalosIdSets.length; i++) {
+    for (let j = i + 1; j < kalosIdSets.length; j++) {
+      for (const id of kalosIdSets[i].ids) {
+        if (kalosIdSets[j].ids.has(id)) {
+          overlaps.push(`${id} in both ${kalosIdSets[i].key} and ${kalosIdSets[j].key}`);
+        }
+      }
+    }
+  }
+  check(
+    "no species appears in two of the three Kalos dexes",
+    overlaps.length === 0,
+    overlaps.length ? overlaps.join("; ") : ""
+  );
+}
+
 // Returning-species proof for updated-unova: Psyduck (national #54) and
 // Riolu (national #447) both return from earlier generations, confirmed
 // at the same entry numbers across PokeAPI/pokemondb/Bulbapedia. Pikachu
@@ -291,6 +393,7 @@ check("national #1 == bulbasaur", national.find((e) => e.id === 1)?.name === "bu
 check("national #151 == mew", national.find((e) => e.id === 151)?.name === "mew");
 check("national #493 == arceus", national.find((e) => e.id === 493)?.name === "arceus");
 check("national #649 == genesect", national.find((e) => e.id === 649)?.name === "genesect");
+check("national #721 == volcanion", national.find((e) => e.id === 721)?.name === "volcanion");
 
 // Cross-file consistency: every entry in every regional dex must agree
 // with national's row for that same national id on id/name/types.
@@ -352,7 +455,18 @@ const PDB_PAGES = {
   // NOTE: the B2W2 slug is "black-white-2", NOT "black-2-white-2" (which
   // 404s) -- confirmed live before writing this (M10 Task a).
   "original-unova": { url: "https://pokemondb.net/pokedex/game/black-white" },
-  "updated-unova": { url: "https://pokemondb.net/pokedex/game/black-white-2" }
+  "updated-unova": { url: "https://pokemondb.net/pokedex/game/black-white-2" },
+  // x-y renders all three Kalos dexes as sections on ONE page (confirmed
+  // live, M11-0 prep + re-confirmed M11-a): three `<h2 id="dex-central-
+  // kalos|coastal-kalos|mountain-kalos">` headings, sections of 153/153/151
+  // in that order.
+  "kalos-central": { url: "https://pokemondb.net/pokedex/game/x-y", section: 1 },
+  "kalos-coastal": { url: "https://pokemondb.net/pokedex/game/x-y", section: 2 },
+  "kalos-mountain": { url: "https://pokemondb.net/pokedex/game/x-y", section: 3 },
+  // omega-ruby-alpha-sapphire is a single-section page (0 dex-h2 markers,
+  // confirmed live) -- `section` omitted, same as every other single-dex
+  // page in this table.
+  "updated-hoenn": { url: "https://pokemondb.net/pokedex/game/omega-ruby-alpha-sapphire" }
 };
 
 const ENTRY_PATTERN =

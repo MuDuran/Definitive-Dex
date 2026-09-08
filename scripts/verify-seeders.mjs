@@ -147,7 +147,15 @@ const EXPECTED_ORPHANS = [
   // by scripts/seed-gen-data.mjs while building src/data/gen/gen5.json.
   // Baked into that committed file at seed time; nothing at runtime
   // re-reads this table either.
-  "history/ability-overrides.json"
+  "history/ability-overrides.json",
+  // M11-a: the four Gen VI dex files are seeded and verified (M11-a) but
+  // src/lib/dex.ts does not import them yet -- the multi-dex tab strip
+  // that wires them up is Task d. Staged for M11-d; remove when dex.ts
+  // imports them.
+  "dex/kalos-central.json",
+  "dex/kalos-coastal.json",
+  "dex/kalos-mountain.json",
+  "dex/updated-hoenn.json"
 ];
 
 for (const dataPath of allDataJsonFiles) {

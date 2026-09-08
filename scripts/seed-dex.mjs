@@ -51,7 +51,7 @@ const DRY_RUN = isDryRun();
 
 // The bound for validating a species' national id while seeding a dex.
 // NOT the same as gen-config's NATIONAL_MAX -- that constant is the
-// project's national-id ceiling (649 today, but it changes as
+// project's national-id ceiling (721 today, but it changes as
 // generations land -- see the comment on NATIONAL_MAX in gen-config.mjs
 // and its "staged and unflipped" note), not "the range this dataset
 // covers". The Gen IV/V per-game dexes seeded below legitimately include
@@ -81,6 +81,17 @@ const POOL_SIZE = 8;
 // off-by-one bug -- `entriesStartAtZero` below makes the seeder's
 // contiguity check honest about it instead of assuming every dex is
 // 1-indexed.
+// Gen VI additions (M11-a), cross-checked live against PokeAPI +
+// pokemondb.net (docs/DATA-SOURCES.md third source):
+//   kalos-central (id 12):  153 entries, #1 chespin  -> #153 volcanion (X/Y)
+//   kalos-coastal (id 13):  153 entries, #1 drifloon -> #153 moltres   (X/Y)
+//   kalos-mountain (id 14): 151 entries, #1 diglett   -> #151 mewtwo   (X/Y)
+//   updated-hoenn (id 15):  211 entries, #1 treecko   -> #211 deoxys   (ORAS)
+// All four are 1-indexed (unlike the two Unova dexes above). pokemondb
+// renders the three Kalos dexes as three sections on one page
+// (pokemondb.net/pokedex/game/x-y, §dex-central-kalos/coastal-kalos/
+// mountain-kalos); updated-hoenn is pokemondb.net/pokedex/game/
+// omega-ruby-alpha-sapphire, a single-section page (0 dex-h2 markers).
 const POKEDEXES = {
   kanto: { expectedCount: 151, outFile: "kanto.json" },
   "original-johto": { expectedCount: 251, outFile: "original-johto.json" },
@@ -89,7 +100,11 @@ const POKEDEXES = {
   "extended-sinnoh": { expectedCount: 210, outFile: "extended-sinnoh.json" },
   "updated-johto": { expectedCount: 256, outFile: "updated-johto.json" },
   "original-unova": { expectedCount: 156, outFile: "original-unova.json", entriesStartAtZero: true },
-  "updated-unova": { expectedCount: 301, outFile: "updated-unova.json", entriesStartAtZero: true }
+  "updated-unova": { expectedCount: 301, outFile: "updated-unova.json", entriesStartAtZero: true },
+  "kalos-central": { expectedCount: 153, outFile: "kalos-central.json" },
+  "kalos-coastal": { expectedCount: 153, outFile: "kalos-coastal.json" },
+  "kalos-mountain": { expectedCount: 151, outFile: "kalos-mountain.json" },
+  "updated-hoenn": { expectedCount: 211, outFile: "updated-hoenn.json" }
 };
 
 mkdirSync(OUT, { recursive: true });

@@ -16,7 +16,10 @@
 // TARGET_GENS (below) is [1,2,3,4,5] as of the M10 flip -- Gen V's
 // moves/stats/abilities/type-chart/evolution data all landed and GENERATIONS
 // widened to match.
-export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649 };
+// GEN_MAX_SPECIES[6] = 721 (Volcanion) -- M11-a, Gen VI species range
+// 650-721 (Chespin-Volcanion), confirmed live against PokeAPI
+// /pokedex/{12,13,14,15} (kalos-central/coastal/mountain, updated-hoenn).
+export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649, 6: 721 };
 
 // GEN_MAX_MOVE_ID[4] = 467 (Shadow Force) -- confirmed live against
 // PokeAPI /generation/4 `.moves`: exactly 113 moves introduced in
@@ -123,7 +126,27 @@ export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 }, 5: { min: 468, coun
 //     ceiling" reasoning as verify-sprites.mjs's fix), confirmed by
 //     running the real seeder against the warm cache and diffing
 //     src/data/sprites/ (empty diff -- see M10 Task a follow-up notes).
-export const NATIONAL_MAX = 649;
+// M11-a bump: 649 -> 721 (Gen VI, X/Y's three Kalos dexes and ORAS's
+// updated-hoenn). Audited every consumer the same way as the two prior
+// bumps documented above:
+//   - seed-dex.mjs / verify-dex.mjs: unaffected, already bounded via
+//     Math.max(...Object.values(GEN_MAX_SPECIES)) (widens itself to 721).
+//   - verify-stats.mjs / verify-abilities.mjs / seed-gen-data.mjs: Gen VI
+//     stats/abilities are a separate M11 task (M11-b), out of scope for
+//     this bump; their bounds are hardcoded literals or GEN_MAX_SPECIES[3],
+//     not NATIONAL_MAX -- unaffected.
+//   - verify-evolution.mjs: its species sweep upper bound is NATIONAL_MAX
+//     (now walks 1-721 instead of 1-649); only widens which chains get
+//     swept, a live/online-only check -- no assertion assumes the old
+//     ceiling.
+//   - verify-sprites.mjs / seed-sprites.mjs: both already read
+//     GEN_MAX_SPECIES[5] directly (fixed at the 493->649 bump), not
+//     NATIONAL_MAX -- unaffected; Gen VI sprites are out of scope here.
+// Every seeder (seed:dex, seed:gen, seed:moves, seed:sprites, seed:tms,
+// seed:type-chart) was re-run after this bump per docs/HANDOFF.md's
+// "bump a shared constant -> run every seeder" rule; see the M11-a
+// session record in HANDOFF.md for the result.
+export const NATIONAL_MAX = 721;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
@@ -150,5 +173,6 @@ export const TARGET_GENS = [1, 2, 3, 4, 5];
 export const GEN_DEX_REGIONS = {
   3: ["kanto", "original-johto", "hoenn"],
   4: ["original-sinnoh", "extended-sinnoh", "updated-johto"],
-  5: ["original-unova", "updated-unova"]
+  5: ["original-unova", "updated-unova"],
+  6: ["kalos-central", "kalos-coastal", "kalos-mountain", "updated-hoenn"]
 };
