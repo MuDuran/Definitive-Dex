@@ -261,19 +261,9 @@ async function main() {
     return data.name;
   }
 
-  // Gen VI (M11 Task b) is staged into this seeder WITHOUT widening
-  // TARGET_GENS -- TARGET_GENS stays [1,2,3,4,5] until the M11 flip, same
-  // staging shape M10 Task b used for gen 5 before ITS flip: gen6.json /
-  // moves/gen6.json land now as orphaned data files (verified by their
-  // own gates), but nothing in src/lib reads them yet (see
-  // verify-seeders.mjs's EXPECTED_ORPHANS). STAT_ABILITY_GENS is this
-  // file's own local "which gens get stats/abilities built" list,
-  // decoupled from TARGET_GENS for exactly this reason -- mirrors
-  // GEN_MOVE_RANGE's rationale in gen-config.mjs, which already decouples
-  // the move-cap live-check gens from TARGET_GENS the same way.
-  const STAT_ABILITY_GENS = [...TARGET_GENS, 6];
-
-  for (const gen of STAT_ABILITY_GENS.filter((g) => g >= 3)) {
+  // TARGET_GENS now includes gen 6 (M11 flip) -- stats/abilities build
+  // for every gen >= 3 in TARGET_GENS, same as gens 3-5.
+  for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
     // Bounds always read GEN_MAX_SPECIES, never NATIONAL_MAX: NATIONAL_MAX
     // means "the project's national-id ceiling", not "this generation's
     // own species range" (see the NATIONAL_MAX overload note above).
@@ -701,10 +691,8 @@ async function main() {
   writeOut(join(OUT_DIR, "gen3.json"), JSON.stringify(gen3Out), DRY_RUN);
   writeOut(join(OUT_DIR, "gen4.json"), JSON.stringify(gen4Out), DRY_RUN);
   writeOut(join(OUT_DIR, "gen5.json"), JSON.stringify(gen5Out), DRY_RUN);
-  // gen6.json (M11 Task b) -- orphaned data file, not yet read by
-  // src/lib (see the STAT_ABILITY_GENS note above); verified by
-  // verify-stats.mjs / verify-abilities.mjs, flagged in
-  // verify-seeders.mjs's EXPECTED_ORPHANS until the M11 flip.
+  // gen6.json (M11) -- read by src/lib/gen-data.ts; verified by
+  // verify-stats.mjs / verify-abilities.mjs.
   writeOut(join(OUT_DIR, "gen6.json"), JSON.stringify(gen6Out), DRY_RUN);
 
   // --- Summary ---

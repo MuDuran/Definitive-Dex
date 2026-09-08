@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { MoveCatalog } from "@/components/gen/MoveCatalog";
 import { movesForGen } from "@/lib/moves";
-import { GENERATIONS, getGame, getDefaultGame, type Generation } from "@/lib/games";
+import { GENERATIONS, resolveGame, gameQuery, type Generation } from "@/lib/games";
 
 // Move catalog subpage: the full generation-accurate move list (search,
 // type filter, damage-class filter, pagination), backed by the seeded
@@ -21,10 +21,7 @@ export default async function MovesPage(
   setRequestLocale(locale);
 
   const search = await props.searchParams;
-  const rawGame = search.game;
-  const gameParam = Array.isArray(rawGame) ? rawGame[0] : rawGame;
-  const game = getGame(gameParam) ?? getDefaultGame(gen);
-  const activeGame = game.gen === gen ? game : getDefaultGame(gen);
+  const activeGame = resolveGame(gen, search.game);
 
   const t = await getTranslations();
   const moveCount = movesForGen(gen).length;
@@ -32,7 +29,7 @@ export default async function MovesPage(
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">
       <Link
-        href={`/gen/${gen}?game=${activeGame.id}`}
+        href={`/gen/${gen}${gameQuery(activeGame)}`}
         className="inline-flex rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-accent hover:text-accent-deep"
       >
         ← {t("detail.backToDex")}

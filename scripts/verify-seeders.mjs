@@ -147,34 +147,7 @@ const EXPECTED_ORPHANS = [
   // by scripts/seed-gen-data.mjs while building src/data/gen/gen5.json.
   // Baked into that committed file at seed time; nothing at runtime
   // re-reads this table either.
-  "history/ability-overrides.json",
-  // M11-a: the four Gen VI dex files are seeded and verified (M11-a) but
-  // src/lib/dex.ts does not import them yet -- the multi-dex tab strip
-  // that wires them up is Task d. Staged for M11-d; remove when dex.ts
-  // imports them.
-  "dex/kalos-central.json",
-  "dex/kalos-coastal.json",
-  "dex/kalos-mountain.json",
-  "dex/updated-hoenn.json",
-  // M11 Task b: gen6.json (stats/abilities) and moves/gen6.json are
-  // seeded and verified now, staged the same way M10 Task b staged
-  // gen5.json before its flip -- TARGET_GENS stays [1,2,3,4,5], so
-  // nothing in src/lib reads either file yet. Staged for M11-d; remove
-  // when gen-data.ts / moves.ts import them.
-  "gen/gen6.json",
-  "moves/gen6.json",
-  // M11 Task c: TMs/HMs (x-y, omega-ruby-alpha-sapphire), sprites (x-y,
-  // omegaruby-alphasapphire), and the gen6 type chart are seeded and
-  // verified now, same staging pattern as the dex/gen/moves files above
-  // -- src/lib/tms.ts, src/lib/sprites.ts, and src/lib/type-chart.ts
-  // don't import any of these yet (that wiring, plus registering the
-  // two games in games.ts, is Task M11-d). Staged for M11-d; remove
-  // each when its consuming src/lib file imports it.
-  "tms/x-y.json",
-  "tms/omega-ruby-alpha-sapphire.json",
-  "sprites/x-y.json",
-  "sprites/omegaruby-alphasapphire.json",
-  "type-chart/gen6.json"
+  "history/ability-overrides.json"
 ];
 
 for (const dataPath of allDataJsonFiles) {

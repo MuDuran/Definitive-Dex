@@ -1,21 +1,27 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-02. Branch `main`, working tree clean, everything
-pushed. Head is `675f9a4` (the M10 flip). `npm run verify:all` green
-(**11 gates, 4630 checks**, up from 2993 at the end of M9d). `npm run lint`,
-`npx tsc --noEmit`, `npm run build` and `npm run verify:seeders` all green
-too. **Deployed and live:** <https://definitive-dex.vercel.app> — M9d and M10
-pushed and verified in production on 2026-09-01 (Pikachu under Black shows
-the Hidden Lightning Rod badge; White 2's grid starts at #000; Curse is
-Ghost in the Gen V move catalog). **Phase 2 (Gens IV–IX,
+Status as of 2026-09-08. Branch `main`, working tree not yet committed
+(this session's diff is pending review). Head at session start was
+`075d9ed` (M11-c). `npm run verify:all` green (**12 gates, 6949 checks**
+run online, up from 4630 at the end of M10; **1800 checks with 32
+skipped across seven network-dependent gates (history 2, dex 12,
+sprites 2, stats 8, abilities 4, moves 1, evolution 3) with
+`--offline`**). `npm run lint`, `npx tsc --noEmit`, `npm run build` and
+`npm run verify:seeders` all green too. **Deployed and live:**
+<https://definitive-dex.vercel.app> — M9d and M10 verified in production
+on 2026-09-01 (Pikachu under Black shows the Hidden Lightning Rod badge;
+White 2's grid starts at #000; Curse is Ghost in the Gen V move catalog);
+**M11 (Generation VI — X/Y and Omega Ruby/Alpha Sapphire) has not yet
+been deployed.** **Generations I–VI are complete.** **Phase 2 (Gens IV–IX,
 all games) is in progress** — M8 (foundation), M9a–M9c (Gen IV foundation),
-**M9d (Gen IV completeness)** and **M10 (Gen V — Black/White/Black 2/White 2)
-shipped**. **Generations IV and V are complete.**
+**M9d (Gen IV completeness)**, **M10 (Gen V — Black/White/Black 2/White 2)**
+and **M11 (Gen VI — X/Y, Omega Ruby/Alpha Sapphire) shipped**.
+**Generations IV, V and VI are complete.**
 
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
-select**, not the modern values. You pick a game (`?game=red` … `?game=leafgreen`)
+select**, not the modern values. You pick a game (`?game=red` … `?game=alpha-sapphire`)
 and the whole app resolves to that game's generation: types, base stats,
 abilities, move power/accuracy/PP, evolution availability, sprites and the
 Pokédex membership itself.
@@ -25,7 +31,7 @@ showed as Fairy in Red — it was Normal until Gen VI.
 
 **Stack:** Next.js 16 (App Router, typed routes, `src/proxy.ts` instead of
 middleware), React 19, Tailwind 4 (CSS-first `@theme`), next-intl v4 (en +
-pt-BR), TanStack Query v5. Scope: Generations I–V, 19 games.
+pt-BR), TanStack Query v5. Scope: Generations I–VI, 23 games.
 
 ## Non-negotiable working rules
 
@@ -205,6 +211,27 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   regex-parsed, since none of these files can import the single source of
   truth (`gen-config.mjs`) without breaking their own no-imports/no-"@/"
   constraints.
+- **pokemondb's per-generation pages are sectioned, not separate URLs.**
+  `pokemondb.net/pokedex/all` and its per-game move/ability pages render one
+  long page with `<h2>`/`<h3>` anchors per generation/version rather than a
+  distinct page per generation — a scrape that doesn't scope to the right
+  section silently pulls the wrong generation's numbers. Scope by anchor id
+  or heading text, not just by URL.
+- **A `List_of_TMs`-style Bulbapedia intro blurb can directly contradict its
+  own table.** Generation VI's `List_of_TMs` page states "This list of TMs
+  is consistent across all Generation 6 games" in prose, but the TM94 row in
+  that same table carries per-game superscript footnotes (`{{sup/6|XY}}` /
+  `{{sup/6|ORAS}}`) showing it's actually Rock Smash in X/Y and Secret Power
+  in Omega Ruby/Alpha Sapphire. Same shape as FireRed/LeafGreen's phantom
+  HM08 in Gen III — the footnote/superscript on the actual data row is the
+  ground truth, not the paragraph above the table.
+- **Bulbapedia's type-effectiveness page is NOT titled "List of type
+  charts"** — that page does not exist (a stale title this doc and the
+  type-chart scripts both cited for a while). The real titles are **`Type`**
+  (§"Type chart" section, for the general/current chart) and
+  **`Type/Type chart`** (the dedicated per-generation subpage). Fixed in
+  `scripts/seed-type-chart.mjs`, `scripts/verify-type-chart.mjs`,
+  `src/lib/type-chart.ts` and `docs/DATA-SOURCES.md` as part of M11-d.
 
 ## Remaining work
 
@@ -254,15 +281,19 @@ M16.
   156 / updated-unova 301; TMs 95+6 HMs (identical BW/B2W2); sprites key
   black-white (B2W2 maps to it); Curse→Ghost falls out of `past_values`
   automatically. See the session record below.
-- **M11 — Gen VI** (X/Y, ORAS): **multi-dex tab strip lands** (X/Y =
-  kalos-central 153 / kalos-coastal 153 / kalos-mountain 151;
-  ORAS = updated-hoenn 211); **new 18-type chart** (Fairy; Steel loses
-  Dark/Ghost resists — constant gen 6→9); Fairy retypings added to
-  `history/type-changes.json` (verify-history already has CHANGE_VG 6);
-  TMs 100/5.
-- **M12 — Gen VII** (Sun/Moon, USUM, **Let's Go P/E**): capabilities go
-  live — LGPE has no abilities/held items, TMs 01–60; alola dexes
-  original-alola 302 / updated-alola 403, letsgo-kanto 153; TMs 100/0
+- **M11 — Gen VI** (X/Y, ORAS) — **shipped 2026-09-08**: **multi-dex tab
+  strip lands** (X/Y = kalos-central 153 / kalos-coastal 153 /
+  kalos-mountain 151; ORAS = updated-hoenn 211, single-dex so no strip);
+  **new 18-type chart** (Fairy; Steel loses Dark/Ghost resists); TMs
+  100/5 (X/Y) and 100/7 (ORAS), TM94 splits (Rock Smash vs Secret Power);
+  four new evolution kinds (affection, upsideDown, rain, partyType);
+  `resolveGame`/`resolveDex`/`gameQuery` centralize the per-page game/dex
+  resolution that was previously duplicated across the gen/moves/
+  type-chart pages. See the session record below.
+- **M12 — Gen VII** (Sun/Moon, USUM, **Let's Go P/E**) — **next action**:
+  capabilities go live — LGPE has no abilities/held items, TMs 01–60;
+  alola dexes original-alola 302 / updated-alola 403, letsgo-kanto 153 (one
+  Alola tab per game, same `DexTabs` mechanism M11 built); TMs 100/0
   (verify must allow hm:0); sprites key ultra-sun-ultra-moon (S/M maps to
   it, LGPE → default).
 - **M13 — Gen VIII part 1** (Sword/Shield + DLC): TRs debut (100 TM +
@@ -566,11 +597,90 @@ Lessons from M9d–M10 worth keeping:
 - Implementers must not create files outside the repo (one left a
   `.claude/launch.json` in the orchestrator's working directory to run the
   dev server).
+
+### Session record — 2026-09-08 (M11, Generation VI — the flip + multi-dex UI)
+
+**Five commits** (`16cd8e4` M11-0 hardening, `5ad95a6` M11-a dexes,
+`18c40a1` M11-b stats/abilities/moves, `075d9ed` M11-c TMs/sprites/type-chart,
+plus this session's M11-d flip). **`npm run verify:all` green, 12 gates,
+6949 checks online** (up from 4630 at the end of M10; 1800 checks with 32
+skipped with `--offline`, across seven network-dependent gates: history 2,
+dex 12, sprites 2, stats 8, abilities 4, moves 1, evolution 3). `npm run
+lint`, `npx tsc --noEmit` and `npm run build` all
+green; `verify:seeders` confirms the seeders re-run without touching
+`src/data` (the M11-a/b/c staged files were data-complete already).
+
+What landed in the flip (M11-d):
+- `GENERATIONS = [1,2,3,4,5,6]`; four new games (`x`, `y`, `omega-ruby`,
+  `alpha-sapphire`); `TARGET_GENS` in `scripts/lib/gen-config.mjs` widened to
+  match, and the M11-staging-only local knobs (`STAT_ABILITY_GENS` in
+  `seed-gen-data.mjs`, `TYPE_CHART_SEED_GENS`/`TYPE_CHART_GENS` in
+  `seed-type-chart.mjs`/`verify-type-chart.mjs`) were deleted in favor of
+  reading `TARGET_GENS` directly, same pattern as every prior flip.
+  `PENDING_VERSION_GROUPS` (verify-tms) and the four-dex/two-file
+  `EXPECTED_ORPHANS` entries (verify-seeders) went back to empty/baseline.
+- **The multi-dex tab strip** (`src/components/DexTabs.tsx`): renders one
+  pill per `game.pokedexes[]` entry, `null` for every single-dex game (Gens
+  I–V, and Gen VI's own ORAS). Two new shared helpers replace what was
+  duplicated per-page: `resolveDex(game, raw)` (`src/lib/dex.ts`) and
+  `resolveGame(gen, raw)` / `gameQuery(game, dex?)` (`src/lib/games.ts`).
+  `gameQuery` only ever emits `&dex=` when the game has more than one
+  pokedex AND the target isn't that game's own default — this is what keeps
+  every Gen I–V URL byte-identical to before this milestone, qualified as
+  byte-identical for every `?game=`-bearing URL (`PokemonCard` now always
+  emits `?game=`, so a bare `/gen/N` differs) (verified: no `dex=` param
+  appears anywhere under `?game=red`).
+- **Four new evolution kinds** (`affection`, `upsideDown`, `rain`,
+  `partyType`) in `src/lib/evolution.ts`. The `affection` branch is checked
+  **before** `knownMove`/`knownMoveType` in `methodFromDetail` — Sylveon's
+  evolution detail carries both `min_affection` and `known_move_type: fairy`
+  simultaneously, and checking type-of-move first would have silently
+  dropped the affection requirement.
+- **Six new `LOCATION_REGION` entries**, all confirmed live by running the
+  unknown-kind sweep rather than guessed up front: `kalos-route-13` /
+  `new-mauville` (Magnezone/Probopass), `kalos-route-20` / `petalburg-woods`
+  (Leafeon), `frost-cavern` / `shoal-cave` (Glaceon) — X/Y sites map to
+  region `"kalos"`, ORAS sites to `"hoenn"`.
+- A compile-time-adjacent totality guard for `dex.names` i18n: extended
+  `scripts/verify-capabilities.mjs` (already brace/regex-parses `games.ts`)
+  with a check that parses `PokedexId` out of `dex.ts` and asserts both
+  `messages/en.json` and `messages/pt.json`'s `dex.names` have exactly that
+  key set, in both directions. Chose to extend the existing gate rather than
+  add a 12th one, per the "simpler: extend verify-capabilities.mjs" option.
+- Added a dedicated `verify-dex-routing.mjs` gate (the 12th) that exercises
+  `resolveDex`/`resolveGame`/`gameQuery` directly, importing the real
+  `src/lib/games.ts` and `src/lib/dex.ts` under plain Node via
+  `--experimental-strip-types` plus a small module-hook pair
+  (`scripts/lib/alias-hook.mjs` registers `scripts/lib/alias-resolver.mjs`
+  via `node:module`'s `register()`), which resolves the `@/` tsconfig
+  alias to `src/` and loads `.json` imports directly — no bundler needed.
+  `verify-all.mjs` gained a `GATE_NODE_ARGS` map so this one gate can run
+  with extra Node flags while every other gate keeps running as plain
+  `node scripts/verify-<gate>.mjs`, with `--offline` forwarding unchanged.
+
+What reviewers should re-check if this ships without a fresh review pass:
+- The exact `LOCATION_REGION` slugs above were taken from a live sweep
+  output, not written speculatively — but the six English/Portuguese
+  `locations.*` labels added alongside them (Route 13/20, New Mauville,
+  Petalburg Woods, Frost Cavern, Shoal Cave) were translated by hand and
+  not cross-checked against Bulbapedia's official localized place names.
+- `pokemon/[id]/page.tsx`'s `dexNumberForGame` still always resolves to the
+  FIRST pokedex in `game.pokedexes` order that contains the species,
+  regardless of the page's own resolved `?dex=` tab — documented inline,
+  matches pre-M11 single-dex behavior, but worth a second look given how
+  central multi-dex resolution is to this milestone.
+- Gen VI has reachable national-fallback cases in both directions —
+  Chespin (#650) under Omega Ruby (not in updated-hoenn) and Clefairy
+  (#35) under X (not in any Kalos dex) both render the National number
+  plus the notInGameDex banner; verified live. A 650–721 sweep misses
+  them because the excluded species are earlier-generation returns, not
+  Gen VI natives.
+
 ## Commands
 
 ```bash
 npm run dev            # develop
-npm run verify:all     # 10 QA gates — run before every commit
+npm run verify:all     # 12 QA gates — run before every commit
 npm run verify:offline # same gates, network-dependent checks skipped (see summary)
 npm run build          # must stay green
 ```

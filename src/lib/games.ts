@@ -7,10 +7,14 @@
 
 import type { PokedexId } from "./dex";
 
-export const GENERATIONS = [1, 2, 3, 4, 5] as const;
+export const GENERATIONS = [1, 2, 3, 4, 5, 6] as const;
 export type Generation = (typeof GENERATIONS)[number];
 
 export type GameId =
+  | "x"
+  | "y"
+  | "omega-ruby"
+  | "alpha-sapphire"
   | "red"
   | "blue"
   | "yellow"
@@ -31,9 +35,9 @@ export type GameId =
   | "black-2"
   | "white-2";
 
-export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova";
+export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos";
 
-// The 12 PokeAPI version-group names used by today's 19 games. Keyed
+// The 14 PokeAPI version-group names used by today's 23 games. Keyed
 // off of, not derived from, the GAMES array below (that array is
 // literal data, not a type-level source) -- so registering a new game
 // whose version group isn't in this union is a compile error in
@@ -52,7 +56,9 @@ export type VersionGroupName =
   | "platinum"
   | "heartgold-soulsilver"
   | "black-white"
-  | "black-2-white-2";
+  | "black-2-white-2"
+  | "x-y"
+  | "omega-ruby-alpha-sapphire";
 
 export interface Game {
   /**
@@ -296,6 +302,46 @@ export const GAMES: Game[] = [
     versionGroupId: 14,
     versionGroupName: "black-2-white-2",
     flavorVersions: ["white-2"]
+  },
+  {
+    id: "x",
+    gen: 6,
+    region: "kalos",
+    pokedexes: ["kalos-central", "kalos-coastal", "kalos-mountain"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 15,
+    versionGroupName: "x-y",
+    flavorVersions: ["x"]
+  },
+  {
+    id: "y",
+    gen: 6,
+    region: "kalos",
+    pokedexes: ["kalos-central", "kalos-coastal", "kalos-mountain"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 15,
+    versionGroupName: "x-y",
+    flavorVersions: ["y"]
+  },
+  {
+    id: "omega-ruby",
+    gen: 6,
+    region: "hoenn",
+    pokedexes: ["updated-hoenn"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 16,
+    versionGroupName: "omega-ruby-alpha-sapphire",
+    flavorVersions: ["omega-ruby"]
+  },
+  {
+    id: "alpha-sapphire",
+    gen: 6,
+    region: "hoenn",
+    pokedexes: ["updated-hoenn"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 16,
+    versionGroupName: "omega-ruby-alpha-sapphire",
+    flavorVersions: ["alpha-sapphire"]
   }
 ];
 
@@ -317,4 +363,25 @@ export function getDefaultGame(gen: Generation): Game {
 // sole mechanism once per-game differences actually exist.
 export function gameHasAbilities(game: Game): boolean {
   return game.capabilities.hasAbilities && game.gen >= 3;
+}
+
+// Resolves the active game for a generation from a raw `?game=` search
+// param, defaulting to that generation's default game when the param is
+// missing/unknown or belongs to a different generation. Centralizes the
+// 4-line block duplicated across gen/moves/type-chart pages.
+export function resolveGame(gen: Generation, raw: string | string[] | null | undefined): Game {
+  const rawGame = Array.isArray(raw) ? raw[0] : raw;
+  const game = getGame(rawGame) ?? getDefaultGame(gen);
+  return game.gen === gen ? game : getDefaultGame(gen);
+}
+
+// Builds the `?game=` query string for a link, optionally appending
+// `&dex=` when the target dex isn't the game's own default (single-dex
+// games never get a `dex` param, so Gen I-V URLs stay byte-identical).
+export function gameQuery(game: Game, dex?: PokedexId): string {
+  let query = `?game=${game.id}`;
+  if (dex && game.pokedexes.length > 1 && dex !== game.pokedexes[0]) {
+    query += `&dex=${dex}`;
+  }
+  return query;
 }

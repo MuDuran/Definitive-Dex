@@ -13,6 +13,8 @@ import diamondPearl from "@/data/sprites/diamond-pearl.json";
 import platinum from "@/data/sprites/platinum.json";
 import heartgoldSoulsilver from "@/data/sprites/heartgold-soulsilver.json";
 import blackWhite from "@/data/sprites/black-white.json";
+import xy from "@/data/sprites/x-y.json";
+import omegarubyAlphasapphire from "@/data/sprites/omegaruby-alphasapphire.json";
 
 // Per-game sprite resolution for Generations I-III.
 //
@@ -63,7 +65,9 @@ export type SpriteKey =
   | "diamond-pearl"
   | "platinum"
   | "heartgold-soulsilver"
-  | "black-white";
+  | "black-white"
+  | "x-y"
+  | "omegaruby-alphasapphire";
 
 const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "red-blue": redBlue as Record<string, string>,
@@ -77,7 +81,9 @@ const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "diamond-pearl": diamondPearl as Record<string, string>,
   platinum: platinum as Record<string, string>,
   "heartgold-soulsilver": heartgoldSoulsilver as Record<string, string>,
-  "black-white": blackWhite as Record<string, string>
+  "black-white": blackWhite as Record<string, string>,
+  "x-y": xy as Record<string, string>,
+  "omegaruby-alphasapphire": omegarubyAlphasapphire as Record<string, string>
 };
 
 const DEFAULT_SPRITES: Record<string, string> = defaultSprites as Record<string, string>;
@@ -103,7 +109,11 @@ const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
   black: "black-white",
   white: "black-white",
   "black-2": "black-white",
-  "white-2": "black-white"
+  "white-2": "black-white",
+  x: "x-y",
+  y: "x-y",
+  "omega-ruby": "omegaruby-alphasapphire",
+  "alpha-sapphire": "omegaruby-alphasapphire"
 };
 
 // Same-generation sprite keys, each list ordered starting from the key
@@ -118,7 +128,8 @@ const GENERATION_KEYS: SpriteKey[][] = [
   ["gold", "silver", "crystal"],
   ["ruby-sapphire", "emerald", "firered-leafgreen"],
   ["diamond-pearl", "platinum", "heartgold-soulsilver"],
-  ["black-white"]
+  ["black-white"],
+  ["x-y", "omegaruby-alphasapphire"]
 ];
 
 const SIBLING_KEYS: Record<SpriteKey, SpriteKey[]> = Object.fromEntries(

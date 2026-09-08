@@ -5,8 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { TypeBadge } from "./TypeBadge";
 import { spriteForGame } from "@/lib/sprites";
-import type { DexEntry } from "@/lib/dex";
-import type { Game } from "@/lib/games";
+import { resolveDex, type DexEntry } from "@/lib/dex";
+import { gameQuery, type Game } from "@/lib/games";
 
 // One dex entry: retro (game-accurate) sprite, this pokédex's entry
 // number, name, types. `types` is resolved by the caller for the
@@ -24,8 +24,8 @@ export function PokemonCard({
 }) {
   const sprite = spriteForGame(entry.id, game);
   const searchParams = useSearchParams();
-  const gameParam = searchParams.get("game");
-  const href = `/pokemon/${entry.id}${gameParam ? `?game=${gameParam}` : ""}`;
+  const activeDex = resolveDex(game, searchParams.get("dex"));
+  const href = `/pokemon/${entry.id}${gameQuery(game, activeDex)}`;
 
   return (
     <Link

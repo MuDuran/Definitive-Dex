@@ -9,7 +9,7 @@
 
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -28,8 +28,21 @@ const GATES = [
   "tms",
   "type-chart",
   "capabilities",
+  "dex-routing",
   "seeders"
 ];
+
+// Most gates run as plain `node scripts/verify-<gate>.mjs`. A gate that
+// needs extra Node flags (e.g. dex-routing imports the real .ts source
+// via --experimental-strip-types and the "@/" alias hook) lists its extra
+// leading args here; they're inserted before the script path.
+const GATE_NODE_ARGS = {
+  "dex-routing": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ]
+};
 
 const results = [];
 let failedGate = null;
@@ -37,7 +50,8 @@ let failedCode = 0;
 
 for (const gate of GATES) {
   const scriptPath = join(__dirname, `verify-${gate}.mjs`);
-  const args = OFFLINE ? [scriptPath, "--offline"] : [scriptPath];
+  const nodeArgs = GATE_NODE_ARGS[gate] ?? [];
+  const args = OFFLINE ? [...nodeArgs, scriptPath, "--offline"] : [...nodeArgs, scriptPath];
 
   const start = Date.now();
   const result = spawnSync(process.execPath, args, { stdio: "inherit" });

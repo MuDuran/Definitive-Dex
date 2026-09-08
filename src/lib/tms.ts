@@ -10,6 +10,8 @@ import platinum from "@/data/tms/platinum.json";
 import heartgoldSoulsilver from "@/data/tms/heartgold-soulsilver.json";
 import blackWhite from "@/data/tms/black-white.json";
 import black2White2 from "@/data/tms/black-2-white-2.json";
+import xy from "@/data/tms/x-y.json";
+import omegaRubyAlphaSapphire from "@/data/tms/omega-ruby-alpha-sapphire.json";
 import { GAMES } from "@/lib/games";
 import type { GameId, VersionGroupName } from "@/lib/games";
 
@@ -49,7 +51,9 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   platinum: platinum as TmEntry[],
   "heartgold-soulsilver": heartgoldSoulsilver as TmEntry[],
   "black-white": blackWhite as TmEntry[],
-  "black-2-white-2": black2White2 as TmEntry[]
+  "black-2-white-2": black2White2 as TmEntry[],
+  "x-y": xy as TmEntry[],
+  "omega-ruby-alpha-sapphire": omegaRubyAlphaSapphire as TmEntry[]
 };
 
 // This Record<GameId, true> literal is checked for totality by the
@@ -75,7 +79,11 @@ const ALL_GAME_IDS_TOTALITY_CHECK: Record<GameId, true> = {
   black: true,
   white: true,
   "black-2": true,
-  "white-2": true
+  "white-2": true,
+  x: true,
+  y: true,
+  "omega-ruby": true,
+  "alpha-sapphire": true
 };
 const ALL_GAME_IDS = Object.keys(ALL_GAME_IDS_TOTALITY_CHECK) as GameId[];
 

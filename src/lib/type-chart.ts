@@ -3,6 +3,7 @@ import gen2Chart from "@/data/type-chart/gen2.json";
 import gen3Chart from "@/data/type-chart/gen3.json";
 import gen4Chart from "@/data/type-chart/gen4.json";
 import gen5Chart from "@/data/type-chart/gen5.json";
+import gen6Chart from "@/data/type-chart/gen6.json";
 import type { Generation } from "@/lib/games";
 
 // Per-generation type-effectiveness chart for Generations I-III.
@@ -22,7 +23,7 @@ import type { Generation } from "@/lib/games";
 // Gen 2), and Ice->Fire was 1x (1/2x from Gen 2). Gens 2-3 share an
 // identical 17-type chart (dark + steel added; Fairy does not exist
 // until Gen 6). Multipliers are always one of 0, 0.5, 1, or 2. See
-// Bulbapedia "Type chart" / "List of type charts" (Generation I chart;
+// Bulbapedia "Type" §Type chart / "Type/Type chart" (Generation I chart;
 // Generations II-V chart), bulbapedia.bulbagarden.net.
 //
 // Each JSON file is a sparse attacker -> defender -> multiplier map:
@@ -45,7 +46,8 @@ const CHART_BY_GEN: Record<TypeChartGen, SparseChart> = {
   2: gen2Chart as SparseChart,
   3: gen3Chart as SparseChart,
   4: gen4Chart as SparseChart,
-  5: gen5Chart as SparseChart
+  5: gen5Chart as SparseChart,
+  6: gen6Chart as SparseChart
 };
 
 const ROSTER_BY_GEN: Record<TypeChartGen, string[]> = {
@@ -53,7 +55,8 @@ const ROSTER_BY_GEN: Record<TypeChartGen, string[]> = {
   2: Object.keys(CHART_BY_GEN[2]).sort(),
   3: Object.keys(CHART_BY_GEN[3]).sort(),
   4: Object.keys(CHART_BY_GEN[4]).sort(),
-  5: Object.keys(CHART_BY_GEN[5]).sort()
+  5: Object.keys(CHART_BY_GEN[5]).sort(),
+  6: Object.keys(CHART_BY_GEN[6]).sort()
 };
 
 // Returns the sorted type roster for a generation (15 types for Gen 1,

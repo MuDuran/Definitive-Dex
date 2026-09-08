@@ -1,0 +1,150 @@
+// QA gate for the `?game=` / `?dex=` routing helpers in src/lib/games.ts
+// (resolveGame, gameQuery) and src/lib/dex.ts (resolveDex).
+//
+// Run as: node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-dex-routing.mjs
+//
+// Fully offline / structural: imports the real TS source (via the
+// alias-hook.mjs module hook, which resolves the "@/" tsconfig alias and
+// lets Node's --experimental-strip-types load .ts/.json directly) rather
+// than re-implementing the routing logic, so this gate actually exercises
+// the shipped functions.
+//
+// Checks:
+//   1. For every game and a battery of raw ?dex= values (undefined, null,
+//      "", "bogus", cross-region ids, arrays, and every one of the game's
+//      own pokedexes in both string and single-element-array form):
+//      resolveDex(game, raw) always returns a member of game.pokedexes,
+//      and equals the requested value (or its first array element) iff
+//      that value is one of game.pokedexes, otherwise falls back to
+//      game.pokedexes[0].
+//   2. gameQuery(game) === "?game=<id>" for every game.
+//   3. gameQuery(game, pokedexes[0]) never appends "&dex=" (the game's
+//      own default dex never appears in the query).
+//   4. For single-dex games, gameQuery(game, anything) never appends
+//      "&dex=" (only multi-dex games can carry a dex param).
+//   5. For x specifically: gameQuery(x, "kalos-coastal") ===
+//      "?game=x&dex=kalos-coastal".
+//   6. resolveGame(6, "bogus").id === "x"; resolveGame(6, ["y","x"]).id
+//      === "y"; resolveGame(1, "x").id === "red" (cross-gen game id falls
+//      back to that generation's default).
+//   7. For every generation in GENERATIONS: resolveGame(gen, undefined)
+//      === getDefaultGame(gen) (same Game object).
+//
+// A mutation test (flip resolveDex's `includes` check to always-true) is
+// expected to fail check set 1 -- see docs/HANDOFF.md's M11-d notes.
+
+import { GAMES, GENERATIONS, resolveGame, gameQuery, getDefaultGame } from "@/lib/games.ts";
+import { resolveDex } from "@/lib/dex.ts";
+
+let failures = 0;
+const report = [];
+
+function check(label, ok, detail = "") {
+  report.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+  if (!ok) failures++;
+  return ok;
+}
+
+// ---------------------------------------------------------------------
+// 1. resolveDex battery, per game.
+// ---------------------------------------------------------------------
+
+for (const game of GAMES) {
+  const rawValues = [
+    undefined,
+    null,
+    "",
+    "bogus",
+    "kanto",
+    "x",
+    ["kalos-coastal"],
+    ["kalos-coastal", "kalos-mountain"],
+    ...game.pokedexes,
+    ...game.pokedexes.map((p) => [p])
+  ];
+
+  for (const raw of rawValues) {
+    const result = resolveDex(game, raw);
+    const rawLabel = JSON.stringify(raw);
+
+    check(
+      `${game.id}: resolveDex(${rawLabel}) result is one of game.pokedexes`,
+      game.pokedexes.includes(result),
+      `got ${result}`
+    );
+
+    const effectiveRaw = Array.isArray(raw) ? raw[0] : raw;
+    const shouldEcho = effectiveRaw != null && game.pokedexes.includes(effectiveRaw);
+    if (shouldEcho) {
+      check(
+        `${game.id}: resolveDex(${rawLabel}) === ${effectiveRaw} (valid own pokedex)`,
+        result === effectiveRaw,
+        `got ${result}`
+      );
+    } else {
+      check(
+        `${game.id}: resolveDex(${rawLabel}) === ${game.pokedexes[0]} (fallback to default)`,
+        result === game.pokedexes[0],
+        `got ${result}`
+      );
+    }
+  }
+}
+
+// ---------------------------------------------------------------------
+// 2-5. gameQuery.
+// ---------------------------------------------------------------------
+
+for (const game of GAMES) {
+  check(`${game.id}: gameQuery(game) === "?game=${game.id}"`, gameQuery(game) === `?game=${game.id}`, gameQuery(game));
+
+  const ownDefault = gameQuery(game, game.pokedexes[0]);
+  check(
+    `${game.id}: gameQuery(game, pokedexes[0]) never contains &dex=`,
+    !ownDefault.includes("dex"),
+    ownDefault
+  );
+
+  if (game.pokedexes.length === 1) {
+    for (const raw of ["bogus", game.pokedexes[0], "kanto"]) {
+      const q = gameQuery(game, raw);
+      check(`${game.id} (single-dex): gameQuery(game, "${raw}") never contains dex`, !q.includes("dex"), q);
+    }
+  }
+}
+
+const xGame = GAMES.find((g) => g.id === "x");
+if (check('GAMES has an "x" entry', !!xGame)) {
+  const q = gameQuery(xGame, "kalos-coastal");
+  check('gameQuery(x, "kalos-coastal") === "?game=x&dex=kalos-coastal"', q === "?game=x&dex=kalos-coastal", q);
+}
+
+// ---------------------------------------------------------------------
+// 6-7. resolveGame.
+// ---------------------------------------------------------------------
+
+check('resolveGame(6, "bogus").id === "x"', resolveGame(6, "bogus").id === "x", resolveGame(6, "bogus").id);
+check(
+  'resolveGame(6, ["y","x"]).id === "y"',
+  resolveGame(6, ["y", "x"]).id === "y",
+  resolveGame(6, ["y", "x"]).id
+);
+check('resolveGame(1, "x").id === "red"', resolveGame(1, "x").id === "red", resolveGame(1, "x").id);
+
+for (const gen of GENERATIONS) {
+  const resolved = resolveGame(gen, undefined);
+  const defaultGame = getDefaultGame(gen);
+  check(`resolveGame(${gen}, undefined) === getDefaultGame(${gen})`, resolved === defaultGame, resolved?.id);
+}
+
+// ---------------------------------------------------------------------
+// Summary
+// ---------------------------------------------------------------------
+
+console.log(report.join("\n"));
+
+const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
+console.log(`\n${checksRun} checks run, 0 skipped (offline)`);
+
+console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
+process.exit(failures === 0 ? 0 : 1);

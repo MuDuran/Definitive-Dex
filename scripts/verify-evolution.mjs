@@ -51,7 +51,9 @@ const SWEEP_VGS = {
   "ruby-sapphire": { gen: 3, region: "hoenn" },
   "diamond-pearl": { gen: 4, region: "sinnoh" },
   "heartgold-soulsilver": { gen: 4, region: "johto" },
-  "black-white": { gen: 5, region: "unova" }
+  "black-white": { gen: 5, region: "unova" },
+  "x-y": { gen: 6, region: "kalos" },
+  "omega-ruby-alpha-sapphire": { gen: 6, region: "hoenn" }
 };
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---

@@ -19,21 +19,24 @@
       "2": "2ª Geração",
       "3": "3ª Geração",
       "4": "4ª Geração",
-      "5": "5ª Geração"
+      "5": "5ª Geração",
+      "6": "6ª Geração"
     },
     "region": {
       "kanto": "Kanto",
       "johto": "Johto",
       "hoenn": "Hoenn",
       "sinnoh": "Sinnoh",
-      "unova": "Unova"
+      "unova": "Unova",
+      "kalos": "Kalos"
     },
     "desc": {
       "1": "Red, Blue e Yellow — a jornada começa em Kanto.",
       "2": "Gold, Silver e Crystal — uma nova região aguarda em Johto.",
       "3": "Ruby, Sapphire e Emerald em Hoenn, além de FireRed e LeafGreen.",
       "4": "Diamond, Pearl e Platinum em Sinnoh, além de HeartGold e SoulSilver.",
-      "5": "Black, White, Black 2 e White 2 — aventure-se em Unova."
+      "5": "Black, White, Black 2 e White 2 — aventure-se em Unova.",
+      "6": "X e Y, Omega Ruby e Alpha Sapphire — explore Kalos."
     },
     "explore": "Explorar"
   },
@@ -56,7 +59,11 @@
     "black": "Pokémon Black",
     "white": "Pokémon White",
     "black-2": "Pokémon Black 2",
-    "white-2": "Pokémon White 2"
+    "white-2": "Pokémon White 2",
+    "x": "Pokémon X",
+    "y": "Pokémon Y",
+    "omega-ruby": "Pokémon Omega Ruby",
+    "alpha-sapphire": "Pokémon Alpha Sapphire"
   },
   "nav": {
     "label": "Seções",
@@ -75,7 +82,24 @@
     "noResults": "Nenhum Pokémon encontrado.",
     "clearFilters": "Limpar filtros",
     "prev": "Anterior",
-    "next": "Próxima"
+    "next": "Próxima",
+    "dexTabsLabel": "Pokédex Regional",
+    "headingNamed": "Pokédex de {name}",
+    "headingRegion": "Pokédex de {region}",
+    "names": {
+      "kanto": "Kanto",
+      "original-johto": "Johto",
+      "hoenn": "Hoenn",
+      "original-sinnoh": "Sinnoh",
+      "extended-sinnoh": "Sinnoh (Platinum)",
+      "updated-johto": "Johto (HGSS)",
+      "original-unova": "Unova",
+      "updated-unova": "Unova (B2W2)",
+      "kalos-central": "Kalos Central",
+      "kalos-coastal": "Kalos Costeira",
+      "kalos-mountain": "Kalos Montanhosa",
+      "updated-hoenn": "Hoenn (ORAS)"
+    }
   },
   "types": {
     "normal": "Normal",
@@ -128,7 +152,8 @@
     "category": "Categoria",
     "type": "Tipo",
     "move": "Movimento",
-    "level": "Nível"
+    "level": "Nível",
+    "dexNumberIn": "{number} · Pokédex de {dex}"
   },
   "tms": {
     "title": "TM e HM",
@@ -178,6 +203,10 @@
     "statsAtkEqDef": "Nível {level}, Ataque = Defesa",
     "partySpecies": "Subir de nível com {species} na equipe",
     "shed": "Evolui junto com Ninjask (espaço vazio na equipe + Poké Bola)",
+    "affection": "Subir de nível com {hearts}+ de afeto, sabendo um golpe do tipo {type}",
+    "upsideDown": "Nível {level} com o dispositivo de cabeça para baixo",
+    "rain": "Nível {level} durante a chuva",
+    "partyType": "Nível {level} com um Pokémon do tipo {type} na equipe",
     "unknown": "Condição especial"
   },
   "gender": {
@@ -250,6 +279,12 @@
     "sinnoh-route-217": "Rota 217",
     "chargestone-cave": "Caverna Pedra-Ímã",
     "pinwheel-forest": "Floresta Cata-Vento",
-    "twist-mountain": "Montanha Retorcida"
+    "twist-mountain": "Montanha Retorcida",
+    "kalos-route-13": "Rota 13",
+    "new-mauville": "Nova Mauville",
+    "kalos-route-20": "Rota 20",
+    "petalburg-woods": "Floresta Petalburg",
+    "frost-cavern": "Caverna Gélida",
+    "shoal-cave": "Gruta do Recife"
   }
 }

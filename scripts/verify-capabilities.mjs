@@ -240,7 +240,11 @@ const HARD_GAMES = [
   { id: "black", versionGroupName: "black-white", gen: 5 },
   { id: "white", versionGroupName: "black-white", gen: 5 },
   { id: "black-2", versionGroupName: "black-2-white-2", gen: 5 },
-  { id: "white-2", versionGroupName: "black-2-white-2", gen: 5 }
+  { id: "white-2", versionGroupName: "black-2-white-2", gen: 5 },
+  { id: "x", versionGroupName: "x-y", gen: 6 },
+  { id: "y", versionGroupName: "x-y", gen: 6 },
+  { id: "omega-ruby", versionGroupName: "omega-ruby-alpha-sapphire", gen: 6 },
+  { id: "alpha-sapphire", versionGroupName: "omega-ruby-alpha-sapphire", gen: 6 }
 ];
 
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));
@@ -429,6 +433,43 @@ if (gameHasAbilitiesDeclMatch) {
     body.trim()
   );
 }
+// ---------------------------------------------------------------------
+// dex.names i18n totality: every PokedexId (src/lib/dex.ts) must have a
+// matching key in messages/en.json's and messages/pt.json's dex.names --
+// checked both directions so a typo'd or stale key fails loudly, same
+// shape as the GAMES-ids check above. Structural (text-parsed), not a
+// TS import, to keep this gate dependency-free like the rest of the file.
+// ---------------------------------------------------------------------
+
+const DEX_TS_PATH = join(__dirname, "..", "src", "lib", "dex.ts");
+const EN_MESSAGES_PATH = join(__dirname, "..", "messages", "en.json");
+const PT_MESSAGES_PATH = join(__dirname, "..", "messages", "pt.json");
+
+const dexSource = readFileSync(DEX_TS_PATH, "utf8");
+const pokedexIdMatch = /export type PokedexId =\r?\n([\s\S]*?);/.exec(dexSource);
+check("PokedexId union found in src/lib/dex.ts", !!pokedexIdMatch);
+
+if (pokedexIdMatch) {
+  const pokedexIds = [...pokedexIdMatch[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]);
+  check("PokedexId union is non-empty", pokedexIds.length > 0);
+
+  for (const [label, path] of [
+    ["messages/en.json", EN_MESSAGES_PATH],
+    ["messages/pt.json", PT_MESSAGES_PATH]
+  ]) {
+    const messages = JSON.parse(readFileSync(path, "utf8"));
+    const dexNames = messages.dex?.names ?? {};
+    const nameKeys = Object.keys(dexNames);
+    const missing = pokedexIds.filter((id) => !(id in dexNames));
+    const extra = nameKeys.filter((k) => !pokedexIds.includes(k));
+    check(
+      `${label}'s dex.names has exactly the ${pokedexIds.length} PokedexId keys`,
+      missing.length === 0 && extra.length === 0,
+      `missing=[${missing.join(",")}] extra=[${extra.join(",")}]`
+    );
+  }
+}
+
 
 // ---------------------------------------------------------------------
 // Summary

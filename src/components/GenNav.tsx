@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import { useGameContext } from "@/lib/use-game-context";
+import { gameQuery } from "@/lib/games";
 
 const linkCls =
   "whitespace-nowrap text-xs font-semibold uppercase tracking-wider transition-colors";
@@ -14,22 +15,24 @@ const linkCls =
 export function GenNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
-  const { gen, activeGame } = useGameContext();
+  const { gen, activeGame, activeDex } = useGameContext();
 
   const isMoves = /^\/gen\/\d+\/moves(?:\/|$)/.test(pathname);
   const isTypeChart = /^\/gen\/\d+\/type-chart(?:\/|$)/.test(pathname);
   const isGenPage = !isMoves && !isTypeChart && /^\/gen\/\d+(?:\/|$)/.test(pathname);
 
-  const base = `/gen/${gen}?game=${activeGame.id}`;
+  const dexQuery = gameQuery(activeGame, activeDex);
+  const plainQuery = gameQuery(activeGame);
+  const base = `/gen/${gen}`;
 
   const links = [
     // TMs is an in-page anchor with no route of its own, so its hash
     // isn't tracked here — it never renders as the active link.
-    { href: `${base}#dex`, label: t("dex"), active: isGenPage },
-    { href: `${base}#tms`, label: t("tms"), active: false },
-    { href: `/gen/${gen}/moves?game=${activeGame.id}`, label: t("moves"), active: isMoves },
+    { href: `${base}${dexQuery}#dex`, label: t("dex"), active: isGenPage },
+    { href: `${base}${dexQuery}#tms`, label: t("tms"), active: false },
+    { href: `/gen/${gen}/moves${plainQuery}`, label: t("moves"), active: isMoves },
     {
-      href: `/gen/${gen}/type-chart?game=${activeGame.id}`,
+      href: `/gen/${gen}/type-chart${plainQuery}`,
       label: t("typeChart"),
       active: isTypeChart
     }

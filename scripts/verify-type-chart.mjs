@@ -36,14 +36,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TARGET_GENS } from "./lib/gen-config.mjs";
 
-// Generations this gate actually checks a gen{N}.json for. TARGET_GENS
-// itself stays [1,2,3,4,5] (must-not-touch until the M11-d flip) -- gen
-// 6's type chart is genuinely independent, own-file data, seeded now by
-// scripts/seed-type-chart.mjs's own local TYPE_CHART_SEED_GENS knob, so
-// this file gets a matching local, WIDER knob rather than widening
-// TARGET_GENS itself. Same STAT_ABILITY_GENS-style pattern
-// seed-gen-data.mjs/verify-stats.mjs use for gen 6's stats/abilities.
-const TYPE_CHART_GENS = [...TARGET_GENS, 6];
+// TARGET_GENS now includes gen 6 (M11 flip).
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -82,7 +75,7 @@ const GEN1_TYPES = [
 const GEN23_TYPES = [...GEN1_TYPES, "dark", "steel"].sort();
 
 // Gen IV added no new types (Fairy debuts in Gen VI) -- same 17-type
-// roster as Gens II-III (Bulbapedia "List of type charts": the
+// roster as Gens II-III (Bulbapedia "Type" §Type chart / "Type/Type chart": the
 // Generation II-V chart is one unchanged 17x17 table). Gen V (M10 Task
 // c) is explicitly part of that same "Generations II-V" span, so it
 // shares the identical 17-type roster too.
@@ -92,9 +85,7 @@ const EXPECTED_ROSTER = {
   3: GEN23_TYPES,
   4: GEN23_TYPES,
   5: GEN23_TYPES,
-  // Gen VI adds Fairy (18 types) -- seeded and checked now via
-  // TYPE_CHART_GENS (M11 Task c), while TARGET_GENS itself stays at 5
-  // until the M11-d flip.
+  // Gen VI adds Fairy (18 types).
   6: [...GEN23_TYPES, "fairy"].sort()
 };
 
@@ -115,7 +106,7 @@ const EXPECTED_ROSTER = {
 // type in gen 6, so assertChartDiffs's newTypesInGen exclusion already
 // skips every cell touching it) -- the full Fairy fact set is instead
 // hard-asserted directly below (source #2), transcribed from
-// Bulbapedia's "Type chart" / "List of type charts" Generation VI-onward
+// Bulbapedia's "Type chart" / "Type" §Type chart / "Type/Type chart" Generation VI-onward
 // table.
 // CORRECTION (M11 Task c): the two cells below were previously recorded
 // backwards -- { atk: "steel", def: "dark" } / { atk: "steel", def:
@@ -183,7 +174,7 @@ function assertChartDiffs(gen, prevChart, chart, diffs) {
 
 const chartByGen = new Map();
 
-for (const gen of TYPE_CHART_GENS) {
+for (const gen of TARGET_GENS) {
   const loaded = tryLoadChart(gen);
   if (loaded && loaded.__error) {
     check(`gen${gen} loads as valid JSON`, false, loaded.__error);
@@ -251,10 +242,8 @@ if (chartByGen.get(4) && chartByGen.get(5)) {
 
 // Gens beyond 5: use the "differs exactly on the cited whitelist" check
 // when EXPECTED_CHART_DIFFS has an entry for that gen, otherwise fall back
-// to the same plain deep-equal used for gens 2-5 above. Dormant today
-// (TARGET_GENS stops at 5) -- this only starts running the day TARGET_GENS
-// widens to include 6.
-for (const gen of TYPE_CHART_GENS.filter((g) => g > 5)) {
+// to the same plain deep-equal used for gens 2-5 above.
+for (const gen of TARGET_GENS.filter((g) => g > 5)) {
   const prevChart = chartByGen.get(gen - 1);
   const chart = chartByGen.get(gen);
   if (!prevChart || !chart) continue;
@@ -341,8 +330,8 @@ const HARD = [
   { gen: 3, atk: "fighting", def: "dark", mult: 2 },
 
   // --- Gen IV (added M9c part 2) ---
-  // Transcribed from Bulbapedia "List of type charts"
-  // (https://bulbapedia.bulbagarden.net/wiki/List_of_type_charts),
+  // Transcribed from Bulbapedia "Type" §Type chart / "Type/Type chart"
+  // (https://bulbapedia.bulbagarden.net/wiki/Type/Type_chart),
   // "Generations II-V" chart -- explicitly a single unchanged 17x17 table
   // spanning Gens II through V, i.e. Gen IV has no type-chart changes
   // relative to Gen III. Re-transcribed by hand for Gen IV specifically
@@ -386,8 +375,8 @@ const HARD = [
   { gen: 4, atk: "dragon", def: "fairy", mult: 1 },
 
   // --- Gen V (added M10 Task c) ---
-  // Transcribed independently from Bulbapedia "List of type charts"
-  // (https://bulbapedia.bulbagarden.net/wiki/List_of_type_charts),
+  // Transcribed independently from Bulbapedia "Type" §Type chart / "Type/Type chart"
+  // (https://bulbapedia.bulbagarden.net/wiki/Type/Type_chart),
   // "Generations II-V" chart -- Gen V has no type-chart changes relative
   // to Gen III/IV, per this gate's convention of re-transcribing hard
   // assertions independently of the structural deep-equal check above.
@@ -488,7 +477,7 @@ failures += hardFail;
 // Curse's flip silently didn't happen. This is the "Curse -> Ghost falls
 // out of past_values automatically at gen 5" correction from
 // docs/HANDOFF.md's M9d session record: verified here, not hand-flipped.
-for (const gen of TYPE_CHART_GENS) {
+for (const gen of TARGET_GENS) {
   const chart = chartByGen.get(gen);
   if (!chart) continue;
   const rosterSet = new Set(Object.keys(chart));

@@ -956,10 +956,9 @@ if (gen4ShapeFailures === 0) pass(`gen4-shape: all ${gen4.length} entries have e
 // loop over TARGET_GENS so a future gen (6+) gets this check for free
 // instead of needing a new hand-written block.
 const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6 };
-// gen 6 is added explicitly alongside the TARGET_GENS loop (not by
-// widening TARGET_GENS itself -- see seed-gen-data.mjs's
-// STAT_ABILITY_GENS note): this count check must run for it regardless.
-for (const gen of [...TARGET_GENS.filter((g) => g >= 3), 6]) {
+// TARGET_GENS now includes gen 6 (M11 flip), so it drives this loop
+// directly.
+for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
   const arr = genArraysByGen[gen];
   if (arr.length === GEN_MAX_SPECIES[gen]) {
     pass(`gen${gen}-count: gen${gen}.json has exactly ${GEN_MAX_SPECIES[gen]} species (1-${GEN_MAX_SPECIES[gen]})`);

@@ -170,7 +170,7 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 // -- verify-evolution.mjs's structural gate hard-asserts the two stay
 // equal). Drives seed-moves.mjs / seed-type-chart.mjs / verify-moves.mjs /
 // verify-type-chart.mjs.
-export const TARGET_GENS = [1, 2, 3, 4, 5];
+export const TARGET_GENS = [1, 2, 3, 4, 5, 6];
 
 // Regional dex JSON files (src/data/dex/*.json) that provide national-id
 // -> name coverage for the species range a generation ADDS (gen 3's entry

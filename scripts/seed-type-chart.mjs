@@ -24,7 +24,7 @@
 // unconditionally.
 //
 // This reconstruction was spot-checked against Bulbapedia's "Type
-// chart" / "List of type charts" (Generation I chart; Generations
+// chart" / "Type" §Type chart / "Type/Type chart" (Generation I chart; Generations
 // II-V chart) at bulbapedia.bulbagarden.net for the four documented
 // Gen 1 quirks (Ghost->Psychic, Bug->Poison, Poison->Bug, Ice->Fire) and
 // matched PokeAPI's past_damage_relations exactly -- see the OVERRIDES
@@ -61,17 +61,16 @@ const GENERATION_NUMBER = {
 };
 
 // Gen IV added no new types (Fairy debuts in Gen VI) and made no changes
-// to type effectiveness (Bulbapedia's "List of type charts": the
+// to type effectiveness (Bulbapedia's "Type" §Type chart / "Type/Type chart": the
 // Generation II-V chart is a single unchanged 17x17 table) -- so gen4's
 // roster size is 17, same as gens 2-3. Gen V (M10 Task c) is the same
 // unchanged 17x17 table too -- Bulbapedia's page title for this chart is
 // literally "Generations II-V chart", i.e. Gen V is explicitly included
 // in the span with no revisions.
-// Gen VI adds Fairy (18 types); TARGET_GENS doesn't include 6 yet (M11 is
-// still ahead), so this entry is dormant preparation only -- it doesn't
-// change any current gen's behavior, and the charts[4]!==charts[5] deep-
-// equal throw below is deliberately NOT extended to gen 6 (gen 6's chart
-// genuinely differs from gen 5's: Fairy plus the Steel resist changes).
+// Gen VI adds Fairy (18 types); TARGET_GENS now includes 6 (M11 flip).
+// The charts[4]!==charts[5] deep-equal throw below is deliberately NOT
+// extended to gen 6 (gen 6's chart genuinely differs from gen 5's: Fairy
+// plus the Steel resist changes).
 const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17, 6: 18 };
 
 // Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this
@@ -206,15 +205,8 @@ function buildChartForGen(types, g) {
   return sorted;
 }
 
-// Generations this seeder actually writes a gen{N}.json for. TARGET_GENS
-// itself stays [1,2,3,4,5] (games.ts's GENERATIONS flip switch, a
-// must-not-touch widening reserved for the M11-d milestone) -- gen 6's
-// type chart is genuinely independent, own-file data
-// (src/data/type-chart/gen6.json), unrelated to the moves/dex/evolution
-// work TARGET_GENS gates, so it gets appended to a local, WIDER knob
-// here instead, the same STAT_ABILITY_GENS-style pattern
-// seed-gen-data.mjs used for M11 Task b's gen6.json (stats/abilities).
-const TYPE_CHART_SEED_GENS = [...TARGET_GENS, 6];
+// TARGET_GENS now includes gen 6 (M11 flip) -- write a gen{N}.json for
+// every gen in TARGET_GENS.
 
 async function main() {
   const ids = await fetchAllTypeIds();
@@ -225,7 +217,7 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
   const charts = {};
-  for (const g of TYPE_CHART_SEED_GENS) {
+  for (const g of TARGET_GENS) {
     const chart = buildChartForGen(types, g);
     charts[g] = chart;
     writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart), DRY_RUN);
@@ -248,7 +240,7 @@ async function main() {
   }
   if (charts[4]) console.log("gen3 === gen4: OK (independently seeded, deep-equal confirmed)");
 
-  // Gen V (M10 Task c): Bulbapedia's "List of type charts" names the span
+  // Gen V (M10 Task c): Bulbapedia's "Type" §Type chart / "Type/Type chart" names the span
   // spanning Generations II-V as one single unchanged 17x17 table, so
   // gen5.json must deep-equal gen4.json too -- seeded independently from
   // PokeAPI's past_damage_relations above (not copied), so this is a real

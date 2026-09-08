@@ -474,7 +474,11 @@ const GAME_SPRITE_KEY = {
   black: "black-white",
   white: "black-white",
   "black-2": "black-white",
-  "white-2": "black-white"
+  "white-2": "black-white",
+  x: "x-y",
+  y: "x-y",
+  "omega-ruby": "omegaruby-alphasapphire",
+  "alpha-sapphire": "omegaruby-alphasapphire"
 };
 
 // -- Structural check: local GAME_SPRITE_KEY copy vs src/lib/sprites.ts -----

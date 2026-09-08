@@ -19,21 +19,24 @@
       "2": "Generation II",
       "3": "Generation III",
       "4": "Generation IV",
-      "5": "Generation V"
+      "5": "Generation V",
+      "6": "Generation VI"
     },
     "region": {
       "kanto": "Kanto",
       "johto": "Johto",
       "hoenn": "Hoenn",
       "sinnoh": "Sinnoh",
-      "unova": "Unova"
+      "unova": "Unova",
+      "kalos": "Kalos"
     },
     "desc": {
       "1": "Red, Blue & Yellow — the journey begins in Kanto.",
       "2": "Gold, Silver & Crystal — a new region awaits in Johto.",
       "3": "Ruby, Sapphire & Emerald in Hoenn, plus FireRed & LeafGreen.",
       "4": "Diamond, Pearl & Platinum in Sinnoh, plus HeartGold & SoulSilver.",
-      "5": "Black, White, Black 2 & White 2 — venture into Unova."
+      "5": "Black, White, Black 2 & White 2 — venture into Unova.",
+      "6": "X & Y, Omega Ruby & Alpha Sapphire — explore Kalos."
     },
     "explore": "Explore"
   },
@@ -56,7 +59,11 @@
     "black": "Pokémon Black",
     "white": "Pokémon White",
     "black-2": "Pokémon Black 2",
-    "white-2": "Pokémon White 2"
+    "white-2": "Pokémon White 2",
+    "x": "Pokémon X",
+    "y": "Pokémon Y",
+    "omega-ruby": "Pokémon Omega Ruby",
+    "alpha-sapphire": "Pokémon Alpha Sapphire"
   },
   "nav": {
     "label": "Sections",
@@ -75,7 +82,24 @@
     "noResults": "No Pokémon found.",
     "clearFilters": "Clear filters",
     "prev": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "dexTabsLabel": "Regional Pokédex",
+    "headingNamed": "{name} Pokédex",
+    "headingRegion": "{region} Pokédex",
+    "names": {
+      "kanto": "Kanto",
+      "original-johto": "Johto",
+      "hoenn": "Hoenn",
+      "original-sinnoh": "Sinnoh",
+      "extended-sinnoh": "Sinnoh (Platinum)",
+      "updated-johto": "Johto (HGSS)",
+      "original-unova": "Unova",
+      "updated-unova": "Unova (B2W2)",
+      "kalos-central": "Central Kalos",
+      "kalos-coastal": "Coastal Kalos",
+      "kalos-mountain": "Mountain Kalos",
+      "updated-hoenn": "Hoenn (ORAS)"
+    }
   },
   "types": {
     "normal": "Normal",
@@ -128,7 +152,8 @@
     "category": "Category",
     "type": "Type",
     "move": "Move",
-    "level": "Level"
+    "level": "Level",
+    "dexNumberIn": "{number} · {dex} Pokédex"
   },
   "tms": {
     "title": "TMs & HMs",
@@ -178,6 +203,10 @@
     "statsAtkEqDef": "Level {level}, Attack = Defense",
     "partySpecies": "Level up with {species} in party",
     "shed": "Evolves alongside Ninjask (empty party slot + Poké Ball)",
+    "affection": "Level up with {hearts}+ affection, knowing a {type}-type move",
+    "upsideDown": "Level {level} with the device held upside down",
+    "rain": "Level {level} while raining",
+    "partyType": "Level {level} with a {type}-type Pokémon in party",
     "unknown": "Special condition"
   },
   "gender": {
@@ -250,6 +279,12 @@
     "sinnoh-route-217": "Route 217",
     "chargestone-cave": "Chargestone Cave",
     "pinwheel-forest": "Pinwheel Forest",
-    "twist-mountain": "Twist Mountain"
+    "twist-mountain": "Twist Mountain",
+    "kalos-route-13": "Route 13",
+    "new-mauville": "New Mauville",
+    "kalos-route-20": "Route 20",
+    "petalburg-woods": "Petalburg Woods",
+    "frost-cavern": "Frost Cavern",
+    "shoal-cave": "Shoal Cave"
   }
 }

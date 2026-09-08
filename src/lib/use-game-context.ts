@@ -3,11 +3,13 @@
 import { useSearchParams } from "next/navigation";
 import { usePathname } from "@/i18n/routing";
 import { GENERATIONS, getGamesByGen, getGame, type Game, type Generation } from "./games";
+import { resolveDex, type PokedexId } from "./dex";
 
 export interface GameContext {
   gen: Generation;
   games: Game[];
   activeGame: Game;
+  activeDex: PokedexId;
 }
 
 // Derives the current generation + active game from the URL. The
@@ -29,6 +31,9 @@ export function useGameContext(): GameContext {
 
   const games = getGamesByGen(gen);
   const activeGame = selected && selected.gen === gen ? selected : games[0];
+  // Computed after activeGame so a stale ?dex= from a previous game
+  // falls back to activeGame's own default dex on a game change.
+  const activeDex = resolveDex(activeGame, searchParams.get("dex"));
 
-  return { gen, games, activeGame };
+  return { gen, games, activeGame, activeDex };
 }

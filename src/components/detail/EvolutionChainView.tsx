@@ -110,6 +110,17 @@ function methodLabel(
       return t("partySpecies", { species: method.species ? speciesLabel(method.species) : "" });
     case "shed":
       return t("shed");
+    case "affection":
+      return t("affection", {
+        hearts: method.affection ?? 0,
+        type: method.moveType ? typeLabel(method.moveType, tTypes) : ""
+      });
+    case "upsideDown":
+      return t("upsideDown", { level: method.level ?? 0 });
+    case "rain":
+      return t("rain", { level: method.level ?? 0 });
+    case "partyType":
+      return t("partyType", { type: method.partyType ? typeLabel(method.partyType, tTypes) : "", level: method.level ?? 0 });
     default:
       return t("unknown");
   }

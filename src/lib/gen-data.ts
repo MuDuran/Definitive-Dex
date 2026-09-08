@@ -3,6 +3,7 @@ import gen2 from "@/data/gen/gen2.json";
 import gen3 from "@/data/gen/gen3.json";
 import gen4 from "@/data/gen/gen4.json";
 import gen5 from "@/data/gen/gen5.json";
+import gen6 from "@/data/gen/gen6.json";
 import type { Generation } from "@/lib/games";
 
 // Historical base-stat (and, for gen3, ability) resolution for
@@ -65,6 +66,7 @@ const gen3ById = new Map<number, Gen3Entry>((gen3 as Gen3Entry[]).map((p) => [p.
 // models.
 const gen4ById = new Map<number, Gen3Entry>((gen4 as Gen3Entry[]).map((p) => [p.id, p]));
 const gen5ById = new Map<number, Gen3Entry>((gen5 as Gen3Entry[]).map((p) => [p.id, p]));
+const gen6ById = new Map<number, Gen3Entry>((gen6 as Gen3Entry[]).map((p) => [p.id, p]));
 
 // One stats lookup per generation, keyed by the SAME Generation type
 // `GENERATIONS` (src/lib/games.ts) produces. Record<Generation, ...> is
@@ -77,7 +79,8 @@ const STATS_BY_GEN: Record<Generation, (nationalId: number) => Gen1Stats | Moder
   2: (nationalId) => gen2ById.get(nationalId)?.stats ?? null,
   3: (nationalId) => gen3ById.get(nationalId)?.stats ?? null,
   4: (nationalId) => gen4ById.get(nationalId)?.stats ?? null,
-  5: (nationalId) => gen5ById.get(nationalId)?.stats ?? null
+  5: (nationalId) => gen5ById.get(nationalId)?.stats ?? null,
+  6: (nationalId) => gen6ById.get(nationalId)?.stats ?? null
 };
 
 export function statsForGen(nationalId: number, gen: 1): Gen1Stats | null;
@@ -100,7 +103,8 @@ const ABILITIES_BY_GEN: Record<Generation, (nationalId: number) => GenAbility[] 
   2: NO_ABILITIES,
   3: (nationalId) => gen3ById.get(nationalId)?.abilities ?? null,
   4: (nationalId) => gen4ById.get(nationalId)?.abilities ?? null,
-  5: (nationalId) => gen5ById.get(nationalId)?.abilities ?? null
+  5: (nationalId) => gen5ById.get(nationalId)?.abilities ?? null,
+  6: (nationalId) => gen6ById.get(nationalId)?.abilities ?? null
 };
 
 export function abilitiesForGen(nationalId: number, gen: Generation): GenAbility[] | null {

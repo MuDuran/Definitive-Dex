@@ -2,16 +2,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { DexGrid } from "@/components/DexGrid";
+import { DexTabs } from "@/components/DexTabs";
 import { TmList } from "@/components/gen/TmList";
 import { movesForGen } from "@/lib/moves";
 import { typesForGen } from "@/lib/type-chart";
-import {
-  GENERATIONS,
-  getGame,
-  getDefaultGame,
-  type Generation
-} from "@/lib/games";
-import { POKEDEX_REGION_KEY } from "@/lib/dex";
+import { GENERATIONS, resolveGame, gameQuery, type Generation } from "@/lib/games";
+import { POKEDEX_REGION_KEY, resolveDex } from "@/lib/dex";
 
 // Regional dex page: the Pokédex grid, TM/HM table, and link cards to
 // the moves catalog and type chart subpages.
@@ -27,10 +23,8 @@ export default async function GenPage(
   setRequestLocale(locale);
 
   const search = await props.searchParams;
-  const rawGame = search.game;
-  const gameParam = Array.isArray(rawGame) ? rawGame[0] : rawGame;
-  const game = getGame(gameParam) ?? getDefaultGame(gen);
-  const activeGame = game.gen === gen ? game : getDefaultGame(gen);
+  const activeGame = resolveGame(gen, search.game);
+  const activeDex = resolveDex(activeGame, search.dex);
 
   const t = await getTranslations();
 
@@ -45,12 +39,12 @@ export default async function GenPage(
         gen,
         game: t(`games.${activeGame.id}`)
       }),
-      href: `/gen/${gen}/moves?game=${activeGame.id}`
+      href: `/gen/${gen}/moves${gameQuery(activeGame)}`
     },
     {
       title: t("nav.typeChart"),
       body: t("genPage.typeChartDesc", { count: typeCount, gen }),
-      href: `/gen/${gen}/type-chart?game=${activeGame.id}`
+      href: `/gen/${gen}/type-chart${gameQuery(activeGame)}`
     }
   ];
 
@@ -61,7 +55,11 @@ export default async function GenPage(
           {t(`home.gen.${gen}`)}
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-ink">
-          {t(`home.region.${POKEDEX_REGION_KEY[activeGame.pokedexes[0]]}`)} Pokédex
+          {activeGame.pokedexes.length > 1
+            ? t("dex.headingNamed", { name: t(`dex.names.${activeDex}`) })
+            : t("dex.headingRegion", {
+                region: t(`home.region.${POKEDEX_REGION_KEY[activeDex]}`)
+              })}
         </h1>
         <p className="mt-3 text-ink-muted">
           {t("dex.gameSelected")}{" "}
@@ -69,7 +67,9 @@ export default async function GenPage(
         </p>
       </div>
 
-      <DexGrid gen={gen} pokedex={activeGame.pokedexes[0]} game={activeGame} />
+      <DexTabs />
+
+      <DexGrid key={activeDex} gen={gen} pokedex={activeDex} game={activeGame} />
 
       <TmList game={activeGame} />
 

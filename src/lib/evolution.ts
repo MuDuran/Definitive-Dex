@@ -54,7 +54,21 @@ const LOCATION_REGION: Record<string, string> = {
   // land.
   "chargestone-cave": "unova",
   "pinwheel-forest": "unova",
-  "twist-mountain": "unova"
+  "twist-mountain": "unova",
+  // Gen VI location-gated evolutions, confirmed live against PokeAPI's
+  // evolution-chain sweep (species 1-721 under x-y/omega-ruby-alpha-
+  // sapphire, M11-d): Magnezone and Probopass evolve via Kalos Route 13
+  // in X/Y and via New Mauville in Omega Ruby/Alpha Sapphire; Leafeon
+  // evolves via Kalos Route 20 (X/Y) or Petalburg Woods (ORAS); Glaceon
+  // evolves via Frost Cavern (X/Y) or Shoal Cave (ORAS). Each pair is
+  // region-exclusive the same way the Gen IV Sinnoh sites are: reachable
+  // under its own game's region, pruned under the other.
+  "kalos-route-13": "kalos",
+  "new-mauville": "hoenn",
+  "kalos-route-20": "kalos",
+  "petalburg-woods": "hoenn",
+  "frost-cavern": "kalos",
+  "shoal-cave": "hoenn"
 };
 
 // Mirrors src/lib/games.ts's Generation type, redeclared here (rather
@@ -66,13 +80,20 @@ const LOCATION_REGION: Record<string, string> = {
 // explicit Record annotation DOES buy: this object literal must have
 // exactly these keys, so a typo or a dropped/duplicated entry is still
 // a compile error rather than a silent gap.
-type LocalGeneration = 1 | 2 | 3 | 4 | 5;
+type LocalGeneration = 1 | 2 | 3 | 4 | 5 | 6;
 
 // Highest national dex id that exists in each generation's Pokédex.
 // Duplicated from src/lib/gen-mechanics.ts (GEN_MAX_SPECIES) rather than
 // imported, so this module keeps zero runtime imports and can be loaded by
 // plain Node for the verify script.
-const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649 };
+const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = {
+  1: 151,
+  2: 251,
+  3: 386,
+  4: 493,
+  5: 649,
+  6: 721
+};
 
 export interface EvoMethod {
   kind:
@@ -94,6 +115,10 @@ export interface EvoMethod {
     | "stats"
     | "partySpecies"
     | "shed"
+    | "affection"
+    | "upsideDown"
+    | "rain"
+    | "partyType"
     | "unknown";
   level?: number;
   item?: string;
@@ -104,6 +129,8 @@ export interface EvoMethod {
   time?: "day" | "night";
   stats?: "atk>def" | "atk<def" | "atk=def";
   species?: string;
+  partyType?: string;
+  affection?: number;
 }
 
 export interface EvoStage {
@@ -198,17 +225,40 @@ function methodFromDetail(detail: EvolutionDetail | undefined): EvoMethod {
         time: timeFromDetail(detail.time_of_day)
       };
     }
+    // Affection (min_affection) must be checked before known_move/
+    // known_move_type below -- Sylveon's evolution detail carries BOTH
+    // min_affection and known_move_type: fairy, and the affection
+    // requirement is the actual gate (Bulbapedia: Eevee needs 2+ hearts
+    // of affection AND knows a Fairy-type move). Checking known_move_type
+    // first would silently drop the affection requirement and render
+    // Sylveon as a plain knownMoveType evolution.
+    if (detail.min_affection != null) {
+      return {
+        kind: "affection",
+        affection: detail.min_affection ?? undefined,
+        moveType: detail.known_move_type?.name
+      };
+    }
     if (detail.known_move) {
       return { kind: "knownMove", move: detail.known_move.name };
     }
     if (detail.known_move_type) {
       return { kind: "knownMoveType", moveType: detail.known_move_type.name };
     }
+    if (detail.turn_upside_down) {
+      return { kind: "upsideDown", level: detail.min_level ?? undefined };
+    }
     if (detail.location) {
       return { kind: "location", location: detail.location.name };
     }
+    if (detail.needs_overworld_rain) {
+      return { kind: "rain", level: detail.min_level ?? undefined };
+    }
     if (detail.party_species) {
       return { kind: "partySpecies", species: detail.party_species.name };
+    }
+    if (detail.party_type) {
+      return { kind: "partyType", partyType: detail.party_type.name, level: detail.min_level ?? undefined };
     }
     if (detail.relative_physical_stats != null) {
       return {

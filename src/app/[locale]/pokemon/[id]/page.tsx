@@ -7,8 +7,8 @@ import { StatBlock } from "@/components/detail/StatBlock";
 import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
-import { nationalEntry, dexNumberForGame } from "@/lib/dex";
-import { getGame, getDefaultGame, gameHasAbilities } from "@/lib/games";
+import { nationalEntry, dexNumberForGame, resolveDex } from "@/lib/dex";
+import { getGame, getDefaultGame, gameHasAbilities, gameQuery } from "@/lib/games";
 import { existsInGen, GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
@@ -53,8 +53,9 @@ async function loadPageData(props: PageProps<"/[locale]/pokemon/[id]">) {
 
   const search = await props.searchParams;
   const game = resolveGame(search);
+  const dex = resolveDex(game, search.dex);
 
-  return { nationalId: parsedId, entry, game };
+  return { nationalId: parsedId, entry, game, dex };
 }
 
 export async function generateMetadata(props: PageProps<"/[locale]/pokemon/[id]">) {
@@ -66,10 +67,15 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const { nationalId, entry, game } = await loadPageData(props);
+  const { nationalId, entry, game, dex } = await loadPageData(props);
   const t = await getTranslations("detail");
   const tGames = await getTranslations("games");
-  const backHref = `/gen/${game.gen}?game=${game.id}`;
+  const tDex = await getTranslations("dex");
+  // Carries the arriving ?dex= (or its resolved fallback) back to the
+  // regional dex page, so following the back link from a
+  // ?dex=kalos-coastal detail page returns to the Coastal tab rather
+  // than resetting to the game's default dex.
+  const backHref = `/gen/${game.gen}${gameQuery(game, dex)}#dex`;
 
   if (!existsInGen(nationalId, game.gen)) {
     return (
@@ -99,6 +105,15 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   // generation but isn't part of any of this game's regional dexes (the
   // seven Sinnoh-excluded species, e.g. Arceus in Platinum) -- rendered
   // with the National number and a banner below instead of a game number.
+  //
+  // NOTE: dexNumberForGame always picks the FIRST pokedex (in
+  // game.pokedexes order) that contains this species, regardless of the
+  // page's own resolved `dex` (the arriving ?dex= tab) -- e.g. a species
+  // present in both Central and Coastal Kalos always reports its Central
+  // number here even when arriving via ?dex=kalos-coastal. This mirrors
+  // the existing single-dex behavior and keeps the detail page's own
+  // "#NNN" number stable regardless of which dex tab the user arrived
+  // from.
   const gameDex = dexNumberForGame(game, nationalId);
   const gameDexNumber = gameDex?.entryNumber;
   const types = pokemonTypesForGen(nationalId, game.gen, entry.types);
@@ -116,7 +131,12 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
       <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-8 shadow-sm">
         <span className="font-mono text-sm text-ink-faint">
           {gameDexNumber !== undefined
-            ? `#${String(gameDexNumber).padStart(3, "0")}`
+            ? game.pokedexes.length > 1 && gameDex
+              ? t("dexNumberIn", {
+                  number: `#${String(gameDexNumber).padStart(3, "0")}`,
+                  dex: tDex(`names.${gameDex.pokedex}`)
+                })
+              : `#${String(gameDexNumber).padStart(3, "0")}`
             : `${t("nationalNumber")} #${String(nationalId).padStart(3, "0")}`}
         </span>
 

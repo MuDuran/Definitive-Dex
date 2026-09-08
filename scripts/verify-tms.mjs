@@ -378,11 +378,9 @@ if (xy && oras) {
 // on this explicit allowlist; anything else still fails loudly, so a
 // genuine typo/stray data file (e.g. a misspelled version group name) is
 // still caught. Remove an entry once its games are registered in
-// games.ts. M11 Task c: x-y / omega-ruby-alpha-sapphire land here now
-// (games are registered at the M11-d flip, mirroring the M10 Task c ->
-// M10 flip pattern for black-white/black-2-white-2) -- remove both once
-// x-y/omega-ruby-alpha-sapphire are registered in games.ts.
-const PENDING_VERSION_GROUPS = new Set(["x-y", "omega-ruby-alpha-sapphire"]);
+// games.ts. M11-d flip: x-y / omega-ruby-alpha-sapphire are now
+// registered as games.ts entries, so this allowlist is empty again.
+const PENDING_VERSION_GROUPS = new Set([]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
