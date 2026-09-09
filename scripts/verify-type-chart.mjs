@@ -34,9 +34,13 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TARGET_GENS } from "./lib/gen-config.mjs";
+import { STAGED_GENS } from "./lib/gen-config.mjs";
 
-// TARGET_GENS now includes gen 6 (M11 flip).
+// TARGET_GENS now includes gen 6 (M11 flip). STAGED_GENS additionally
+// includes gen 7 (M12 Stage, staged ahead of the runtime flip -- see
+// gen-config.mjs) -- structural/invariant loops below iterate
+// STAGED_GENS so gen7.json gets covered as soon as it's seeded, without
+// widening TARGET_GENS itself (the activation switch, untouched here).
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -88,6 +92,11 @@ const EXPECTED_ROSTER = {
   // Gen VI adds Fairy (18 types).
   6: [...GEN23_TYPES, "fairy"].sort()
 };
+// Gen VII (M12 Stage): identical 18-type roster to Gen VI (Bulbapedia's
+// "Type"/"Type chart" and "Type/Type chart" pages give one unchanged
+// 18x18 table from Generation VI onward -- no new type or roster change
+// at Gen VII).
+EXPECTED_ROSTER[7] = EXPECTED_ROSTER[6];
 
 // Known Bulbapedia-cited (gen, attacker, defender) cells where gen N's
 // chart differs from gen N-1's, used by the generic "differs exactly on
@@ -174,7 +183,7 @@ function assertChartDiffs(gen, prevChart, chart, diffs) {
 
 const chartByGen = new Map();
 
-for (const gen of TARGET_GENS) {
+for (const gen of STAGED_GENS) {
   const loaded = tryLoadChart(gen);
   if (loaded && loaded.__error) {
     check(`gen${gen} loads as valid JSON`, false, loaded.__error);
@@ -242,8 +251,10 @@ if (chartByGen.get(4) && chartByGen.get(5)) {
 
 // Gens beyond 5: use the "differs exactly on the cited whitelist" check
 // when EXPECTED_CHART_DIFFS has an entry for that gen, otherwise fall back
-// to the same plain deep-equal used for gens 2-5 above.
-for (const gen of TARGET_GENS.filter((g) => g > 5)) {
+// to the same plain deep-equal used for gens 2-5 above. STAGED_GENS (not
+// TARGET_GENS) drives this so gen7 -- staged ahead of the flip -- is
+// covered too.
+for (const gen of STAGED_GENS.filter((g) => g > 5)) {
   const prevChart = chartByGen.get(gen - 1);
   const chart = chartByGen.get(gen);
   if (!prevChart || !chart) continue;
@@ -252,6 +263,21 @@ for (const gen of TARGET_GENS.filter((g) => g > 5)) {
   } else {
     check(`gen${gen - 1} === gen${gen} (deep equal)`, deepEqual(prevChart, chart));
   }
+}
+
+// Gen VII (M12 Stage): explicit, named deep-equal assertion in ADDITION
+// to the generic loop above (which already produces "gen6 === gen7 (deep
+// equal)" via the no-EXPECTED_CHART_DIFFS[7] fallback) -- per this task's
+// instruction to assert the gen6/gen7 identity explicitly rather than
+// rely solely on the generic re-run. Confirmed independently: gen7.json
+// was seeded separately from gen6.json (not copied), so this is a real
+// cross-check, same reasoning as the gen3/gen4/gen5 deep-equal checks
+// above.
+if (chartByGen.get(6) && chartByGen.get(7)) {
+  check(
+    "gen6 === gen7 (deep equal, explicit -- Gen VII's type chart is unchanged from Gen VI, both 18 types)",
+    deepEqual(chartByGen.get(6), chartByGen.get(7))
+  );
 }
 
 // ---------------------------------------------------------------------
@@ -451,7 +477,41 @@ const HARD = [
   { gen: 6, atk: "bug", def: "fairy", mult: 0.5 },
   { gen: 6, atk: "dark", def: "fairy", mult: 0.5 },
   { gen: 6, atk: "poison", def: "fairy", mult: 2 },
-  { gen: 6, atk: "steel", def: "fairy", mult: 2 }
+  { gen: 6, atk: "steel", def: "fairy", mult: 2 },
+
+  // --- Gen VII (M12 Stage) ---
+  // Identical 18x18 chart to Gen VI (Bulbapedia "Type"/"Type chart" and
+  // "Type/Type chart": one unchanged table from Generation VI onward) --
+  // re-transcribed independently per this gate's convention, same values
+  // as the gen6 block above, rather than only relying on the gen6===gen7
+  // deep-equal check.
+  { gen: 7, atk: "ghost", def: "psychic", mult: 2 },
+  { gen: 7, atk: "fire", def: "grass", mult: 2 },
+  { gen: 7, atk: "water", def: "fire", mult: 2 },
+  { gen: 7, atk: "electric", def: "ground", mult: 0 },
+  { gen: 7, atk: "ground", def: "flying", mult: 0 },
+  { gen: 7, atk: "fighting", def: "ghost", mult: 0 },
+  { gen: 7, atk: "normal", def: "ghost", mult: 0 },
+  { gen: 7, atk: "psychic", def: "dark", mult: 0 },
+  { gen: 7, atk: "dark", def: "ghost", mult: 2 },
+  { gen: 7, atk: "steel", def: "water", mult: 0.5 },
+  { gen: 7, atk: "steel", def: "rock", mult: 2 },
+  { gen: 7, atk: "poison", def: "steel", mult: 0 },
+  { gen: 7, atk: "fighting", def: "dark", mult: 2 },
+  { gen: 7, atk: "dark", def: "steel", mult: 1 }, // Gen VI's resistance loss stays through gen7
+  { gen: 7, atk: "ghost", def: "steel", mult: 1 },
+  { gen: 7, atk: "fairy", def: "dragon", mult: 2 },
+  { gen: 7, atk: "fairy", def: "fighting", mult: 2 },
+  { gen: 7, atk: "fairy", def: "dark", mult: 2 },
+  { gen: 7, atk: "fairy", def: "fire", mult: 0.5 },
+  { gen: 7, atk: "fairy", def: "poison", mult: 0.5 },
+  { gen: 7, atk: "fairy", def: "steel", mult: 0.5 },
+  { gen: 7, atk: "dragon", def: "fairy", mult: 0 },
+  { gen: 7, atk: "fighting", def: "fairy", mult: 0.5 },
+  { gen: 7, atk: "bug", def: "fairy", mult: 0.5 },
+  { gen: 7, atk: "dark", def: "fairy", mult: 0.5 },
+  { gen: 7, atk: "poison", def: "fairy", mult: 2 },
+  { gen: 7, atk: "steel", def: "fairy", mult: 2 }
 ];
 
 console.log("Hard assertions:");
@@ -477,7 +537,7 @@ failures += hardFail;
 // Curse's flip silently didn't happen. This is the "Curse -> Ghost falls
 // out of past_values automatically at gen 5" correction from
 // docs/HANDOFF.md's M9d session record: verified here, not hand-flipped.
-for (const gen of TARGET_GENS) {
+for (const gen of STAGED_GENS) {
   const chart = chartByGen.get(gen);
   if (!chart) continue;
   const rosterSet = new Set(Object.keys(chart));

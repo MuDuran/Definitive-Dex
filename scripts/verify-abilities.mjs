@@ -67,6 +67,11 @@ const gen5 = gen5Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.nam
 const gen6Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen6.json"), "utf8"));
 const gen6 = gen6Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
 
+// gen7.json (M12 Stage, staged behind STAGED_GENS -- TARGET_GENS stays
+// [1..6]): same shape as gen5/gen6.
+const gen7Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen7.json"), "utf8"));
+const gen7 = gen7Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
+
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 ensureCacheDir(CACHE_DIR);
@@ -122,6 +127,22 @@ const GEN_ORDER = [
 ];
 function genNum(name) {
   return GEN_ORDER.indexOf(name) + 1;
+}
+
+// Converts a BULBAPEDIA_AUDITED_SLOT_ADDITIONS-style roman-numeral
+// `genAdded` string (e.g. "VIII", or the ambiguous "VI/VII") to a plain
+// generation number, taking the EARLIEST generation named when a range
+// is given (i.e. the most permissive reading) so this never
+// over-triggers the negative gate below. Used only to catch a seeded
+// ability that the audit itself says shouldn't exist yet at the
+// generation being checked -- see "wrongly resurrected" guard in the
+// gen5/gen6/gen7 per-species comparisons.
+const ROMAN_GEN = { III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8, IX: 9 };
+function romanToGenNum(roman) {
+  const first = roman.split("/")[0].trim();
+  const n = ROMAN_GEN[first];
+  if (n === undefined) throw new Error(`romanToGenNum: unrecognized roman numeral "${roman}" (from "${roman}")`);
+  return n;
 }
 
 // Resolve the gen-accurate set of non-hidden abilities from a PokeAPI
@@ -282,11 +303,41 @@ if (gen6HiddenDupesRegular.length === 0) {
 const gen6HiddenTotal = gen6Raw.reduce((n, p) => n + p.abilities.filter((a) => a.isHidden).length, 0);
 pass(`gen6 hidden-ability count: ${gen6HiddenTotal}/${gen6Raw.length} species have a hidden ability slot`);
 
+// gen7 (M12 Stage): same offline structural checks as gen5/gen6 above.
+const gen7MultiHidden = [];
+const gen7HiddenDupesRegular = [];
+for (const p of gen7Raw) {
+  const hiddenSlots = p.abilities.filter((a) => a.isHidden);
+  if (hiddenSlots.length > 1) {
+    gen7MultiHidden.push(`#${String(p.id).padStart(3, "0")} ${p.name}: ${JSON.stringify(hiddenSlots.map((a) => a.name))}`);
+  }
+  if (hiddenSlots.length === 1) {
+    const hiddenName = hiddenSlots[0].name;
+    const regularNames = p.abilities.filter((a) => !a.isHidden).map((a) => a.name);
+    if (regularNames.includes(hiddenName)) {
+      gen7HiddenDupesRegular.push(`#${String(p.id).padStart(3, "0")} ${p.name}: hidden "${hiddenName}" duplicates a regular slot`);
+    }
+  }
+}
+if (gen7MultiHidden.length === 0) {
+  pass(`hard-check: all ${gen7Raw.length} gen7 species have at most one isHidden:true ability slot`);
+} else {
+  fail(`hard-check: gen7 species with more than one hidden ability slot:\n  ${gen7MultiHidden.join("\n  ")}`);
+}
+if (gen7HiddenDupesRegular.length === 0) {
+  pass(`hard-check: no gen7 species has its hidden ability duplicate one of its own regular ability slots`);
+} else {
+  fail(`hard-check: gen7 hidden ability duplicates a regular slot:\n  ${gen7HiddenDupesRegular.join("\n  ")}`);
+}
+const gen7HiddenTotal = gen7Raw.reduce((n, p) => n + p.abilities.filter((a) => a.isHidden).length, 0);
+pass(`gen7 hidden-ability count: ${gen7HiddenTotal}/${gen7Raw.length} species have a hidden ability slot`);
+
 if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check of gen3 abilities (hard checks, named cases, per-species comparison)");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen4 abilities (hard checks, named cases, per-species comparison)");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen5 abilities, incl. hidden-slot debut-generation hard check + named cases");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen6 abilities, incl. hidden-slot debut-generation hard check + named cases");
+  report.push("SKIPPED (offline): PokeAPI cross-check of gen7 abilities, incl. hidden-slot debut-generation hard check + named cases");
 } else {
   const apiById = new Map();
   await pool(gen3, 8, async (p) => {
@@ -726,6 +777,19 @@ if (OFFLINE) {
       [584, { name: "vanilluxe", added: ["snow-warning"], genAdded: "VII" }],
     ]);
     const audited = auditedGen5.get(p.id);
+    // Negative guard (M12 fix round, finding 1): a seeded ability that
+    // the audit map itself says doesn't debut for this species until
+    // AFTER the generation being checked is a wrongly-resurrected
+    // ability, no matter what else is going on with `extras` -- it must
+    // never be allowed to ride along inside the WARN branch below just
+    // because some OTHER, still-legitimately-late extra ability is also
+    // present. (Reproduces/closes the reviewer's mutation 12: seeding
+    // Koffing/#109 with a hidden "stench" -- audited genAdded "VIII",
+    // i.e. Gen VIII -- while checking at cutoff 5 must FAIL, not get
+    // absorbed into the pre-existing "neutralizing-gas" WARN.)
+    const wronglyEarlySeeded = audited
+      ? seeded.filter((a) => audited.added.includes(a) && romanToGenNum(audited.genAdded) > 5)
+      : [];
     const isAuditedAddition =
       audited &&
       extras.length === audited.added.length &&
@@ -736,7 +800,13 @@ if (OFFLINE) {
       extras.length > 0 &&
       (extraGens.every((g) => g !== undefined && g > 5) || isAuditedAddition);
 
-    if (isUnrecordedAddition) {
+    if (wronglyEarlySeeded.length > 0) {
+      fail(
+        `gen5 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} includes ${JSON.stringify(
+          wronglyEarlySeeded
+        )}, audited as not debuting for this species until Gen ${audited.genAdded} (after this cutoff)`
+      );
+    } else if (isUnrecordedAddition) {
       gen5WarnCount++;
       const citation = isAuditedAddition
         ? ` (Bulbapedia-audited: gained in Gen ${audited.genAdded} -- ability itself predates Gen V but this species' slot addition does not)`
@@ -877,6 +947,11 @@ if (OFFLINE) {
     const extras = exp.filter((a) => !seeded.includes(a));
     const extraGens = extras.map((a) => abilityGenByName.get(a));
     const audited = auditedGen6.get(p.id);
+    // Negative guard (M12 fix round, finding 1) -- see the gen5 loop
+    // above for the full rationale; reused as-is at cutoff 6.
+    const wronglyEarlySeeded = audited
+      ? seeded.filter((a) => audited.added.includes(a) && romanToGenNum(audited.genAdded) > 6)
+      : [];
     const isAuditedAddition =
       audited &&
       extras.length === audited.added.length &&
@@ -887,7 +962,13 @@ if (OFFLINE) {
       extras.length > 0 &&
       (extraGens.every((g) => g !== undefined && g > 6) || isAuditedAddition);
 
-    if (isUnrecordedAddition) {
+    if (wronglyEarlySeeded.length > 0) {
+      fail(
+        `gen6 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} includes ${JSON.stringify(
+          wronglyEarlySeeded
+        )}, audited as not debuting for this species until Gen ${audited.genAdded} (after this cutoff)`
+      );
+    } else if (isUnrecordedAddition) {
       gen6WarnCount++;
       const citation = isAuditedAddition
         ? ` (Bulbapedia-audited: gained in Gen ${audited.genAdded} -- ability itself predates Gen VI but this species' slot addition does not)`
@@ -904,6 +985,191 @@ if (OFFLINE) {
     }
   }
   pass(`gen6 summary: ${gen6ExactMatchCount}/${gen6.length} exact matches, ${gen6WarnCount} unrecorded-slot-addition WARNs`);
+
+  // =======================================================================
+  // Gen VII (M12 Stage): same checks as Gen VI above, cutoff <=7, full
+  // 1-809 range.
+  // =======================================================================
+  const gen7ExtraIds = gen7.filter((p) => !apiById.has(p.id)).map((p) => p.id);
+  await pool(gen7ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
+  });
+
+  const allSeededAbilityNamesGen7 = new Set();
+  for (const p of gen7Raw) for (const a of p.abilities) allSeededAbilityNamesGen7.add(a.name);
+  const allAbilityNamesNeededGen7 = new Set(allSeededAbilityNamesGen7);
+  for (const p of gen7) {
+    const resolved = resolveGen5AbilitiesFull(apiById.get(p.id), 7);
+    for (const a of resolved.regular) allAbilityNamesNeededGen7.add(a);
+    if (resolved.hidden) allAbilityNamesNeededGen7.add(resolved.hidden);
+  }
+  const newAbilityNamesGen7 = [...allAbilityNamesNeededGen7].filter((n) => !abilityGenByName.has(n));
+  const abilityFetchErrorsGen7 = [];
+  await pool(newAbilityNamesGen7, 8, async (name) => {
+    try {
+      abilityGenByName.set(name, await fetchAbilityGen(name));
+    } catch (err) {
+      abilityFetchErrorsGen7.push(`${name}: ${err.message}`);
+    }
+  });
+  if (abilityFetchErrorsGen7.length > 0) {
+    throw new Error(`Failed to resolve debut generation for abilities:\n${abilityFetchErrorsGen7.join("\n")}`);
+  }
+
+  const lateAbilitiesFoundGen7 = [];
+  for (const p of gen7Raw) {
+    for (const a of p.abilities) {
+      const gen = abilityGenByName.get(a.name);
+      if (gen > 7) lateAbilitiesFoundGen7.push(`#${String(p.id).padStart(3, "0")} ${p.name}: "${a.name}" (${a.isHidden ? "hidden" : "regular"}, Gen ${gen})`);
+    }
+  }
+  if (lateAbilitiesFoundGen7.length === 0) {
+    pass(`hard-check: no seeded gen7 ability (regular or hidden) debuted after Gen VII (${allSeededAbilityNamesGen7.size} unique abilities checked)`);
+  } else {
+    fail(`hard-check: seeded gen7 abilities that debuted after Gen VII:\n  ${lateAbilitiesFoundGen7.join("\n  ")}`);
+  }
+
+  // Named hard cases -- adjudicated against Bulbapedia. Gengar's regular
+  // ability changes from Levitate to Cursed Body starting Generation VII
+  // (per this file's own gen5 NAMED_CASES_GEN5 comment above: "Cursed
+  // Body is a REGULAR ability replacing Levitate from Gen VII onward, not
+  // related to a hidden slot") -- confirmed by inspecting the seeded
+  // gen7.json directly (2026-09-08); no ability-overrides.json entry
+  // needed, it falls out of Showdown's gen7-mod chain. The other four
+  // species are named specifically because they're UNCHANGED from Gen VI
+  // (asserting continuity, not just novelty).
+  //
+  // Koffing/Weezing (#109/#110) are named here as an explicit NEGATIVE
+  // case (M12 fix round, finding 1): both gain a regular slot
+  // (Neutralizing Gas) AND a hidden slot (Stench) simultaneously, but
+  // not until Gen VIII (see auditedGen6's [109]/[110] entries above) --
+  // at the Gen VII cutoff neither should exist yet, so this asserts
+  // Levitate-only/no-hidden directly rather than relying solely on the
+  // generalized WARN-vs-FAIL classifier's `wronglyEarlySeeded` guard.
+  const NAMED_CASES_GEN7 = [
+    { id: 94, name: "gengar", expectedRegular: ["cursed-body"], expectedHidden: null },
+    { id: 609, name: "chandelure", expectedRegular: ["flash-fire", "flame-body"], expectedHidden: "infiltrator" },
+    { id: 35, name: "clefairy", expectedRegular: ["cute-charm", "magic-guard"], expectedHidden: "friend-guard" },
+    { id: 700, name: "sylveon", expectedRegular: ["cute-charm"], expectedHidden: "pixilate" },
+    { id: 681, name: "aegislash", expectedRegular: ["stance-change"], expectedHidden: null },
+    { id: 25, name: "pikachu", expectedRegular: ["static"], expectedHidden: "lightning-rod" },
+    { id: 109, name: "koffing", expectedRegular: ["levitate"], expectedHidden: null },
+    { id: 110, name: "weezing", expectedRegular: ["levitate"], expectedHidden: null },
+  ];
+  for (const { id, name, expectedRegular, expectedHidden } of NAMED_CASES_GEN7) {
+    const p = gen7Raw.find((x) => x.id === id);
+    const regular = p ? p.abilities.filter((a) => !a.isHidden).map((a) => a.name).sort() : [];
+    const hidden = p ? (p.abilities.find((a) => a.isHidden)?.name ?? null) : null;
+    const ok =
+      p &&
+      JSON.stringify(regular) === JSON.stringify([...expectedRegular].sort()) &&
+      hidden === expectedHidden;
+    const label = `named-case-gen7 #${String(id).padStart(3, "0")} ${name} regular=${JSON.stringify(expectedRegular)} hidden=${JSON.stringify(expectedHidden)}`;
+    if (ok) {
+      pass(label);
+    } else {
+      fail(`${label}, got regular=${JSON.stringify(regular)} hidden=${JSON.stringify(hidden)}`);
+    }
+  }
+
+  // Per-species comparison against PokeAPI, same generalized WARN path as
+  // gen5/gen6 above, cutoff shifted to >7. Reuses auditedGen6's map as a
+  // base (every entry there landed at Gen VII or VIII, i.e. at or before
+  // this cutoff -- so unlike the gen5->gen6 reuse, additions AT Gen VII
+  // itself are now "on time", not "still later", for gen7's own cutoff;
+  // handled correctly because isUnrecordedAddition's `extraGens.every(g
+  // => g > cutoff)` branch no longer needs those entries -- they'll
+  // simply exact-match instead of needing a WARN, UNLESS Showdown's
+  // gen7-mod snapshot itself doesn't carry the addition yet, in which
+  // case the audited-map WARN path still applies as a fallback).
+  // Tapu Koko/Lele/Bulu/Fini (#785-788) Hidden Ability fix (M12 Stage 2).
+  // Was previously a KNOWN_SEEDER_BUGS_GEN7_ABILITIES disclosed WARNING --
+  // all four Tapu guardians were missing their Hidden Ability (Telepathy)
+  // in the seeded gen7.json, confirmed against Bulbapedia (each Tapu's
+  // own species page lists Telepathy as the Hidden Ability, unchanged
+  // since their Gen VII debut) AND against Pokemon Showdown's pinned
+  // data/pokedex.ts directly (`tapukoko: { abilities: { 0: "Electric
+  // Surge", H: "Telepathy" }, ... }` -- the H slot IS present in the raw
+  // source Showdown data). Root cause: mods/gen7/pokedex.ts's per-Tapu
+  // overlay entries (`{ inherit: true, abilities: { 0: "<surge>" } }`, a
+  // no-op restatement of the regular slot) wholesale-replaced the
+  // abilities object and dropped the inherited H slot -- fixed in
+  // seed-gen-data.mjs's applyMod() by inheriting the "H" slot specifically
+  // (not regular slots, which stay a full replace -- several OTHER
+  // species' regular/hidden ability additions are genuinely gen-gated and
+  // must not be resurrected early, see that function's header comment) for
+  // any Gen VII-debut species (national id > GEN_MAX_SPECIES[6]) whose
+  // gen7 mod entry omits it. Now asserted as a hard, named expectation
+  // below rather than a disclosed WARNING.
+  for (const id of [785, 786, 787, 788]) {
+    const p = gen7Raw.find((x) => x.id === id);
+    const hidden = p?.abilities.find((a) => a.isHidden)?.name;
+    const label = `gen7 #${id} ${p?.name} hidden ability === "telepathy"`;
+    if (hidden === "telepathy") { pass(label); } else { fail(`${label}, got ${JSON.stringify(hidden)}`); }
+  }
+
+  let gen7ExactMatchCount = 0;
+  let gen7WarnCount = 0;
+  for (const p of gen7) {
+    const api = apiById.get(p.id);
+    const resolved = resolveGen5AbilitiesFull(api, 7);
+    const expected = [...resolved.regular, ...(resolved.hidden ? [resolved.hidden] : [])];
+    const seeded = [...p.abilities].sort();
+    const exp = [...expected].sort();
+    if (JSON.stringify(seeded) === JSON.stringify(exp)) {
+      gen7ExactMatchCount++;
+      pass(`gen7 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} ${JSON.stringify(seeded)}`);
+      continue;
+    }
+
+    const seededMissingFromExp = seeded.filter((a) => !exp.includes(a));
+    const extras = exp.filter((a) => !seeded.includes(a));
+    const extraGens = extras.map((a) => abilityGenByName.get(a));
+    const audited = auditedGen6.get(p.id);
+    // Negative guard (M12 fix round, finding 1) -- see the gen5 loop
+    // above for the full rationale; reused as-is at cutoff 7. This is
+    // the exact branch the reviewer's mutation 12 exercises: seeding
+    // Koffing/#109 with a hidden "stench" ability. Without this guard,
+    // seededMissingFromExp is empty (both "levitate" and "stench" are
+    // in exp) and the one remaining extra ("neutralizing-gas") still
+    // postdates Gen VII, so isUnrecordedAddition would wrongly absorb
+    // the mutation into the pre-existing WARN instead of failing.
+    const wronglyEarlySeeded = audited
+      ? seeded.filter((a) => audited.added.includes(a) && romanToGenNum(audited.genAdded) > 7)
+      : [];
+    const isAuditedAddition =
+      audited &&
+      extras.length === audited.added.length &&
+      extras.every((a) => audited.added.includes(a)) &&
+      seededMissingFromExp.length === 0;
+    const isUnrecordedAddition =
+      seededMissingFromExp.length === 0 &&
+      extras.length > 0 &&
+      (extraGens.every((g) => g !== undefined && g > 7) || isAuditedAddition);
+
+    if (wronglyEarlySeeded.length > 0) {
+      fail(
+        `gen7 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} includes ${JSON.stringify(
+          wronglyEarlySeeded
+        )}, audited as not debuting for this species until Gen ${audited.genAdded} (after this cutoff)`
+      );
+    } else if (isUnrecordedAddition) {
+      gen7WarnCount++;
+      const citation = isAuditedAddition
+        ? ` (Bulbapedia-audited: gained in Gen ${audited.genAdded} -- ability itself predates Gen VII but this species' slot addition does not)`
+        : ` — ${JSON.stringify(extras)} debuted Gen ${extraGens.join(",")}`;
+      warn(
+        `gen7 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} PokeAPI current=${JSON.stringify(
+          exp
+        )}${citation}; past_abilities does not record slot additions`
+      );
+    } else {
+      fail(
+        `gen7 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded=${JSON.stringify(seeded)} expected=${JSON.stringify(exp)}`
+      );
+    }
+  }
+  pass(`gen7 summary: ${gen7ExactMatchCount}/${gen7.length} exact matches, ${gen7WarnCount} unrecorded-slot-addition WARNs`);
 }
 
 console.log(report.join("\n"));

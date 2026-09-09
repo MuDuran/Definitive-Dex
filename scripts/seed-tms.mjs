@@ -89,6 +89,11 @@
 //   FRLG's HM08 Dive), so no EXCLUDES entry is needed for Generation VI
 //   either. The TM94 split is a real, asserted fact (see
 //   verify-tms.mjs), not curated away.
+// - Generation VII (M12 Stage 1) has no HMs or TRs. Sun/Moon and
+//   Ultra Sun/Ultra Moon each expose exactly 100 TMs; Let's Go
+//   Pikachu/Let's Go Eevee exposes exactly 60 TMs. These counts were
+//   checked against PokeAPI /machine and Bulbapedia's generation VII
+//   TM/HM lists. The three files are staged JSON only until activation.
 //
 // The script throws if a version group's fetched roster (after
 // exclusions) doesn't match the expected TM/HM shape, rather than
@@ -110,8 +115,8 @@ const CONCURRENCY = 8;
 
 // Version groups this project supports, and the expected TM/HM/TR counts
 // for each. TR (Technical Record) is a Gen VIII mechanic -- always 0 here
-// since this project currently only seeds Gens I-III, but the field
-// exists so a later milestone can widen this table without reshaping it.
+// through the staged Gen VII groups, but the field exists so a later
+// milestone can widen this table without reshaping it.
 //
 // NOTE: this table is intentionally duplicated in verify-tms.mjs's FILES
 // table (rather than imported from here). verify-tms.mjs is meant to be
@@ -133,7 +138,10 @@ const TARGET_GROUPS = {
   "black-white": { tm: 95, hm: 6, tr: 0 },
   "black-2-white-2": { tm: 95, hm: 6, tr: 0 },
   "x-y": { tm: 100, hm: 5, tr: 0 },
-  "omega-ruby-alpha-sapphire": { tm: 100, hm: 7, tr: 0 }
+  "omega-ruby-alpha-sapphire": { tm: 100, hm: 7, tr: 0 },
+  "sun-moon": { tm: 100, hm: 0, tr: 0 },
+  "ultra-sun-ultra-moon": { tm: 100, hm: 0, tr: 0 },
+  "lets-go-pikachu-lets-go-eevee": { tm: 60, hm: 0, tr: 0 }
 };
 
 // Curated exclusions: machines PokeAPI reports for a version group that

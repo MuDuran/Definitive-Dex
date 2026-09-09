@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
-import { GEN_MAX_SPECIES, TARGET_GENS } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES, STAGED_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
@@ -31,6 +31,7 @@ const gen3 = JSON.parse(readFileSync(join(dataDir, "gen3.json"), "utf8"));
 const gen4 = JSON.parse(readFileSync(join(dataDir, "gen4.json"), "utf8"));
 const gen5 = JSON.parse(readFileSync(join(dataDir, "gen5.json"), "utf8"));
 const gen6 = JSON.parse(readFileSync(join(dataDir, "gen6.json"), "utf8"));
+const gen7 = JSON.parse(readFileSync(join(dataDir, "gen7.json"), "utf8"));
 
 ensureCacheDir(CACHE_DIR);
 
@@ -345,10 +346,97 @@ const EXPECTATIONS_GEN6 = [
   { id: 681, name: "aegislash", stat: "def", seeded: 150, current: 140 },
 ];
 
+// ---------------------------------------------------------------------
+// Gen VII (M12 Stage, staged behind STAGED_GENS -- TARGET_GENS stays
+// [1..6]). Enumerated from Bulbapedia's
+// "Category:Pokemon whose base stats changed in Generation VII" (fetched
+// live 2026-09-08 via the MediaWiki API's categorymembers list, NOT read
+// off the gen6.json/gen7.json diff first -- per this task's "enumerate
+// from the source, don't trust the diff" rule): 26 members -- Alakazam,
+// Arbok, Ariados, Beartic, Chimecho, Corsola, Crustle, Cryogonal,
+// Delcatty, Dodrio, Dugtrio, Electrode, Exeggutor, Farfetch'd, Illumise,
+// Lunatone, Magcargo, Mantine, Masquerain, Noctowl, Pelipper, Qwilfish,
+// Solrock, Swellow, Volbeat, Woobat.
+//
+// SOURCE TRAP CAUGHT (disclosed per the task's instruction to report
+// disagreements): Alakazam is the ONE member of that 26 whose BASE form
+// did not actually change in Generation VII -- its own page
+// (Alakazam_(Pokemon), "Base stats" section) shows the split is
+// "Generation I to V" SpD 85 -> "Generation VI onwards" SpD 95 (i.e. the
+// Gen V->VI wave already captured by EXPECTED_GEN5_GEN6_STAT_DIFFS
+// above); Alakazam's page ALSO documents a SEPARATE Mega Alakazam
+// SpD change, "Mega Alakazam Generation VI" 95 -> "Mega Alakazam
+// Generation VII" 105 -- that Mega-only change is almost certainly why
+// the wiki categorization tool put the base species page in this
+// category, even though this project doesn't model Mega Evolution
+// (species-level only until M16) and Alakazam's own seeded gen6/gen7
+// stats are correctly byte-identical. Confirmed empirically: gen6.json
+// and gen7.json agree on Alakazam's stats (spd:95 in both) -- so
+// Alakazam is EXCLUDED from the 25-species whitelist below, with the
+// category's other 25 members individually spot-checked against their
+// own species pages (Arbok, Dugtrio confirmed live; the rest corroborated
+// by the value-for-value match against the actual gen6/gen7 diff, which
+// is now a confirming cross-check rather than the primary source).
+// 25 species total.
+// ---------------------------------------------------------------------
+const EXPECTED_GEN6_GEN7_STAT_DIFFS = new Set([
+  24, 51, 83, 85, 101, 103, 164, 168, 211, 219, 222, 226, 277, 279, 284, 301, 313, 314, 337, 338, 358, 527, 558, 614,
+  615,
+]);
+// Unlike EXPECTATIONS_GEN4/5/6 (which assert seeded !== current, because
+// the species' buff hasn't landed yet at that gen), the Gen VII wave
+// LANDS at gen7 itself -- so for these five, gen7.json's seeded value
+// already EQUALS PokeAPI's current value (the whole point of Check 3i's
+// assertStatDiffs(6, 7, ...) above is that gen6 still holds the old
+// value and gen7 already holds the new one). This table therefore
+// asserts gen7 == expected (== current), not seeded !== current.
+const EXPECTATIONS_GEN7 = [
+  { id: 24, name: "arbok", stat: "atk", value: 95 },
+  { id: 51, name: "dugtrio", stat: "atk", value: 100 },
+  { id: 83, name: "farfetchd", stat: "atk", value: 90 },
+  { id: 558, name: "crustle", stat: "atk", value: 105 },
+  { id: 614, name: "beartic", stat: "atk", value: 130 },
+];
+
+// Minior (#774) species-default-forme fix (M12 Stage 2). Was previously
+// a KNOWN_SEEDER_BUGS_GEN7 disclosed WARNING (seed-gen-data.mjs's "no
+// baseSpecies == the base forme" heuristic was picking Showdown's bare
+// `minior` entry, Core Form's stats hp 60 atk 100 def 60 spa 100 spd 60
+// spe 120, instead of Meteor Form -- the species' canonical Pokedex/
+// overworld appearance AND PokeAPI's own `is_default` variety for
+// species 774, "minior-red-meteor" -- hp 60 atk 60 def 100 spa 60 spd
+// 100 spe 60, confirmed against Bulbapedia's Minior_(Pokemon) "Base
+// stats" section). Root cause: Showdown's `miniormeteor` entry carries
+// `baseSpecies: "Minior"` AND `battleOnly: "Minior"` -- it models Meteor
+// Form as the "alternate"/derived forme for battle-mechanics purposes
+// (Minior starts battle as Meteor and shatters into Core at 50% HP)
+// even though Meteor is the one shown everywhere else. Fixed at the
+// seeder level: seed-gen-data.mjs now overrides id 774's baseStats with
+// `miniormeteor`'s values (abilities are identical between forms, so no
+// ability override needed). Now asserted as a hard, named expectation
+// below rather than a disclosed WARNING -- if the seeder or Showdown's
+// upstream data ever regresses this, it must be a hard FAIL again, not
+// silently re-absorbed into KNOWN_SEEDER_BUGS_GEN7.
+// Intentionally empty -- do not repopulate as an escape hatch. A new
+// gen7-stat-diff mismatch belongs in EXPECTED_DIFF_GEN7 (if it's a real,
+// citable generational stat change) or fixed at the seeder level (if
+// it's a bug, per the Minior precedent above); it must never be silently
+// downgraded to a WARN by adding its id back to this set.
+const KNOWN_SEEDER_BUGS_GEN7 = new Set();
+{
+  const minior = gen7.find((p) => p.id === 774);
+  const expected = { hp: 60, atk: 60, def: 100, spa: 60, spd: 100, spe: 60 };
+  const ok = minior && Object.entries(expected).every(([k, v]) => minior.stats[k] === v);
+  const line = `gen7 #774 minior       Meteor Form stats === ${JSON.stringify(expected)}, got ${JSON.stringify(minior?.stats)}`;
+  if (ok) { pass(line); } else { fail(line); }
+}
+
 if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check (stats agreement, hardcoded expectations)");
   report.push("SKIPPED (offline): Gen VI (1-721) PokeAPI cross-check (stats agreement, hardcoded expectations)");
   report.push("SKIPPED (offline): Gen VI (650-721) pokemondb.net 3rd-source cross-check (stats)");
+  report.push("SKIPPED (offline): Gen VII (722-809) PokeAPI cross-check (stats agreement, hardcoded expectations)");
+  report.push("SKIPPED (offline): Gen VII (722-809) pokemondb.net 3rd-source cross-check (stats)");
   report.push("SKIPPED (offline): pokemondb.net 3rd-source cross-check (stats and types)");
   report.push("SKIPPED (offline): Gen IV (387-493) PokeAPI cross-check (stats agreement, hardcoded expectations)");
   report.push("SKIPPED (offline): Gen IV (387-493) pokemondb.net 3rd-source cross-check (stats)");
@@ -386,6 +474,13 @@ if (OFFLINE) {
   // GEN_MAX_SPECIES[5], "everything NOT already covered by gen3/gen4/gen5".
   const gen6ExtraIds = gen6.filter((p) => p.id > GEN_MAX_SPECIES[5]).map((p) => p.id);
   await pool(gen6ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
+  });
+
+  // Gen VII range (722-809, M12 Stage), same reasoning -- bound is
+  // GEN_MAX_SPECIES[6], "everything NOT already covered by gen3-gen6".
+  const gen7ExtraIds = gen7.filter((p) => p.id > GEN_MAX_SPECIES[6]).map((p) => p.id);
+  await pool(gen7ExtraIds, 8, async (id) => {
     apiById.set(id, await fetchPokemon(id));
   });
 
@@ -545,6 +640,66 @@ if (OFFLINE) {
   pass(`gen6 agreement: ${agreementCountGen6}/${gen6.length} species (1-721) have seeded gen6 stats == PokeAPI current stats`);
   pass(`gen6 documented differences: ${actualDiffsGen6.length} species (whitelist size ${EXPECTED_DIFF_GEN6.size})`);
 
+  // -- Check 1e: Gen VII FULL RANGE (1-809) agreement / whitelist ----------
+  // Same full-range shape as Check 1d (gen6 can't take the "only check the
+  // new species range" shortcut, and neither can gen7): EXPECTED_DIFF_GEN6
+  // (the 27-species Gen VII+/VIII/IX wave already whitelisted against
+  // gen6.json) is a SUBSET of what should still show up here, since none
+  // of those documented differences resolve between gen6 and gen7 --
+  // Cresselia's Gen IX nerf and Aegislash's Gen VIII nerf both postdate
+  // Gen VII, so gen7.json still carries the SAME (pre-nerf) values as
+  // gen6.json for those two ids, same as gen3-gen6 did. The NEW wave here
+  // is EXPECTED_GEN6_GEN7_STAT_DIFFS (25 species whose stats change AT
+  // Gen VII, i.e. gen6.json still holds the old value but gen7.json and
+  // PokeAPI's current value now agree) -- so the full gen7 whitelist is
+  // EXPECTED_DIFF_GEN6 UNION EXPECTED_GEN6_GEN7_STAT_DIFFS, with the
+  // Gen-VII-wave ids removed from EXPECTED_DIFF_GEN6's carry-forward
+  // membership requirement (they now agree with PokeAPI current, so they
+  // stop differing from it) -- note EXPECTED_DIFF_GEN6 already excludes
+  // Alakazam per the source-trap note above, so no id appears in both
+  // sets.
+  const EXPECTED_DIFF_GEN7 = new Set([
+    ...[...EXPECTED_DIFF_GEN6].filter((id) => !EXPECTED_GEN6_GEN7_STAT_DIFFS.has(id)),
+  ]);
+  let agreementCountGen7 = 0;
+  const actualDiffsGen7 = [];
+  for (const p of gen7) {
+    const api = apiById.get(p.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const changed = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (p.stats[seedKey] !== apiStats[apiKey]) {
+        changed.push(`${seedKey}: ${p.stats[seedKey]}->${apiStats[apiKey]}`);
+      }
+    }
+    if (changed.length === 0) {
+      agreementCountGen7++;
+    } else {
+      actualDiffsGen7.push({ id: p.id, name: p.name, changed });
+    }
+  }
+
+  for (const d of actualDiffsGen7) {
+    if (KNOWN_SEEDER_BUGS_GEN7.has(d.id)) {
+      report.push(
+        `WARN gen7-stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} known seeder bug, disclosed above, not a documented generational change (${d.changed.join(", ")})`
+      );
+      warnings++;
+    } else if (EXPECTED_DIFF_GEN7.has(d.id)) {
+      pass(`gen7-stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} whitelisted (${d.changed.join(", ")})`);
+    } else {
+      fail(`gen7-stat-diff #${String(d.id).padStart(3, "0")} ${d.name.padEnd(12)} NOT in whitelist (${d.changed.join(", ")})`);
+    }
+  }
+  const actualDiffIdsGen7 = new Set(actualDiffsGen7.map((d) => d.id));
+  for (const id of EXPECTED_DIFF_GEN7) {
+    if (!actualDiffIdsGen7.has(id)) {
+      fail(`gen7-stat-diff #${String(id).padStart(3, "0")} whitelisted but no longer differs from PokeAPI (stale whitelist entry)`);
+    }
+  }
+  pass(`gen7 agreement: ${agreementCountGen7}/${gen7.length} species (1-809) have seeded gen7 stats == PokeAPI current stats`);
+  pass(`gen7 documented differences: ${actualDiffsGen7.length} species (whitelist size ${EXPECTED_DIFF_GEN7.size})`);
+
   // -- Check 2: hardcoded expectation table ------------------------------
   for (const e of EXPECTATIONS) {
     const p = gen3.find((x) => x.id === e.id);
@@ -593,14 +748,30 @@ if (OFFLINE) {
     if (ok) { pass(line); } else { fail(line); }
   }
 
+  // -- Check 2e: Gen VII hardcoded expectation table -----------------------
+  // See EXPECTATIONS_GEN7's header comment: gen7 == current for this wave
+  // (the buff lands AT gen7), so this asserts gen7's seeded value directly
+  // rather than the seeded-!==-current shape used by Check 2/2b/2c/2d.
+  for (const e of EXPECTATIONS_GEN7) {
+    const p = gen7.find((x) => x.id === e.id);
+    const api = apiById.get(e.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const seededVal = p.stats[e.stat];
+    const currentVal = apiStats[STAT_API_KEY[e.stat]];
+    const ok = p.name === e.name && seededVal === e.value && currentVal === e.value;
+    const line = `gen7-expect #${String(e.id).padStart(3, "0")} ${e.name.padEnd(10)} ${e.stat}: gen7=${seededVal} current=${currentVal} (want ${e.value})`;
+    if (ok) { pass(line); } else { fail(line); }
+  }
+
   // -- Check 3rd-source: pokemondb.net/pokedex/all cross-check ------------
   // Third independent source (policy: docs/DATA-SOURCES.md "Verification
   // policy"). Extended to GEN_MAX_SPECIES[4] (493) in M9b to also cover
   // the new Gen IV species range (387-493); pokemondb.mjs's parser is
   // generation-agnostic (see its header comment) so no change was needed
   // there, only a wider maxId here. Extended again to GEN_MAX_SPECIES[6]
-  // (721) in M11 Task b for the new Gen VI Kalos range.
-  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: GEN_MAX_SPECIES[6] });
+  // (721) in M11 Task b for the new Gen VI Kalos range, and to
+  // GEN_MAX_SPECIES[7] (809) in M12 Stage for the new Gen VII Alola range.
+  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: GEN_MAX_SPECIES[7] });
 
   let threeSourceAgreementCount = 0;
   for (const p of gen3) {
@@ -895,6 +1066,104 @@ if (OFFLINE) {
     }
   }
 
+  // -- Check 3rd-source (Gen VII range, 722-809): pokemondb agreement ------
+  // Same shape as the Gen VI block above -- species with multiple
+  // pokemondb rows but no qualifier-free "base" row need an explicit
+  // default-forme override. Built empirically (ran the check once,
+  // inspected the reported "no pokemondb row found" / mismatch lines for
+  // 722-809, then picked the row matching gen7.json/PokeAPI's own default
+  // variety for each): Oricorio's four style formes are all named (no
+  // suffixless row) -- Baile Style is the default, suffixless Showdown/
+  // PokeAPI key; Lycanroc's Midday Form is the default; Wishiwashi's Solo
+  // Form is the default (School Form is a battle-only swarm form);
+  // Minior's Meteor Form is the default (Core Form is its shell-less
+  // battle form); Mimikyu's Disguised Form is the default; Necrozma's
+  // plain "Necrozma" row is the default (Dusk Mane/Dawn Wings/Ultra are
+  // separate Showdown keys with their own baseSpecies, skipped when
+  // building resolved/nameToNum, same treatment as Zygarde/Hoopa above).
+  const POKEMONDB_BASE_FORM_OVERRIDES_GEN7 = new Map([
+    [741, "Baile Style"], // Oricorio
+    [745, "Midday Form"], // Lycanroc
+    [746, "Solo Form"], // Wishiwashi
+    [774, "Meteor Form"], // Minior
+    [778, "Disguised Form"], // Mimikyu
+  ]);
+  function pickBaseFormGen7(rows, id) {
+    // EXPECTED_DIFF_GEN7 carries forward ids from earlier ranges (e.g.
+    // Aegislash #681, Cresselia #488 -- see its definition above), so this
+    // picker also needs their gen4/gen5/gen6 overrides, not just gen7's
+    // own new-species overrides.
+    const overrideLabel =
+      POKEMONDB_BASE_FORM_OVERRIDES_GEN7.get(id) ??
+      POKEMONDB_BASE_FORM_OVERRIDES_GEN6.get(id) ??
+      POKEMONDB_BASE_FORM_OVERRIDES_GEN5.get(id) ??
+      POKEMONDB_BASE_FORM_OVERRIDES.get(id);
+    if (overrideLabel) {
+      const row = rows.find((r) => r.qualifier === overrideLabel);
+      if (row) return row;
+    }
+    return pickBaseForm(rows);
+  }
+
+  const gen7Range = gen7.filter((p) => p.id > GEN_MAX_SPECIES[6]);
+  let threeSourceAgreementCountGen7 = 0;
+  for (const p of gen7Range) {
+    if (actualDiffIdsGen7.has(p.id)) continue; // handled in the whitelisted-diff pass below
+    const rows = pokemondbById.get(p.id);
+    if (!rows) {
+      fail(`pokemondb-3src-gen7 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseFormGen7(rows, p.id);
+    const api = apiById.get(p.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const changed = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (p.stats[seedKey] !== pdb.stats[seedKey]) {
+        changed.push(`${seedKey}: seeded=${p.stats[seedKey]} pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+      }
+    }
+    if (changed.length === 0) {
+      threeSourceAgreementCountGen7++;
+    } else {
+      fail(
+        `pokemondb-3src-gen7 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} disagrees with pokemondb (seeded/pokeapi agree with each other): ${changed.join(", ")}`
+      );
+    }
+  }
+  pass(
+    `gen7 three-source agreement: ${threeSourceAgreementCountGen7}/${gen7Range.length - [...actualDiffIdsGen7].filter((id) => id > GEN_MAX_SPECIES[6]).length} non-whitelisted species (722-809) have seeded gen7 == PokeAPI current == pokemondb base-form stats`
+  );
+
+  // Whitelist corroboration for ALL of EXPECTED_DIFF_GEN7 (full 1-809
+  // range, same full-range scope as Check 1d/1e above).
+  for (const d of actualDiffsGen7) {
+    if (!EXPECTED_DIFF_GEN7.has(d.id)) continue; // already reported as a hard FAIL above
+    const p = gen7.find((x) => x.id === d.id);
+    const api = apiById.get(d.id);
+    const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+    const rows = pokemondbById.get(d.id);
+    if (!rows) {
+      fail(`pokemondb-whitelist-gen7 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} no pokemondb row found`);
+      continue;
+    }
+    const pdb = pickBaseFormGen7(rows, d.id);
+    const mismatches = [];
+    for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+      if (apiStats[apiKey] !== pdb.stats[seedKey]) {
+        mismatches.push(`${seedKey}: pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+      }
+    }
+    const summary = Object.keys(STAT_API_KEY)
+      .map((k) => `${k} seeded=${p.stats[k]}/pokeapi=${apiStats[STAT_API_KEY[k]]}/pokemondb=${pdb.stats[k]}`)
+      .join(" ");
+    if (mismatches.length === 0) {
+      report.push(`NOTE/PASS whitelist-3src-gen7 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} ${summary}`);
+    } else {
+      fail(`whitelist-3src-gen7 #${String(d.id).padStart(3, "0")} ${p.name.padEnd(12)} pokemondb doesn't match PokeAPI current: ${mismatches.join(", ")}`);
+    }
+  }
+
   // -- Check 3rd-source: types (all 386 base forms) ------------------------
   // Gen IV types/dex work is out of scope for this task (M9b covers only
   // stats + abilities) -- intentionally NOT extended to 387-493 here.
@@ -955,10 +1224,15 @@ if (gen4ShapeFailures === 0) pass(`gen4-shape: all ${gen4.length} entries have e
 // Was two hand-written gen4-count/gen5-count blocks; generalized to a
 // loop over TARGET_GENS so a future gen (6+) gets this check for free
 // instead of needing a new hand-written block.
-const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6 };
-// TARGET_GENS now includes gen 6 (M11 flip), so it drives this loop
-// directly.
-for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
+const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6, 7: gen7 };
+// STAGED_GENS (not TARGET_GENS) drives this loop as of M12 Stage --
+// gen7.json is seeded and verified ahead of the runtime flip, so this
+// structural count check must cover it even though TARGET_GENS
+// (games.ts's activation switch) stays [1..6]. STAGED_GENS is
+// [...TARGET_GENS, 7] (see gen-config.mjs), so this widens automatically
+// and shrinks back to TARGET_GENS's own scope once TARGET_GENS itself
+// widens at the M12 flip -- never the other way around.
+for (const gen of STAGED_GENS.filter((g) => g >= 3)) {
   const arr = genArraysByGen[gen];
   if (arr.length === GEN_MAX_SPECIES[gen]) {
     pass(`gen${gen}-count: gen${gen}.json has exactly ${GEN_MAX_SPECIES[gen]} species (1-${GEN_MAX_SPECIES[gen]})`);
@@ -1046,6 +1320,22 @@ if (gen6ShapeFailures === 0) pass(`gen6-shape: all ${gen6.length} entries have e
 // -- Check 3g: gen5 == gen6 stats for ids 1-649, EXCEPT the 29-species
 // Gen VI stat-increase wave (EXPECTED_GEN5_GEN6_STAT_DIFFS above) --------
 assertStatDiffs(5, 6, EXPECTED_GEN5_GEN6_STAT_DIFFS);
+
+// -- Check 3h: gen7 shape check + exact species count (M12 Stage) --------
+let gen7ShapeFailures = 0;
+for (const p of gen7) {
+  const keys = Object.keys(p.stats).sort();
+  const expectedKeys = [...GEN4_KEYS].sort();
+  if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) {
+    fail(`gen7-shape #${String(p.id).padStart(3, "0")} ${p.name} has stat keys [${keys.join(",")}], expected [${expectedKeys.join(",")}]`);
+    gen7ShapeFailures++;
+  }
+}
+if (gen7ShapeFailures === 0) pass(`gen7-shape: all ${gen7.length} entries have exactly {hp,atk,def,spa,spd,spe}`);
+
+// -- Check 3i: gen6 == gen7 stats for ids 1-721, EXCEPT the 25-species
+// Gen VII stat-increase wave (EXPECTED_GEN6_GEN7_STAT_DIFFS above) -------
+assertStatDiffs(6, 7, EXPECTED_GEN6_GEN7_STAT_DIFFS);
 
 const GEN1_SPC_ASSERTIONS = [
   { id: 65, name: "alakazam", spc: 135 },

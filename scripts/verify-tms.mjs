@@ -113,7 +113,18 @@ const FILES = [
   { key: "black-white", gen: 5, counts: { tm: 95, hm: 6, tr: 0 } },
   { key: "black-2-white-2", gen: 5, counts: { tm: 95, hm: 6, tr: 0 } },
   { key: "x-y", gen: 6, counts: { tm: 100, hm: 5, tr: 0 } },
-  { key: "omega-ruby-alpha-sapphire", gen: 6, counts: { tm: 100, hm: 7, tr: 0 } }
+  { key: "omega-ruby-alpha-sapphire", gen: 6, counts: { tm: 100, hm: 7, tr: 0 } },
+  // M12 Stage: Generation VII is the first generation with hm:0 -- Sun/
+  // Moon and Ultra Sun/Ultra Moon have no HMs at all (replaced by the
+  // Ride Pager system), and Let's Go Pikachu/Let's Go Eevee has neither
+  // HMs nor abilities/held items (see verify-capabilities.mjs, out of
+  // scope here). The structural loop below (counts.hm === hms.length,
+  // and the 1..hmCount contiguity loop, which is a no-op body when
+  // hmCount is 0) already tolerates hm:0 without any special-casing --
+  // confirmed by reading the loop rather than assuming.
+  { key: "sun-moon", gen: 7, counts: { tm: 100, hm: 0, tr: 0 } },
+  { key: "ultra-sun-ultra-moon", gen: 7, counts: { tm: 100, hm: 0, tr: 0 } },
+  { key: "lets-go-pikachu-lets-go-eevee", gen: 7, counts: { tm: 60, hm: 0, tr: 0 } }
 ];
 
 let failures = 0;
@@ -363,6 +374,47 @@ if (xy && oras) {
   );
 }
 
+// Generation VII: sun-moon and ultra-sun-ultra-moon share an IDENTICAL
+// roster (100 TMs, 0 HMs -- Bulbapedia "List_of_TMs" section
+// "Generation VII" documents one shared table for all four games, no
+// per-game footnotes this time, unlike Gen VI's TM94 split). Let's Go
+// Pikachu/Let's Go Eevee is NOT a subset or a renumbering of that list --
+// it has its own independent 60-move roster (Bulbapedia's LGPE-specific
+// table on the same page) that shares 39 move names with sun-moon's
+// pool but at different TM numbers throughout: verified empirically that
+// zero of the 60 shared TM-number slots (TM01-TM60) carry the same move
+// in both files.
+if (dataByKey.get("sun-moon") && dataByKey.get("ultra-sun-ultra-moon")) {
+  check(
+    "sun-moon === ultra-sun-ultra-moon",
+    deepEqual(dataByKey.get("sun-moon"), dataByKey.get("ultra-sun-ultra-moon"))
+  );
+}
+const sm7 = dataByKey.get("sun-moon");
+const lgpe = dataByKey.get("lets-go-pikachu-lets-go-eevee");
+if (sm7 && lgpe) {
+  let sameSlotCount = 0;
+  for (let n = 1; n <= 60; n++) {
+    const a = sm7.find((e) => e.kind === "tm" && e.number === n);
+    const b = lgpe.find((e) => e.kind === "tm" && e.number === n);
+    if (a && b && a.move === b.move) sameSlotCount++;
+  }
+  check(
+    "lets-go-pikachu-lets-go-eevee shares no TM-number slot with sun-moon (independent numbering)",
+    sameSlotCount === 0,
+    `${sameSlotCount} matching slots`
+  );
+  check(
+    "lets-go-pikachu-lets-go-eevee has exactly 0 HMs",
+    lgpe.filter((e) => e.kind === "hm").length === 0
+  );
+  check("sun-moon has exactly 0 HMs", sm7.filter((e) => e.kind === "hm").length === 0);
+}
+const usum7 = dataByKey.get("ultra-sun-ultra-moon");
+if (usum7) {
+  check("ultra-sun-ultra-moon has exactly 0 HMs", usum7.filter((e) => e.kind === "hm").length === 0);
+}
+
 // ---------------------------------------------------------------------
 // 3. Registry/data-file coverage
 // ---------------------------------------------------------------------
@@ -378,9 +430,18 @@ if (xy && oras) {
 // on this explicit allowlist; anything else still fails loudly, so a
 // genuine typo/stray data file (e.g. a misspelled version group name) is
 // still caught. Remove an entry once its games are registered in
-// games.ts. M11-d flip: x-y / omega-ruby-alpha-sapphire are now
-// registered as games.ts entries, so this allowlist is empty again.
-const PENDING_VERSION_GROUPS = new Set([]);
+// games.ts. M12 Stage 1 (2026-09-08): sun-moon / ultra-sun-ultra-moon /
+// lets-go-pikachu-lets-go-eevee are seeded and verified now, staged the
+// same way M11's Gen VI files were staged ahead of the M11-d flip --
+// TARGET_GENS stays [1..6] (STAGED_GENS is [1..6,7], the staging-only
+// superset), so games.ts registers no Gen VII games yet. Remove all
+// three at the M12 flip once sun/moon/ultra-sun/ultra-moon/let's-go-
+// pikachu/let's-go-eevee are registered in games.ts.
+const PENDING_VERSION_GROUPS = new Set([
+  "sun-moon",
+  "ultra-sun-ultra-moon",
+  "lets-go-pikachu-lets-go-eevee"
+]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
@@ -560,7 +621,32 @@ const HARD = [
   { file: "omega-ruby-alpha-sapphire", machine: "hm04", move: "strength" },
   { file: "omega-ruby-alpha-sapphire", machine: "hm05", move: "waterfall" },
   { file: "omega-ruby-alpha-sapphire", machine: "hm06", move: "rock-smash" },
-  { file: "omega-ruby-alpha-sapphire", machine: "hm07", move: "dive" }
+  { file: "omega-ruby-alpha-sapphire", machine: "hm07", move: "dive" },
+
+  // Generation VII (sun-moon.json's roster shared byte-for-byte with
+  // ultra-sun-ultra-moon.json -- see the deep-equal check above; no HMs
+  // in either). Transcribed from Bulbapedia "List_of_TMs" section
+  // "Generation VII", the Sun/Moon/Ultra Sun/Ultra Moon table.
+  { file: "sun-moon", machine: "tm01", move: "work-up" },
+  { file: "sun-moon", machine: "tm10", move: "hidden-power" },
+  { file: "sun-moon", machine: "tm26", move: "earthquake" },
+  { file: "sun-moon", machine: "tm44", move: "rest" },
+  { file: "sun-moon", machine: "tm50", move: "overheat" },
+  { file: "sun-moon", machine: "tm94", move: "surf" },
+  { file: "sun-moon", machine: "tm100", move: "confide" },
+  { file: "ultra-sun-ultra-moon", machine: "tm01", move: "work-up" },
+  { file: "ultra-sun-ultra-moon", machine: "tm94", move: "surf" },
+  { file: "ultra-sun-ultra-moon", machine: "tm100", move: "confide" },
+
+  // Let's Go Pikachu/Let's Go Eevee: its own independent 60-TM roster,
+  // no HMs. Transcribed from Bulbapedia "List_of_TMs" section
+  // "Generation VII", the dedicated Let's Go Pikachu/Let's Go Eevee
+  // table.
+  { file: "lets-go-pikachu-lets-go-eevee", machine: "tm01", move: "headbutt" },
+  { file: "lets-go-pikachu-lets-go-eevee", machine: "tm10", move: "dig" },
+  { file: "lets-go-pikachu-lets-go-eevee", machine: "tm41", move: "earthquake" },
+  { file: "lets-go-pikachu-lets-go-eevee", machine: "tm47", move: "surf" },
+  { file: "lets-go-pikachu-lets-go-eevee", machine: "tm60", move: "megahorn" }
 ];
 
 console.log("Hard assertions:");

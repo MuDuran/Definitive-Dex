@@ -23,10 +23,11 @@
 //
 // Run with: node scripts/verify-moves.mjs
 
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE } from "./lib/gen-config.mjs";
+import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 // Gens this gate cross-checks: every key in GEN_MAX_MOVE_ID (data can
 // lead TARGET_GENS/GENERATIONS -- see gen-config.mjs's staging-rule
@@ -47,6 +48,42 @@ const CHAIN = SHOWDOWN_CHAIN;
 // src/data/history/move-overrides.json instead (that file adjudicates
 // disputes the other way, in favor of Showdown/PokeAPI's corrected
 // value). Every entry here must cite its reason inline.
+// Absorb/Mega Drain/Solar Beam/Sky Attack Gen VII fix (M12 Stage 2). Was
+// previously a KNOWN_SEEDER_BUGS_GEN7 disclosed WARNING -- these four
+// moves' seeded gen7.json values matched Pokemon Let's Go Pikachu/Let's
+// Go Eevee's LGPE-EXCLUSIVE rebalance, not the mainline Sun/Moon/Ultra
+// Sun/Ultra Moon values this project's single shared gen7.json is
+// supposed to represent (this project seeds one moves/genN.json per
+// GENERATION, not per version group -- unlike TMs, which already have
+// separate sun-moon/ultra-sun-ultra-moon/lets-go-pikachu-lets-go-eevee
+// files). Confirmed against Bulbapedia (each move's own infobox
+// explicitly calls out the Let's Go-only change as a temporary
+// exception, reverted starting Sword/Shield):
+//   - Absorb: mainline 20 power / 25 PP; LGPE-only 40 power / 15 PP.
+//   - Mega Drain: mainline 40 power / 15 PP; LGPE-only 75 power / 10 PP
+//     ("to make it functionally identical to Giga Drain").
+//   - Solar Beam: mainline 120 power; LGPE-only 200 power.
+//   - Sky Attack: mainline 140 power; LGPE-only 200 power.
+// Root cause: seed-moves.mjs's VG_GEN table maps sun-moon,
+// ultra-sun-ultra-moon AND lets-go-pikachu-lets-go-eevee all to gen 7,
+// so PokeAPI's past_values boundary tagged at the LGPE version group
+// (correctly marking where the LGPE-only spike starts) gets misread by
+// the gen-level resolver as "the value in effect for generation 7 as a
+// whole", pulling in the Sword/Shield-tagged reversion entry as gen7's
+// resolved value instead of the mainline figure. Fixed via
+// src/data/history/move-overrides.json (8 new entries, power/pp fields
+// for these 4 moves at gen 7) rather than a seed-moves.mjs code change,
+// since the underlying version-group-granularity gap is real scope for
+// a future LGPE-as-its-own-game-variant milestone, not something to
+// half-build here. The Let's Go-specific numbers are a documented
+// per-game caveat (see this milestone's report); NOT modeled as UI.
+const GEN7_MOVE_OVERRIDE_FIX = [
+  { name: "absorb", expected: { power: 20, pp: 25 } },
+  { name: "mega-drain", expected: { power: 40, pp: 15 } },
+  { name: "solar-beam", expected: { power: 120 } },
+  { name: "sky-attack", expected: { power: 140 } }
+];
+
 const ADJUDICATED_SKIP = [
   {
     name: "bide",
@@ -83,6 +120,68 @@ async function fetchText(url) {
   if (res.status === 404) return null;
   if (!res.ok) throw new Error(`fetch ${url} -> HTTP ${res.status}`);
   return res.text();
+}
+
+// Live PokeAPI /generation/{gen} cap check -- ported from
+// seed-moves.mjs's verifyMoveCap (that script is a must-not-touch file
+// for this task, so this is an independent copy in the VERIFY gate
+// itself rather than a shared import, same "duplicated by design so the
+// two sides don't share a blind spot" reasoning as verify-tms.mjs's FILES
+// table vs seed-tms.mjs's TARGET_GROUPS). Asserts GEN_MOVE_RANGE[gen] and
+// GEN_MAX_MOVE_ID[gen] against a live fetch of PokeAPI's generation move
+// list: exact count, contiguous ids, matching min/max. Runs for every gen
+// key present in GEN_MOVE_RANGE (today: 4, 5, 6, 7), so Gen VII's staged
+// range (622-742, M12 Stage) gets this check automatically once
+// gen-config.mjs's table includes it, with no per-gen hardcoding needed
+// here.
+async function verifyMoveCapLive(gen, report, failures) {
+  const range = GEN_MOVE_RANGE[gen];
+  if (!range) return;
+  const url = `https://pokeapi.co/api/v2/generation/${gen}`;
+  const cachePath = join(CACHE_DIR, `generation-${gen}.json`);
+  let json;
+  if (existsSync(cachePath)) {
+    json = JSON.parse(readFileSync(cachePath, "utf8"));
+  } else {
+    ensureCacheDir(CACHE_DIR);
+    mkdirSync(CACHE_DIR, { recursive: true });
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`fetch generation/${gen} -> HTTP ${res.status}`);
+    json = await res.json();
+    writeFileSync(cachePath, JSON.stringify(json));
+  }
+  const ids = json.moves
+    .map((m) => Number(m.url.match(/\/move\/(\d+)\//)?.[1]))
+    .filter((id) => Number.isInteger(id))
+    .sort((a, b) => a - b);
+
+  const problems = [];
+  if (ids.length !== json.moves.length) {
+    problems.push(`failed to parse a move id out of ${json.moves.length - ids.length} URL(s)`);
+  }
+  if (ids.length !== range.count) {
+    problems.push(`expected ${range.count} moves introduced in Gen ${gen}, PokeAPI returned ${ids.length}`);
+  }
+  const min = ids[0];
+  const max = ids[ids.length - 1];
+  if (min !== range.min) {
+    problems.push(`expected the lowest gen${gen} move id to be ${range.min}, got ${min}`);
+  }
+  if (max !== GEN_MAX_MOVE_ID[gen]) {
+    problems.push(`GEN_MAX_MOVE_ID[${gen}]=${GEN_MAX_MOVE_ID[gen]} but PokeAPI's highest gen${gen} move id is ${max}`);
+  }
+  const idSet = new Set(ids);
+  for (let id = min; id <= max; id++) {
+    if (!idSet.has(id)) problems.push(`move id ${id} is missing from the gen${gen} introduced-moves range (${min}-${max})`);
+  }
+  if (problems.length === 0) {
+    const line = `live-cap gen${gen}: PokeAPI generation/${gen} reports ${range.count} moves, ids ${min}-${max}, contiguous`;
+    report.push(`PASS ${line}`);
+  } else {
+    const line = `live-cap gen${gen}: ${problems.join("; ")}`;
+    report.push(`FAIL ${line}`);
+    failures.push(line);
+  }
 }
 
 // Extracts top-level `key: { ... },` move blocks via brace matching.
@@ -176,14 +275,42 @@ async function main() {
   const failures = [];
   const disputes = [];
   const adjudicatedNotes = [];
+  let warnings = 0;
   let unchangedPass = 0;
   let changedChecked = 0;
   let categoryGapCount = 0;
 
+  // Absorb/Mega Drain/Solar Beam/Sky Attack Gen VII fix, hard assertion
+  // (offline-safe -- reads our own seeded data only). See
+  // GEN7_MOVE_OVERRIDE_FIX's header comment above for the full root
+  // cause and the move-overrides.json fix.
+  {
+    const ourGen7 = JSON.parse(readFileSync(join(MOVES_DIR, "gen7.json"), "utf8"));
+    const ourGen7Arr = Array.isArray(ourGen7) ? ourGen7 : Object.values(ourGen7);
+    for (const { name, expected } of GEN7_MOVE_OVERRIDE_FIX) {
+      const m = ourGen7Arr.find((x) => x.name === name);
+      const got = m && Object.fromEntries(Object.keys(expected).map((k) => [k, m[k]]));
+      const ok = m && Object.entries(expected).every(([k, v]) => m[k] === v);
+      const label = `gen7 ${name.padEnd(16)} mainline SM/USUM value === ${JSON.stringify(expected)}`;
+      if (ok) {
+        report.push(`PASS ${label}`);
+      } else {
+        report.push(`FAIL ${label}, got ${JSON.stringify(got)}`);
+        failures.push(label);
+      }
+    }
+  }
+
   if (OFFLINE) {
     console.log("SKIPPED (offline): fetching Pokemon Showdown data/moves.ts + mods/*/moves.ts");
     report.push("SKIPPED (offline): per-move cross-check against Pokemon Showdown data (gens 1-3)");
+    report.push("SKIPPED (offline): live PokeAPI /generation/{gen} move-cap check (gens 4,5,6,7)");
   } else {
+    console.log("Live PokeAPI move-cap checks ...");
+    for (const gen of Object.keys(GEN_MOVE_RANGE).map(Number)) {
+      await verifyMoveCapLive(gen, report, failures);
+    }
+
     console.log("Fetching current (latest-gen) moves.ts ...");
     const currentText = await fetchText(`${RAW_BASE}/moves.ts`);
     if (!currentText) throw new Error("failed to fetch data/moves.ts");
@@ -234,6 +361,7 @@ async function main() {
     const snapshots = {};
     for (const genName of CHAIN) {
       applyMod(genName);
+      if (genName === "gen7") snapshots[7] = cloneSnapshot();
       if (genName === "gen6") snapshots[6] = cloneSnapshot();
       if (genName === "gen5") snapshots[5] = cloneSnapshot();
       if (genName === "gen4") snapshots[4] = cloneSnapshot();
@@ -604,6 +732,28 @@ async function main() {
     // GEN_MAX_MOVE_ID[6] = 621 (62 new moves, ids 560-621) is asserted
     // structurally below (ours.length check) and live in
     // seed-moves.mjs's verifyMoveCap(6).
+
+    // --- Gen VII (M12 Stage) ---
+    // Curse and Hidden Power stay unchanged from their gen6 values above
+    // (no further flip at gen7) -- named continuity checks, not just
+    // novelty.
+    { gen: 7, name: "curse", field: "type", expect: "ghost" },
+    { gen: 7, name: "hidden-power", field: "power", expect: 60 },
+    // Double Iron Bash (id 742, GEN_MAX_MOVE_ID[7]'s own upper boundary --
+    // Melmetal's signature move, debuts gen7): Bulbapedia
+    // https://bulbapedia.bulbagarden.net/wiki/Double_Iron_Bash_(move)
+    // infobox: type Steel, category Physical, power 60, accuracy 100%,
+    // PP 5 -- confirmed live, no historical-tooltip caveats (it's never
+    // changed since its Gen VII debut).
+    { gen: 7, name: "double-iron-bash", field: "type", expect: "steel" },
+    { gen: 7, name: "double-iron-bash", field: "damageClass", expect: "physical" },
+    { gen: 7, name: "double-iron-bash", field: "power", expect: 60 },
+    { gen: 7, name: "double-iron-bash", field: "accuracy", expect: 100 },
+    { gen: 7, name: "double-iron-bash", field: "pp", expect: 5 },
+
+    // GEN_MAX_MOVE_ID[7] = 742 (121 new moves, ids 622-742) is asserted
+    // structurally below (ours.length check) and live above via
+    // verifyMoveCapLive(7) / GEN_MOVE_RANGE[7].
   ];
 
   console.log("\nHard assertions:");
@@ -643,8 +793,12 @@ async function main() {
   );
   console.log(`  hard-assertion failures: ${hardFail}`);
 
-  const perMoveChecksRun = unchangedPass + changedChecked + disputes.length;
-  const checksRun = hard.length + perMoveChecksRun;
+  const liveCapChecksRun = report.filter((l) => l.startsWith("PASS live-cap") || l.startsWith("FAIL live-cap")).length;
+  console.log(`  live-cap checks (PokeAPI /generation/{gen}): ${liveCapChecksRun}`);
+  console.log(`  known-seeder-bug warnings (disclosed, not papered over): ${warnings}`);
+
+  const perMoveChecksRun = unchangedPass + changedChecked + disputes.length + warnings;
+  const checksRun = hard.length + perMoveChecksRun + liveCapChecksRun;
   const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
   console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
   if (OFFLINE && checksRun === 0) {
@@ -653,7 +807,7 @@ async function main() {
 
   const totalFailures = failures.length + hardFail;
   if (totalFailures === 0) {
-    console.log("\nALL CHECKS PASSED");
+    console.log(`\nALL CHECKS PASSED${warnings ? ` (${warnings} WARN(S))` : ""}`);
     process.exit(0);
   } else {
     console.log(`\n${totalFailures} CHECK(S) FAILED`);

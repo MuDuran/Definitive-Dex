@@ -19,7 +19,11 @@
 // GEN_MAX_SPECIES[6] = 721 (Volcanion) -- M11-a, Gen VI species range
 // 650-721 (Chespin-Volcanion), confirmed live against PokeAPI
 // /pokedex/{12,13,14,15} (kalos-central/coastal/mountain, updated-hoenn).
-export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649, 6: 721 };
+// GEN_MAX_SPECIES[7] = 809 (Melmetal) -- M12 Stage 1, Gen VII range
+// 722-809, confirmed live against PokeAPI /generation/7 and the Alola/
+// Let's Go regional dexes. This staged bound intentionally does not widen
+// src/lib/games.ts or any runtime generation resolver.
+export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649, 6: 721, 7: 809 };
 
 // GEN_MAX_MOVE_ID[4] = 467 (Shadow Force) -- confirmed live against
 // PokeAPI /generation/4 `.moves`: exactly 113 moves introduced in
@@ -40,7 +44,8 @@ export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649, 6: 721 
 // Sapphire added 4 more -- Precipice Blades, Origin Pulse, Dragon
 // Ascent, Hyperspace Fury -- bringing the total to 621; 58+4=62 matches
 // the live PokeAPI count exactly).
-export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559, 6: 621 };
+// GEN_MAX_MOVE_ID[7] = 742 -- M12 Stage 1, the 121 Gen VII moves (622-742).
+export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559, 6: 621, 7: 742 };
 
 // Per-generation move-id range for the "live cap" assertion (verifyMoveCap
 // in seed-moves.mjs / verify-moves.mjs): `min` is the lowest move id
@@ -54,7 +59,14 @@ export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559, 6: 621 
 // (not TARGET_GENS) is what actually drives which gens get the live
 // check, decoupled from the GENERATIONS flip switch.
 // gen 6 added as part of M11 Task b, same live-cap shape as gen 4/5.
-export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 }, 5: { min: 468, count: 92 }, 6: { min: 560, count: 62 } };
+// Gen VII adds move ids 622-742 (121 moves), confirmed by the live
+// PokeAPI /generation/7 list and kept in the staged data lane.
+export const GEN_MOVE_RANGE = {
+  4: { min: 355, count: 113 },
+  5: { min: 468, count: 92 },
+  6: { min: 560, count: 62 },
+  7: { min: 622, count: 121 }
+};
 
 // NATIONAL_MAX bumped 386 -> 493 in M9c part 2, now that Gen IV sprites
 // (diamond-pearl, platinum, heartgold-soulsilver + a widened default.json)
@@ -155,7 +167,7 @@ export const GEN_MOVE_RANGE = { 4: { min: 355, count: 113 }, 5: { min: 468, coun
 // seed:type-chart) was re-run after this bump per docs/HANDOFF.md's
 // "bump a shared constant -> run every seeder" rule; see the M11-a
 // session record in HANDOFF.md for the result.
-export const NATIONAL_MAX = 721;
+export const NATIONAL_MAX = 809;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
@@ -172,6 +184,11 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 // verify-type-chart.mjs.
 export const TARGET_GENS = [1, 2, 3, 4, 5, 6];
 
+// Staged generation data is seeded and verified ahead of runtime activation.
+// Keep TARGET_GENS untouched: it is the activation/runtime parity switch and
+// must continue to match src/lib/games.ts GENERATIONS until a later milestone.
+export const STAGED_GENS = [...TARGET_GENS, 7];
+
 // Regional dex JSON files (src/data/dex/*.json) that provide national-id
 // -> name coverage for the species range a generation ADDS (gen 3's entry
 // covers the whole 1-386 base range since gens 1-3 share one dex-name
@@ -183,5 +200,6 @@ export const GEN_DEX_REGIONS = {
   3: ["kanto", "original-johto", "hoenn"],
   4: ["original-sinnoh", "extended-sinnoh", "updated-johto"],
   5: ["original-unova", "updated-unova"],
-  6: ["kalos-central", "kalos-coastal", "kalos-mountain", "updated-hoenn"]
+  6: ["kalos-central", "kalos-coastal", "kalos-mountain", "updated-hoenn"],
+  7: ["original-alola", "updated-alola", "letsgo-kanto"]
 };

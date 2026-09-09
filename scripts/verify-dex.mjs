@@ -29,6 +29,33 @@
 // every boundary/Onix entry number below were confirmed identical
 // across PokeAPI, pokemondb, and Bulbapedia -- no adjudication needed.
 //
+// Gen VII dexes (M12 Stage) sources: PokeAPI `/pokedex/{original-alola,
+// updated-alola}` and the Let's Go Kanto dex (`/pokedex/letsgo-kanto`)
+// (live, seed-dex.mjs), cross-checked against pokemondb.net's per-game
+// pages below AND against Bulbapedia's "List of Pokemon by Alola
+// Pokedex number in Pokemon Sun and Moon" (302 entries, #001 Rowlet ..
+// #302 Marshadow, "though only 300 are required ... Magearna and
+// Marshadow are not required"), "... in Pokemon Ultra Sun and Ultra
+// Moon" (403 entries, #001 Rowlet .. #403 Zeraora, "only 400 are
+// required ... Magearna, Marshadow, and Zeraora [are exempt]"), and
+// "List of Pokemon by Kanto Pokedex number" (Let's Go section: 153
+// entries, #001 Bulbasaur .. #152 Meltan .. #153 Melmetal, "only 150 are
+// required ... Mew, Meltan, and Melmetal are not required"). All three
+// counts and boundary entries confirmed identical across PokeAPI and
+// Bulbapedia; pokemondb's sun-moon/ultra-sun-ultra-moon pages render the
+// SAME shape as X/Y's multi-section page (one page, several `<h2
+// id="dex-...">` sections: a full "Alola dex" section first, then four
+// per-island subsections that don't sum to the full dex on their own,
+// e.g. Melemele+Akala+Ula'ula+Poni on the sun-moon page are
+// 120+130+130+100=480, not 302, because islands overlap) -- confirmed
+// live (2026-09-08) that section 1 ("Alola dex") is the full,
+// non-overlapping regional dex matching PokeAPI's original-alola (302)
+// and updated-alola (403) exactly, so `section: 1` is used below, same
+// as the multi-dex X/Y page's per-region sections. pokemondb's Let's Go
+// page (slug "lets-go-pikachu-eevee", NOT "lets-go-pikachu-lets-go-
+// eevee", which 404s) is a plain single-section page like every
+// pre-Gen-VI game.
+//
 // Gen V dexes (M10 Task a) sources: PokeAPI `/pokedex/{original-unova,
 // updated-unova}` (live, seed-dex.mjs), cross-checked against
 // pokemondb.net's per-game pages below (game slugs black-white and
@@ -86,6 +113,9 @@ const kalosCentral = loadDex("kalos-central.json");
 const kalosCoastal = loadDex("kalos-coastal.json");
 const kalosMountain = loadDex("kalos-mountain.json");
 const updatedHoenn = loadDex("updated-hoenn.json");
+const originalAlola = loadDex("original-alola.json");
+const updatedAlola = loadDex("updated-alola.json");
+const letsgoKanto = loadDex("letsgo-kanto.json");
 const national = loadDex("national.json");
 
 let failures = 0;
@@ -115,7 +145,10 @@ const DEXES = [
   { key: "kalos-central", data: kalosCentral, expectedCount: 153 },
   { key: "kalos-coastal", data: kalosCoastal, expectedCount: 153 },
   { key: "kalos-mountain", data: kalosMountain, expectedCount: 151 },
-  { key: "updated-hoenn", data: updatedHoenn, expectedCount: 211 }
+  { key: "updated-hoenn", data: updatedHoenn, expectedCount: 211 },
+  { key: "original-alola", data: originalAlola, expectedCount: 302 },
+  { key: "updated-alola", data: updatedAlola, expectedCount: 403 },
+  { key: "letsgo-kanto", data: letsgoKanto, expectedCount: 153 }
 ];
 
 for (const { key, data, expectedCount, entriesStartAtZero } of DEXES) {
@@ -312,6 +345,87 @@ check(
   );
 }
 
+// Gen VII boundary entries (M12 Stage), confirmed live against PokeAPI
+// /pokedex/{original-alola,updated-alola,letsgo-kanto} and against
+// Bulbapedia's Alola/Kanto Pokedex list pages (see sources note above).
+check(
+  "original-alola #1 == rowlet",
+  originalAlola.find((e) => e.entryNumber === 1)?.name === "rowlet"
+);
+check(
+  "original-alola #302 == marshadow",
+  originalAlola.find((e) => e.entryNumber === 302)?.name === "marshadow"
+);
+check(
+  "updated-alola #1 == rowlet",
+  updatedAlola.find((e) => e.entryNumber === 1)?.name === "rowlet"
+);
+check(
+  "updated-alola #403 == zeraora",
+  updatedAlola.find((e) => e.entryNumber === 403)?.name === "zeraora"
+);
+check(
+  "letsgo-kanto #1 == bulbasaur",
+  letsgoKanto.find((e) => e.entryNumber === 1)?.name === "bulbasaur"
+);
+check(
+  "letsgo-kanto #152 == meltan",
+  letsgoKanto.find((e) => e.entryNumber === 152)?.name === "meltan"
+);
+check(
+  "letsgo-kanto #153 == melmetal",
+  letsgoKanto.find((e) => e.entryNumber === 153)?.name === "melmetal"
+);
+
+// Cross-dex containment facts (Gen VII), confirmed empirically rather
+// than assumed: original-alola's 302 species are a strict SUBSET of
+// updated-alola's 403 (the Ultra Sun/Ultra Moon dex is a superset that
+// adds 101 more species, Zeraora among them) -- unlike the three Kalos
+// dexes, which are pairwise disjoint (see the Kalos overlap check
+// below). Meltan/Melmetal (national #808/#809, Let's Go-exclusive
+// Mythicals) are genuinely ABSENT from both Alola dexes and present ONLY
+// in letsgo-kanto -- confirmed against Bulbapedia (neither Alola list
+// page includes them; the Let's Go Kanto list closes with them at
+// #152/#153).
+{
+  const originalAlolaIds = new Set(originalAlola.map((e) => e.id));
+  const updatedAlolaIds = new Set(updatedAlola.map((e) => e.id));
+  const notInUpdated = [...originalAlolaIds].filter((id) => !updatedAlolaIds.has(id));
+  check(
+    "original-alola's species are a strict subset of updated-alola's",
+    notInUpdated.length === 0,
+    notInUpdated.length ? `missing from updated-alola: ${JSON.stringify(notInUpdated)}` : ""
+  );
+}
+check(
+  "original-alola excludes meltan (#808) -- Let's Go-exclusive Mythical",
+  originalAlola.find((e) => e.id === 808) === undefined
+);
+check(
+  "original-alola excludes melmetal (#809) -- Let's Go-exclusive Mythical",
+  originalAlola.find((e) => e.id === 809) === undefined
+);
+check(
+  "updated-alola excludes meltan (#808) -- Let's Go-exclusive Mythical",
+  updatedAlola.find((e) => e.id === 808) === undefined
+);
+check(
+  "updated-alola excludes melmetal (#809) -- Let's Go-exclusive Mythical",
+  updatedAlola.find((e) => e.id === 809) === undefined
+);
+check(
+  "letsgo-kanto contains meltan (#808) at #152",
+  letsgoKanto.find((e) => e.id === 808)?.entryNumber === 152
+);
+check(
+  "letsgo-kanto contains melmetal (#809) at #153",
+  letsgoKanto.find((e) => e.id === 809)?.entryNumber === 153
+);
+check(
+  "letsgo-kanto contains returning species pikachu (#25) at #025 (classic Kanto ordering, id == entryNumber for #1-151)",
+  letsgoKanto.find((e) => e.id === 25)?.entryNumber === 25
+);
+
 // Returning-species proof for updated-unova: Psyduck (national #54) and
 // Riolu (national #447) both return from earlier generations, confirmed
 // at the same entry numbers across PokeAPI/pokemondb/Bulbapedia. Pikachu
@@ -394,6 +508,7 @@ check("national #151 == mew", national.find((e) => e.id === 151)?.name === "mew"
 check("national #493 == arceus", national.find((e) => e.id === 493)?.name === "arceus");
 check("national #649 == genesect", national.find((e) => e.id === 649)?.name === "genesect");
 check("national #721 == volcanion", national.find((e) => e.id === 721)?.name === "volcanion");
+check("national #809 == melmetal", national.find((e) => e.id === 809)?.name === "melmetal");
 
 // Cross-file consistency: every entry in every regional dex must agree
 // with national's row for that same national id on id/name/types.
@@ -466,7 +581,19 @@ const PDB_PAGES = {
   // omega-ruby-alpha-sapphire is a single-section page (0 dex-h2 markers,
   // confirmed live) -- `section` omitted, same as every other single-dex
   // page in this table.
-  "updated-hoenn": { url: "https://pokemondb.net/pokedex/game/omega-ruby-alpha-sapphire" }
+  "updated-hoenn": { url: "https://pokemondb.net/pokedex/game/omega-ruby-alpha-sapphire" },
+  // sun-moon's pokemondb page renders the full 302-entry "Alola dex" as
+  // its FIRST `<h2 id="dex-...">` section, followed by four per-island
+  // subsections that overlap and don't sum to 302 (confirmed live,
+  // 2026-09-08: Melemele 120 + Akala 130 + Ula'ula 130 + Poni 100 = 480)
+  // -- same multi-section shape as X/Y's page, so `section: 1` is used
+  // rather than leaving it unspecified.
+  "original-alola": { url: "https://pokemondb.net/pokedex/game/sun-moon", section: 1 },
+  "updated-alola": { url: "https://pokemondb.net/pokedex/game/ultra-sun-ultra-moon", section: 1 },
+  // Let's Go's pokemondb slug is "lets-go-pikachu-eevee", NOT
+  // "lets-go-pikachu-lets-go-eevee" (that 404s) -- confirmed live before
+  // writing this. Single-section page like every pre-Gen-VI game.
+  "letsgo-kanto": { url: "https://pokemondb.net/pokedex/game/lets-go-pikachu-eevee" }
 };
 
 const ENTRY_PATTERN =

@@ -85,12 +85,30 @@ const KEYS = {
     min: 1,
     max: GEN_MAX_SPECIES[6],
     exact: true
+  },
+  // Gen VII (M12 Stage 1 fix): ultra-sun-ultra-moon, generation-vii
+  // bucket. Verified live against PokeAPI /pokemon/806-809: this key's
+  // real coverage is exactly 1-807 (Zeraora), not the full 1-809 --
+  // Meltan (#808) and Melmetal (#809) are Let's Go Pikachu/Let's Go
+  // Eevee-exclusive Mythicals, genuinely absent from Sun/Moon/Ultra
+  // Sun/Ultra Moon, and PokeAPI's own
+  // sprites.versions["generation-vii"]["ultra-sun-ultra-moon"].front_default
+  // is null for both ids. Same shape as the firered-leafgreen sparse
+  // exception above -- seed-sprites.mjs now marks this key `sparse: true`
+  // and it lands with exactly 807 entries (confirmed by re-running
+  // `npm run seed:sprites`).
+  "ultra-sun-ultra-moon": {
+    pathSeg: "generation-vii/ultra-sun-ultra-moon",
+    min: 1,
+    max: 807,
+    exact: true
   }
 };
 
 const data = {};
 for (const key of Object.keys(KEYS)) data[key] = loadJson(key);
 const defaultData = loadJson("default");
+const USUM_KEY = "ultra-sun-ultra-moon";
 
 // -- Per-key checks -------------------------------------------------------
 
@@ -138,20 +156,23 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 
 // -- default.json -----------------------------------------------------------
 //
-// Bound is GEN_MAX_SPECIES[6] (721) as of M11 Task c, which actually
-// seeds Gen VI sprites (default.json's own coverage was widened to 721
-// by scripts/seed-sprites.mjs in this same task). Before this task the
-// bound read GEN_MAX_SPECIES[5] (649), because NATIONAL_MAX had already
-// bumped to 721 (M11-a, dex data) while default.json genuinely still
-// only covered 1-649 -- the same overload trap documented on
-// NATIONAL_MAX in gen-config.mjs. Kept reading GEN_MAX_SPECIES[N]
-// (highest *seeded* sprite generation) rather than NATIONAL_MAX
-// directly, so this bound and seed-sprites.mjs's TOTAL constant stay in
-// lockstep by construction the next time NATIONAL_MAX leads a not-yet-
-// seeded generation.
+// Bound is GEN_MAX_SPECIES[7] (809) as of M12 Stage 1's sprite fix, which
+// actually seeds default.json over the full Gen VII range -- unlike the
+// generation-vii/ultra-sun-ultra-moon KEY above (which genuinely stops at
+// 807), the modern `sprites.front_default` field IS populated for Meltan
+// (#808) and Melmetal (#809), confirmed live against PokeAPI /pokemon/808
+// and /pokemon/809 -- these are two different fields on the same
+// response, and only the generation-vii version bucket is missing them.
+// Before this fix the bound read GEN_MAX_SPECIES[6] (721), because
+// `npm run seed:sprites` aborted before ever reaching 809 (see the KEYS
+// comment above) -- same overload trap documented on NATIONAL_MAX in
+// gen-config.mjs. Kept reading GEN_MAX_SPECIES[N] (highest *seeded*
+// sprite generation) rather than NATIONAL_MAX directly, so this bound and
+// seed-sprites.mjs's TOTAL constant stay in lockstep by construction the
+// next time NATIONAL_MAX leads a not-yet-seeded generation.
 
 {
-  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[6];
+  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[7];
   const ids = Object.keys(defaultData).map(Number);
   const sorted = [...ids].sort((a, b) => a - b);
   const ok =
@@ -206,6 +227,15 @@ const SAMPLE = [
   ["omegaruby-alphasapphire", 650], // Chespin
   ["omegaruby-alphasapphire", 721] // Volcanion
 ];
+
+// Gen VII (M12 Stage 1 fix): ultra-sun-ultra-moon is seeded now (807
+// entries) -- sampled directly into SAMPLE below.
+SAMPLE.push(
+  [USUM_KEY, 1], // Bulbasaur
+  [USUM_KEY, 721], // Volcanion (last Gen VI species)
+  [USUM_KEY, 722], // Rowlet (first Gen VII species)
+  [USUM_KEY, 807] // Zeraora (last species this key covers)
+);
 
 if (OFFLINE) {
   report.push(`SKIPPED (offline): live HTTP sample (${SAMPLE.length} sprite URLs)`);
@@ -355,6 +385,21 @@ const TRANSPARENCY_SAMPLE = [
   ["omegaruby-alphasapphire", 721] // Volcanion (Gen VI, last species) -- colorType 6 (RGBA)
 ];
 
+// Gen VII (M12 Stage 1 fix): byte-level colorType checked live on the raw
+// PokeAPI-sprites URLs: all 7 sampled ids (1, 95, 493, 650, 721, 722, 807)
+// are uniformly colorType 6 (RGBA), no tRNS chunk -- unlike
+// x-y/omegaruby-alphasapphire's per-species mix, this key is uniform like
+// the Gen III/diamond-pearl/heartgold-soulsilver keys.
+TRANSPARENCY_SAMPLE.push(
+    [USUM_KEY, 1], // Bulbasaur
+    [USUM_KEY, 95], // Onix
+    [USUM_KEY, 493], // Arceus
+    [USUM_KEY, 650], // Chespin (Gen VI)
+    [USUM_KEY, 721], // Volcanion (Gen VI, last species)
+    [USUM_KEY, 722], // Rowlet (Gen VII, first species)
+    [USUM_KEY, 807] // Zeraora (last species this key covers)
+);
+
 function readUInt32BE(buf, off) {
   return (buf[off] << 24) | (buf[off + 1] << 16) | (buf[off + 2] << 8) | buf[off + 3];
 }
@@ -371,7 +416,13 @@ const EXPECTED_COLOR_TYPE = {
   "diamond-pearl": 6, // truecolor+alpha (RGBA)
   "heartgold-soulsilver": 6, // truecolor+alpha (RGBA)
   platinum: 3, // palette, transparency via tRNS chunk
-  "black-white": 3 // palette, transparency via tRNS chunk (same mechanism as platinum)
+  "black-white": 3, // palette, transparency via tRNS chunk (same mechanism as platinum)
+  // ultra-sun-ultra-moon (M12 Stage): uniformly colorType 6 (RGBA),
+  // verified live on the raw sprite URLs directly (see the
+  // TRANSPARENCY_SAMPLE comment above) -- same mechanism as diamond-
+  // pearl/heartgold-soulsilver, not the per-species mix x-y/
+  // omegaruby-alphasapphire use.
+  "ultra-sun-ultra-moon": 6
 };
 
 // Generation VI keys (x-y, omegaruby-alphasapphire), added M11 Task c:

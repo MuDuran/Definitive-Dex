@@ -28,7 +28,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, TARGET_GENS, GEN_DEX_REGIONS } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, STAGED_GENS, GEN_DEX_REGIONS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult, fetchTextCached } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -227,8 +227,45 @@ async function main() {
     }
   }
 
+  // Minior (#774) species-default-forme override (M12 Stage 2 fix).
+  //
+  // The "no baseSpecies field == the base forme for this id" heuristic
+  // above is correct for every other alt-forme species in Showdown's
+  // pokedex.ts (Giratina/Shaymin/Wormadam/Deoxys/etc. all keep their
+  // Pokedex-default forme as the no-baseSpecies entry) -- but Minior
+  // inverts it. Confirmed by reading the pinned data/pokedex.ts directly:
+  // the bare `minior` entry (no baseSpecies, num 774) holds Core Form's
+  // stats (hp 60 atk 100 def 60 spa 100 spd 60 spe 120), while
+  // `miniormeteor` -- which DOES carry `baseSpecies: "Minior"` AND
+  // `battleOnly: "Minior"` -- holds Meteor Form's stats (hp 60 atk 60
+  // def 100 spa 60 spd 100 spe 60). Showdown models this the way it does
+  // because Minior enters battle as Meteor Form and shatters into Core
+  // Form at 50% HP (a battle-mechanics detail), but Meteor Form is the
+  // species' canonical Pokedex/overworld appearance -- confirmed against
+  // Bulbapedia's Minior_(Pokemon) "Base stats" section (Meteor Form
+  // 60/60/100/60/100/60 total 440; Core Form 60/100/60/100/60/120 total
+  // 500) and against PokeAPI's own `is_default` variety for species 774,
+  // "minior-red-meteor". Abilities are identical between the two forms
+  // (Shields Down only, no hidden ability either way per Bulbapedia), so
+  // only baseStats needs correcting here. This only affects gen7.json --
+  // Minior debuted in Generation VII and neither the "current" pokedex.ts
+  // head nor mods/gen7/pokedex.ts overlay it, so there is no earlier-gen
+  // chain state to reconcile.
+  {
+    const meteorBody = currentEntries.get("miniormeteor");
+    const meteorStats = meteorBody ? extractBaseStats(meteorBody) : undefined;
+    if (!meteorStats) {
+      throw new Error("Minior override: could not find/extract miniormeteor baseStats from Showdown's current pokedex.ts");
+    }
+    const current = resolved.get(774);
+    if (!current) {
+      throw new Error("Minior override: id 774 missing from resolved map before override could be applied");
+    }
+    resolved.set(774, { baseStats: meteorStats, abilities: current.abilities });
+  }
+
   // Cross-validate id mapping against the curated dex JSON files, one
-  // range per generation in TARGET_GENS >= 3 (gens 1-2 have no dex-region
+  // range per generation in STAGED_GENS >= 3 (gens 1-2 have no dex-region
   // table of their own: their ids 1-251 are already covered by gen 3's
   // range, since gens 1-3 share the same 1-386 dex-name pool). Each
   // range covers the ids that generation's own regional dexes ADD
@@ -261,9 +298,10 @@ async function main() {
     return data.name;
   }
 
-  // TARGET_GENS now includes gen 6 (M11 flip) -- stats/abilities build
-  // for every gen >= 3 in TARGET_GENS, same as gens 3-5.
-  for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
+  // TARGET_GENS remains the runtime activation switch; STAGED_GENS also
+  // includes Gen VII so its stats/abilities are built and checked before
+  // runtime activation.
+  for (const gen of STAGED_GENS.filter((g) => g >= 3)) {
     // Bounds always read GEN_MAX_SPECIES, never NATIONAL_MAX: NATIONAL_MAX
     // means "the project's national-id ceiling", not "this generation's
     // own species range" (see the NATIONAL_MAX overload note above).
@@ -332,6 +370,51 @@ async function main() {
   // Snapshot storage, taken after applying each named boundary.
   const snapshots = {};
 
+  // Root-cause fix (M12 Stage 2), Tapu Koko/Lele/Bulu/Fini's missing
+  // Telepathy hidden ability in gen7.json.
+  //
+  // A mod entry's `abilities: {...}` object is, by design, a wholesale
+  // replacement of the whole nested object -- this matches Pokemon
+  // Showdown's OWN mod-loading semantics (confirmed by reading
+  // sim/dex.ts's `childTypedData[entryId] = { ...parentTypedData[entryId],
+  // ...childTypedData[entryId] }`, a SHALLOW top-level merge), and this
+  // project relies on that: a redeclared `abilities` field legitimately
+  // encodes a real historical fact, such as Pelipper only gaining its
+  // second regular slot (Drizzle) in Generation VII (verified live:
+  // mods/gen6/pokedex.ts explicitly declares `abilities: { 0: "Keen Eye",
+  // H: "Rain Dish" }` for pelipper, no slot 1 -- Bulbapedia's Pelipper
+  // page confirms "Keen Eye or Drizzle [Gen VII+]"), or Roggenrola/
+  // Vanillite-line/Koffing-line/Plusle/Minun/Duskull-line/Starly/
+  // Ferrothorn/Kecleon's various documented Gen VI/VII/VIII hidden- and
+  // regular-ability additions (all independently confirmed against
+  // Bulbapedia while investigating this fix -- see this milestone's
+  // report). A blind per-slot merge across every `mods/genN/pokedex.ts`
+  // entry would silently resurrect every one of those too early and is
+  // NOT applied here.
+  //
+  // The one case that genuinely is a bug, not a documented history, is a
+  // species whose Pokedex debut generation IS the generation an
+  // `inherit: true` mod entry patches, because there is no earlier
+  // "didn't have it yet" state such an entry could legitimately be
+  // asserting. Verified live against the pinned commit's
+  // mods/gen7/pokedex.ts: tapukoko/tapulele/tapubulu/tapufini (national
+  // ids 785-788, all Gen VII debuts, i.e. > GEN_MAX_SPECIES[6]) have
+  // `{ inherit: true, abilities: { 0: "<surge ability>" } }` entries --
+  // a no-op restatement of the SAME slot-0 value the head pokedex.ts
+  // already carries -- with no H slot, even though every Tapu's Hidden
+  // Ability (Telepathy) is confirmed on its own Bulbapedia page with NO
+  // generation-later marker (i.e. present since debut, Sun/Moon Island
+  // Scan). A scan of every `inherit: true` + partial-`abilities` entry
+  // across the full mods/{gen4,gen5,gen6,gen7,gen8}/pokedex.ts chain,
+  // cross-referenced against national ids 722-809 (Gen VII's own species
+  // range), found no other Gen-VII-debut species with this shape --
+  // these four Tapus are the only ones affected in that range. (Pre-
+  // existing species with a similar-shaped mod entry, e.g. Koffing/
+  // Weezing losing "H" in the SAME gen7 mod file, are NOT touched by
+  // this fix -- restoring their hidden slot at gen7 would be wrong,
+  // since Bulbapedia confirms Koffing/Weezing's Stench is Gen VIII+, not
+  // pre-existing; see this milestone's report for the full investigation
+  // trail, including the false leads ruled out along the way.)
   function applyMod(genName) {
     const text = modTexts[genName];
     if (!text) return; // no overlay file for this gen in this checkout
@@ -342,18 +425,32 @@ async function main() {
       const isInherit = /inherit:\s*true/.test(body);
       const current = resolved.get(num) ?? { baseStats: undefined, abilities: undefined };
       const baseStats = extractBaseStats(body);
-      const abilities = extractAbilities(body);
+      const abilitiesPatch = extractAbilities(body);
       if (!isInherit) {
-        // Wholly new definition; only override fields we track.
+        // Wholly new definition (no `inherit: true`) -- a full
+        // replacement is correct here, since this is a genuinely
+        // different data entry, not a partial historical patch.
         resolved.set(num, {
           baseStats: baseStats ?? current.baseStats,
-          abilities: abilities ?? current.abilities
+          abilities: abilitiesPatch ?? current.abilities
         });
         continue;
       }
+      // `inherit: true`: full replace in general (see header comment --
+      // matches real Showdown semantics and preserves every documented
+      // historical ability-addition case). The single narrow exception:
+      // a Gen VII mod entry for a Gen-VII-DEBUT species (num >
+      // GEN_MAX_SPECIES[6]) that omits the "H" slot inherits it from the
+      // current/head state instead -- see header comment for why this is
+      // the only safe generalization.
+      let abilities = abilitiesPatch ?? current.abilities;
+      const isGen7DebutSpecies = genName === "gen7" && num > GEN_MAX_SPECIES[6];
+      if (isGen7DebutSpecies && abilitiesPatch && abilitiesPatch.H === undefined && current.abilities?.H !== undefined) {
+        abilities = { ...abilitiesPatch, H: current.abilities.H };
+      }
       resolved.set(num, {
         baseStats: baseStats ?? current.baseStats,
-        abilities: abilities ?? current.abilities
+        abilities
       });
     }
   }
@@ -371,6 +468,9 @@ async function main() {
 
   for (const genName of CHAIN) {
     applyMod(genName);
+    // Gen VII (M12 Stage 1): snapshot the resolved map immediately after
+    // the "gen7" mod step, before any older-generation rollback is applied.
+    if (genName === "gen7") snapshots.gen7 = cloneSnapshot();
     // Gen V (M10 Task b): the resolved map right after applying the
     // "gen5" mod step is the Generation V historical state (Showdown's
     // gen5 mod is a B2W2-era snapshot -- see the file header note in
@@ -457,8 +557,25 @@ async function main() {
     if (hidden) allAbilityNames.add(hidden);
   }
 
+  // Gen VII (M12 Stage 1) raw ability lists, resolved from snapshots.gen7.
+  // This is a staged output: it is deliberately not imported by runtime
+  // game mappings until a later activation milestone.
+  const rawAbilitiesAllGen7 = new Map(); // id -> { regular: string[], hidden: string|undefined }
+  for (let id = 1; id <= GEN_MAX_SPECIES[7]; id++) {
+    const entry = snapshots.gen7.get(id);
+    if (!entry?.baseStats) throw new Error(`gen7 chain: missing baseStats for id ${id}`);
+    const abilitiesObj = entry.abilities ?? {};
+    const regular = ["0", "1"]
+      .filter((slot) => abilitiesObj[slot] !== undefined)
+      .map((slot) => toHyphenatedLower(abilitiesObj[slot]));
+    const hidden = abilitiesObj["H"] !== undefined ? toHyphenatedLower(abilitiesObj["H"]) : undefined;
+    rawAbilitiesAllGen7.set(id, { regular, hidden });
+    for (const a of regular) allAbilityNames.add(a);
+    if (hidden) allAbilityNames.add(hidden);
+  }
+
   console.log(
-    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3+gen4+gen5+gen6 range) from PokeAPI ...`
+    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3+gen4+gen5+gen6+gen7 range) from PokeAPI ...`
   );
   const abilityGenByName = new Map();
   const abilityFetchErrors = [];
@@ -483,6 +600,7 @@ async function main() {
     new Map(abilityOverridesFile.overrides.filter((o) => o.gen === gen).map((o) => [o.id, o.abilities]));
   const abilityOverridesGen5 = abilityOverridesFor(5);
   const abilityOverridesGen6 = abilityOverridesFor(6);
+  const abilityOverridesGen7 = abilityOverridesFor(7);
 
   // Curated fixes, one Map per gen whose intro-gen ability filter could
   // leave a species with zero regular abilities despite it genuinely
@@ -498,7 +616,7 @@ async function main() {
   // gen6's zero-checked-candidates set (M11 Task b): empty as of this
   // writing -- no species resolved with zero regular abilities after the
   // gen6 intro-gen filter across the full 1-721 range.
-  const ABILITY_FIXES = { 3: new Map(), 4: new Map(), 5: new Map(), 6: new Map() };
+  const ABILITY_FIXES = { 3: new Map(), 4: new Map(), 5: new Map(), 6: new Map(), 7: new Map() };
 
   // One build function drives gen1/2/3/4/5's output arrays. Each gen
   // reads baseStats from its own resolved-chain snapshot; gens 3-5 also
@@ -673,12 +791,22 @@ async function main() {
     abilityOverrides: abilityOverridesFor(6),
     statShape: "six"
   });
+  const gen7Out = buildGen(7, {
+    snapshot: snapshots.gen7,
+    hasAbilities: true,
+    hiddenAllowed: true,
+    rawAbilities: rawAbilitiesAllGen7,
+    abilityFixes: ABILITY_FIXES[7],
+    abilityOverrides: abilityOverridesFor(7),
+    statShape: "six"
+  });
   const gen2Out = buildGen(2, { snapshot: snapshots.gen2, hasAbilities: false, statShape: "six" });
   const gen1Out = buildGen(1, { snapshot: snapshots.gen1, hasAbilities: false, statShape: "five-spc" });
 
   const gen4HiddenCount = gen4Out.hiddenCount;
   const gen5HiddenCount = gen5Out.hiddenCount;
   const gen6HiddenCount = gen6Out.hiddenCount;
+  const gen7HiddenCount = gen7Out.hiddenCount;
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeOut(join(OUT_DIR, "gen1.json"), JSON.stringify(gen1Out), DRY_RUN);
@@ -694,6 +822,8 @@ async function main() {
   // gen6.json (M11) -- read by src/lib/gen-data.ts; verified by
   // verify-stats.mjs / verify-abilities.mjs.
   writeOut(join(OUT_DIR, "gen6.json"), JSON.stringify(gen6Out), DRY_RUN);
+  // gen7.json is staged only; runtime imports remain capped at Gen VI.
+  writeOut(join(OUT_DIR, "gen7.json"), JSON.stringify(gen7Out), DRY_RUN);
 
   // --- Summary ---
   function countDiffs(a, b, ids) {
@@ -728,10 +858,13 @@ async function main() {
   console.log(`  gen4.json: ${gen4Out.length} species`);
   console.log(`  gen5.json: ${gen5Out.length} species`);
   console.log(`  gen6.json: ${gen6Out.length} species`);
+  console.log(`  gen7.json: ${gen7Out.length} species`);
   console.log(`  gen5 ability slots isHidden:true: ${gen5HiddenCount}`);
   console.log(`  gen5 ability-overrides.json applied: ${abilityOverridesGen5.size} species`);
   console.log(`  gen6 ability slots isHidden:true: ${gen6HiddenCount}`);
   console.log(`  gen6 ability-overrides.json applied: ${abilityOverridesGen6.size} species`);
+  console.log(`  gen7 ability slots isHidden:true: ${gen7HiddenCount}`);
+  console.log(`  gen7 ability-overrides.json applied: ${abilityOverridesGen7.size} species`);
   console.log(
     `  species (of 386) whose gen3 base stats differ from current API stats: ${diffFromCurrent}`
   );

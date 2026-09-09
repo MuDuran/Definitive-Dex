@@ -92,6 +92,14 @@ const POOL_SIZE = 8;
 // (pokemondb.net/pokedex/game/x-y, §dex-central-kalos/coastal-kalos/
 // mountain-kalos); updated-hoenn is pokemondb.net/pokedex/game/
 // omega-ruby-alpha-sapphire, a single-section page (0 dex-h2 markers).
+// Gen VII additions (M12 Stage 1), cross-checked live against PokeAPI /
+// pokedex/{16,21,26}, PokémonDB's Sun/Moon, Ultra Sun/Ultra Moon, and
+// Let's Go Pikachu/Eevee tables, with Bulbapedia as the tiebreaker:
+//   original-alola (id 16): 302 entries, #001 rowlet -> #302 marshadow
+//   updated-alola (id 21): 403 entries, #001 rowlet -> #403 zeraora
+//   letsgo-kanto (id 26):  153 entries, #001 bulbasaur -> #153 melmetal
+// All three are 1-indexed. They remain staged JSON only until the Gen VII
+// runtime activation milestone.
 const POKEDEXES = {
   kanto: { expectedCount: 151, outFile: "kanto.json" },
   "original-johto": { expectedCount: 251, outFile: "original-johto.json" },
@@ -104,7 +112,10 @@ const POKEDEXES = {
   "kalos-central": { expectedCount: 153, outFile: "kalos-central.json" },
   "kalos-coastal": { expectedCount: 153, outFile: "kalos-coastal.json" },
   "kalos-mountain": { expectedCount: 151, outFile: "kalos-mountain.json" },
-  "updated-hoenn": { expectedCount: 211, outFile: "updated-hoenn.json" }
+  "updated-hoenn": { expectedCount: 211, outFile: "updated-hoenn.json" },
+  "original-alola": { expectedCount: 302, outFile: "original-alola.json" },
+  "updated-alola": { expectedCount: 403, outFile: "updated-alola.json" },
+  "letsgo-kanto": { expectedCount: 153, outFile: "letsgo-kanto.json" }
 };
 
 mkdirSync(OUT, { recursive: true });

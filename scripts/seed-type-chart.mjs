@@ -36,7 +36,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TARGET_GENS } from "./lib/gen-config.mjs";
+import { STAGED_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -67,11 +67,11 @@ const GENERATION_NUMBER = {
 // unchanged 17x17 table too -- Bulbapedia's page title for this chart is
 // literally "Generations II-V chart", i.e. Gen V is explicitly included
 // in the span with no revisions.
-// Gen VI adds Fairy (18 types); TARGET_GENS now includes 6 (M11 flip).
+// Gen VI adds Fairy (18 types); the staged set also includes Gen VII (M12).
 // The charts[4]!==charts[5] deep-equal throw below is deliberately NOT
 // extended to gen 6 (gen 6's chart genuinely differs from gen 5's: Fairy
 // plus the Steel resist changes).
-const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17, 6: 18 };
+const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17, 6: 18, 7: 18 };
 
 // Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this
 // only if PokeAPI's past_damage_relations reconstruction is ever found to
@@ -205,8 +205,8 @@ function buildChartForGen(types, g) {
   return sorted;
 }
 
-// TARGET_GENS now includes gen 6 (M11 flip) -- write a gen{N}.json for
-// every gen in TARGET_GENS.
+// Write a gen{N}.json for every staged generation. TARGET_GENS remains the
+// runtime activation switch and is intentionally not widened here.
 
 async function main() {
   const ids = await fetchAllTypeIds();
@@ -217,7 +217,7 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
   const charts = {};
-  for (const g of TARGET_GENS) {
+  for (const g of STAGED_GENS) {
     const chart = buildChartForGen(types, g);
     charts[g] = chart;
     writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart), DRY_RUN);
@@ -249,6 +249,13 @@ async function main() {
     throw new Error("gen4 and gen5 charts differ but must be identical (17x17 chart is unchanged across Gens II-V)");
   }
   if (charts[5]) console.log("gen4 === gen5: OK (independently seeded, deep-equal confirmed)");
+
+  // Gen VII made no type-chart changes after Gen VI. Seed gen7 independently
+  // and assert equality rather than copying gen6.json.
+  if (charts[7] && JSON.stringify(charts[6]) !== JSON.stringify(charts[7])) {
+    throw new Error("gen6 and gen7 charts differ but must be identical (Gen VII retained the Gen VI chart)");
+  }
+  if (charts[7]) console.log("gen6 === gen7: OK (independently seeded, deep-equal confirmed)");
 
   // Gen VI (M11 Task c): Fairy debuts (18 types) and Steel loses its
   // Dark/Ghost resistances -- so gen6.json must NOT deep-equal gen5.json

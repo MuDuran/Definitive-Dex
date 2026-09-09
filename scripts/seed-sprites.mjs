@@ -33,8 +33,11 @@ const BASE = "https://pokeapi.co/api/v2";
 // lockstep (the trap the previous 493 bump caught: a diverging seeder
 // and verifier can no longer both be satisfied). Bumped to
 // GEN_MAX_SPECIES[6] (721) in M11 Task c now that x-y/
-// omegaruby-alphasapphire sprite data is seeded too.
-const TOTAL = GEN_MAX_SPECIES[6];
+// omegaruby-alphasapphire sprite data is seeded too. M12 Stage 1 widens
+// the staged default coverage to Gen VII's 809 species and adds the
+// generation-vii/ultra-sun-ultra-moon key; runtime sprite mappings remain
+// unchanged until activation.
+const TOTAL = GEN_MAX_SPECIES[7];
 const POOL_SIZE = 8;
 
 // Sprite key -> [generation bucket, expected id coverage].
@@ -117,6 +120,17 @@ const POOL_SIZE = 8;
 // id range) -- see verify-sprites.mjs's ALLOWED_COLOR_TYPES set, which
 // replaces the single-value EXPECTED_COLOR_TYPE pin used for every
 // earlier generation's keys.
+// Gen VII (M12 Stage 1): ultra-sun-ultra-moon is staged from PokeAPI's
+// generation-vii sprite bucket. Verified live against /pokemon/806..809:
+// PokeAPI's generation-vii/ultra-sun-ultra-moon bucket genuinely only
+// covers ids 1-807 (Zeraora) -- ids 808/809 (Meltan/Melmetal) both return
+// null for this key, matching the fact that Meltan/Melmetal are Let's
+// Go-exclusive and were never in Sun/Moon/Ultra Sun/Ultra Moon. Marked
+// `sparse: true`, same escape hatch firered-leafgreen uses. default.json
+// still reaches the full 1-809: the modern sprites.front_default IS
+// populated for Meltan/Melmetal (confirmed live), unlike the gen-vii
+// version bucket -- these are two different fields on the same /pokemon
+// response, and only the latter is genuinely absent for these two ids.
 const KEYS = {
   "red-blue": { gen: "generation-i", maxId: 151, transparentPreferred: true },
   yellow: { gen: "generation-i", maxId: 151, transparentPreferred: true },
@@ -131,7 +145,8 @@ const KEYS = {
   "heartgold-soulsilver": { gen: "generation-iv", maxId: GEN_MAX_SPECIES[4] },
   "black-white": { gen: "generation-v", maxId: GEN_MAX_SPECIES[5] },
   "x-y": { gen: "generation-vi", maxId: GEN_MAX_SPECIES[6] },
-  "omegaruby-alphasapphire": { gen: "generation-vi", maxId: GEN_MAX_SPECIES[6] }
+  "omegaruby-alphasapphire": { gen: "generation-vi", maxId: GEN_MAX_SPECIES[6] },
+  "ultra-sun-ultra-moon": { gen: "generation-vii", maxId: GEN_MAX_SPECIES[7], sparse: true }
 };
 
 mkdirSync(OUT, { recursive: true });
