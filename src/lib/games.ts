@@ -111,6 +111,24 @@ export interface Game {
    * Every other game omits this field (defaults to false/undefined).
    */
   closedDex?: boolean;
+  /**
+   * True when this game's actual move data (power/accuracy/PP) diverges
+   * from the mainline values the project ships for its generation in
+   * `src/data/moves/gen{N}.json`. That file holds ONE set of numbers per
+   * generation, adjudicated to the mainline titles (M12: Sun/Moon/USUM for
+   * Gen VII) -- correct for most games in the generation but wrong for a
+   * game whose own version group rebalances a subset of moves.
+   * Let's Go Pikachu/Eevee is the first case (confirmed against
+   * Bulbapedia per-move pages: Absorb, Mega Drain, Solar Beam, Sky Attack
+   * all differ, and that list is known not to be exhaustive -- see
+   * docs/DATA-SOURCES.md's "Known gap" section). Until the real
+   * per-version-group override mechanism lands (planned for M14, which
+   * needs the same machinery for Legends Arceus), this flag only drives a
+   * caveat banner on pages that render move data -- it does not change
+   * which numbers are shown. Every other game omits this field (defaults
+   * to false/undefined).
+   */
+  movesDivergeFromMainline?: boolean;
 }
 
 export interface GameCapabilities {
@@ -490,6 +508,7 @@ export const GAMES: Game[] = [
     pokedexes: ["letsgo-kanto"],
     capabilities: LETS_GO_CAPS,
     closedDex: true,
+    movesDivergeFromMainline: true,
     versionGroupId: 19,
     versionGroupName: "lets-go-pikachu-lets-go-eevee",
     flavorVersions: ["lets-go-pikachu"]
@@ -501,6 +520,7 @@ export const GAMES: Game[] = [
     pokedexes: ["letsgo-kanto"],
     capabilities: LETS_GO_CAPS,
     closedDex: true,
+    movesDivergeFromMainline: true,
     versionGroupId: 19,
     versionGroupName: "lets-go-pikachu-lets-go-eevee",
     flavorVersions: ["lets-go-eevee"]

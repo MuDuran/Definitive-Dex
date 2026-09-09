@@ -308,5 +308,8 @@
     "lush-jungle": "Selva Luxuriante",
     "mount-lanakila": "Monte Lanakila",
     "vast-poni-canyon": "Grande Canyon Poni"
+  },
+  "caveats": {
+    "lgpeMoves": "Alguns valores de golpes exibidos aqui são os números principais de Sun/Moon/Ultra Sun/Ultra Moon. Let's Go Pikachu/Let's Go Eevee ajusta o poder, a precisão ou o PP de vários golpes — esses valores podem não corresponder a este jogo."
   }
 }

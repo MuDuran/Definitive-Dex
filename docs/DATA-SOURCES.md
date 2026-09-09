@@ -527,12 +527,23 @@ Let's Go rebalances moves *inside* Generation VII — Absorb 20/25 mainline
 vs 40/15 in LGPE, Mega Drain 40/15 vs 75/10, Solar Beam 120 vs 200, Sky
 Attack 140 vs 200 (each move's own Bulbapedia page). The project ships one
 move file per generation, so `moves/gen7.json` carries the **mainline
-Sun/Moon/USUM values** and a Let's Go page will show them. The four above
-are the ones the gates surfaced; **no exhaustive audit has been done.**
+Sun/Moon/USUM values** and a Let's Go page shows them. The four above are
+the ones the gates surfaced; **no exhaustive audit has been done.**
 PokeAPI's `past_values` tags the LGPE-only figures at the `lets-go-*`
 version group, which the gen-level resolver reads as the whole
 generation's value — the same version-group-is-not-a-game trap recorded
-in HANDOFF. Open decision 4 in `docs/HANDOFF.md`.
+in HANDOFF.
+
+**The gap is now signalled on-page** (decided 2026-09-09, see open
+decision 4 in `docs/HANDOFF.md`): `Game.movesDivergeFromMainline`
+(`src/lib/games.ts`), `true` for `lets-go-pikachu`/`lets-go-eevee`, drives
+a caveat banner on the Gen VII move catalog page and the detail page's
+move table, stating plainly that some values shown are the mainline
+figures and that Let's Go adjusts a number of moves — without enumerating
+the four known cases as if they were exhaustive. **The underlying data is
+unchanged**; this is a UI signal, not a fix. The real fix — a
+per-version-group move-override mechanism — is planned for M14, which
+needs the same machinery for Legends Arceus.
 
 ### Gen VII pipeline traps (details in HANDOFF's "Known source traps")
 

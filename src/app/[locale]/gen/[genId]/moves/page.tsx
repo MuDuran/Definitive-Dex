@@ -48,6 +48,12 @@ export default async function MovesPage(
         <span className="mt-3 inline-block rounded-full bg-sunken px-3 py-1 text-xs text-ink-muted">
           {t("movesPage.count", { count: moveCount })}
         </span>
+
+        {activeGame.movesDivergeFromMainline && (
+          <div className="mt-3 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+            {t("caveats.lgpeMoves")}
+          </div>
+        )}
       </div>
 
       <MoveCatalog gen={gen} />

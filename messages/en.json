@@ -308,5 +308,8 @@
     "lush-jungle": "Lush Jungle",
     "mount-lanakila": "Mount Lanakila",
     "vast-poni-canyon": "Vast Poni Canyon"
+  },
+  "caveats": {
+    "lgpeMoves": "Some move values shown here are the mainline Sun/Moon/Ultra Sun/Ultra Moon figures. Let's Go Pikachu/Let's Go Eevee adjusts a number of moves' power, accuracy or PP — these may not match this game."
   }
 }

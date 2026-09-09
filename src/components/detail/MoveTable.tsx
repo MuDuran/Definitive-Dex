@@ -60,6 +60,7 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
   const tGames = useTranslations("games");
   const tMethods = useTranslations("learnMethods");
   const tClass = useTranslations("damageClass");
+  const tCaveats = useTranslations("caveats");
 
   const pokemonQuery = usePokemon(nationalId);
 
@@ -97,6 +98,12 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
       <p className="mt-1 text-xs text-ink-faint">
         {t("movesGameNote", { game: tGames(game.id) })}
       </p>
+
+      {game.movesDivergeFromMainline && (
+        <div className="mt-3 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+          {tCaveats("lgpeMoves")}
+        </div>
+      )}
 
       {orderedMethods.length === 0 ? (
         <p className="mt-4 text-sm text-ink-faint">—</p>

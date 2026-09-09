@@ -481,27 +481,32 @@ ones fixed in M9d-0's first pass.
    `~/.gitconfig-personal` (GitHub noreply address), verified with a
    throwaway repo. The work email stays global for everything else.
 
-4. **Let's Go's within-generation move divergence — OPEN, needs a user
-   decision.** The project ships one `moves/gen{N}.json` per generation,
-   but Let's Go Pikachu/Eevee genuinely rebalances moves inside Generation
-   VII: Absorb 20/25 mainline vs 40/15 in LGPE, Mega Drain 40/15 vs 75/10,
-   Solar Beam 120 vs 200, Sky Attack 140 vs 200 (Bulbapedia, each move's
-   own page). M12 adjudicated these **to the mainline Sun/Moon/USUM
-   values**, which are right for four of the six Gen VII games and wrong
-   for the other two, with no on-page signal. **This list is also not known
-   to be exhaustive** — it is the set the gates surfaced, not the product
-   of an audit.
-   The three options: a caveat banner on LGPE pages (cheap, honest, no new
-   data plumbing); a per-version-group move-override mechanism (correct,
-   and M14 needs exactly the same machinery for Legends Arceus, so the two
-   could be built together); or accept and document. Note M11 set a
-   precedent *against* deferring this class — it curated the TM94
-   Rock Smash/Secret Power split between X/Y and ORAS rather than living
-   with it. Both reviewers flagged that shipping knowingly-wrong values
-   with no on-page signal is the same shape as the Clefairy-shows-Fairy-in-
-   Red bug that set this project's standard.
+4. ~~Let's Go's within-generation move divergence~~ — **decided
+   2026-09-09: caveat banner now, per-version-group override mechanism
+   deferred to M14 alongside Legends Arceus.** The project ships one
+   `moves/gen{N}.json` per generation, but Let's Go Pikachu/Eevee
+   genuinely rebalances moves inside Generation VII: Absorb 20/25
+   mainline vs 40/15 in LGPE, Mega Drain 40/15 vs 75/10, Solar Beam 120 vs
+   200, Sky Attack 140 vs 200 (Bulbapedia, each move's own page). M12
+   adjudicated these **to the mainline Sun/Moon/USUM values**, which are
+   right for four of the six Gen VII games and wrong for the other two.
+   **This list is also not known to be exhaustive** — it is the set the
+   gates surfaced, not the product of an audit. Note M11 set a precedent
+   *against* deferring this class — it curated the TM94 Rock Smash/Secret
+   Power split between X/Y and ORAS rather than living with it — but a
+   TM/HM split is a curated *swap*, while the LGPE numbers require the
+   per-version-group override machinery M14 needs anyway for Legends
+   Arceus, so the two are now planned together rather than duplicated.
+   The user chose the caveat-banner-now option over building that
+   machinery early or shipping silently: a follow-up session (2026-09-09)
+   added a `Game.movesDivergeFromMainline` flag (`src/lib/games.ts`, set
+   on `lets-go-pikachu`/`lets-go-eevee`, documented for M14 reuse on
+   Legends Arceus) driving a caveat banner on the Gen VII move catalog
+   page and the detail page's move table wherever it's `true`
+   (`caveats.lgpeMoves` in both locales) — see the M12 session record's
+   "what landed" list below for specifics.
 
-The next user decision point is decision 4 above, then the end of M13.
+The next user decision point is the end of M13.
 
 ### Corrections to the M9–M9d plan sketches (read before trusting M10–M16)
 
@@ -794,6 +799,17 @@ What landed in the flip (M12-d):
   `MoveTable`, in both locales — no Gen VII page says "HM" anywhere.
 - Evolution: `levelDay`/`levelNight` kinds, per-game version-lock tables,
   dex-aware chain pruning, and four Alola `LOCATION_REGION` entries.
+- **Follow-up (2026-09-09): the LGPE move-divergence caveat banner**
+  (open decision 4, resolved above). `Game.movesDivergeFromMainline`
+  (`src/lib/games.ts`), `true` only for `lets-go-pikachu`/
+  `lets-go-eevee`, drives a `caveats.lgpeMoves` banner (both locales) on
+  the Gen VII move catalog page (`gen/[genId]/moves/page.tsx`) and the
+  detail page's move table (`components/detail/MoveTable.tsx`) — no data
+  changed, no new gate needed (`verify:all` stayed at 9071 checks).
+  Verified in the browser: banner renders under `?game=lets-go-pikachu`
+  and `?game=lets-go-eevee` on both pages, absent under `?game=sun`,
+  `?game=ultra-moon` and Gen I–VI games, no `MISSING_MESSAGE` in either
+  locale.
 
 **Reviewers caught four things no gate did**, all only visible on the page:
 LGPE offering Sylveon and a Metal Coat trade; Blush Mountain rendering in
