@@ -15,6 +15,7 @@ import heartgoldSoulsilver from "@/data/sprites/heartgold-soulsilver.json";
 import blackWhite from "@/data/sprites/black-white.json";
 import xy from "@/data/sprites/x-y.json";
 import omegarubyAlphasapphire from "@/data/sprites/omegaruby-alphasapphire.json";
+import ultraSunUltraMoon from "@/data/sprites/ultra-sun-ultra-moon.json";
 
 // Per-game sprite resolution for Generations I-III.
 //
@@ -67,7 +68,8 @@ export type SpriteKey =
   | "heartgold-soulsilver"
   | "black-white"
   | "x-y"
-  | "omegaruby-alphasapphire";
+  | "omegaruby-alphasapphire"
+  | "ultra-sun-ultra-moon";
 
 const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "red-blue": redBlue as Record<string, string>,
@@ -83,14 +85,26 @@ const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "heartgold-soulsilver": heartgoldSoulsilver as Record<string, string>,
   "black-white": blackWhite as Record<string, string>,
   "x-y": xy as Record<string, string>,
-  "omegaruby-alphasapphire": omegarubyAlphasapphire as Record<string, string>
+  "omegaruby-alphasapphire": omegarubyAlphasapphire as Record<string, string>,
+  "ultra-sun-ultra-moon": ultraSunUltraMoon as Record<string, string>
 };
 
 const DEFAULT_SPRITES: Record<string, string> = defaultSprites as Record<string, string>;
 
 // Game id -> its sprite key. Kept here (not on Game in games.ts) because
 // this is purely a sprite-lookup concern, not part of the game registry.
-const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
+//
+// Partial (not total) as of M12: Let's Go Pikachu/Eevee deliberately have
+// NO entry here -- PokeAPI has no dedicated lets-go-pikachu-lets-go-eevee
+// sprite generation key, so spriteForGame falls straight through to
+// DEFAULT_SPRITES for those two games (see spriteForGame below) rather
+// than resolving through a same-generation sibling chain the way every
+// other game does. All four Alola games (Sun/Moon/Ultra Sun/Ultra Moon)
+// map to the SAME key, "ultra-sun-ultra-moon" -- PokeAPI has no separate
+// "sun-moon" sprite generation entry (confirmed live), so Sun/Moon reuse
+// the Ultra Sun/Ultra Moon art the same way Diamond/Pearl reuse
+// "diamond-pearl" for both games.
+const GAME_SPRITE_KEY: Partial<Record<GameId, SpriteKey>> = {
   red: "red-blue",
   blue: "red-blue",
   yellow: "yellow",
@@ -113,7 +127,13 @@ const GAME_SPRITE_KEY: Record<GameId, SpriteKey> = {
   x: "x-y",
   y: "x-y",
   "omega-ruby": "omegaruby-alphasapphire",
-  "alpha-sapphire": "omegaruby-alphasapphire"
+  "alpha-sapphire": "omegaruby-alphasapphire",
+  sun: "ultra-sun-ultra-moon",
+  moon: "ultra-sun-ultra-moon",
+  "ultra-sun": "ultra-sun-ultra-moon",
+  "ultra-moon": "ultra-sun-ultra-moon"
+  // lets-go-pikachu / lets-go-eevee intentionally omitted -- see the
+  // comment above this map.
 };
 
 // Same-generation sprite keys, each list ordered starting from the key
@@ -129,14 +149,23 @@ const GENERATION_KEYS: SpriteKey[][] = [
   ["ruby-sapphire", "emerald", "firered-leafgreen"],
   ["diamond-pearl", "platinum", "heartgold-soulsilver"],
   ["black-white"],
-  ["x-y", "omegaruby-alphasapphire"]
+  ["x-y", "omegaruby-alphasapphire"],
+  // Gen VII (M12): only one sprite key exists (ultra-sun-ultra-moon,
+  // shared by all four Alola games) -- a single-element list with no
+  // siblings to fall back through, same shape as black-white above.
+  // Let's Go Pikachu/Eevee have no key at all (see GAME_SPRITE_KEY), so
+  // there's no group for them here either.
+  ["ultra-sun-ultra-moon"]
 ];
 
 const SIBLING_KEYS: Record<SpriteKey, SpriteKey[]> = Object.fromEntries(
   GENERATION_KEYS.flatMap((keys) => keys.map((key) => [key, keys.filter((k) => k !== key)]))
 ) as Record<SpriteKey, SpriteKey[]>;
 
-export function spriteKeyForGame(game: Game): SpriteKey {
+// Returns undefined for a game with no sprite key at all (Let's Go
+// Pikachu/Eevee, M12) -- spriteForGame below falls straight through to
+// DEFAULT_SPRITES for those.
+export function spriteKeyForGame(game: Game): SpriteKey | undefined {
   return GAME_SPRITE_KEY[game.id];
 }
 
@@ -144,12 +173,14 @@ export function spriteForGame(nationalId: number, game: Game): string | null {
   const id = String(nationalId);
   const key = spriteKeyForGame(game);
 
-  const exact = SPRITE_DATA[key][id];
-  if (exact) return exact;
+  if (key) {
+    const exact = SPRITE_DATA[key][id];
+    if (exact) return exact;
 
-  for (const sibling of SIBLING_KEYS[key]) {
-    const spriteFromSibling = SPRITE_DATA[sibling][id];
-    if (spriteFromSibling) return spriteFromSibling;
+    for (const sibling of SIBLING_KEYS[key]) {
+      const spriteFromSibling = SPRITE_DATA[sibling][id];
+      if (spriteFromSibling) return spriteFromSibling;
+    }
   }
 
   return DEFAULT_SPRITES[id] ?? null;

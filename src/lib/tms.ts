@@ -12,6 +12,9 @@ import blackWhite from "@/data/tms/black-white.json";
 import black2White2 from "@/data/tms/black-2-white-2.json";
 import xy from "@/data/tms/x-y.json";
 import omegaRubyAlphaSapphire from "@/data/tms/omega-ruby-alpha-sapphire.json";
+import sunMoon from "@/data/tms/sun-moon.json";
+import ultraSunUltraMoon from "@/data/tms/ultra-sun-ultra-moon.json";
+import letsGoPikachuLetsGoEevee from "@/data/tms/lets-go-pikachu-lets-go-eevee.json";
 import { GAMES } from "@/lib/games";
 import type { GameId, VersionGroupName } from "@/lib/games";
 
@@ -53,7 +56,10 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   "black-white": blackWhite as TmEntry[],
   "black-2-white-2": black2White2 as TmEntry[],
   "x-y": xy as TmEntry[],
-  "omega-ruby-alpha-sapphire": omegaRubyAlphaSapphire as TmEntry[]
+  "omega-ruby-alpha-sapphire": omegaRubyAlphaSapphire as TmEntry[],
+  "sun-moon": sunMoon as TmEntry[],
+  "ultra-sun-ultra-moon": ultraSunUltraMoon as TmEntry[],
+  "lets-go-pikachu-lets-go-eevee": letsGoPikachuLetsGoEevee as TmEntry[]
 };
 
 // This Record<GameId, true> literal is checked for totality by the
@@ -83,7 +89,13 @@ const ALL_GAME_IDS_TOTALITY_CHECK: Record<GameId, true> = {
   x: true,
   y: true,
   "omega-ruby": true,
-  "alpha-sapphire": true
+  "alpha-sapphire": true,
+  sun: true,
+  moon: true,
+  "ultra-sun": true,
+  "ultra-moon": true,
+  "lets-go-pikachu": true,
+  "lets-go-eevee": true
 };
 const ALL_GAME_IDS = Object.keys(ALL_GAME_IDS_TOTALITY_CHECK) as GameId[];
 

@@ -24,11 +24,13 @@ export async function TmList({ game }: { game: Game }) {
     .sort((a, b) => KIND_ORDER[a.entry.kind] - KIND_ORDER[b.entry.kind] || a.index - b.index)
     .map(({ entry }) => entry);
 
+  const hasHms = game.capabilities.hasHms;
+
   return (
     <section id="tms" className="mt-8 scroll-mt-32 rounded-2xl border border-line bg-surface p-5 shadow-sm md:scroll-mt-20">
-      <h2 className="text-lg font-semibold text-ink">{t("title")}</h2>
+      <h2 className="text-lg font-semibold text-ink">{hasHms ? t("title") : t("titleTmsOnly")}</h2>
       <p className="mt-1 text-xs text-ink-faint">
-        {t("note", { game: tGames(game.id) })}
+        {hasHms ? t("note", { game: tGames(game.id) }) : t("noteTmsOnly", { game: tGames(game.id) })}
       </p>
 
       <div className="mt-4 overflow-x-auto rounded-lg border border-line">
@@ -90,7 +92,7 @@ export async function TmList({ game }: { game: Game }) {
         </table>
       </div>
 
-      <p className="mt-3 text-xs text-ink-faint">{t("hmNote")}</p>
+      {hasHms && <p className="mt-3 text-xs text-ink-faint">{t("hmNote")}</p>}
     </section>
   );
 }

@@ -45,3 +45,6 @@ Error_logs.txt
 
 # source wallpaper (10MB original; optimized copies live in public/)
 /background-wallpaper.jpg
+
+# local dev-server config for the browser-verification step (per-developer)
+/.claude/launch.json

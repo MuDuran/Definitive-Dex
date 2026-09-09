@@ -25,11 +25,18 @@ export function GenNav() {
   const plainQuery = gameQuery(activeGame);
   const base = `/gen/${gen}`;
 
+  // Fix round (M12 Task d): this label used to hardcode "TMs & HMs" on
+  // every generation, including Gen VII games (Sun/Moon/Ultra Sun/Ultra
+  // Moon/Let's Go Pikachu/Eevee) whose capabilities.hasHms is false --
+  // HMs were removed from the series starting Generation VII. Capability-
+  // aware now, same distinction TmList already makes for its own heading.
+  const tmsLabel = activeGame.capabilities.hasHms ? t("tms") : t("tmsOnly");
+
   const links = [
     // TMs is an in-page anchor with no route of its own, so its hash
     // isn't tracked here — it never renders as the active link.
     { href: `${base}${dexQuery}#dex`, label: t("dex"), active: isGenPage },
-    { href: `${base}${dexQuery}#tms`, label: t("tms"), active: false },
+    { href: `${base}${dexQuery}#tms`, label: tmsLabel, active: false },
     { href: `/gen/${gen}/moves${plainQuery}`, label: t("moves"), active: isMoves },
     {
       href: `/gen/${gen}/type-chart${plainQuery}`,

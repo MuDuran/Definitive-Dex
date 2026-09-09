@@ -1,27 +1,27 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-08. Branch `main`, working tree not yet committed
-(this session's diff is pending review). Head at session start was
-`075d9ed` (M11-c). `npm run verify:all` green (**12 gates, 6949 checks**
-run online, up from 4630 at the end of M10; **1800 checks with 32
-skipped across seven network-dependent gates (history 2, dex 12,
-sprites 2, stats 8, abilities 4, moves 1, evolution 3) with
-`--offline`**). `npm run lint`, `npx tsc --noEmit`, `npm run build` and
-`npm run verify:seeders` all green too. **Deployed and live:**
-<https://definitive-dex.vercel.app> — M9d and M10 verified in production
-on 2026-09-01 (Pikachu under Black shows the Hidden Lightning Rod badge;
-White 2's grid starts at #000; Curse is Ghost in the Gen V move catalog);
-**M11 (Generation VI — X/Y and Omega Ruby/Alpha Sapphire) has not yet
-been deployed.** **Generations I–VI are complete.** **Phase 2 (Gens IV–IX,
-all games) is in progress** — M8 (foundation), M9a–M9c (Gen IV foundation),
-**M9d (Gen IV completeness)**, **M10 (Gen V — Black/White/Black 2/White 2)**
-and **M11 (Gen VI — X/Y, Omega Ruby/Alpha Sapphire) shipped**.
-**Generations IV, V and VI are complete.**
+Status as of 2026-09-09. Branch `main`, working tree not yet committed
+(the M12-d flip diff is pending commit; M12-a/b/c is committed at
+`6c8b884`). Head at session start was `227d0f5` (M11-d).
+`npm run verify:all` green (**12 gates, 9071 checks** run online, up from
+6949 at the end of M11; **2259 checks with 41 skipped across the
+network-dependent gates with `--offline`**). `npm run lint`,
+`npx tsc --noEmit`, `npm run build` and `npm run verify:seeders` all green
+too. **Deployed and live:** <https://definitive-dex.vercel.app> — M9d and
+M10 verified in production on 2026-09-01 (Pikachu under Black shows the
+Hidden Lightning Rod badge; White 2's grid starts at #000; Curse is Ghost
+in the Gen V move catalog); **M11 (Generation VI) and M12 (Generation VII)
+have not yet been deployed.** **Generations I–VII are complete.**
+**Phase 2 (Gens IV–IX, all games) is in progress** — M8 (foundation),
+M9a–M9c (Gen IV foundation), **M9d (Gen IV completeness)**, **M10 (Gen V)**,
+**M11 (Gen VI)** and **M12 (Gen VII — Sun/Moon, Ultra Sun/Ultra Moon,
+Let's Go Pikachu/Eevee) shipped**. **Generations IV, V, VI and VII are
+complete.**
 
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
-select**, not the modern values. You pick a game (`?game=red` … `?game=alpha-sapphire`)
+select**, not the modern values. You pick a game (`?game=red` … `?game=lets-go-eevee`)
 and the whole app resolves to that game's generation: types, base stats,
 abilities, move power/accuracy/PP, evolution availability, sprites and the
 Pokédex membership itself.
@@ -31,7 +31,7 @@ showed as Fairy in Red — it was Normal until Gen VI.
 
 **Stack:** Next.js 16 (App Router, typed routes, `src/proxy.ts` instead of
 middleware), React 19, Tailwind 4 (CSS-first `@theme`), next-intl v4 (en +
-pt-BR), TanStack Query v5. Scope: Generations I–VI, 23 games.
+pt-BR), TanStack Query v5. Scope: Generations I–VII, 29 games.
 
 ## Non-negotiable working rules
 
@@ -225,6 +225,50 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   in Omega Ruby/Alpha Sapphire. Same shape as FireRed/LeafGreen's phantom
   HM08 in Gen III — the footnote/superscript on the actual data row is the
   ground truth, not the paragraph above the table.
+- **A version group is not a game, and Gen VII is where that starts to
+  bite.** PokeAPI tags evolution details by *version group*, but Sun and
+  Moon share one version group while genuinely differing: Rockruff evolves
+  into Midday Lycanroc in Sun/Ultra Sun and Midnight in Moon/Ultra Moon,
+  and Cosmoem yields Solgaleo in Sun/Ultra Sun and Lunala in Moon/Ultra
+  Moon. The resolver used to `.find()` the first matching detail, so one
+  version's answer was served to both. Now `pickDetail` collects every tied
+  candidate and `VERSION_LOCKED_TIME` / `VERSION_LOCKED_CHILD_GAMES` break
+  the tie **per game id**. Gen VIII (Sword vs Shield) has the same shape.
+- **Whenever duplicate details are tied, array order is the silent
+  tiebreaker — and it is not consistent across species.** PokeAPI files
+  *both* Blush Mountain and Vast Poni Canyon under version group
+  `sun-moon` for Magnezone, Probopass and Vikavolt, with **no**
+  `ultra-sun-ultra-moon` entry at all. Magnezone lists Blush Mountain
+  first, Vikavolt lists Vast Poni Canyon first — so the same mechanic
+  rendered two different answers on two pages of the same game. Bulbapedia
+  (`Special magnetic field`) is the adjudicator: **Vast Poni Canyon is in
+  all four Alola games; Blush Mountain is an additional USUM-only site.**
+  All three species now resolve to Vast Poni Canyon via
+  `LOCATION_OVERRIDE_BY_GAME`, and a gate asserts the three agree within
+  each game — closing the class, not the instance.
+- **A game's dex can be far smaller than its generation's species cap.**
+  Every generation up to VI could prune evolution chains by
+  `GEN_MAX_SPECIES`; Let's Go breaks that (153-species dex inside a
+  809-species generation), and pruning by the cap rendered Sylveon, Steelix
+  and six others as reachable in LGPE — including a **held-item**
+  requirement on a game with no held-item mechanic at all. `filterChainForGen`
+  now takes an optional dex-membership set (`closedDex` games only) instead
+  of a bare numeric cap.
+- **Showdown's `inherit: true` mod entries replace the abilities object
+  wholesale.** A gen7 mod entry restating only slot 0 (as all four Tapus
+  do) silently drops the inherited hidden-ability slot. Merging the `H`
+  slot back generically is *wrong* — it resurrects abilities that debut
+  later for Koffing/Weezing, Plusle/Minun, the Duskull line, Starly,
+  Ferrothorn and Kecleon. The merge is only safe for species that debut in
+  the generation being built (there is no earlier state they could have
+  had): scoped to `num > GEN_MAX_SPECIES[gen-1]`.
+- **Showdown's `battleOnly` can invert which forme holds the canonical
+  stats.** Minior's plain `minior` entry carries *Core* Form's stats while
+  `miniormeteor` — the species-level default a Pokedex should show — is
+  the one flagged `battleOnly`. Cross-check a forme-bearing species against
+  PokeAPI's `is_default` variety rather than assuming the unsuffixed
+  Showdown key is the default.
+
 - **Bulbapedia's type-effectiveness page is NOT titled "List of type
   charts"** — that page does not exist (a stale title this doc and the
   type-chart scripts both cited for a while). The real titles are **`Type`**
@@ -290,12 +334,17 @@ M16.
   `resolveGame`/`resolveDex`/`gameQuery` centralize the per-page game/dex
   resolution that was previously duplicated across the gen/moves/
   type-chart pages. See the session record below.
-- **M12 — Gen VII** (Sun/Moon, USUM, **Let's Go P/E**) — **next action**:
-  capabilities go live — LGPE has no abilities/held items, TMs 01–60;
-  alola dexes original-alola 302 / updated-alola 403, letsgo-kanto 153 (one
-  Alola tab per game, same `DexTabs` mechanism M11 built); TMs 100/0
-  (verify must allow hm:0); sprites key ultra-sun-ultra-moon (S/M maps to
-  it, LGPE → default).
+- **M12 — Gen VII** (Sun/Moon, USUM, Let's Go P/E) — **shipped
+  2026-09-09**: **capabilities go live** — and the plan was wrong about
+  their shape: **no Gen VII game has HMs at all** (Bulbapedia `HM`:
+  "Starting in Generation VII, there are no longer any HMs" — Poke Ride
+  in S/M and USUM, Secret Techniques in LGPE), so the four Alola games get
+  their own `ALOLA_CAPS` alongside LGPE's `LETS_GO_CAPS` (no abilities, no
+  held items, TMs 01–60). Dexes original-alola 302 / updated-alola 403 /
+  letsgo-kanto 153, one per game, so no `DexTabs` strip renders. TMs 100/0,
+  100/0, 60/0. Sprites key ultra-sun-ultra-moon, **sparse 1–807** (Meltan
+  and Melmetal are LGPE-exclusive and absent from PokeAPI's generation-vii
+  bucket); LGPE falls through to default.json. See the session record below.
 - **M13 — Gen VIII part 1** (Sword/Shield + DLC): TRs debut (100 TM +
   100 TR); dexes galar 400 / isle-of-armor 211 / crown-tundra 210 as tabs;
   sprites fall through to default.json from here on.
@@ -432,7 +481,27 @@ ones fixed in M9d-0's first pass.
    `~/.gitconfig-personal` (GitHub noreply address), verified with a
    throwaway repo. The work email stays global for everything else.
 
-No open decisions remain. The next user decision point is the end of M11.
+4. **Let's Go's within-generation move divergence — OPEN, needs a user
+   decision.** The project ships one `moves/gen{N}.json` per generation,
+   but Let's Go Pikachu/Eevee genuinely rebalances moves inside Generation
+   VII: Absorb 20/25 mainline vs 40/15 in LGPE, Mega Drain 40/15 vs 75/10,
+   Solar Beam 120 vs 200, Sky Attack 140 vs 200 (Bulbapedia, each move's
+   own page). M12 adjudicated these **to the mainline Sun/Moon/USUM
+   values**, which are right for four of the six Gen VII games and wrong
+   for the other two, with no on-page signal. **This list is also not known
+   to be exhaustive** — it is the set the gates surfaced, not the product
+   of an audit.
+   The three options: a caveat banner on LGPE pages (cheap, honest, no new
+   data plumbing); a per-version-group move-override mechanism (correct,
+   and M14 needs exactly the same machinery for Legends Arceus, so the two
+   could be built together); or accept and document. Note M11 set a
+   precedent *against* deferring this class — it curated the TM94
+   Rock Smash/Secret Power split between X/Y and ORAS rather than living
+   with it. Both reviewers flagged that shipping knowingly-wrong values
+   with no on-page signal is the same shape as the Clefairy-shows-Fairy-in-
+   Red bug that set this project's standard.
+
+The next user decision point is decision 4 above, then the end of M13.
 
 ### Corrections to the M9–M9d plan sketches (read before trusting M10–M16)
 
@@ -516,30 +585,33 @@ No disagreements to report this time — the staging work from M10 Tasks a–c
 left the flip itself almost mechanical, which is exactly what that staging
 was for.
 
-### M11 (Gen VI) — next action
+### M13 (Gen VIII part 1) — next action
 
-X/Y, Omega Ruby/Alpha Sapphire. Prerequisite hardening (M11-0), flagged
-during M10 but out of scope for it:
-- `src/data/gen/gen3.json`'s pretty-print special case (it's formatted
-  differently from gen1/gen2/gen4/gen5) should be reformatted compact to
-  match the others, cleaning up a long-standing inconsistency before adding
-  a sixth file to the pattern.
-- `seed-gen-data.mjs` should be refactored into a `buildGen(n)` loop (it
-  currently has substantially duplicated per-gen blocks going back to M9);
-  do this before adding a Gen VI block on top of the duplication.
-- Anything else the M10 flip taught you about the seed→resolver→verify→doc
-  pattern that would make M11 smoother — re-read this session record first.
+Sword/Shield + the Isle of Armor / Crown Tundra DLC. From the Phase 2 plan:
+**TRs debut** (100 TM + 100 TR — `TmEntry.kind` has carried `"tr"` since
+M8 and `hasTrs` is already in `GameCapabilities`, both dormant until now);
+dexes galar 400 / isle-of-armor 211 / crown-tundra 210 as a `DexTabs`
+strip; **sprites fall through to `default.json` from here on** (no
+per-generation bucket exists past Gen VII); chart ≡ gen6; stats from
+Showdown's `gen8` mod. `GEN_MAX_SPECIES[8] = 905` — the Hisui species
+(899–905) exist in Gen VIII, and the National-Pokedex fallback covers
+"not in Sword's dex". Galar-form evolutions (Sirfetch'd, Obstagoon,
+Perrserker, Cursola, Runerigus, Mr. Rime) are species-level until M16;
+model `knownMove`/`damageTaken` and allowlist what cannot be expressed.
 
-Then the Gen VI data items from the Phase 2 plan: multi-dex tab strip lands
-(X/Y = kalos-central 153 / kalos-coastal 153 / kalos-mountain 151; ORAS =
-updated-hoenn 211); new 18-type chart (Fairy joins; Steel loses its
-Dark/Ghost resistances — a change that holds constant from Gen VI through
-Gen IX); Fairy retypings are **already** curated in
-`history/type-changes.json` from Phase 1 — M11 needs an assertion that the
-Gen VI chart lines up with that existing data, not new type-change data;
-TMs 100 + 5 HMs; ~30 Gen VI stat changes to adjudicate against Bulbapedia;
-x-y/omega-ruby-alpha-sapphire TM counts (100/5 and 100/7 respectively) need
-verification; kalos dexes ×3 plus updated-hoenn.
+Carry these forward from M12:
+- **The staging lane works — use it.** M12's data landed and was fully
+  verified behind `STAGED_GENS` before `TARGET_GENS` moved, which made the
+  flip itself small. Do the same: seed, gate, commit, *then* flip.
+- **Run the evolution sweep early, and do not trust a clean result.** M12's
+  sweep reported zero unknown kinds while Rockruff's time-of-day
+  requirement was silently collapsing into a plain `level`. The gates
+  cannot see a requirement that is dropped rather than unrecognised.
+- **A version group is not a game.** See the trap below — Gen VIII has the
+  same shape (Sword vs Shield version exclusives).
+- The LGPE move-value divergence is still open (see "What is missing").
+  M14 needs the same per-version-group machinery for Legends Arceus;
+  the two should be solved together.
 
 - **Every future widening should start by hardening dispatch**, the way
   `a95b7bc` did (M9) and the Task a–c staging pattern did (M10), so that the
@@ -675,6 +747,68 @@ What reviewers should re-check if this ships without a fresh review pass:
   plus the notInGameDex banner; verified live. A 650–721 sweep misses
   them because the excluded species are earlier-generation returns, not
   Gen VI natives.
+
+### Session record — 2026-09-09 (M12, Generation VII — staged data + the flip)
+
+**Two commits** (`6c8b884` M12-a/b/c staged data, plus this commit for
+M12-d, the flip). **`npm run verify:all` green, 12 gates, 9071 checks
+online** (up from 6949 at the end of M11; 2259 run / 41 skipped with
+`--offline`). `npm run lint`, `npx tsc --noEmit` and `npm run build` green.
+**Generation VII is playable: six games, three dexes, capabilities doing
+real work for the first time.**
+
+This session **resumed an interrupted one.** The working tree already held
+a complete Gen VII data-staging pass (dexes, gen7 stats/abilities, moves,
+type chart, TMs) but no gate coverage, and `verify:offline` failed on the
+three orphaned TM files. Worth knowing for next time: **the interruption
+was not where it looked.** Stage c appeared done, but sprites had never
+been seeded at all — `seed-sprites.mjs` was demanding exact 1–809 coverage
+for a key whose upstream data stops at 807, and the seeder had been failing
+silently into a gate nobody had extended yet.
+
+What landed in the staged half (M12-a/b/c):
+- `STAGED_GENS = [...TARGET_GENS, 7]` while `TARGET_GENS` stayed `[1..6]`,
+  so every gate verified Gen VII *before* any runtime resolver could see
+  it. Deleted at the flip, same as M11's staging knobs.
+- Four real data bugs found by the gates and fixed at the seeder/override
+  layer, each documented as a trap above: Minior's Core-vs-Meteor forme
+  inversion; the four Tapus' dropped hidden ability; four moves carrying
+  Let's Go-exclusive values; the sparse USUM sprite bucket.
+- `verify-abilities` gained a guard for the *inverse* failure — an ability
+  seeded earlier than its audited debut is now a hard FAIL instead of being
+  absorbed into the existing unrecorded-addition WARN. That gap is what let
+  the discarded first version of the Tapu fix pass green.
+
+What landed in the flip (M12-d):
+- `GENERATIONS = [1..7]`; six games registered (`sun`, `moon`,
+  `ultra-sun`, `ultra-moon`, `lets-go-pikachu`, `lets-go-eevee`); all
+  single-dex, so `DexTabs` renders `null` for every one.
+- **Capabilities stopped being decorative.** `gameHasAbilities` dropped its
+  `gen >= 3` shortcut for `capabilities.hasAbilities`. Reviewing that
+  change found the gate was previously passing by accident: Gen I/II games
+  declared `hasAbilities: true` and rendered nothing only because
+  `abilitiesForGen` returned `null`. They now declare `NO_ABILITIES_CAPS`
+  (and Gen I additionally `hasHeldItems: false` — held items debut in Gen
+  II), so the capability is the reason, not a coincidence.
+- HM wording is capability-driven across `GenNav`, `TmList` and
+  `MoveTable`, in both locales — no Gen VII page says "HM" anywhere.
+- Evolution: `levelDay`/`levelNight` kinds, per-game version-lock tables,
+  dex-aware chain pruning, and four Alola `LOCATION_REGION` entries.
+
+**Reviewers caught four things no gate did**, all only visible on the page:
+LGPE offering Sylveon and a Metal Coat trade; Blush Mountain rendering in
+Sun/Moon; `levelNight` being unreachable dead code that made Moon assert a
+falsehood; and the false capability comment above. Two gates were also
+found to pass vacuously — one capability check was regex-shaped and was
+evaded by a semantically identical mutation, one sprite check only fired
+via an unrelated crash. Both were rebuilt to fail on their own terms.
+
+One claim to restate accurately, since it was reported wrongly at first:
+the `exists(id)` pruning refactor is byte-identical for **Gens I–V**, not
+I–VI. A differential run over 10,104 chain×game combinations found 8
+diffs, all in Gen VI: Tyrunt→Tyrantrum becomes `levelDay` and
+Amaura→Aurorus becomes `levelNight`. Both are corrections — Bulbapedia
+confirms the time-of-day requirement and the old code was dropping it.
 
 ## Commands
 

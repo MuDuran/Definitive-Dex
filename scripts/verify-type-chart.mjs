@@ -34,12 +34,12 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { STAGED_GENS } from "./lib/gen-config.mjs";
+import { TARGET_GENS } from "./lib/gen-config.mjs";
 
-// TARGET_GENS now includes gen 6 (M11 flip). STAGED_GENS additionally
+// TARGET_GENS now includes gen 6 (M11 flip). TARGET_GENS additionally
 // includes gen 7 (M12 Stage, staged ahead of the runtime flip -- see
 // gen-config.mjs) -- structural/invariant loops below iterate
-// STAGED_GENS so gen7.json gets covered as soon as it's seeded, without
+// TARGET_GENS so gen7.json gets covered as soon as it's seeded, without
 // widening TARGET_GENS itself (the activation switch, untouched here).
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -183,7 +183,7 @@ function assertChartDiffs(gen, prevChart, chart, diffs) {
 
 const chartByGen = new Map();
 
-for (const gen of STAGED_GENS) {
+for (const gen of TARGET_GENS) {
   const loaded = tryLoadChart(gen);
   if (loaded && loaded.__error) {
     check(`gen${gen} loads as valid JSON`, false, loaded.__error);
@@ -251,10 +251,10 @@ if (chartByGen.get(4) && chartByGen.get(5)) {
 
 // Gens beyond 5: use the "differs exactly on the cited whitelist" check
 // when EXPECTED_CHART_DIFFS has an entry for that gen, otherwise fall back
-// to the same plain deep-equal used for gens 2-5 above. STAGED_GENS (not
+// to the same plain deep-equal used for gens 2-5 above. TARGET_GENS (not
 // TARGET_GENS) drives this so gen7 -- staged ahead of the flip -- is
 // covered too.
-for (const gen of STAGED_GENS.filter((g) => g > 5)) {
+for (const gen of TARGET_GENS.filter((g) => g > 5)) {
   const prevChart = chartByGen.get(gen - 1);
   const chart = chartByGen.get(gen);
   if (!prevChart || !chart) continue;
@@ -537,7 +537,7 @@ failures += hardFail;
 // Curse's flip silently didn't happen. This is the "Curse -> Ghost falls
 // out of past_values automatically at gen 5" correction from
 // docs/HANDOFF.md's M9d session record: verified here, not hand-flipped.
-for (const gen of STAGED_GENS) {
+for (const gen of TARGET_GENS) {
   const chart = chartByGen.get(gen);
   if (!chart) continue;
   const rosterSet = new Set(Object.keys(chart));

@@ -7,7 +7,7 @@
 
 import type { PokedexId } from "./dex";
 
-export const GENERATIONS = [1, 2, 3, 4, 5, 6] as const;
+export const GENERATIONS = [1, 2, 3, 4, 5, 6, 7] as const;
 export type Generation = (typeof GENERATIONS)[number];
 
 export type GameId =
@@ -33,9 +33,15 @@ export type GameId =
   | "black"
   | "white"
   | "black-2"
-  | "white-2";
+  | "white-2"
+  | "sun"
+  | "moon"
+  | "ultra-sun"
+  | "ultra-moon"
+  | "lets-go-pikachu"
+  | "lets-go-eevee";
 
-export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos";
+export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola";
 
 // The 14 PokeAPI version-group names used by today's 23 games. Keyed
 // off of, not derived from, the GAMES array below (that array is
@@ -58,7 +64,10 @@ export type VersionGroupName =
   | "black-white"
   | "black-2-white-2"
   | "x-y"
-  | "omega-ruby-alpha-sapphire";
+  | "omega-ruby-alpha-sapphire"
+  | "sun-moon"
+  | "ultra-sun-ultra-moon"
+  | "lets-go-pikachu-lets-go-eevee";
 
 export interface Game {
   /**
@@ -88,6 +97,20 @@ export interface Game {
   flavorVersions: string[];
   /** Which mechanics this game's UI should surface (TMs, HMs, TRs, abilities, held items). */
   capabilities: GameCapabilities;
+  /**
+   * True when this game's own dex (`pokedexes[]`) is a hard ceiling on
+   * which species can exist in it AT ALL -- not merely a display/numbering
+   * list. Fix round (M12 Task d): Let's Go Pikachu/Eevee only include the
+   * first 151 Kanto species (plus Meltan/Melmetal), so an evolution branch
+   * whose target is outside that list is genuinely unreachable, not just
+   * absent from a regional Pokédex the way Hoenn's dex omits species that
+   * still exist in-generation and can be traded in (see dex.ts's National
+   * Dex fallback). `filterChainForGen`'s caller (EvolutionChainView.tsx)
+   * uses this flag to decide whether to prune evolution chains by this
+   * game's own dex membership instead of by the generation species cap.
+   * Every other game omits this field (defaults to false/undefined).
+   */
+  closedDex?: boolean;
 }
 
 export interface GameCapabilities {
@@ -98,14 +121,91 @@ export interface GameCapabilities {
   hasTrs: boolean;
 }
 
-// Every Gen I-III game shares this capability set today. Capabilities
-// become the sole gating mechanism for abilities (in place of the
-// `gen >= 3` check in gameHasAbilities below) starting in a later
-// milestone, once per-game differences actually exist.
+// Every Gen III-VI game shares this capability set (Gen I uses
+// NO_ABILITIES_NO_HELD_ITEMS_CAPS and Gen II uses NO_ABILITIES_CAPS
+// below -- see their comments). Capabilities became the
+// sole gating mechanism for abilities as of the M12 flip --
+// gameHasAbilities below no longer needs a `gen >= 3` shortcut alongside
+// it, since capabilities.hasAbilities is now correct by construction for
+// every generation, not just Let's Go Pikachu/Eevee.
 const DEFAULT_CAPS: GameCapabilities = {
   hasAbilities: true,
   hasTms: true,
   hasHeldItems: true,
+  hasHms: true,
+  hasTrs: false
+};
+
+// HMs were removed from the series entirely starting Generation VII --
+// Alola's field-move needs (Cut, Surf, Fly, etc.) are handled by Ride
+// Pokémon instead, so Sun/Moon/Ultra Sun/Ultra Moon have TM01-TM100 and
+// NO HMs at all, confirmed by the seeded TM data (src/data/tms/sun-moon.json
+// and ultra-sun-ultra-moon.json each contain exactly 100 kind:"tm"
+// entries and zero kind:"hm" entries) and by Bulbapedia's "List of TMs"
+// Generation VII section. This is true for the mainline Alola games too,
+// not just Let's Go -- caught by verify-capabilities.mjs's cross-check
+// against the actual TM file content when this was first set to
+// DEFAULT_CAPS (which claims hasHms: true).
+const ALOLA_CAPS: GameCapabilities = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: false
+};
+
+// Let's Go Pikachu/Eevee (M12): no abilities, no held items, no HMs (same
+// Ride Pokémon replacement as the rest of Gen VII, see ALOLA_CAPS above),
+// no TRs (TRs don't exist until Gen VIII) -- but it DOES have TMs (60 of
+// them, TM01-TM60, per Bulbapedia's "List of TMs" Generation VII
+// section). This is the first game in the project whose capabilities
+// genuinely diverge from DEFAULT_CAPS on hasAbilities/hasHeldItems,
+// which is why gameHasAbilities dropped its `gen >= 3` shortcut below:
+// this is the first game where that shortcut and
+// capabilities.hasAbilities disagree.
+const LETS_GO_CAPS: GameCapabilities = {
+  hasAbilities: false,
+  hasTms: true,
+  hasHeldItems: false,
+  hasHms: false,
+  hasTrs: false
+};
+
+// Fix round (M12 Task d): the six Gen I-II games were resolving to
+// DEFAULT_CAPS (hasAbilities: true) even though abilities don't exist
+// until Generation 3 -- gameHasAbilities' comment below used to claim
+// "every Gen I-II game's capabilities.hasAbilities is already false",
+// which was FALSE (verified by reading DEFAULT_CAPS' own value). Nothing
+// rendered incorrectly only because abilitiesForGen(n, 1|2) returns null
+// at the data layer (src/lib/gen-data.ts's NO_ABILITIES resolver) -- a
+// data-level accident, not the capability gate this milestone's docs
+// describe. Gives Gold/Silver/Crystal (Generation II) their own
+// capability set so `capabilities.hasAbilities` is correct by
+// construction rather than by coincidence. Held items DO exist in
+// Generation II (debuted there), so hasHeldItems stays true here -- see
+// NO_ABILITIES_NO_HELD_ITEMS_CAPS below for Generation I, which predates
+// held items entirely.
+const NO_ABILITIES_CAPS: GameCapabilities = {
+  hasAbilities: false,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: true,
+  hasTrs: false
+};
+
+// Fix round 2 (M12 Task d, review item 2): Red/Blue/Yellow (Generation I)
+// were sharing NO_ABILITIES_CAPS with Gold/Silver/Crystal, which sets
+// hasHeldItems: true -- but held items don't exist until Generation II
+// (Bulbapedia: "Held items ... were introduced in Generation II").
+// Nothing renders wrong today (hasHeldItems has zero readers in src/ as
+// of this review), but this milestone's whole point is capabilities
+// correct by construction, not by the coincidence of an unused flag --
+// so Generation I gets its own capability set with hasHeldItems: false,
+// verified by verify-capabilities.mjs's allowlist.
+const NO_ABILITIES_NO_HELD_ITEMS_CAPS: GameCapabilities = {
+  hasAbilities: false,
+  hasTms: true,
+  hasHeldItems: false,
   hasHms: true,
   hasTrs: false
 };
@@ -116,7 +216,7 @@ export const GAMES: Game[] = [
     gen: 1,
     region: "kanto",
     pokedexes: ["kanto"],
-    capabilities: DEFAULT_CAPS,
+    capabilities: NO_ABILITIES_NO_HELD_ITEMS_CAPS,
     versionGroupId: 1,
     versionGroupName: "red-blue",
     flavorVersions: ["red"]
@@ -126,7 +226,7 @@ export const GAMES: Game[] = [
     gen: 1,
     region: "kanto",
     pokedexes: ["kanto"],
-    capabilities: DEFAULT_CAPS,
+    capabilities: NO_ABILITIES_NO_HELD_ITEMS_CAPS,
     versionGroupId: 1,
     versionGroupName: "red-blue",
     flavorVersions: ["blue"]
@@ -136,7 +236,7 @@ export const GAMES: Game[] = [
     gen: 1,
     region: "kanto",
     pokedexes: ["kanto"],
-    capabilities: DEFAULT_CAPS,
+    capabilities: NO_ABILITIES_NO_HELD_ITEMS_CAPS,
     versionGroupId: 2,
     versionGroupName: "yellow",
     flavorVersions: ["yellow"]
@@ -146,7 +246,7 @@ export const GAMES: Game[] = [
     gen: 2,
     region: "johto",
     pokedexes: ["original-johto"],
-    capabilities: DEFAULT_CAPS,
+    capabilities: NO_ABILITIES_CAPS,
     versionGroupId: 3,
     versionGroupName: "gold-silver",
     flavorVersions: ["gold"]
@@ -156,7 +256,7 @@ export const GAMES: Game[] = [
     gen: 2,
     region: "johto",
     pokedexes: ["original-johto"],
-    capabilities: DEFAULT_CAPS,
+    capabilities: NO_ABILITIES_CAPS,
     versionGroupId: 3,
     versionGroupName: "gold-silver",
     flavorVersions: ["silver"]
@@ -166,7 +266,7 @@ export const GAMES: Game[] = [
     gen: 2,
     region: "johto",
     pokedexes: ["original-johto"],
-    capabilities: DEFAULT_CAPS,
+    capabilities: NO_ABILITIES_CAPS,
     versionGroupId: 4,
     versionGroupName: "crystal",
     flavorVersions: ["crystal"]
@@ -342,6 +442,68 @@ export const GAMES: Game[] = [
     versionGroupId: 16,
     versionGroupName: "omega-ruby-alpha-sapphire",
     flavorVersions: ["alpha-sapphire"]
+  },
+  {
+    id: "sun",
+    gen: 7,
+    region: "alola",
+    pokedexes: ["original-alola"],
+    capabilities: ALOLA_CAPS,
+    versionGroupId: 17,
+    versionGroupName: "sun-moon",
+    flavorVersions: ["sun"]
+  },
+  {
+    id: "moon",
+    gen: 7,
+    region: "alola",
+    pokedexes: ["original-alola"],
+    capabilities: ALOLA_CAPS,
+    versionGroupId: 17,
+    versionGroupName: "sun-moon",
+    flavorVersions: ["moon"]
+  },
+  {
+    id: "ultra-sun",
+    gen: 7,
+    region: "alola",
+    pokedexes: ["updated-alola"],
+    capabilities: ALOLA_CAPS,
+    versionGroupId: 18,
+    versionGroupName: "ultra-sun-ultra-moon",
+    flavorVersions: ["ultra-sun"]
+  },
+  {
+    id: "ultra-moon",
+    gen: 7,
+    region: "alola",
+    pokedexes: ["updated-alola"],
+    capabilities: ALOLA_CAPS,
+    versionGroupId: 18,
+    versionGroupName: "ultra-sun-ultra-moon",
+    flavorVersions: ["ultra-moon"]
+  },
+  {
+    id: "lets-go-pikachu",
+    gen: 7,
+    region: "kanto",
+    pokedexes: ["letsgo-kanto"],
+    capabilities: LETS_GO_CAPS,
+    closedDex: true,
+    versionGroupId: 19,
+    versionGroupName: "lets-go-pikachu-lets-go-eevee",
+    flavorVersions: ["lets-go-pikachu"]
+  },
+  {
+    id: "lets-go-eevee",
+    gen: 7,
+    region: "kanto",
+    pokedexes: ["letsgo-kanto"],
+    capabilities: LETS_GO_CAPS,
+    closedDex: true,
+    versionGroupId: 19,
+    versionGroupName: "lets-go-pikachu-lets-go-eevee",
+    flavorVersions: ["lets-go-eevee"]
   }
 ];
 
@@ -357,12 +519,25 @@ export function getDefaultGame(gen: Generation): Game {
   return getGamesByGen(gen)[0];
 }
 
-// Whether a game's UI should show abilities. Abilities didn't exist
-// before Generation 3, so the `gen >= 3` check stays authoritative
-// alongside capabilities.hasAbilities for now; capabilities becomes the
-// sole mechanism once per-game differences actually exist.
+// Whether a game's UI should show abilities. Capabilities is now the
+// sole gating mechanism (the M12 flip, hardened in the fix round):
+// Red/Blue/Yellow use NO_ABILITIES_NO_HELD_ITEMS_CAPS and Gold/Silver/
+// Crystal use NO_ABILITIES_CAPS (both have capabilities.hasAbilities:
+// false, since abilities didn't exist before Generation 3; they differ
+// only on hasHeldItems) and Let's Go Pikachu/Eevee (Gen VII) uses
+// LETS_GO_CAPS (also hasAbilities: false) -- so a `game.gen >= 3`
+// shortcut here would wrongly force abilities back on for Let's Go
+// Pikachu/Eevee. FIX ROUND NOTE: before this round, Gen I-II games
+// actually resolved to DEFAULT_CAPS (hasAbilities: true) despite this
+// comment's prior claim that they were "already false" -- verified false
+// by reading DEFAULT_CAPS' own value. Nothing rendered incorrectly only
+// because abilitiesForGen(nationalId, 1 | 2) returns null at the data
+// layer (src/lib/gen-data.ts), which is a data-level accident, not the
+// capability gate this milestone's docs describe -- fixed by giving Gen
+// I-II their own capability sets above instead of relying on that
+// accident.
 export function gameHasAbilities(game: Game): boolean {
-  return game.capabilities.hasAbilities && game.gen >= 3;
+  return game.capabilities.hasAbilities;
 }
 
 // Resolves the active game for a generation from a raw `?game=` search

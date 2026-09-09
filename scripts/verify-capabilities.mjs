@@ -27,21 +27,64 @@
 //      value (DEFAULT_CAPS or an inline object, resolved), not from a
 //      hardcoded table -- a game with a bespoke capabilities object would
 //      be checked correctly here.
-//   4. gameHasAbilities()'s `gen >= 3` guard (abilities didn't exist
-//      before Gen III) is still present in the source alongside the
-//      capabilities.hasAbilities check, so a later edit can't silently
-//      drop the guard while leaving capabilities.hasAbilities as the
-//      sole gate.
+//   4. gameHasAbilities() really is the sole gate for whether abilities
+//      show up: (a) its body contains no reference to `game.gen` at all
+//      (a structural guard against ANY gen-based shortcut reappearing,
+//      not just the specific `>= 3` spelling the M12 flip removed --
+//      fix round: the previous version of this check was a regex
+//      `!/game\.gen\s*>=\s*3/`, which a semantically identical rewrite
+//      like `game.capabilities.hasAbilities && game.gen > 2` sails
+//      straight through since it doesn't match that exact pattern; a
+//      general "no game.gen reference anywhere in the body" guard can't
+//      be evaded by rephrasing the threshold or operator), and (b) the
+//      REAL imported function, called against the REAL imported GAMES
+//      array (via a small type-stripping self-re-exec, same pattern as
+//      scripts/verify-evolution.mjs uses for src/lib/evolution.ts),
+//      agrees with each game's own PARSED capabilities.hasAbilities in
+//      every case -- an actual behavioral assertion, not a textual one.
 //
 // Run with: node scripts/verify-capabilities.mjs
 
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const GAMES_TS_PATH = join(__dirname, "..", "src", "lib", "games.ts");
 const TMS_DIR = join(__dirname, "..", "src", "data", "tms");
+
+// --- self-re-exec with --experimental-strip-types if this Node build
+// needs it, so check 4 below can import the REAL src/lib/games.ts and
+// call the REAL gameHasAbilities() against the REAL GAMES array. Safe to
+// do here (unlike a hypothetical import in evolution.ts) because
+// games.ts's only import is `import type { PokedexId } from "./dex"` --
+// a type-only import that --experimental-strip-types erases entirely, so
+// no "@/" alias resolution or JSON import is ever attempted at runtime;
+// no alias-hook.mjs needed, same as verify-evolution.mjs's plain re-exec
+// of evolution.ts. ---
+async function loadGamesLib() {
+  const modUrl = new URL("../src/lib/games.ts", import.meta.url);
+  try {
+    return await import(modUrl.href);
+  } catch (err) {
+    const message = String(err && err.message ? err.message : err);
+    const needsFlag =
+      !process.env.__CAPABILITIES_VERIFY_REEXEC &&
+      /strip.?types|Unknown file extension|\.ts/i.test(message);
+    if (needsFlag) {
+      const result = spawnSync(
+        process.execPath,
+        ["--experimental-strip-types", fileURLToPath(import.meta.url), ...process.argv.slice(2)],
+        { stdio: "inherit", env: { ...process.env, __CAPABILITIES_VERIFY_REEXEC: "1" } }
+      );
+      process.exit(result.status ?? 1);
+    }
+    throw err;
+  }
+}
+
+const { GAMES: LIVE_GAMES, gameHasAbilities } = await loadGamesLib();
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 // This gate makes no network calls at all -- OFFLINE is accepted (so
@@ -158,6 +201,145 @@ check(
 );
 
 // ---------------------------------------------------------------------
+// Parse LETS_GO_CAPS (M12): Let's Go Pikachu/Eevee's bespoke capability
+// set, the first named alternative to DEFAULT_CAPS. Same shape/checks as
+// DEFAULT_CAPS above so it's resolved by name (not just "inline"),
+// mirroring how the GAMES-array parser below resolves either.
+// ---------------------------------------------------------------------
+
+const letsGoCapsDeclMatch = /const LETS_GO_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check("LETS_GO_CAPS declaration found in src/lib/games.ts", !!letsGoCapsDeclMatch);
+
+let letsGoCapsFields = {};
+if (letsGoCapsDeclMatch) {
+  const openIdx = letsGoCapsDeclMatch.index + letsGoCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  const letsGoCapsText = gamesSource.slice(openIdx, closeIdx + 1);
+  letsGoCapsFields = parseBooleanFields(letsGoCapsText);
+}
+
+const EXPECTED_LETS_GO_CAPS = {
+  hasAbilities: false,
+  hasTms: true,
+  hasHeldItems: false,
+  hasHms: false,
+  hasTrs: false
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_LETS_GO_CAPS)) {
+  check(`LETS_GO_CAPS.${field} === ${expected}`, letsGoCapsFields[field] === expected, `got ${letsGoCapsFields[field]}`);
+}
+
+// ---------------------------------------------------------------------
+// Parse ALOLA_CAPS (M12): Sun/Moon/Ultra Sun/Ultra Moon share DEFAULT_CAPS
+// on everything except hasHms -- HMs were removed from the series
+// entirely starting Generation VII (Ride Pokémon replace them), so these
+// four games have TMs but zero HMs, confirmed against the seeded TM
+// files (src/data/tms/sun-moon.json, ultra-sun-ultra-moon.json: 100
+// kind:"tm" entries, 0 kind:"hm").
+// ---------------------------------------------------------------------
+
+const alolaCapsDeclMatch = /const ALOLA_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check("ALOLA_CAPS declaration found in src/lib/games.ts", !!alolaCapsDeclMatch);
+
+let alolaCapsFields = {};
+if (alolaCapsDeclMatch) {
+  const openIdx = alolaCapsDeclMatch.index + alolaCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  const alolaCapsText = gamesSource.slice(openIdx, closeIdx + 1);
+  alolaCapsFields = parseBooleanFields(alolaCapsText);
+}
+
+const EXPECTED_ALOLA_CAPS = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: false
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_ALOLA_CAPS)) {
+  check(`ALOLA_CAPS.${field} === ${expected}`, alolaCapsFields[field] === expected, `got ${alolaCapsFields[field]}`);
+}
+
+// ---------------------------------------------------------------------
+// Parse NO_ABILITIES_CAPS (fix round, M12 Task d): Gold/Silver/Crystal's
+// bespoke capability set -- same as DEFAULT_CAPS except hasAbilities:
+// false, since abilities don't exist before Generation 3. Before that fix
+// round these games resolved to DEFAULT_CAPS (hasAbilities: true), a
+// genuine capability-layer bug masked only by abilitiesForGen returning
+// null for gens 1-2 at the data layer.
+// ---------------------------------------------------------------------
+
+const noAbilitiesCapsDeclMatch = /const NO_ABILITIES_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check("NO_ABILITIES_CAPS declaration found in src/lib/games.ts", !!noAbilitiesCapsDeclMatch);
+
+let noAbilitiesCapsFields = {};
+if (noAbilitiesCapsDeclMatch) {
+  const openIdx = noAbilitiesCapsDeclMatch.index + noAbilitiesCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  const noAbilitiesCapsText = gamesSource.slice(openIdx, closeIdx + 1);
+  noAbilitiesCapsFields = parseBooleanFields(noAbilitiesCapsText);
+}
+
+const EXPECTED_NO_ABILITIES_CAPS = {
+  hasAbilities: false,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: true,
+  hasTrs: false
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_NO_ABILITIES_CAPS)) {
+  check(
+    `NO_ABILITIES_CAPS.${field} === ${expected}`,
+    noAbilitiesCapsFields[field] === expected,
+    `got ${noAbilitiesCapsFields[field]}`
+  );
+}
+
+// ---------------------------------------------------------------------
+// Parse NO_ABILITIES_NO_HELD_ITEMS_CAPS (fix round 2, M12 Task d review
+// item 2): Red/Blue/Yellow's (Generation I) bespoke capability set --
+// same as NO_ABILITIES_CAPS except hasHeldItems: false too, since held
+// items don't exist until Generation II. These three games used to share
+// NO_ABILITIES_CAPS with Gold/Silver/Crystal (hasHeldItems: true), which
+// was wrong for Generation I even though nothing rendered incorrectly
+// (hasHeldItems has zero readers in src/ today).
+// ---------------------------------------------------------------------
+
+const noAbilitiesNoHeldItemsCapsDeclMatch =
+  /const NO_ABILITIES_NO_HELD_ITEMS_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check(
+  "NO_ABILITIES_NO_HELD_ITEMS_CAPS declaration found in src/lib/games.ts",
+  !!noAbilitiesNoHeldItemsCapsDeclMatch
+);
+
+let noAbilitiesNoHeldItemsCapsFields = {};
+if (noAbilitiesNoHeldItemsCapsDeclMatch) {
+  const openIdx = noAbilitiesNoHeldItemsCapsDeclMatch.index + noAbilitiesNoHeldItemsCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  const noAbilitiesNoHeldItemsCapsText = gamesSource.slice(openIdx, closeIdx + 1);
+  noAbilitiesNoHeldItemsCapsFields = parseBooleanFields(noAbilitiesNoHeldItemsCapsText);
+}
+
+const EXPECTED_NO_ABILITIES_NO_HELD_ITEMS_CAPS = {
+  hasAbilities: false,
+  hasTms: true,
+  hasHeldItems: false,
+  hasHms: true,
+  hasTrs: false
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_NO_ABILITIES_NO_HELD_ITEMS_CAPS)) {
+  check(
+    `NO_ABILITIES_NO_HELD_ITEMS_CAPS.${field} === ${expected}`,
+    noAbilitiesNoHeldItemsCapsFields[field] === expected,
+    `got ${noAbilitiesNoHeldItemsCapsFields[field]}`
+  );
+}
+
+// ---------------------------------------------------------------------
 // Parse the GAMES array: brace-match each top-level game object, then
 // extract id / gen / versionGroupName / capabilities from each.
 // ---------------------------------------------------------------------
@@ -179,13 +361,28 @@ if (gamesArrayDeclMatch) {
     const gen = extractNumber(text, "gen");
     const versionGroupName = extractString(text, "versionGroupName");
 
-    const capMatch = /\bcapabilities:\s*(DEFAULT_CAPS|\{)/.exec(text);
+    const capMatch =
+      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
+        text
+      );
     let capabilities;
     let capabilitiesRaw;
     if (capMatch) {
       if (capMatch[1] === "DEFAULT_CAPS") {
         capabilitiesRaw = "DEFAULT_CAPS";
         capabilities = defaultCapsFields;
+      } else if (capMatch[1] === "LETS_GO_CAPS") {
+        capabilitiesRaw = "LETS_GO_CAPS";
+        capabilities = letsGoCapsFields;
+      } else if (capMatch[1] === "ALOLA_CAPS") {
+        capabilitiesRaw = "ALOLA_CAPS";
+        capabilities = alolaCapsFields;
+      } else if (capMatch[1] === "NO_ABILITIES_NO_HELD_ITEMS_CAPS") {
+        capabilitiesRaw = "NO_ABILITIES_NO_HELD_ITEMS_CAPS";
+        capabilities = noAbilitiesNoHeldItemsCapsFields;
+      } else if (capMatch[1] === "NO_ABILITIES_CAPS") {
+        capabilitiesRaw = "NO_ABILITIES_CAPS";
+        capabilities = noAbilitiesCapsFields;
       } else {
         capabilitiesRaw = "inline";
         const openIdx = capMatch.index + capMatch[0].length - 1;
@@ -244,7 +441,13 @@ const HARD_GAMES = [
   { id: "x", versionGroupName: "x-y", gen: 6 },
   { id: "y", versionGroupName: "x-y", gen: 6 },
   { id: "omega-ruby", versionGroupName: "omega-ruby-alpha-sapphire", gen: 6 },
-  { id: "alpha-sapphire", versionGroupName: "omega-ruby-alpha-sapphire", gen: 6 }
+  { id: "alpha-sapphire", versionGroupName: "omega-ruby-alpha-sapphire", gen: 6 },
+  { id: "sun", versionGroupName: "sun-moon", gen: 7 },
+  { id: "moon", versionGroupName: "sun-moon", gen: 7 },
+  { id: "ultra-sun", versionGroupName: "ultra-sun-ultra-moon", gen: 7 },
+  { id: "ultra-moon", versionGroupName: "ultra-sun-ultra-moon", gen: 7 },
+  { id: "lets-go-pikachu", versionGroupName: "lets-go-pikachu-lets-go-eevee", gen: 7 },
+  { id: "lets-go-eevee", versionGroupName: "lets-go-pikachu-lets-go-eevee", gen: 7 }
 ];
 
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));
@@ -258,13 +461,29 @@ check(
 );
 
 // A game with a bespoke inline capabilities object (rather than
-// DEFAULT_CAPS) is expected once LGPE/PLA (M12/M14) register games
-// whose capabilities genuinely differ -- so "resolves to DEFAULT_CAPS"
-// can't be a blanket assertion over HARD_GAMES forever. Every game
-// whose PARSED capabilities is inline must be listed here, and every
-// listed id must actually be inline -- checked both directions, same
-// shape as the EXPECTED_NO_* allowlists above. Empty today.
-const EXPECTED_INLINE_CAPS = [];
+// DEFAULT_CAPS, LETS_GO_CAPS or a bespoke inline object) is expected
+// once LGPE/PLA (M12/M14) register games whose capabilities genuinely
+// differ -- so "resolves to DEFAULT_CAPS" can't be a blanket assertion
+// over HARD_GAMES forever. Every game whose PARSED capabilities is
+// non-default must be listed here with its expected named source, and
+// every listed id must actually resolve that way -- checked both
+// directions, same shape as the EXPECTED_NO_* allowlists above. M12:
+// Let's Go Pikachu/Eevee resolve to LETS_GO_CAPS.
+const EXPECTED_NON_DEFAULT_CAPS = [
+  { id: "red", raw: "NO_ABILITIES_NO_HELD_ITEMS_CAPS" },
+  { id: "blue", raw: "NO_ABILITIES_NO_HELD_ITEMS_CAPS" },
+  { id: "yellow", raw: "NO_ABILITIES_NO_HELD_ITEMS_CAPS" },
+  { id: "gold", raw: "NO_ABILITIES_CAPS" },
+  { id: "silver", raw: "NO_ABILITIES_CAPS" },
+  { id: "crystal", raw: "NO_ABILITIES_CAPS" },
+  { id: "sun", raw: "ALOLA_CAPS" },
+  { id: "moon", raw: "ALOLA_CAPS" },
+  { id: "ultra-sun", raw: "ALOLA_CAPS" },
+  { id: "ultra-moon", raw: "ALOLA_CAPS" },
+  { id: "lets-go-pikachu", raw: "LETS_GO_CAPS" },
+  { id: "lets-go-eevee", raw: "LETS_GO_CAPS" }
+];
+const nonDefaultById = new Map(EXPECTED_NON_DEFAULT_CAPS.map((e) => [e.id, e.raw]));
 
 for (const h of HARD_GAMES) {
   const g = parsedById.get(h.id);
@@ -272,17 +491,16 @@ for (const h of HARD_GAMES) {
   check(`${h.id}: versionGroupName === "${h.versionGroupName}"`, g.versionGroupName === h.versionGroupName, `got ${g.versionGroupName}`);
   check(`${h.id}: gen === ${h.gen}`, g.gen === h.gen, `got ${g.gen}`);
 
-  const listedInline = EXPECTED_INLINE_CAPS.includes(h.id);
-  const expectedRaw = listedInline ? "inline" : "DEFAULT_CAPS";
+  const expectedRaw = nonDefaultById.get(h.id) ?? "DEFAULT_CAPS";
   check(
-    `${h.id}: capabilities resolves to ${expectedRaw} (${listedInline ? "listed" : "not listed"} in EXPECTED_INLINE_CAPS -- update that list when registering a game with bespoke capabilities)`,
+    `${h.id}: capabilities resolves to ${expectedRaw} (${nonDefaultById.has(h.id) ? "listed" : "not listed"} in EXPECTED_NON_DEFAULT_CAPS -- update that list when registering a game with bespoke capabilities)`,
     g.capabilitiesRaw === expectedRaw,
     `got ${g.capabilitiesRaw}`
   );
 }
 
-for (const id of EXPECTED_INLINE_CAPS) {
-  check(`EXPECTED_INLINE_CAPS entry "${id}" exists in GAMES`, parsedById.has(id));
+for (const { id } of EXPECTED_NON_DEFAULT_CAPS) {
+  check(`EXPECTED_NON_DEFAULT_CAPS entry "${id}" exists in GAMES`, parsedById.has(id));
 }
 
 // ---------------------------------------------------------------------
@@ -329,19 +547,40 @@ for (const [vg, hasTms] of vgHasTms) {
 // 3b. Explicit per-capability allowlists, replacing the old hardcoded
 // "today's baseline" assertions ("no game declares hasTms:false", "every
 // game has abilities/HMs", "no game declares TRs"). Those baselines
-// break BY DESIGN once LGPE (no abilities/held items, M12) and Legends
-// Arceus (no TMs, M14) are registered -- an allowlist that must be
-// updated in the same PR that registers such a game is the point, a
+// break BY DESIGN once LGPE (no abilities/held items/HMs, M12) and
+// Legends Arceus (no TMs, M14) are registered -- an allowlist that must
+// be updated in the same PR that registers such a game is the point, a
 // silent pass/fail flip is not. Every game whose PARSED capabilities
 // flag is false/true (see `expectedWhenListed` per call) must appear in
 // the matching allowlist below, and every id in an allowlist must
-// actually have that flag -- checked both directions. All four are
-// empty today: no game diverges from the Gen I-IV baseline yet.
+// actually have that flag -- checked both directions. M12: Let's Go
+// Pikachu/Eevee have no abilities and no HMs (hasTms stays true -- LGPE
+// has TM01-TM60).
 // ---------------------------------------------------------------------
 
 const EXPECTED_NO_TMS = [];
-const EXPECTED_NO_ABILITIES = [];
-const EXPECTED_NO_HMS = [];
+// Fix round (M12 Task d): Gen I-II's six games join Let's Go Pikachu/Eevee
+// here now that they resolve to NO_ABILITIES_CAPS instead of DEFAULT_CAPS
+// (abilities don't exist before Generation 3).
+const EXPECTED_NO_ABILITIES = [
+  "red",
+  "blue",
+  "yellow",
+  "gold",
+  "silver",
+  "crystal",
+  "lets-go-pikachu",
+  "lets-go-eevee"
+];
+// HMs were removed from the series entirely starting Generation VII
+// (Ride Pokémon replace them) -- ALL SIX Gen VII games have zero HMs,
+// not just Let's Go Pikachu/Eevee.
+const EXPECTED_NO_HMS = ["sun", "moon", "ultra-sun", "ultra-moon", "lets-go-pikachu", "lets-go-eevee"];
+// Fix round 2 (M12 Task d, review item 2): held items debut in
+// Generation II (Bulbapedia), so Red/Blue/Yellow (Generation I) join
+// Let's Go Pikachu/Eevee (M12) here now that they resolve to
+// NO_ABILITIES_NO_HELD_ITEMS_CAPS instead of NO_ABILITIES_CAPS.
+const EXPECTED_NO_HELD_ITEMS = ["red", "blue", "yellow", "lets-go-pikachu", "lets-go-eevee"];
 const EXPECTED_TRS = [];
 
 function checkAllowlist(capField, allowlist, expectedWhenListed) {
@@ -365,6 +604,7 @@ function checkAllowlist(capField, allowlist, expectedWhenListed) {
 checkAllowlist("hasTms", EXPECTED_NO_TMS, false);
 checkAllowlist("hasAbilities", EXPECTED_NO_ABILITIES, false);
 checkAllowlist("hasHms", EXPECTED_NO_HMS, false);
+checkAllowlist("hasHeldItems", EXPECTED_NO_HELD_ITEMS, false);
 checkAllowlist("hasTrs", EXPECTED_TRS, true);
 
 // ---------------------------------------------------------------------
@@ -406,8 +646,12 @@ for (const [vg, games] of vgToGames) {
 }
 
 // ---------------------------------------------------------------------
-// 4. gameHasAbilities()'s `gen >= 3` guard is still present alongside
-//    capabilities.hasAbilities.
+// 4. gameHasAbilities() really is the sole gate for whether abilities
+//    show up -- structural guard + real behavioral evaluation. See the
+//    header comment for why the fix round replaced the old
+//    `!/game\.gen\s*>=\s*3/` regex (evadable by rephrasing the threshold
+//    or operator, e.g. `game.capabilities.hasAbilities && game.gen > 2`,
+//    which a reviewer mutation proved sails through unnoticed).
 // ---------------------------------------------------------------------
 
 const gameHasAbilitiesDeclMatch = /export function gameHasAbilities\(game: Game\): boolean (\{)/.exec(gamesSource);
@@ -422,15 +666,36 @@ if (gameHasAbilitiesDeclMatch) {
     /game\.capabilities\.hasAbilities/.test(body),
     body.trim()
   );
+  // Generalized from the old exact-pattern regex: gameHasAbilities has NO
+  // legitimate reason to reference game.gen at all (capabilities is the
+  // sole gate) -- so this guards against ANY reintroduced gen-based
+  // shortcut, not just the one specific `>= 3` spelling, and can't be
+  // evaded by rephrasing the threshold or operator.
   check(
-    "gameHasAbilities() still guards with game.gen >= 3",
-    /game\.gen\s*>=\s*3/.test(body),
+    "gameHasAbilities() body contains no reference to game.gen at all (capabilities.hasAbilities is the sole gate since M12)",
+    !/game\.gen\b/.test(body),
     body.trim()
   );
+}
+
+// Real behavioral evaluation: call the ACTUAL imported gameHasAbilities()
+// against the ACTUAL imported GAMES array (not a regex-parsed proxy), and
+// assert it agrees with each game's own PARSED capabilities.hasAbilities
+// (from the brace-matching parse above) in every case. This is what
+// actually catches a mutation like
+// `game.capabilities.hasAbilities && game.gen > 2` OR
+// `game.capabilities.hasAbilities || game.gen >= 3` if either one is ever
+// behaviorally observable against the registered GAMES data (the second
+// form -- the historical M8-era bug this milestone's docs describe --
+// IS observable today: it would force Let's Go Pikachu/Eevee's abilities
+// back on despite capabilities.hasAbilities: false).
+for (const game of LIVE_GAMES) {
+  const parsed = parsedById.get(game.id);
+  const expected = parsed?.capabilities ? parsed.capabilities.hasAbilities : undefined;
   check(
-    "gameHasAbilities() combines both with &&",
-    /game\.capabilities\.hasAbilities\s*&&\s*game\.gen\s*>=\s*3/.test(body),
-    body.trim()
+    `gameHasAbilities(${game.id}) === capabilities.hasAbilities (real evaluation, not text-parsed)`,
+    gameHasAbilities(game) === expected,
+    `gameHasAbilities(game)=${gameHasAbilities(game)} parsed capabilities.hasAbilities=${expected}`
   );
 }
 // ---------------------------------------------------------------------

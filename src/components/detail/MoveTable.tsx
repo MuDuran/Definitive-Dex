@@ -125,7 +125,9 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
             return (
               <div key={method}>
                 <h3 className="text-sm font-semibold text-ink">
-                  {tMethods(method)}
+                  {method === "machine" && !game.capabilities.hasHms
+                    ? tMethods("machineTmsOnly")
+                    : tMethods(method)}
                 </h3>
                 <div className="mt-2 overflow-x-auto rounded-lg border border-line">
                   <table className="w-full min-w-max border-collapse text-left text-sm">

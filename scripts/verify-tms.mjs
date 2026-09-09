@@ -430,18 +430,11 @@ if (usum7) {
 // on this explicit allowlist; anything else still fails loudly, so a
 // genuine typo/stray data file (e.g. a misspelled version group name) is
 // still caught. Remove an entry once its games are registered in
-// games.ts. M12 Stage 1 (2026-09-08): sun-moon / ultra-sun-ultra-moon /
-// lets-go-pikachu-lets-go-eevee are seeded and verified now, staged the
-// same way M11's Gen VI files were staged ahead of the M11-d flip --
-// TARGET_GENS stays [1..6] (STAGED_GENS is [1..6,7], the staging-only
-// superset), so games.ts registers no Gen VII games yet. Remove all
-// three at the M12 flip once sun/moon/ultra-sun/ultra-moon/let's-go-
-// pikachu/let's-go-eevee are registered in games.ts.
-const PENDING_VERSION_GROUPS = new Set([
-  "sun-moon",
-  "ultra-sun-ultra-moon",
-  "lets-go-pikachu-lets-go-eevee"
-]);
+// games.ts. M12 flip (2026-09-08): sun-moon / ultra-sun-ultra-moon /
+// lets-go-pikachu-lets-go-eevee are now registered in games.ts (Sun,
+// Moon, Ultra Sun, Ultra Moon, Let's Go Pikachu, Let's Go Eevee), so the
+// allowlist goes back to empty, same as it did after the M9-M11 flips.
+const PENDING_VERSION_GROUPS = new Set([]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(

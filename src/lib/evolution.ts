@@ -68,7 +68,119 @@ const LOCATION_REGION: Record<string, string> = {
   "kalos-route-20": "kalos",
   "petalburg-woods": "hoenn",
   "frost-cavern": "kalos",
-  "shoal-cave": "hoenn"
+  "shoal-cave": "hoenn",
+  // Gen VII location-gated evolutions, confirmed live against PokeAPI's
+  // evolution-chain sweep (species 1-809 under sun-moon/ultra-sun-ultra-
+  // moon/lets-go-pikachu-lets-go-eevee, M12): Magnezone and Probopass
+  // evolve via Blush Mountain, Leafeon via Lush Jungle, Glaceon (and
+  // Crabrawler -> Crabominable, which shares the same location detail)
+  // via Mount Lanakila -- all three sites are Alola locations, so all
+  // three games' region ("alola" for Sun/Moon/Ultra Sun/Ultra Moon)
+  // reach them; Let's Go Pikachu/Eevee's region is "kanto", so these
+  // stages are correctly pruned there (none of these four species are in
+  // letsgo-kanto's dex anyway, confirmed empty lookups against
+  // src/data/dex/letsgo-kanto.json).
+  // Fix round 2 (M12 Task d, review item 1): per Bulbapedia's "Special
+  // magnetic field" article (Alola section, raw wikitext), the field is
+  // present in "Blush Mountain{{sup/7|USUM}} and Vast Poni Canyon" --
+  // i.e. Vast Poni Canyon has the field in ALL FOUR mainline Gen VII
+  // games (Sun/Moon/Ultra Sun/Ultra Moon); Blush Mountain is an
+  // ADDITIONAL site that only exists once Ultra Sun/Ultra Moon are
+  // played, not a replacement for Vast Poni Canyon there. So there is no
+  // clean per-game split of "the" site -- Vast Poni Canyon is simply
+  // correct under every game. Blush Mountain is intentionally NOT
+  // modelled as a per-game answer (the UI renders one location per
+  // evolution, and Vast Poni Canyon is the universally-true one) -- see
+  // LOCATION_OVERRIDE_BY_GAME below for how Magnezone/Probopass/Vikavolt
+  // are pinned to it.
+  "blush-mountain": "alola",
+  "lush-jungle": "alola",
+  "mount-lanakila": "alola",
+  // Charjabug -> Vikavolt also evolves at Vast Poni Canyon's Magnetic
+  // Field (same discovery pass as the three above).
+  "vast-poni-canyon": "alola"
+};
+
+// Curated per-species, per-GAME location override for cases where
+// PokeAPI's evolution_details genuinely cannot be disambiguated by
+// version_group alone -- Magnezone (462), Probopass (476) and Vikavolt
+// (738) all carry duplicate "sun-moon"-tagged location details (Blush
+// Mountain AND Vast Poni Canyon) and ZERO "ultra-sun-ultra-moon"-tagged
+// ones (confirmed live against PokeAPI's evolution-chain data), so
+// `pickDetail`'s exact-match `.find()` returns whichever detail PokeAPI
+// happens to list first -- which is NOT consistent across these three
+// species (PokeAPI lists Vikavolt's two details in the opposite order
+// from Magnezone's/Probopass's), so without this override the three
+// species would render two DIFFERENT answers for the same game under
+// the same mechanic, purely by array-order accident.
+//
+// Per Bulbapedia's "Special magnetic field" article (Alola section), the
+// real answer is Vast Poni Canyon in ALL FOUR mainline games (Sun/Moon/
+// Ultra Sun/Ultra Moon) -- Blush Mountain is an Ultra Sun/Ultra Moon-
+// ADDITIONAL site (present alongside Vast Poni Canyon there, not instead
+// of it), so it is never the one game-specific answer to give and is
+// intentionally not modelled here; Vast Poni Canyon is true under every
+// game, so pinning all three species to it for all four games makes the
+// UI render one consistent, source-backed location per evolution. This
+// table is applied in resolveChildren by gameId (not versionGroupName,
+// which all four games don't fully share) after methodFromDetail
+// resolves the method, so pickDetail's general selection logic is
+// untouched and every other species/version group is unaffected. A
+// gameId not covered by an entry here (or a species not listed) falls
+// through to pickDetail's normal resolution.
+const LOCATION_OVERRIDE_BY_GAME: Record<number, Record<string, string>> = {
+  462: {
+    sun: "vast-poni-canyon",
+    moon: "vast-poni-canyon",
+    "ultra-sun": "vast-poni-canyon",
+    "ultra-moon": "vast-poni-canyon"
+  }, // Magnezone
+  476: {
+    sun: "vast-poni-canyon",
+    moon: "vast-poni-canyon",
+    "ultra-sun": "vast-poni-canyon",
+    "ultra-moon": "vast-poni-canyon"
+  }, // Probopass
+  738: {
+    sun: "vast-poni-canyon",
+    moon: "vast-poni-canyon",
+    "ultra-sun": "vast-poni-canyon",
+    "ultra-moon": "vast-poni-canyon"
+  } // Vikavolt
+};
+
+// Curated version-locked evolution kinds: PokeAPI tags mutually-exclusive
+// per-GAME evolution details/branches under ONE shared version_group when
+// a version-group pairs two games whose evolution outcome genuinely
+// differs (Sun vs Moon, Ultra Sun vs Ultra Moon) -- versionGroupName alone
+// can't disambiguate them, only the specific gameId can. Two shapes seen
+// in Gen VII, both confirmed live against PokeAPI:
+//   - Rockruff (744) -> Lycanroc: ONE child with THREE evolution_details,
+//     all tagged "sun-moon", differing only by time_of_day (day/night/
+//     dusk) -- see VERSION_LOCKED_TIME, applied inside pickDetail.
+//   - Cosmoem (790) -> Solgaleo/Lunala: TWO children, each with its OWN
+//     single "sun-moon"-tagged detail -- there is no field on either
+//     detail that says "only in Sun" vs "only in Moon", so without this
+//     table BOTH branches render as reachable under every Gen VII game.
+//     See VERSION_LOCKED_CHILD_GAMES, applied inside resolveChildren.
+// Bulbapedia citations: "Rockruff (Pokémon)" ("In Generation VII, Rockruff
+// only evolves into Midday Form Lycanroc in Pokémon Sun and Ultra Sun, and
+// Midnight Form Lycanroc in Pokémon Moon and Ultra Moon"); "Cosmoem
+// (Pokémon)" (evolves into Solgaleo in Sun/Ultra Sun, Lunala in Moon/Ultra
+// Moon). Dusk Form (USUM-exclusive, Own Tempo ability) is intentionally
+// NOT modelled here -- falls back to plain "level" as before, since forms
+// stay species-level until M16 (see the existing methodFromDetail comment
+// on Rockruff).
+const VERSION_LOCKED_TIME: Record<string, "day" | "night"> = {
+  sun: "day",
+  "ultra-sun": "day",
+  moon: "night",
+  "ultra-moon": "night"
+};
+
+const VERSION_LOCKED_CHILD_GAMES: Record<string, string[]> = {
+  solgaleo: ["sun", "ultra-sun"],
+  lunala: ["moon", "ultra-moon"]
 };
 
 // Mirrors src/lib/games.ts's Generation type, redeclared here (rather
@@ -80,7 +192,7 @@ const LOCATION_REGION: Record<string, string> = {
 // explicit Record annotation DOES buy: this object literal must have
 // exactly these keys, so a typo or a dropped/duplicated entry is still
 // a compile error rather than a silent gap.
-type LocalGeneration = 1 | 2 | 3 | 4 | 5 | 6;
+type LocalGeneration = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 // Highest national dex id that exists in each generation's Pokédex.
 // Duplicated from src/lib/gen-mechanics.ts (GEN_MAX_SPECIES) rather than
@@ -92,7 +204,8 @@ const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = {
   3: 386,
   4: 493,
   5: 649,
-  6: 721
+  6: 721,
+  7: 809
 };
 
 export interface EvoMethod {
@@ -119,6 +232,8 @@ export interface EvoMethod {
     | "upsideDown"
     | "rain"
     | "partyType"
+    | "levelDay"
+    | "levelNight"
     | "unknown";
   level?: number;
   item?: string;
@@ -165,6 +280,28 @@ function statsFromDetail(rps: number | null): "atk>def" | "atk<def" | "atk=def" 
   return undefined;
 }
 
+// Among two or more candidate details tied for selection, prefers the one
+// whose time_of_day matches this gameId's VERSION_LOCKED_TIME entry (see
+// that table's comment) -- falls back to the first candidate when gameId
+// is absent, unrecognized, or none of the candidates match, which is
+// EXACTLY the old "first found wins" behavior. This is what keeps
+// pickDetail byte-identical for every caller that doesn't pass a gameId
+// (every Gen I-VI call site, and every Gen VII call site that only cares
+// about the version group in general, e.g. the sweep/unknown-kind gates).
+function preferVersionLockedTime(
+  candidates: EvolutionDetail[],
+  gameId: string | undefined
+): EvolutionDetail {
+  if (candidates.length > 1 && gameId != null) {
+    const lockedTime = VERSION_LOCKED_TIME[gameId];
+    if (lockedTime != null) {
+      const timed = candidates.find((d) => d.time_of_day === lockedTime);
+      if (timed) return timed;
+    }
+  }
+  return candidates[0];
+}
+
 // Picks the evolution_details[] entry to use for a stage, given the target
 // generation and the game's own version group. evolution_details holds one
 // entry PER VERSION GROUP the transition is valid in, so selecting [0] is
@@ -174,33 +311,43 @@ function statsFromDetail(rps: number | null): "atk>def" | "atk<def" | "atk=def" 
 //       even if that version group belongs to a later generation than
 //       `gen` (this is what lets a caller ask "what does this look like
 //       under Sword/Shield's rules" regardless of the gen cap being used
-//       for chain pruning).
+//       for chain pruning). When MORE THAN ONE detail matches exactly
+//       (Rockruff's day/night/dusk trio, all tagged "sun-moon"),
+//       `preferVersionLockedTime` disambiguates by the caller's gameId.
 //   (b) else the detail whose version group maps to the largest generation
 //       that is <= gen (closest-below match, so Gen IV shows Gen IV's own
-//       method rather than a Gen VIII one leaking through).
+//       method rather than a Gen VIII one leaking through). Ties at that
+//       generation are disambiguated the same way as (a).
 //   (c) else the detail with is_default: true.
 //   (d) else details[0].
 function pickDetail(
   details: EvolutionDetail[],
   gen: LocalGeneration,
-  versionGroupName: string
+  versionGroupName: string,
+  gameId?: string
 ): { detail: EvolutionDetail; exact: boolean } | undefined {
   if (details.length === 0) return undefined;
 
-  const exact = details.find((d) => d.version_group?.name === versionGroupName);
-  if (exact) return { detail: exact, exact: true };
+  const exactMatches = details.filter((d) => d.version_group?.name === versionGroupName);
+  if (exactMatches.length > 0) {
+    return { detail: preferVersionLockedTime(exactMatches, gameId), exact: true };
+  }
 
-  let best: EvolutionDetail | undefined;
   let bestGen = -Infinity;
+  let bestCandidates: EvolutionDetail[] = [];
   for (const d of details) {
     const vgGen = VERSION_GROUP_GEN[d.version_group?.name];
     if (vgGen == null || vgGen > gen) continue;
     if (vgGen > bestGen) {
       bestGen = vgGen;
-      best = d;
+      bestCandidates = [d];
+    } else if (vgGen === bestGen) {
+      bestCandidates.push(d);
     }
   }
-  if (best) return { detail: best, exact: false };
+  if (bestCandidates.length > 0) {
+    return { detail: preferVersionLockedTime(bestCandidates, gameId), exact: false };
+  }
 
   const isDefault = details.find((d) => d.is_default);
   if (isDefault) return { detail: isDefault, exact: false };
@@ -271,6 +418,18 @@ function methodFromDetail(detail: EvolutionDetail | undefined): EvoMethod {
       return { kind: "levelGender", level: detail.min_level, gender: genderFromDetail(detail.gender) };
     }
     if (detail.min_level != null) {
+      // Rockruff (Gen VII): its three Sun/Moon/USUM/LGPE evolution_details
+      // entries (into the same species, "lycanroc", just different
+      // 10000+ forms this project doesn't split out -- see M16) are
+      // level-up-at-25 gated purely by time_of_day (day/night/dusk),
+      // with no other distinguishing field -- confirmed live against
+      // PokeAPI. Day/night get their own kind (same shape as the
+      // existing happinessDay/happinessNight split); dusk (USUM-only
+      // Own Tempo form) falls back to plain "level" since timeFromDetail
+      // only models day/night.
+      const time = timeFromDetail(detail.time_of_day);
+      if (time === "day") return { kind: "levelDay", level: detail.min_level };
+      if (time === "night") return { kind: "levelNight", level: detail.min_level };
       return { kind: "level", level: detail.min_level };
     }
     if (detail.min_happiness != null) {
@@ -312,41 +471,60 @@ function toStage(link: ChainLink, method: EvoMethod | null): EvoStage {
   };
 }
 
-// Resolves the effective root(s) of the chain for this generation's cap.
-// If the literal chain root didn't exist yet (a baby pre-evo added in a
-// later gen), it's dropped and its surviving children are promoted to
-// roots (method reset to null). This recurses in case of multi-level baby
-// chains, though in practice at most one level is ever dropped.
-function resolveRoots(link: ChainLink, cap: number): { link: ChainLink; stage: EvoStage }[] {
+// Resolves the effective root(s) of the chain for this generation (or, if
+// `exists` was built from a dexIds set, this GAME's own dex -- see
+// filterChainForGen). If the literal chain root didn't exist yet (a baby
+// pre-evo added in a later gen), it's dropped and its surviving children
+// are promoted to roots (method reset to null). This recurses in case of
+// multi-level baby chains, though in practice at most one level is ever
+// dropped.
+function resolveRoots(
+  link: ChainLink,
+  exists: (id: number) => boolean
+): { link: ChainLink; stage: EvoStage }[] {
   const id = speciesIdFromUrl(link.species.url);
-  if (id > cap) {
-    return link.evolves_to.flatMap((child) => resolveRoots(child, cap));
+  if (!exists(id)) {
+    return link.evolves_to.flatMap((child) => resolveRoots(child, exists));
   }
   return [{ link, stage: toStage(link, null) }];
 }
 
-// Resolves the kept children of a node for this generation's cap. A child
-// that didn't exist yet in this gen (a future evolution) is pruned along
-// with its entire subtree. A child whose selected detail is a "location"
-// method tied to a region other than the caller's `region` is pruned too --
-// e.g. Mt. Coronet only exists in Sinnoh, so under HGSS (region "johto")
-// Magneton has no evolution at all, and Eevee can't reach Leafeon/Glaceon --
-// UNLESS that detail was an exact version-group match (an explicit "this IS
-// how it works under this exact game" answer should never be second-guessed
-// by the region heuristic).
+// Resolves the kept children of a node. A child that doesn't `exist` (a
+// future evolution under the gen cap, or -- when `exists` is dexIds-backed
+// -- a species outside the active game's own dex, see filterChainForGen)
+// is pruned along with its entire subtree. A child whose selected detail is
+// a "location" method tied to a region other than the caller's `region` is
+// pruned too -- e.g. Mt. Coronet only exists in Sinnoh, so under HGSS
+// (region "johto") Magneton has no evolution at all, and Eevee can't reach
+// Leafeon/Glaceon -- UNLESS that detail was an exact version-group match
+// (an explicit "this IS how it works under this exact game" answer should
+// never be second-guessed by the region heuristic). A child listed in
+// VERSION_LOCKED_CHILD_GAMES but not reachable under the caller's `gameId`
+// (Cosmoem's Solgaleo/Lunala fork) is pruned unconditionally -- this is a
+// per-GAME split PokeAPI's version_group can't express at all, so there's
+// no "exact match" escape hatch the way there is for region pruning.
 function resolveChildren(
   link: ChainLink,
-  cap: number,
+  exists: (id: number) => boolean,
   gen: LocalGeneration,
   versionGroupName: string,
-  region: string | undefined
+  region: string | undefined,
+  gameId: string | undefined
 ): { link: ChainLink; stage: EvoStage }[] {
   const kept: { link: ChainLink; stage: EvoStage }[] = [];
   for (const child of link.evolves_to) {
     const id = speciesIdFromUrl(child.species.url);
-    if (id > cap) continue;
-    const picked = pickDetail(child.evolution_details, gen, versionGroupName);
+    if (!exists(id)) continue;
+
+    const lockedGames = VERSION_LOCKED_CHILD_GAMES[child.species.name];
+    if (lockedGames && gameId != null && !lockedGames.includes(gameId)) continue;
+
+    const picked = pickDetail(child.evolution_details, gen, versionGroupName, gameId);
     const method = methodFromDetail(picked?.detail);
+    if (method.kind === "location" && method.location != null && gameId != null) {
+      const override = LOCATION_OVERRIDE_BY_GAME[id]?.[gameId];
+      if (override) method.location = override;
+    }
     if (
       method.kind === "location" &&
       picked &&
@@ -367,16 +545,33 @@ export function filterChainForGen(
   chain: ChainLink,
   gen: LocalGeneration,
   versionGroupName: string,
-  region?: string
+  region?: string,
+  gameId?: string,
+  dexIds?: ReadonlySet<number>
 ): EvoStage[][] {
   const cap = GEN_MAX_SPECIES_LOCAL[gen];
+  // Reachability boundary: normally "does this species exist by this
+  // generation's cap" -- but for a game whose own dex is a genuine hard
+  // ceiling on what can exist in it AT ALL (Let's Go Pikachu/Eevee's 153,
+  // vs the Gen VII cap of 809; see the EvolutionChainView.tsx caller),
+  // `dexIds` replaces the cap check entirely. This is deliberately NOT the
+  // same concept as a Gen I-VI game's own regional dex (Hoenn's 202 vs Gen
+  // III's 386 cap) -- those species genuinely exist in-generation and can
+  // still be traded in and evolved even though they aren't in the local
+  // dex (see dex.ts's National Dex fallback); Let's Go's data simply does
+  // not include anything outside its own 153, full stop. Only a caller
+  // that knows this distinction (EvolutionChainView.tsx, via a per-game
+  // flag) should ever pass dexIds.
+  const exists = dexIds ? (id: number) => dexIds.has(id) : (id: number) => id <= cap;
 
-  let current = resolveRoots(chain, cap);
+  let current = resolveRoots(chain, exists);
   const columns: EvoStage[][] = [];
 
   while (current.length > 0) {
     columns.push(current.map((entry) => entry.stage));
-    current = current.flatMap((entry) => resolveChildren(entry.link, cap, gen, versionGroupName, region));
+    current = current.flatMap((entry) =>
+      resolveChildren(entry.link, exists, gen, versionGroupName, region, gameId)
+    );
   }
 
   return columns;

@@ -67,8 +67,7 @@ const gen5 = gen5Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.nam
 const gen6Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen6.json"), "utf8"));
 const gen6 = gen6Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
 
-// gen7.json (M12 Stage, staged behind STAGED_GENS -- TARGET_GENS stays
-// [1..6]): same shape as gen5/gen6.
+// gen7.json (M12, Generation VII live): same shape as gen5/gen6.
 const gen7Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen7.json"), "utf8"));
 const gen7 = gen7Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
 

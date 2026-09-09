@@ -480,3 +480,68 @@ sharpest case: `seed-gen-data.mjs` computed its Gen IV id list as
 `GEN_MAX_SPECIES[4] - NATIONAL_MAX`, which silently became an **empty
 array** the moment the ceiling reached 493 — and no gate covers the
 seeders, so nothing would have reported it.
+
+## Generation VII sources and adjudications (M12)
+
+Seeded from the same PokeAPI/Showdown pipeline as Gens IV–VI, with
+Bulbapedia as the adjudicator. Sources opened for the curated facts:
+
+- **`HM`** — "Starting in Generation VII, there are no longer any HMs."
+  Field moves are Poké Ride in Sun/Moon and Ultra Sun/Ultra Moon, and
+  Secret Techniques in Let's Go. This is why **all six** Gen VII games
+  declare `hasHms: false`, not just Let's Go — the M12 plan sketch had
+  only flagged LGPE, and `verify-capabilities`' TM-file cross-check
+  caught the omission.
+- **`List_of_TMs` §Generation VII** — 100 TMs for Sun/Moon and for Ultra
+  Sun/Ultra Moon (byte-identical rosters), 60 for Let's Go with its own
+  independent numbering, and no HM rows for any of them. All 160 rows
+  were transcribed and diffed against the seeded JSON: 0 mismatches.
+- **`Category:Pokémon whose base stats changed in Generation VII`** — 26
+  members, enumerated from the category rather than read off the
+  gen6→gen7 diff. Alakazam is correctly *excluded*: its own page splits
+  at "Generation I to V" → "Generation VI onwards", and the Gen VI/VII
+  blocks on that page describe **Mega** Alakazam. Reading the prose
+  instead of the row would have added a phantom entry.
+- **`Rockruff (Pokémon)` / `Cosmoem (Pokémon)`** — both evolutions are
+  **version-locked**, not time-of-day- or choice-selectable: Midday
+  Lycanroc and Solgaleo in Sun/Ultra Sun, Midnight Lycanroc and Lunala in
+  Moon/Ultra Moon. Curated per game id in `evolution.ts`.
+- **`Special magnetic field`** — Vast Poni Canyon is present in all four
+  Alola games; Blush Mountain is an additional **USUM-only** site. Three
+  species use the mechanic (Magnezone, Probopass, Vikavolt) and PokeAPI
+  files every one of their details under version group `sun-moon` with no
+  Ultra-tagged entry, in inconsistent array order. All three are pinned
+  to Vast Poni Canyon, and a gate asserts they agree within each game.
+- **`Moss Rock` / `Ice Rock`** — Lush Jungle and Mount Lanakila, for
+  Leafeon and Glaceon respectively.
+- **`Eevee (Pokémon)`** — "Since Let's Go, Pikachu! and Let's Go, Eevee!
+  only include the first 151 Pokémon, Eevee can only evolve into
+  Vaporeon, Jolteon, and Flareon in those games." With **`Held item`**
+  ("The mechanic is absent in Pokémon: Let's Go, Pikachu! and Let's Go,
+  Eevee!"), this is why LGPE chains prune by dex membership rather than
+  by the generation's species cap.
+
+### Known gap: Let's Go's within-generation move divergence
+
+Let's Go rebalances moves *inside* Generation VII — Absorb 20/25 mainline
+vs 40/15 in LGPE, Mega Drain 40/15 vs 75/10, Solar Beam 120 vs 200, Sky
+Attack 140 vs 200 (each move's own Bulbapedia page). The project ships one
+move file per generation, so `moves/gen7.json` carries the **mainline
+Sun/Moon/USUM values** and a Let's Go page will show them. The four above
+are the ones the gates surfaced; **no exhaustive audit has been done.**
+PokeAPI's `past_values` tags the LGPE-only figures at the `lets-go-*`
+version group, which the gen-level resolver reads as the whole
+generation's value — the same version-group-is-not-a-game trap recorded
+in HANDOFF. Open decision 4 in `docs/HANDOFF.md`.
+
+### Gen VII pipeline traps (details in HANDOFF's "Known source traps")
+
+- Showdown `inherit: true` mod entries replace the abilities object
+  wholesale, dropping the inherited hidden-ability slot (all four Tapus).
+- Showdown's `battleOnly` flag can sit on the forme that holds the
+  *canonical* stats (Minior: `miniormeteor` is the species-level default,
+  `minior` holds Core Form's stats).
+- PokeAPI's `generation-vii` sprite bucket covers 1–807 only: Meltan and
+  Melmetal are Let's Go-exclusive and have no Sun/Moon sprite, so the
+  `ultra-sun-ultra-moon` key is `sparse` and those two fall through to
+  `default.json`.

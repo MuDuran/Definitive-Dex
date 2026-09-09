@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
-import { GEN_MAX_SPECIES, STAGED_GENS } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES, TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
@@ -347,8 +347,8 @@ const EXPECTATIONS_GEN6 = [
 ];
 
 // ---------------------------------------------------------------------
-// Gen VII (M12 Stage, staged behind STAGED_GENS -- TARGET_GENS stays
-// [1..6]). Enumerated from Bulbapedia's
+// Gen VII (M12, now live in TARGET_GENS -- TARGET_GENS is [1..7] as of
+// the M12 flip). Enumerated from Bulbapedia's
 // "Category:Pokemon whose base stats changed in Generation VII" (fetched
 // live 2026-09-08 via the MediaWiki API's categorymembers list, NOT read
 // off the gen6.json/gen7.json diff first -- per this task's "enumerate
@@ -1225,14 +1225,10 @@ if (gen4ShapeFailures === 0) pass(`gen4-shape: all ${gen4.length} entries have e
 // loop over TARGET_GENS so a future gen (6+) gets this check for free
 // instead of needing a new hand-written block.
 const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6, 7: gen7 };
-// STAGED_GENS (not TARGET_GENS) drives this loop as of M12 Stage --
-// gen7.json is seeded and verified ahead of the runtime flip, so this
-// structural count check must cover it even though TARGET_GENS
-// (games.ts's activation switch) stays [1..6]. STAGED_GENS is
-// [...TARGET_GENS, 7] (see gen-config.mjs), so this widens automatically
-// and shrinks back to TARGET_GENS's own scope once TARGET_GENS itself
-// widens at the M12 flip -- never the other way around.
-for (const gen of STAGED_GENS.filter((g) => g >= 3)) {
+// TARGET_GENS (gen-config.mjs) drives this loop directly -- it's [1..7]
+// as of the M12 flip, so this widens automatically the next time a
+// generation is added there, with no new hand-written block needed here.
+for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
   const arr = genArraysByGen[gen];
   if (arr.length === GEN_MAX_SPECIES[gen]) {
     pass(`gen${gen}-count: gen${gen}.json has exactly ${GEN_MAX_SPECIES[gen]} species (1-${GEN_MAX_SPECIES[gen]})`);

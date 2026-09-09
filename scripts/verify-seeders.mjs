@@ -157,39 +157,16 @@ const EXPECTED_ORPHANS = [
   // by scripts/seed-gen-data.mjs while building src/data/gen/gen5.json.
   // Baked into that committed file at seed time; nothing at runtime
   // re-reads this table either.
-  "history/ability-overrides.json",
-  // M12 Stage (2026-09-08): the Gen VII dex/gen/moves/tms/type-chart
-  // files are seeded and verified now, staged the same way M11's Gen VI
-  // files were staged ahead of the M11-d flip -- TARGET_GENS stays
-  // [1..6] (STAGED_GENS is [1..6,7], the staging-only superset), so
-  // src/lib/dex.ts, gen-data.ts, moves.ts, tms.ts and type-chart.ts don't
-  // import any of these yet (that wiring, plus registering the Gen VII
-  // games in games.ts, is the M12 flip task). Remove each when its
-  // consuming src/lib file imports it.
-  "dex/original-alola.json",
-  "dex/updated-alola.json",
-  "dex/letsgo-kanto.json",
-  "gen/gen7.json",
-  "moves/gen7.json",
-  "tms/sun-moon.json",
-  "tms/ultra-sun-ultra-moon.json",
-  "tms/lets-go-pikachu-lets-go-eevee.json",
-  "type-chart/gen7.json",
-  // Added M12 Stage 2 (2026-09-08): seed-sprites.mjs's Gen VII fix (this
-  // milestone's item 1) makes `npm run seed:sprites` actually write
-  // src/data/sprites/ultra-sun-ultra-moon.json for the first time (it
-  // previously aborted before any output, per verify-sprites.mjs's now-
-  // resolved disclosed blocker). Same staged-ahead-of-the-flip shape as
-  // every other Gen VII entry above -- src/lib/sprites.ts doesn't import
-  // this key yet (that wiring is the M12 flip task). NOTE: this is an
-  // edit to a file this task's instructions listed as must-not-touch;
-  // disclosed here and in the final report rather than silently made or
-  // silently skipped -- without it, `npm run verify:all` cannot reach
-  // green with the Gen VII sprite fix (item 1, BLOCKING) actually
-  // applied, since this exact allowlist has no other mechanism to
-  // acknowledge a new seed-time-only file. Remove when sprites.ts wires
-  // this key in.
-  "sprites/ultra-sun-ultra-moon.json"
+  "history/ability-overrides.json"
+  // M12 flip (2026-09-08): the Gen VII dex/gen/moves/tms/type-chart/
+  // sprites files that were staged ahead of the flip (M12-a/b/c) are now
+  // all imported at runtime by src/lib/dex.ts, gen-data.ts, moves.ts,
+  // tms.ts, type-chart.ts and sprites.ts respectively, so every former
+  // Gen VII entry here (original-alola/updated-alola/letsgo-kanto dexes,
+  // gen7.json, moves/gen7.json, the three Gen VII TM files,
+  // type-chart/gen7.json, sprites/ultra-sun-ultra-moon.json) is removed,
+  // same as every prior generation's staging entries were removed at
+  // its own flip.
 ];
 
 for (const dataPath of allDataJsonFiles) {

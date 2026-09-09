@@ -5,8 +5,34 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useSpecies, useEvolutionChain } from "@/lib/pokeapi/hooks";
 import { filterChainForGen, type EvoMethod, type EvoStage } from "@/lib/evolution";
+import { DEX_DATA } from "@/lib/dex";
 import type { Game } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
+
+// Fix round (M12 Task d): a game whose own dex is a hard reachability
+// ceiling (Let's Go Pikachu/Eevee, see Game.closedDex's comment) prunes
+// evolution chains by dex membership instead of the generation species
+// cap -- computed here (not inside evolution.ts, which must stay free of
+// "@/" imports) and passed through to filterChainForGen.
+//
+// Tidy (M12 Task d, review item 4): the resulting Set is cached per
+// game id in this module-level map instead of being rebuilt from
+// DEX_DATA on every render -- DEX_DATA is static for the app's lifetime,
+// so the same game always produces the same Set, and there's no reason
+// to redo the 153-id (letsgo-kanto) build on each call.
+const dexIdsCache = new Map<string, Set<number> | undefined>();
+
+function dexIdsForGame(game: Game): Set<number> | undefined {
+  if (!game.closedDex) return undefined;
+  const cached = dexIdsCache.get(game.id);
+  if (cached !== undefined) return cached;
+  const ids = new Set<number>();
+  for (const pokedex of game.pokedexes) {
+    for (const entry of DEX_DATA[pokedex]) ids.add(entry.id);
+  }
+  dexIdsCache.set(game.id, ids);
+  return ids;
+}
 
 function prettify(name: string): string {
   return name
@@ -67,6 +93,10 @@ function methodLabel(
   switch (method.kind) {
     case "level":
       return t("level", { level: method.level ?? 0 });
+    case "levelDay":
+      return t("levelDay", { level: method.level ?? 0 });
+    case "levelNight":
+      return t("levelNight", { level: method.level ?? 0 });
     case "useItem":
       return t("useItem", { item: method.item ? itemLabel(method.item, tItems) : "" });
     case "useItemGender":
@@ -210,7 +240,9 @@ export function EvolutionChainView({
             chainQuery.data!.chain,
             game.gen,
             game.versionGroupName,
-            game.region
+            game.region,
+            game.id,
+            dexIdsForGame(game)
           );
 
           if (columns.length <= 1 && (columns[0]?.length ?? 0) <= 1) {

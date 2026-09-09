@@ -177,17 +177,16 @@ export const SHOWDOWN_SHA = "bb179fbf8449e3c31632bd56f671ffb4404fa6e7";
 // be added here in Milestone 15.
 export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "gen2", "gen1"];
 
-// Generations this project seeds/verifies data for. Widened to include 5
-// as part of the M10 flip (games.ts's GENERATIONS is now [1,2,3,4,5] too
-// -- verify-evolution.mjs's structural gate hard-asserts the two stay
+// Generations this project seeds/verifies data for. Widened to include 7
+// as part of the M12 flip (games.ts's GENERATIONS is now [1..7] too --
+// verify-evolution.mjs's structural gate hard-asserts the two stay
 // equal). Drives seed-moves.mjs / seed-type-chart.mjs / verify-moves.mjs /
-// verify-type-chart.mjs.
-export const TARGET_GENS = [1, 2, 3, 4, 5, 6];
-
-// Staged generation data is seeded and verified ahead of runtime activation.
-// Keep TARGET_GENS untouched: it is the activation/runtime parity switch and
-// must continue to match src/lib/games.ts GENERATIONS until a later milestone.
-export const STAGED_GENS = [...TARGET_GENS, 7];
+// verify-type-chart.mjs. The M11/M12-staging-only STAGED_GENS knob (a
+// superset used to seed/verify a generation's data ahead of its runtime
+// flip) was deleted at the M12 flip -- every former STAGED_GENS caller
+// now reads TARGET_GENS directly, same pattern as the M10 and M11 flips
+// deleting their own staging-only knobs.
+export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7];
 
 // Regional dex JSON files (src/data/dex/*.json) that provide national-id
 // -> name coverage for the species range a generation ADDS (gen 3's entry

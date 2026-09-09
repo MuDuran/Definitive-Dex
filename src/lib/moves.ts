@@ -4,6 +4,7 @@ import gen3 from "@/data/moves/gen3.json";
 import gen4 from "@/data/moves/gen4.json";
 import gen5 from "@/data/moves/gen5.json";
 import gen6 from "@/data/moves/gen6.json";
+import gen7 from "@/data/moves/gen7.json";
 import type { Generation } from "@/lib/games";
 
 // Generation-accurate move resolution for Generations I-III.
@@ -33,6 +34,7 @@ const gen3ByName = new Map<string, GenMove>((gen3 as GenMove[]).map((m) => [m.na
 const gen4ByName = new Map<string, GenMove>((gen4 as GenMove[]).map((m) => [m.name, m]));
 const gen5ByName = new Map<string, GenMove>((gen5 as GenMove[]).map((m) => [m.name, m]));
 const gen6ByName = new Map<string, GenMove>((gen6 as GenMove[]).map((m) => [m.name, m]));
+const gen7ByName = new Map<string, GenMove>((gen7 as GenMove[]).map((m) => [m.name, m]));
 
 // Keyed by Generation, same exhaustiveness guarantee as gen-data.ts.
 const MOVES_BY_NAME_BY_GEN: Record<Generation, Map<string, GenMove>> = {
@@ -41,7 +43,8 @@ const MOVES_BY_NAME_BY_GEN: Record<Generation, Map<string, GenMove>> = {
   3: gen3ByName,
   4: gen4ByName,
   5: gen5ByName,
-  6: gen6ByName
+  6: gen6ByName,
+  7: gen7ByName
 };
 
 const MOVES_ARRAY_BY_GEN: Record<Generation, GenMove[]> = {
@@ -50,7 +53,8 @@ const MOVES_ARRAY_BY_GEN: Record<Generation, GenMove[]> = {
   3: gen3 as GenMove[],
   4: gen4 as GenMove[],
   5: gen5 as GenMove[],
-  6: gen6 as GenMove[]
+  6: gen6 as GenMove[],
+  7: gen7 as GenMove[]
 };
 
 // Resolves a move's generation-accurate data by name. Returns null if

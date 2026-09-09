@@ -20,7 +20,8 @@
       "3": "Generation III",
       "4": "Generation IV",
       "5": "Generation V",
-      "6": "Generation VI"
+      "6": "Generation VI",
+      "7": "Generation VII"
     },
     "region": {
       "kanto": "Kanto",
@@ -28,7 +29,8 @@
       "hoenn": "Hoenn",
       "sinnoh": "Sinnoh",
       "unova": "Unova",
-      "kalos": "Kalos"
+      "kalos": "Kalos",
+      "alola": "Alola"
     },
     "desc": {
       "1": "Red, Blue & Yellow — the journey begins in Kanto.",
@@ -36,7 +38,8 @@
       "3": "Ruby, Sapphire & Emerald in Hoenn, plus FireRed & LeafGreen.",
       "4": "Diamond, Pearl & Platinum in Sinnoh, plus HeartGold & SoulSilver.",
       "5": "Black, White, Black 2 & White 2 — venture into Unova.",
-      "6": "X & Y, Omega Ruby & Alpha Sapphire — explore Kalos."
+      "6": "X & Y, Omega Ruby & Alpha Sapphire — explore Kalos.",
+      "7": "Sun, Moon, Ultra Sun & Ultra Moon in Alola, plus Let's Go Pikachu & Let's Go Eevee in Kanto."
     },
     "explore": "Explore"
   },
@@ -63,12 +66,19 @@
     "x": "Pokémon X",
     "y": "Pokémon Y",
     "omega-ruby": "Pokémon Omega Ruby",
-    "alpha-sapphire": "Pokémon Alpha Sapphire"
+    "alpha-sapphire": "Pokémon Alpha Sapphire",
+    "sun": "Pokémon Sun",
+    "moon": "Pokémon Moon",
+    "ultra-sun": "Pokémon Ultra Sun",
+    "ultra-moon": "Pokémon Ultra Moon",
+    "lets-go-pikachu": "Pokémon: Let's Go, Pikachu!",
+    "lets-go-eevee": "Pokémon: Let's Go, Eevee!"
   },
   "nav": {
     "label": "Sections",
     "dex": "Pokédex",
     "tms": "TMs & HMs",
+    "tmsOnly": "TMs",
     "moves": "Moves",
     "typeChart": "Type Chart"
   },
@@ -98,7 +108,10 @@
       "kalos-central": "Central Kalos",
       "kalos-coastal": "Coastal Kalos",
       "kalos-mountain": "Mountain Kalos",
-      "updated-hoenn": "Hoenn (ORAS)"
+      "updated-hoenn": "Hoenn (ORAS)",
+      "original-alola": "Alola",
+      "updated-alola": "Alola (USUM)",
+      "letsgo-kanto": "Kanto (Let's Go)"
     }
   },
   "types": {
@@ -157,7 +170,9 @@
   },
   "tms": {
     "title": "TMs & HMs",
+    "titleTmsOnly": "TMs",
     "note": "TM/HM roster for {game}",
+    "noteTmsOnly": "TM roster for {game}",
     "columns": {
       "machine": "Machine",
       "move": "Move",
@@ -171,6 +186,7 @@
   "learnMethods": {
     "level-up": "By level",
     "machine": "By TM/HM",
+    "machineTmsOnly": "By TM",
     "tutor": "Move tutor",
     "egg": "Egg moves",
     "atLevel": "Lv. {level}"
@@ -194,6 +210,8 @@
     "levelHoldingItem": "Level up holding {item}",
     "levelHoldingItemDay": "Level up holding {item}, daytime",
     "levelHoldingItemNight": "Level up holding {item}, nighttime",
+    "levelDay": "Level {level}, daytime",
+    "levelNight": "Level {level}, nighttime",
     "knownMove": "Level up knowing {move}",
     "knownMoveType": "Level up knowing a {type}-type move",
     "location": "Level up at {location}",
@@ -285,6 +303,10 @@
     "kalos-route-20": "Route 20",
     "petalburg-woods": "Petalburg Woods",
     "frost-cavern": "Frost Cavern",
-    "shoal-cave": "Shoal Cave"
+    "shoal-cave": "Shoal Cave",
+    "blush-mountain": "Blush Mountain",
+    "lush-jungle": "Lush Jungle",
+    "mount-lanakila": "Mount Lanakila",
+    "vast-poni-canyon": "Vast Poni Canyon"
   }
 }

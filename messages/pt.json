@@ -20,7 +20,8 @@
       "3": "3ª Geração",
       "4": "4ª Geração",
       "5": "5ª Geração",
-      "6": "6ª Geração"
+      "6": "6ª Geração",
+      "7": "7ª Geração"
     },
     "region": {
       "kanto": "Kanto",
@@ -28,7 +29,8 @@
       "hoenn": "Hoenn",
       "sinnoh": "Sinnoh",
       "unova": "Unova",
-      "kalos": "Kalos"
+      "kalos": "Kalos",
+      "alola": "Alola"
     },
     "desc": {
       "1": "Red, Blue e Yellow — a jornada começa em Kanto.",
@@ -36,7 +38,8 @@
       "3": "Ruby, Sapphire e Emerald em Hoenn, além de FireRed e LeafGreen.",
       "4": "Diamond, Pearl e Platinum em Sinnoh, além de HeartGold e SoulSilver.",
       "5": "Black, White, Black 2 e White 2 — aventure-se em Unova.",
-      "6": "X e Y, Omega Ruby e Alpha Sapphire — explore Kalos."
+      "6": "X e Y, Omega Ruby e Alpha Sapphire — explore Kalos.",
+      "7": "Sun, Moon, Ultra Sun e Ultra Moon em Alola, além de Let's Go Pikachu e Let's Go Eevee em Kanto."
     },
     "explore": "Explorar"
   },
@@ -63,12 +66,19 @@
     "x": "Pokémon X",
     "y": "Pokémon Y",
     "omega-ruby": "Pokémon Omega Ruby",
-    "alpha-sapphire": "Pokémon Alpha Sapphire"
+    "alpha-sapphire": "Pokémon Alpha Sapphire",
+    "sun": "Pokémon Sun",
+    "moon": "Pokémon Moon",
+    "ultra-sun": "Pokémon Ultra Sun",
+    "ultra-moon": "Pokémon Ultra Moon",
+    "lets-go-pikachu": "Pokémon: Let's Go, Pikachu!",
+    "lets-go-eevee": "Pokémon: Let's Go, Eevee!"
   },
   "nav": {
     "label": "Seções",
     "dex": "Pokédex",
     "tms": "TM e HM",
+    "tmsOnly": "TM",
     "moves": "Golpes",
     "typeChart": "Tabela de Tipos"
   },
@@ -98,7 +108,10 @@
       "kalos-central": "Kalos Central",
       "kalos-coastal": "Kalos Costeira",
       "kalos-mountain": "Kalos Montanhosa",
-      "updated-hoenn": "Hoenn (ORAS)"
+      "updated-hoenn": "Hoenn (ORAS)",
+      "original-alola": "Alola",
+      "updated-alola": "Alola (USUM)",
+      "letsgo-kanto": "Kanto (Let's Go)"
     }
   },
   "types": {
@@ -157,7 +170,9 @@
   },
   "tms": {
     "title": "TM e HM",
+    "titleTmsOnly": "TM",
     "note": "Lista de TM/HM de {game}",
+    "noteTmsOnly": "Lista de TM de {game}",
     "columns": {
       "machine": "Máquina",
       "move": "Golpe",
@@ -171,6 +186,7 @@
   "learnMethods": {
     "level-up": "Por nível",
     "machine": "Por TM/HM",
+    "machineTmsOnly": "Por TM",
     "tutor": "Tutor de movimentos",
     "egg": "Movimentos de ovo",
     "atLevel": "Nv. {level}"
@@ -194,6 +210,8 @@
     "levelHoldingItem": "Subir de nível segurando {item}",
     "levelHoldingItemDay": "Subir de nível segurando {item}, durante o dia",
     "levelHoldingItemNight": "Subir de nível segurando {item}, durante a noite",
+    "levelDay": "Nível {level}, durante o dia",
+    "levelNight": "Nível {level}, durante a noite",
     "knownMove": "Subir de nível sabendo {move}",
     "knownMoveType": "Subir de nível sabendo um golpe do tipo {type}",
     "location": "Subir de nível em {location}",
@@ -285,6 +303,10 @@
     "kalos-route-20": "Rota 20",
     "petalburg-woods": "Floresta Petalburg",
     "frost-cavern": "Caverna Gélida",
-    "shoal-cave": "Gruta do Recife"
+    "shoal-cave": "Gruta do Recife",
+    "blush-mountain": "Monte Rubor",
+    "lush-jungle": "Selva Luxuriante",
+    "mount-lanakila": "Monte Lanakila",
+    "vast-poni-canyon": "Grande Canyon Poni"
   }
 }

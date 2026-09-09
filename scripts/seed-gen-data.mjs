@@ -28,7 +28,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, STAGED_GENS, GEN_DEX_REGIONS } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, TARGET_GENS, GEN_DEX_REGIONS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult, fetchTextCached } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -265,7 +265,7 @@ async function main() {
   }
 
   // Cross-validate id mapping against the curated dex JSON files, one
-  // range per generation in STAGED_GENS >= 3 (gens 1-2 have no dex-region
+  // range per generation in TARGET_GENS >= 3 (gens 1-2 have no dex-region
   // table of their own: their ids 1-251 are already covered by gen 3's
   // range, since gens 1-3 share the same 1-386 dex-name pool). Each
   // range covers the ids that generation's own regional dexes ADD
@@ -298,10 +298,10 @@ async function main() {
     return data.name;
   }
 
-  // TARGET_GENS remains the runtime activation switch; STAGED_GENS also
+  // TARGET_GENS remains the runtime activation switch; TARGET_GENS also
   // includes Gen VII so its stats/abilities are built and checked before
   // runtime activation.
-  for (const gen of STAGED_GENS.filter((g) => g >= 3)) {
+  for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
     // Bounds always read GEN_MAX_SPECIES, never NATIONAL_MAX: NATIONAL_MAX
     // means "the project's national-id ceiling", not "this generation's
     // own species range" (see the NATIONAL_MAX overload note above).

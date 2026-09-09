@@ -4,12 +4,14 @@
 // Checks, per sprite key: coverage range, no null/empty URLs, URL path
 // matches the key and filename matches the id. Then default.json's
 // coverage. Then a live HTTP sample (the meaningful check that seeded
-// URLs actually resolve to real images). Finally that the game -> key
-// mapping is total across all 10 GameIds.
+// URLs actually resolve to real images). Finally that every game -> key
+// mapping present resolves to a real, non-empty sprite key (the mapping
+// is intentionally PARTIAL as of M12 -- Let's Go Pikachu/Eevee have no
+// entry and fall through to default.json, see src/lib/sprites.ts).
 //
 // Run with: node scripts/verify-sprites.mjs
 
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
@@ -105,8 +107,40 @@ const KEYS = {
   }
 };
 
+// Fix round: this "no dedicated sun-moon key" assertion USED TO live near
+// the bottom of the file, after the KEYS-loading loop below unconditionally
+// called loadJson() for every key -- so injecting a "sun-moon" entry into
+// KEYS (the exact mutation this check exists to catch) crashed the whole
+// script on a missing-file ENOENT before ever reaching this check, i.e. the
+// gate "failed" but not via the FAIL this check was designed to produce.
+// Moved up here, right after KEYS is declared and before any file is
+// loaded, so it fires on its own terms regardless of what the loading loop
+// below does with an injected bad key (see that loop's own try/catch for
+// the other half of the fix -- it no longer crashes uncleanly either).
+{
+  const hasSunMoonKey = "sun-moon" in KEYS;
+  if (hasSunMoonKey) {
+    fail('a dedicated "sun-moon" sprite key exists -- PokeAPI has no separate Sun/Moon sprite bucket, only ultra-sun-ultra-moon');
+  } else {
+    pass('no dedicated "sun-moon" sprite key -- Sun/Moon correctly share ultra-sun-ultra-moon');
+  }
+}
+
 const data = {};
-for (const key of Object.keys(KEYS)) data[key] = loadJson(key);
+for (const key of Object.keys(KEYS)) {
+  try {
+    data[key] = loadJson(key);
+  } catch (err) {
+    // Fix round: don't let a missing/injected key's file crash the whole
+    // gate before other checks (including the hasSunMoonKey one above,
+    // and the game-mapping totality check below) get a chance to run and
+    // report their own, more specific FAILs. Substituting {} lets every
+    // later check that reads data[key] fail loudly and informatively
+    // (empty/wrong coverage) instead of throwing.
+    fail(`${key}: could not load src/data/sprites/${key}.json -- ${err.message}`);
+    data[key] = {};
+  }
+}
 const defaultData = loadJson("default");
 const USUM_KEY = "ultra-sun-ultra-moon";
 
@@ -529,7 +563,14 @@ const GAME_SPRITE_KEY = {
   x: "x-y",
   y: "x-y",
   "omega-ruby": "omegaruby-alphasapphire",
-  "alpha-sapphire": "omegaruby-alphasapphire"
+  "alpha-sapphire": "omegaruby-alphasapphire",
+  sun: "ultra-sun-ultra-moon",
+  moon: "ultra-sun-ultra-moon",
+  "ultra-sun": "ultra-sun-ultra-moon",
+  "ultra-moon": "ultra-sun-ultra-moon"
+  // lets-go-pikachu / lets-go-eevee intentionally omitted -- no per-game
+  // sprite key exists for them, they fall through to default.json. See
+  // the matching comment in src/lib/sprites.ts.
 };
 
 // -- Structural check: local GAME_SPRITE_KEY copy vs src/lib/sprites.ts -----
@@ -579,6 +620,43 @@ for (const [gameId, key] of Object.entries(GAME_SPRITE_KEY)) {
     pass(`game mapping ${gameId} -> ${key}: key exists, ${Object.keys(map).length} sprite(s)`);
   } else {
     fail(`game mapping ${gameId} -> ${key}: key exists but has zero sprites`);
+  }
+}
+
+// -- Let's Go Pikachu/Eevee (M12): deliberately no GAME_SPRITE_KEY entry,
+// and there must be no dedicated sprite key/file for them either (PokeAPI
+// has no "lets-go-pikachu-lets-go-eevee" sprite generation bucket) --
+// only default.json covers them.
+{
+  const hasLgpeKey = "lets-go-pikachu" in GAME_SPRITE_KEY || "lets-go-eevee" in GAME_SPRITE_KEY;
+  if (hasLgpeKey) {
+    fail("lets-go-pikachu/lets-go-eevee: unexpectedly have a GAME_SPRITE_KEY entry (should fall through to default.json)");
+  } else {
+    pass("lets-go-pikachu/lets-go-eevee: no GAME_SPRITE_KEY entry (falls through to default.json), as expected");
+  }
+  // hasSunMoonKey check moved above the KEYS-loading loop -- see the
+  // comment there for why.
+  const hasLgpeSpriteFile = existsSync(join(DATA_DIR, "lets-go-pikachu-lets-go-eevee.json"));
+  if (hasLgpeSpriteFile) {
+    fail("src/data/sprites/lets-go-pikachu-lets-go-eevee.json unexpectedly exists");
+  } else {
+    pass("no src/data/sprites/lets-go-pikachu-lets-go-eevee.json file, as expected");
+  }
+}
+
+// -- ultra-sun-ultra-moon's sparse coverage (1-807) must fall back to
+// default.json for a species outside that range (e.g. Meltan #808) --
+// this is the exact "renders blank instead of falling back" bug class
+// this check exists to catch.
+{
+  const usumMap = data[USUM_KEY];
+  const outOfRangeId = "808";
+  if (usumMap[outOfRangeId]) {
+    fail(`ultra-sun-ultra-moon unexpectedly has an entry for #${outOfRangeId} (Meltan) -- sparse-coverage assumption is stale`);
+  } else if (defaultData[outOfRangeId]) {
+    pass(`ultra-sun-ultra-moon has no #${outOfRangeId} entry, but default.json does -- spriteForGame falls back correctly for Sun/Moon/USUM`);
+  } else {
+    fail(`neither ultra-sun-ultra-moon nor default.json has an entry for #${outOfRangeId} -- Sun/Moon/USUM would render blank`);
   }
 }
 

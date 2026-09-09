@@ -6,16 +6,24 @@
 //   this script re-execs itself with --experimental-strip-types
 //   automatically -- no manual flag needed either way.)
 //
-// Three layers of checks:
+// Four layers of checks:
 //   1. Named cases -- hand-picked chains whose gen-by-gen shape is known
 //      (babies added later, evolutions added later, branching, item/trade/
-//      happiness/beauty/location/gender/stats/party-species/shed methods).
+//      happiness/beauty/location/gender/stats/party-species/shed methods,
+//      plus the M12 fix-round's version-locked-by-GAME cases: Magnezone/
+//      Probopass/Vikavolt's location override (plus a same-location
+//      consistency guard across all three), Rockruff's day/night split,
+//      Cosmoem's Solgaleo/Lunala split).
 //   2. Sweep -- every species id 1-493: for each gen, every stage returned
 //      by filterChainForGen must have a speciesId within that gen's cap.
 //   3. Unknown-kind gate -- for every gen in GEN_MAX_SPECIES, resolves every
 //      cached chain under that gen's own default version group and asserts
 //      no stage's method.kind is "unknown". A newly-appearing PokeAPI field
 //      shows up here as a named failure instead of silently degrading.
+//   4. Let's Go Pikachu/Eevee dex gate -- every stage rendered under that
+//      version group must be a member of letsgo-kanto's own dex (not just
+//      the Gen VII species cap), and no stage may carry a held-item
+//      requirement (LGPE's capabilities.hasHeldItems is false).
 //
 // Responses are cached to disk (scripts/lib/cache.mjs's CACHE_DIR, override
 // with POKEAPI_CACHE_DIR) since the sweep touches ~250 unique evolution
@@ -27,6 +35,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { GEN_MAX_SPECIES, NATIONAL_MAX, TARGET_GENS } from "./lib/gen-config.mjs";
 import { fetchJsonCached } from "./lib/cache.mjs";
+import letsgoKantoDex from "../src/data/dex/letsgo-kanto.json" with { type: "json" };
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
@@ -53,7 +62,10 @@ const SWEEP_VGS = {
   "heartgold-soulsilver": { gen: 4, region: "johto" },
   "black-white": { gen: 5, region: "unova" },
   "x-y": { gen: 6, region: "kalos" },
-  "omega-ruby-alpha-sapphire": { gen: 6, region: "hoenn" }
+  "omega-ruby-alpha-sapphire": { gen: 6, region: "hoenn" },
+  "sun-moon": { gen: 7, region: "alola" },
+  "ultra-sun-ultra-moon": { gen: 7, region: "alola" },
+  "lets-go-pikachu-lets-go-eevee": { gen: 7, region: "kanto" }
 };
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
@@ -492,6 +504,238 @@ async function runNamedCases() {
       JSON.stringify({ columnsAfterMagneton: gen4Johto.length, magnezone })
     );
   }
+
+  // --- Fix round (M12 Task d) ---
+
+  // Magnezone/Probopass/Vikavolt (species 462/476/738): PokeAPI tags BOTH
+  // Blush Mountain and Vast Poni Canyon "sun-moon" for each of these three
+  // species (no "ultra-sun-ultra-moon"-tagged entry exists at all for any
+  // of these transitions -- confirmed live), and PokeAPI does not even
+  // list the two duplicate details in a consistent order across the three
+  // species (Vikavolt's order is the reverse of Magnezone's/Probopass's).
+  // Without LOCATION_OVERRIDE_BY_GAME, pickDetail's first-match-wins would
+  // therefore give inconsistent, order-dependent answers per species. Per
+  // Bulbapedia's "Special magnetic field" article, Vast Poni Canyon has
+  // the field in ALL FOUR mainline games (Sun/Moon/Ultra Sun/Ultra Moon);
+  // Blush Mountain is an Ultra Sun/Ultra Moon-ADDITIONAL site, never the
+  // one game-specific answer, so every game for all three species must
+  // resolve to Vast Poni Canyon.
+  for (const id of [462, 476, 738]) {
+    const { chain } = await getChainForSpeciesId(id);
+    const sun = filterChainForGen(chain, 7, "sun-moon", "alola", "sun");
+    const moon = filterChainForGen(chain, 7, "sun-moon", "alola", "moon");
+    const ultraSun = filterChainForGen(chain, 7, "ultra-sun-ultra-moon", "alola", "ultra-sun");
+    const ultraMoon = filterChainForGen(chain, 7, "ultra-sun-ultra-moon", "alola", "ultra-moon");
+    const sunStage = findStage(sun, id);
+    const moonStage = findStage(moon, id);
+    const ultraSunStage = findStage(ultraSun, id);
+    const ultraMoonStage = findStage(ultraMoon, id);
+    check(
+      `species #${id}: Sun evolves via Vast Poni Canyon`,
+      sunStage?.method?.kind === "location" && sunStage.method.location === "vast-poni-canyon",
+      JSON.stringify(sunStage)
+    );
+    check(
+      `species #${id}: Moon evolves via Vast Poni Canyon`,
+      moonStage?.method?.kind === "location" && moonStage.method.location === "vast-poni-canyon",
+      JSON.stringify(moonStage)
+    );
+    check(
+      `species #${id}: Ultra Sun evolves via Vast Poni Canyon`,
+      ultraSunStage?.method?.kind === "location" && ultraSunStage.method.location === "vast-poni-canyon",
+      JSON.stringify(ultraSunStage)
+    );
+    check(
+      `species #${id}: Ultra Moon evolves via Vast Poni Canyon`,
+      ultraMoonStage?.method?.kind === "location" && ultraMoonStage.method.location === "vast-poni-canyon",
+      JSON.stringify(ultraMoonStage)
+    );
+  }
+
+  // Durable guard (review item 1): for each Gen VII mainline game, the
+  // three special-magnetic-field species (462/476/738) must all resolve
+  // to the SAME location slug. The sweep and unknown-kind gates below
+  // never pass a gameId, so per-game version-locking is only exercised by
+  // these named cases -- this is precisely how Vikavolt's reversed
+  // PokeAPI detail order slipped through review round 1, so this asserts
+  // the class of bug (any future array-order accident across this trio)
+  // rather than just this one instance.
+  {
+    const magneticFieldSpecies = [462, 476, 738];
+    const gamesByVg = [
+      { vg: "sun-moon", games: ["sun", "moon"] },
+      { vg: "ultra-sun-ultra-moon", games: ["ultra-sun", "ultra-moon"] }
+    ];
+    for (const { vg, games } of gamesByVg) {
+      for (const gameId of games) {
+        const locations = [];
+        for (const id of magneticFieldSpecies) {
+          const { chain } = await getChainForSpeciesId(id);
+          const stages = filterChainForGen(chain, 7, vg, "alola", gameId);
+          const stage = findStage(stages, id);
+          locations.push(stage?.method?.kind === "location" ? stage.method.location : undefined);
+        }
+        const allSame = locations.every((loc) => loc != null && loc === locations[0]);
+        check(
+          `Special magnetic field consistency: species 462/476/738 all resolve to the same location under ${gameId}`,
+          allSame,
+          JSON.stringify({ gameId, locations })
+        );
+      }
+    }
+  }
+
+  // Rockruff (species 744) -> Lycanroc: all three evolution_details
+  // (day/night/dusk) are tagged "sun-moon" with no other distinguishing
+  // field -- version-locked by the SPECIFIC game, not the shared version
+  // group. Bulbapedia: Sun/Ultra Sun -> Midday (day), Moon/Ultra Moon ->
+  // Midnight (night).
+  {
+    const { chain } = await getChainForSpeciesId(744);
+    const sun = filterChainForGen(chain, 7, "sun-moon", "alola", "sun");
+    const moon = filterChainForGen(chain, 7, "sun-moon", "alola", "moon");
+    const ultraSun = filterChainForGen(chain, 7, "ultra-sun-ultra-moon", "alola", "ultra-sun");
+    const ultraMoon = filterChainForGen(chain, 7, "ultra-sun-ultra-moon", "alola", "ultra-moon");
+    const lycanrocSun = findStage(sun, 745);
+    const lycanrocMoon = findStage(moon, 745);
+    const lycanrocUltraSun = findStage(ultraSun, 745);
+    const lycanrocUltraMoon = findStage(ultraMoon, 745);
+    check(
+      "Rockruff: Sun evolves Lycanroc via levelDay (Midday Form)",
+      lycanrocSun?.method?.kind === "levelDay" && lycanrocSun.method.level === 25,
+      JSON.stringify(lycanrocSun)
+    );
+    check(
+      "Rockruff: Moon evolves Lycanroc via levelNight (Midnight Form)",
+      lycanrocMoon?.method?.kind === "levelNight" && lycanrocMoon.method.level === 25,
+      JSON.stringify(lycanrocMoon)
+    );
+    check(
+      "Rockruff: Ultra Sun evolves Lycanroc via levelDay (Midday Form)",
+      lycanrocUltraSun?.method?.kind === "levelDay" && lycanrocUltraSun.method.level === 25,
+      JSON.stringify(lycanrocUltraSun)
+    );
+    check(
+      "Rockruff: Ultra Moon evolves Lycanroc via levelNight (Midnight Form)",
+      lycanrocUltraMoon?.method?.kind === "levelNight" && lycanrocUltraMoon.method.level === 25,
+      JSON.stringify(lycanrocUltraMoon)
+    );
+    // Regression: without a gameId (every Gen I-VI named case above, and
+    // the sweep/unknown-kind gates below), behavior is UNCHANGED --
+    // day always wins the tie, same as before this fix round.
+    const noGameId = filterChainForGen(chain, 7, "sun-moon", "alola");
+    const lycanrocNoGameId = findStage(noGameId, 745);
+    check(
+      "Rockruff: no gameId falls back to levelDay (unchanged pre-fix-round behavior)",
+      lycanrocNoGameId?.method?.kind === "levelDay",
+      JSON.stringify(lycanrocNoGameId)
+    );
+  }
+
+  // Cosmog (species 789) -> Cosmoem (790) -> Solgaleo/Lunala: Cosmoem has
+  // TWO children, each with its OWN single "sun-moon"-tagged detail -- no
+  // field disambiguates which branch belongs to which specific game, so
+  // without VERSION_LOCKED_CHILD_GAMES both render as reachable under
+  // every Gen VII game. Bulbapedia: Sun/Ultra Sun -> Solgaleo, Moon/Ultra
+  // Moon -> Lunala.
+  {
+    const { chain } = await getChainForSpeciesId(789);
+    const sun = filterChainForGen(chain, 7, "sun-moon", "alola", "sun");
+    const moon = filterChainForGen(chain, 7, "sun-moon", "alola", "moon");
+    const ultraSun = filterChainForGen(chain, 7, "ultra-sun-ultra-moon", "alola", "ultra-sun");
+    const ultraMoon = filterChainForGen(chain, 7, "ultra-sun-ultra-moon", "alola", "ultra-moon");
+    check(
+      "Cosmoem: Sun reaches Solgaleo (791) only, not Lunala (792)",
+      !!findStage(sun, 791) && !findStage(sun, 792),
+      JSON.stringify(flat(sun).map((s) => s.name))
+    );
+    check(
+      "Cosmoem: Moon reaches Lunala (792) only, not Solgaleo (791)",
+      !!findStage(moon, 792) && !findStage(moon, 791),
+      JSON.stringify(flat(moon).map((s) => s.name))
+    );
+    check(
+      "Cosmoem: Ultra Sun reaches Solgaleo (791) only",
+      !!findStage(ultraSun, 791) && !findStage(ultraSun, 792),
+      JSON.stringify(flat(ultraSun).map((s) => s.name))
+    );
+    check(
+      "Cosmoem: Ultra Moon reaches Lunala (792) only",
+      !!findStage(ultraMoon, 792) && !findStage(ultraMoon, 791),
+      JSON.stringify(flat(ultraMoon).map((s) => s.name))
+    );
+    // Regression: without a gameId, BOTH branches remain reachable --
+    // unchanged pre-fix-round behavior (this is what every existing
+    // named case and the sweep/unknown-kind gates still exercise).
+    const noGameId = filterChainForGen(chain, 7, "sun-moon", "alola");
+    check(
+      "Cosmoem: no gameId keeps both Solgaleo and Lunala reachable (unchanged pre-fix-round behavior)",
+      !!findStage(noGameId, 791) && !!findStage(noGameId, 792),
+      JSON.stringify(flat(noGameId).map((s) => s.name))
+    );
+  }
+}
+
+// --- Fix round (M12 Task d), item 1: Let's Go Pikachu/Eevee dex gate ---
+//
+// `filterChainForGen` used to cap Let's Go's evolution chains at the Gen
+// VII species cap (809) instead of the game's own dex (153: Kanto 1-151
+// plus Meltan/Melmetal) -- so Eevee rendered Espeon/Umbreon/Sylveon,
+// Onix rendered a "Trade holding Metal Coat" branch to Steelix (a held
+// item, on a game whose capabilities.hasHeldItems is false), and several
+// other Gen II+ evolutions leaked through. Fixed by passing dexIds
+// (letsgo-kanto's own species set) to filterChainForGen. This gate
+// re-derives that same set independently from the seeded dex JSON
+// (not by importing evolution.ts's internals) and sweeps every cached
+// chain: every stage rendered under lets-go-pikachu-lets-go-eevee must be
+// a member of letsgo-kanto's dex, and no stage may carry a held-item
+// requirement (levelHoldingItem/tradeItem) -- LGPE's capabilities.hasHeldItems
+// is false, so that mechanic cannot exist there at all.
+const LGPE_DEX_IDS = new Set(letsgoKantoDex.map((e) => e.id));
+
+async function runLetsGoDexGate() {
+  const ids = Array.from({ length: NATIONAL_MAX }, (_, i) => i + 1);
+  const seenChains = new Set();
+  let violations = 0;
+  const offenders = [];
+
+  await mapPool(ids, 8, async (id) => {
+    let chain;
+    try {
+      const result = await getChainForSpeciesId(id);
+      chain = result.chain;
+      if (seenChains.has(result.chainId)) return;
+      seenChains.add(result.chainId);
+    } catch {
+      return;
+    }
+
+    const stages = flat(
+      filterChainForGen(chain, 7, "lets-go-pikachu-lets-go-eevee", "kanto", "lets-go-pikachu", LGPE_DEX_IDS)
+    );
+    for (const stage of stages) {
+      if (!LGPE_DEX_IDS.has(stage.speciesId)) {
+        violations++;
+        offenders.push(
+          `species ${stage.name} (#${stage.speciesId}) rendered under lets-go-pikachu but is not in letsgo-kanto's dex`
+        );
+      }
+      if (stage.method?.kind === "levelHoldingItem" || stage.method?.kind === "tradeItem") {
+        violations++;
+        offenders.push(
+          `species ${stage.name} (#${stage.speciesId}) rendered under lets-go-pikachu with a held-item requirement (${stage.method.kind}, item=${stage.method.item}) -- capabilities.hasHeldItems is false for this game`
+        );
+      }
+    }
+  });
+
+  check(
+    "Let's Go Pikachu/Eevee dex gate: every evolution branch stays within letsgo-kanto's dex and carries no held-item requirement",
+    violations === 0,
+    violations === 0 ? undefined : `${violations} violation(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+
+  return { violations, offenders };
 }
 
 // --- sweep: species 1-493 ---
@@ -830,14 +1074,17 @@ runStructuralCapGate();
 
 let sweepStats = { chainsFetched: 0, sweepFailures: 0, oddities: [] };
 let unknownStats = { unknownCount: 0, offenders: [] };
+let lgpeStats = { violations: 0, offenders: [] };
 if (OFFLINE) {
   report.push("SKIPPED (offline): named-case checks against PokeAPI evolution-chain data");
   report.push(`SKIPPED (offline): sweep of species 1-${NATIONAL_MAX} against PokeAPI evolution-chain data`);
   report.push("SKIPPED (offline): unknown-kind gate against PokeAPI evolution-chain data");
+  report.push("SKIPPED (offline): Let's Go Pikachu/Eevee dex gate against PokeAPI evolution-chain data");
 } else {
   await runNamedCases();
   sweepStats = await runSweep();
   unknownStats = await runUnknownKindGate();
+  lgpeStats = await runLetsGoDexGate();
 }
 
 console.log(report.join("\n"));
@@ -845,6 +1092,7 @@ console.log(
   `\nSweep stats: ${sweepStats.chainsFetched} unique evolution chains checked across species 1-${NATIONAL_MAX}, ${sweepStats.sweepFailures} violation(s).`
 );
 console.log(`Unknown-kind gate: ${unknownStats.unknownCount} offender(s).`);
+console.log(`Let's Go Pikachu/Eevee dex gate: ${lgpeStats.violations} violation(s).`);
 
 const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
 const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
