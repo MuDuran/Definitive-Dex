@@ -1,22 +1,30 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-09. Branch `main`, working tree not yet committed
-(the M12-d flip diff is pending commit; M12-a/b/c is committed at
-`6c8b884`). Head at session start was `227d0f5` (M11-d).
-`npm run verify:all` green (**12 gates, 9071 checks** run online, up from
-6949 at the end of M11; **2259 checks with 41 skipped across the
-network-dependent gates with `--offline`**). `npm run lint`,
+Status as of 2026-09-09. Branch `main`, **everything committed and
+pushed** (`6c8b884` M12-a/b/c staged data, `d6fdeed` M12-d the flip,
+`5964c4a` the Let's Go move caveat banner). Head at session start was
+`227d0f5` (M11-d). `npm run verify:all` green (**12 gates, 9071 checks**
+run online, up from 6949 at the end of M11; **2259 checks with 41 skipped
+across the network-dependent gates with `--offline`**). `npm run lint`,
 `npx tsc --noEmit`, `npm run build` and `npm run verify:seeders` all green
-too. **Deployed and live:** <https://definitive-dex.vercel.app> — M9d and
-M10 verified in production on 2026-09-01 (Pikachu under Black shows the
-Hidden Lightning Rod badge; White 2's grid starts at #000; Curse is Ghost
-in the Gen V move catalog); **M11 (Generation VI) and M12 (Generation VII)
-have not yet been deployed.** **Generations I–VII are complete.**
-**Phase 2 (Gens IV–IX, all games) is in progress** — M8 (foundation),
-M9a–M9c (Gen IV foundation), **M9d (Gen IV completeness)**, **M10 (Gen V)**,
-**M11 (Gen VI)** and **M12 (Gen VII — Sun/Moon, Ultra Sun/Ultra Moon,
-Let's Go Pikachu/Eevee) shipped**. **Generations IV, V, VI and VII are
-complete.**
+too. **Deployed and live:** <https://definitive-dex.vercel.app> — M11 and
+M12 both verified in production on 2026-09-09: Sun reads 302 with the
+"TMs" heading and no HM wording; Let's Go Pikachu reads 153 in pt-BR;
+Rockruff under Moon shows "Level 25, nighttime"; Eevee under Let's Go
+Eevee offers only Vaporeon/Jolteon/Flareon **and renders no Abilities
+section at all**; the Gen 7 type chart reports 18 types; the Let's Go
+move caveat banner renders in both locales. **Generations I–VII are
+complete.** **Phase 2 (Gens IV–IX, all games) is in progress** — M8
+(foundation), M9a–M9c (Gen IV foundation), **M9d (Gen IV completeness)**,
+**M10 (Gen V)**, **M11 (Gen VI)** and **M12 (Gen VII — Sun/Moon, Ultra
+Sun/Ultra Moon, Let's Go Pikachu/Eevee) shipped**. **Generations IV, V,
+VI and VII are complete.**
+
+**Note on production verification:** the first spot-check after a push can
+hit the *previous* deployment with `Age: 0` and no cache header to give it
+away — it looked briefly like the caveat banner had failed to render.
+Re-check before investigating, or confirm the deployment's commit sha
+first.
 
 ## What this project is
 
