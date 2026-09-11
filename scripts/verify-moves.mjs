@@ -112,6 +112,48 @@ const ADJUDICATED_SKIP = [
     gens: [2, 3, 4, 5],
     reason:
       "Bulbapedia infobox: Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V (extended to gen5 in M10 Task b) -- there is no single correct number. move-overrides.json intentionally sets this to null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (a damage-calc engine convenience default, not real per-generation game data)."
+  },
+  {
+    name: "power-shift",
+    field: "power",
+    gens: [8],
+    reason:
+      "Power Shift is a Legends: Arceus-only move (#829), excluded from the Sword/Shield usable-move roster. The generic gen8 snapshot intentionally retains PokeAPI's PLA representation (power 0), while Showdown's gen8 mod normalizes this status move to null."
+  },
+  {
+    name: "victory-dance",
+    field: "power",
+    gens: [8],
+    reason:
+      "Victory Dance is a Legends: Arceus-only move (#837), excluded from the Sword/Shield usable-move roster. The generic gen8 snapshot intentionally retains PokeAPI's PLA representation (power 0), while Showdown's gen8 mod normalizes this status move to null."
+  },
+  {
+    name: "shelter",
+    field: "power",
+    gens: [8],
+    reason:
+      "Shelter is a Legends: Arceus-only move (#842), excluded from the Sword/Shield usable-move roster. The generic gen8 snapshot intentionally retains PokeAPI's PLA representation (power 0), while Showdown's gen8 mod normalizes this status move to null."
+  },
+  {
+    name: "lunar-blessing",
+    field: "power",
+    gens: [8],
+    reason:
+      "Lunar Blessing is a Legends: Arceus-only move (#849), excluded from the Sword/Shield usable-move roster. The generic gen8 snapshot intentionally retains PokeAPI's PLA representation (power 0), while Showdown's gen8 mod normalizes this status move to null."
+  },
+  {
+    name: "take-heart",
+    field: "power",
+    gens: [8],
+    reason:
+      "Take Heart is a Legends: Arceus-only move (#850), excluded from the Sword/Shield usable-move roster. The generic gen8 snapshot intentionally retains PokeAPI's PLA representation (power 0), while Showdown's gen8 mod normalizes this status move to null."
+  },
+  {
+    name: "take-heart",
+    field: "pp",
+    gens: [8],
+    reason:
+      "Take Heart is a Legends: Arceus-only move (#850), excluded from the Sword/Shield usable-move roster. Its generic PokeAPI/PLA PP (10) is not a Sword/Shield value; Showdown's gen8 mod carries a different internal PP for its historical move table."
   }
 ];
 
@@ -130,8 +172,8 @@ async function fetchText(url) {
 // table vs seed-tms.mjs's TARGET_GROUPS). Asserts GEN_MOVE_RANGE[gen] and
 // GEN_MAX_MOVE_ID[gen] against a live fetch of PokeAPI's generation move
 // list: exact count, contiguous ids, matching min/max. Runs for every gen
-// key present in GEN_MOVE_RANGE (today: 4, 5, 6, 7), so Gen VII's staged
-// range (622-742, M12 Stage) gets this check automatically once
+// key present in GEN_MOVE_RANGE (today: 4, 5, 6, 7, 8), so the Gen VIII
+// Sword/Shield range (743-850) gets this check automatically once
 // gen-config.mjs's table includes it, with no per-gen hardcoding needed
 // here.
 async function verifyMoveCapLive(gen, report, failures) {
@@ -301,10 +343,30 @@ async function main() {
     }
   }
 
+  // Local Gen VIII shape check (runs in both offline and online modes):
+  // the generic snapshot must contain every move id 1..850 exactly once.
+  // Sword/Shield's catalog later filters this pool to the curated
+  // usable roster; this check protects the underlying generation data.
+  {
+    const gen8Moves = JSON.parse(readFileSync(join(MOVES_DIR, "gen8.json"), "utf8"));
+    const gen8ById = new Map(gen8Moves.map((m) => [m.id, m]));
+    const gen8ShapeOk =
+      gen8Moves.length === GEN_MAX_MOVE_ID[8] &&
+      gen8ById.size === gen8Moves.length &&
+      Array.from({ length: GEN_MAX_MOVE_ID[8] }, (_, i) => i + 1).every((id) => gen8ById.has(id));
+    if (gen8ShapeOk) {
+      report.push(`PASS gen8 local move shape: ${gen8Moves.length} unique ids 1..${GEN_MAX_MOVE_ID[8]}`);
+    } else {
+      const line = `gen8 local move shape invalid: expected ${GEN_MAX_MOVE_ID[8]} unique ids 1..${GEN_MAX_MOVE_ID[8]}, got ${gen8Moves.length}`;
+      report.push(`FAIL ${line}`);
+      failures.push(line);
+    }
+  }
+
   if (OFFLINE) {
     console.log("SKIPPED (offline): fetching Pokemon Showdown data/moves.ts + mods/*/moves.ts");
     report.push("SKIPPED (offline): per-move cross-check against Pokemon Showdown data (gens 1-3)");
-    report.push("SKIPPED (offline): live PokeAPI /generation/{gen} move-cap check (gens 4,5,6,7)");
+    report.push("SKIPPED (offline): live PokeAPI /generation/{gen} move-cap check (gens 4,5,6,7,8)");
   } else {
     console.log("Live PokeAPI move-cap checks ...");
     for (const gen of Object.keys(GEN_MOVE_RANGE).map(Number)) {
@@ -361,6 +423,7 @@ async function main() {
     const snapshots = {};
     for (const genName of CHAIN) {
       applyMod(genName);
+      if (genName === "gen8") snapshots[8] = cloneSnapshot();
       if (genName === "gen7") snapshots[7] = cloneSnapshot();
       if (genName === "gen6") snapshots[6] = cloneSnapshot();
       if (genName === "gen5") snapshots[5] = cloneSnapshot();
@@ -750,6 +813,23 @@ async function main() {
     { gen: 7, name: "double-iron-bash", field: "power", expect: 60 },
     { gen: 7, name: "double-iron-bash", field: "accuracy", expect: 100 },
     { gen: 7, name: "double-iron-bash", field: "pp", expect: 5 },
+
+    // --- Gen VIII (Sword/Shield) ---
+    // GEN_MAX_MOVE_ID[8] = 850 (108 move ids 743-850) is asserted
+    // structurally above and live via verifyMoveCapLive(8). The first
+    // slot is Max Guard; the final slot is the post-Crown-Tundra/PLA
+    // Take Heart record retained in the generic Gen VIII snapshot and
+    // filtered from the Sword/Shield usable move catalog by the curated
+    // availability dataset.
+    { gen: 8, name: "max-guard", field: "type", expect: "normal" },
+    { gen: 8, name: "max-guard", field: "damageClass", expect: "status" },
+    { gen: 8, name: "recover", field: "pp", expect: 10 },
+    { gen: 8, name: "luster-purge", field: "power", expect: 70 },
+    { gen: 8, name: "grassy-glide", field: "power", expect: 70 },
+    { gen: 8, name: "wicked-blow", field: "power", expect: 80 },
+    { gen: 8, name: "glacial-lance", field: "power", expect: 130 },
+    { gen: 8, name: "take-heart", field: "type", expect: "psychic" },
+    { gen: 8, name: "take-heart", field: "damageClass", expect: "status" }
 
     // GEN_MAX_MOVE_ID[7] = 742 (121 new moves, ids 622-742) is asserted
     // structurally below (ours.length check) and live above via

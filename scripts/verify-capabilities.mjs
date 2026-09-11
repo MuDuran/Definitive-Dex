@@ -230,6 +230,30 @@ for (const [field, expected] of Object.entries(EXPECTED_LETS_GO_CAPS)) {
   check(`LETS_GO_CAPS.${field} === ${expected}`, letsGoCapsFields[field] === expected, `got ${letsGoCapsFields[field]}`);
 }
 
+// Sword/Shield's Gen VIII capability set: TMs and TRs are both present,
+// HMs are gone, and held items/abilities are supported.
+const galarCapsDeclMatch = /const GALAR_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check("GALAR_CAPS declaration found in src/lib/games.ts", !!galarCapsDeclMatch);
+
+let galarCapsFields = {};
+if (galarCapsDeclMatch) {
+  const openIdx = galarCapsDeclMatch.index + galarCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  galarCapsFields = parseBooleanFields(gamesSource.slice(openIdx, closeIdx + 1));
+}
+
+const EXPECTED_GALAR_CAPS = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: true
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_GALAR_CAPS)) {
+  check(`GALAR_CAPS.${field} === ${expected}`, galarCapsFields[field] === expected, `got ${galarCapsFields[field]}`);
+}
+
 // ---------------------------------------------------------------------
 // Parse ALOLA_CAPS (M12): Sun/Moon/Ultra Sun/Ultra Moon share DEFAULT_CAPS
 // on everything except hasHms -- HMs were removed from the series
@@ -362,7 +386,7 @@ if (gamesArrayDeclMatch) {
     const versionGroupName = extractString(text, "versionGroupName");
 
     const capMatch =
-      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
+      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|GALAR_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
         text
       );
     let capabilities;
@@ -377,6 +401,9 @@ if (gamesArrayDeclMatch) {
       } else if (capMatch[1] === "ALOLA_CAPS") {
         capabilitiesRaw = "ALOLA_CAPS";
         capabilities = alolaCapsFields;
+      } else if (capMatch[1] === "GALAR_CAPS") {
+        capabilitiesRaw = "GALAR_CAPS";
+        capabilities = galarCapsFields;
       } else if (capMatch[1] === "NO_ABILITIES_NO_HELD_ITEMS_CAPS") {
         capabilitiesRaw = "NO_ABILITIES_NO_HELD_ITEMS_CAPS";
         capabilities = noAbilitiesNoHeldItemsCapsFields;
@@ -447,7 +474,9 @@ const HARD_GAMES = [
   { id: "ultra-sun", versionGroupName: "ultra-sun-ultra-moon", gen: 7 },
   { id: "ultra-moon", versionGroupName: "ultra-sun-ultra-moon", gen: 7 },
   { id: "lets-go-pikachu", versionGroupName: "lets-go-pikachu-lets-go-eevee", gen: 7 },
-  { id: "lets-go-eevee", versionGroupName: "lets-go-pikachu-lets-go-eevee", gen: 7 }
+  { id: "lets-go-eevee", versionGroupName: "lets-go-pikachu-lets-go-eevee", gen: 7 },
+  { id: "sword", versionGroupName: "sword-shield", gen: 8 },
+  { id: "shield", versionGroupName: "sword-shield", gen: 8 }
 ];
 
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));
@@ -481,7 +510,9 @@ const EXPECTED_NON_DEFAULT_CAPS = [
   { id: "ultra-sun", raw: "ALOLA_CAPS" },
   { id: "ultra-moon", raw: "ALOLA_CAPS" },
   { id: "lets-go-pikachu", raw: "LETS_GO_CAPS" },
-  { id: "lets-go-eevee", raw: "LETS_GO_CAPS" }
+  { id: "lets-go-eevee", raw: "LETS_GO_CAPS" },
+  { id: "sword", raw: "GALAR_CAPS" },
+  { id: "shield", raw: "GALAR_CAPS" }
 ];
 const nonDefaultById = new Map(EXPECTED_NON_DEFAULT_CAPS.map((e) => [e.id, e.raw]));
 
@@ -575,13 +606,13 @@ const EXPECTED_NO_ABILITIES = [
 // HMs were removed from the series entirely starting Generation VII
 // (Ride Pokémon replace them) -- ALL SIX Gen VII games have zero HMs,
 // not just Let's Go Pikachu/Eevee.
-const EXPECTED_NO_HMS = ["sun", "moon", "ultra-sun", "ultra-moon", "lets-go-pikachu", "lets-go-eevee"];
+const EXPECTED_NO_HMS = ["sun", "moon", "ultra-sun", "ultra-moon", "lets-go-pikachu", "lets-go-eevee", "sword", "shield"];
 // Fix round 2 (M12 Task d, review item 2): held items debut in
 // Generation II (Bulbapedia), so Red/Blue/Yellow (Generation I) join
 // Let's Go Pikachu/Eevee (M12) here now that they resolve to
 // NO_ABILITIES_NO_HELD_ITEMS_CAPS instead of NO_ABILITIES_CAPS.
 const EXPECTED_NO_HELD_ITEMS = ["red", "blue", "yellow", "lets-go-pikachu", "lets-go-eevee"];
-const EXPECTED_TRS = [];
+const EXPECTED_TRS = ["sword", "shield"];
 
 function checkAllowlist(capField, allowlist, expectedWhenListed) {
   const listedSet = new Set(allowlist);

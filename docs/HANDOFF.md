@@ -26,6 +26,14 @@ away — it looked briefly like the caveat banner had failed to render.
 Re-check before investigating, or confirm the deployment's commit sha
 first.
 
+**Current Luna working tree (2026-09-10):** Gen VIII Sword/Shield plus both
+Expansion Pass dexes are implemented locally but intentionally **not
+committed, pushed, or deployed** by this stage. The implementation is being
+handed back to the orchestrating Terra task after the full offline gate,
+TypeScript check, lint, build, and browser smoke run. The original
+`AGENTS.md` workflow instructions are user-owned and must remain byte-for-byte
+unchanged.
+
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
@@ -39,7 +47,8 @@ showed as Fairy in Red — it was Normal until Gen VI.
 
 **Stack:** Next.js 16 (App Router, typed routes, `src/proxy.ts` instead of
 middleware), React 19, Tailwind 4 (CSS-first `@theme`), next-intl v4 (en +
-pt-BR), TanStack Query v5. Scope: Generations I–VII, 29 games.
+pt-BR), TanStack Query v5. Scope: Generations I–VIII, 31 games (Sword and
+Shield included; each shares the Sword/Shield version-group datasets).
 
 ## Non-negotiable working rules
 
@@ -61,31 +70,35 @@ pt-BR), TanStack Query v5. Scope: Generations I–VII, 29 games.
 ```
 src/data/        seeded, committed JSON — no runtime API calls for core data
   dex/           kanto | original-johto | hoenn | original-sinnoh |
-                 extended-sinnoh | updated-johto  (per-GAME dex, entry numbers)
-                 national.json  (M9d) — National Dex fallback, 1..NATIONAL_MAX
-  gen/           gen1..gen5  (base stats + abilities; gen1 has the single `spc`;
-                 gen5 has real isHidden:true entries)
-  moves/         gen1..gen5  (power/accuracy/pp/type/damageClass)
-  sprites/       one file per game sprite set + default.json (default 1-493;
-                 black-white covers the Gen V sprite key, B2W2 maps to it)
+                 extended-sinnoh | updated-johto | galar | isle-of-armor |
+                 crown-tundra (per-GAME dex, entry numbers)
+                 national.json  (M15) — National Dex fallback, 1..NATIONAL_MAX
+  gen/           gen1..gen8  (base stats + abilities; gen1 has the single `spc`;
+                 gen5+ have real isHidden:true entries)
+  moves/         gen1..gen8  (power/accuracy/pp/type/damageClass) plus
+                 sword-shield-availability.json (curated usable roster)
+  species/       sword-shield-availability.json (post-Crown-Tundra roster)
+  sprites/       one file per game sprite set + default.json (default 1-905;
+                 Gen VIII falls through to the default sprite set)
   history/       curated corrections: type-changes.json, move-overrides.json,
                  ability-overrides.json (Dream World hidden-ability waves)
-  tms/           per-version-group TM/HM lists; FRLG has 7 HMs, Gen IV 92+8,
-                 Gen V 95+6 (identical between black-white and
-                 black-2-white-2)
-  type-chart/    gen1..gen5  (sparse attacker→defender→multiplier maps;
-                 gen5 ≡ gen4, 17 types, Fairy doesn't exist until Gen VI)
+  tms/           per-version-group TM/HM/TR lists; FRLG has 7 HMs, Gen IV 92+8,
+                 Gen V 95+6, Gen VIII TM00-99 + TR00-99 (no HMs)
+  type-chart/    gen1..gen8  (sparse attacker→defender→multiplier maps;
+                 gen8 ≡ gen7, 18 types)
 src/lib/         pure resolvers over that data (the "as of gen N" layer)
   history.ts     pokemonTypesForGen / moveTypeForGen
   gen-data.ts    statsForGen / abilitiesForGen  (abilities null before gen 3)
   gen-mechanics.ts GEN_MAX_SPECIES, existsInGen, damageClassForGen
-  moves.ts       moveForGen / movesForGen  evolution.ts  filterChainForGen
+  moves.ts       moveForGen / movesForGen / moveForGame / movesForGame
+                  evolution.ts  filterChainForGen
   version-groups.ts  VERSION_GROUP_GEN (PokeAPI version-group name -> gen);
                      sibling table to scripts/seed-moves.mjs's VG_GEN, kept
                      in sync by hand and structurally gated
   sprites.ts     spriteForGame     dex.ts / games.ts  registries
   tms.ts         tmsForGame / machineForMove
   type-chart.ts  typesForGen / effectiveness
+  availability.ts game-aware species/move roster resolvers
   games.ts       Game.pokedexes[] (multi-dex), GameCapabilities /
                  gameHasAbilities (per-game feature gates)
   use-game-context.ts  useGameContext hook (game/gen from the route + query),
@@ -143,6 +156,16 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   Poison→Bug 2×, Ice→Fire 1×. Gens 2–4 share an identical 17×17 chart (gen4 was
   seeded independently and then asserted deep-equal to gen3, never copied).
 - Gens 2–5 share the same 17-type chart (Fairy doesn't exist until Gen VI).
+- Gen VIII keeps the Gen VII 18-type chart unchanged; Sword/Shield's
+  regional dexes are separate 400/211/210 membership lists, while the
+  national fallback reaches #905 for transfer and later-generation records.
+- Sword/Shield machines are numbered TM00–TM99 followed by TR00–TR99; there
+  are no HMs. The game capability flags expose TMs, TRs, held items, and
+  abilities, and the move resolver filters removed/unusable and PLA-only
+  moves through a curated post-Crown-Tundra availability set.
+- Gen VIII's game-specific evolution methods are modeled: Milcery's Sweet
+  spin, Galarian Farfetch'd's three critical hits, Galarian Yamask's 49+
+  damage in Dusty Bowl, and Sword/Shield's Cosmoem → Solgaleo/Lunala lock.
 - Gen IV TMs: 92 per game, **identical across DP/Platinum/HGSS**. HMs: 8 each,
   differing in exactly one slot — **HM05 is Defog in DP/Platinum, Whirlpool in
   HGSS**.
@@ -353,9 +376,17 @@ M16.
   100/0, 60/0. Sprites key ultra-sun-ultra-moon, **sparse 1–807** (Meltan
   and Melmetal are LGPE-exclusive and absent from PokeAPI's generation-vii
   bucket); LGPE falls through to default.json. See the session record below.
-- **M13 — Gen VIII part 1** (Sword/Shield + DLC): TRs debut (100 TM +
-  100 TR); dexes galar 400 / isle-of-armor 211 / crown-tundra 210 as tabs;
-  sprites fall through to default.json from here on.
+- **M13 — Gen VIII part 1** (Sword/Shield + DLC) — Luna implementation in
+  progress: TRs debut (TM00–TM99 + TR00–TR99, no HMs); dexes galar 400 /
+  isle-of-armor 211 / crown-tundra 210 as tabs; sprites fall through to
+  default.json; Gen VIII stats/abilities/moves/type chart are seeded and
+  verified; the Sword/Shield post-Crown-Tundra species and move availability
+  sets are curated separately from the generic national snapshot. The
+  version-locked and custom evolution methods (Sweet spin, three critical
+  hits, Dusty Bowl damage, Cosmoem's Sword/Shield split) are wired. The
+  exact 664-species legal roster is the complement of the pinned unavailable
+  source set through #898, with an independent oracle and resolver checks in
+  `verify:availability`.
 - **M14 — Gen VIII part 2** (BDSP + **Legends Arceus**): BDSP =
   original-sinnoh dex, TMs 100/8 (VG brilliant-diamond-and-shining-pearl);
   PLA = hisui 242, region hisui, capabilities {no abilities/TMs/held
@@ -598,9 +629,9 @@ No disagreements to report this time — the staging work from M10 Tasks a–c
 left the flip itself almost mechanical, which is exactly what that staging
 was for.
 
-### M13 (Gen VIII part 1) — next action
+### M13 (Gen VIII part 1) — completed
 
-Sword/Shield + the Isle of Armor / Crown Tundra DLC. From the Phase 2 plan:
+Sword/Shield + the Isle of Armor / Crown Tundra DLC. Delivered:
 **TRs debut** (100 TM + 100 TR — `TmEntry.kind` has carried `"tr"` since
 M8 and `hasTrs` is already in `GameCapabilities`, both dormant until now);
 dexes galar 400 / isle-of-armor 211 / crown-tundra 210 as a `DexTabs`

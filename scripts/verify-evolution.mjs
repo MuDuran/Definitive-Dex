@@ -36,6 +36,7 @@ import { fileURLToPath } from "node:url";
 import { GEN_MAX_SPECIES, NATIONAL_MAX, TARGET_GENS } from "./lib/gen-config.mjs";
 import { fetchJsonCached } from "./lib/cache.mjs";
 import letsgoKantoDex from "../src/data/dex/letsgo-kanto.json" with { type: "json" };
+import swordShieldAvailability from "../src/data/species/sword-shield-availability.json" with { type: "json" };
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
@@ -65,8 +66,29 @@ const SWEEP_VGS = {
   "omega-ruby-alpha-sapphire": { gen: 6, region: "hoenn" },
   "sun-moon": { gen: 7, region: "alola" },
   "ultra-sun-ultra-moon": { gen: 7, region: "alola" },
-  "lets-go-pikachu-lets-go-eevee": { gen: 7, region: "kanto" }
+  "lets-go-pikachu-lets-go-eevee": { gen: 7, region: "kanto" },
+  "sword-shield": { gen: 8, region: "galar" },
+  "the-isle-of-armor": { gen: 8, region: "galar" },
+  "the-crown-tundra": { gen: 8, region: "galar" }
 };
+
+// Sword/Shield's post-Crown-Tundra roster is a hard reachability boundary
+// for evolution rendering: Gen VIII's national cap includes the
+// Legends: Arceus-only species #899–905, none of which should leak into a
+// Sword/Shield chain. The runtime passes this curated legal set through to
+// filterChainForGen.
+const SWORD_SHIELD_EVOLUTION_VGS = new Set([
+  "sword-shield",
+  "the-isle-of-armor",
+  "the-crown-tundra"
+]);
+const SWORD_SHIELD_EVOLUTION_IDS = new Set(swordShieldAvailability.availableSpeciesIds);
+
+function evolutionIdsForVersionGroup(versionGroupName) {
+  return SWORD_SHIELD_EVOLUTION_VGS.has(versionGroupName)
+    ? SWORD_SHIELD_EVOLUTION_IDS
+    : undefined;
+}
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
 
@@ -674,6 +696,98 @@ async function runNamedCases() {
       JSON.stringify(flat(noGameId).map((s) => s.name))
     );
   }
+
+  // --- Gen VIII mechanics (M13) ---
+  // Sword/Shield's custom evolution triggers are preserved as actionable
+  // methods while the form branches remain species-level. The curated
+  // roster set keeps Legends: Arceus-only branches out of these checks.
+  const swordShieldEvolutionGroups = ["sword-shield", "the-isle-of-armor", "the-crown-tundra"];
+
+  {
+    const { chain } = await getChainForSpeciesId(868);
+    const sword = filterChainForGen(
+      chain,
+      8,
+      swordShieldEvolutionGroups,
+      "galar",
+      "sword",
+      SWORD_SHIELD_EVOLUTION_IDS
+    );
+    const alcremie = findStage(sword, 869);
+    check(
+      "Milcery: Sword evolves into Alcremie via a Sweet-held spin",
+      alcremie?.method?.kind === "spin" && alcremie.method.item === "sweet",
+      JSON.stringify(alcremie)
+    );
+  }
+
+  {
+    const { chain } = await getChainForSpeciesId(83);
+    const sword = filterChainForGen(
+      chain,
+      8,
+      swordShieldEvolutionGroups,
+      "galar",
+      "sword",
+      SWORD_SHIELD_EVOLUTION_IDS
+    );
+    const sirfetchd = findStage(sword, 865);
+    check(
+      "Galarian Farfetch'd: Sword evolves into Sirfetch'd after three critical hits",
+      sirfetchd?.method?.kind === "criticalHits" && sirfetchd.method.hits === 3,
+      JSON.stringify(sirfetchd)
+    );
+  }
+
+  {
+    const { chain } = await getChainForSpeciesId(562);
+    const sword = filterChainForGen(
+      chain,
+      8,
+      swordShieldEvolutionGroups,
+      "galar",
+      "sword",
+      SWORD_SHIELD_EVOLUTION_IDS
+    );
+    const runerigus = findStage(sword, 867);
+    check(
+      "Galarian Yamask: Sword exposes the 49-damage Dusty Bowl requirement",
+      runerigus?.method?.kind === "damageTaken" &&
+        runerigus.method.damage === 49 &&
+        runerigus.method.location === "dusty-bowl",
+      JSON.stringify(runerigus)
+    );
+  }
+
+  {
+    const { chain } = await getChainForSpeciesId(789);
+    const sword = filterChainForGen(
+      chain,
+      8,
+      swordShieldEvolutionGroups,
+      "galar",
+      "sword",
+      SWORD_SHIELD_EVOLUTION_IDS
+    );
+    const shield = filterChainForGen(
+      chain,
+      8,
+      swordShieldEvolutionGroups,
+      "galar",
+      "shield",
+      SWORD_SHIELD_EVOLUTION_IDS
+    );
+    check(
+      "Cosmoem: Sword reaches Solgaleo only",
+      !!findStage(sword, 791) && !findStage(sword, 792),
+      JSON.stringify(flat(sword).map((s) => s.name))
+    );
+    check(
+      "Cosmoem: Shield reaches Lunala only",
+      !!findStage(shield, 792) && !findStage(shield, 791),
+      JSON.stringify(flat(shield).map((s) => s.name))
+    );
+  }
 }
 
 // --- Fix round (M12 Task d), item 1: Let's Go Pikachu/Eevee dex gate ---
@@ -765,7 +879,7 @@ async function runSweep() {
       const cap = GEN_MAX_SPECIES[gen];
       let stages;
       try {
-        stages = flat(filterChainForGen(chain, gen, vg, region));
+        stages = flat(filterChainForGen(chain, gen, vg, region, undefined, evolutionIdsForVersionGroup(vg)));
       } catch (err) {
         sweepFailures++;
         oddities.push(`chain for species ${id} ${vg} (gen${gen}): threw -- ${err.message}`);
@@ -834,7 +948,7 @@ async function runUnknownKindGate() {
     }
 
     for (const [vg, { gen, region }] of Object.entries(SWEEP_VGS)) {
-      const stages = flat(filterChainForGen(chain, gen, vg, region));
+      const stages = flat(filterChainForGen(chain, gen, vg, region, undefined, evolutionIdsForVersionGroup(vg)));
       for (const stage of stages) {
         if (stage.method?.kind === "location" && !(stage.method.location in LOCATION_REGION)) {
           unmappedLocationCount++;

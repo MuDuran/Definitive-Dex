@@ -71,6 +71,12 @@ const gen6 = gen6Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.nam
 const gen7Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen7.json"), "utf8"));
 const gen7 = gen7Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
 
+// gen8.json (M15, Sword/Shield): Gen VIII's snapshot includes the full
+// national ceiling through #905 so the runtime can represent the
+// post-Crown-Tundra transfer roster and the PLA-only records explicitly.
+const gen8Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen8.json"), "utf8"));
+const gen8 = gen8Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
+
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 ensureCacheDir(CACHE_DIR);
@@ -331,12 +337,65 @@ if (gen7HiddenDupesRegular.length === 0) {
 const gen7HiddenTotal = gen7Raw.reduce((n, p) => n + p.abilities.filter((a) => a.isHidden).length, 0);
 pass(`gen7 hidden-ability count: ${gen7HiddenTotal}/${gen7Raw.length} species have a hidden ability slot`);
 
+// Gen VIII structural checks are intentionally independent of the large
+// Gen III-VII per-species comparison loops below. They catch malformed
+// generated output even in offline CI: the complete 1..905 id range,
+// the one-hidden-slot invariant, and the two Gen VIII ability cases that
+// motivated the data lane (Weezing's Neutralizing Gas/Stench and
+// Alcremie's Aroma Veil).
+const gen8IdsContiguous = gen8Raw.length === 905 && gen8Raw.every((p, i) => p.id === i + 1);
+if (gen8IdsContiguous) {
+  pass(`hard-check: gen8 contains contiguous species ids 1..905 (${gen8Raw.length} records)`);
+} else {
+  fail(`hard-check: gen8 species ids are not contiguous 1..905 (records=${gen8Raw.length})`);
+}
+const gen8MultiHidden = [];
+const gen8HiddenDupesRegular = [];
+for (const p of gen8Raw) {
+  const hiddenSlots = p.abilities.filter((a) => a.isHidden);
+  if (hiddenSlots.length > 1) {
+    gen8MultiHidden.push(`#${String(p.id).padStart(3, "0")} ${p.name}: ${JSON.stringify(hiddenSlots.map((a) => a.name))}`);
+  }
+  const regularNames = p.abilities.filter((a) => !a.isHidden).map((a) => a.name);
+  for (const a of hiddenSlots) {
+    if (regularNames.includes(a.name)) {
+      gen8HiddenDupesRegular.push(`#${String(p.id).padStart(3, "0")} ${p.name}: hidden "${a.name}" duplicates a regular slot`);
+    }
+  }
+}
+if (gen8MultiHidden.length === 0) {
+  pass(`hard-check: all ${gen8Raw.length} gen8 species have at most one isHidden:true ability slot`);
+} else {
+  fail(`hard-check: gen8 species with more than one hidden ability slot:\n  ${gen8MultiHidden.join("\n  ")}`);
+}
+if (gen8HiddenDupesRegular.length === 0) {
+  pass("hard-check: no gen8 species has its hidden ability duplicate one of its own regular ability slots");
+} else {
+  fail(`hard-check: gen8 hidden ability duplicates a regular slot:\n  ${gen8HiddenDupesRegular.join("\n  ")}`);
+}
+const weezing8 = gen8Raw.find((p) => p.id === 110);
+const alcremie8 = gen8Raw.find((p) => p.id === 869);
+const weezing8Ok =
+  weezing8 &&
+  JSON.stringify(weezing8.abilities.filter((a) => !a.isHidden).map((a) => a.name).sort()) ===
+    JSON.stringify(["levitate", "neutralizing-gas"].sort()) &&
+  weezing8.abilities.find((a) => a.isHidden)?.name === "stench";
+const alcremie8Ok =
+  alcremie8 &&
+  alcremie8.abilities.find((a) => !a.isHidden)?.name === "sweet-veil" &&
+  alcremie8.abilities.find((a) => a.isHidden)?.name === "aroma-veil";
+if (weezing8Ok) pass("named-case-gen8 #110 weezing has Levitate + Neutralizing Gas and hidden Stench");
+else fail(`named-case-gen8 #110 weezing ability slots are ${JSON.stringify(weezing8?.abilities)}`);
+if (alcremie8Ok) pass("named-case-gen8 #869 alcremie has Sweet Veil and hidden Aroma Veil");
+else fail(`named-case-gen8 #869 alcremie ability slots are ${JSON.stringify(alcremie8?.abilities)}`);
+
 if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check of gen3 abilities (hard checks, named cases, per-species comparison)");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen4 abilities (hard checks, named cases, per-species comparison)");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen5 abilities, incl. hidden-slot debut-generation hard check + named cases");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen6 abilities, incl. hidden-slot debut-generation hard check + named cases");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen7 abilities, incl. hidden-slot debut-generation hard check + named cases");
+  report.push("SKIPPED (offline): PokeAPI record-shape cross-check of gen8 abilities");
 } else {
   const apiById = new Map();
   await pool(gen3, 8, async (p) => {
@@ -1169,6 +1228,27 @@ if (OFFLINE) {
     }
   }
   pass(`gen7 summary: ${gen7ExactMatchCount}/${gen7.length} exact matches, ${gen7WarnCount} unrecorded-slot-addition WARNs`);
+
+  // Gen VIII API coverage check. The detailed generation-aware ability
+  // comparison remains intentionally scoped to the historical lanes above;
+  // this check ensures every newly seeded #810-905 record still resolves to
+  // a live PokeAPI payload with a well-formed ability list.
+  const gen8ExtraIds = gen8.filter((p) => !apiById.has(p.id)).map((p) => p.id);
+  await pool(gen8ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
+  });
+  const gen8ApiShapeFailures = [];
+  for (const p of gen8) {
+    const api = apiById.get(p.id);
+    if (!api || api.id !== p.id || !Array.isArray(api.abilities) || api.abilities.length === 0) {
+      gen8ApiShapeFailures.push(`#${String(p.id).padStart(3, "0")} ${p.name}`);
+    }
+  }
+  if (gen8ApiShapeFailures.length === 0) {
+    pass(`gen8 PokeAPI record-shape cross-check: ${gen8.length}/${gen8.length} species have ability payloads`);
+  } else {
+    fail(`gen8 PokeAPI record-shape cross-check failed for ${gen8ApiShapeFailures.length} species: ${gen8ApiShapeFailures.join(", ")}`);
+  }
 }
 
 console.log(report.join("\n"));

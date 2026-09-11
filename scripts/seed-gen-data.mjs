@@ -175,6 +175,10 @@ function toHyphenatedLower(name) {
   return name
     .trim()
     .toLowerCase()
+    // PokeAPI slugs drop apostrophes (e.g. Showdown's "Dragon's Maw"
+    // is the PokeAPI ability "dragons-maw"), rather than turning them
+    // into an extra separator.
+    .replace(/[\u0027\u2019]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 }
@@ -468,6 +472,9 @@ async function main() {
 
   for (const genName of CHAIN) {
     applyMod(genName);
+    // Gen VIII snapshot: the state immediately after the gen8 rollback
+    // from the current (Gen IX) Showdown head.
+    if (genName === "gen8") snapshots.gen8 = cloneSnapshot();
     // Gen VII (M12 Stage 1): snapshot the resolved map immediately after
     // the "gen7" mod step, before any older-generation rollback is applied.
     if (genName === "gen7") snapshots.gen7 = cloneSnapshot();
@@ -574,8 +581,27 @@ async function main() {
     if (hidden) allAbilityNames.add(hidden);
   }
 
+  // Gen VIII raw ability lists, resolved from the snapshot taken after
+  // the gen8 Showdown overlay. These cover the complete 1-905 national
+  // range, including Hisui species that remain available for later M14
+  // consumers even though Sword/Shield availability prunes them at
+  // runtime.
+  const rawAbilitiesAllGen8 = new Map(); // id -> { regular: string[], hidden: string|undefined }
+  for (let id = 1; id <= GEN_MAX_SPECIES[8]; id++) {
+    const entry = snapshots.gen8.get(id);
+    if (!entry?.baseStats) throw new Error(`gen8 chain: missing baseStats for id ${id}`);
+    const abilitiesObj = entry.abilities ?? {};
+    const regular = ["0", "1"]
+      .filter((slot) => abilitiesObj[slot] !== undefined)
+      .map((slot) => toHyphenatedLower(abilitiesObj[slot]));
+    const hidden = abilitiesObj["H"] !== undefined ? toHyphenatedLower(abilitiesObj["H"]) : undefined;
+    rawAbilitiesAllGen8.set(id, { regular, hidden });
+    for (const a of regular) allAbilityNames.add(a);
+    if (hidden) allAbilityNames.add(hidden);
+  }
+
   console.log(
-    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3+gen4+gen5+gen6+gen7 range) from PokeAPI ...`
+    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3-gen8 range) from PokeAPI ...`
   );
   const abilityGenByName = new Map();
   const abilityFetchErrors = [];
@@ -616,7 +642,14 @@ async function main() {
   // gen6's zero-checked-candidates set (M11 Task b): empty as of this
   // writing -- no species resolved with zero regular abilities after the
   // gen6 intro-gen filter across the full 1-721 range.
-  const ABILITY_FIXES = { 3: new Map(), 4: new Map(), 5: new Map(), 6: new Map(), 7: new Map() };
+  const ABILITY_FIXES = {
+    3: new Map(),
+    4: new Map(),
+    5: new Map(),
+    6: new Map(),
+    7: new Map(),
+    8: new Map()
+  };
 
   // One build function drives gen1/2/3/4/5's output arrays. Each gen
   // reads baseStats from its own resolved-chain snapshot; gens 3-5 also
@@ -800,6 +833,15 @@ async function main() {
     abilityOverrides: abilityOverridesFor(7),
     statShape: "six"
   });
+  const gen8Out = buildGen(8, {
+    snapshot: snapshots.gen8,
+    hasAbilities: true,
+    hiddenAllowed: true,
+    rawAbilities: rawAbilitiesAllGen8,
+    abilityFixes: ABILITY_FIXES[8],
+    abilityOverrides: abilityOverridesFor(8),
+    statShape: "six"
+  });
   const gen2Out = buildGen(2, { snapshot: snapshots.gen2, hasAbilities: false, statShape: "six" });
   const gen1Out = buildGen(1, { snapshot: snapshots.gen1, hasAbilities: false, statShape: "five-spc" });
 
@@ -807,6 +849,7 @@ async function main() {
   const gen5HiddenCount = gen5Out.hiddenCount;
   const gen6HiddenCount = gen6Out.hiddenCount;
   const gen7HiddenCount = gen7Out.hiddenCount;
+  const gen8HiddenCount = gen8Out.hiddenCount;
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeOut(join(OUT_DIR, "gen1.json"), JSON.stringify(gen1Out), DRY_RUN);
@@ -822,8 +865,8 @@ async function main() {
   // gen6.json (M11) -- read by src/lib/gen-data.ts; verified by
   // verify-stats.mjs / verify-abilities.mjs.
   writeOut(join(OUT_DIR, "gen6.json"), JSON.stringify(gen6Out), DRY_RUN);
-  // gen7.json is staged only; runtime imports remain capped at Gen VI.
   writeOut(join(OUT_DIR, "gen7.json"), JSON.stringify(gen7Out), DRY_RUN);
+  writeOut(join(OUT_DIR, "gen8.json"), JSON.stringify(gen8Out), DRY_RUN);
 
   // --- Summary ---
   function countDiffs(a, b, ids) {
@@ -859,12 +902,15 @@ async function main() {
   console.log(`  gen5.json: ${gen5Out.length} species`);
   console.log(`  gen6.json: ${gen6Out.length} species`);
   console.log(`  gen7.json: ${gen7Out.length} species`);
+  console.log(`  gen8.json: ${gen8Out.length} species`);
   console.log(`  gen5 ability slots isHidden:true: ${gen5HiddenCount}`);
   console.log(`  gen5 ability-overrides.json applied: ${abilityOverridesGen5.size} species`);
   console.log(`  gen6 ability slots isHidden:true: ${gen6HiddenCount}`);
   console.log(`  gen6 ability-overrides.json applied: ${abilityOverridesGen6.size} species`);
   console.log(`  gen7 ability slots isHidden:true: ${gen7HiddenCount}`);
   console.log(`  gen7 ability-overrides.json applied: ${abilityOverridesGen7.size} species`);
+  console.log(`  gen8 ability slots isHidden:true: ${gen8HiddenCount}`);
+  console.log(`  gen8 ability-overrides.json applied: ${abilityOverridesFor(8).size} species`);
   console.log(
     `  species (of 386) whose gen3 base stats differ from current API stats: ${diffFromCurrent}`
   );

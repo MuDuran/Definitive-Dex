@@ -30,7 +30,11 @@ export function GenNav() {
   // Moon/Let's Go Pikachu/Eevee) whose capabilities.hasHms is false --
   // HMs were removed from the series starting Generation VII. Capability-
   // aware now, same distinction TmList already makes for its own heading.
-  const tmsLabel = activeGame.capabilities.hasHms ? t("tms") : t("tmsOnly");
+  const tmsLabel = activeGame.capabilities.hasHms
+    ? t("tms")
+    : activeGame.capabilities.hasTrs
+      ? t("tmsTrs")
+      : t("tmsOnly");
 
   const links = [
     // TMs is an in-page anchor with no route of its own, so its hash

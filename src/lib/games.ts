@@ -7,7 +7,7 @@
 
 import type { PokedexId } from "./dex";
 
-export const GENERATIONS = [1, 2, 3, 4, 5, 6, 7] as const;
+export const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 export type Generation = (typeof GENERATIONS)[number];
 
 export type GameId =
@@ -39,9 +39,11 @@ export type GameId =
   | "ultra-sun"
   | "ultra-moon"
   | "lets-go-pikachu"
-  | "lets-go-eevee";
+  | "lets-go-eevee"
+  | "sword"
+  | "shield";
 
-export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola";
+export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola" | "galar";
 
 // The 14 PokeAPI version-group names used by today's 23 games. Keyed
 // off of, not derived from, the GAMES array below (that array is
@@ -67,7 +69,15 @@ export type VersionGroupName =
   | "omega-ruby-alpha-sapphire"
   | "sun-moon"
   | "ultra-sun-ultra-moon"
-  | "lets-go-pikachu-lets-go-eevee";
+  | "lets-go-pikachu-lets-go-eevee"
+  | "sword-shield";
+
+export type GameAvailability =
+  | { kind: "generation-cap" }
+  | { kind: "dex-union" }
+  | { kind: "curated"; dataset: "sword-shield-post-crown-tundra" };
+
+export type MoveAvailability = "generation" | "sword-shield-usable";
 
 export interface Game {
   /**
@@ -97,6 +107,12 @@ export interface Game {
   flavorVersions: string[];
   /** Which mechanics this game's UI should surface (TMs, HMs, TRs, abilities, held items). */
   capabilities: GameCapabilities;
+  /** Species reachability rule for this game. Omitted means generation cap. */
+  availability?: GameAvailability;
+  /** Move roster rule for this game. Omitted means every move in its generation. */
+  moveAvailability?: MoveAvailability;
+  /** Version groups that can contribute evolution details for this game. */
+  evolutionVersionGroups?: string[];
   /**
    * True when this game's own dex (`pokedexes[]`) is a hard ceiling on
    * which species can exist in it AT ALL -- not merely a display/numbering
@@ -187,6 +203,14 @@ const LETS_GO_CAPS: GameCapabilities = {
   hasHeldItems: false,
   hasHms: false,
   hasTrs: false
+};
+
+const GALAR_CAPS: GameCapabilities = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: true
 };
 
 // Fix round (M12 Task d): the six Gen I-II games were resolving to
@@ -524,6 +548,32 @@ export const GAMES: Game[] = [
     versionGroupId: 19,
     versionGroupName: "lets-go-pikachu-lets-go-eevee",
     flavorVersions: ["lets-go-eevee"]
+  },
+  {
+    id: "sword",
+    gen: 8,
+    region: "galar",
+    pokedexes: ["galar", "isle-of-armor", "crown-tundra"],
+    capabilities: GALAR_CAPS,
+    availability: { kind: "curated", dataset: "sword-shield-post-crown-tundra" },
+    moveAvailability: "sword-shield-usable",
+    evolutionVersionGroups: ["sword-shield", "the-isle-of-armor", "the-crown-tundra"],
+    versionGroupId: 20,
+    versionGroupName: "sword-shield",
+    flavorVersions: ["sword"]
+  },
+  {
+    id: "shield",
+    gen: 8,
+    region: "galar",
+    pokedexes: ["galar", "isle-of-armor", "crown-tundra"],
+    capabilities: GALAR_CAPS,
+    availability: { kind: "curated", dataset: "sword-shield-post-crown-tundra" },
+    moveAvailability: "sword-shield-usable",
+    evolutionVersionGroups: ["sword-shield", "the-isle-of-armor", "the-crown-tundra"],
+    versionGroupId: 20,
+    versionGroupName: "sword-shield",
+    flavorVersions: ["shield"]
   }
 ];
 

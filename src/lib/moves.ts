@@ -5,7 +5,9 @@ import gen4 from "@/data/moves/gen4.json";
 import gen5 from "@/data/moves/gen5.json";
 import gen6 from "@/data/moves/gen6.json";
 import gen7 from "@/data/moves/gen7.json";
-import type { Generation } from "@/lib/games";
+import gen8 from "@/data/moves/gen8.json";
+import swordShieldAvailability from "@/data/moves/sword-shield-availability.json";
+import type { Game, Generation } from "@/lib/games";
 
 // Generation-accurate move resolution for Generations I-III.
 //
@@ -35,6 +37,7 @@ const gen4ByName = new Map<string, GenMove>((gen4 as GenMove[]).map((m) => [m.na
 const gen5ByName = new Map<string, GenMove>((gen5 as GenMove[]).map((m) => [m.name, m]));
 const gen6ByName = new Map<string, GenMove>((gen6 as GenMove[]).map((m) => [m.name, m]));
 const gen7ByName = new Map<string, GenMove>((gen7 as GenMove[]).map((m) => [m.name, m]));
+const gen8ByName = new Map<string, GenMove>((gen8 as GenMove[]).map((m) => [m.name, m]));
 
 // Keyed by Generation, same exhaustiveness guarantee as gen-data.ts.
 const MOVES_BY_NAME_BY_GEN: Record<Generation, Map<string, GenMove>> = {
@@ -44,7 +47,8 @@ const MOVES_BY_NAME_BY_GEN: Record<Generation, Map<string, GenMove>> = {
   4: gen4ByName,
   5: gen5ByName,
   6: gen6ByName,
-  7: gen7ByName
+  7: gen7ByName,
+  8: gen8ByName
 };
 
 const MOVES_ARRAY_BY_GEN: Record<Generation, GenMove[]> = {
@@ -54,13 +58,23 @@ const MOVES_ARRAY_BY_GEN: Record<Generation, GenMove[]> = {
   4: gen4 as GenMove[],
   5: gen5 as GenMove[],
   6: gen6 as GenMove[],
-  7: gen7 as GenMove[]
+  7: gen7 as GenMove[],
+  8: gen8 as GenMove[]
 };
+
+const SWORD_SHIELD_USABLE = new Set<number>(swordShieldAvailability.usableMoveIds);
 
 // Resolves a move's generation-accurate data by name. Returns null if
 // the move doesn't exist yet in the given generation.
 export function moveForGen(name: string, gen: Generation): GenMove | null {
   return MOVES_BY_NAME_BY_GEN[gen].get(name) ?? null;
+}
+
+export function moveForGame(name: string, game: Game): GenMove | null {
+  const move = moveForGen(name, game.gen);
+  if (!move) return null;
+  if (game.moveAvailability === "sword-shield-usable" && !SWORD_SHIELD_USABLE.has(move.id)) return null;
+  return move;
 }
 
 // The full seeded move roster for a generation, as a copy (callers are
@@ -69,4 +83,11 @@ export function moveForGen(name: string, gen: Generation): GenMove | null {
 // table above, so every call still gets its own fresh copy.
 export function movesForGen(gen: Generation): GenMove[] {
   return MOVES_ARRAY_BY_GEN[gen].slice();
+}
+
+export function movesForGame(game: Game): GenMove[] {
+  const moves = movesForGen(game.gen);
+  return game.moveAvailability === "sword-shield-usable"
+    ? moves.filter((move) => SWORD_SHIELD_USABLE.has(move.id))
+    : moves;
 }

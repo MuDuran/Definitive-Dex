@@ -3,9 +3,9 @@
 import { useTranslations } from "next-intl";
 import { TypeBadge } from "@/components/TypeBadge";
 import { usePokemon } from "@/lib/pokeapi/hooks";
-import { moveForGen, type GenMove } from "@/lib/moves";
+import { moveForGame, type GenMove } from "@/lib/moves";
 import { machineForMove, type TmEntry } from "@/lib/tms";
-import type { Game, Generation } from "@/lib/games";
+import type { Game } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
 
 function prettify(name: string): string {
@@ -43,11 +43,16 @@ function buildGroups(
       if (detail.version_group.name !== game.versionGroupName) continue;
       const method = detail.move_learn_method.name;
       if (!LEARN_METHOD_ORDER.includes(method as (typeof LEARN_METHOD_ORDER)[number])) continue;
+      const data = moveForGame(move.move.name, game);
+      // PokeAPI's move list can include moves that are not usable in the
+      // selected game (for example removed Gen VIII moves). Do not render a
+      // misleading row with blank historical data for those entries.
+      if (!data) continue;
       if (!groups.has(method)) groups.set(method, []);
       groups.get(method)!.push({
         name: move.move.name,
         level: detail.level_learned_at,
-        data: moveForGen(move.move.name, game.gen as Generation)
+        data
       });
     }
   }
@@ -133,7 +138,9 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
               <div key={method}>
                 <h3 className="text-sm font-semibold text-ink">
                   {method === "machine" && !game.capabilities.hasHms
-                    ? tMethods("machineTmsOnly")
+                    ? game.capabilities.hasTrs
+                      ? tMethods("machineTmsTrs")
+                      : tMethods("machineTmsOnly")
                     : tMethods(method)}
                 </h3>
                 <div className="mt-2 overflow-x-auto rounded-lg border border-line">

@@ -25,12 +25,19 @@ export async function TmList({ game }: { game: Game }) {
     .map(({ entry }) => entry);
 
   const hasHms = game.capabilities.hasHms;
+  const hasTrs = game.capabilities.hasTrs;
+  const title = hasHms ? t("title") : hasTrs ? t("titleTmsTrs") : t("titleTmsOnly");
+  const note = hasHms
+    ? t("note", { game: tGames(game.id) })
+    : hasTrs
+      ? t("noteTmsTrs", { game: tGames(game.id) })
+      : t("noteTmsOnly", { game: tGames(game.id) });
 
   return (
     <section id="tms" className="mt-8 scroll-mt-32 rounded-2xl border border-line bg-surface p-5 shadow-sm md:scroll-mt-20">
-      <h2 className="text-lg font-semibold text-ink">{hasHms ? t("title") : t("titleTmsOnly")}</h2>
+      <h2 className="text-lg font-semibold text-ink">{title}</h2>
       <p className="mt-1 text-xs text-ink-faint">
-        {hasHms ? t("note", { game: tGames(game.id) }) : t("noteTmsOnly", { game: tGames(game.id) })}
+        {note}
       </p>
 
       <div className="mt-4 overflow-x-auto rounded-lg border border-line">

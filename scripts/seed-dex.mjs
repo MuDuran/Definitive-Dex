@@ -115,7 +115,10 @@ const POKEDEXES = {
   "updated-hoenn": { expectedCount: 211, outFile: "updated-hoenn.json" },
   "original-alola": { expectedCount: 302, outFile: "original-alola.json" },
   "updated-alola": { expectedCount: 403, outFile: "updated-alola.json" },
-  "letsgo-kanto": { expectedCount: 153, outFile: "letsgo-kanto.json" }
+  "letsgo-kanto": { expectedCount: 153, outFile: "letsgo-kanto.json" },
+  galar: { expectedCount: 400, outFile: "galar.json" },
+  "isle-of-armor": { expectedCount: 211, outFile: "isle-of-armor.json" },
+  "crown-tundra": { expectedCount: 210, outFile: "crown-tundra.json" }
 };
 
 mkdirSync(OUT, { recursive: true });

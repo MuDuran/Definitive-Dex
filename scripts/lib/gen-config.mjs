@@ -3,7 +3,7 @@
 // pinned Pokemon Showdown commit + mod chain, and the generation list
 // used by the type-chart scripts).
 //
-// This is the table to WIDEN in later milestones when Gen IV-IX support
+// This is the table to WIDEN in later milestones when a new generation
 // lands: append new keys to GEN_MAX_SPECIES / GEN_MAX_MOVE_ID, extend
 // SHOWDOWN_CHAIN, and extend TARGET_GENS (where applicable) HERE, not by
 // re-adding scattered local copies of these constants across individual
@@ -13,17 +13,26 @@
 // the per-gen species cap table (documented constraint) -- do not import
 // this module from there.
 
-// TARGET_GENS (below) is [1,2,3,4,5] as of the M10 flip -- Gen V's
-// moves/stats/abilities/type-chart/evolution data all landed and GENERATIONS
-// widened to match.
+// TARGET_GENS (below) drives the active seeded/runtime data lane.
 // GEN_MAX_SPECIES[6] = 721 (Volcanion) -- M11-a, Gen VI species range
 // 650-721 (Chespin-Volcanion), confirmed live against PokeAPI
 // /pokedex/{12,13,14,15} (kalos-central/coastal/mountain, updated-hoenn).
-// GEN_MAX_SPECIES[7] = 809 (Melmetal) -- M12 Stage 1, Gen VII range
-// 722-809, confirmed live against PokeAPI /generation/7 and the Alola/
-// Let's Go regional dexes. This staged bound intentionally does not widen
-// src/lib/games.ts or any runtime generation resolver.
-export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649, 6: 721, 7: 809 };
+// GEN_MAX_SPECIES[7] = 809 (Melmetal) -- Gen VII range 722-809,
+// confirmed live against PokeAPI /generation/7 and the Alola/Let's Go
+// regional dexes.
+// GEN_MAX_SPECIES[8] = 905 (Enamorus) -- Sword/Shield-era national ceiling,
+// including the post-Crown-Tundra data lane and PLA species for later
+// cross-generation consumers.
+export const GEN_MAX_SPECIES = {
+  1: 151,
+  2: 251,
+  3: 386,
+  4: 493,
+  5: 649,
+  6: 721,
+  7: 809,
+  8: 905
+};
 
 // GEN_MAX_MOVE_ID[4] = 467 (Shadow Force) -- confirmed live against
 // PokeAPI /generation/4 `.moves`: exactly 113 moves introduced in
@@ -44,8 +53,19 @@ export const GEN_MAX_SPECIES = { 1: 151, 2: 251, 3: 386, 4: 493, 5: 649, 6: 721,
 // Sapphire added 4 more -- Precipice Blades, Origin Pulse, Dragon
 // Ascent, Hyperspace Fury -- bringing the total to 621; 58+4=62 matches
 // the live PokeAPI count exactly).
-// GEN_MAX_MOVE_ID[7] = 742 -- M12 Stage 1, the 121 Gen VII moves (622-742).
-export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559, 6: 621, 7: 742 };
+// GEN_MAX_MOVE_ID[7] = 742 -- M12, the 121 Gen VII moves (622-742).
+// GEN_MAX_MOVE_ID[8] = 850 -- M13, the 108 Gen VIII moves (743-850),
+// including later PLA records retained in the generic snapshot.
+export const GEN_MAX_MOVE_ID = {
+  1: 165,
+  2: 251,
+  3: 354,
+  4: 467,
+  5: 559,
+  6: 621,
+  7: 742,
+  8: 850
+};
 
 // Per-generation move-id range for the "live cap" assertion (verifyMoveCap
 // in seed-moves.mjs / verify-moves.mjs): `min` is the lowest move id
@@ -60,12 +80,15 @@ export const GEN_MAX_MOVE_ID = { 1: 165, 2: 251, 3: 354, 4: 467, 5: 559, 6: 621,
 // check, decoupled from the GENERATIONS flip switch.
 // gen 6 added as part of M11 Task b, same live-cap shape as gen 4/5.
 // Gen VII adds move ids 622-742 (121 moves), confirmed by the live
-// PokeAPI /generation/7 list and kept in the staged data lane.
+// PokeAPI /generation/7 list. Gen VIII adds ids 743-850 (108 moves),
+// confirmed by /generation/8; the Sword/Shield usable subset is a
+// separate curated roster consumed by the game-aware move resolver.
 export const GEN_MOVE_RANGE = {
   4: { min: 355, count: 113 },
   5: { min: 468, count: 92 },
   6: { min: 560, count: 62 },
-  7: { min: 622, count: 121 }
+  7: { min: 622, count: 121 },
+  8: { min: 743, count: 108 }
 };
 
 // NATIONAL_MAX bumped 386 -> 493 in M9c part 2, now that Gen IV sprites
@@ -167,14 +190,14 @@ export const GEN_MOVE_RANGE = {
 // seed:type-chart) was re-run after this bump per docs/HANDOFF.md's
 // "bump a shared constant -> run every seeder" rule; see the M11-a
 // session record in HANDOFF.md for the result.
-export const NATIONAL_MAX = 809;
+export const NATIONAL_MAX = 905;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
 export const SHOWDOWN_SHA = "bb179fbf8449e3c31632bd56f671ffb4404fa6e7";
 
-// Real gen chain, newest to oldest. "gen9" is the current head and will
-// be added here in Milestone 15.
+// Real Gen VIII-era chain, newest to oldest for this release. A future
+// Gen IX milestone will prepend a gen9 head layer here.
 export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "gen2", "gen1"];
 
 // Generations this project seeds/verifies data for. Widened to include 7
@@ -186,7 +209,7 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 // flip) was deleted at the M12 flip -- every former STAGED_GENS caller
 // now reads TARGET_GENS directly, same pattern as the M10 and M11 flips
 // deleting their own staging-only knobs.
-export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7];
+export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 // Regional dex JSON files (src/data/dex/*.json) that provide national-id
 // -> name coverage for the species range a generation ADDS (gen 3's entry
@@ -200,5 +223,6 @@ export const GEN_DEX_REGIONS = {
   4: ["original-sinnoh", "extended-sinnoh", "updated-johto"],
   5: ["original-unova", "updated-unova"],
   6: ["kalos-central", "kalos-coastal", "kalos-mountain", "updated-hoenn"],
-  7: ["original-alola", "updated-alola", "letsgo-kanto"]
+  7: ["original-alola", "updated-alola", "letsgo-kanto"],
+  8: ["galar", "isle-of-armor", "crown-tundra"]
 };

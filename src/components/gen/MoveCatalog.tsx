@@ -3,8 +3,8 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { TypeBadge } from "@/components/TypeBadge";
-import { movesForGen, type GenMove } from "@/lib/moves";
-import type { Generation } from "@/lib/games";
+import { movesForGame, type GenMove } from "@/lib/moves";
+import type { Game } from "@/lib/games";
 
 const PAGE_SIZE = 50;
 
@@ -20,10 +20,10 @@ function prettify(name: string): string {
 // Full generation move catalog: search (name or id), type filter, damage
 // class filter and pagination over the locally seeded per-gen move data
 // (instant, no API calls -- see lib/moves.ts).
-export function MoveCatalog({ gen }: { gen: Generation }) {
+export function MoveCatalog({ game }: { game: Game }) {
   const t = useTranslations();
   const tTypes = useTranslations("types");
-  const moves: GenMove[] = useMemo(() => movesForGen(gen), [gen]);
+  const moves: GenMove[] = useMemo(() => movesForGame(game), [game]);
 
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");

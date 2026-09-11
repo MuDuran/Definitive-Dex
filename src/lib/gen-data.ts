@@ -5,6 +5,7 @@ import gen4 from "@/data/gen/gen4.json";
 import gen5 from "@/data/gen/gen5.json";
 import gen6 from "@/data/gen/gen6.json";
 import gen7 from "@/data/gen/gen7.json";
+import gen8 from "@/data/gen/gen8.json";
 import type { Generation } from "@/lib/games";
 
 // Historical base-stat (and, for gen3, ability) resolution for
@@ -69,6 +70,7 @@ const gen4ById = new Map<number, Gen3Entry>((gen4 as Gen3Entry[]).map((p) => [p.
 const gen5ById = new Map<number, Gen3Entry>((gen5 as Gen3Entry[]).map((p) => [p.id, p]));
 const gen6ById = new Map<number, Gen3Entry>((gen6 as Gen3Entry[]).map((p) => [p.id, p]));
 const gen7ById = new Map<number, Gen3Entry>((gen7 as Gen3Entry[]).map((p) => [p.id, p]));
+const gen8ById = new Map<number, Gen3Entry>((gen8 as Gen3Entry[]).map((p) => [p.id, p]));
 
 // One stats lookup per generation, keyed by the SAME Generation type
 // `GENERATIONS` (src/lib/games.ts) produces. Record<Generation, ...> is
@@ -83,7 +85,8 @@ const STATS_BY_GEN: Record<Generation, (nationalId: number) => Gen1Stats | Moder
   4: (nationalId) => gen4ById.get(nationalId)?.stats ?? null,
   5: (nationalId) => gen5ById.get(nationalId)?.stats ?? null,
   6: (nationalId) => gen6ById.get(nationalId)?.stats ?? null,
-  7: (nationalId) => gen7ById.get(nationalId)?.stats ?? null
+  7: (nationalId) => gen7ById.get(nationalId)?.stats ?? null,
+  8: (nationalId) => gen8ById.get(nationalId)?.stats ?? null
 };
 
 export function statsForGen(nationalId: number, gen: 1): Gen1Stats | null;
@@ -108,7 +111,8 @@ const ABILITIES_BY_GEN: Record<Generation, (nationalId: number) => GenAbility[] 
   4: (nationalId) => gen4ById.get(nationalId)?.abilities ?? null,
   5: (nationalId) => gen5ById.get(nationalId)?.abilities ?? null,
   6: (nationalId) => gen6ById.get(nationalId)?.abilities ?? null,
-  7: (nationalId) => gen7ById.get(nationalId)?.abilities ?? null
+  7: (nationalId) => gen7ById.get(nationalId)?.abilities ?? null,
+  8: (nationalId) => gen8ById.get(nationalId)?.abilities ?? null
 };
 
 export function abilitiesForGen(nationalId: number, gen: Generation): GenAbility[] | null {

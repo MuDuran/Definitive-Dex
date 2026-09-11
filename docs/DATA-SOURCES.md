@@ -556,3 +556,58 @@ needs the same machinery for Legends Arceus.
   Melmetal are Let's Go-exclusive and have no Sun/Moon sprite, so the
   `ultra-sun-ultra-moon` key is `sparse` and those two fall through to
   `default.json`.
+
+## Generation VIII sources and adjudications (M13)
+
+Sword and Shield (including the Isle of Armor and Crown Tundra updates) use
+three independent regional lists from PokeAPI's `galar`, `isle-of-armor`,
+and `crown-tundra` Pokédexes (400 / 211 / 210 entries). `verify-dex.mjs`
+cross-checks each complete name set and boundary entry against the matching
+single-section Pokémon Database pages:
+
+- `pokemondb.net/pokedex/game/sword-shield`
+- `pokemondb.net/pokedex/game/sword-shield/isle-of-armor`
+- `pokemondb.net/pokedex/game/sword-shield/crown-tundra`
+
+The generic `gen8.json` snapshot is seeded from the pinned Pokémon Showdown
+Gen VIII overlay plus PokeAPI's current six-stat/ability shape, through the
+national ceiling #905. The runtime deliberately keeps that national file
+separate from the Sword/Shield roster: `movesForGame` uses the curated
+`src/data/moves/sword-shield-availability.json` set, and `existsInGame` uses
+the corresponding `src/data/species/sword-shield-availability.json` set.
+
+The availability source is Pokémon Database's live
+`/sword-shield/unobtainable` page (241 rows, including the seven
+Legends: Arceus-only species #899–905). The generated post-Crown-Tundra
+roster is the exact complement of that pinned unavailable set across #1–#898:
+**664 legal species**. This includes HOME-transfer species such as Mew (#151)
+and the complete Hoenn starter families (#252–260), while Weedle (#13) and
+the PLA-only #899–905 remain unavailable. The independent
+`scripts/fixtures/sword-shield-unavailable-oracle.json` fixture and
+`verify:availability` compare both directions so the generated set cannot
+silently drift or pass through an ad hoc numeric filter.
+
+Sword/Shield's machine file is sourced from PokeAPI's `sword-shield` version
+group and normalized in game order **TM00–TM99, then TR00–TR99** (no HMs).
+`verify:tms` independently asserts all 200 rows, zero-based labels, and the
+TM/TR boundary; `games.ts` capabilities expose TMs, TRs, held items, and
+abilities while keeping HMs false. The Gen VIII type chart is independently
+seeded and asserted byte-equal to Gen VII (18 types; no new matchup rules).
+
+The generic Gen VIII move snapshot also contains the 24 Legends: Arceus
+records that PokeAPI assigns to the Gen VIII introduction range (#827–850),
+but those records never enter the Sword/Shield catalog. The historical
+Sword/Shield values for Recover, Soft-Boiled, Rest, Milk Drink, Slack Off,
+Roost, Shore Up, Luster Purge, Grassy Glide, Wicked Blow, and Glacial Lance
+are pinned with Bulbapedia-backed Gen VIII overlays in
+`src/data/history/move-overrides.json`; this prevents current Gen IX PP/power
+changes from leaking into the Sword/Shield view. The remaining generic PLA
+status-move representation differences are explicitly listed as scoped
+adjudications in `verify-moves.mjs`.
+
+Evolution details remain species-level until the planned forms milestone.
+The Gen VIII resolver nevertheless models the game-specific mechanics that
+are not represented by a generic level rule: Milcery → Alcremie uses a
+Sweet-held spin, Galarian Farfetch'd → Sirfetch'd requires three critical
+hits, Galarian Yamask → Runerigus requires at least 49 damage in Dusty Bowl,
+and Cosmoem is version-locked to Solgaleo in Sword or Lunala in Shield.

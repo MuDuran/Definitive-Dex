@@ -6,7 +6,7 @@
 // Pokédex #62 in Gold/Silver/Crystal, and #34 in the Gen IV Sinnoh
 // dexes -- both cross-checked below). This gate asserts:
 //
-//   1. Structural correctness of the six seeded files: counts,
+//   1. Structural correctness of the seeded regional files: counts,
 //      contiguous entryNumber, national id range, boundary entries, and
 //      the specific Onix regression this milestone fixes.
 //   2. A second-source cross-check against pokemondb.net's per-game
@@ -88,13 +88,12 @@ const DATA_DIR = join(__dirname, "..", "src", "data", "dex");
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 // Bound for the "every id in range" structural check below. NOT
-// gen-config's NATIONAL_MAX -- that constant is the project's
-// national-id ceiling (721 today, but it changes as generations land --
-// see the comment on that constant in gen-config.mjs and its "staged and
-// unflipped" note), which doesn't necessarily match what THIS dataset
-// covers; the Gen IV/V dexes legitimately include national ids up to
-// each generation's own species cap (Manaphy #490 closes out
-// original-sinnoh, Genesect #649 closes out updated-unova).
+// gen-config's NATIONAL_MAX -- that constant is the project's national-id
+// ceiling and may advance independently of a particular regional dex.
+// Earlier dexes legitimately include national ids only up to each
+// generation's own species cap; this milestone includes the Gen VIII
+// cap (#905) so every seeded regional file is checked against the same
+// complete national fallback.
 const MAX_SEEDED_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 
 function loadDex(file) {
@@ -116,6 +115,9 @@ const updatedHoenn = loadDex("updated-hoenn.json");
 const originalAlola = loadDex("original-alola.json");
 const updatedAlola = loadDex("updated-alola.json");
 const letsgoKanto = loadDex("letsgo-kanto.json");
+const galar = loadDex("galar.json");
+const isleOfArmor = loadDex("isle-of-armor.json");
+const crownTundra = loadDex("crown-tundra.json");
 const national = loadDex("national.json");
 
 let failures = 0;
@@ -148,7 +150,10 @@ const DEXES = [
   { key: "updated-hoenn", data: updatedHoenn, expectedCount: 211 },
   { key: "original-alola", data: originalAlola, expectedCount: 302 },
   { key: "updated-alola", data: updatedAlola, expectedCount: 403 },
-  { key: "letsgo-kanto", data: letsgoKanto, expectedCount: 153 }
+  { key: "letsgo-kanto", data: letsgoKanto, expectedCount: 153 },
+  { key: "galar", data: galar, expectedCount: 400 },
+  { key: "isle-of-armor", data: isleOfArmor, expectedCount: 211 },
+  { key: "crown-tundra", data: crownTundra, expectedCount: 210 }
 ];
 
 for (const { key, data, expectedCount, entriesStartAtZero } of DEXES) {
@@ -377,6 +382,19 @@ check(
   letsgoKanto.find((e) => e.entryNumber === 153)?.name === "melmetal"
 );
 
+// Gen VIII regional dex boundary entries (Sword/Shield base game plus
+// both DLC expansions). These are the three separate lists used by the
+// runtime registry, not a species-of-origin approximation: Galar starts
+// with the Gen VIII starters and closes with Eternatus, Isle of Armor
+// starts with the returning Kanto starter Squirtle's counterpart Slowpoke,
+// and Crown Tundra starts with Snom and closes with Calyrex.
+check("galar #1 == grookey", galar.find((e) => e.entryNumber === 1)?.name === "grookey");
+check("galar #400 == eternatus", galar.find((e) => e.entryNumber === 400)?.name === "eternatus");
+check("isle-of-armor #1 == slowpoke", isleOfArmor.find((e) => e.entryNumber === 1)?.name === "slowpoke");
+check("isle-of-armor #211 == zarude", isleOfArmor.find((e) => e.entryNumber === 211)?.name === "zarude");
+check("crown-tundra #1 == snom", crownTundra.find((e) => e.entryNumber === 1)?.name === "snom");
+check("crown-tundra #210 == calyrex", crownTundra.find((e) => e.entryNumber === 210)?.name === "calyrex");
+
 // Cross-dex containment facts (Gen VII), confirmed empirically rather
 // than assumed: original-alola's 302 species are a strict SUBSET of
 // updated-alola's 403 (the Ultra Sun/Ultra Moon dex is a superset that
@@ -509,6 +527,8 @@ check("national #493 == arceus", national.find((e) => e.id === 493)?.name === "a
 check("national #649 == genesect", national.find((e) => e.id === 649)?.name === "genesect");
 check("national #721 == volcanion", national.find((e) => e.id === 721)?.name === "volcanion");
 check("national #809 == melmetal", national.find((e) => e.id === 809)?.name === "melmetal");
+check("national #898 == calyrex", national.find((e) => e.id === 898)?.name === "calyrex");
+check("national #905 == enamorus", national.find((e) => e.id === 905)?.name === "enamorus");
 
 // Cross-file consistency: every entry in every regional dex must agree
 // with national's row for that same national id on id/name/types.
@@ -593,7 +613,14 @@ const PDB_PAGES = {
   // Let's Go's pokemondb slug is "lets-go-pikachu-eevee", NOT
   // "lets-go-pikachu-lets-go-eevee" (that 404s) -- confirmed live before
   // writing this. Single-section page like every pre-Gen-VI game.
-  "letsgo-kanto": { url: "https://pokemondb.net/pokedex/game/lets-go-pikachu-eevee" }
+  "letsgo-kanto": { url: "https://pokemondb.net/pokedex/game/lets-go-pikachu-eevee" },
+  // Sword/Shield publishes the base Galar dex and each DLC dex as its own
+  // single-section page. The nested slugs are live Pokémon Database pages
+  // (400 / 211 / 210 entries respectively) and keep the cross-check
+  // independent of our PokeAPI seeder.
+  galar: { url: "https://pokemondb.net/pokedex/game/sword-shield" },
+  "isle-of-armor": { url: "https://pokemondb.net/pokedex/game/sword-shield/isle-of-armor" },
+  "crown-tundra": { url: "https://pokemondb.net/pokedex/game/sword-shield/crown-tundra" }
 };
 
 const ENTRY_PATTERN =

@@ -94,6 +94,8 @@ export interface EvolutionDetail {
   trade_species: { name: string } | null;
   turn_upside_down: boolean | null;
   near_special_rock: boolean | null;
+  min_damage_taken: number | null;
+  base_form: { name: string; url: string } | null;
 }
 
 export interface ChainLink {

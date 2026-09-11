@@ -1,0 +1,17 @@
+{
+  "source": "https://pokemondb.net/move",
+  "usableMoveNames": [
+    "tackle",
+    "double-iron-bash",
+    "max-guard"
+  ],
+  "removedMoveNames": [
+    "return",
+    "pursuit",
+    "hidden-power"
+  ],
+  "plaOnlyMoveNames": [
+    "power-shift",
+    "take-heart"
+  ]
+}

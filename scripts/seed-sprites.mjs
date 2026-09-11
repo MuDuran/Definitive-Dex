@@ -37,7 +37,7 @@ const BASE = "https://pokeapi.co/api/v2";
 // the staged default coverage to Gen VII's 809 species and adds the
 // generation-vii/ultra-sun-ultra-moon key; runtime sprite mappings remain
 // unchanged until activation.
-const TOTAL = GEN_MAX_SPECIES[7];
+const TOTAL = GEN_MAX_SPECIES[8];
 const POOL_SIZE = 8;
 
 // Sprite key -> [generation bucket, expected id coverage].

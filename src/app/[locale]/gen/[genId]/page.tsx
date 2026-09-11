@@ -4,7 +4,7 @@ import { Link } from "@/i18n/routing";
 import { DexGrid } from "@/components/DexGrid";
 import { DexTabs } from "@/components/DexTabs";
 import { TmList } from "@/components/gen/TmList";
-import { movesForGen } from "@/lib/moves";
+import { movesForGame } from "@/lib/moves";
 import { typesForGen } from "@/lib/type-chart";
 import { GENERATIONS, resolveGame, gameQuery, type Generation } from "@/lib/games";
 import { POKEDEX_REGION_KEY, resolveDex } from "@/lib/dex";
@@ -28,7 +28,7 @@ export default async function GenPage(
 
   const t = await getTranslations();
 
-  const moveCount = movesForGen(gen).length;
+  const moveCount = movesForGame(activeGame).length;
   const typeCount = typesForGen(gen).length;
 
   const sections = [

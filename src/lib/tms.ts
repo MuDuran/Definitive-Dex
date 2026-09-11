@@ -15,6 +15,7 @@ import omegaRubyAlphaSapphire from "@/data/tms/omega-ruby-alpha-sapphire.json";
 import sunMoon from "@/data/tms/sun-moon.json";
 import ultraSunUltraMoon from "@/data/tms/ultra-sun-ultra-moon.json";
 import letsGoPikachuLetsGoEevee from "@/data/tms/lets-go-pikachu-lets-go-eevee.json";
+import swordShield from "@/data/tms/sword-shield.json";
 import { GAMES } from "@/lib/games";
 import type { GameId, VersionGroupName } from "@/lib/games";
 
@@ -59,7 +60,8 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   "omega-ruby-alpha-sapphire": omegaRubyAlphaSapphire as TmEntry[],
   "sun-moon": sunMoon as TmEntry[],
   "ultra-sun-ultra-moon": ultraSunUltraMoon as TmEntry[],
-  "lets-go-pikachu-lets-go-eevee": letsGoPikachuLetsGoEevee as TmEntry[]
+  "lets-go-pikachu-lets-go-eevee": letsGoPikachuLetsGoEevee as TmEntry[],
+  "sword-shield": swordShield as TmEntry[]
 };
 
 // This Record<GameId, true> literal is checked for totality by the
@@ -95,7 +97,9 @@ const ALL_GAME_IDS_TOTALITY_CHECK: Record<GameId, true> = {
   "ultra-sun": true,
   "ultra-moon": true,
   "lets-go-pikachu": true,
-  "lets-go-eevee": true
+  "lets-go-eevee": true,
+  sword: true,
+  shield: true
 };
 const ALL_GAME_IDS = Object.keys(ALL_GAME_IDS_TOTALITY_CHECK) as GameId[];
 

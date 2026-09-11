@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { MoveCatalog } from "@/components/gen/MoveCatalog";
-import { movesForGen } from "@/lib/moves";
+import { movesForGame } from "@/lib/moves";
 import { GENERATIONS, resolveGame, gameQuery, type Generation } from "@/lib/games";
 
 // Move catalog subpage: the full generation-accurate move list (search,
@@ -24,7 +24,7 @@ export default async function MovesPage(
   const activeGame = resolveGame(gen, search.game);
 
   const t = await getTranslations();
-  const moveCount = movesForGen(gen).length;
+  const moveCount = movesForGame(activeGame).length;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-14">
@@ -56,7 +56,7 @@ export default async function MovesPage(
         )}
       </div>
 
-      <MoveCatalog gen={gen} />
+      <MoveCatalog game={activeGame} />
     </div>
   );
 }

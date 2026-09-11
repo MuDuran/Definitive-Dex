@@ -71,7 +71,7 @@ const GENERATION_NUMBER = {
 // The charts[4]!==charts[5] deep-equal throw below is deliberately NOT
 // extended to gen 6 (gen 6's chart genuinely differs from gen 5's: Fairy
 // plus the Steel resist changes).
-const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17, 6: 18, 7: 18 };
+const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17, 6: 18, 7: 18, 8: 18 };
 
 // Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this
 // only if PokeAPI's past_damage_relations reconstruction is ever found to

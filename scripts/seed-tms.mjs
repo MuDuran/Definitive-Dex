@@ -141,7 +141,8 @@ const TARGET_GROUPS = {
   "omega-ruby-alpha-sapphire": { tm: 100, hm: 7, tr: 0 },
   "sun-moon": { tm: 100, hm: 0, tr: 0 },
   "ultra-sun-ultra-moon": { tm: 100, hm: 0, tr: 0 },
-  "lets-go-pikachu-lets-go-eevee": { tm: 60, hm: 0, tr: 0 }
+  "lets-go-pikachu-lets-go-eevee": { tm: 60, hm: 0, tr: 0 },
+  "sword-shield": { tm: 100, hm: 0, tr: 100 }
 };
 
 // Curated exclusions: machines PokeAPI reports for a version group that
@@ -234,7 +235,7 @@ async function main() {
 
   mkdirSync(OUT_DIR, { recursive: true });
 
-  const KIND_ORDER = { tm: 0, hm: 1, tr: 2 };
+  const KIND_ORDER = { tm: 0, tr: 1, hm: 2 };
 
   for (const [group, expectedCounts] of Object.entries(TARGET_GROUPS)) {
     const rawEntries = byGroup.get(group);

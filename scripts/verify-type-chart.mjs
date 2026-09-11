@@ -36,11 +36,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { TARGET_GENS } from "./lib/gen-config.mjs";
 
-// TARGET_GENS now includes gen 6 (M11 flip). TARGET_GENS additionally
-// includes gen 7 (M12 Stage, staged ahead of the runtime flip -- see
-// gen-config.mjs) -- structural/invariant loops below iterate
-// TARGET_GENS so gen7.json gets covered as soon as it's seeded, without
-// widening TARGET_GENS itself (the activation switch, untouched here).
+// TARGET_GENS drives every structural/invariant loop below, including the
+// Gen VIII Sword/Shield chart (which intentionally matches Gen VII).
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -97,6 +94,8 @@ const EXPECTED_ROSTER = {
 // 18x18 table from Generation VI onward -- no new type or roster change
 // at Gen VII).
 EXPECTED_ROSTER[7] = EXPECTED_ROSTER[6];
+// Gen VIII keeps the same 18-type effectiveness chart as Gen VI/VII.
+EXPECTED_ROSTER[8] = EXPECTED_ROSTER[7];
 
 // Known Bulbapedia-cited (gen, attacker, defender) cells where gen N's
 // chart differs from gen N-1's, used by the generic "differs exactly on

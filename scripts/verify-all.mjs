@@ -29,6 +29,7 @@ const GATES = [
   "type-chart",
   "capabilities",
   "dex-routing",
+  "availability",
   "seeders"
 ];
 
@@ -38,6 +39,11 @@ const GATES = [
 // leading args here; they're inserted before the script path.
 const GATE_NODE_ARGS = {
   "dex-routing": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  "availability": [
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href

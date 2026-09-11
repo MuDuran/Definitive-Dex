@@ -7,9 +7,10 @@ import { StatBlock } from "@/components/detail/StatBlock";
 import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
-import { nationalEntry, dexNumberForGame, resolveDex } from "@/lib/dex";
+import { nationalEntry, dexMembershipsForGame, dexNumberForGame, highlightedDexMembershipsForGame, resolveDex } from "@/lib/dex";
 import { getGame, getDefaultGame, gameHasAbilities, gameQuery } from "@/lib/games";
-import { existsInGen, GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
+import { GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
+import { existsInGame } from "@/lib/availability";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
@@ -55,7 +56,7 @@ async function loadPageData(props: PageProps<"/[locale]/pokemon/[id]">) {
   const game = resolveGame(search);
   const dex = resolveDex(game, search.dex);
 
-  return { nationalId: parsedId, entry, game, dex };
+  return { nationalId: parsedId, entry, game, dex, rawDex: search.dex };
 }
 
 export async function generateMetadata(props: PageProps<"/[locale]/pokemon/[id]">) {
@@ -67,7 +68,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const { nationalId, entry, game, dex } = await loadPageData(props);
+  const { nationalId, entry, game, dex, rawDex } = await loadPageData(props);
   const t = await getTranslations("detail");
   const tGames = await getTranslations("games");
   const tDex = await getTranslations("dex");
@@ -77,7 +78,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   // than resetting to the game's default dex.
   const backHref = `/gen/${game.gen}${gameQuery(game, dex)}#dex`;
 
-  if (!existsInGen(nationalId, game.gen)) {
+  if (!existsInGame(nationalId, game)) {
     return (
       <div className="mx-auto w-full max-w-2xl px-4 py-14 text-center">
         <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
@@ -100,10 +101,10 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
 
   // Only set when the species is actually part of one of the active
   // game's own pokédexes (a returning species like Onix is missing from
-  // Hoenn's, even though it exists in Gen 3 -- existsInGen above already
+  // Hoenn's, even though it exists in Gen 3 -- existsInGame above already
   // confirmed that). Undefined here means the species exists in this
-  // generation but isn't part of any of this game's regional dexes (the
-  // seven Sinnoh-excluded species, e.g. Arceus in Platinum) -- rendered
+  // game but isn't part of any of this game's regional dexes (the
+  // Sinnoh-excluded species, e.g. Arceus in Platinum) -- rendered
   // with the National number and a banner below instead of a game number.
   //
   // NOTE: dexNumberForGame always picks the FIRST pokedex (in
@@ -115,6 +116,9 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   // "#NNN" number stable regardless of which dex tab the user arrived
   // from.
   const gameDex = dexNumberForGame(game, nationalId);
+  const memberships = dexMembershipsForGame(game, nationalId);
+  const highlightedMemberships = highlightedDexMembershipsForGame(game, nationalId, rawDex);
+  const highlightedPokedexes = new Set(highlightedMemberships.map((membership) => membership.pokedex));
   const gameDexNumber = gameDex?.entryNumber;
   const types = pokemonTypesForGen(nationalId, game.gen, entry.types);
   const sprite = spriteForGame(nationalId, game);
@@ -164,6 +168,29 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
 
         <HeaderDetails nationalId={nationalId} />
       </div>
+
+      {memberships.length > 0 && (
+        <div className="mt-4 rounded-xl border border-line bg-surface p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{t("dexMemberships")}</p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {memberships.map((membership) => {
+              const active = highlightedPokedexes.has(membership.pokedex);
+              return (
+                <Link
+                  key={membership.pokedex}
+                  href={`/gen/${game.gen}${gameQuery(game, membership.pokedex)}#dex`}
+                  aria-current={active ? "page" : undefined}
+                  className={active
+                    ? "rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white"
+                    : "rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-muted hover:border-line-strong"}
+                >
+                  {tDex(`names.${membership.pokedex}`)} #{String(membership.entryNumber).padStart(3, "0")}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {gameDexNumber === undefined && (
         <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">

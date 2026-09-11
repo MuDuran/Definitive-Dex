@@ -7,7 +7,7 @@
 //      10 version-group files): exactly 50 (Gen I-III) or 92 (Gen IV)
 //      TMs numbered 1-N unique/contiguous, correct HM count per game
 //      numbered contiguously from 1, `machine` label matches
-//      kind+number, files sorted TMs-then-HMs ascending, no duplicate
+//      kind+number, files sorted TMs-then-TRs-then-HMs ascending, no duplicate
 //      machine labels, and every move name resolves against the
 //      matching src/data/moves/gen{N}.json. A missing data file fails
 //      that file's checks cleanly instead of throwing.
@@ -124,7 +124,8 @@ const FILES = [
   // confirmed by reading the loop rather than assuming.
   { key: "sun-moon", gen: 7, counts: { tm: 100, hm: 0, tr: 0 } },
   { key: "ultra-sun-ultra-moon", gen: 7, counts: { tm: 100, hm: 0, tr: 0 } },
-  { key: "lets-go-pikachu-lets-go-eevee", gen: 7, counts: { tm: 60, hm: 0, tr: 0 } }
+  { key: "lets-go-pikachu-lets-go-eevee", gen: 7, counts: { tm: 60, hm: 0, tr: 0 } },
+  { key: "sword-shield", gen: 8, counts: { tm: 100, hm: 0, tr: 100 }, numberStart: 0 }
 ];
 
 let failures = 0;
@@ -143,7 +144,7 @@ function check(label, ok, detail = "") {
 const dataByKey = new Map();
 const movesByGen = new Map();
 
-for (const { key, gen, counts } of FILES) {
+for (const { key, gen, counts, numberStart = 1 } of FILES) {
   const loaded = tryLoadTms(key);
   if (loaded && loaded.__error) {
     check(`${key} loads as valid JSON`, false, loaded.__error);
@@ -171,21 +172,21 @@ for (const { key, gen, counts } of FILES) {
   // TM numbers 1..tmCount unique/contiguous.
   const tmNumbers = new Set(tms.map((e) => e.number));
   let tmContiguous = tmNumbers.size === tms.length;
-  for (let n = 1; n <= tmCount; n++) if (!tmNumbers.has(n)) tmContiguous = false;
-  check(`${key} TM numbers 1..${tmCount} unique/contiguous`, tmContiguous);
+  for (let n = numberStart; n < numberStart + tmCount; n++) if (!tmNumbers.has(n)) tmContiguous = false;
+  check(`${key} TM numbers ${numberStart}..${numberStart + tmCount - 1} unique/contiguous`, tmContiguous);
 
   // HM numbers 1..hmCount unique/contiguous.
   const hmNumbers = new Set(hms.map((e) => e.number));
   let hmContiguous = hmNumbers.size === hms.length;
-  for (let n = 1; n <= hmCount; n++) if (!hmNumbers.has(n)) hmContiguous = false;
-  check(`${key} HM numbers 1..${hmCount} unique/contiguous`, hmContiguous);
+  for (let n = numberStart; n < numberStart + hmCount; n++) if (!hmNumbers.has(n)) hmContiguous = false;
+  check(`${key} HM numbers ${numberStart}..${numberStart + hmCount - 1} unique/contiguous`, hmContiguous);
 
-  // TR numbers 1..trCount unique/contiguous (dormant: trCount is 0 for
-  // every currently-seeded version group, so this trivially passes).
+  // TR numbers use the same zero-based convention as Sword/Shield's
+  // in-game TR00-TR99 labels; earlier version groups have trCount=0.
   const trNumbers = new Set(trs.map((e) => e.number));
   let trContiguous = trNumbers.size === trs.length;
-  for (let n = 1; n <= trCount; n++) if (!trNumbers.has(n)) trContiguous = false;
-  check(`${key} TR numbers 1..${trCount} unique/contiguous`, trContiguous);
+  for (let n = numberStart; n < numberStart + trCount; n++) if (!trNumbers.has(n)) trContiguous = false;
+  check(`${key} TR numbers ${numberStart}..${numberStart + trCount - 1} unique/contiguous`, trContiguous);
 
   // machine label == kind + zero-padded number.
   let labelsOk = true;
@@ -199,17 +200,18 @@ for (const { key, gen, counts } of FILES) {
   }
   check(`${key} machine label == kind + zero-padded number`, labelsOk, badLabels.join(", "));
 
-  // Sorted TMs-then-HMs ascending.
+  // Sorted TMs-then-TRs-then-HMs ascending.
   let sortedOk = true;
+  const kindOrder = { tm: 0, tr: 1, hm: 2 };
   for (let i = 1; i < data.length; i++) {
     const prev = data[i - 1];
     const cur = data[i];
-    const prevKey = prev.kind === "tm" ? 0 : 1;
-    const curKey = cur.kind === "tm" ? 0 : 1;
+    const prevKey = kindOrder[prev.kind] ?? 99;
+    const curKey = kindOrder[cur.kind] ?? 99;
     if (curKey < prevKey) sortedOk = false;
     if (curKey === prevKey && cur.number < prev.number) sortedOk = false;
   }
-  check(`${key} sorted TMs-then-HMs ascending`, sortedOk);
+  check(`${key} sorted TMs-then-TRs-then-HMs ascending`, sortedOk);
 
   // No duplicate machine labels.
   const machineLabels = new Set(data.map((e) => e.machine));
@@ -639,7 +641,17 @@ const HARD = [
   { file: "lets-go-pikachu-lets-go-eevee", machine: "tm10", move: "dig" },
   { file: "lets-go-pikachu-lets-go-eevee", machine: "tm41", move: "earthquake" },
   { file: "lets-go-pikachu-lets-go-eevee", machine: "tm47", move: "surf" },
-  { file: "lets-go-pikachu-lets-go-eevee", machine: "tm60", move: "megahorn" }
+  { file: "lets-go-pikachu-lets-go-eevee", machine: "tm60", move: "megahorn" },
+
+  // Generation VIII (Sword/Shield base game plus DLC): the in-game
+  // machines are numbered TM00-TM99 and TR00-TR99, with no HMs. The
+  // first/last slots below catch accidental one-based renumbering or an
+  // incorrect TM/TR concatenation while the structural table checks all
+  // 200 entries.
+  { file: "sword-shield", machine: "tm00", move: "mega-punch" },
+  { file: "sword-shield", machine: "tm99", move: "breaking-swipe" },
+  { file: "sword-shield", machine: "tr00", move: "swords-dance" },
+  { file: "sword-shield", machine: "tr99", move: "body-press" }
 ];
 
 console.log("Hard assertions:");

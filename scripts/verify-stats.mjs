@@ -32,6 +32,7 @@ const gen4 = JSON.parse(readFileSync(join(dataDir, "gen4.json"), "utf8"));
 const gen5 = JSON.parse(readFileSync(join(dataDir, "gen5.json"), "utf8"));
 const gen6 = JSON.parse(readFileSync(join(dataDir, "gen6.json"), "utf8"));
 const gen7 = JSON.parse(readFileSync(join(dataDir, "gen7.json"), "utf8"));
+const gen8 = JSON.parse(readFileSync(join(dataDir, "gen8.json"), "utf8"));
 
 ensureCacheDir(CACHE_DIR);
 
@@ -437,6 +438,7 @@ if (OFFLINE) {
   report.push("SKIPPED (offline): Gen VI (650-721) pokemondb.net 3rd-source cross-check (stats)");
   report.push("SKIPPED (offline): Gen VII (722-809) PokeAPI cross-check (stats agreement, hardcoded expectations)");
   report.push("SKIPPED (offline): Gen VII (722-809) pokemondb.net 3rd-source cross-check (stats)");
+  report.push("SKIPPED (offline): Gen VIII (810-905) PokeAPI cross-check (stats agreement)");
   report.push("SKIPPED (offline): pokemondb.net 3rd-source cross-check (stats and types)");
   report.push("SKIPPED (offline): Gen IV (387-493) PokeAPI cross-check (stats agreement, hardcoded expectations)");
   report.push("SKIPPED (offline): Gen IV (387-493) pokemondb.net 3rd-source cross-check (stats)");
@@ -481,6 +483,12 @@ if (OFFLINE) {
   // GEN_MAX_SPECIES[6], "everything NOT already covered by gen3-gen6".
   const gen7ExtraIds = gen7.filter((p) => p.id > GEN_MAX_SPECIES[6]).map((p) => p.id);
   await pool(gen7ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
+  });
+
+  // Gen VIII range (810-905), same reasoning as the earlier extensions.
+  const gen8ExtraIds = gen8.filter((p) => p.id > GEN_MAX_SPECIES[7]).map((p) => p.id);
+  await pool(gen8ExtraIds, 8, async (id) => {
     apiById.set(id, await fetchPokemon(id));
   });
 
@@ -1224,8 +1232,8 @@ if (gen4ShapeFailures === 0) pass(`gen4-shape: all ${gen4.length} entries have e
 // Was two hand-written gen4-count/gen5-count blocks; generalized to a
 // loop over TARGET_GENS so a future gen (6+) gets this check for free
 // instead of needing a new hand-written block.
-const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6, 7: gen7 };
-// TARGET_GENS (gen-config.mjs) drives this loop directly -- it's [1..7]
+const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6, 7: gen7, 8: gen8 };
+// TARGET_GENS (gen-config.mjs) drives this loop directly.
 // as of the M12 flip, so this widens automatically the next time a
 // generation is added there, with no new hand-written block needed here.
 for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
@@ -1328,6 +1336,18 @@ for (const p of gen7) {
   }
 }
 if (gen7ShapeFailures === 0) pass(`gen7-shape: all ${gen7.length} entries have exactly {hp,atk,def,spa,spd,spe}`);
+
+// -- Check 3h2: gen8 shape check + exact species count -------------------
+let gen8ShapeFailures = 0;
+for (const p of gen8) {
+  const keys = Object.keys(p.stats).sort();
+  const expectedKeys = [...GEN4_KEYS].sort();
+  if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) {
+    fail(`gen8-shape #${String(p.id).padStart(3, "0")} ${p.name} has stat keys [${keys.join(",") }], expected [${expectedKeys.join(",")}]`);
+    gen8ShapeFailures++;
+  }
+}
+if (gen8ShapeFailures === 0) pass(`gen8-shape: all ${gen8.length} entries have exactly {hp,atk,def,spa,spd,spe}`);
 
 // -- Check 3i: gen6 == gen7 stats for ids 1-721, EXCEPT the 25-species
 // Gen VII stat-increase wave (EXPECTED_GEN6_GEN7_STAT_DIFFS above) -------

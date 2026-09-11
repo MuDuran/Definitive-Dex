@@ -21,7 +21,8 @@
       "4": "4ª Geração",
       "5": "5ª Geração",
       "6": "6ª Geração",
-      "7": "7ª Geração"
+      "7": "7ª Geração",
+      "8": "8ª Geração"
     },
     "region": {
       "kanto": "Kanto",
@@ -30,7 +31,8 @@
       "sinnoh": "Sinnoh",
       "unova": "Unova",
       "kalos": "Kalos",
-      "alola": "Alola"
+      "alola": "Alola",
+      "galar": "Galar"
     },
     "desc": {
       "1": "Red, Blue e Yellow — a jornada começa em Kanto.",
@@ -39,7 +41,8 @@
       "4": "Diamond, Pearl e Platinum em Sinnoh, além de HeartGold e SoulSilver.",
       "5": "Black, White, Black 2 e White 2 — aventure-se em Unova.",
       "6": "X e Y, Omega Ruby e Alpha Sapphire — explore Kalos.",
-      "7": "Sun, Moon, Ultra Sun e Ultra Moon em Alola, além de Let's Go Pikachu e Let's Go Eevee em Kanto."
+      "7": "Sun, Moon, Ultra Sun e Ultra Moon em Alola, além de Let's Go Pikachu e Let's Go Eevee em Kanto.",
+      "8": "Sword e Shield em Galar, incluindo a Ilha da Armadura e a Tundra da Coroa."
     },
     "explore": "Explorar"
   },
@@ -72,13 +75,16 @@
     "ultra-sun": "Pokémon Ultra Sun",
     "ultra-moon": "Pokémon Ultra Moon",
     "lets-go-pikachu": "Pokémon: Let's Go, Pikachu!",
-    "lets-go-eevee": "Pokémon: Let's Go, Eevee!"
+    "lets-go-eevee": "Pokémon: Let's Go, Eevee!",
+    "sword": "Pokémon Sword",
+    "shield": "Pokémon Shield"
   },
   "nav": {
     "label": "Seções",
     "dex": "Pokédex",
     "tms": "TM e HM",
     "tmsOnly": "TM",
+    "tmsTrs": "TM e TR",
     "moves": "Golpes",
     "typeChart": "Tabela de Tipos"
   },
@@ -111,7 +117,10 @@
       "updated-hoenn": "Hoenn (ORAS)",
       "original-alola": "Alola",
       "updated-alola": "Alola (USUM)",
-      "letsgo-kanto": "Kanto (Let's Go)"
+      "letsgo-kanto": "Kanto (Let's Go)",
+      "galar": "Galar",
+      "isle-of-armor": "Ilha da Armadura",
+      "crown-tundra": "Tundra da Coroa"
     }
   },
   "types": {
@@ -166,13 +175,16 @@
     "type": "Tipo",
     "move": "Movimento",
     "level": "Nível",
-    "dexNumberIn": "{number} · Pokédex de {dex}"
+    "dexNumberIn": "{number} · Pokédex de {dex}",
+    "dexMemberships": "Participação nas Pokédex regionais"
   },
   "tms": {
     "title": "TM e HM",
     "titleTmsOnly": "TM",
+    "titleTmsTrs": "TM e TR",
     "note": "Lista de TM/HM de {game}",
     "noteTmsOnly": "Lista de TM de {game}",
+    "noteTmsTrs": "Lista de TM/TR de {game}",
     "columns": {
       "machine": "Máquina",
       "move": "Golpe",
@@ -187,6 +199,7 @@
     "level-up": "Por nível",
     "machine": "Por TM/HM",
     "machineTmsOnly": "Por TM",
+    "machineTmsTrs": "Por TM/TR",
     "tutor": "Tutor de movimentos",
     "egg": "Movimentos de ovo",
     "atLevel": "Nv. {level}"
@@ -225,6 +238,9 @@
     "upsideDown": "Nível {level} com o dispositivo de cabeça para baixo",
     "rain": "Nível {level} durante a chuva",
     "partyType": "Nível {level} com um Pokémon do tipo {type} na equipe",
+    "spin": "Girar segurando {item}",
+    "criticalHits": "Acertar {hits} golpes críticos",
+    "damageTaken": "Sofrer pelo menos {damage} de dano e visitar {location}",
     "unknown": "Condição especial"
   },
   "gender": {
@@ -307,7 +323,10 @@
     "blush-mountain": "Monte Rubor",
     "lush-jungle": "Selva Luxuriante",
     "mount-lanakila": "Monte Lanakila",
-    "vast-poni-canyon": "Grande Canyon Poni"
+    "vast-poni-canyon": "Grande Canyon Poni",
+    "dusty-bowl": "Bacia Empoeirada",
+    "tower-of-darkness": "Torre da Escuridão",
+    "tower-of-waters": "Torre das Águas"
   },
   "caveats": {
     "lgpeMoves": "Alguns valores de golpes exibidos aqui são os números principais de Sun/Moon/Ultra Sun/Ultra Moon. Let's Go Pikachu/Let's Go Eevee ajusta o poder, a precisão ou o PP de vários golpes — esses valores podem não corresponder a este jogo."

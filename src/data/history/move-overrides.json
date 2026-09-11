@@ -1,10 +1,10 @@
 {
-  "comment": "Curated historical move-data corrections for Generations I-IV, applied as the final pass in scripts/seed-moves.mjs after past_values resolution + type-changes.json. Every entry adjudicates a genuine disagreement between PokeAPI (seed source) and Pokemon Showdown gen mods (cross-check source, see scripts/verify-moves.mjs) using Bulbapedia as the documented tiebreaker (see docs/DATA-SOURCES.md, 'Adjudication rule'). Each entry cites the exact Bulbapedia page and the mechanism (basepp/accuracy tooltip, or 'Changes' section) that settled it. Resolver rule: for generation g, if g is in `gens`, the field is forced to `value`, overriding whatever past_values resolution produced.",
+  "comment": "Curated historical move-data corrections for Generations I-VIII, applied as the final pass in scripts/seed-moves.mjs after past_values resolution + type-changes.json. Every entry adjudicates a genuine disagreement between PokeAPI (seed source) and Pokemon Showdown gen mods (cross-check source, see scripts/verify-moves.mjs) using Bulbapedia as the documented tiebreaker (see docs/DATA-SOURCES.md, 'Adjudication rule'). Each entry cites the exact Bulbapedia page and the mechanism (basepp/accuracy tooltip, or 'Changes' section) that settled it. Resolver rule: for generation g, if g is in `gens`, the field is forced to `value`, overriding whatever past_values resolution produced.",
   "overrides": [
     {
       "name": "rest",
       "field": "pp",
-      "gens": [1, 2, 3, 4, 5, 6, 7],
+      "gens": [1, 2, 3, 4, 5, 6, 7, 8],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Rest_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- PP was 10 in every generation before IX. PokeAPI has no past_values entry for this move (the Gen 9 nerf to 5 isn't recorded), so its current value of 5 was leaking backward into Gens I-IV. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage (same 'prior to Generation IX' fact, one gen further each time)."
@@ -12,7 +12,7 @@
     {
       "name": "soft-boiled",
       "field": "pp",
-      "gens": [1, 2, 3, 4, 5, 6, 7],
+      "gens": [1, 2, 3, 4, 5, 6, 7, 8],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Soft-Boiled_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- same Gen 9 PP nerf pattern as Rest; PokeAPI's past_values omits it and backfills 5 across all generations. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -20,7 +20,7 @@
     {
       "name": "milk-drink",
       "field": "pp",
-      "gens": [2, 3, 4, 5, 6, 7],
+      "gens": [2, 3, 4, 5, 6, 7, 8],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Milk_Drink_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}}. Milk Drink debuts in Generation II, so gens 2-4 apply. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -28,7 +28,7 @@
     {
       "name": "slack-off",
       "field": "pp",
-      "gens": [3, 4, 5, 6, 7],
+      "gens": [3, 4, 5, 6, 7, 8],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Slack_Off_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}}. Slack Off debuts in Generation III, so gens 3-4 apply. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -132,7 +132,7 @@
     {
       "name": "luster-purge",
       "field": "power",
-      "gens": [3, 4, 5, 6, 7],
+      "gens": [3, 4, 5, 6, 7, 8],
       "value": 70,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Luster_Purge_(move)",
       "reason": "Infobox: power={{tt|95|70 prior to Generation IX}} -- Luster Purge (debuts Gen III) had base power 70 until the Gen IX buff to 95. PokeAPI has no past_values entry for this move, so the current (post-buff) value of 95 was leaking backward. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage (same fact, one gen further each time). (Sibling move Mist Ball carries the identical tooltip and was already seeded correctly at 70 via its own past_values entry -- no override needed there.)"
@@ -148,7 +148,7 @@
     {
       "name": "recover",
       "field": "pp",
-      "gens": [4, 5, 6, 7],
+      "gens": [4, 5, 6, 7, 8],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Recover_(move)",
       "reason": "Infobox: basepp={{tt|5|20 in Generations I-III; 10 in Generations IV-VIII}} -- PP was 20 in Gens I-III, 10 in Gens IV-VIII, and only nerfed to 5 in Generation IX. PokeAPI's past_values only records the Gen III-to-IV boundary (old value 20, at the diamond-pearl version group); it has no entry for the later Gen VIII-to-IX nerf, so the current (post-Gen-IX) value of 5 was leaking backward into Gen IV, the same 'PokeAPI backfills recent nerfs' pattern as Rest/Soft-Boiled/Milk Drink/Slack Off (see docs/DATA-SOURCES.md). Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -156,7 +156,7 @@
     {
       "name": "roost",
       "field": "pp",
-      "gens": [4, 5, 6, 7],
+      "gens": [4, 5, 6, 7, 8],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Roost_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- Roost (debuts Gen IV) had 10 PP until the Gen IX nerf to 5. PokeAPI has no past_values entry at all for this move, so the current (post-nerf) value of 5 was leaking backward across its entire history -- same pattern as Rest/Soft-Boiled/Milk Drink/Slack Off/Recover. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -164,7 +164,7 @@
     {
       "name": "shore-up",
       "field": "pp",
-      "gens": [7],
+      "gens": [7, 8],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Shore_Up_(move)",
       "reason": "Shore Up debuts in Generation VII with 10 PP ('Generation VII: Shore Up has 10 PP'), only nerfed to 5 PP in Generation IX -- same 'PokeAPI backfills the Gen IX nerf, no past_values entry recorded' pattern as Rest/Recover/Roost/Soft-Boiled/Milk Drink/Slack Off above. Found live while implementing M12 Stage's Gen VII moves cross-check (2026-09-08)."
@@ -240,6 +240,30 @@
       "value": 140,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Sky_Attack_(move)",
       "reason": "M12 Stage 2: Bulbapedia, checked live 2026-09-08: Sky Attack is power 140 (accuracy 90, PP 5 -- both unaffected) in Sun/Moon and Ultra Sun/Ultra Moon; 'In Pokemon: Let's Go, Pikachu! and Let's Go, Eevee! only, Sky Attack's base power was increased to 200' (Sword/Shield onward reverts to 140, matching PokeAPI's current value) -- same VG_GEN-collapses-LGPE-into-gen7 root cause as Absorb above; only the power field is affected for this move."
+    },
+    {
+      "name": "grassy-glide",
+      "field": "power",
+      "gens": [8],
+      "value": 70,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Grassy_Glide_(move)",
+      "reason": "Sword/Shield introduced Grassy Glide at 70 base power. PokeAPI's current value of 55 reflects the Generation IX nerf, while the pinned Showdown gen8 snapshot confirms 70 for the Sword/Shield era."
+    },
+    {
+      "name": "wicked-blow",
+      "field": "power",
+      "gens": [8],
+      "value": 80,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Wicked_Blow_(move)",
+      "reason": "Wicked Blow was 80 base power in Sword/Shield. PokeAPI's current value of 75 reflects the Generation IX nerf, while the pinned Showdown gen8 snapshot confirms 80 for the Sword/Shield era."
+    },
+    {
+      "name": "glacial-lance",
+      "field": "power",
+      "gens": [8],
+      "value": 130,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Glacial_Lance_(move)",
+      "reason": "Glacial Lance was 130 base power in Sword/Shield. PokeAPI's current value of 120 reflects the Generation IX nerf, while the pinned Showdown gen8 snapshot confirms 130 for the Sword/Shield era."
     }
   ]
 }

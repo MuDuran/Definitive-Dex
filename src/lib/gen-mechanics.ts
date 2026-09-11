@@ -8,7 +8,8 @@ export const GEN_MAX_SPECIES: Record<Generation, number> = {
   4: 493,
   5: 649,
   6: 721,
-  7: 809
+  7: 809,
+  8: 905
 };
 
 export function existsInGen(nationalId: number, gen: Generation): boolean {

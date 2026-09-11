@@ -206,7 +206,7 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 // next time NATIONAL_MAX leads a not-yet-seeded generation.
 
 {
-  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[7];
+  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[8];
   const ids = Object.keys(defaultData).map(Number);
   const sorted = [...ids].sort((a, b) => a - b);
   const ok =

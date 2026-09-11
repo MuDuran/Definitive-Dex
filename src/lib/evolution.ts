@@ -98,7 +98,10 @@ const LOCATION_REGION: Record<string, string> = {
   "mount-lanakila": "alola",
   // Charjabug -> Vikavolt also evolves at Vast Poni Canyon's Magnetic
   // Field (same discovery pass as the three above).
-  "vast-poni-canyon": "alola"
+  "vast-poni-canyon": "alola",
+  "dusty-bowl": "galar",
+  "tower-of-darkness": "galar",
+  "tower-of-waters": "galar"
 };
 
 // Curated per-species, per-GAME location override for cases where
@@ -179,8 +182,8 @@ const VERSION_LOCKED_TIME: Record<string, "day" | "night"> = {
 };
 
 const VERSION_LOCKED_CHILD_GAMES: Record<string, string[]> = {
-  solgaleo: ["sun", "ultra-sun"],
-  lunala: ["moon", "ultra-moon"]
+  solgaleo: ["sun", "ultra-sun", "sword"],
+  lunala: ["moon", "ultra-moon", "shield"]
 };
 
 // Mirrors src/lib/games.ts's Generation type, redeclared here (rather
@@ -192,7 +195,7 @@ const VERSION_LOCKED_CHILD_GAMES: Record<string, string[]> = {
 // explicit Record annotation DOES buy: this object literal must have
 // exactly these keys, so a typo or a dropped/duplicated entry is still
 // a compile error rather than a silent gap.
-type LocalGeneration = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+type LocalGeneration = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 // Highest national dex id that exists in each generation's Pokédex.
 // Duplicated from src/lib/gen-mechanics.ts (GEN_MAX_SPECIES) rather than
@@ -205,7 +208,8 @@ const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = {
   4: 493,
   5: 649,
   6: 721,
-  7: 809
+  7: 809,
+  8: 905
 };
 
 export interface EvoMethod {
@@ -232,6 +236,9 @@ export interface EvoMethod {
     | "upsideDown"
     | "rain"
     | "partyType"
+    | "spin"
+    | "criticalHits"
+    | "damageTaken"
     | "levelDay"
     | "levelNight"
     | "unknown";
@@ -246,6 +253,8 @@ export interface EvoMethod {
   species?: string;
   partyType?: string;
   affection?: number;
+  hits?: number;
+  damage?: number;
 }
 
 export interface EvoStage {
@@ -323,12 +332,13 @@ function preferVersionLockedTime(
 function pickDetail(
   details: EvolutionDetail[],
   gen: LocalGeneration,
-  versionGroupName: string,
+  versionGroupName: string | string[],
   gameId?: string
 ): { detail: EvolutionDetail; exact: boolean } | undefined {
   if (details.length === 0) return undefined;
 
-  const exactMatches = details.filter((d) => d.version_group?.name === versionGroupName);
+  const versionGroups = Array.isArray(versionGroupName) ? versionGroupName : [versionGroupName];
+  const exactMatches = details.filter((d) => versionGroups.includes(d.version_group?.name));
   if (exactMatches.length > 0) {
     return { detail: preferVersionLockedTime(exactMatches, gameId), exact: true };
   }
@@ -355,10 +365,35 @@ function pickDetail(
   return { detail: details[0], exact: false };
 }
 
-function methodFromDetail(detail: EvolutionDetail | undefined): EvoMethod {
+function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?: number): EvoMethod {
   if (!detail) return { kind: "unknown" };
 
   const trigger = detail.trigger?.name;
+
+  // Generation VIII's form-dependent methods are represented by PokeAPI as
+  // custom triggers with no item/quantity fields. Keep the UI species-level
+  // (full form modeling is deferred) but preserve the actionable caveat.
+  if (trigger === "spin") {
+    return { kind: "spin", item: targetSpeciesId === 869 ? "sweet" : undefined };
+  }
+  if (trigger === "three-critical-hits") {
+    return { kind: "criticalHits", hits: 3 };
+  }
+  if (trigger === "take-damage") {
+    return {
+      kind: "damageTaken",
+      damage: detail.min_damage_taken ?? 49,
+      location: targetSpeciesId === 867 ? "dusty-bowl" : undefined
+    };
+  }
+
+  // Kubfu's Isle of Armor evolution is represented by custom triggers
+  // rather than a normal item/location field. Treat the selected tower as
+  // a location-style method so the UI can render the concrete requirement
+  // and the location-region guard can still validate it as Galar-only.
+  if (trigger === "tower-of-darkness" || trigger === "tower-of-waters") {
+    return { kind: "location", location: trigger };
+  }
 
   if (trigger === "shed") {
     return { kind: "shed" };
@@ -507,7 +542,7 @@ function resolveChildren(
   link: ChainLink,
   exists: (id: number) => boolean,
   gen: LocalGeneration,
-  versionGroupName: string,
+  versionGroupName: string | string[],
   region: string | undefined,
   gameId: string | undefined
 ): { link: ChainLink; stage: EvoStage }[] {
@@ -520,7 +555,7 @@ function resolveChildren(
     if (lockedGames && gameId != null && !lockedGames.includes(gameId)) continue;
 
     const picked = pickDetail(child.evolution_details, gen, versionGroupName, gameId);
-    const method = methodFromDetail(picked?.detail);
+    const method = methodFromDetail(picked?.detail, id);
     if (method.kind === "location" && method.location != null && gameId != null) {
       const override = LOCATION_OVERRIDE_BY_GAME[id]?.[gameId];
       if (override) method.location = override;
@@ -544,7 +579,7 @@ function resolveChildren(
 export function filterChainForGen(
   chain: ChainLink,
   gen: LocalGeneration,
-  versionGroupName: string,
+  versionGroupName: string | string[],
   region?: string,
   gameId?: string,
   dexIds?: ReadonlySet<number>

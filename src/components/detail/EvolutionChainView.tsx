@@ -6,23 +6,25 @@ import { Link } from "@/i18n/routing";
 import { useSpecies, useEvolutionChain } from "@/lib/pokeapi/hooks";
 import { filterChainForGen, type EvoMethod, type EvoStage } from "@/lib/evolution";
 import { DEX_DATA } from "@/lib/dex";
+import { availableSpeciesIdsForGame } from "@/lib/availability";
 import type { Game } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
 
-// Fix round (M12 Task d): a game whose own dex is a hard reachability
-// ceiling (Let's Go Pikachu/Eevee, see Game.closedDex's comment) prunes
-// evolution chains by dex membership instead of the generation species
-// cap -- computed here (not inside evolution.ts, which must stay free of
-// "@/" imports) and passed through to filterChainForGen.
+// Games with a hard/curated roster (Let's Go's closed dex and Sword/Shield's
+// post-Crown-Tundra availability set) prune evolution chains by explicit
+// species membership instead of the generation cap. The sets are computed
+// here (not inside evolution.ts, which must stay free of "@/" imports) and
+// passed through to filterChainForGen.
 //
-// Tidy (M12 Task d, review item 4): the resulting Set is cached per
-// game id in this module-level map instead of being rebuilt from
-// DEX_DATA on every render -- DEX_DATA is static for the app's lifetime,
-// so the same game always produces the same Set, and there's no reason
-// to redo the 153-id (letsgo-kanto) build on each call.
-const dexIdsCache = new Map<string, Set<number> | undefined>();
+// Tidy (M12 Task d, review item 4): closed-dex sets are cached per game id in
+// this module-level map instead of being rebuilt from DEX_DATA on every
+// render. Curated sets are already cached by availability.ts.
+const dexIdsCache = new Map<string, ReadonlySet<number> | undefined>();
 
-function dexIdsForGame(game: Game): Set<number> | undefined {
+function dexIdsForGame(game: Game): ReadonlySet<number> | undefined {
+  if (game.availability?.kind === "curated") {
+    return availableSpeciesIdsForGame(game);
+  }
   if (!game.closedDex) return undefined;
   const cached = dexIdsCache.get(game.id);
   if (cached !== undefined) return cached;
@@ -91,6 +93,15 @@ function methodLabel(
   tTypes: ReturnType<typeof useTranslations>
 ): string {
   switch (method.kind) {
+    case "spin":
+      return t("spin", { item: method.item ? itemLabel(method.item, tItems) : "" });
+    case "criticalHits":
+      return t("criticalHits", { hits: method.hits ?? 3 });
+    case "damageTaken":
+      return t("damageTaken", {
+        damage: method.damage ?? 49,
+        location: method.location ? locationLabel(method.location, tLocations) : ""
+      });
     case "level":
       return t("level", { level: method.level ?? 0 });
     case "levelDay":
@@ -239,7 +250,7 @@ export function EvolutionChainView({
           const columns = filterChainForGen(
             chainQuery.data!.chain,
             game.gen,
-            game.versionGroupName,
+            game.evolutionVersionGroups ?? [game.versionGroupName],
             game.region,
             game.id,
             dexIdsForGame(game)

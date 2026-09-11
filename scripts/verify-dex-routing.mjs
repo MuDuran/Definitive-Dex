@@ -34,7 +34,7 @@
 // expected to fail check set 1 -- see docs/HANDOFF.md's M11-d notes.
 
 import { GAMES, GENERATIONS, resolveGame, gameQuery, getDefaultGame } from "@/lib/games.ts";
-import { resolveDex } from "@/lib/dex.ts";
+import { dexMembershipsForGame, requestedDexForGame, resolveDex } from "@/lib/dex.ts";
 
 let failures = 0;
 const report = [];
@@ -117,6 +117,24 @@ const xGame = GAMES.find((g) => g.id === "x");
 if (check('GAMES has an "x" entry', !!xGame)) {
   const q = gameQuery(xGame, "kalos-coastal");
   check('gameQuery(x, "kalos-coastal") === "?game=x&dex=kalos-coastal"', q === "?game=x&dex=kalos-coastal", q);
+}
+
+// Detail-page membership semantics: the resolver preserves declared dex
+// order, while explicit highlighting is absent for invalid/stale queries.
+const sword = GAMES.find((g) => g.id === "sword");
+if (check('GAMES has a "sword" entry', !!sword)) {
+  check(
+    "Sword #819 memberships preserve Galar/Armor/Crown order",
+    JSON.stringify(dexMembershipsForGame(sword, 819)) === JSON.stringify([
+      { pokedex: "galar", entryNumber: 24 },
+      { pokedex: "isle-of-armor", entryNumber: 9 },
+      { pokedex: "crown-tundra", entryNumber: 5 }
+    ])
+  );
+  check("Sword #151 has no regional membership (National-only)", dexMembershipsForGame(sword, 151).length === 0);
+  check("valid Sword dex selection highlights only the requested membership", requestedDexForGame(sword, "isle-of-armor") === "isle-of-armor");
+  check("invalid Sword dex selection highlights none", requestedDexForGame(sword, "bogus") === undefined);
+  check("stale cross-game Sword dex selection highlights none", requestedDexForGame(sword, "kalos-coastal") === undefined);
 }
 
 // ---------------------------------------------------------------------
