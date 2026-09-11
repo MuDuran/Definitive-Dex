@@ -1,5 +1,7 @@
 {
   "source": "https://pokemondb.net/move",
+  "captureDate": "2026-09-11",
+  "description": "Representative Sword/Shield behavior cross-checks; not an exhaustive move-roster oracle.",
   "usableMoveNames": [
     "tackle",
     "double-iron-bash",

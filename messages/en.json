@@ -210,6 +210,7 @@
     "status": "Status"
   },
   "evolutionMethods": {
+    "or": "or",
     "level": "Level {level}",
     "useItem": "Use {item}",
     "useItemGender": "Use {item} ({gender})",

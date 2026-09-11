@@ -1,5 +1,5 @@
 // QA gate: validates src/lib/evolution.ts's filterChainForGen() against live
-// PokeAPI data for Gens I-IV.
+// PokeAPI data for Gens I-VIII.
 //
 // Run with: node scripts/verify-evolution.mjs
 //   (or, when this Node build doesn't strip TypeScript types by default,
@@ -10,7 +10,8 @@
 //   1. Named cases -- hand-picked chains whose gen-by-gen shape is known
 //      (babies added later, evolutions added later, branching, item/trade/
 //      happiness/beauty/location/gender/stats/party-species/shed methods,
-//      plus the M12 fix-round's version-locked-by-GAME cases: Magnezone/
+//      plus Gen VII's version-locked-by-GAME cases and Gen VIII's
+//      version-locked Sword/Shield cases: Magnezone/
 //      Probopass/Vikavolt's location override (plus a same-location
 //      consistency guard across all three), Rockruff's day/night split,
 //      Cosmoem's Solgaleo/Lunala split).
@@ -160,6 +161,27 @@ function findStage(stages, speciesId) {
   return flat(stages).find((s) => s.speciesId === speciesId);
 }
 
+function reverseKubfuDetails(link) {
+  const copy = {
+    ...link,
+    evolution_details: [...link.evolution_details],
+    evolves_to: link.evolves_to.map((child) => reverseKubfuDetails(child))
+  };
+  if (speciesIdFromChainLink(copy) === 891) {
+    copy.evolves_to = copy.evolves_to.map((child) =>
+      speciesIdFromChainLink(child) === 892
+        ? { ...child, evolution_details: [...child.evolution_details].reverse() }
+        : child
+    );
+  }
+  return copy;
+}
+
+function methodsForStage(stage) {
+  if (!stage?.method) return [];
+  return [stage.method, ...(stage.alternatives ?? [])];
+}
+
 let failures = 0;
 const report = [];
 
@@ -185,8 +207,22 @@ async function runNamedCases() {
     const steelix = findStage(gen2, 208);
     check(
       "Onix gen2 includes steelix (tradeItem/metal-coat)",
-      !!steelix && steelix.method?.kind === "tradeItem" && steelix.method?.item === "metal-coat",
+      !!steelix && steelix.method?.kind === "tradeItem" && steelix.method?.item === "metal-coat" && steelix.alternatives === undefined,
       JSON.stringify(steelix)
+    );
+  }
+
+  // Phione (489) -> Manaphy (490): retain the source link even though
+  // PokeAPI supplies no evolution detail. This documented exception must not
+  // disappear when empty details are normalized by the resolver.
+  {
+    const { chain } = await getChainForSpeciesId(489);
+    const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
+    const manaphy = findStage(gen4, 490);
+    check(
+      "Phione -> Manaphy retains the empty-detail unknown stage",
+      !!manaphy && manaphy.method?.kind === "unknown" && manaphy.alternatives == null,
+      JSON.stringify(manaphy)
     );
   }
 
@@ -624,22 +660,22 @@ async function runNamedCases() {
     const lycanrocUltraMoon = findStage(ultraMoon, 745);
     check(
       "Rockruff: Sun evolves Lycanroc via levelDay (Midday Form)",
-      lycanrocSun?.method?.kind === "levelDay" && lycanrocSun.method.level === 25,
+      lycanrocSun?.method?.kind === "levelDay" && lycanrocSun.method.level === 25 && lycanrocSun.alternatives === undefined,
       JSON.stringify(lycanrocSun)
     );
     check(
       "Rockruff: Moon evolves Lycanroc via levelNight (Midnight Form)",
-      lycanrocMoon?.method?.kind === "levelNight" && lycanrocMoon.method.level === 25,
+      lycanrocMoon?.method?.kind === "levelNight" && lycanrocMoon.method.level === 25 && lycanrocMoon.alternatives === undefined,
       JSON.stringify(lycanrocMoon)
     );
     check(
       "Rockruff: Ultra Sun evolves Lycanroc via levelDay (Midday Form)",
-      lycanrocUltraSun?.method?.kind === "levelDay" && lycanrocUltraSun.method.level === 25,
+      lycanrocUltraSun?.method?.kind === "levelDay" && lycanrocUltraSun.method.level === 25 && lycanrocUltraSun.alternatives === undefined,
       JSON.stringify(lycanrocUltraSun)
     );
     check(
       "Rockruff: Ultra Moon evolves Lycanroc via levelNight (Midnight Form)",
-      lycanrocUltraMoon?.method?.kind === "levelNight" && lycanrocUltraMoon.method.level === 25,
+      lycanrocUltraMoon?.method?.kind === "levelNight" && lycanrocUltraMoon.method.level === 25 && lycanrocUltraMoon.alternatives === undefined,
       JSON.stringify(lycanrocUltraMoon)
     );
     // Regression: without a gameId (every Gen I-VI named case above, and
@@ -649,7 +685,7 @@ async function runNamedCases() {
     const lycanrocNoGameId = findStage(noGameId, 745);
     check(
       "Rockruff: no gameId falls back to levelDay (unchanged pre-fix-round behavior)",
-      lycanrocNoGameId?.method?.kind === "levelDay",
+      lycanrocNoGameId?.method?.kind === "levelDay" && lycanrocNoGameId.alternatives === undefined,
       JSON.stringify(lycanrocNoGameId)
     );
   }
@@ -703,6 +739,74 @@ async function runNamedCases() {
   // roster set keeps Legends: Arceus-only branches out of these checks.
   const swordShieldEvolutionGroups = ["sword-shield", "the-isle-of-armor", "the-crown-tundra"];
 
+  // Kubfu (891) -> Urshifu (892) is the one species-level transition where
+  // the Isle of Armor source supplies two simultaneous choices for the same
+  // target. Keep both exact source details, in a fixed Darkness/Waters order,
+  // while rejecting the later Scarlet/Violet scroll details and all other
+  // ambiguous transitions from the alternatives field.
+  {
+    const { chain } = await getChainForSpeciesId(891);
+    const direct = filterChainForGen(
+      chain,
+      8,
+      "the-isle-of-armor",
+      "galar",
+      "sword",
+      SWORD_SHIELD_EVOLUTION_IDS
+    );
+    const directUrshifu = findStage(direct, 892);
+    check(
+      "Kubfu: direct Isle of Armor resolution has one Urshifu stage with Darkness then Waters",
+      directUrshifu?.method?.location === "tower-of-darkness" &&
+        directUrshifu.alternatives?.length === 1 &&
+        directUrshifu.alternatives[0]?.location === "tower-of-waters",
+      JSON.stringify(directUrshifu)
+    );
+    check(
+      "Kubfu: direct Isle of Armor resolution excludes Scarlet/Violet scroll leakage",
+      directUrshifu?.method?.kind === "location" &&
+        directUrshifu.alternatives?.every((method) => method.kind === "location") &&
+        JSON.stringify([directUrshifu.method.location, ...(directUrshifu.alternatives ?? []).map((method) => method.location)]) ===
+          JSON.stringify(["tower-of-darkness", "tower-of-waters"]),
+      JSON.stringify(directUrshifu)
+    );
+
+    const reversed = filterChainForGen(
+      reverseKubfuDetails(chain),
+      8,
+      "the-isle-of-armor",
+      "galar",
+      "shield",
+      SWORD_SHIELD_EVOLUTION_IDS
+    );
+    const reversedUrshifu = findStage(reversed, 892);
+    check(
+      "Kubfu: Darkness then Waters order is independent of upstream detail order",
+      JSON.stringify([reversedUrshifu?.method?.location, ...(reversedUrshifu?.alternatives ?? []).map((method) => method.location)]) ===
+        JSON.stringify(["tower-of-darkness", "tower-of-waters"]),
+      JSON.stringify(reversedUrshifu)
+    );
+
+    for (const gameId of ["sword", "shield"]) {
+      const appCombined = filterChainForGen(
+        chain,
+        8,
+        swordShieldEvolutionGroups,
+        "galar",
+        gameId,
+        SWORD_SHIELD_EVOLUTION_IDS
+      );
+      const appUrshifu = findStage(appCombined, 892);
+      check(
+        `Kubfu: app ${gameId} combined evolution-version groups preserve both tower methods`,
+        appUrshifu?.method?.location === "tower-of-darkness" &&
+          appUrshifu.alternatives?.length === 1 &&
+          appUrshifu.alternatives[0]?.location === "tower-of-waters",
+        JSON.stringify(appUrshifu)
+      );
+    }
+  }
+
   {
     const { chain } = await getChainForSpeciesId(868);
     const sword = filterChainForGen(
@@ -716,7 +820,7 @@ async function runNamedCases() {
     const alcremie = findStage(sword, 869);
     check(
       "Milcery: Sword evolves into Alcremie via a Sweet-held spin",
-      alcremie?.method?.kind === "spin" && alcremie.method.item === "sweet",
+      alcremie?.method?.kind === "spin" && alcremie.method.item === "sweet" && alcremie.alternatives == null,
       JSON.stringify(alcremie)
     );
   }
@@ -834,11 +938,13 @@ async function runLetsGoDexGate() {
           `species ${stage.name} (#${stage.speciesId}) rendered under lets-go-pikachu but is not in letsgo-kanto's dex`
         );
       }
-      if (stage.method?.kind === "levelHoldingItem" || stage.method?.kind === "tradeItem") {
-        violations++;
-        offenders.push(
-          `species ${stage.name} (#${stage.speciesId}) rendered under lets-go-pikachu with a held-item requirement (${stage.method.kind}, item=${stage.method.item}) -- capabilities.hasHeldItems is false for this game`
-        );
+      for (const method of methodsForStage(stage)) {
+        if (method.kind === "levelHoldingItem" || method.kind === "tradeItem") {
+          violations++;
+          offenders.push(
+            `species ${stage.name} (#${stage.speciesId}) rendered under lets-go-pikachu with a held-item requirement (${method.kind}, item=${method.item}) -- capabilities.hasHeldItems is false for this game`
+          );
+        }
       }
     }
   });
@@ -950,19 +1056,21 @@ async function runUnknownKindGate() {
     for (const [vg, { gen, region }] of Object.entries(SWEEP_VGS)) {
       const stages = flat(filterChainForGen(chain, gen, vg, region, undefined, evolutionIdsForVersionGroup(vg)));
       for (const stage of stages) {
-        if (stage.method?.kind === "location" && !(stage.method.location in LOCATION_REGION)) {
-          unmappedLocationCount++;
-          unmappedLocationOffenders.push(
-            `species ${stage.name} (#${stage.speciesId}) ${vg} (gen${gen}): location "${stage.method.location}" is not a key of LOCATION_REGION`
-          );
-        }
-        if (stage.method?.kind === "unknown") {
-          if (UNKNOWN_KIND_EXCEPTIONS.has(stage.speciesId)) continue;
-          unknownCount++;
-          const rawDetail = findRawDetail(chain, stage.speciesId);
-          offenders.push(
-            `species ${stage.name} (#${stage.speciesId}) ${vg} (gen${gen}): method.kind="unknown" -- raw detail: ${JSON.stringify(rawDetail)}`
-          );
+        for (const method of methodsForStage(stage)) {
+          if (method.kind === "location" && !(method.location in LOCATION_REGION)) {
+            unmappedLocationCount++;
+            unmappedLocationOffenders.push(
+              `species ${stage.name} (#${stage.speciesId}) ${vg} (gen${gen}): location "${method.location}" is not a key of LOCATION_REGION`
+            );
+          }
+          if (method.kind === "unknown") {
+            if (UNKNOWN_KIND_EXCEPTIONS.has(stage.speciesId)) continue;
+            unknownCount++;
+            const rawDetail = findRawDetail(chain, stage.speciesId);
+            offenders.push(
+              `species ${stage.name} (#${stage.speciesId}) ${vg} (gen${gen}): method.kind="unknown" -- raw detail: ${JSON.stringify(rawDetail)}`
+            );
+          }
         }
       }
     }
@@ -1038,6 +1146,24 @@ function runStructuralCapGate() {
   // evolution.ts: GEN_MAX_SPECIES_LOCAL literal, e.g.
   //   const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = { 1: 151, 2: 251, 3: 386, 4: 493 };
   const evolutionSrc = read("src/lib/evolution.ts");
+  const componentSrc = read("src/components/detail/EvolutionChainView.tsx");
+  const englishMessages = JSON.parse(read("messages/en.json"));
+  const portugueseMessages = JSON.parse(read("messages/pt.json"));
+  check(
+    "Structural: EvolutionChainView joins primary and alternative methods with the localized conjunction",
+    componentSrc.includes("...(stage.alternatives ?? [])") && componentSrc.includes('tMethod("or")')
+  );
+  check(
+    "Structural: evolution conjunction is localized as en=or and pt=ou",
+    englishMessages.evolutionMethods?.or === "or" && portugueseMessages.evolutionMethods?.or === "ou"
+  );
+  check(
+    "Structural: Kubfu tower labels are exact in English and Portuguese",
+    englishMessages.locations?.["tower-of-darkness"] === "Tower of Darkness" &&
+      englishMessages.locations?.["tower-of-waters"] === "Tower of Waters" &&
+      portugueseMessages.locations?.["tower-of-darkness"] === "Torre da Escuridão" &&
+      portugueseMessages.locations?.["tower-of-waters"] === "Torre das Águas"
+  );
   const capMatch = evolutionSrc.match(
     /GEN_MAX_SPECIES_LOCAL:\s*Record<LocalGeneration,\s*number>\s*=\s*\{([^}]*)\}/
   );

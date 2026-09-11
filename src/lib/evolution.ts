@@ -262,6 +262,9 @@ export interface EvoStage {
   name: string;
   // How this stage evolves FROM the previous stage. Null for roots.
   method: EvoMethod | null;
+  // Additional source-backed ways to reach this same species-level stage.
+  // Present only for the narrowly modelled Kubfu -> Urshifu tower choice.
+  alternatives?: EvoMethod[];
 }
 
 function speciesIdFromUrl(url: string): number {
@@ -363,6 +366,48 @@ function pickDetail(
   if (isDefault) return { detail: isDefault, exact: false };
 
   return { detail: details[0], exact: false };
+}
+
+type PickedDetail = { detail: EvolutionDetail | undefined; exact: boolean };
+
+const KUBFU_TOWER_TRIGGER_ORDER = ["tower-of-darkness", "tower-of-waters"] as const;
+
+// PokeAPI has two simultaneous, source-backed Isle of Armor details for
+// Kubfu -> Urshifu. This is the only transition for which the species-level
+// UI intentionally preserves more than one detail: both tower choices lead
+// to forms of the same species. Requiring the exact version group and both
+// expected triggers prevents later Scarlet/Violet scroll-item details (or
+// another ambiguous transition) from leaking into `alternatives`.
+function pickDetailsForStage(
+  details: EvolutionDetail[],
+  parentSpeciesId: number,
+  targetSpeciesId: number,
+  gen: LocalGeneration,
+  versionGroupName: string | string[],
+  gameId?: string
+): PickedDetail[] {
+  const versionGroups = Array.isArray(versionGroupName) ? versionGroupName : [versionGroupName];
+  if (
+    parentSpeciesId === 891 &&
+    targetSpeciesId === 892 &&
+    versionGroups.includes("the-isle-of-armor")
+  ) {
+    const isleDetails = details.filter(
+      (detail) => detail.version_group?.name === "the-isle-of-armor"
+    );
+    const ordered = KUBFU_TOWER_TRIGGER_ORDER.map((trigger) =>
+      isleDetails.find((detail) => detail.trigger?.name === trigger)
+    );
+    if (ordered.every((detail): detail is EvolutionDetail => detail != null)) {
+      return ordered.map((detail) => ({ detail, exact: true }));
+    }
+  }
+
+  const picked = pickDetail(details, gen, versionGroupName, gameId);
+  // Preserve the historical unknown-method stage for source links that have
+  // no evolution details (notably Phione -> Manaphy). Downstream unknown-kind
+  // gates intentionally account for this documented PokeAPI exception.
+  return [picked ?? { detail: undefined, exact: false }];
 }
 
 function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?: number): EvoMethod {
@@ -498,12 +543,38 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
   return { kind: "unknown" };
 }
 
-function toStage(link: ChainLink, method: EvoMethod | null): EvoStage {
-  return {
+function toStage(link: ChainLink, method: EvoMethod | null, alternatives?: EvoMethod[]): EvoStage {
+  const stage: EvoStage = {
     speciesId: speciesIdFromUrl(link.species.url),
     name: link.species.name,
     method
   };
+  if (alternatives && alternatives.length > 0) stage.alternatives = alternatives;
+  return stage;
+}
+
+function resolvePickedMethod(
+  picked: PickedDetail,
+  targetSpeciesId: number,
+  region: string | undefined,
+  gameId: string | undefined
+): EvoMethod | null {
+  const method = methodFromDetail(picked.detail, targetSpeciesId);
+  if (method.kind === "location" && method.location != null && gameId != null) {
+    const override = LOCATION_OVERRIDE_BY_GAME[targetSpeciesId]?.[gameId];
+    if (override) method.location = override;
+  }
+  if (
+    method.kind === "location" &&
+    !picked.exact &&
+    method.location != null &&
+    region != null &&
+    LOCATION_REGION[method.location] != null &&
+    LOCATION_REGION[method.location] !== region
+  ) {
+    return null;
+  }
+  return method;
 }
 
 // Resolves the effective root(s) of the chain for this generation (or, if
@@ -547,6 +618,7 @@ function resolveChildren(
   gameId: string | undefined
 ): { link: ChainLink; stage: EvoStage }[] {
   const kept: { link: ChainLink; stage: EvoStage }[] = [];
+  const parentSpeciesId = speciesIdFromUrl(link.species.url);
   for (const child of link.evolves_to) {
     const id = speciesIdFromUrl(child.species.url);
     if (!exists(id)) continue;
@@ -554,24 +626,21 @@ function resolveChildren(
     const lockedGames = VERSION_LOCKED_CHILD_GAMES[child.species.name];
     if (lockedGames && gameId != null && !lockedGames.includes(gameId)) continue;
 
-    const picked = pickDetail(child.evolution_details, gen, versionGroupName, gameId);
-    const method = methodFromDetail(picked?.detail, id);
-    if (method.kind === "location" && method.location != null && gameId != null) {
-      const override = LOCATION_OVERRIDE_BY_GAME[id]?.[gameId];
-      if (override) method.location = override;
-    }
-    if (
-      method.kind === "location" &&
-      picked &&
-      !picked.exact &&
-      method.location != null &&
-      region != null &&
-      LOCATION_REGION[method.location] != null &&
-      LOCATION_REGION[method.location] !== region
-    ) {
-      continue;
-    }
-    kept.push({ link: child, stage: toStage(child, method) });
+    const pickedDetails = pickDetailsForStage(
+      child.evolution_details,
+      parentSpeciesId,
+      id,
+      gen,
+      versionGroupName,
+      gameId
+    );
+    const methods = pickedDetails
+      .map((picked) => resolvePickedMethod(picked, id, region, gameId))
+      .filter((method): method is EvoMethod => method != null);
+    if (methods.length === 0) continue;
+
+    const [method, ...alternatives] = methods;
+    kept.push({ link: child, stage: toStage(child, method, alternatives) });
   }
   return kept;
 }

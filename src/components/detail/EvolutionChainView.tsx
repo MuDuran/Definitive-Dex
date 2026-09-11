@@ -270,7 +270,9 @@ export function EvolutionChainView({
                         <div className="flex flex-col items-center gap-1 text-ink-muted">
                           <span aria-hidden>→</span>
                           <span className="max-w-24 text-center text-xs leading-tight text-ink-faint">
-                            {methodLabel(stage.method, tMethod, tItems, tLocations, tGender, tTypes)}
+                            {[stage.method, ...(stage.alternatives ?? [])]
+                              .map((method) => methodLabel(method, tMethod, tItems, tLocations, tGender, tTypes))
+                              .join(` ${tMethod("or")} `)}
                           </span>
                         </div>
                       )}
