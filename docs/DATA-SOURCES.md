@@ -573,7 +573,7 @@ The generic `gen8.json` snapshot is seeded from the pinned Pokémon Showdown
 Gen VIII overlay plus PokeAPI's current six-stat/ability shape, through the
 national ceiling #905. The runtime deliberately keeps that national file
 separate from the Sword/Shield roster: `movesForGame` uses the curated
-`src/data/moves/sword-shield-availability.json` set, and `existsInGame` uses
+`src/data/moves/rosters/sword-shield.json` set, and `existsInGame` uses
 the corresponding `src/data/species/sword-shield-availability.json` set.
 
 The species availability fixture is a frozen independent capture dated

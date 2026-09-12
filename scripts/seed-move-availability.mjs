@@ -12,7 +12,7 @@ import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, handleSeedResult, writeOut } 
 
 const DRY_RUN = isDryRun();
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const OUT_FILE = join(__dirname, "..", "src", "data", "moves", "sword-shield-availability.json");
+const OUT_FILE = join(__dirname, "..", "src", "data", "moves", "rosters", "sword-shield.json");
 const RAW_BASE = `https://raw.githubusercontent.com/smogon/pokemon-showdown/${SHOWDOWN_SHA}/data`;
 
 function parseEntries(text) {
@@ -106,7 +106,7 @@ async function main() {
     }),
     DRY_RUN
   );
-  console.log(`sword-shield-availability.json: ${usableMoveIds.length} usable, ${removed.length} excluded`);
+  console.log(`rosters/sword-shield.json: ${usableMoveIds.length} usable, ${removed.length} excluded`);
 }
 
 main().catch((error) => handleSeedResult(error, DRY_RUN));

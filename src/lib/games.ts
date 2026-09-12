@@ -43,7 +43,7 @@ export type GameId =
   | "sword"
   | "shield";
 
-export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola" | "galar";
+export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola" | "galar" | "hisui";
 
 // The 14 PokeAPI version-group names used by today's 23 games. Keyed
 // off of, not derived from, the GAMES array below (that array is
@@ -70,14 +70,17 @@ export type VersionGroupName =
   | "sun-moon"
   | "ultra-sun-ultra-moon"
   | "lets-go-pikachu-lets-go-eevee"
-  | "sword-shield";
+  | "sword-shield"
+  | "brilliant-diamond-shining-pearl"
+  | "legends-arceus";
 
 export type GameAvailability =
   | { kind: "generation-cap" }
   | { kind: "dex-union" }
-  | { kind: "curated"; dataset: "sword-shield-post-crown-tundra" };
-
-export type MoveAvailability = "generation" | "sword-shield-usable";
+  | { kind: "curated"; dataset: "sword-shield-post-crown-tundra" }
+  // National-id ceiling below the generation cap (e.g. BDSP: ids 1..493
+  // even though Gen VIII's own cap is 905) -- M14 (BDSP).
+  | { kind: "national-cap"; max: number };
 
 export interface Game {
   /**
@@ -109,8 +112,35 @@ export interface Game {
   capabilities: GameCapabilities;
   /** Species reachability rule for this game. Omitted means generation cap. */
   availability?: GameAvailability;
-  /** Move roster rule for this game. Omitted means every move in its generation. */
-  moveAvailability?: MoveAvailability;
+  /**
+   * When set, this game's usable move roster is restricted to the ids
+   * listed in `src/data/moves/rosters/<value>.json`'s `usableMoveIds`
+   * (a curated subset of the generation's full move list -- e.g.
+   * Sword/Shield excludes removed and Legends: Arceus-only moves).
+   * Omitted means every move in the game's generation is usable.
+   * Applied by src/lib/moves.ts AFTER `moveOverrides` below (see that
+   * field's doc for the two-step resolution order).
+   */
+  moveRoster?: VersionGroupName;
+  /**
+   * When set, this game's move VALUES (power/accuracy/pp/type/
+   * damageClass) are patched from `src/data/moves/overrides/<value>.json`
+   * before roster filtering -- e.g. Let's Go Pikachu/Eevee rebalances
+   * Absorb/Mega Drain/Solar Beam/Sky Attack relative to the mainline
+   * Gen VII numbers `moves/gen7.json` ships. Omitted means the
+   * generation's mainline values are used unmodified. src/lib/moves.ts's
+   * `moveForGame`/`movesForGame` resolve generation value -> apply
+   * `moveOverrides` (if any) -> filter by `moveRoster` (if any).
+   */
+  moveOverrides?: VersionGroupName;
+  /**
+   * Message key under `caveats.*` for a banner noting a known move-data
+   * gap for this game that `moveOverrides`/`moveRoster` don't (yet, or
+   * can't) fully close -- e.g. `"plaStyles"` for Legends: Arceus (Agile/
+   * Strong Style values aren't modelled). Not wired into any component
+   * by this task; a later milestone reads it. Omitted means no banner.
+   */
+  moveCaveat?: "plaStyles";
   /** Version groups that can contribute evolution details for this game. */
   evolutionVersionGroups?: string[];
   /**
@@ -556,7 +586,7 @@ export const GAMES: Game[] = [
     pokedexes: ["galar", "isle-of-armor", "crown-tundra"],
     capabilities: GALAR_CAPS,
     availability: { kind: "curated", dataset: "sword-shield-post-crown-tundra" },
-    moveAvailability: "sword-shield-usable",
+    moveRoster: "sword-shield",
     evolutionVersionGroups: ["sword-shield", "the-isle-of-armor", "the-crown-tundra"],
     versionGroupId: 20,
     versionGroupName: "sword-shield",
@@ -569,7 +599,7 @@ export const GAMES: Game[] = [
     pokedexes: ["galar", "isle-of-armor", "crown-tundra"],
     capabilities: GALAR_CAPS,
     availability: { kind: "curated", dataset: "sword-shield-post-crown-tundra" },
-    moveAvailability: "sword-shield-usable",
+    moveRoster: "sword-shield",
     evolutionVersionGroups: ["sword-shield", "the-isle-of-armor", "the-crown-tundra"],
     versionGroupId: 20,
     versionGroupName: "sword-shield",

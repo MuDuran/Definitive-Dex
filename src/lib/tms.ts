@@ -16,7 +16,7 @@ import sunMoon from "@/data/tms/sun-moon.json";
 import ultraSunUltraMoon from "@/data/tms/ultra-sun-ultra-moon.json";
 import letsGoPikachuLetsGoEevee from "@/data/tms/lets-go-pikachu-lets-go-eevee.json";
 import swordShield from "@/data/tms/sword-shield.json";
-import { GAMES } from "@/lib/games";
+import { GAMES } from "@/lib/games.ts";
 import type { GameId, VersionGroupName } from "@/lib/games";
 
 // TM/HM rosters for Generations I-III.
@@ -61,7 +61,16 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   "sun-moon": sunMoon as TmEntry[],
   "ultra-sun-ultra-moon": ultraSunUltraMoon as TmEntry[],
   "lets-go-pikachu-lets-go-eevee": letsGoPikachuLetsGoEevee as TmEntry[],
-  "sword-shield": swordShield as TmEntry[]
+  "sword-shield": swordShield as TmEntry[],
+  // Placeholders to keep this Record total over the M14-0-widened
+  // VersionGroupName union -- no GAMES entry references either key yet
+  // (no games are registered this task). M14-c fills BDSP from a
+  // curated Bulbapedia-sourced file (PokeAPI's /machine has no BDSP
+  // records). Legends: Arceus genuinely has no TMs/HMs/TRs at all (the
+  // Pokétch's Hidden Moves app replaces HMs; there is no machine
+  // mechanic) -- this key is expected to stay `[]` permanently.
+  "brilliant-diamond-shining-pearl": [],
+  "legends-arceus": []
 };
 
 // This Record<GameId, true> literal is checked for totality by the
@@ -122,6 +131,21 @@ for (const id of ALL_GAME_IDS) {
 }
 
 const VERSION_GROUP_BY_GAME = VERSION_GROUP_BY_GAME_PARTIAL as Record<GameId, VersionGroupName>;
+
+// Runtime completeness assertion (mirrors src/lib/moves.ts's roster/
+// override totality guard): a `[]` placeholder in FILES_BY_VERSION_GROUP
+// (added to keep that Record total over the VersionGroupName union
+// before real data lands -- see the BDSP/Legends: Arceus comment above)
+// must never be silently served to a game that actually claims to have
+// TMs. Catches a future GAMES entry wired to a not-yet-seeded version
+// group at module init instead of rendering an empty TM list forever.
+for (const game of GAMES) {
+  if (game.capabilities.hasTms && FILES_BY_VERSION_GROUP[game.versionGroupName].length === 0) {
+    throw new Error(
+      `src/lib/tms.ts: game "${game.id}" declares capabilities.hasTms but its version group "${game.versionGroupName}" has no TM/HM/TR data`
+    );
+  }
+}
 
 const MOVE_MAPS_BY_VERSION_GROUP = new Map<string, Map<string, TmEntry>>(
   Object.entries(FILES_BY_VERSION_GROUP).map(([vg, entries]) => [

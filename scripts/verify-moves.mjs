@@ -23,7 +23,7 @@
 //
 // Run with: node scripts/verify-moves.mjs
 
-import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE } from "./lib/gen-config.mjs";
@@ -40,6 +40,92 @@ const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
 const RAW_BASE = `https://raw.githubusercontent.com/smogon/pokemon-showdown/${SHOWDOWN_SHA}/data`;
 
 const CHAIN = SHOWDOWN_CHAIN;
+
+// --- Roster/override structural checks (M14-0) ---------------------------
+//
+// src/data/moves/rosters/<vg>.json and src/data/moves/overrides/<vg>.json
+// are the per-version-group move roster/override files src/lib/moves.ts
+// reads (see that module's header comment for the two-step resolution
+// order). Only "sword-shield" has a roster file today and no override
+// files exist yet, but this loop validates whichever files actually
+// exist on disk, so a future roster/override addition (BDSP, Legends:
+// Arceus, LGPE -- M14-b) is checked automatically without touching this
+// gate, the same "validate what's there" shape as verify-seeders.mjs.
+const ROSTERS_DIR = join(MOVES_DIR, "rosters");
+const OVERRIDES_DIR = join(MOVES_DIR, "overrides");
+
+// Hand-kept version-group -> generation map for the roster/override
+// files this gate knows how to bound-check today. Extend when a new
+// roster/override file is added (mirrors GEN_DEFAULT_VG in
+// verify-evolution.mjs -- this gate can't import src/lib/version-groups.ts
+// since it runs under plain `node`, no TS-stripping flag).
+const ROSTER_VG_GEN = { "sword-shield": 8 };
+
+function sortedUniqueInts(arr) {
+  return Array.isArray(arr) && arr.every(Number.isInteger) && arr.every((v, i) => i === 0 || arr[i - 1] < v);
+}
+
+function validateRosterAndOverrideFiles() {
+  const localReport = [];
+  let localFailures = 0;
+  const check = (label, ok, detail = "") => {
+    localReport.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+    if (!ok) localFailures++;
+  };
+
+  const rosterFiles = existsSync(ROSTERS_DIR) ? readdirSync(ROSTERS_DIR).filter((f) => f.endsWith(".json")) : [];
+  check("at least one src/data/moves/rosters/*.json file found", rosterFiles.length > 0, `found ${rosterFiles.length}`);
+
+  for (const file of rosterFiles) {
+    const vg = file.replace(/\.json$/, "");
+    const data = JSON.parse(readFileSync(join(ROSTERS_DIR, file), "utf8"));
+    const gen = ROSTER_VG_GEN[vg];
+    check(`roster ${file}: version group known to ROSTER_VG_GEN`, gen !== undefined, `vg=${vg}`);
+    if (gen === undefined) continue;
+    const max = GEN_MAX_MOVE_ID[gen];
+    const usable = data.usableMoveIds ?? [];
+    const excluded = data.excludedMoveIds ?? [];
+    check(`roster ${file}: usableMoveIds is sorted unique integers`, sortedUniqueInts(usable));
+    check(`roster ${file}: excludedMoveIds is sorted unique integers`, sortedUniqueInts(excluded));
+    const allIds = [...usable, ...excluded];
+    check(`roster ${file}: all ids within 1..${max} (gen ${gen}'s move cap)`, allIds.every((id) => id >= 1 && id <= max));
+    check(
+      `roster ${file}: usableMoveIds and excludedMoveIds are disjoint`,
+      new Set(usable).size + new Set(excluded).size === new Set(allIds).size
+    );
+    const allowedKeys = new Set(["source", "maxMoveId", "usableMoveIds", "excludedMoveIds"]);
+    check(`roster ${file}: has only the supported schema fields`, Object.keys(data).every((k) => allowedKeys.has(k)));
+  }
+
+  const overrideFiles = existsSync(OVERRIDES_DIR) ? readdirSync(OVERRIDES_DIR).filter((f) => f.endsWith(".json")) : [];
+  for (const file of overrideFiles) {
+    const vg = file.replace(/\.json$/, "");
+    const data = JSON.parse(readFileSync(join(OVERRIDES_DIR, file), "utf8"));
+    const gen = ROSTER_VG_GEN[vg];
+    check(`override ${file}: version group known to ROSTER_VG_GEN`, gen !== undefined, `vg=${vg}`);
+    const overrideAllowedKeys = new Set(["source", "moves"]);
+    check(
+      `override ${file}: has exactly the supported top-level keys {source, moves}`,
+      Object.keys(data).every((k) => overrideAllowedKeys.has(k)) && overrideAllowedKeys.size === Object.keys(data).length
+    );
+    check(`override ${file}: "moves" is an array`, Array.isArray(data.moves));
+    if (gen === undefined || !Array.isArray(data.moves)) continue;
+    const max = GEN_MAX_MOVE_ID[gen];
+    const genMoves = JSON.parse(readFileSync(join(MOVES_DIR, `gen${gen}.json`), "utf8"));
+    const genMoveById = new Map(genMoves.map((m) => [m.id, m]));
+    const moves = data.moves;
+    const ids = moves.map((m) => m.id);
+    check(`override ${file}: moves sorted by unique ascending id`, sortedUniqueInts(ids));
+    check(`override ${file}: all ids within 1..${max} (gen ${gen}'s move cap)`, ids.every((id) => id >= 1 && id <= max));
+    const allowedFields = new Set(["id", "name", "type", "power", "accuracy", "pp", "damageClass"]);
+    const fieldsOk = moves.every((m) => Object.keys(m).every((k) => allowedFields.has(k)));
+    const namesMatch = moves.every((m) => genMoveById.get(m.id)?.name === m.name);
+    check(`override ${file}: no field outside the allowed override schema`, fieldsOk);
+    check(`override ${file}: every override name matches gen${gen}'s move name for that id`, namesMatch);
+  }
+
+  return { report: localReport, failures: localFailures };
+}
 
 // Disputes adjudicated (via Bulbapedia, see docs/DATA-SOURCES.md) in
 // favor of OUR seeded data -- Showdown's data-file value is itself a
@@ -877,15 +963,19 @@ async function main() {
   console.log(`  live-cap checks (PokeAPI /generation/{gen}): ${liveCapChecksRun}`);
   console.log(`  known-seeder-bug warnings (disclosed, not papered over): ${warnings}`);
 
+  const rosterValidation = validateRosterAndOverrideFiles();
+  console.log("\nRoster/override structural checks (src/data/moves/rosters, src/data/moves/overrides):");
+  console.log(rosterValidation.report.join("\n"));
+
   const perMoveChecksRun = unchangedPass + changedChecked + disputes.length + warnings;
-  const checksRun = hard.length + perMoveChecksRun + liveCapChecksRun;
+  const checksRun = hard.length + perMoveChecksRun + liveCapChecksRun + rosterValidation.report.length;
   const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
   console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
   if (OFFLINE && checksRun === 0) {
     console.log("OFFLINE: no local checks for this gate — nothing verified");
   }
 
-  const totalFailures = failures.length + hardFail;
+  const totalFailures = failures.length + hardFail + rosterValidation.failures;
   if (totalFailures === 0) {
     console.log(`\nALL CHECKS PASSED${warnings ? ` (${warnings} WARN(S))` : ""}`);
     process.exit(0);

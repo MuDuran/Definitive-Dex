@@ -82,7 +82,11 @@ const VG_GEN = {
   "sword-shield": 8,
   "the-isle-of-armor": 8,
   "the-crown-tundra": 8,
-  "brilliant-diamond-and-shining-pearl": 8,
+  // Live-verified 2026-09-12 (GET https://pokeapi.co/api/v2/version-group/
+  // brilliant-diamond-shining-pearl, id 23): the real key has no "and".
+  // Fixed together with src/lib/version-groups.ts's sibling table
+  // (structurally gated by verify-evolution.mjs).
+  "brilliant-diamond-shining-pearl": 8,
   "legends-arceus": 8,
   "scarlet-violet": 9,
   "the-teal-mask": 9,

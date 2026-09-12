@@ -6,8 +6,9 @@ import gen5 from "@/data/moves/gen5.json";
 import gen6 from "@/data/moves/gen6.json";
 import gen7 from "@/data/moves/gen7.json";
 import gen8 from "@/data/moves/gen8.json";
-import swordShieldAvailability from "@/data/moves/sword-shield-availability.json";
-import type { Game, Generation } from "@/lib/games";
+import swordShieldRoster from "@/data/moves/rosters/sword-shield.json";
+import { GAMES } from "@/lib/games.ts";
+import type { Game, Generation, VersionGroupName } from "@/lib/games";
 
 // Generation-accurate move resolution for Generations I-III.
 //
@@ -62,7 +63,103 @@ const MOVES_ARRAY_BY_GEN: Record<Generation, GenMove[]> = {
   8: gen8 as GenMove[]
 };
 
-const SWORD_SHIELD_USABLE = new Set<number>(swordShieldAvailability.usableMoveIds);
+// --- Per-version-group move roster/override layer (M14-0) ---------------
+//
+// Generalizes the old one-off Sword/Shield-only move-availability flag
+// into two independent, version-group-keyed datasets a Game can opt
+// into (see the `moveRoster`/`moveOverrides` doc comments on Game in
+// src/lib/games.ts): a roster restricts WHICH moves are usable, an
+// override patches VALUES for moves that are usable. Only "sword-shield"
+// has a roster file today and no override files exist yet, so both
+// tables below are Partial and mostly/entirely empty -- deliberately: a
+// game whose moveRoster/moveOverrides names a version group with no file
+// here is a bug, not a silent no-op, so it's caught at module init
+// (the throw loop below), the same pattern src/lib/tms.ts uses for its
+// own GAMES-vs-file totality check.
+
+interface MoveRosterFile {
+  source: string;
+  maxMoveId: number;
+  usableMoveIds: number[];
+  excludedMoveIds: number[];
+}
+
+interface MoveOverrideEntry {
+  id: number;
+  name: string;
+  type?: string;
+  power?: number | null;
+  accuracy?: number | null;
+  pp?: number;
+  damageClass?: DamageClass;
+}
+
+interface MoveOverrideFile {
+  source: string;
+  moves: MoveOverrideEntry[];
+}
+
+const ROSTER_FILES: Partial<Record<VersionGroupName, MoveRosterFile>> = {
+  "sword-shield": swordShieldRoster as MoveRosterFile
+};
+
+// No src/data/moves/overrides/<vg>.json file exists yet -- M14-b adds
+// legends-arceus and lets-go-pikachu-lets-go-eevee. Table intentionally
+// empty today.
+const OVERRIDE_FILES: Partial<Record<VersionGroupName, MoveOverrideFile>> = {};
+
+// Module-init totality guard: throws immediately if any registered Game
+// declares a moveRoster/moveOverrides version group with no matching
+// file above, instead of resolving `undefined` silently at lookup time.
+for (const game of GAMES) {
+  if (game.moveRoster && !ROSTER_FILES[game.moveRoster]) {
+    throw new Error(`src/lib/moves.ts: no roster file found for version group "${game.moveRoster}" (game "${game.id}")`);
+  }
+  if (game.moveOverrides && !OVERRIDE_FILES[game.moveOverrides]) {
+    throw new Error(`src/lib/moves.ts: no override file found for version group "${game.moveOverrides}" (game "${game.id}")`);
+  }
+}
+
+const ROSTER_SETS = new Map<VersionGroupName, ReadonlySet<number>>(
+  (Object.entries(ROSTER_FILES) as [VersionGroupName, MoveRosterFile][]).map(([vg, file]) => [vg, new Set(file.usableMoveIds)])
+);
+
+const OVERRIDE_MAPS = new Map<VersionGroupName, ReadonlyMap<number, MoveOverrideEntry>>(
+  (Object.entries(OVERRIDE_FILES) as [VersionGroupName, MoveOverrideFile][]).map(([vg, file]) => [
+    vg,
+    new Map(file.moves.map((m) => [m.id, m]))
+  ])
+);
+
+// Applies `game.moveOverrides` field patches (if any) to a generation
+// move. Only fields present on the override entry are replaced; a move
+// with no matching override entry, or a game with no moveOverrides at
+// all, is returned unchanged (same object identity).
+function applyOverride(move: GenMove, game: Game): GenMove {
+  if (!game.moveOverrides) return move;
+  const override = OVERRIDE_MAPS.get(game.moveOverrides)?.get(move.id);
+  if (!override) return move;
+  return {
+    ...move,
+    ...(override.type !== undefined ? { type: override.type } : {}),
+    ...(override.power !== undefined ? { power: override.power } : {}),
+    ...(override.accuracy !== undefined ? { accuracy: override.accuracy } : {}),
+    ...(override.pp !== undefined ? { pp: override.pp } : {}),
+    ...(override.damageClass !== undefined ? { damageClass: override.damageClass } : {})
+  };
+}
+
+// Whether a move survives `game.moveRoster` filtering (if any). A game
+// with no moveRoster keeps every move.
+function isInRoster(move: GenMove, game: Game): boolean {
+  if (!game.moveRoster) return true;
+  // Fail closed, not open: the module-init totality guard above already
+  // guarantees ROSTER_SETS has an entry for every game.moveRoster in
+  // GAMES, so `undefined` here would mean that guard was bypassed
+  // (e.g. a test double) -- excluding the move is the safe default,
+  // not silently treating an unknown roster as "everything is usable".
+  return ROSTER_SETS.get(game.moveRoster)?.has(move.id) ?? false;
+}
 
 // Resolves a move's generation-accurate data by name. Returns null if
 // the move doesn't exist yet in the given generation.
@@ -70,11 +167,15 @@ export function moveForGen(name: string, gen: Generation): GenMove | null {
   return MOVES_BY_NAME_BY_GEN[gen].get(name) ?? null;
 }
 
+// Resolution order: generation value -> apply moveOverrides (if any) ->
+// drop if excluded by moveRoster (if any). Every existing game (none of
+// which set moveRoster/moveOverrides except Sword/Shield's moveRoster)
+// resolves byte-identically to the pre-M14-0 behavior.
 export function moveForGame(name: string, game: Game): GenMove | null {
   const move = moveForGen(name, game.gen);
   if (!move) return null;
-  if (game.moveAvailability === "sword-shield-usable" && !SWORD_SHIELD_USABLE.has(move.id)) return null;
-  return move;
+  const resolved = applyOverride(move, game);
+  return isInRoster(resolved, game) ? resolved : null;
 }
 
 // The full seeded move roster for a generation, as a copy (callers are
@@ -86,8 +187,6 @@ export function movesForGen(gen: Generation): GenMove[] {
 }
 
 export function movesForGame(game: Game): GenMove[] {
-  const moves = movesForGen(game.gen);
-  return game.moveAvailability === "sword-shield-usable"
-    ? moves.filter((move) => SWORD_SHIELD_USABLE.has(move.id))
-    : moves;
+  const moves = movesForGen(game.gen).map((move) => applyOverride(move, game));
+  return game.moveRoster ? moves.filter((move) => isInRoster(move, game)) : moves;
 }

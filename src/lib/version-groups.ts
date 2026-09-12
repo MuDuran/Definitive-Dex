@@ -28,7 +28,13 @@ export const VERSION_GROUP_GEN: Record<string, number> = {
   "sword-shield": 8,
   "the-isle-of-armor": 8,
   "the-crown-tundra": 8,
-  "brilliant-diamond-and-shining-pearl": 8,
+  // Live-verified 2026-09-12 (GET https://pokeapi.co/api/v2/version-group/
+  // brilliant-diamond-shining-pearl, id 23): PokeAPI's actual key is
+  // "brilliant-diamond-shining-pearl", NOT "brilliant-diamond-and-shining-
+  // pearl" (the wrong spelling this table and seed-moves.mjs's VG_GEN both
+  // carried before M14-0 -- harmless until now because no past_values
+  // entry used it). Fixed here and in VG_GEN together (structurally gated).
+  "brilliant-diamond-shining-pearl": 8,
   "legends-arceus": 8,
   "scarlet-violet": 9,
   "the-teal-mask": 9,
