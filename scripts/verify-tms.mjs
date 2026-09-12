@@ -457,7 +457,11 @@ if (usum7) {
 // ahead of its GAMES registration (M14-e registers brilliant-diamond/
 // shining-pearl) -- same staging pattern M9c used for Gen IV. Remove
 // once those games are registered.
-const PENDING_VERSION_GROUPS = new Set(["brilliant-diamond-shining-pearl"]);
+// M14-e: brilliant-diamond/shining-pearl are now registered in games.ts
+// (versionGroupName "brilliant-diamond-shining-pearl"), so its TM file is
+// no longer "pending" -- back to empty, as it was before M14-c staged the
+// file ahead of registration.
+const PENDING_VERSION_GROUPS = new Set();
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
@@ -470,11 +474,36 @@ const tmsFileNames = new Set(
 );
 
 // Every REGISTERED game must have a data file -- this direction is never
-// relaxed. A registered game silently resolving `tmsForGame` to
-// `undefined` at runtime is exactly the bug this check exists to catch.
-const missingFiles = [...versionGroupNames].filter((vg) => !tmsFileNames.has(vg));
+// relaxed, with exactly one documented exception: "legends-arceus"
+// (PLA_CAPS.hasTms: false, M14-e). PLA genuinely has no TM/HM/TR
+// mechanic at all (see the dedicated check below, and src/lib/tms.ts's
+// FILES_BY_VERSION_GROUP, which maps it to a permanent `[]` rather than
+// importing a file) -- so a MISSING file here is the correct, intended
+// state for it, not a bug. Every other registered game silently
+// resolving `tmsForGame` to `undefined` at runtime is exactly the bug
+// this check exists to catch.
+//
+// M14-e1 review (nit e): kept as a hand-maintained literal rather than
+// re-deriving it from games.ts's PARSED capabilities.hasTms (the way
+// scripts/verify-capabilities.mjs's own EXPECTED_NO_TMS allowlist does)
+// -- deliberately, not by omission. verify-capabilities.mjs already
+// parses capabilities out of games.ts and is the authority on "which
+// games have hasTms: false"; duplicating that parsing logic here too
+// would mean two independent implementations of the same regex-based
+// extraction, which is more surface for the two to silently drift out of
+// sync with each other, not less. Instead, this set stays a literal
+// cross-referenced to that gate: if a future game registers with
+// hasTms: false, scripts/verify-capabilities.mjs's EXPECTED_NO_TMS check
+// forces that PR to touch capabilities.mjs already, and the reviewer
+// checklist (mutation-test every new/extended gate) is exactly what
+// catches a matching update being forgotten here. Cross-check: this set
+// must always equal verify-capabilities.mjs's EXPECTED_NO_TMS.
+const NO_TMS_FILE_EXPECTED = new Set(["legends-arceus"]);
+const missingFiles = [...versionGroupNames].filter(
+  (vg) => !tmsFileNames.has(vg) && !NO_TMS_FILE_EXPECTED.has(vg)
+);
 check(
-  "every games.ts versionGroupName has a src/data/tms file",
+  "every games.ts versionGroupName (other than NO_TMS_FILE_EXPECTED) has a src/data/tms file",
   missingFiles.length === 0,
   `missingFiles=${JSON.stringify(missingFiles)}`
 );

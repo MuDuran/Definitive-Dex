@@ -43,7 +43,7 @@
       "5": "Black, White, Black 2 e White 2 — aventure-se em Unova.",
       "6": "X e Y, Omega Ruby e Alpha Sapphire — explore Kalos.",
       "7": "Sun, Moon, Ultra Sun e Ultra Moon em Alola, além de Let's Go Pikachu e Let's Go Eevee em Kanto.",
-      "8": "Sword e Shield em Galar, incluindo a Ilha da Armadura e a Tundra da Coroa."
+      "8": "Sword e Shield em Galar, Brilliant Diamond e Shining Pearl em Sinnoh, e Legends: Arceus em Hisui — incluindo a Ilha da Armadura e a Tundra da Coroa."
     },
     "explore": "Explorar"
   },
@@ -78,7 +78,10 @@
     "lets-go-pikachu": "Pokémon: Let's Go, Pikachu!",
     "lets-go-eevee": "Pokémon: Let's Go, Eevee!",
     "sword": "Pokémon Sword",
-    "shield": "Pokémon Shield"
+    "shield": "Pokémon Shield",
+    "brilliant-diamond": "Pokémon Brilliant Diamond",
+    "shining-pearl": "Pokémon Shining Pearl",
+    "legends-arceus": "Pokémon Legends: Arceus"
   },
   "nav": {
     "label": "Seções",
@@ -203,6 +206,7 @@
     "machineTmsOnly": "Por TM",
     "machineTmsTrs": "Por TM/TR",
     "tutor": "Tutor de movimentos",
+    "tutorPla": "Loja de movimentos",
     "egg": "Movimentos de ovo",
     "atLevel": "Nv. {level}"
   },
@@ -248,6 +252,8 @@
     "strongStyleMove": "Usar {move} no Estilo Forte {count} vezes",
     "recoilDamage": "Sofrer pelo menos {damage} de dano de recuo de seus próprios golpes sem desmaiar",
     "useItemFullMoon": "Usar {item} durante uma lua cheia",
+    "useItemDay": "Usar {item} durante o dia",
+    "useItemNight": "Usar {item} à noite",
     "unknown": "Condição especial"
   },
   "gender": {
@@ -290,6 +296,7 @@
   },
   "items": {
     "fire-stone": "Pedra do Fogo",
+    "ice-stone": "Pedra Gelo",
     "water-stone": "Pedra da Água",
     "thunder-stone": "Pedra do Trovão",
     "leaf-stone": "Pedra da Folha",
@@ -339,6 +346,9 @@
     "tower-of-waters": "Torre das Águas"
   },
   "caveats": {
-    "lgpeMoves": "Alguns valores de golpes exibidos aqui são os números principais de Sun/Moon/Ultra Sun/Ultra Moon. Let's Go Pikachu/Let's Go Eevee ajusta o poder, a precisão ou o PP de vários golpes — esses valores podem não corresponder a este jogo."
+    "plaStyles": "Os valores de movimentos exibidos são os números do Estilo Padrão de Legends: Arceus; o poder e a precisão dos Estilos Ágil e Forte não são exibidos. Movimentos de loja aparecem em \"Loja de movimentos\" apenas onde a PokeAPI os registra e podem estar incompletos.",
+    "hisuiForm": "Em Legends: Arceus esta espécie aparece em sua forma Hisuiana. Os tipos, status, habilidades, sprite e evolução exibidos são os da forma base; os movimentos listados são o conjunto de movimentos da própria forma Hisuiana em Legends: Arceus.",
+    "hisuiDex": "Algumas espécies da Pokédex de Hisui aparecem aqui em sua forma Hisuiana; esta lista mostra os dados da forma base (veja a página de cada espécie para detalhes).",
+    "galarForm": "Em Sword/Shield esta espécie aparece em sua forma Galariana; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base."
   }
 }

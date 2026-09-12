@@ -10,6 +10,8 @@ import { dexMembershipsForGame, highlightedDexMembershipsForGame, requestedDexFo
 import { availableSpeciesIdsForGame, existsInGame } from "@/lib/availability.ts";
 import { moveForGame, moveForGen, movesForGame } from "@/lib/moves.ts";
 
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_FILE = join(__dirname, "..", "src", "data", "species", "sword-shield-availability.json");
 const ORACLE_FILE = join(__dirname, "fixtures", "sword-shield-unavailable-oracle.json");
@@ -262,54 +264,34 @@ if (sword && shield) {
 }
 
 // ---------------------------------------------------------------------
-// M14-a: offline, resolver-level checks for the two new GameAvailability
-// rules (national-cap, dex-union) added in M14-0. Synthetic Game test
-// doubles are built from a REAL game's capabilities (so the shape stays
-// honest without hand-duplicating GameCapabilities) -- these test
-// doubles are never pushed into GAMES; that stays M14-e's job.
+// M14-a/M14-e: offline, resolver-level checks for the two new
+// GameAvailability rules (national-cap, dex-union) added in M14-0.
+// M14-e registered brilliant-diamond/shining-pearl/legends-arceus in
+// GAMES, so these now read the REAL registry entries instead of the
+// synthetic test doubles M14-a used ahead of registration -- the pinned
+// expected numbers (493, 242, the specific species checks) are unchanged.
 // ---------------------------------------------------------------------
 {
-  const capabilitiesShape = sword?.capabilities ?? shield?.capabilities;
-  check("a real game exists to borrow capabilities shape from", !!capabilitiesShape);
+  const bdsp = GAMES.find((g) => g.id === "brilliant-diamond");
+  check('GAMES has a "brilliant-diamond" entry', !!bdsp);
+  const pla = GAMES.find((g) => g.id === "legends-arceus");
+  check('GAMES has a "legends-arceus" entry', !!pla);
 
   // national-cap: BDSP's rule (M14 plan decision 1) -- a flat 1..493
   // ceiling well below Gen VIII's own 905 species cap.
-  const bdspTestDouble = {
-    id: "test-national-cap-bdsp",
-    gen: 8,
-    region: "sinnoh",
-    pokedexes: ["original-sinnoh"],
-    versionGroupId: 23,
-    versionGroupName: "brilliant-diamond-shining-pearl",
-    flavorVersions: [],
-    capabilities: capabilitiesShape,
-    availability: { kind: "national-cap", max: 493 }
-  };
-  check("national-cap: #1 is in (BDSP test double, max 493)", existsInGame(1, bdspTestDouble));
-  check("national-cap: #493 is in (BDSP test double, max 493)", existsInGame(493, bdspTestDouble));
-  check("national-cap: #494 is out (BDSP test double, max 493)", !existsInGame(494, bdspTestDouble));
-  check("national-cap: #899 is out (BDSP test double, max 493)", !existsInGame(899, bdspTestDouble));
-  const bdspAvailable = availableSpeciesIdsForGame(bdspTestDouble);
+  check("national-cap: #1 is in (brilliant-diamond, max 493)", existsInGame(1, bdsp));
+  check("national-cap: #493 is in (brilliant-diamond, max 493)", existsInGame(493, bdsp));
+  check("national-cap: #494 is out (brilliant-diamond, max 493)", !existsInGame(494, bdsp));
+  check("national-cap: #899 is out (brilliant-diamond, max 493)", !existsInGame(899, bdsp));
+  const bdspAvailable = availableSpeciesIdsForGame(bdsp);
   check("national-cap: available set size == 493", bdspAvailable.size === 493, `got ${bdspAvailable.size}`);
 
   // dex-union over ["hisui"]: PLA's rule (M14 plan decision 2) -- the
   // Hisui dex is the game's complete, closed roster.
-  const plaTestDouble = {
-    id: "test-dex-union-pla",
-    gen: 8,
-    region: "hisui",
-    pokedexes: ["hisui"],
-    versionGroupId: 24,
-    versionGroupName: "legends-arceus",
-    flavorVersions: [],
-    capabilities: capabilitiesShape,
-    availability: { kind: "dex-union" },
-    closedDex: true
-  };
-  check("dex-union(hisui): Rowlet (#722) is in", existsInGame(722, plaTestDouble));
-  check("dex-union(hisui): Bulbasaur (#1) is out", !existsInGame(1, plaTestDouble));
-  check("dex-union(hisui): Wyrdeer (#899) is in", existsInGame(899, plaTestDouble));
-  const plaAvailable = availableSpeciesIdsForGame(plaTestDouble);
+  check("dex-union(hisui): Rowlet (#722) is in", existsInGame(722, pla));
+  check("dex-union(hisui): Bulbasaur (#1) is out", !existsInGame(1, pla));
+  check("dex-union(hisui): Wyrdeer (#899) is in", existsInGame(899, pla));
+  const plaAvailable = availableSpeciesIdsForGame(pla);
   const hisuiDexPath = join(__dirname, "..", "src", "data", "dex", "hisui.json");
   const hisuiDex = JSON.parse(readFileSync(hisuiDexPath, "utf8"));
   check(
@@ -334,20 +316,144 @@ if (sword && shield) {
   // game.pokedexes.join("|") depending on rule kind).
   check(
     "availableSpeciesIdsForGame caches: national-cap repeat call returns the same Set instance",
-    availableSpeciesIdsForGame(bdspTestDouble) === bdspAvailable
+    availableSpeciesIdsForGame(bdsp) === bdspAvailable
   );
   check(
     "availableSpeciesIdsForGame caches: dex-union repeat call returns the same Set instance",
-    availableSpeciesIdsForGame(plaTestDouble) === plaAvailable
+    availableSpeciesIdsForGame(pla) === plaAvailable
   );
   // A second, distinct game object with the identical rule shape must
   // also hit the same cache entry (cached by rule content, not by
   // object identity).
-  const bdspTestDoubleClone = { ...bdspTestDouble, availability: { kind: "national-cap", max: 493 } };
+  const bdspClone = { ...bdsp, availability: { kind: "national-cap", max: 493 } };
   check(
     "availableSpeciesIdsForGame caches: a distinct object with the same national-cap max reuses the cached Set",
-    availableSpeciesIdsForGame(bdspTestDoubleClone) === bdspAvailable
+    availableSpeciesIdsForGame(bdspClone) === bdspAvailable
   );
+}
+
+// ---------------------------------------------------------------------
+// M14-e1 (hardened in the M14-e1 review, F1): hisui-form-species.json /
+// galar-form-species.json (the Hisuian/Galarian-form caveat mechanism).
+//
+// F1 finding: the ORIGINAL version of this gate re-derived its "live"
+// cross-check with the exact same `.endsWith("-hisui"/"-galar")`
+// predicate the seeder itself used -- so it could never catch a bug IN
+// that predicate (and didn't: it missed Darmanitan/555, whose varieties
+// are "darmanitan-galar-standard"/"darmanitan-galar-zen", not something
+// ending in "-galar"). This gate is now genuinely independent: its pinned
+// assertion is checked against scripts/fixtures/regional-forms-<date>.json,
+// a FROZEN enumeration of Bulbapedia's "Regional form" article's own list
+// table (parsed from that page's wikitext by a human/one-off script run,
+// not by re-running the seeder's PokeAPI-varieties predicate) intersected
+// with the relevant dex id sets. The live PokeAPI re-derivation below
+// (skippable with --offline) is a THIRD, corroborating source using the
+// corrected segment-boundary predicate -- kept because it catches PokeAPI
+// data churn the frozen fixture wouldn't, but no longer the only check.
+// ---------------------------------------------------------------------
+{
+  const hisuiFormPath = join(__dirname, "..", "src", "data", "forms", "hisui-form-species.json");
+  const galarFormPath = join(__dirname, "..", "src", "data", "forms", "galar-form-species.json");
+  const hisuiForm = JSON.parse(readFileSync(hisuiFormPath, "utf8"));
+  const galarForm = JSON.parse(readFileSync(galarFormPath, "utf8"));
+  const hisuiFormIds = hisuiForm.map((e) => e.id);
+
+  const isSortedUniqueIntArray = (arr) =>
+    Array.isArray(arr) && arr.every(Number.isInteger) && arr.every((id, i) => i === 0 || arr[i - 1] < id);
+  check(
+    "hisui-form-species.json is an array of {id, variety}, sorted/deduplicated by id",
+    Array.isArray(hisuiForm) &&
+      hisuiForm.every((e) => Number.isInteger(e.id) && typeof e.variety === "string" && e.variety.length > 0) &&
+      isSortedUniqueIntArray(hisuiFormIds)
+  );
+  check(
+    "every hisui-form-species.json variety contains a 'hisui' name segment (matches the seeder's corrected predicate)",
+    hisuiForm.every((e) => /(^|-)hisui(-|$)/.test(e.variety)),
+    `offenders=${JSON.stringify(hisuiForm.filter((e) => !/(^|-)hisui(-|$)/.test(e.variety)))}`
+  );
+  check("galar-form-species.json is a sorted, deduplicated array of ids", isSortedUniqueIntArray(galarForm));
+
+  const hisuiDex = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "dex", "hisui.json"), "utf8"));
+  const hisuiDexIds = new Set(hisuiDex.map((e) => e.id));
+  const galarDexIds = new Set(
+    ["galar", "isle-of-armor", "crown-tundra"].flatMap((f) =>
+      JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "dex", `${f}.json`), "utf8")).map((e) => e.id)
+    )
+  );
+
+  // Independent source: the frozen Bulbapedia fixture, intersected with
+  // the relevant dex id sets (a Bulbapedia-listed regional form whose
+  // species isn't in this project's dex data shouldn't be expected to
+  // appear in the seeded file either -- see F1's discussion).
+  const FIXTURE_PATH = join(__dirname, "fixtures", "regional-forms-2026-09-12.json");
+  const fixture = JSON.parse(readFileSync(FIXTURE_PATH, "utf8"));
+  check("regional-forms fixture is present and has a source URL + capture date", !!fixture.source && !!fixture.captureDate);
+  const expectedHisuiFromFixture = fixture.hisuiFormSpeciesIds.filter((id) => hisuiDexIds.has(id));
+  const expectedGalarFromFixture = fixture.galarFormSpeciesIds.filter((id) => galarDexIds.has(id));
+  check(
+    "hisui-form-species.json ids equal the Bulbapedia fixture ∩ hisui.json (independent source)",
+    sameSet(new Set(hisuiFormIds), new Set(expectedHisuiFromFixture)),
+    `got=${JSON.stringify(hisuiFormIds)} fixture∩dex=${JSON.stringify(expectedHisuiFromFixture)}`
+  );
+  check(
+    "galar-form-species.json ids equal the Bulbapedia fixture ∩ the three Galar dexes (independent source)",
+    sameSet(new Set(galarForm), new Set(expectedGalarFromFixture)),
+    `got=${JSON.stringify(galarForm)} fixture∩dex=${JSON.stringify(expectedGalarFromFixture)}`
+  );
+  // Named regression check for the specific F1 bug (Darmanitan/555).
+  check("galar-form-species.json includes Darmanitan (555) -- the F1 regression", galarForm.includes(555));
+
+  // Every id in these lists must actually be a member of the relevant
+  // dex(es) -- a stale id (species removed from the dex, or never
+  // belonged) would misfire the detail-page caveat for a game where the
+  // species doesn't even appear.
+  check(
+    "every hisui-form-species.json id is a member of src/data/dex/hisui.json",
+    hisuiFormIds.every((id) => hisuiDexIds.has(id)),
+    `offenders=${JSON.stringify(hisuiFormIds.filter((id) => !hisuiDexIds.has(id)))}`
+  );
+  check(
+    "every galar-form-species.json id is a member of one of the three Galar dexes",
+    galarForm.every((id) => galarDexIds.has(id)),
+    `offenders=${JSON.stringify(galarForm.filter((id) => !galarDexIds.has(id)))}`
+  );
+
+  if (OFFLINE) {
+    report.push("SKIPPED (offline): hisui/galar-form-species live PokeAPI re-derivation cross-check");
+  } else {
+    // Corrected segment-boundary predicate (matches scripts/seed-form-
+    // species.mjs's fix) -- NOT `.endsWith(...)`, so this re-derivation
+    // itself would have caught the F1 bug rather than reproducing it.
+    const rederiveFormIds = async (ids, segment) => {
+      const regex = new RegExp(`(^|-)${segment}(-|$)`);
+      const found = [];
+      let idx = 0;
+      const list = Array.from(ids);
+      async function worker() {
+        while (idx < list.length) {
+          const id = list[idx++];
+          const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
+          if (!res.ok) continue;
+          const species = await res.json();
+          if (species.varieties.some((v) => regex.test(v.pokemon.name))) found.push(id);
+        }
+      }
+      await Promise.all(Array.from({ length: 8 }, worker));
+      return found.sort((a, b) => a - b);
+    };
+    const liveHisui = await rederiveFormIds(hisuiDexIds, "hisui");
+    const liveGalar = await rederiveFormIds(galarDexIds, "galar");
+    check(
+      "live PokeAPI re-derivation (corrected predicate) of hisui-form-species matches the committed file",
+      sameSet(new Set(liveHisui), new Set(hisuiFormIds)),
+      `live=${JSON.stringify(liveHisui)} committed=${JSON.stringify(hisuiFormIds)}`
+    );
+    check(
+      "live PokeAPI re-derivation (corrected predicate) of galar-form-species matches the committed file",
+      sameSet(new Set(liveGalar), new Set(galarForm)),
+      `live=${JSON.stringify(liveGalar)} committed=${JSON.stringify(galarForm)}`
+    );
+  }
 }
 
 console.log(report.join("\n"));

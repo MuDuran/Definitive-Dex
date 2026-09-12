@@ -5,6 +5,7 @@ import { TypeBadge } from "@/components/TypeBadge";
 import { usePokemon } from "@/lib/pokeapi/hooks";
 import { moveForGame, type GenMove } from "@/lib/moves";
 import { machineForMove, type TmEntry } from "@/lib/tms";
+import { learnsetVarietyForGame } from "@/lib/forms";
 import type { Game } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
 
@@ -67,7 +68,14 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
   const tClass = useTranslations("damageClass");
   const tCaveats = useTranslations("caveats");
 
-  const pokemonQuery = usePokemon(nationalId);
+  // M14-e1 review (F2/F3): PokeAPI attaches some species' entire Legends:
+  // Arceus learnset to a named VARIETY rather than the default/national-id
+  // pokemon (e.g. "growlithe-hisui", "basculin-white-striped") -- fetching
+  // by nationalId for these would silently render an empty (or, for
+  // Sneasel, a wrong-but-nonempty) move table. See src/lib/forms.ts's
+  // learnsetVarietyForGame for the full citation and species list.
+  const learnsetVariety = learnsetVarietyForGame(nationalId, game.id);
+  const pokemonQuery = usePokemon(learnsetVariety ?? nationalId);
 
   if (pokemonQuery.isPending) {
     return (
@@ -104,9 +112,9 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
         {t("movesGameNote", { game: tGames(game.id) })}
       </p>
 
-      {game.movesDivergeFromMainline && (
+      {game.moveCaveat && (
         <div className="mt-3 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {tCaveats("lgpeMoves")}
+          {tCaveats(game.moveCaveat)}
         </div>
       )}
 
@@ -141,7 +149,22 @@ export function MoveTable({ nationalId, game }: { nationalId: number; game: Game
                     ? game.capabilities.hasTrs
                       ? tMethods("machineTmsTrs")
                       : tMethods("machineTmsOnly")
-                    : tMethods(method)}
+                    : // Coordinator decision (M14-e1 review follow-up): Legends:
+                      // Arceus has no held-item/TM/tutor MACHINE mechanic, but
+                      // PokeAPI's "tutor" learn-method tag under legends-arceus
+                      // is this game's actual move-shop moves (confirmed
+                      // present, though not proven exhaustive -- see
+                      // caveats.plaStyles). Rendered under "Move shop"
+                      // ("Loja de movimentos") instead of the mainline "Move
+                      // tutor" label so the heading doesn't imply the NPC
+                      // move-tutor mechanic PLA doesn't have. One game only,
+                      // so a documented inline check (matching this same
+                      // ternary's existing style for the machine label
+                      // above) rather than a new capability/table -- no
+                      // other game needs this distinction.
+                      method === "tutor" && game.id === "legends-arceus"
+                      ? tMethods("tutorPla")
+                      : tMethods(method)}
                 </h3>
                 <div className="mt-2 overflow-x-auto rounded-lg border border-line">
                   <table className="w-full min-w-max border-collapse text-left text-sm">

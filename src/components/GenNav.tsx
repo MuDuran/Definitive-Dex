@@ -40,7 +40,13 @@ export function GenNav() {
     // TMs is an in-page anchor with no route of its own, so its hash
     // isn't tracked here — it never renders as the active link.
     { href: `${base}${dexQuery}#dex`, label: t("dex"), active: isGenPage },
-    { href: `${base}${dexQuery}#tms`, label: tmsLabel, active: false },
+    // Legends: Arceus (PLA_CAPS.hasTms: false, M14-e): there is no TM
+    // section on the gen page at all (TmList renders nothing), so this
+    // link must not exist either -- it would point at an anchor with
+    // nothing there.
+    ...(activeGame.capabilities.hasTms
+      ? [{ href: `${base}${dexQuery}#tms`, label: tmsLabel, active: false }]
+      : []),
     { href: `/gen/${gen}/moves${plainQuery}`, label: t("moves"), active: isMoves },
     {
       href: `/gen/${gen}/type-chart${plainQuery}`,

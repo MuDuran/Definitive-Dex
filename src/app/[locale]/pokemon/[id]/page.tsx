@@ -14,6 +14,7 @@ import { existsInGame } from "@/lib/availability";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
+import { regionalFormCaveatFor } from "@/lib/forms";
 
 // Pokémon detail page. Handles id validation, game-context resolution and
 // the "doesn't exist in this game" fork; renders the generation-accurate
@@ -72,6 +73,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const t = await getTranslations("detail");
   const tGames = await getTranslations("games");
   const tDex = await getTranslations("dex");
+  const tCaveats = await getTranslations("caveats");
   // Carries the arriving ?dex= (or its resolved fallback) back to the
   // regional dex page, so following the back link from a
   // ?dex=kalos-coastal detail page returns to the Coastal tab rather
@@ -122,6 +124,16 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const gameDexNumber = gameDex?.entryNumber;
   const types = pokemonTypesForGen(nationalId, game.gen, entry.types);
   const sprite = spriteForGame(nationalId, game);
+
+  // Hisuian/Galarian-form caveat (M14-e1, see src/lib/forms.ts): this
+  // species' Hisui/Galar dex entry is actually a regional form, but the
+  // page below renders the BASE form's types/stats/abilities/sprite/
+  // evolution (form data is out of scope until M16). Game-gated (not just
+  // dex-membership-gated) so a species that has both forms doesn't wrongly
+  // show the note for a game whose dex isn't the one carrying that form --
+  // e.g. Growlithe exists in Sword/Shield's own Galar dex too, but as its
+  // ordinary Kantonian form there, not Hisuian.
+  const formCaveat = regionalFormCaveatFor(game.id, nationalId);
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-14">
@@ -198,6 +210,12 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
             name: capitalize(entry.name),
             game: tGames(game.id)
           })}
+        </div>
+      )}
+
+      {formCaveat && (
+        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+          {tCaveats(formCaveat)}
         </div>
       )}
 

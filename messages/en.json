@@ -43,7 +43,7 @@
       "5": "Black, White, Black 2 & White 2 — venture into Unova.",
       "6": "X & Y, Omega Ruby & Alpha Sapphire — explore Kalos.",
       "7": "Sun, Moon, Ultra Sun & Ultra Moon in Alola, plus Let's Go Pikachu & Let's Go Eevee in Kanto.",
-      "8": "Sword & Shield in Galar, including the Isle of Armor and Crown Tundra."
+      "8": "Sword & Shield in Galar, Brilliant Diamond & Shining Pearl in Sinnoh, and Legends: Arceus in Hisui — including the Isle of Armor and Crown Tundra."
     },
     "explore": "Explore"
   },
@@ -78,7 +78,10 @@
     "lets-go-pikachu": "Pokémon: Let's Go, Pikachu!",
     "lets-go-eevee": "Pokémon: Let's Go, Eevee!",
     "sword": "Pokémon Sword",
-    "shield": "Pokémon Shield"
+    "shield": "Pokémon Shield",
+    "brilliant-diamond": "Pokémon Brilliant Diamond",
+    "shining-pearl": "Pokémon Shining Pearl",
+    "legends-arceus": "Pokémon Legends: Arceus"
   },
   "nav": {
     "label": "Sections",
@@ -203,6 +206,7 @@
     "machineTmsOnly": "By TM",
     "machineTmsTrs": "By TM/TR",
     "tutor": "Move tutor",
+    "tutorPla": "Move shop",
     "egg": "Egg moves",
     "atLevel": "Lv. {level}"
   },
@@ -248,6 +252,8 @@
     "strongStyleMove": "Use {move} in Strong Style {count} times",
     "recoilDamage": "Take at least {damage} recoil damage from its own moves without fainting",
     "useItemFullMoon": "Use {item} during a full moon",
+    "useItemDay": "Use {item} during the day",
+    "useItemNight": "Use {item} at night",
     "unknown": "Special condition"
   },
   "gender": {
@@ -290,6 +296,7 @@
   },
   "items": {
     "fire-stone": "Fire Stone",
+    "ice-stone": "Ice Stone",
     "water-stone": "Water Stone",
     "thunder-stone": "Thunder Stone",
     "leaf-stone": "Leaf Stone",
@@ -339,6 +346,9 @@
     "tower-of-waters": "Tower of Waters"
   },
   "caveats": {
-    "lgpeMoves": "Some move values shown here are the mainline Sun/Moon/Ultra Sun/Ultra Moon figures. Let's Go Pikachu/Let's Go Eevee adjusts a number of moves' power, accuracy or PP — these may not match this game."
+    "plaStyles": "Move values shown are Legends: Arceus Standard Style figures; Agile and Strong Style power and accuracy are not shown. Move-shop moves appear under \"Move shop\" only where PokeAPI records them and may be incomplete.",
+    "hisuiForm": "In Legends: Arceus this species appears as its Hisuian form. Types, stats, abilities, sprite and evolution shown are the base form's; the moves listed are the Hisuian form's own Legends: Arceus learnset.",
+    "hisuiDex": "Some species in the Hisui Pokédex appear here as their Hisuian form; this list shows base-form data (see each entry's page for details).",
+    "galarForm": "In Sword/Shield this species appears as its Galarian form; the types, stats, abilities, sprite, evolution and moves shown are the base form's."
   }
 }

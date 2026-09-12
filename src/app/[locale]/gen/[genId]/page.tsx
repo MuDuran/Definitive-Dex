@@ -69,6 +69,12 @@ export default async function GenPage(
 
       <DexTabs />
 
+      {activeDex === "hisui" && (
+        <p className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+          {t("caveats.hisuiDex")}
+        </p>
+      )}
+
       <DexGrid key={activeDex} gen={gen} pokedex={activeDex} game={activeGame} />
 
       <TmList game={activeGame} />

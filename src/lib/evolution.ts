@@ -223,6 +223,44 @@ const PLA_METHOD_OVERRIDE: Record<number, EvoMethod> = {
   476: { kind: "useItem", item: "thunder-stone" } // Probopass
 };
 
+// M14-e1: Legends: Arceus has no held-item mechanic at all (PLA_CAPS.
+// hasHeldItems: false -- Bulbapedia "Pokémon Legends: Arceus" Features:
+// "Abilities, held items, breeding, Eggs, and Pokérus have been
+// removed"), so rendering a mainline "level up holding X" detail
+// (`levelHoldingItem`) under this game is simply false: nothing can hold
+// an item in PLA. Bulbapedia's own item pages document the actual PLA
+// replacement mechanic for every held-item evolution reachable in the
+// Hisui dex -- the item is USED ON the Pokémon directly (the same
+// exposure mechanic PLA_TRADE_REWRITE's "sameItem" case already models
+// for trade-item evolutions), with any day/night qualifier preserved.
+// Verified live 2026-09-12 against each item's own Bulbapedia page:
+//   - "Razor Claw": "the Razor Claw simply has to be used on Sneasel
+//     during the night or Hisuian Sneasel during the day to evolve them"
+//     -- Sneasel -> Weavile (night), Sneasel -> Sneasler (day).
+//   - "Razor Fang": "the Razor Fang causes Gligar to evolve into
+//     Gliscor when used during the night."
+//   - "Oval Stone": "Happiny evolves into Chansey when exposed to an
+//     Oval Stone during the day."
+// These are the only three held-item mainline evolutions whose species
+// are reachable in the Hisui dex (Feebas/Milotic's Prism Scale evolution
+// is not: neither species is a hisui.json member) -- so this rewrite is
+// applied generally (any `levelHoldingItem` detail selected for a
+// legends-arceus caller), not species-keyed, since the underlying rule
+// ("PLA never has held items; it always uses the item instead") is
+// unconditional, and a species-keyed allowlist would silently render the
+// old wrong wording for any future PokeAPI addition instead of failing
+// loudly. `useItemDay`/`useItemNight` are new EvoMethod kinds (a plain
+// `useItem` would drop the day/night qualifier Bulbapedia's wording
+// requires); a `levelHoldingItem` with no time_of_day (none exist in the
+// three cases above, but guarded for completeness) falls back to plain
+// `useItem`.
+function rewritePlaHeldItem(method: EvoMethod): EvoMethod {
+  if (method.kind !== "levelHoldingItem" || method.item == null) return method;
+  if (method.time === "day") return { kind: "useItemDay", item: method.item };
+  if (method.time === "night") return { kind: "useItemNight", item: method.item };
+  return { kind: "useItem", item: method.item };
+}
+
 // Curated version-locked evolution kinds: PokeAPI tags mutually-exclusive
 // per-GAME evolution details/branches under ONE shared version_group when
 // a version-group pairs two games whose evolution outcome genuinely
@@ -462,6 +500,8 @@ export interface EvoMethod {
     | "strongStyleMove"
     | "recoilDamage"
     | "useItemFullMoon"
+    | "useItemDay"
+    | "useItemNight"
     | "unknown";
   level?: number;
   item?: string;
@@ -705,11 +745,25 @@ function pickDetailsForStage(
   const picked = pickDetail(details, gen, versionGroupName, gameId, region);
   if (picked === undefined) {
     if (details.length === 0) {
-      // Preserve the historical unknown-method stage for source links that
-      // have no evolution details AT ALL (notably Phione -> Manaphy).
-      // Downstream unknown-kind gates intentionally account for this
-      // documented PokeAPI exception.
-      return [{ detail: undefined, exact: false }];
+      // M14-e1 fix: a child chain-link with ZERO evolution_details (only
+      // known case: Phione -> Manaphy) does not mean "PokeAPI knows this
+      // evolves by some undocumented method" -- Bulbapedia's Phione page
+      // states verbatim: "It is not known to evolve into or from any
+      // other Pokémon, but can be obtained by breeding Manaphy or another
+      // Phione with Ditto." (a breeding relationship, not an evolution).
+      // Rendering this as an "unknown"/"Special condition"
+      // evolution stage (the previous behavior, now became user-visible
+      // once M14 gave PLA/BDSP UI a Phione/Manaphy chain to render) was
+      // simply wrong, not merely incomplete. Prune the child entirely --
+      // the same "this evolution doesn't happen" treatment R3 already
+      // uses just below for a details[] that real methods but all
+      // game-inapplicable -- so Manaphy renders as a root species and
+      // Phione's chain shows no further stage ("does not evolve").
+      // scripts/verify-evolution.mjs's former "documented PokeAPI
+      // exception" allowlist for this pair is removed accordingly (an
+      // empty-details child is no longer expected to surface as an
+      // unknown-kind stage anywhere).
+      return [];
     }
     // M14-d fix round 2 (item 4): `details` was non-empty, but R3
     // (GAMES_WITHOUT_REGIONAL_FORMS) stripped EVERY candidate for this
@@ -924,7 +978,14 @@ function resolvePickedMethod(
     if (forced) return { ...forced };
   }
 
-  const method = methodFromDetail(picked.detail, targetSpeciesId);
+  let method = methodFromDetail(picked.detail, targetSpeciesId);
+
+  // M14-e1: Legends: Arceus has no held-item mechanic -- rewrite a
+  // "level up holding X" detail into its Bulbapedia-documented
+  // item-exposure equivalent. See rewritePlaHeldItem's comment.
+  if (gameId === "legends-arceus") {
+    method = rewritePlaHeldItem(method);
+  }
 
   // M14-d fix round 2 (item 5a): Legends: Arceus has no trading -- rewrite
   // a trade-based method into its Bulbapedia-documented item-exposure

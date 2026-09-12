@@ -11,10 +11,19 @@ export function useGeneration(genId: number) {
   });
 }
 
-export function usePokemon(nationalId: number) {
+// M14-e1 review (F2): accepts either a national id (the ordinary case,
+// every game) or a PokeAPI pokemon slug/variety name (e.g.
+// "growlithe-hisui") -- PokeAPI's `/pokemon/{id_or_name}` endpoint
+// resolves both the same way, and a variety slug is exactly what
+// src/lib/forms.ts's `learnsetVarietyForGame` returns for the handful of
+// species whose Legends: Arceus learnset actually lives on a named
+// variety rather than the default/national-id pokemon. Query key includes
+// the raw value either way, so a variety and its species' national id
+// cache independently (they're genuinely different PokeAPI resources).
+export function usePokemon(idOrName: number | string) {
   return useQuery({
-    queryKey: ["pokemon", nationalId],
-    queryFn: () => fetchPokeApi<Pokemon>(`/pokemon/${nationalId}`)
+    queryKey: ["pokemon", idOrName],
+    queryFn: () => fetchPokeApi<Pokemon>(`/pokemon/${idOrName}`)
   });
 }
 

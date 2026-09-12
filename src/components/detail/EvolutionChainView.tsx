@@ -186,6 +186,10 @@ function methodLabel(
       return t("recoilDamage", { damage: method.damage ?? 0 });
     case "useItemFullMoon":
       return t("useItemFullMoon", { item: method.item ? itemLabel(method.item, tItems) : "" });
+    case "useItemDay":
+      return t("useItemDay", { item: method.item ? itemLabel(method.item, tItems) : "" });
+    case "useItemNight":
+      return t("useItemNight", { item: method.item ? itemLabel(method.item, tItems) : "" });
     case "unknown":
       return t("unknown");
     default:

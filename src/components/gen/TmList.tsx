@@ -16,6 +16,17 @@ function prettify(name: string): string {
 const KIND_ORDER: Record<TmEntry["kind"], number> = { tm: 0, tr: 1, hm: 2 };
 
 export async function TmList({ game }: { game: Game }) {
+  // Legends: Arceus (M14-e, PLA_CAPS): no TMs, HMs or TRs exist at all --
+  // there is no machine mechanic in this game (Bulbapedia's "Pokémon
+  // Legends: Arceus" Trivia "To not feature" list includes TMs; HMs were
+  // already removed generation-wide starting Gen VII; TRs are a Sword/
+  // Shield-only mechanic). Rendering an empty table (or a "0 TMs" note)
+  // would be a section with nothing useful to show and no way to reach
+  // it besides scrolling past it, since GenNav also drops the TMs anchor
+  // link entirely for these games (see GenNav.tsx) -- so this renders
+  // nothing rather than adding a note nobody is navigated to.
+  if (!game.capabilities.hasTms) return null;
+
   const t = await getTranslations("tms");
   const tGames = await getTranslations("games");
 

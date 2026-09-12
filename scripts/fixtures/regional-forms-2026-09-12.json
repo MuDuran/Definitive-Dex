@@ -1,0 +1,8 @@
+{
+  "source": "https://bulbapedia.bulbagarden.net/wiki/Regional_form",
+  "sourceRevisionId": 4624238,
+  "captureDate": "2026-09-12",
+  "description": "Frozen enumeration of the 'List of regional forms' table's national ids, one row per (species, region) pair, parsed from the page's own wikitext (each row's 'Region (Generation)' cell links to Alola/Galar/Hisui/Paldea). Used as an independent second source for src/data/forms/hisui-form-species.json and galar-form-species.json (PokeAPI pokemon-species varieties is the primary source) -- reviewer-required (M14-e1 review, F1) after a PokeAPI-only derivation missed Darmanitan (555, varieties darmanitan-galar-standard/darmanitan-galar-zen -- no plain '-galar' suffix).",
+  "hisuiFormSpeciesIds": [58, 59, 100, 101, 157, 211, 215, 503, 549, 570, 571, 628, 705, 706, 713, 724],
+  "galarFormSpeciesIds": [52, 77, 78, 79, 80, 83, 110, 122, 144, 145, 146, 199, 222, 263, 264, 554, 555, 562, 618]
+}

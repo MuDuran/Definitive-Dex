@@ -538,7 +538,10 @@ const HARD_GAMES = [
   { id: "lets-go-pikachu", versionGroupName: "lets-go-pikachu-lets-go-eevee", gen: 7 },
   { id: "lets-go-eevee", versionGroupName: "lets-go-pikachu-lets-go-eevee", gen: 7 },
   { id: "sword", versionGroupName: "sword-shield", gen: 8 },
-  { id: "shield", versionGroupName: "sword-shield", gen: 8 }
+  { id: "shield", versionGroupName: "sword-shield", gen: 8 },
+  { id: "brilliant-diamond", versionGroupName: "brilliant-diamond-shining-pearl", gen: 8 },
+  { id: "shining-pearl", versionGroupName: "brilliant-diamond-shining-pearl", gen: 8 },
+  { id: "legends-arceus", versionGroupName: "legends-arceus", gen: 8 }
 ];
 
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));
@@ -574,7 +577,10 @@ const EXPECTED_NON_DEFAULT_CAPS = [
   { id: "lets-go-pikachu", raw: "LETS_GO_CAPS" },
   { id: "lets-go-eevee", raw: "LETS_GO_CAPS" },
   { id: "sword", raw: "GALAR_CAPS" },
-  { id: "shield", raw: "GALAR_CAPS" }
+  { id: "shield", raw: "GALAR_CAPS" },
+  { id: "brilliant-diamond", raw: "BDSP_CAPS" },
+  { id: "shining-pearl", raw: "BDSP_CAPS" },
+  { id: "legends-arceus", raw: "PLA_CAPS" }
 ];
 const nonDefaultById = new Map(EXPECTED_NON_DEFAULT_CAPS.map((e) => [e.id, e.raw]));
 
@@ -664,7 +670,10 @@ for (const [vg, hasTms] of vgHasTms) {
 // has TM01-TM60).
 // ---------------------------------------------------------------------
 
-const EXPECTED_NO_TMS = [];
+// M14-e: Legends: Arceus is the first hasTms:false game (PLA_CAPS) --
+// see that constant's comment in src/lib/games.ts for the Bulbapedia
+// citation (TMs listed under the "To not feature" Trivia bullet).
+const EXPECTED_NO_TMS = ["legends-arceus"];
 // Fix round (M12 Task d): Gen I-II's six games join Let's Go Pikachu/Eevee
 // here now that they resolve to NO_ABILITIES_CAPS instead of DEFAULT_CAPS
 // (abilities don't exist before Generation 3).
@@ -676,17 +685,36 @@ const EXPECTED_NO_ABILITIES = [
   "silver",
   "crystal",
   "lets-go-pikachu",
-  "lets-go-eevee"
+  "lets-go-eevee",
+  // M14-e: Legends: Arceus (PLA_CAPS) -- Bulbapedia "Pokémon Legends:
+  // Arceus" Features: "Abilities, held items, breeding, Eggs, and
+  // Pokérus have been removed."
+  "legends-arceus"
 ];
 // HMs were removed from the series entirely starting Generation VII
 // (Ride Pokémon replace them) -- ALL SIX Gen VII games have zero HMs,
-// not just Let's Go Pikachu/Eevee.
-const EXPECTED_NO_HMS = ["sun", "moon", "ultra-sun", "ultra-moon", "lets-go-pikachu", "lets-go-eevee", "sword", "shield"];
+// not just Let's Go Pikachu/Eevee. BDSP (M14-e) also has none -- the
+// Pokétch's Hidden Moves app replaces them (see BDSP_CAPS's comment) --
+// and Legends: Arceus a fortiori has none (no machine mechanic at all).
+const EXPECTED_NO_HMS = [
+  "sun",
+  "moon",
+  "ultra-sun",
+  "ultra-moon",
+  "lets-go-pikachu",
+  "lets-go-eevee",
+  "sword",
+  "shield",
+  "brilliant-diamond",
+  "shining-pearl",
+  "legends-arceus"
+];
 // Fix round 2 (M12 Task d, review item 2): held items debut in
 // Generation II (Bulbapedia), so Red/Blue/Yellow (Generation I) join
 // Let's Go Pikachu/Eevee (M12) here now that they resolve to
-// NO_ABILITIES_NO_HELD_ITEMS_CAPS instead of NO_ABILITIES_CAPS.
-const EXPECTED_NO_HELD_ITEMS = ["red", "blue", "yellow", "lets-go-pikachu", "lets-go-eevee"];
+// NO_ABILITIES_NO_HELD_ITEMS_CAPS instead of NO_ABILITIES_CAPS. M14-e:
+// Legends: Arceus also has no held items (see EXPECTED_NO_ABILITIES).
+const EXPECTED_NO_HELD_ITEMS = ["red", "blue", "yellow", "lets-go-pikachu", "lets-go-eevee", "legends-arceus"];
 const EXPECTED_TRS = ["sword", "shield"];
 
 function checkAllowlist(capField, allowlist, expectedWhenListed) {
@@ -875,6 +903,44 @@ if (regionMatch) {
   }
 }
 
+
+// ---------------------------------------------------------------------
+// M14-e1 review (nit a): src/lib/forms.ts's REGIONAL_FORM_CAVEAT_GAMES
+// table (which game ids get the hisuiForm/galarForm detail-page caveat)
+// replaces the `game.id === "sword" || game.id === "shield"` literal
+// that used to live directly in the pokemon/[id] page. Parsed the same
+// brace/regex-matching way this whole gate reads games.ts, so a future
+// edit to that table (or a game that should carry one of these caveats
+// but doesn't appear here) fails loudly instead of silently.
+// ---------------------------------------------------------------------
+
+const FORMS_TS_PATH = join(__dirname, "..", "src", "lib", "forms.ts");
+const formsSource = readFileSync(FORMS_TS_PATH, "utf8");
+const caveatTableMatch = /REGIONAL_FORM_CAVEAT_GAMES[^{]*=\s*\{([\s\S]*?)\n\};/.exec(formsSource);
+check("REGIONAL_FORM_CAVEAT_GAMES table found in src/lib/forms.ts", !!caveatTableMatch);
+
+if (caveatTableMatch) {
+  const entryRe = /"?([a-zA-Z0-9-]+)"?:\s*"(hisuiForm|galarForm)"/g;
+  const parsedCaveatTable = {};
+  let cm;
+  while ((cm = entryRe.exec(caveatTableMatch[1]))) {
+    parsedCaveatTable[cm[1]] = cm[2];
+  }
+  const EXPECTED_REGIONAL_FORM_CAVEAT_GAMES = {
+    "legends-arceus": "hisuiForm",
+    sword: "galarForm",
+    shield: "galarForm"
+  };
+  check(
+    "REGIONAL_FORM_CAVEAT_GAMES has exactly the expected {gameId: caveatKey} entries",
+    JSON.stringify(Object.entries(parsedCaveatTable).sort()) ===
+      JSON.stringify(Object.entries(EXPECTED_REGIONAL_FORM_CAVEAT_GAMES).sort()),
+    `got ${JSON.stringify(parsedCaveatTable)}`
+  );
+  for (const gameId of Object.keys(parsedCaveatTable)) {
+    check(`REGIONAL_FORM_CAVEAT_GAMES entry "${gameId}" exists in GAMES`, parsedById.has(gameId));
+  }
+}
 
 // ---------------------------------------------------------------------
 // Summary

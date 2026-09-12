@@ -148,6 +148,16 @@ check(
   resolveGame(6, ["y", "x"]).id
 );
 check('resolveGame(1, "x").id === "red"', resolveGame(1, "x").id === "red", resolveGame(1, "x").id);
+// M14-e: explicit named check that Legends: Arceus resolves correctly by
+// id within its own generation (Gen VIII, same as sword/shield/BDSP) --
+// on top of the generic per-GAME-entry loop above, which already
+// exercises brilliant-diamond/shining-pearl/legends-arceus's gameQuery
+// behavior but not resolveGame's game-id lookup specifically.
+check(
+  'resolveGame(8, "legends-arceus").id === "legends-arceus"',
+  resolveGame(8, "legends-arceus").id === "legends-arceus",
+  resolveGame(8, "legends-arceus").id
+);
 
 for (const gen of GENERATIONS) {
   const resolved = resolveGame(gen, undefined);

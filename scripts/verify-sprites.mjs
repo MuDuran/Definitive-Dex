@@ -606,10 +606,15 @@ const GAME_SPRITE_KEY = {
   sun: "ultra-sun-ultra-moon",
   moon: "ultra-sun-ultra-moon",
   "ultra-sun": "ultra-sun-ultra-moon",
-  "ultra-moon": "ultra-sun-ultra-moon"
-  // lets-go-pikachu / lets-go-eevee intentionally omitted -- no per-game
-  // sprite key exists for them, they fall through to default.json. See
-  // the matching comment in src/lib/sprites.ts.
+  "ultra-moon": "ultra-sun-ultra-moon",
+  // M14-e: brilliant-diamond/shining-pearl share the BDSP sprite key,
+  // same pairing pattern as diamond/pearl above. See the matching
+  // comment in src/lib/sprites.ts.
+  "brilliant-diamond": "brilliant-diamond-shining-pearl",
+  "shining-pearl": "brilliant-diamond-shining-pearl"
+  // lets-go-pikachu / lets-go-eevee / legends-arceus intentionally
+  // omitted -- no per-game sprite key exists for them, they fall through
+  // to default.json. See the matching comments in src/lib/sprites.ts.
 };
 
 // -- Structural check: local GAME_SPRITE_KEY copy vs src/lib/sprites.ts -----

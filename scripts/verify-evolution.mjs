@@ -91,17 +91,25 @@ function evolutionIdsForVersionGroup(versionGroupName) {
     : undefined;
 }
 
-// M14-d: PLA's closed Hisui dex (242 species) and BDSP's flat national-id
-// cap (1-493, decision 1 -- a plain ceiling, not a curated roster). Neither
-// brilliant-diamond/shining-pearl/legends-arceus exists in GAMES yet
-// (M14-e), so these are built from literals the same way earlier staging
-// sweeps built their game parameters. This script cannot import
-// src/lib/availability.ts's availableSpeciesIdsForGame (it has "@/" path
-// aliases, unlike evolution.ts) to build this set the exact same way the
-// app does -- so it's built by hand here (item 4). This MUST stay
-// semantically identical to availability.ts's `nationalCapSpecies(493)`
-// (a plain 1..max Set, same as EvolutionChainView.tsx's dexIdsForGame now
-// gets for any `national-cap` game via that same function) -- if
+// M14-d/M14-e: PLA's closed Hisui dex (242 species) and BDSP's flat
+// national-id cap (1-493, decision 1 -- a plain ceiling, not a curated
+// roster). brilliant-diamond/shining-pearl/legends-arceus are now
+// registered in GAMES (M14-e), but this script STILL builds these sets by
+// hand rather than importing src/lib/games.ts/availability.ts directly:
+// this script runs as plain `node scripts/verify-evolution.mjs` (no
+// alias-hook import, unlike verify-availability.mjs/verify-dex-routing.mjs),
+// so "@/" path aliases used throughout availability.ts don't resolve here.
+// HISUI_DEX_IDS is read from the same committed src/data/dex/hisui.json
+// file the registry's `pokedexes: ["hisui"]` entry itself points at (not
+// an independent literal), and the version-group-name strings passed to
+// filterChainForGen below ("brilliant-diamond-shining-pearl",
+// "legends-arceus") match games.ts's registered `versionGroupName`
+// values exactly -- so this stays a hand-verified independent source #2,
+// not a magic-number regression, even though it isn't a live import of
+// the GAMES array. This MUST stay semantically identical to
+// availability.ts's `nationalCapSpecies(493)` (a plain 1..max Set, same
+// as EvolutionChainView.tsx's dexIdsForGame now gets for any
+// `national-cap` game via that same function) -- if
 // availability.ts's national-cap semantics ever change, this literal has
 // to be updated by hand to match.
 const repoRootForDex = fileURLToPath(new URL("..", import.meta.url));
@@ -118,7 +126,13 @@ const BDSP_NATIONAL_CAP_IDS = new Set(Array.from({ length: 493 }, (_, i) => i + 
 // stage-lines as roots consumed once shared chains are deduplicated (this
 // is NOT a general law, just this dex's actual shape; a future change to
 // the dex or a chain's branching would legitimately move this number).
-const PLA_SWEEP_PINNED_LINE_COUNT = 242;
+//
+// M14-e1: dropped to 241 -- Manaphy (a Hisui-dex species, #240) no longer
+// prints its own stage-line: it used to render as a child "unknown" stage
+// under Phione, now it's pruned entirely (see the Phione/Manaphy fix in
+// evolution.ts and the UNKNOWN_KIND_EXCEPTIONS comment above), so its one
+// line disappears from the count while every other chain is unaffected.
+const PLA_SWEEP_PINNED_LINE_COUNT = 241;
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
 
@@ -241,17 +255,28 @@ async function runNamedCases() {
     );
   }
 
-  // Phione (489) -> Manaphy (490): retain the source link even though
-  // PokeAPI supplies no evolution detail. This documented exception must not
-  // disappear when empty details are normalized by the resolver.
+  // Phione (489) -> Manaphy (490): M14-e1 fix -- PokeAPI groups them into
+  // one evolution_chain with Manaphy carrying ZERO evolution_details, but
+  // Bulbapedia's Phione page states VERBATIM: "It is not known to evolve
+  // into or from any other Pokémon, but can be obtained by breeding
+  // Manaphy or another Phione with Ditto." (a breeding relationship, not
+  // an evolution). The PREVIOUS behavior here (rendering an "unknown"/
+  // "Special condition" stage for Manaphy) was corrected: a zero-details
+  // child is now pruned entirely, so Manaphy does not appear as a child
+  // of Phione at all.
   {
     const { chain } = await getChainForSpeciesId(489);
     const gen4 = filterChainForGen(chain, 4, GEN_DEFAULT_VG[4]);
     const manaphy = findStage(gen4, 490);
     check(
-      "Phione -> Manaphy retains the empty-detail unknown stage",
-      !!manaphy && manaphy.method?.kind === "unknown" && manaphy.alternatives == null,
+      'Phione -> Manaphy: Manaphy is pruned (not rendered as an \'unknown\'/Special-condition evolution) -- Bulbapedia: "It is not known to evolve into or from any other Pokémon"',
+      manaphy == null,
       JSON.stringify(manaphy)
+    );
+    check(
+      "Phione: renders as a root with no further stage",
+      gen4.length === 1 && gen4[0].length === 1 && gen4[0][0].speciesId === 489,
+      JSON.stringify(gen4)
     );
   }
 
@@ -1040,9 +1065,13 @@ async function runNamedCases() {
   }
 
   // Sneasel (215) -> Sneasler (903): level-up + held_item razor-claw +
-  // time_of_day "day", tagged legends-arceus -- resolves via the EXISTING
-  // levelHoldingItem kind (no new kind needed; this case exists to prove
-  // that resolution actually fires).
+  // time_of_day "day", tagged legends-arceus. M14-e1: PLA has no held-item
+  // mechanic at all (PLA_CAPS.hasHeldItems: false) -- Bulbapedia "Razor
+  // Claw": "the Razor Claw simply has to be used on Sneasel during the
+  // night or Hisuian Sneasel during the day to evolve them" -- so
+  // resolvePickedMethod rewrites the mainline levelHoldingItem detail into
+  // useItemDay/useItemNight (rewritePlaHeldItem in evolution.ts), not the
+  // literal "level up holding X" wording that never applied in this game.
   //
   // CORRECTION vs the task brief: same class of error as Scizor above --
   // Weavile (461) is Hdex #204, confirmed genuinely present (and
@@ -1053,17 +1082,13 @@ async function runNamedCases() {
     const sneasler = findStage(pla, 903);
     const weavile = findStage(pla, 461);
     check(
-      "Sneasler: PLA evolves via levelHoldingItem razor-claw, time=day",
-      sneasler?.method?.kind === "levelHoldingItem" &&
-        sneasler.method.item === "razor-claw" &&
-        sneasler.method.time === "day",
+      "Sneasler: PLA evolves via useItemDay razor-claw (not levelHoldingItem -- PLA has no held items)",
+      sneasler?.method?.kind === "useItemDay" && sneasler.method.item === "razor-claw",
       JSON.stringify(sneasler)
     );
     check(
-      "Weavile: NOT pruned under PLA (Hdex #204, genuinely wild-encounterable per Bulbapedia -- brief's assumption corrected)",
-      weavile?.method?.kind === "levelHoldingItem" &&
-        weavile.method.item === "razor-claw" &&
-        weavile.method.time === "night",
+      "Weavile: NOT pruned under PLA (Hdex #204, genuinely wild-encounterable per Bulbapedia -- brief's assumption corrected), evolves via useItemNight razor-claw",
+      weavile?.method?.kind === "useItemNight" && weavile.method.item === "razor-claw",
       JSON.stringify(weavile)
     );
   }
@@ -1469,11 +1494,13 @@ async function runNamedCases() {
 
   // Item 4b: a fabricated child whose EVERY evolution_details entry is
   // regional-form-gated (for a GAMES_WITHOUT_REGIONAL_FORMS game) must be
-  // PRUNED from the chain entirely -- distinct from Manaphy's "PokeAPI
-  // supplies zero evolution_details at all" case, which must keep
-  // rendering method.kind "unknown" ("Special condition"). Both look
-  // similar from pickDetail's point of view (it returns undefined either
-  // way), so this asserts the two are NOT conflated.
+  // PRUNED from the chain entirely. M14-e1: this is now the SAME outcome
+  // Manaphy's "PokeAPI supplies zero evolution_details at all" case gets
+  // (previously the two were deliberately kept distinct -- Manaphy used
+  // to render method.kind "unknown"/"Special condition" -- but that was a
+  // real bug: Bulbapedia's Phione page says plainly "Phione does not
+  // evolve", so a zero-details child is pruned just like an
+  // all-form-gated one now).
   {
     const nullDetail = {
       base_form: null,
@@ -1538,16 +1565,15 @@ async function runNamedCases() {
       JSON.stringify(flat(bdspFabricated).map((s) => s.name))
     );
 
-    // Contrast case: Manaphy-style (zero evolution_details, no regional
-    // form involved at all) must still render the "unknown" stage. Reuses
-    // the real Phione/Manaphy chain rather than another fabrication, since
-    // that's the actual documented exception.
+    // Manaphy-style (zero evolution_details, no regional form involved at
+    // all) is pruned the same way -- reuses the real Phione/Manaphy chain
+    // rather than another fabrication, since that's the actual case.
     const { chain: manaphyChain } = await getChainForSpeciesId(489);
     const gen4 = filterChainForGen(manaphyChain, 4, GEN_DEFAULT_VG[4]);
     const manaphy = findStage(gen4, 490);
     check(
-      "R3 prune does not affect Manaphy's genuine zero-evolution_details 'unknown' stage",
-      manaphy?.method?.kind === "unknown",
+      "Manaphy's genuine zero-evolution_details case is pruned, same as the R3 all-form-gated case above (not rendered as 'unknown')",
+      manaphy == null,
       JSON.stringify(manaphy)
     );
   }
@@ -1723,17 +1749,24 @@ async function runSweep() {
 // field must fail here by name (species + gen + raw detail) instead of
 // silently degrading to the "Special condition" UI fallback. ---
 //
-// KNOWN EXCEPTION -- species 490 (Manaphy): PokeAPI groups Phione (489) and
-// Manaphy (490) into one evolution_chain, but Manaphy's evolution_details is
-// a genuinely EMPTY array -- no trigger, no version_group, nothing to model.
-// This isn't an unmodelled *kind*; it's PokeAPI declining to describe a
-// mechanism at all, because there isn't a real "Phione evolves into Manaphy"
-// relationship in the games (Manaphy's egg + an egg move produces Phione,
-// which isn't an evolution). Neither species has a detail route in this app
-// yet (see docs/HANDOFF.md's "seven species with data but no route" open
-// decision), so this doesn't reach the UI today. Flagged here rather than
-// silently special-cased so it stays visible if that changes.
-const UNKNOWN_KIND_EXCEPTIONS = new Set([490]);
+// FORMER KNOWN EXCEPTION -- species 490 (Manaphy), retired M14-e1:
+// PokeAPI groups Phione (489) and Manaphy (490) into one evolution_chain,
+// but Manaphy's evolution_details is a genuinely EMPTY array -- no
+// trigger, no version_group, nothing to model. This USED TO be rendered
+// as method.kind "unknown" ("Special condition"), allowlisted here as a
+// documented exception -- but that became user-visible and simply wrong
+// once M14 gave PLA/BDSP UI a Phione/Manaphy chain to render: Bulbapedia's
+// Phione page states VERBATIM: "It is not known to evolve into or from
+// any other Pokémon, but can be obtained by breeding Manaphy or another
+// Phione with Ditto." (a breeding relationship, not an evolution).
+// pickDetailsForStage in
+// evolution.ts now prunes a zero-evolution_details child entirely instead
+// of returning an "unknown" stage for it, so Manaphy no longer appears as
+// a child of Phione at all, and this allowlist is empty -- kept as a named
+// constant (rather than deleted outright) so a REGRESSION back to
+// "unknown" for any species fails this gate loudly rather than silently
+// needing a new exception added.
+const UNKNOWN_KIND_EXCEPTIONS = new Set();
 
 // Every "location" slug encountered anywhere in the sweep must be a known
 // key of LOCATION_REGION -- otherwise a newly-appearing Gen V+ location
@@ -1889,7 +1922,7 @@ async function runPLASweep(hisuiDexIds) {
   console.log(lines.join("\n"));
 
   check(
-    "PLA sweep: no stage resolves to method.kind \"unknown\" (Manaphy documented exception aside)",
+    "PLA sweep: no stage resolves to method.kind \"unknown\"",
     unknownCount === 0,
     unknownCount === 0 ? undefined : `${unknownCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
   );

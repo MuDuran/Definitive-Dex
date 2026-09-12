@@ -139,21 +139,15 @@ const GAME_SPRITE_KEY: Partial<Record<GameId, SpriteKey>> = {
   sun: "ultra-sun-ultra-moon",
   moon: "ultra-sun-ultra-moon",
   "ultra-sun": "ultra-sun-ultra-moon",
-  "ultra-moon": "ultra-sun-ultra-moon"
+  "ultra-moon": "ultra-sun-ultra-moon",
+  // Brilliant Diamond/Shining Pearl (M14-e): both paired games share the
+  // one BDSP sprite key, same pattern as diamond/pearl -> diamond-pearl
+  // above.
+  "brilliant-diamond": "brilliant-diamond-shining-pearl",
+  "shining-pearl": "brilliant-diamond-shining-pearl"
   // lets-go-pikachu / lets-go-eevee intentionally omitted -- see the
   // comment above this map.
   //
-  // brilliant-diamond / shining-pearl / legends-arceus (M14-c) are ALSO
-  // intentionally omitted here -- no GameId/GAMES entries exist for
-  // these three yet (M14-e registers them), so this map genuinely cannot
-  // have keys for them until then. M14-e's job is to map both the
-  // brilliant-diamond GameId and the shining-pearl GameId to the
-  // brilliant-diamond-shining-pearl sprite key added below (one shared
-  // key for both paired games, same pattern as diamond and pearl mapping
-  // to diamond-pearl above) -- that SpriteKey and its SPRITE_DATA/
-  // GENERATION_KEYS entries are already seeded and wired below, ahead of
-  // that registration, the same staging pattern this file already uses
-  // for TM/capability data.
   // legends-arceus intentionally has and will have NO key: verified live
   // against /pokemon/{id}'s sprites.versions payload (ids 1, 25, 387,
   // 493, 494, 899) that PokeAPI has no "legends-arceus" key at all under

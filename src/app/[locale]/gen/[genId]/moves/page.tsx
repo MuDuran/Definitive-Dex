@@ -49,9 +49,9 @@ export default async function MovesPage(
           {t("movesPage.count", { count: moveCount })}
         </span>
 
-        {activeGame.movesDivergeFromMainline && (
+        {activeGame.moveCaveat && (
           <div className="mt-3 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-            {t("caveats.lgpeMoves")}
+            {t(`caveats.${activeGame.moveCaveat}`)}
           </div>
         )}
       </div>

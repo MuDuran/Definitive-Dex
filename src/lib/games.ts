@@ -41,7 +41,10 @@ export type GameId =
   | "lets-go-pikachu"
   | "lets-go-eevee"
   | "sword"
-  | "shield";
+  | "shield"
+  | "brilliant-diamond"
+  | "shining-pearl"
+  | "legends-arceus";
 
 export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola" | "galar" | "hisui";
 
@@ -137,8 +140,9 @@ export interface Game {
    * Message key under `caveats.*` for a banner noting a known move-data
    * gap for this game that `moveOverrides`/`moveRoster` don't (yet, or
    * can't) fully close -- e.g. `"plaStyles"` for Legends: Arceus (Agile/
-   * Strong Style values aren't modelled). Not wired into any component
-   * by this task; a later milestone reads it. Omitted means no banner.
+   * Strong Style values aren't modelled, and move-shop tutor moves aren't
+   * listed). Rendered by MoveTable.tsx and the gen moves subpage. Omitted
+   * means no banner.
    */
   moveCaveat?: "plaStyles";
   /** Version groups that can contribute evolution details for this game. */
@@ -157,24 +161,6 @@ export interface Game {
    * Every other game omits this field (defaults to false/undefined).
    */
   closedDex?: boolean;
-  /**
-   * True when this game's actual move data (power/accuracy/PP) diverges
-   * from the mainline values the project ships for its generation in
-   * `src/data/moves/gen{N}.json`. That file holds ONE set of numbers per
-   * generation, adjudicated to the mainline titles (M12: Sun/Moon/USUM for
-   * Gen VII) -- correct for most games in the generation but wrong for a
-   * game whose own version group rebalances a subset of moves.
-   * Let's Go Pikachu/Eevee is the first case (confirmed against
-   * Bulbapedia per-move pages: Absorb, Mega Drain, Solar Beam, Sky Attack
-   * all differ, and that list is known not to be exhaustive -- see
-   * docs/DATA-SOURCES.md's "Known gap" section). Until the real
-   * per-version-group override mechanism lands (planned for M14, which
-   * needs the same machinery for Legends Arceus), this flag only drives a
-   * caveat banner on pages that render move data -- it does not change
-   * which numbers are shown. Every other game omits this field (defaults
-   * to false/undefined).
-   */
-  movesDivergeFromMainline?: boolean;
 }
 
 export interface GameCapabilities {
@@ -615,7 +601,8 @@ export const GAMES: Game[] = [
     pokedexes: ["letsgo-kanto"],
     capabilities: LETS_GO_CAPS,
     closedDex: true,
-    movesDivergeFromMainline: true,
+    moveRoster: "lets-go-pikachu-lets-go-eevee",
+    moveOverrides: "lets-go-pikachu-lets-go-eevee",
     versionGroupId: 19,
     versionGroupName: "lets-go-pikachu-lets-go-eevee",
     flavorVersions: ["lets-go-pikachu"]
@@ -627,7 +614,8 @@ export const GAMES: Game[] = [
     pokedexes: ["letsgo-kanto"],
     capabilities: LETS_GO_CAPS,
     closedDex: true,
-    movesDivergeFromMainline: true,
+    moveRoster: "lets-go-pikachu-lets-go-eevee",
+    moveOverrides: "lets-go-pikachu-lets-go-eevee",
     versionGroupId: 19,
     versionGroupName: "lets-go-pikachu-lets-go-eevee",
     flavorVersions: ["lets-go-eevee"]
@@ -657,6 +645,78 @@ export const GAMES: Game[] = [
     versionGroupId: 20,
     versionGroupName: "sword-shield",
     flavorVersions: ["shield"]
+  },
+  // Brilliant Diamond/Shining Pearl (M14-e): reuse the existing
+  // original-sinnoh dex (PokeAPI ties BDSP to pokedex id 5, the same one
+  // Diamond/Pearl use -- see M14-a). Availability is a flat national-id
+  // cap of 493 (Gen IV's own species count), NOT the region dex size --
+  // mythicals (Darkrai, Shaymin, Arceus, Manaphy/Phione) are obtainable
+  // via events/Ramanas Park/egg and render through the National fallback
+  // banner exactly as Platinum does today (see GameAvailability's doc and
+  // plan decision 1). flavorVersions falls back to Diamond/Pearl's own
+  // flavor text: PokeAPI has no `brilliant-diamond`/`shining-pearl`
+  // flavor-text entries for any sampled species (confirmed live against
+  // /pokemon-species/387 -- Turtwig has only a `legends-arceus` entry
+  // among the three new games), and Bulbapedia's per-species pages list
+  // BDSP under the Diamond/Pearl Pokédex entry verbatim (cross-checked on
+  // Turtwig, Piplup and Chimchar's Bulbapedia pages: each game's own
+  // "Pokédex entries" table shows one shared entry for Diamond/Pearl/
+  // Brilliant Diamond/Shining Pearl, with Platinum's differing separately)
+  // -- so `flavorVersions` lists the BDSP version name first (for a
+  // BDSP-specific override to take priority if PokeAPI ever adds one) and
+  // falls back to the paired Gen IV version.
+  {
+    id: "brilliant-diamond",
+    gen: 8,
+    region: "sinnoh",
+    pokedexes: ["original-sinnoh"],
+    capabilities: BDSP_CAPS,
+    availability: { kind: "national-cap", max: 493 },
+    moveRoster: "brilliant-diamond-shining-pearl",
+    evolutionVersionGroups: ["brilliant-diamond-shining-pearl"],
+    versionGroupId: 23,
+    versionGroupName: "brilliant-diamond-shining-pearl",
+    flavorVersions: ["brilliant-diamond", "diamond"]
+  },
+  {
+    id: "shining-pearl",
+    gen: 8,
+    region: "sinnoh",
+    pokedexes: ["original-sinnoh"],
+    capabilities: BDSP_CAPS,
+    availability: { kind: "national-cap", max: 493 },
+    moveRoster: "brilliant-diamond-shining-pearl",
+    evolutionVersionGroups: ["brilliant-diamond-shining-pearl"],
+    versionGroupId: 23,
+    versionGroupName: "brilliant-diamond-shining-pearl",
+    flavorVersions: ["shining-pearl", "pearl"]
+  },
+  // Legends: Arceus (M14-e): its own closed dex (the "hisui" pokedex,
+  // PokeAPI id 30, 242 entries) -- `closedDex: true` means nothing
+  // outside that dex can be traded/obtained (plan decision 2), unlike
+  // BDSP's national-cap or Sword/Shield's curated post-game dataset.
+  // `moveCaveat: "plaStyles"` drives the MoveTable/moves-page banner
+  // noting Agile/Strong Style values and move-shop tutor moves aren't
+  // modelled (Standard Style values only, per the Bulbapedia "List of
+  // moves in Pokémon Legends: Arceus" table). No sprite key: PokeAPI has
+  // no "legends-arceus" bucket under sprites.versions["generation-viii"]
+  // for any sampled id (see sprites.ts's GAME_SPRITE_KEY comment) -- PLA
+  // permanently falls through to default.json art.
+  {
+    id: "legends-arceus",
+    gen: 8,
+    region: "hisui",
+    pokedexes: ["hisui"],
+    capabilities: PLA_CAPS,
+    availability: { kind: "dex-union" },
+    closedDex: true,
+    moveRoster: "legends-arceus",
+    moveOverrides: "legends-arceus",
+    moveCaveat: "plaStyles",
+    evolutionVersionGroups: ["legends-arceus"],
+    versionGroupId: 24,
+    versionGroupName: "legends-arceus",
+    flavorVersions: ["legends-arceus"]
   }
 ];
 
