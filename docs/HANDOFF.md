@@ -1,24 +1,13 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-09. Branch `main`, **everything committed and
-pushed** (`6c8b884` M12-a/b/c staged data, `d6fdeed` M12-d the flip,
-`5964c4a` the Let's Go move caveat banner). Head at session start was
-`227d0f5` (M11-d). `npm run verify:all` green (**12 gates, 9071 checks**
-run online, up from 6949 at the end of M11; **2259 checks with 41 skipped
-across the network-dependent gates with `--offline`**). `npm run lint`,
-`npx tsc --noEmit`, `npm run build` and `npm run verify:seeders` all green
-too. **Deployed and live:** <https://definitive-dex.vercel.app> — M11 and
-M12 both verified in production on 2026-09-09: Sun reads 302 with the
-"TMs" heading and no HM wording; Let's Go Pikachu reads 153 in pt-BR;
-Rockruff under Moon shows "Level 25, nighttime"; Eevee under Let's Go
-Eevee offers only Vaporeon/Jolteon/Flareon **and renders no Abilities
-section at all**; the Gen 7 type chart reports 18 types; the Let's Go
-move caveat banner renders in both locales. **Generations I–VII are
-complete.** **Phase 2 (Gens IV–IX, all games) is in progress** — M8
-(foundation), M9a–M9c (Gen IV foundation), **M9d (Gen IV completeness)**,
-**M10 (Gen V)**, **M11 (Gen VI)** and **M12 (Gen VII — Sun/Moon, Ultra
-Sun/Ultra Moon, Let's Go Pikachu/Eevee) shipped**. **Generations IV, V,
-VI and VII are complete.**
+Status as of 2026-09-12. Branch `main` and `origin/main` are both at
+`66ad9d5` (`8ba0446` is the M13 feature release; `66ad9d5` is its Gen VIII
+hardening follow-on). `npm run verify:all` is green across **13/13 gates**;
+`npm run verify:offline`, `npm run verify:seeders`, `npm run lint`,
+`npx tsc --noEmit`, `npm run build`, and `git diff --check` are green too.
+**Generations I–VIII are shipped.** Phase 2 remains in progress toward the
+remaining M14–M16 scope: BDSP/Legends: Arceus, Generation IX, regional forms,
+and final polish.
 
 **Note on production verification:** the first spot-check after a push can
 hit the *previous* deployment with `Age: 0` and no cache header to give it
@@ -26,13 +15,30 @@ away — it looked briefly like the caveat banner had failed to render.
 Re-check before investigating, or confirm the deployment's commit sha
 first.
 
-**Current Luna working tree (2026-09-10):** Gen VIII Sword/Shield plus both
-Expansion Pass dexes are implemented locally but intentionally **not
-committed, pushed, or deployed** by this stage. The implementation is being
-handed back to the orchestrating Terra task after the full offline gate,
-TypeScript check, lint, build, and browser smoke run. The original
-`AGENTS.md` workflow instructions are user-owned and must remain byte-for-byte
-unchanged.
+**Post-deployment record (2026-09-12):** M13 is on `main` at commit `66ad9d5`.
+The public production alias <https://definitive-dex.vercel.app> returned HTTP
+200 from Vercel region `gru1`
+(`X-Vercel-Id: gru1::gru1::kwj4s-1789186913983-9d77ecb2b8a4`). Browser checks
+in English and Portuguese matched the M13 behavior described below. This
+public, unauthenticated evidence does not by itself prove which commit SHA the
+alias serves. `npm run verify:all` passed all **13/13 gates** (including
+`verify:evolution` 80 checks, `verify:availability` 84, `verify:dex-routing`
+814, `verify:moves` 4078, and `verify:seeders` 175); `verify:offline`, lint,
+TypeScript, build, and diff checks are green. Browser smoke passed in both
+locales: Gen 8 Sword shows 400/211/210 dex tabs, 100 TM + 100 TR rows and no
+HMs; national-only Treecko/Mew render with the fallback banner; Weedle and
+Wyrdeer are blocked; valid/invalid DLC `dex` routing is safe; the 679-move
+catalog and 18-type chart render; sprites load; Milcery, Galarian Farfetch'd,
+Galarian Yamask, Kubfu (both towers), and Gen VII Cosmoem (Sun→Solgaleo,
+Moon→Lunala) evolution branches render. Console-error smoke was empty. The
+protected user-owned `AGENTS.md` change was not edited, staged, or committed
+during M13 release work; its recorded SHA-256 was
+`4EA70FD4F80AD8E7279F0D5F70D418FE7048B2EF683FADB943F5E96FC91B93A6`.
+
+Intentional follow-ons remain: **M14** covers BDSP/Legends: Arceus and the
+per-version-group move overrides needed for the deferred LGPE/PLA divergence;
+**M16** covers regional-form data and final polish. No M14/M16 work is included
+in this deployment.
 
 ## What this project is
 
@@ -376,8 +382,8 @@ M16.
   100/0, 60/0. Sprites key ultra-sun-ultra-moon, **sparse 1–807** (Meltan
   and Melmetal are LGPE-exclusive and absent from PokeAPI's generation-vii
   bucket); LGPE falls through to default.json. See the session record below.
-- **M13 — Gen VIII part 1** (Sword/Shield + DLC) — Luna implementation in
-  progress: TRs debut (TM00–TM99 + TR00–TR99, no HMs); dexes galar 400 /
+- **M13 — Gen VIII part 1** (Sword/Shield + DLC) — **shipped 2026-09-12**:
+  TRs debut (TM00–TM99 + TR00–TR99, no HMs); dexes galar 400 /
   isle-of-armor 211 / crown-tundra 210 as tabs; sprites fall through to
   default.json; Gen VIII stats/abilities/moves/type chart are seeded and
   verified; the Sword/Shield post-Crown-Tundra species and move availability
@@ -545,7 +551,9 @@ ones fixed in M9d-0's first pass.
    (`caveats.lgpeMoves` in both locales) — see the M12 session record's
    "what landed" list below for specifics.
 
-The next user decision point is the end of M13.
+The next implementation milestone is M14. Its recorded scope is BDSP,
+Legends: Arceus, and the per-version-group move overrides shared with the
+deferred LGPE divergence; M16 retains regional-form data and final polish.
 
 ### Corrections to the M9–M9d plan sketches (read before trusting M10–M16)
 
@@ -636,7 +644,7 @@ Sword/Shield + the Isle of Armor / Crown Tundra DLC. Delivered:
 M8 and `hasTrs` is already in `GameCapabilities`, both dormant until now);
 dexes galar 400 / isle-of-armor 211 / crown-tundra 210 as a `DexTabs`
 strip; **sprites fall through to `default.json` from here on** (no
-per-generation bucket exists past Gen VII); chart ≡ gen6; stats from
+per-generation bucket exists past Gen VII); Gen VIII chart ≡ Gen VII; stats from
 Showdown's `gen8` mod. `GEN_MAX_SPECIES[8] = 905` — the Hisui species
 (899–905) exist in Gen VIII, and the National-Pokedex fallback covers
 "not in Sword's dex". Galar-form evolutions (Sirfetch'd, Obstagoon,
@@ -659,8 +667,9 @@ Carry these forward from M12:
 
 - **Every future widening should start by hardening dispatch**, the way
   `a95b7bc` did (M9) and the Task a–c staging pattern did (M10), so that the
-  compile errors (or, as M10 showed, their absence) are the checklist. Five
-  widenings remain after Gen VI.
+  compile errors (or, as M10 showed, their absence) are the checklist. The
+  remaining generation widening is Gen IX in M15; M14 adds games within the
+  already-active Generation VIII.
 
 ### Session-flow notes for the orchestrator
 
@@ -869,14 +878,15 @@ confirms the time-of-day requirement and the old code was dropping it.
 
 ```bash
 npm run dev            # develop
-npm run verify:all     # 12 QA gates — run before every commit
+npm run verify:all     # 13 QA gates — run before every commit
 npm run verify:offline # same gates, network-dependent checks skipped (see summary)
 npm run build          # must stay green
 ```
 
 Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
 `verify:abilities` `verify:moves` `verify:evolution` `verify:tms`
-`verify:type-chart` `verify:capabilities`.
+`verify:type-chart` `verify:capabilities` `verify:dex-routing`
+`verify:availability` `verify:seeders`.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
 `seed:moves` `seed:sprites` `seed:tms` `seed:type-chart`.
 
