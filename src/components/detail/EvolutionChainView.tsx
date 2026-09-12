@@ -22,7 +22,17 @@ import { Skeleton, ErrorRetry } from "./QueryState";
 const dexIdsCache = new Map<string, ReadonlySet<number> | undefined>();
 
 function dexIdsForGame(game: Game): ReadonlySet<number> | undefined {
-  if (game.availability?.kind === "curated") {
+  // M14-d fix round 2 (item 4, reviewer finding 4/5): "curated" AND
+  // "national-cap" (BDSP's flat 1..493 ceiling) both bound reachability
+  // the same way -- availableSpeciesIdsForGame already caches both
+  // internally (curatedSpecies / nationalCapCache in availability.ts), so
+  // this is a cache hit on every render after the first, same as the
+  // "curated" branch already was. Without this, BDSP fell through to
+  // `undefined` and filterChainForGen would use its OWN internal
+  // GEN_MAX_SPECIES_LOCAL[8]=905 cap instead of BDSP's real 493 boundary,
+  // wrongly rendering Gen VIII-only species (e.g. Sylveon, #700) as
+  // reachable from Eevee's chain under a BDSP game.
+  if (game.availability?.kind === "curated" || game.availability?.kind === "national-cap") {
     return availableSpeciesIdsForGame(game);
   }
   if (!game.closedDex) return undefined;
@@ -162,9 +172,38 @@ function methodLabel(
       return t("rain", { level: method.level ?? 0 });
     case "partyType":
       return t("partyType", { type: method.partyType ? typeLabel(method.partyType, tTypes) : "", level: method.level ?? 0 });
-    default:
+    case "agileStyleMove":
+      return t("agileStyleMove", {
+        move: method.move ? moveLabel(method.move) : "",
+        count: method.count ?? 0
+      });
+    case "strongStyleMove":
+      return t("strongStyleMove", {
+        move: method.move ? moveLabel(method.move) : "",
+        count: method.count ?? 0
+      });
+    case "recoilDamage":
+      return t("recoilDamage", { damage: method.damage ?? 0 });
+    case "useItemFullMoon":
+      return t("useItemFullMoon", { item: method.item ? itemLabel(method.item, tItems) : "" });
+    case "unknown":
       return t("unknown");
+    default:
+      // Exhaustiveness check (item 3c): every EvoMethod["kind"] must have
+      // its own case above (verified structurally against evolutionMethods
+      // keys in both locales by scripts/verify-evolution.mjs) -- a newly
+      // added kind that isn't cased here is a COMPILE ERROR, not a silent
+      // "unknown" fallback. Switching over `method.kind` (rather than
+      // `method` itself) is what lets TypeScript narrow the default
+      // branch's argument to `never` -- narrowing the discriminant
+      // property, not the containing object, is how exhaustiveness checks
+      // on a `switch (obj.discriminant)` actually work.
+      return assertNever(method.kind);
   }
+}
+
+function assertNever(value: never): never {
+  throw new Error(`Unhandled EvoMethod kind: ${JSON.stringify(value)}`);
 }
 
 function StageCard({

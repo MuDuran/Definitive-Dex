@@ -91,6 +91,35 @@ function evolutionIdsForVersionGroup(versionGroupName) {
     : undefined;
 }
 
+// M14-d: PLA's closed Hisui dex (242 species) and BDSP's flat national-id
+// cap (1-493, decision 1 -- a plain ceiling, not a curated roster). Neither
+// brilliant-diamond/shining-pearl/legends-arceus exists in GAMES yet
+// (M14-e), so these are built from literals the same way earlier staging
+// sweeps built their game parameters. This script cannot import
+// src/lib/availability.ts's availableSpeciesIdsForGame (it has "@/" path
+// aliases, unlike evolution.ts) to build this set the exact same way the
+// app does -- so it's built by hand here (item 4). This MUST stay
+// semantically identical to availability.ts's `nationalCapSpecies(493)`
+// (a plain 1..max Set, same as EvolutionChainView.tsx's dexIdsForGame now
+// gets for any `national-cap` game via that same function) -- if
+// availability.ts's national-cap semantics ever change, this literal has
+// to be updated by hand to match.
+const repoRootForDex = fileURLToPath(new URL("..", import.meta.url));
+const hisuiDex = JSON.parse(readFileSync(join(repoRootForDex, "src/data/dex/hisui.json"), "utf8"));
+const HISUI_DEX_IDS = new Set(hisuiDex.map((e) => e.id));
+const BDSP_NATIONAL_CAP_IDS = new Set(Array.from({ length: 493 }, (_, i) => i + 1));
+
+// Item 3b: pinned PLA sweep transition-line count -- see the derivation
+// comment at runPLASweep's check() call site. Derived live 2026-09-12
+// AFTER item 5's trade-evolution curation landed (242 printed lines, one
+// per stage across every unique evolution chain reachable from the 242
+// Hisui-dex species) -- coincidentally equal to the Hisui dex's own size,
+// since every chain in it happens to contribute exactly as many printed
+// stage-lines as roots consumed once shared chains are deduplicated (this
+// is NOT a general law, just this dex's actual shape; a future change to
+// the dex or a chain's branching would legitimately move this number).
+const PLA_SWEEP_PINNED_LINE_COUNT = 242;
+
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
 
 async function loadEvolutionLib() {
@@ -892,6 +921,683 @@ async function runNamedCases() {
       JSON.stringify(flat(shield).map((s) => s.name))
     );
   }
+
+  // --- M14-d: Legends: Arceus evolution methods + ISOLATED_VERSION_GROUPS ---
+  //
+  // Live-confirmed 2026-09-12 against PokeAPI evolution-chain data (see
+  // scratchpad dumps referenced in the M14-d report). PLA_CAPS games don't
+  // exist in GAMES yet (M14-e registers brilliant-diamond/shining-pearl/
+  // legends-arceus) -- these cases build the game parameters from literals
+  // the way earlier staging milestones did, exactly as filterChainForGen's
+  // signature already supports (gen, versionGroupName, region, gameId,
+  // dexIds).
+
+  // Stantler (234) -> Wyrdeer (899): agile-style-move, used_move
+  // psyshield-bash, min_move_count 20. Bulbapedia "Wyrdeer (Pokémon)":
+  // evolves after using Psyshield Bash (an Agile Style move) 20 times.
+  {
+    const { chain } = await getChainForSpeciesId(234);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const wyrdeer = findStage(pla, 899);
+    check(
+      "Wyrdeer: PLA evolves via agileStyleMove psyshield-bash x20",
+      wyrdeer?.method?.kind === "agileStyleMove" &&
+        wyrdeer.method.move === "psyshield-bash" &&
+        wyrdeer.method.count === 20,
+      JSON.stringify(wyrdeer)
+    );
+  }
+
+  // Qwilfish (211) -> Overqwil (904): strong-style-move, used_move
+  // barb-barrage, min_move_count 20, tagged legends-arceus -- MUST win over
+  // the same species' scarlet-violet (known_move, no trigger tag we model)
+  // and legends-za (use-move) details, both of which are excluded from
+  // every Gen VIII game's fallback by vgGen > 8 (scarlet-violet=9) or by
+  // not appearing in VERSION_GROUP_GEN at all (legends-za is unmapped, so
+  // vgGen is undefined and the candidate is skipped). Bulbapedia
+  // "Overqwil (Pokémon)": evolves after using Barb Barrage (a Strong Style
+  // move) 20 times.
+  {
+    const { chain } = await getChainForSpeciesId(211);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const overqwil = findStage(pla, 904);
+    check(
+      "Overqwil: PLA evolves via strongStyleMove barb-barrage x20 (not known_move, not use-move)",
+      overqwil?.method?.kind === "strongStyleMove" &&
+        overqwil.method.move === "barb-barrage" &&
+        overqwil.method.count === 20,
+      JSON.stringify(overqwil)
+    );
+  }
+
+  // Basculin (550, white-striped form) -> Basculegion (902): recoil-damage,
+  // min_damage_taken 294. Bulbapedia "Basculegion (Pokémon)": "leveled up
+  // after losing at least 294 HP from recoil damage without fainting."
+  {
+    const { chain } = await getChainForSpeciesId(550);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const basculegion = findStage(pla, 902);
+    check(
+      "Basculegion: PLA evolves via recoilDamage 294",
+      basculegion?.method?.kind === "recoilDamage" && basculegion.method.damage === 294,
+      JSON.stringify(basculegion)
+    );
+  }
+
+  // Ursaring (217) -> Ursaluna (901): use-item peat-block, time_of_day
+  // "full-moon". Bulbapedia "Peat Block": "Causes Ursaring to evolve into
+  // Ursaluna when used during a full moon." (Bulbapedia's own Effect text
+  // does not additionally require "at night" -- PokeAPI's time_of_day
+  // value is literally "full-moon", not "night"; recorded disagreement
+  // with the CONTEXT brief's "at night during a full moon" phrasing, see
+  // M14-d report section (d).)
+  {
+    const { chain } = await getChainForSpeciesId(217);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const ursaluna = findStage(pla, 901);
+    check(
+      "Ursaluna: PLA evolves via useItemFullMoon peat-block",
+      ursaluna?.method?.kind === "useItemFullMoon" && ursaluna.method.item === "peat-block",
+      JSON.stringify(ursaluna)
+    );
+  }
+
+  // Scyther (123) -> Kleavor (900): use-item black-augurite, tagged
+  // legends-arceus. Bulbapedia "Kleavor (Pokémon)": evolves using a Black
+  // Augurite.
+  //
+  // CORRECTION vs the task brief: the brief (and the M14 plan's task
+  // breakdown) assumed Scizor (212, the gold-silver trade+metal-coat
+  // evolution) is pruned under PLA "since it's not in the Hisui dex" --
+  // this is FALSE. Confirmed live against PokeAPI's own
+  // /pokedex/hisui (242 entries) AND src/data/dex/hisui.json (seeded from
+  // it in M14-a): Scizor (Hdex #074) and Weavile (Hdex #204, see the next
+  // case) genuinely ARE Hisui-dex members. Bulbapedia's "Hisui Pokédex"
+  // page confirms both are wild-encounterable there (Obsidian Fieldlands,
+  // Crimson Mirelands), not merely dex-filler. So Scyther's chain
+  // legitimately renders BOTH branches under PLA: Kleavor via
+  // useItem/black-augurite, AND Scizor via useItem/metal-coat (item 5a's
+  // PLA_TRADE_REWRITE: Legends: Arceus has no trading, so the mainline
+  // tradeItem/metal-coat method is rewritten to Bulbapedia's documented
+  // "exposed to a Metal Coat" item-use equivalent). Recorded here as a
+  // disagreement with the task brief rather than silently matching the
+  // brief's (incorrect) expectation that Scizor is pruned.
+  {
+    const { chain } = await getChainForSpeciesId(123);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const kleavor = findStage(pla, 900);
+    const scizor = findStage(pla, 212);
+    check(
+      "Kleavor: PLA evolves via useItem black-augurite",
+      kleavor?.method?.kind === "useItem" && kleavor.method.item === "black-augurite",
+      JSON.stringify(kleavor)
+    );
+    check(
+      "Scizor: NOT pruned under PLA (Hdex #074, genuinely wild-encounterable per Bulbapedia -- brief's assumption corrected), evolves via useItem metal-coat (no trading in PLA)",
+      scizor?.method?.kind === "useItem" && scizor.method.item === "metal-coat",
+      JSON.stringify(scizor)
+    );
+  }
+
+  // Sneasel (215) -> Sneasler (903): level-up + held_item razor-claw +
+  // time_of_day "day", tagged legends-arceus -- resolves via the EXISTING
+  // levelHoldingItem kind (no new kind needed; this case exists to prove
+  // that resolution actually fires).
+  //
+  // CORRECTION vs the task brief: same class of error as Scizor above --
+  // Weavile (461) is Hdex #204, confirmed genuinely present (and
+  // wild-encounterable per Bulbapedia) in the Hisui dex, NOT pruned.
+  {
+    const { chain } = await getChainForSpeciesId(215);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const sneasler = findStage(pla, 903);
+    const weavile = findStage(pla, 461);
+    check(
+      "Sneasler: PLA evolves via levelHoldingItem razor-claw, time=day",
+      sneasler?.method?.kind === "levelHoldingItem" &&
+        sneasler.method.item === "razor-claw" &&
+        sneasler.method.time === "day",
+      JSON.stringify(sneasler)
+    );
+    check(
+      "Weavile: NOT pruned under PLA (Hdex #204, genuinely wild-encounterable per Bulbapedia -- brief's assumption corrected)",
+      weavile?.method?.kind === "levelHoldingItem" &&
+        weavile.method.item === "razor-claw" &&
+        weavile.method.time === "night",
+      JSON.stringify(weavile)
+    );
+  }
+
+  // Voltorb (100) -> Electrode (101): the named regression
+  // ISOLATED_VERSION_GROUPS exists to prevent. Two evolution_details exist:
+  // red-blue (gen1, level 30) and legends-arceus (gen8, leaf-stone, tagged
+  // to a Hisuian base/evolved form). Without isolation, BDSP's nearest-gen
+  // fallback (gen 8 <= 8) would pick the legends-arceus detail over the
+  // gen-1 one. Bulbapedia "Electrode (Pokémon)": evolves from Voltorb at
+  // level 30 in the mainline games (including Brilliant Diamond/Shining
+  // Pearl); Hisuian Electrode evolves via Leaf Stone in Legends: Arceus.
+  {
+    const { chain } = await getChainForSpeciesId(100);
+    const bdsp = filterChainForGen(
+      chain,
+      8,
+      "brilliant-diamond-shining-pearl",
+      "sinnoh",
+      "brilliant-diamond",
+      BDSP_NATIONAL_CAP_IDS
+    );
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const electrodeBdsp = findStage(bdsp, 101);
+    const electrodePla = findStage(pla, 101);
+    check(
+      "Electrode: BDSP evolves via level 30 (NOT Leaf Stone -- the ISOLATED_VERSION_GROUPS regression)",
+      electrodeBdsp?.method?.kind === "level" && electrodeBdsp.method.level === 30,
+      JSON.stringify(electrodeBdsp)
+    );
+    check(
+      "Electrode: PLA evolves via useItem leaf-stone",
+      electrodePla?.method?.kind === "useItem" && electrodePla.method.item === "leaf-stone",
+      JSON.stringify(electrodePla)
+    );
+  }
+
+  // Pikachu (25) -> Raichu (26) under PLA: no legends-arceus-tagged detail
+  // exists at all, so a PLA-isolated game with no exact match falls
+  // through to the ORDINARY nearest-gen fallback over Raichu's own
+  // red-blue/sun-moon details (both non-isolated) -- proving isolation
+  // doesn't break a game's own fallback when its own version group has no
+  // exact answer. Bulbapedia: Pikachu evolves into Raichu via Thunder
+  // Stone.
+  {
+    const { chain } = await getChainForSpeciesId(25);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const raichu = findStage(pla, 26);
+    check(
+      "Pikachu -> Raichu: PLA resolves via ordinary fallback (useItem thunder-stone), unaffected by isolation",
+      raichu?.method?.kind === "useItem" && raichu.method.item === "thunder-stone",
+      JSON.stringify(raichu)
+    );
+  }
+
+  // --- M14-d fix round 2 (item 3b): PLA positive assertions -- the exact
+  // cases fix round 1's over-wide isolation broke, now re-confirmed under
+  // the reverted (narrow) ISOLATED_VERSION_GROUPS. Since PLA has no
+  // legends-arceus-tagged detail for any of these five species, they all
+  // resolve via the ORDINARY nearest-gen fallback over non-isolated
+  // Gen VI-VIII details -- exactly the mechanism fix round 1 wrongly
+  // blocked. ---
+
+  // Magnemite -> Magneton -> Magnezone (81/82/462) under PLA: resolves via
+  // the sword-shield-tagged Thunder Stone detail (vgGen 8, highest
+  // non-isolated candidate <= gen 8) rather than any location (Hisui has
+  // no magnetic-field location for this species at all -- see Probopass's
+  // override below for the analogous, PokeAPI-mistagged case). Bulbapedia
+  // "Magnezone (Pokémon)": Legends: Arceus locations list Magnezone as
+  // obtained "through evolution" in the Coronet Highlands, consistent with
+  // Magneton being exposed to a Thunder Stone there (the same Gen
+  // VIII-introduced item method Sword/Shield uses) rather than a
+  // dedicated magnetic-field site.
+  {
+    const { chain } = await getChainForSpeciesId(81);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const magnezone = findStage(pla, 462);
+    check(
+      "Magnezone: PLA evolves via useItem thunder-stone (ordinary fallback, NOT deleted by isolation)",
+      magnezone?.method?.kind === "useItem" && magnezone.method.item === "thunder-stone",
+      JSON.stringify(magnezone)
+    );
+  }
+
+  // Eevee -> Leafeon/Glaceon (133/470/471) under PLA: resolves via the
+  // sword-shield-tagged Leaf Stone / Ice Stone alternates (Hisui has no
+  // Eterna Forest/Route 217 equivalent location at all). Bulbapedia
+  // "Leafeon (Pokémon)"/"Glaceon (Pokémon)": obtainable in Legends: Arceus
+  // via evolving Eevee with the respective evolutionary stone, the same
+  // item-based method Sword/Shield introduced.
+  {
+    const { chain } = await getChainForSpeciesId(133);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const leafeon = findStage(pla, 470);
+    const glaceon = findStage(pla, 471);
+    check(
+      "Leafeon: PLA evolves via useItem leaf-stone (ordinary fallback, NOT deleted by isolation)",
+      leafeon?.method?.kind === "useItem" && leafeon.method.item === "leaf-stone",
+      JSON.stringify(leafeon)
+    );
+    check(
+      "Glaceon: PLA evolves via useItem ice-stone (ordinary fallback, NOT deleted by isolation)",
+      glaceon?.method?.kind === "useItem" && glaceon.method.item === "ice-stone",
+      JSON.stringify(glaceon)
+    );
+  }
+
+  // Vulpix -> Ninetales (37/38) under PLA: PLA's Vulpix in Alabaster
+  // Icelands genuinely IS the Alolan variety (Bulbapedia "Ninetales
+  // (Pokémon)": Alolan Ninetales is obtainable in Legends: Arceus by
+  // evolving Alolan Vulpix), and Alolan Vulpix's Ice Stone method
+  // (originally the-isle-of-armor-tagged) is consistent across every game
+  // it appears in -- so PLA must resolve via Ice Stone, NOT the Kantonian
+  // Fire Stone detail (fix round 1's mistake).
+  {
+    const { chain } = await getChainForSpeciesId(37);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const ninetales = findStage(pla, 38);
+    check(
+      "Ninetales: PLA evolves via useItem ice-stone (Alolan variety, NOT Fire Stone)",
+      ninetales?.method?.kind === "useItem" && ninetales.method.item === "ice-stone",
+      JSON.stringify(ninetales)
+    );
+  }
+
+  // Eevee -> Sylveon (700) under PLA: resolves via the sword-shield-tagged
+  // detail (known_move_type fairy, NO min_affection field) rather than the
+  // x-y-tagged one (which DOES require min_affection 2) -- PLA has no
+  // Amie/affection stat at all, so the SwSh-simplified requirement (just
+  // know a Fairy-type move) is the truthful answer, not fix round 1's
+  // "affection" result. Bulbapedia "Sylveon (Pokémon)": "It evolves from
+  // Eevee when leveled up while knowing a Fairy-type move and having two
+  // hearts of affection or high friendship" -- with affection unavailable
+  // in PLA, the SwSh-era knownMoveType-only mechanic is what actually
+  // fires.
+  {
+    const { chain } = await getChainForSpeciesId(133);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const sylveon = findStage(pla, 700);
+    check(
+      "Sylveon: PLA evolves via knownMoveType fairy (NOT affection -- PLA has no Amie/affection stat)",
+      sylveon?.method?.kind === "knownMoveType" && sylveon.method.moveType === "fairy",
+      JSON.stringify(sylveon)
+    );
+  }
+
+  // --- M14-d fix round 2 (item 5): PLA trade-evolution curation ---
+
+  // Kadabra -> Alakazam (64/65) under PLA: bare `trade` rewritten to
+  // useItem/linking-cord. Bulbapedia "Linking Cord": "It allows Kadabra,
+  // Machoke, Graveler, and Haunter to evolve into Alakazam, Machamp,
+  // Golem, and Gengar, respectively [in Legends: Arceus]."
+  {
+    const { chain } = await getChainForSpeciesId(64);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const alakazam = findStage(pla, 65);
+    check(
+      "Alakazam: PLA evolves via useItem linking-cord (no trading in PLA)",
+      alakazam?.method?.kind === "useItem" && alakazam.method.item === "linking-cord",
+      JSON.stringify(alakazam)
+    );
+  }
+
+  // Nosepass -> Probopass (299/476) under PLA: PokeAPI's Thunder Stone
+  // alternative is mistagged "scarlet-violet" (gen 9, so it never even
+  // enters PLA's <=gen-8 candidate pool) -- PLA_METHOD_OVERRIDE forces the
+  // correct answer regardless. Bulbapedia "Probopass (Pokémon)": "From
+  // Pokémon Legends: Arceus onwards, Nosepass is also able to evolve into
+  // Probopass when exposed to a Thunder Stone."
+  {
+    const { chain } = await getChainForSpeciesId(299);
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const probopass = findStage(pla, 476);
+    check(
+      "Probopass: PLA evolves via useItem thunder-stone (PLA_METHOD_OVERRIDE -- PokeAPI mistags this scarlet-violet)",
+      probopass?.method?.kind === "useItem" && probopass.method.item === "thunder-stone",
+      JSON.stringify(probopass)
+    );
+  }
+
+  // Regression fallout DISCOVERED by the M14-d differential (see the
+  // report's section (b)): Dartrix (723) -> Decidueye (724) under
+  // Sword/Shield used to WRONGLY resolve to level 36 because the
+  // legends-arceus-tagged detail (min_level 36, region hisui -- the
+  // Hisuian Decidueye evolution) beat the sun-moon-tagged detail (min_level
+  // 34, the real mainline requirement) in the pre-isolation nearest-gen
+  // fallback (gen8 > gen7). This is the SAME bug class as Electrode, just
+  // discovered on an existing Sword/Shield transition instead of a new
+  // one. Bulbapedia "Decidueye (Pokémon)": "It evolves from Dartrix
+  // starting at level 34" (mainline); Hisuian Decidueye "evolves from
+  // Dartrix starting at level 36" (Legends: Arceus only).
+  {
+    const { chain } = await getChainForSpeciesId(723);
+    const sword = filterChainForGen(
+      chain,
+      8,
+      swordShieldEvolutionGroups,
+      "galar",
+      "sword",
+      SWORD_SHIELD_EVOLUTION_IDS
+    );
+    const decidueyeSword = findStage(sword, 724);
+    check(
+      "Decidueye: Sword/Shield correction -- evolves at level 34 (was wrongly 36 pre-isolation-fix)",
+      decidueyeSword?.method?.kind === "level" && decidueyeSword.method.level === 34,
+      JSON.stringify(decidueyeSword)
+    );
+
+    const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
+    const decidueyePla = findStage(pla, 724);
+    check(
+      "Decidueye: PLA (Hisuian) evolves at level 36 via its own exact-match legends-arceus detail",
+      decidueyePla?.method?.kind === "level" && decidueyePla.method.level === 36,
+      JSON.stringify(decidueyePla)
+    );
+  }
+
+  // --- M14-d fix round (planner decisions R1/R2/R3): BDSP evolution
+  // methods must match Diamond/Pearl exactly wherever Bulbapedia doesn't
+  // say otherwise -- these are the 9 species the differential sweep
+  // originally caught leaking Sword/Shield/Isle-of-Armor-exclusive or
+  // Alolan-form-gated methods into a hypothetical BDSP caller. ---
+  const bdspParams = (chainId) =>
+    filterChainForGen(
+      chainId,
+      8,
+      "brilliant-diamond-shining-pearl",
+      "sinnoh",
+      "brilliant-diamond",
+      BDSP_NATIONAL_CAP_IDS
+    );
+
+  // Magnemite -> Magneton -> Magnezone (81/82/462): BDSP keeps the
+  // Mt. Coronet magnetic-field method (R1 isolates sword-shield's Thunder
+  // Stone alternate; R2's region-aware tiering then correctly reaches the
+  // diamond-pearl-tagged Sinnoh location instead of a wrong-region Gen
+  // VI/VII one). Bulbapedia "Magnezone (Pokémon)": "Evolve Magneton" (in
+  // BDSP, using the special magnetic field, "consistent with the original
+  // games").
+  {
+    const { chain } = await getChainForSpeciesId(81);
+    const bdsp = bdspParams(chain);
+    const magnezone = findStage(bdsp, 462);
+    check(
+      "Magnezone: BDSP evolves via location mt-coronet (NOT Thunder Stone)",
+      magnezone?.method?.kind === "location" && magnezone.method.location === "mt-coronet",
+      JSON.stringify(magnezone)
+    );
+  }
+
+  // Nosepass -> Probopass (299/476): must be PRESENT under BDSP (not
+  // pruned) via location mt-coronet -- this is the transition that used to
+  // vanish entirely (a wrong-region Alola location detail won the old
+  // fallback, then got region-pruned with nothing to fall back to).
+  // Bulbapedia "Probopass (Pokémon)": evolves from Nosepass via the
+  // special magnetic field, present in BDSP the same as Diamond/Pearl.
+  {
+    const { chain } = await getChainForSpeciesId(299);
+    const bdsp = bdspParams(chain);
+    const probopass = findStage(bdsp, 476);
+    check(
+      "Probopass: present (not pruned) under BDSP, evolves via location mt-coronet",
+      probopass?.method?.kind === "location" && probopass.method.location === "mt-coronet",
+      JSON.stringify(probopass)
+    );
+  }
+
+  // Eevee -> Leafeon/Glaceon (133/470/471): BDSP keeps the Sinnoh location
+  // methods (Eterna Forest's Moss Rock, Route 217's Ice Rock), not
+  // Sword/Shield's Leaf/Ice Stone alternates. Bulbapedia "Eevee
+  // (Pokémon)"/"Leafeon (Pokémon)"/"Glaceon (Pokémon)": faithful to
+  // Diamond/Pearl's Moss Rock (Eterna Forest) / Ice Rock (Route 217)
+  // requirement in Brilliant Diamond and Shining Pearl.
+  {
+    const { chain } = await getChainForSpeciesId(133);
+    const bdsp = bdspParams(chain);
+    const leafeon = findStage(bdsp, 470);
+    const glaceon = findStage(bdsp, 471);
+    check(
+      "Leafeon: BDSP evolves via location eterna-forest (NOT Leaf Stone)",
+      leafeon?.method?.kind === "location" && leafeon.method.location === "eterna-forest",
+      JSON.stringify(leafeon)
+    );
+    check(
+      "Glaceon: BDSP evolves via location sinnoh-route-217 (NOT Ice Stone)",
+      glaceon?.method?.kind === "location" && glaceon.method.location === "sinnoh-route-217",
+      JSON.stringify(glaceon)
+    );
+  }
+
+  // Sandshrew -> Sandslash (27/28): BDSP has no regional forms at all
+  // (Bulbapedia "Regional form", Trivia: "Pokémon Brilliant Diamond and
+  // Shining Pearl are the only core series games following the
+  // introduction of regional forms to not feature them") -- so the
+  // the-isle-of-armor-tagged Ice Stone detail (base_form sandshrew-alola,
+  // evolved_form sandslash-alola) must never apply; the Kantonian
+  // red-blue-tagged level-22 detail is the only truthful answer.
+  {
+    const { chain } = await getChainForSpeciesId(27);
+    const bdsp = bdspParams(chain);
+    const sandslash = findStage(bdsp, 28);
+    check(
+      "Sandslash: BDSP evolves via level 22 (NOT Ice Stone -- no Alolan form in BDSP)",
+      sandslash?.method?.kind === "level" && sandslash.method.level === 22,
+      JSON.stringify(sandslash)
+    );
+  }
+
+  // Vulpix -> Ninetales (37/38): same class as Sandslash -- BDSP's
+  // Kantonian red-blue-tagged Fire Stone detail, not the Alolan Ice Stone
+  // one.
+  {
+    const { chain } = await getChainForSpeciesId(37);
+    const bdsp = bdspParams(chain);
+    const ninetales = findStage(bdsp, 38);
+    check(
+      "Ninetales: BDSP evolves via useItem fire-stone (NOT Ice Stone -- no Alolan form in BDSP)",
+      ninetales?.method?.kind === "useItem" && ninetales.method.item === "fire-stone",
+      JSON.stringify(ninetales)
+    );
+  }
+
+  // Slowpoke -> Slowbro/Slowking (79/80/199): BDSP's Kantonian details --
+  // Slowbro has NO trade evolution at all (only a plain level-37
+  // red-blue-tagged detail; the-isle-of-armor's Galarica Cuff detail is
+  // Galarian-form-gated, base_form/evolved_form slowpoke-galar/
+  // slowbro-galar, isolated by R1 and R3 alike); Slowking evolves via
+  // trade holding King's Rock (gold-silver), not the Galarica Wreath
+  // (also Galarian-form-gated). Verified against the raw PokeAPI data
+  // directly (no separate Bulbapedia BDSP-specific citation needed --
+  // these are simply the unmodified Diamond/Pearl-era mechanics BDSP is a
+  // faithful remake of).
+  {
+    const { chain: slowbroChain } = await getChainForSpeciesId(79);
+    const bdspSlowbro = bdspParams(slowbroChain);
+    const slowbro = findStage(bdspSlowbro, 80);
+    const slowking = findStage(bdspSlowbro, 199);
+    check(
+      "Slowbro: BDSP evolves via level 37 (NOT Galarica Cuff -- Galarian-form-gated, no such form in BDSP)",
+      slowbro?.method?.kind === "level" && slowbro.method.level === 37,
+      JSON.stringify(slowbro)
+    );
+    check(
+      "Slowking: BDSP evolves via tradeItem kings-rock (NOT Galarica Wreath)",
+      slowking?.method?.kind === "tradeItem" && slowking.method.item === "kings-rock",
+      JSON.stringify(slowking)
+    );
+  }
+
+  // Voltorb -> Electrode (100/101), re-asserted under the widened R1 list:
+  // BDSP still resolves to level 30, unaffected by isolating the
+  // additional Gen VIII groups.
+  {
+    const { chain } = await getChainForSpeciesId(100);
+    const bdsp = bdspParams(chain);
+    const electrode = findStage(bdsp, 101);
+    check(
+      "Electrode: BDSP evolves via level 30 (re-asserted under the widened ISOLATED_VERSION_GROUPS)",
+      electrode?.method?.kind === "level" && electrode.method.level === 30,
+      JSON.stringify(electrode)
+    );
+  }
+
+  // Rattata -> Raticate (19/20), Meowth -> Persian (52/53), Cubone ->
+  // (Alolan) Marowak (104/105): the species R3 (GAMES_WITHOUT_REGIONAL_FORMS)
+  // actually exists for -- their Alolan-form detail is tagged "sun-moon"
+  // (gen 7, NOT a Gen VIII group R1 isolates) and carries no `location`
+  // field either (so R2 doesn't apply), only a base_form/evolved_form
+  // regional-form suffix distinguishing it from the real Kantonian detail.
+  // Confirmed live: R1+R2 alone do NOT protect these three (only R3 does)
+  // -- Sandslash/Ninetales/Slowbro/Slowking above are fully covered by R1
+  // alone (their alternates are the-isle-of-armor-tagged, already
+  // isolated), which is a documented redundancy, not a gap: R3 is the sole
+  // defense for this trio. Bulbapedia: Raticate evolves from Rattata at
+  // level 20, Persian from Meowth at level 28, Marowak from Cubone at
+  // level 28 -- all with no time-of-day or region requirement outside
+  // Alola, matching BDSP as a faithful Sinnoh remake.
+  {
+    const { chain: raticateChain } = await getChainForSpeciesId(19);
+    const raticate = findStage(bdspParams(raticateChain), 20);
+    check(
+      "Raticate: BDSP evolves via level 20 (NOT levelNight -- Alolan-form-gated detail excluded by R3)",
+      raticate?.method?.kind === "level" && raticate.method.level === 20,
+      JSON.stringify(raticate)
+    );
+
+    const { chain: persianChain } = await getChainForSpeciesId(52);
+    const persian = findStage(bdspParams(persianChain), 53);
+    check(
+      "Persian: BDSP evolves via level 28 (NOT happiness -- Alolan-form-gated detail excluded by R3)",
+      persian?.method?.kind === "level" && persian.method.level === 28,
+      JSON.stringify(persian)
+    );
+
+    const { chain: marowakChain } = await getChainForSpeciesId(104);
+    const marowak = findStage(bdspParams(marowakChain), 105);
+    check(
+      "Marowak: BDSP evolves via level 28 (NOT levelNight/Alolan -- Alolan-form-gated detail excluded by R3)",
+      marowak?.method?.kind === "level" && marowak.method.level === 28,
+      JSON.stringify(marowak)
+    );
+  }
+
+  // Item 4b: a fabricated child whose EVERY evolution_details entry is
+  // regional-form-gated (for a GAMES_WITHOUT_REGIONAL_FORMS game) must be
+  // PRUNED from the chain entirely -- distinct from Manaphy's "PokeAPI
+  // supplies zero evolution_details at all" case, which must keep
+  // rendering method.kind "unknown" ("Special condition"). Both look
+  // similar from pickDetail's point of view (it returns undefined either
+  // way), so this asserts the two are NOT conflated.
+  {
+    const nullDetail = {
+      base_form: null,
+      evolved_form: null,
+      gender: null,
+      held_item: null,
+      is_default: true,
+      item: null,
+      known_move: null,
+      known_move_type: null,
+      location: null,
+      min_affection: null,
+      min_beauty: null,
+      min_damage_taken: null,
+      min_happiness: null,
+      min_level: null,
+      min_move_count: null,
+      min_steps: null,
+      near_special_rock: false,
+      needs_multiplayer: false,
+      needs_overworld_rain: false,
+      party_species: null,
+      party_type: null,
+      region: null,
+      relative_physical_stats: null,
+      time_of_day: "",
+      trade_species: null,
+      turn_upside_down: false,
+      used_move: null
+    };
+    const fabricatedChain = {
+      species: { name: "fakemon-root", url: "https://pokeapi.co/api/v2/pokemon-species/99999/" },
+      evolution_details: [],
+      evolves_to: [
+        {
+          species: { name: "fakemon-galar-form", url: "https://pokeapi.co/api/v2/pokemon-species/99998/" },
+          evolves_to: [],
+          evolution_details: [
+            {
+              ...nullDetail,
+              trigger: { name: "level-up" },
+              min_level: 20,
+              base_form: { name: "fakemon-galar", url: "" },
+              version_group: { name: "sword-shield", url: "" }
+            }
+          ]
+        }
+      ]
+    };
+    const bdspFabricated = filterChainForGen(
+      fabricatedChain,
+      8,
+      "brilliant-diamond-shining-pearl",
+      "sinnoh",
+      "brilliant-diamond",
+      new Set([99999, 99998])
+    );
+    const fabricatedStage = findStage(bdspFabricated, 99998);
+    check(
+      "R3 prune: a child whose only evolution_details are ALL regional-form-gated is DROPPED under BDSP (not rendered as 'unknown')",
+      fabricatedStage === undefined,
+      JSON.stringify(flat(bdspFabricated).map((s) => s.name))
+    );
+
+    // Contrast case: Manaphy-style (zero evolution_details, no regional
+    // form involved at all) must still render the "unknown" stage. Reuses
+    // the real Phione/Manaphy chain rather than another fabrication, since
+    // that's the actual documented exception.
+    const { chain: manaphyChain } = await getChainForSpeciesId(489);
+    const gen4 = filterChainForGen(manaphyChain, 4, GEN_DEFAULT_VG[4]);
+    const manaphy = findStage(gen4, 490);
+    check(
+      "R3 prune does not affect Manaphy's genuine zero-evolution_details 'unknown' stage",
+      manaphy?.method?.kind === "unknown",
+      JSON.stringify(manaphy)
+    );
+  }
+
+  // Sweep-wide (not just named): under BDSP, no resolved method anywhere
+  // may carry a Galar/Alola/Hisui-exclusive item (thunder-stone on
+  // Magnezone specifically, galarica-cuff, galarica-wreath, or an
+  // ice-stone evolution) -- proves the fix class, not just the instances
+  // above.
+  {
+    const FORBIDDEN_BDSP_ITEMS = new Set(["galarica-cuff", "galarica-wreath"]);
+    const ids = Array.from({ length: 493 }, (_, i) => i + 1);
+    const seenChains = new Set();
+    const offenders = [];
+    for (const id of ids) {
+      let chain;
+      try {
+        const result = await getChainForSpeciesId(id);
+        chain = result.chain;
+        if (seenChains.has(result.chainId)) continue;
+        seenChains.add(result.chainId);
+      } catch {
+        continue;
+      }
+      const bdsp = bdspParams(chain);
+      for (const stage of flat(bdsp)) {
+        for (const method of methodsForStage(stage)) {
+          if (method.kind === "useItem" && method.item === "thunder-stone" && stage.speciesId === 462) {
+            offenders.push(`Magnezone (#462) resolved via thunder-stone under BDSP`);
+          }
+          if (method.kind === "useItem" && FORBIDDEN_BDSP_ITEMS.has(method.item)) {
+            offenders.push(`species ${stage.name} (#${stage.speciesId}) resolved via ${method.item} under BDSP`);
+          }
+          if (method.kind === "useItem" && method.item === "ice-stone") {
+            // BDSP has no Ice Stone evolution at all -- Glaceon resolves
+            // via the eterna-forest/sinnoh-route-217 location (asserted by
+            // name above), and Sandslash/Ninetales's Alolan Ice Stone
+            // detail must never apply (R3). Any ice-stone hit under BDSP,
+            // for any species, is an offender.
+            offenders.push(`species ${stage.name} (#${stage.speciesId}) resolved via ice-stone under BDSP`);
+          }
+        }
+      }
+    }
+    check(
+      "BDSP sweep-wide: no resolved method carries a Galar/Alola/Hisui-exclusive item (thunder-stone Magnezone, galarica-cuff/wreath, ice-stone)",
+      offenders.length === 0,
+      offenders.length === 0 ? undefined : offenders.slice(0, 10).join("; ")
+    );
+  }
 }
 
 // --- Fix round (M12 Task d), item 1: Let's Go Pikachu/Eevee dex gate ---
@@ -1110,6 +1816,209 @@ function speciesIdFromChainLink(link) {
   return match ? Number(match[1]) : NaN;
 }
 
+// --- M14-d: Legends: Arceus sweep ---
+//
+// Every species in the Hisui dex (242 species, region "hisui", VG
+// "legends-arceus"), pruned by the closed Hisui dex (dexIds, same
+// closedDex semantics EvolutionChainView.tsx already applies to Let's
+// Go). Asserts 0 unknown-kind, 0 unmapped-location, AND PRINTS every
+// resolved transition -- the M12 "do not trust a clean sweep" lesson: a
+// 0/0 result can still hide a silently-collapsed requirement, so every
+// transition must be eyeballed, not just gate-counted.
+async function runPLASweep(hisuiDexIds) {
+  const ids = Array.from(hisuiDexIds).sort((a, b) => a - b);
+  const seenChains = new Set();
+  let unknownCount = 0;
+  let unmappedCount = 0;
+  let tradeKindCount = 0;
+  const lines = [];
+  const offenders = [];
+  const tradeOffenders = [];
+
+  for (const id of ids) {
+    let chain;
+    try {
+      const result = await getChainForSpeciesId(id);
+      chain = result.chain;
+      if (seenChains.has(result.chainId)) continue;
+      seenChains.add(result.chainId);
+    } catch (err) {
+      lines.push(`species ${id}: fetch error -- ${err.message}`);
+      continue;
+    }
+
+    const stages = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", hisuiDexIds);
+    for (const stage of flat(stages)) {
+      const methods = methodsForStage(stage);
+      const methodStr = stage.method
+        ? methods.map((m) => JSON.stringify(m)).join(` OR `)
+        : "ROOT";
+      lines.push(`  ${stage.name} (#${stage.speciesId}): ${methodStr}`);
+      for (const method of methods) {
+        if (method.kind === "unknown") {
+          if (UNKNOWN_KIND_EXCEPTIONS.has(stage.speciesId)) continue;
+          unknownCount++;
+          offenders.push(`species ${stage.name} (#${stage.speciesId}): method.kind="unknown"`);
+        }
+        if (method.kind === "location" && !(method.location in LOCATION_REGION)) {
+          unmappedCount++;
+          offenders.push(
+            `species ${stage.name} (#${stage.speciesId}): location "${method.location}" is not a key of LOCATION_REGION`
+          );
+        }
+        // Item 5: PLA has no trading at all -- every trade/tradeItem/
+        // tradeSpecies-kind transition PokeAPI's raw data would otherwise
+        // carry must have been rewritten (PLA_TRADE_REWRITE) or the
+        // species must not exist in the Hisui dex to begin with (already
+        // excluded from this sweep). A survivor here means a trade-based
+        // species reachable under PLA has no rewrite entry yet.
+        if (method.kind === "trade" || method.kind === "tradeItem" || method.kind === "tradeSpecies") {
+          tradeKindCount++;
+          tradeOffenders.push(
+            `species ${stage.name} (#${stage.speciesId}): unrewritten ${method.kind} kind under PLA`
+          );
+        }
+      }
+      if (!hisuiDexIds.has(stage.speciesId)) {
+        offenders.push(`species ${stage.name} (#${stage.speciesId}) rendered under PLA but not in the Hisui dex`);
+      }
+    }
+  }
+
+  console.log(`\n--- PLA sweep: every resolved transition (${lines.length} lines, ${ids.length} Hisui-dex species) ---`);
+  console.log(lines.join("\n"));
+
+  check(
+    "PLA sweep: no stage resolves to method.kind \"unknown\" (Manaphy documented exception aside)",
+    unknownCount === 0,
+    unknownCount === 0 ? undefined : `${unknownCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+  check(
+    "PLA sweep: every 'location' slug encountered is a key of LOCATION_REGION",
+    unmappedCount === 0,
+    unmappedCount === 0 ? undefined : `${unmappedCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+  check(
+    "PLA sweep: no stage resolves to trade/tradeItem/tradeSpecies (Legends: Arceus has no trading -- item 5)",
+    tradeKindCount === 0,
+    tradeKindCount === 0 ? undefined : `${tradeKindCount} offender(s): ${tradeOffenders.slice(0, 10).join("; ")}`
+  );
+  // Pinned transition count (item 3b): derivation -- one printed line per
+  // stage across every unique evolution chain reachable from the 242
+  // Hisui-dex species (roots + every evolved stage, deduplicated by chain
+  // id so a shared chain like Eevee's is only walked once from whichever
+  // Hisui-dex id is iterated first). This number moves only if the Hisui
+  // dex, a chain's shape, or the pruning rules change -- NOT with normal
+  // PokeAPI data churn -- so a diff here means investigate, don't just
+  // update the constant.
+  check(
+    `PLA sweep: pinned transition-line count is ${PLA_SWEEP_PINNED_LINE_COUNT}`,
+    lines.length === PLA_SWEEP_PINNED_LINE_COUNT,
+    `actual=${lines.length}`
+  );
+
+  return { unknownCount, unmappedCount, tradeKindCount, offenders };
+}
+
+// --- M14-d: BDSP sweep (national ids 1-493) ---
+//
+// BDSP is NOT a closedDex game (decision 1: national ids 1-493 is a flat
+// CAP, not a curated roster) -- so the `exists` boundary passed to
+// filterChainForGen is a plain 1..493 Set built the same way the runtime
+// would build a national-cap availability boundary (per the M14 plan's
+// GameAvailability "national-cap" kind), NOT the region's own dex file.
+// Asserts 0 unknown-kind, 0 unmapped-location, AND (item 3a, gated as a
+// real failing check) that every resolved BDSP transition is byte-identical
+// to the SAME chain resolved under Diamond/Pearl -- printing every case
+// where they differ instead of assuming a clean inheritance.
+async function runBDSPSweep(bdspCapIds) {
+  const ids = Array.from(bdspCapIds);
+  const seenChains = new Set();
+  let unknownCount = 0;
+  let unmappedCount = 0;
+  const offenders = [];
+  const diffsFromDP = [];
+
+  await mapPool(ids, 8, async (id) => {
+    let chain;
+    try {
+      const result = await getChainForSpeciesId(id);
+      chain = result.chain;
+      if (seenChains.has(result.chainId)) return;
+      seenChains.add(result.chainId);
+    } catch {
+      return;
+    }
+
+    const bdspStages = filterChainForGen(
+      chain,
+      8,
+      "brilliant-diamond-shining-pearl",
+      "sinnoh",
+      "brilliant-diamond",
+      bdspCapIds
+    );
+    const dpStages = filterChainForGen(chain, 4, "diamond-pearl", "sinnoh", "diamond");
+
+    for (const stage of flat(bdspStages)) {
+      for (const method of methodsForStage(stage)) {
+        if (method.kind === "unknown") {
+          if (UNKNOWN_KIND_EXCEPTIONS.has(stage.speciesId)) continue;
+          unknownCount++;
+          offenders.push(`species ${stage.name} (#${stage.speciesId}): method.kind="unknown"`);
+        }
+        if (method.kind === "location" && !(method.location in LOCATION_REGION)) {
+          unmappedCount++;
+          offenders.push(
+            `species ${stage.name} (#${stage.speciesId}): location "${method.location}" is not a key of LOCATION_REGION`
+          );
+        }
+      }
+    }
+
+    if (JSON.stringify(bdspStages) !== JSON.stringify(dpStages)) {
+      diffsFromDP.push({ speciesId: id, dp: dpStages, bdsp: bdspStages });
+    }
+  });
+
+  check(
+    "BDSP sweep (1-493): no stage resolves to method.kind \"unknown\"",
+    unknownCount === 0,
+    unknownCount === 0 ? undefined : `${unknownCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+  check(
+    "BDSP sweep (1-493): every 'location' slug encountered is a key of LOCATION_REGION",
+    unmappedCount === 0,
+    unmappedCount === 0 ? undefined : `${unmappedCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+
+  // M14-d fix round 2 (item 3a): this used to be printed-only, not gated,
+  // while the leak (sword-shield/isle-of-armor-tagged alternate-item
+  // details winning BDSP's nearest-gen fallback) was still open. It is now
+  // closed by LEGACY_MECHANICS_GAMES (item 2) -- promote this to a real
+  // failing check. Any future diff here is a genuine regression, not a
+  // documented, deferred finding.
+  if (diffsFromDP.length > 0) {
+    console.log(`\n--- BDSP vs Diamond/Pearl: ${diffsFromDP.length} chain(s) differ ---`);
+    for (const d of diffsFromDP) {
+      console.log(`  species #${d.speciesId}: DP=${JSON.stringify(d.dp)}`);
+      console.log(`                 BDSP=${JSON.stringify(d.bdsp)}`);
+    }
+  }
+  check(
+    "BDSP sweep (1-493): every transition resolves identically to Diamond/Pearl's own",
+    diffsFromDP.length === 0,
+    diffsFromDP.length === 0
+      ? undefined
+      : `${diffsFromDP.length} chain(s) differ: ${diffsFromDP
+          .slice(0, 5)
+          .map((d) => `#${d.speciesId}`)
+          .join(", ")}`
+  );
+
+  return { unknownCount, unmappedCount, offenders, diffsFromDP };
+}
+
 // --- structural cap gate (offline-safe) ---
 //
 // src/lib/evolution.ts intentionally hand-copies LocalGeneration and
@@ -1291,6 +2200,126 @@ function runStructuralCapGate() {
       `version-groups=${JSON.stringify(versionGroupsTable)} seed-moves=${JSON.stringify(vgGenTable)}`
     );
   }
+
+  // M14-d fix round 2 (reverted after reviewer FAIL on fix round 1's
+  // six-group widening -- see evolution.ts's ISOLATED_VERSION_GROUPS
+  // HISTORY comment): must exist and contain EXACTLY these two groups --
+  // the M14 plan's decision 8 -- no more, no fewer. This is a plan-level
+  // decision, not something this gate should silently accept a
+  // wider/narrower set for; a mismatch here means the isolation table
+  // drifted from spec. BDSP's Gen VI-VIII-mechanic leak is instead closed
+  // by the separate, narrowly-targeted LEGACY_MECHANICS_GAMES rule
+  // (checked below), which does not touch Sword/Shield's or Legends:
+  // Arceus's own fallback pools at all.
+  {
+    const isolatedMatch = evolutionSrc.match(/ISOLATED_VERSION_GROUPS\s*=\s*new Set\(\[([\s\S]*?)\]\)/);
+    if (!isolatedMatch) {
+      check("Structural: ISOLATED_VERSION_GROUPS literal found in evolution.ts", false);
+    } else {
+      const found = Array.from(isolatedMatch[1].matchAll(/["']([\w-]+)["']/g)).map((m) => m[1]).sort();
+      const expected = ["legends-arceus", "lets-go-pikachu-lets-go-eevee"].sort();
+      check(
+        "Structural: ISOLATED_VERSION_GROUPS contains exactly legends-arceus and lets-go-pikachu-lets-go-eevee",
+        JSON.stringify(found) === JSON.stringify(expected),
+        `found=${JSON.stringify(found)}`
+      );
+    }
+  }
+
+  // M14-d fix round 2 (item 2): LEGACY_MECHANICS_GAMES must exist and
+  // contain EXACTLY the two BDSP game ids.
+  {
+    const legacyMatch = evolutionSrc.match(/LEGACY_MECHANICS_GAMES\s*=\s*new Set\(\[([\s\S]*?)\]\)/);
+    if (!legacyMatch) {
+      check("Structural: LEGACY_MECHANICS_GAMES literal found in evolution.ts", false);
+    } else {
+      const found = Array.from(legacyMatch[1].matchAll(/["']([\w-]+)["']/g)).map((m) => m[1]).sort();
+      const expected = ["brilliant-diamond", "shining-pearl"].sort();
+      check(
+        "Structural: LEGACY_MECHANICS_GAMES contains exactly brilliant-diamond and shining-pearl",
+        JSON.stringify(found) === JSON.stringify(expected),
+        `found=${JSON.stringify(found)}`
+      );
+    }
+  }
+
+  // Item 3c: every EvoMethod["kind"] literal must have (a) its own `case`
+  // in EvolutionChainView.tsx's methodLabel switch, and (b) an
+  // `evolutionMethods.<kind>` key in BOTH messages/en.json and
+  // messages/pt.json. Regex-parsed the same way every other structural
+  // check in this gate reads its hand-kept source of truth as plain text
+  // (this module can't import evolution.ts's types, and methodLabel isn't
+  // itself exported for a runtime import). A newly added EvoMethod kind
+  // that isn't cased/translated everywhere fails here by name instead of
+  // silently rendering "Special condition" (methodLabel's assertNever
+  // default also makes an uncased kind a compile error, belt-and-suspenders
+  // with this runtime/data check).
+  {
+    const kindUnionMatch = evolutionSrc.match(/export interface EvoMethod \{\s*kind:\s*([\s\S]*?);/);
+    // methodLabel's body contains its own nested braces (the
+    // levelHoldingItem case's block), so a non-greedy regex up to the
+    // first "}\n" stops early -- find the matching closing brace by
+    // counting instead, the same way a bracket-matching parser would.
+    const methodLabelStart = componentSrc.indexOf("function methodLabel(");
+    let methodLabelBody = null;
+    if (methodLabelStart !== -1) {
+      const bodyOpenIdx = componentSrc.indexOf("{", methodLabelStart);
+      let depth = 0;
+      let endIdx = -1;
+      for (let i = bodyOpenIdx; i < componentSrc.length; i++) {
+        if (componentSrc[i] === "{") depth++;
+        else if (componentSrc[i] === "}") {
+          depth--;
+          if (depth === 0) {
+            endIdx = i;
+            break;
+          }
+        }
+      }
+      if (endIdx !== -1) methodLabelBody = componentSrc.slice(methodLabelStart, endIdx + 1);
+    }
+    if (!kindUnionMatch) {
+      check("Structural: EvoMethod kind union found in evolution.ts", false);
+    } else if (!methodLabelBody) {
+      check("Structural: methodLabel function found in EvolutionChainView.tsx", false);
+    } else {
+      const kinds = Array.from(kindUnionMatch[1].matchAll(/"([\w]+)"/g)).map((m) => m[1]).sort();
+      const cases = Array.from(methodLabelBody.matchAll(/case "([\w]+)":/g))
+        .map((m) => m[1])
+        .sort();
+      const uniqueCases = Array.from(new Set(cases)).sort();
+      check(
+        "Structural: methodLabel has exactly one case per EvoMethod kind (no extras, no duplicates, no gaps)",
+        JSON.stringify(kinds) === JSON.stringify(uniqueCases) && cases.length === uniqueCases.length,
+        `kinds=${JSON.stringify(kinds)} cases=${JSON.stringify(cases)}`
+      );
+
+      // "stats" fans out into three variant keys (statsAtkGtDef/
+      // statsAtkLtDef/statsAtkEqDef) rather than a single "stats" key --
+      // methodLabel's "stats" case never calls t("stats") directly, so
+      // there is no plain evolutionMethods.stats key by design. Every
+      // other kind uses its own bare name as the key.
+      const KIND_KEY_ALIASES = {
+        stats: ["statsAtkGtDef", "statsAtkLtDef", "statsAtkEqDef"]
+      };
+      const requiredKeysFor = (kind) => KIND_KEY_ALIASES[kind] ?? [kind];
+
+      const enKeys = Object.keys(englishMessages.evolutionMethods ?? {});
+      const ptKeys = Object.keys(portugueseMessages.evolutionMethods ?? {});
+      const missingEn = kinds.filter((k) => !requiredKeysFor(k).every((key) => enKeys.includes(key)));
+      const missingPt = kinds.filter((k) => !requiredKeysFor(k).every((key) => ptKeys.includes(key)));
+      check(
+        "Structural: every EvoMethod kind has an evolutionMethods.<kind> key in messages/en.json",
+        missingEn.length === 0,
+        missingEn.length === 0 ? undefined : `missing: ${missingEn.join(", ")}`
+      );
+      check(
+        "Structural: every EvoMethod kind has an evolutionMethods.<kind> key in messages/pt.json",
+        missingPt.length === 0,
+        missingPt.length === 0 ? undefined : `missing: ${missingPt.join(", ")}`
+      );
+    }
+  }
 }
 
 runStructuralCapGate();
@@ -1315,16 +2344,22 @@ runStructuralCapGate();
 let sweepStats = { chainsFetched: 0, sweepFailures: 0, oddities: [] };
 let unknownStats = { unknownCount: 0, offenders: [] };
 let lgpeStats = { violations: 0, offenders: [] };
+let plaStats = { unknownCount: 0, unmappedCount: 0, offenders: [] };
+let bdspStats = { unknownCount: 0, unmappedCount: 0, offenders: [], diffsFromDP: [] };
 if (OFFLINE) {
   report.push("SKIPPED (offline): named-case checks against PokeAPI evolution-chain data");
   report.push(`SKIPPED (offline): sweep of species 1-${NATIONAL_MAX} against PokeAPI evolution-chain data`);
   report.push("SKIPPED (offline): unknown-kind gate against PokeAPI evolution-chain data");
   report.push("SKIPPED (offline): Let's Go Pikachu/Eevee dex gate against PokeAPI evolution-chain data");
+  report.push("SKIPPED (offline): PLA sweep (Hisui dex) against PokeAPI evolution-chain data");
+  report.push("SKIPPED (offline): BDSP sweep (1-493) against PokeAPI evolution-chain data");
 } else {
   await runNamedCases();
   sweepStats = await runSweep();
   unknownStats = await runUnknownKindGate();
   lgpeStats = await runLetsGoDexGate();
+  plaStats = await runPLASweep(HISUI_DEX_IDS);
+  bdspStats = await runBDSPSweep(BDSP_NATIONAL_CAP_IDS);
 }
 
 console.log(report.join("\n"));
@@ -1333,6 +2368,10 @@ console.log(
 );
 console.log(`Unknown-kind gate: ${unknownStats.unknownCount} offender(s).`);
 console.log(`Let's Go Pikachu/Eevee dex gate: ${lgpeStats.violations} violation(s).`);
+console.log(`PLA sweep: ${plaStats.unknownCount} unknown-kind, ${plaStats.unmappedCount} unmapped-location.`);
+console.log(
+  `BDSP sweep: ${bdspStats.unknownCount} unknown-kind, ${bdspStats.unmappedCount} unmapped-location, ${bdspStats.diffsFromDP.length} diff(s) from Diamond/Pearl (gated; must be 0).`
+);
 
 const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
 const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;

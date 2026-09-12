@@ -96,6 +96,20 @@ export interface EvolutionDetail {
   near_special_rock: boolean | null;
   min_damage_taken: number | null;
   base_form: { name: string; url: string } | null;
+  // M14-d fix round (R3): the target-form counterpart to base_form --
+  // present on details like Voltorb(base_form voltorb-hisui)->Electrode
+  // (evolved_form electrode-hisui) or Rattata->Raticate's Alolan detail
+  // (evolved_form raticate-alola even though base_form is also set there).
+  // Some details (e.g. Marowak's Alolan detail) set only evolved_form with
+  // base_form null, so both fields must be checked independently.
+  evolved_form: { name: string; url: string } | null;
+  // Legends: Arceus triggers (agile-style-move / strong-style-move) --
+  // added M14-d. used_move is the specific move that must be used;
+  // min_move_count is how many times. Live-confirmed on Stantler->Wyrdeer
+  // (used_move psyshield-bash, min_move_count 20) and Qwilfish->Overqwil
+  // (used_move barb-barrage, min_move_count 20).
+  used_move: { name: string } | null;
+  min_move_count: number | null;
 }
 
 export interface ChainLink {

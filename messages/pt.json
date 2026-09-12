@@ -244,6 +244,10 @@
     "spin": "Girar segurando {item}",
     "criticalHits": "Acertar {hits} golpes críticos",
     "damageTaken": "Sofrer pelo menos {damage} de dano e visitar {location}",
+    "agileStyleMove": "Usar {move} no Estilo Ágil {count} vezes",
+    "strongStyleMove": "Usar {move} no Estilo Forte {count} vezes",
+    "recoilDamage": "Sofrer pelo menos {damage} de dano de recuo de seus próprios golpes sem desmaiar",
+    "useItemFullMoon": "Usar {item} durante uma lua cheia",
     "unknown": "Condição especial"
   },
   "gender": {
@@ -308,7 +312,10 @@
     "magmarizer": "Magmatizador",
     "protector": "Protetor",
     "dubious-disc": "Disco Suspeito",
-    "reaper-cloth": "Pano do Ceifador"
+    "reaper-cloth": "Pano do Ceifador",
+    "peat-block": "Peat Block",
+    "black-augurite": "Black Augurite",
+    "linking-cord": "Linking Cord"
   },
   "locations": {
     "mt-coronet": "Monte Coroa",

@@ -244,6 +244,10 @@
     "spin": "Spin while holding {item}",
     "criticalHits": "Land {hits} critical hits",
     "damageTaken": "Take at least {damage} damage, then visit {location}",
+    "agileStyleMove": "Use {move} in Agile Style {count} times",
+    "strongStyleMove": "Use {move} in Strong Style {count} times",
+    "recoilDamage": "Take at least {damage} recoil damage from its own moves without fainting",
+    "useItemFullMoon": "Use {item} during a full moon",
     "unknown": "Special condition"
   },
   "gender": {
@@ -308,7 +312,10 @@
     "magmarizer": "Magmarizer",
     "protector": "Protector",
     "dubious-disc": "Dubious Disc",
-    "reaper-cloth": "Reaper Cloth"
+    "reaper-cloth": "Reaper Cloth",
+    "peat-block": "Peat Block",
+    "black-augurite": "Black Augurite",
+    "linking-cord": "Linking Cord"
   },
   "locations": {
     "mt-coronet": "Mt. Coronet",

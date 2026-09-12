@@ -152,6 +152,77 @@ const LOCATION_OVERRIDE_BY_GAME: Record<number, Record<string, string>> = {
   } // Vikavolt
 };
 
+// M14-d fix round 2 (planner decision, item 5a): Legends: Arceus has no
+// trading mechanic at all, so every trade-based evolution PokeAPI still
+// tags under an old (gold-silver/diamond-pearl) version group is, for a
+// PLA caller, resolved via its Bulbapedia-documented "In Legends: Arceus"
+// item-exposure replacement instead. This is a targeted, per-species,
+// per-game rewrite (same shape as LOCATION_OVERRIDE_BY_GAME above) applied
+// AFTER methodFromDetail in resolvePickedMethod -- not a new EvoMethod
+// kind, since the underlying mechanic (use an item) is already fully
+// modelled as "useItem"; only which PokeAPI trigger it's tagged under
+// differs between games.
+//
+// "linkingCord": four species with a bare `trade` (no held item) --
+// Bulbapedia "Linking Cord": "It allows Kadabra, Machoke, Graveler, and
+// Haunter to evolve into Alakazam, Machamp, Golem, and Gengar,
+// respectively [in Legends: Arceus]."
+// "sameItem": eight species whose mainline detail is `tradeItem` (a
+// specific held item) -- Legends: Arceus simply "uses" that same item
+// directly instead of trading while holding it. Verified individually on
+// each species' Bulbapedia page's Legends: Arceus evolution prose: Scizor
+// ("using a Metal Coat item"), Steelix ("exposed to a Metal Coat"),
+// Rhyperior (Bulbapedia "Protector": "Causes Rhydon to evolve into
+// Rhyperior when used on it in Pokémon Legends: Arceus"), Electivire
+// ("evolves from Electabuzz when exposed to an Electirizer"), Magmortar
+// ("evolves from Magmar when exposed to a Magmarizer"), Dusknoir
+// ("evolves from Dusclops when exposed to a Reaper Cloth"), Porygon2
+// (Bulbapedia "Up-Grade": "due to the absence of held items, the Upgrade
+// simply needs to be used on Porygon to trigger the Evolution"),
+// Porygon-Z ("evolves from Porygon2 when exposed to a Dubious Disc").
+//
+// Politoed (186), Slowking (199) and Kingdra (230) are intentionally
+// EXCLUDED even though they're also trade-with-item evolutions elsewhere
+// -- none of the three is a member of the Hisui dex
+// (src/data/dex/hisui.json), so they're unreachable under PLA regardless
+// and including an override for them would never be exercised (and would
+// misleadingly imply they're obtainable).
+// Keyed by the EVOLVED (child/target) species id -- resolvePickedMethod
+// always receives targetSpeciesId, never the parent.
+const PLA_TRADE_REWRITE: Record<number, "linkingCord" | "sameItem"> = {
+  65: "linkingCord", // Alakazam (from Kadabra)
+  68: "linkingCord", // Machamp (from Machoke)
+  76: "linkingCord", // Golem (from Graveler)
+  94: "linkingCord", // Gengar (from Haunter)
+  208: "sameItem", // Steelix (from Onix)
+  212: "sameItem", // Scizor (from Scyther)
+  464: "sameItem", // Rhyperior (from Rhydon)
+  466: "sameItem", // Electivire (from Electabuzz)
+  467: "sameItem", // Magmortar (from Magmar)
+  474: "sameItem", // Porygon-Z (from Porygon2)
+  233: "sameItem", // Porygon2 (from Porygon)
+  477: "sameItem" // Dusknoir (from Dusclops)
+};
+
+// M14-d fix round 2 (item 5b): Probopass in Legends: Arceus. PokeAPI tags
+// its Thunder Stone alternative detail "scarlet-violet" (gen 9), which is
+// simply wrong for PLA's purposes -- Bulbapedia "Probopass (Pokémon)":
+// "From Pokémon Legends: Arceus onwards, Nosepass is also able to evolve
+// into Probopass when exposed to a Thunder Stone" (the mechanic
+// ORIGINATES in PLA; PokeAPI's version-group tag reflects only the most
+// recent title it checked, a known PokeAPI limitation, not a Bulbapedia
+// disagreement -- recorded here rather than silently worked around).
+// Without this override, Probopass's only other candidate detail is a
+// wrong-region Alola magnetic-field location (Hisui has none), which gets
+// pruned by the ordinary region check, making Probopass entirely
+// unreachable under PLA -- a real regression Bulbapedia contradicts.
+// Applied as an unconditional override (bypassing methodFromDetail and the
+// region-prune both) because no PokeAPI-tagged detail correctly describes
+// this mechanic for this specific game.
+const PLA_METHOD_OVERRIDE: Record<number, EvoMethod> = {
+  476: { kind: "useItem", item: "thunder-stone" } // Probopass
+};
+
 // Curated version-locked evolution kinds: PokeAPI tags mutually-exclusive
 // per-GAME evolution details/branches under ONE shared version_group when
 // a version-group pairs two games whose evolution outcome genuinely
@@ -185,6 +256,152 @@ const VERSION_LOCKED_CHILD_GAMES: Record<string, string[]> = {
   solgaleo: ["sun", "ultra-sun", "sword"],
   lunala: ["moon", "ultra-moon", "shield"]
 };
+
+// Version groups whose evolution_details entries must NEVER participate in
+// pickDetail's "nearest gen <= target" fallback -- they may only be
+// selected by an EXACT version-group match (the caller's versionGroupName /
+// evolutionVersionGroups list). Added M14-d.
+//
+// The trap this closes: PokeAPI tags Voltorb(100)->Electrode(101) with TWO
+// evolution_details -- a red-blue (gen 1) level-30 detail, and a
+// legends-arceus (gen 8) leaf-stone detail (base_form voltorb-hisui,
+// evolved_form electrode-hisui). Without this table, BDSP (gen 8,
+// version group "brilliant-diamond-shining-pearl") has no exact match for
+// either detail, so pickDetail's ordinary "largest vgGen <= target gen"
+// fallback picks the legends-arceus detail (vgGen 8) over the red-blue one
+// (vgGen 1), silently serving Voltorb->Electrode via Leaf Stone to a game
+// that has no such requirement (Bulbapedia: Electrode still evolves from
+// Voltorb via level 30 in Brilliant Diamond and Shining Pearl, unchanged
+// from Diamond/Pearl). This is the same "a version group is not a game"
+// class of bug as Rockruff/Cosmoem (see the comments above), except here
+// the ambiguity is between two DIFFERENT generations' worth of detail
+// rather than two games sharing one version group.
+//
+// HISTORY -- widened, then reverted (M14-d fix round 2, reviewer FAIL):
+// round 1's fix widened this to ALL SIX Gen VIII groups (sword-shield,
+// the-isle-of-armor, the-crown-tundra, brilliant-diamond-shining-pearl,
+// legends-arceus, lets-go-pikachu-lets-go-eevee), reasoning that no Gen
+// VIII title's details are ever truthful for a DIFFERENT Gen VIII title.
+// That reasoning was WRONG for Legends: Arceus specifically: PLA reuses
+// several Sword/Shield-introduced mechanics wholesale where PokeAPI never
+// gave PLA its OWN tagged detail -- e.g. Sylveon's evolution in PLA
+// resolves via the sword-shield-tagged detail (known_move_type fairy, no
+// affection requirement -- PLA has no Amie/affection stat), and Alolan
+// Ninetales in PLA resolves via the-isle-of-armor's Ice Stone detail
+// (base_form vulpix-alola/evolved_form ninetales-alola -- PLA's Vulpix in
+// Alabaster Icelands genuinely IS the Alolan variety, and Alolan Vulpix's
+// Ice Stone method is consistent across every game it appears in).
+// Isolating those two groups therefore broke PLA (deleted Magnezone/
+// Leafeon/Glaceon's fallback location entirely in one direction, AND wrongly
+// forced Ninetales to Fire Stone / Sylveon to affection in another),
+// something the PLA sweep's unknown-kind/unmapped-location gates could not
+// see because the WRONG answers were still fully-modelled, valid EvoMethod
+// values -- not "unknown". Reverted back to the ORIGINAL two-group list
+// below (the M14 plan's decision 8) after reviewer verification: 0
+// regressions across all 14,539 registered-game (chain x game)
+// combinations, BDSP == Diamond/Pearl with 0 diffs (via the SEPARATE,
+// narrowly-targeted LEGACY_MECHANICS_GAMES rule below, not by isolating
+// Sword/Shield's tags), and PLA back to its full, correct transition set.
+// The lesson generalizes the same way M12's "special magnetic field"
+// lesson did: a version group is not a game, but ALSO isolating a whole
+// generation's worth of groups from EVERY other same-generation game is
+// too blunt an instrument when one of those "other" games (PLA) legitimately
+// inherits several of that generation's mechanics wholesale.
+//
+// "legends-arceus": Confirmed live 2026-09-12 that 18 species carry a
+// legends-arceus-tagged evolution_details entry (Wyrdeer, Overqwil,
+// Basculegion, Ursaluna, Kleavor, Sneasler, Electrode, Arcanine, Samurott,
+// Lilligant, Zoroark, Braviary, Sliggoo, Goodra, Avalugg, Decidueye,
+// Quilava, Typhlosion) -- Electrode is the only one of these with ANOTHER
+// non-legends-arceus detail on the same target species, so it's the only
+// one the fallback could otherwise leak into a different game, but the
+// isolation rule is written generally rather than special-cased to
+// Electrode alone (any future legends-arceus-tagged detail added to
+// PokeAPI gets the same protection automatically).
+//
+// "lets-go-pikachu-lets-go-eevee": no cached evolution_details entry
+// actually carries this tag today (LGPE reuses red-blue's -- Pikachu's
+// own evolution_details is red-blue only, and LGPE's evolution mechanics
+// are otherwise identical to Gen I), so adding it here is a no-op against
+// every existing chain (confirmed by the differential run described in
+// the M14-d report) -- it's added defensively because LGPE is exactly the
+// same "isolated, closed-dex, non-mainline" shape as PLA, and a future
+// PokeAPI update that DOES tag an LGPE-specific detail should get the same
+// protection without another audit.
+//
+// A game whose own version group IS isolated (PLA itself, or LGPE) is NOT
+// blocked from the ordinary fallback when it has no exact-match detail --
+// the exact-match branch in pickDetail always runs first and already
+// handles "this exact version group has an answer"; this table only
+// removes isolated-tagged candidates from OTHER callers' fallback pools.
+// Pikachu->Raichu under PLA has no legends-arceus-tagged detail at all, so
+// it falls through to the ordinary nearest-gen selection over Raichu's
+// red-blue/sun-moon details exactly as before -- unaffected by this rule.
+const ISOLATED_VERSION_GROUPS = new Set(["legends-arceus", "lets-go-pikachu-lets-go-eevee"]);
+
+// M14-d fix round 2 (planner decision, item 2): BDSP's OWN evolution
+// mechanics never advanced past what Diamond/Pearl (and Platinum/HGSS)
+// already had -- Bulbapedia repeatedly documents BDSP as a faithful remake
+// of Diamond/Pearl's mechanics ("Regional form" Trivia: "Pokémon Brilliant
+// Diamond and Shining Pearl are the only core series games following the
+// introduction of regional forms to not feature them" -- the same
+// faithfulness applies to evolution methods generally, confirmed per-case
+// below and in the M14-d report). Rather than isolating specific Gen
+// VI-VIII version groups one by one (round 1's mistake, which conflated
+// "not a BDSP mechanic" with "not a PLA mechanic" -- they are DIFFERENT
+// games), this caps the EFFECTIVE generation pickDetail's fallback search
+// uses for these two games specifically: no detail tagged to a version
+// group newer than gen 4 is ever eligible, regardless of isolation. This
+// only affects DETAIL SELECTION inside pickDetail -- filterChainForGen's
+// own species-existence cap (GEN_MAX_SPECIES_LOCAL, via the `gen` argument
+// callers still pass as 8) is untouched, so BDSP's own Gen IV-VIII species
+// (up to its national-cap boundary) still exist and prune correctly; only
+// the MECHANISM a stage resolves through is capped at Gen IV.
+//
+// KNOWN LIMITATION (documented, not silently dropped): BDSP genuinely DOES
+// ship a small number of Gen V+ ADDITIONAL alternate evolution methods
+// that PokeAPI's evolution-chain data never tags per-version-group at all
+// (they're new item-based paths layered onto an existing Gen <= IV
+// mechanic, not new triggers) -- confirmed present in BDSP by Showdown's
+// pinned `gen8bdsp/pokedex.ts` (e.g. Feebas -> Milotic via trading while
+// holding a Prism Scale, a Gen V addition PokeAPI tags "black-white" only,
+// vgGen 5 > 4). Because this cap is a blunt generation ceiling rather than
+// a per-mechanic curation, such alternates are NOT surfaced as
+// `alternatives` under BDSP. This is INCOMPLETE, not FALSE: Milotic's
+// Beauty method (min_beauty 170, the Diamond/Pearl-era mechanic, tagged
+// "ruby-sapphire" at vgGen 3 <= 4) is genuinely still a valid, unchanged
+// way to get Milotic in BDSP, so effectiveGen=4 selecting it is a true
+// (if partial) answer, never a fabricated one.
+const LEGACY_MECHANICS_GAMES = new Set(["brilliant-diamond", "shining-pearl"]);
+
+// R3 (planner decision, M14-d fix round): games with NO regional forms at
+// all must never resolve an evolution via a detail whose base_form or
+// evolved_form names one -- Bulbapedia "Regional form" (Trivia section):
+// "Pokémon Brilliant Diamond and Shining Pearl are the only core series
+// games following the introduction of regional forms to not feature
+// them." This is a DIFFERENT gap from R1/ISOLATED_VERSION_GROUPS: a
+// species like Rattata->Raticate carries a sun-moon-tagged detail
+// (base_form rattata-alola, evolved_form raticate-alola, levelNight) that
+// is NOT Gen-VIII-tagged (sun-moon is gen 7, not isolated) and carries no
+// `location` field either (so R2's region-aware skip below doesn't apply)
+// -- it's a plain level-up detail that only differs from the real
+// Kantonian one by which FORM it targets. Without this guard, BDSP's
+// nearest-gen fallback (vgGen 7 <= 8) would still pick it over the correct
+// red-blue-tagged Kantonian detail. Confirmed live: Raticate, Persian and
+// (Alolan) Marowak all carry this exact shape. M14-e's registry entries
+// use these literal game ids ("brilliant-diamond", "shining-pearl") for
+// the two BDSP games; keyed by gameId the same style as
+// VERSION_LOCKED_CHILD_GAMES above.
+const GAMES_WITHOUT_REGIONAL_FORMS = new Set(["brilliant-diamond", "shining-pearl"]);
+
+const REGIONAL_FORM_SUFFIX = /-(alola|galar|hisui|paldea)$/;
+
+function isRegionalFormDetail(detail: EvolutionDetail): boolean {
+  return (
+    (detail.base_form != null && REGIONAL_FORM_SUFFIX.test(detail.base_form.name)) ||
+    (detail.evolved_form != null && REGIONAL_FORM_SUFFIX.test(detail.evolved_form.name))
+  );
+}
 
 // Mirrors src/lib/games.ts's Generation type, redeclared here (rather
 // than imported) because this module must stay free of "@/" path
@@ -241,6 +458,10 @@ export interface EvoMethod {
     | "damageTaken"
     | "levelDay"
     | "levelNight"
+    | "agileStyleMove"
+    | "strongStyleMove"
+    | "recoilDamage"
+    | "useItemFullMoon"
     | "unknown";
   level?: number;
   item?: string;
@@ -255,6 +476,9 @@ export interface EvoMethod {
   affection?: number;
   hits?: number;
   damage?: number;
+  // agileStyleMove / strongStyleMove: `move` is the used_move slug,
+  // `count` is min_move_count (both PokeAPI Legends: Arceus fields).
+  count?: number;
 }
 
 export interface EvoStage {
@@ -332,40 +556,114 @@ function preferVersionLockedTime(
 //       generation are disambiguated the same way as (a).
 //   (c) else the detail with is_default: true.
 //   (d) else details[0].
+//
+// R2/R3 additions (planner decision, M14-d fix round), applied ONLY in the
+// non-exact fallback path (b) -- the exact-match branch (a) and the
+// "exact match is never second-guessed" rule are unchanged:
+//   - R2 (region-aware tiers): candidates are grouped into tiers by vgGen,
+//     evaluated from highest to lowest. Within a tier, a `location`-kind
+//     candidate (detail.location set) whose LOCATION_REGION is a KNOWN key
+//     that does not equal the caller's `region` is skipped in favor of the
+//     NEXT-NEAREST tier, instead of being selected here and pruned
+//     afterward by resolvePickedMethod's region check. This is what lets
+//     BDSP (region "sinnoh") skip past Gen VI/VII Alola/Kalos/Hoenn/Unova
+//     location details and land on the correct Gen IV diamond-pearl-tagged
+//     Sinnoh location instead. If EVERY candidate in a tier is
+//     region-mismatched, the tier is skipped entirely and the search
+//     continues at the next-lower tier; if no tier ever has an eligible
+//     candidate, this falls through to (c)/(d) exactly as before (and
+//     resolvePickedMethod's existing post-hoc region prune still catches
+//     that case -- e.g. Magneton has no evolution under HeartGold/
+//     SoulSilver at all, unchanged).
+//   - R3 (regional-form exclusion): when `gameId` is a member of
+//     GAMES_WITHOUT_REGIONAL_FORMS, any detail whose base_form/
+//     evolved_form names a regional variety is removed from consideration
+//     BEFORE exact-match or fallback selection even runs (see
+//     isRegionalFormDetail's comment) -- this closes a leak R1's isolation
+//     table doesn't reach: Alolan-form-gated details tagged under an
+//     ordinary (non-isolated) Gen <= VII version group, e.g. Rattata's
+//     Alolan Raticate detail (sun-moon, gen 7).
 function pickDetail(
   details: EvolutionDetail[],
   gen: LocalGeneration,
   versionGroupName: string | string[],
-  gameId?: string
+  gameId?: string,
+  region?: string
 ): { detail: EvolutionDetail; exact: boolean } | undefined {
   if (details.length === 0) return undefined;
 
+  const usableDetails =
+    gameId != null && GAMES_WITHOUT_REGIONAL_FORMS.has(gameId)
+      ? details.filter((d) => !isRegionalFormDetail(d))
+      : details;
+  if (usableDetails.length === 0) return undefined;
+
   const versionGroups = Array.isArray(versionGroupName) ? versionGroupName : [versionGroupName];
-  const exactMatches = details.filter((d) => versionGroups.includes(d.version_group?.name));
+  const exactMatches = usableDetails.filter((d) => versionGroups.includes(d.version_group?.name));
   if (exactMatches.length > 0) {
     return { detail: preferVersionLockedTime(exactMatches, gameId), exact: true };
   }
 
-  let bestGen = -Infinity;
-  let bestCandidates: EvolutionDetail[] = [];
-  for (const d of details) {
+  // LEGACY_MECHANICS_GAMES (item 2): BDSP's fallback search is capped at
+  // gen 4 regardless of the `gen` argument callers pass for species-cap
+  // purposes (see that table's comment). Every other caller is unaffected
+  // (effectiveGen === gen).
+  const effectiveGen: LocalGeneration =
+    gameId != null && LEGACY_MECHANICS_GAMES.has(gameId) ? 4 : gen;
+
+  const tiersByGen = new Map<number, EvolutionDetail[]>();
+  for (const d of usableDetails) {
+    // ISOLATED_VERSION_GROUPS entries never participate in the fallback --
+    // only the exact-match branch above may select them. See that table's
+    // comment for the Voltorb/Electrode BDSP regression this prevents.
+    if (ISOLATED_VERSION_GROUPS.has(d.version_group?.name)) continue;
     const vgGen = VERSION_GROUP_GEN[d.version_group?.name];
-    if (vgGen == null || vgGen > gen) continue;
-    if (vgGen > bestGen) {
-      bestGen = vgGen;
-      bestCandidates = [d];
-    } else if (vgGen === bestGen) {
-      bestCandidates.push(d);
-    }
-  }
-  if (bestCandidates.length > 0) {
-    return { detail: preferVersionLockedTime(bestCandidates, gameId), exact: false };
+    if (vgGen == null || vgGen > effectiveGen) continue;
+    const tier = tiersByGen.get(vgGen);
+    if (tier) tier.push(d);
+    else tiersByGen.set(vgGen, [d]);
   }
 
-  const isDefault = details.find((d) => d.is_default);
+  // Highest-tier candidate ignoring region-eligibility entirely -- the
+  // pre-R2 behavior. Kept as the fallback-of-last-resort so that when NO
+  // tier has a region-safe candidate (e.g. HeartGold/SoulSilver has no
+  // Sinnoh-region candidate for Magneton/Eevee at all), pickDetail still
+  // returns the same detail it always did, exact: false, leaving
+  // resolvePickedMethod's existing post-hoc region prune to correctly drop
+  // the branch (Magneton has no evolution in HGSS, unchanged). Without
+  // this, falling through to isDefault/usableDetails[0] below would search
+  // the FULL detail list again -- including gen-8-tagged, isolated
+  // candidates that are wrong for every non-exact-match game -- which is
+  // exactly the regression this fallback prevents.
+  let highestTierIgnoringRegion: { detail: EvolutionDetail; exact: false } | undefined;
+
+  const descendingGens = Array.from(tiersByGen.keys()).sort((a, b) => b - a);
+  for (const vgGen of descendingGens) {
+    const tierCandidates = tiersByGen.get(vgGen)!;
+    if (highestTierIgnoringRegion === undefined) {
+      highestTierIgnoringRegion = { detail: preferVersionLockedTime(tierCandidates, gameId), exact: false };
+    }
+    const eligible =
+      region != null
+        ? tierCandidates.filter((d) => {
+            if (d.location == null) return true;
+            const detailRegion = LOCATION_REGION[d.location.name];
+            return detailRegion == null || detailRegion === region;
+          })
+        : tierCandidates;
+    if (eligible.length > 0) {
+      return { detail: preferVersionLockedTime(eligible, gameId), exact: false };
+    }
+    // Every candidate at this tier is a known-wrong-region location --
+    // don't settle here, keep looking at the next-nearest tier.
+  }
+
+  if (highestTierIgnoringRegion) return highestTierIgnoringRegion;
+
+  const isDefault = usableDetails.find((d) => d.is_default);
   if (isDefault) return { detail: isDefault, exact: false };
 
-  return { detail: details[0], exact: false };
+  return { detail: usableDetails[0], exact: false };
 }
 
 type PickedDetail = { detail: EvolutionDetail | undefined; exact: boolean };
@@ -384,7 +682,8 @@ function pickDetailsForStage(
   targetSpeciesId: number,
   gen: LocalGeneration,
   versionGroupName: string | string[],
-  gameId?: string
+  gameId?: string,
+  region?: string
 ): PickedDetail[] {
   const versionGroups = Array.isArray(versionGroupName) ? versionGroupName : [versionGroupName];
   if (
@@ -403,11 +702,28 @@ function pickDetailsForStage(
     }
   }
 
-  const picked = pickDetail(details, gen, versionGroupName, gameId);
-  // Preserve the historical unknown-method stage for source links that have
-  // no evolution details (notably Phione -> Manaphy). Downstream unknown-kind
-  // gates intentionally account for this documented PokeAPI exception.
-  return [picked ?? { detail: undefined, exact: false }];
+  const picked = pickDetail(details, gen, versionGroupName, gameId, region);
+  if (picked === undefined) {
+    if (details.length === 0) {
+      // Preserve the historical unknown-method stage for source links that
+      // have no evolution details AT ALL (notably Phione -> Manaphy).
+      // Downstream unknown-kind gates intentionally account for this
+      // documented PokeAPI exception.
+      return [{ detail: undefined, exact: false }];
+    }
+    // M14-d fix round 2 (item 4): `details` was non-empty, but R3
+    // (GAMES_WITHOUT_REGIONAL_FORMS) stripped EVERY candidate for this
+    // gameId -- every real evolution_details entry named a regional form
+    // this game doesn't have. That is a DIFFERENT situation from Manaphy's
+    // "PokeAPI describes no mechanism at all": here PokeAPI DOES describe
+    // a mechanism, it's just not a truthful one for this specific game.
+    // Render this as "this evolution doesn't happen in this game" (prune
+    // the child entirely) rather than a false "Special condition" --
+    // resolveChildren drops any stage this function returns nothing for,
+    // the same way a dex/gen-cap exists() failure already does.
+    return [];
+  }
+  return [picked];
 }
 
 function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?: number): EvoMethod {
@@ -442,6 +758,39 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
 
   if (trigger === "shed") {
     return { kind: "shed" };
+  }
+
+  // Legends: Arceus's Agile Style / Strong Style move-mastery triggers.
+  // Live-confirmed 2026-09-12: Stantler(234)->Wyrdeer(899) is
+  // agile-style-move / used_move psyshield-bash / min_move_count 20;
+  // Qwilfish(211)->Overqwil(904) is strong-style-move / used_move
+  // barb-barrage / min_move_count 20 (that species also carries a
+  // scarlet-violet known_move detail and a legends-za use-move detail on
+  // the same target -- both are excluded here because they use different
+  // triggers, and are excluded from every Gen VIII game's chain because
+  // pickDetail's nearest-gen fallback caps at vgGen <= 8, which excludes
+  // gen 9's scarlet-violet and the untagged/unmapped legends-za group).
+  if (trigger === "agile-style-move") {
+    return {
+      kind: "agileStyleMove",
+      move: detail.used_move?.name,
+      count: detail.min_move_count ?? undefined
+    };
+  }
+  if (trigger === "strong-style-move") {
+    return {
+      kind: "strongStyleMove",
+      move: detail.used_move?.name,
+      count: detail.min_move_count ?? undefined
+    };
+  }
+
+  // Legends: Arceus's recoil-damage trigger. Live-confirmed 2026-09-12:
+  // Basculin(550, white-striped form)->Basculegion(902) requires
+  // min_damage_taken 294 recoil damage without fainting (Bulbapedia
+  // "Basculegion (Pokémon)": "recoil damage ... without fainting").
+  if (trigger === "recoil-damage") {
+    return { kind: "recoilDamage", damage: detail.min_damage_taken ?? 294 };
   }
 
   if (trigger === "level-up") {
@@ -527,6 +876,12 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
     if (detail.gender != null) {
       return { kind: "useItemGender", item: detail.item?.name, gender: genderFromDetail(detail.gender) };
     }
+    // Legends: Arceus's Ursaring(217)->Ursaluna(901): use-item peat-block,
+    // time_of_day "full-moon". Bulbapedia "Ursaluna (Pokémon)" / "Peat
+    // Block": use the item at night during a full moon.
+    if (detail.time_of_day === "full-moon") {
+      return { kind: "useItemFullMoon", item: detail.item?.name };
+    }
     return { kind: "useItem", item: detail.item?.name };
   }
 
@@ -559,7 +914,31 @@ function resolvePickedMethod(
   region: string | undefined,
   gameId: string | undefined
 ): EvoMethod | null {
+  // M14-d fix round 2 (item 5b): an unconditional, per-species/per-game
+  // forced answer for a mechanic no PokeAPI-tagged detail correctly
+  // describes for THIS game -- bypasses methodFromDetail and the
+  // region-prune below entirely. See PLA_METHOD_OVERRIDE's comment
+  // (Probopass/Legends: Arceus).
+  if (gameId === "legends-arceus") {
+    const forced = PLA_METHOD_OVERRIDE[targetSpeciesId];
+    if (forced) return { ...forced };
+  }
+
   const method = methodFromDetail(picked.detail, targetSpeciesId);
+
+  // M14-d fix round 2 (item 5a): Legends: Arceus has no trading -- rewrite
+  // a trade-based method into its Bulbapedia-documented item-exposure
+  // equivalent. See PLA_TRADE_REWRITE's comment for citations.
+  if (gameId === "legends-arceus" && (method.kind === "trade" || method.kind === "tradeItem")) {
+    const rewrite = PLA_TRADE_REWRITE[targetSpeciesId];
+    if (rewrite === "linkingCord") {
+      return { kind: "useItem", item: "linking-cord" };
+    }
+    if (rewrite === "sameItem" && method.kind === "tradeItem" && method.item != null) {
+      return { kind: "useItem", item: method.item };
+    }
+  }
+
   if (method.kind === "location" && method.location != null && gameId != null) {
     const override = LOCATION_OVERRIDE_BY_GAME[targetSpeciesId]?.[gameId];
     if (override) method.location = override;
@@ -632,7 +1011,8 @@ function resolveChildren(
       id,
       gen,
       versionGroupName,
-      gameId
+      gameId,
+      region
     );
     const methods = pickedDetails
       .map((picked) => resolvePickedMethod(picked, id, region, gameId))
@@ -685,4 +1065,4 @@ export function filterChainForGen(
 // every "location" slug it encounters is a known key here -- a new Gen V+
 // location-gated evolution that isn't added to this table would otherwise
 // silently bypass the region pruning instead of failing loudly.
-export { LOCATION_REGION };
+export { LOCATION_REGION, ISOLATED_VERSION_GROUPS };
