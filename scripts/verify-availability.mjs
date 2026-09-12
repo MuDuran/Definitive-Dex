@@ -261,6 +261,95 @@ if (sword && shield) {
   }
 }
 
+// ---------------------------------------------------------------------
+// M14-a: offline, resolver-level checks for the two new GameAvailability
+// rules (national-cap, dex-union) added in M14-0. Synthetic Game test
+// doubles are built from a REAL game's capabilities (so the shape stays
+// honest without hand-duplicating GameCapabilities) -- these test
+// doubles are never pushed into GAMES; that stays M14-e's job.
+// ---------------------------------------------------------------------
+{
+  const capabilitiesShape = sword?.capabilities ?? shield?.capabilities;
+  check("a real game exists to borrow capabilities shape from", !!capabilitiesShape);
+
+  // national-cap: BDSP's rule (M14 plan decision 1) -- a flat 1..493
+  // ceiling well below Gen VIII's own 905 species cap.
+  const bdspTestDouble = {
+    id: "test-national-cap-bdsp",
+    gen: 8,
+    region: "sinnoh",
+    pokedexes: ["original-sinnoh"],
+    versionGroupId: 23,
+    versionGroupName: "brilliant-diamond-shining-pearl",
+    flavorVersions: [],
+    capabilities: capabilitiesShape,
+    availability: { kind: "national-cap", max: 493 }
+  };
+  check("national-cap: #1 is in (BDSP test double, max 493)", existsInGame(1, bdspTestDouble));
+  check("national-cap: #493 is in (BDSP test double, max 493)", existsInGame(493, bdspTestDouble));
+  check("national-cap: #494 is out (BDSP test double, max 493)", !existsInGame(494, bdspTestDouble));
+  check("national-cap: #899 is out (BDSP test double, max 493)", !existsInGame(899, bdspTestDouble));
+  const bdspAvailable = availableSpeciesIdsForGame(bdspTestDouble);
+  check("national-cap: available set size == 493", bdspAvailable.size === 493, `got ${bdspAvailable.size}`);
+
+  // dex-union over ["hisui"]: PLA's rule (M14 plan decision 2) -- the
+  // Hisui dex is the game's complete, closed roster.
+  const plaTestDouble = {
+    id: "test-dex-union-pla",
+    gen: 8,
+    region: "hisui",
+    pokedexes: ["hisui"],
+    versionGroupId: 24,
+    versionGroupName: "legends-arceus",
+    flavorVersions: [],
+    capabilities: capabilitiesShape,
+    availability: { kind: "dex-union" },
+    closedDex: true
+  };
+  check("dex-union(hisui): Rowlet (#722) is in", existsInGame(722, plaTestDouble));
+  check("dex-union(hisui): Bulbasaur (#1) is out", !existsInGame(1, plaTestDouble));
+  check("dex-union(hisui): Wyrdeer (#899) is in", existsInGame(899, plaTestDouble));
+  const plaAvailable = availableSpeciesIdsForGame(plaTestDouble);
+  const hisuiDexPath = join(__dirname, "..", "src", "data", "dex", "hisui.json");
+  const hisuiDex = JSON.parse(readFileSync(hisuiDexPath, "utf8"));
+  check(
+    "dex-union(hisui): available set size == hisui.json length",
+    plaAvailable.size === hisuiDex.length,
+    `available=${plaAvailable.size} hisui.json=${hisuiDex.length}`
+  );
+  // Pinned literal (review follow-up): the check above compares against
+  // hisui.json's OWN length, so a dropped row would keep both sides in
+  // lockstep and stay green. Pin the independently-known expected count
+  // (== verify-dex.mjs's `expectedCount: 242` for the hisui dex) so a
+  // shrunk/grown hisui.json is caught even though it agrees with itself.
+  check(
+    "dex-union(hisui): available set size == 242 (pinned, == verify-dex expectedCount)",
+    plaAvailable.size === 242,
+    `got ${plaAvailable.size}`
+  );
+
+  // Caching: availableSpeciesIdsForGame must return the SAME Set
+  // instance on repeat calls for the same game shape (src/lib/
+  // availability.ts caches by game.gen / game.availability.max /
+  // game.pokedexes.join("|") depending on rule kind).
+  check(
+    "availableSpeciesIdsForGame caches: national-cap repeat call returns the same Set instance",
+    availableSpeciesIdsForGame(bdspTestDouble) === bdspAvailable
+  );
+  check(
+    "availableSpeciesIdsForGame caches: dex-union repeat call returns the same Set instance",
+    availableSpeciesIdsForGame(plaTestDouble) === plaAvailable
+  );
+  // A second, distinct game object with the identical rule shape must
+  // also hit the same cache entry (cached by rule content, not by
+  // object identity).
+  const bdspTestDoubleClone = { ...bdspTestDouble, availability: { kind: "national-cap", max: 493 } };
+  check(
+    "availableSpeciesIdsForGame caches: a distinct object with the same national-cap max reuses the cached Set",
+    availableSpeciesIdsForGame(bdspTestDoubleClone) === bdspAvailable
+  );
+}
+
 console.log(report.join("\n"));
 console.log(`\n${report.length} checks run`);
 if (failures) {

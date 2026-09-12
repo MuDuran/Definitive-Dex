@@ -766,6 +766,40 @@ if (pokedexIdMatch) {
   }
 }
 
+// ---------------------------------------------------------------------
+// home.region i18n totality (M14-a review follow-up): every Region
+// (src/lib/games.ts) must have a matching key in messages/en.json's and
+// messages/pt.json's home.region -- checked both directions, same shape
+// as the dex.names/PokedexId totality check above. Region is declared on
+// a single line (unlike PokedexId's multi-line union), so its regex
+// differs; both are structural (text-parsed), not TS imports, to keep
+// this gate dependency-free.
+// ---------------------------------------------------------------------
+
+const regionMatch = /export type Region =([^;]*);/.exec(gamesSource);
+check("Region union found in src/lib/games.ts", !!regionMatch);
+
+if (regionMatch) {
+  const regionIds = [...regionMatch[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]);
+  check("Region union is non-empty", regionIds.length > 0);
+
+  for (const [label, path] of [
+    ["messages/en.json", EN_MESSAGES_PATH],
+    ["messages/pt.json", PT_MESSAGES_PATH]
+  ]) {
+    const messages = JSON.parse(readFileSync(path, "utf8"));
+    const homeRegion = messages.home?.region ?? {};
+    const regionKeys = Object.keys(homeRegion);
+    const missing = regionIds.filter((id) => !(id in homeRegion));
+    const extra = regionKeys.filter((k) => !regionIds.includes(k));
+    check(
+      `${label}'s home.region has exactly the ${regionIds.length} Region keys`,
+      missing.length === 0 && extra.length === 0,
+      `missing=[${missing.join(",")}] extra=[${extra.join(",")}]`
+    );
+  }
+}
+
 
 // ---------------------------------------------------------------------
 // Summary

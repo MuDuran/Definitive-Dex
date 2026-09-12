@@ -118,6 +118,7 @@ const letsgoKanto = loadDex("letsgo-kanto.json");
 const galar = loadDex("galar.json");
 const isleOfArmor = loadDex("isle-of-armor.json");
 const crownTundra = loadDex("crown-tundra.json");
+const hisui = loadDex("hisui.json");
 const national = loadDex("national.json");
 
 let failures = 0;
@@ -153,7 +154,8 @@ const DEXES = [
   { key: "letsgo-kanto", data: letsgoKanto, expectedCount: 153 },
   { key: "galar", data: galar, expectedCount: 400 },
   { key: "isle-of-armor", data: isleOfArmor, expectedCount: 211 },
-  { key: "crown-tundra", data: crownTundra, expectedCount: 210 }
+  { key: "crown-tundra", data: crownTundra, expectedCount: 210 },
+  { key: "hisui", data: hisui, expectedCount: 242 }
 ];
 
 for (const { key, data, expectedCount, entriesStartAtZero } of DEXES) {
@@ -395,6 +397,29 @@ check("isle-of-armor #211 == zarude", isleOfArmor.find((e) => e.entryNumber === 
 check("crown-tundra #1 == snom", crownTundra.find((e) => e.entryNumber === 1)?.name === "snom");
 check("crown-tundra #210 == calyrex", crownTundra.find((e) => e.entryNumber === 210)?.name === "calyrex");
 
+// Hisui dex (Legends: Arceus, M14-a) boundary entries, confirmed live
+// against PokeAPI /pokedex/hisui (id 30): #1 rowlet -> #242 darkrai.
+// Two mid-dex entries cross-checked live against Bulbapedia's "List of
+// Pokémon by Hisui Pokédex number" (MediaWiki API, pageid 268000,
+// {{rdex/Hisui|059|064|Kadabra|...}} and {{rdex/Hisui|240|490|Manaphy|...}}
+// wikitext rows) as well as PokeAPI -- both sources agree exactly.
+// NOTE: the plan's illustrative example ("#059 Hisuian Growlithe") does
+// not hold live -- Hisui #059 is Kadabra (national #064); Hisuian
+// Growlithe/Arcanine are Hisui #150/#151 (national #058/#059, i.e. their
+// NATIONAL ids are 58/59, not their Hisui-dex position). Using the two
+// verified entries below instead; the discrepancy is called out in the
+// implementation report.
+check("hisui #1 == rowlet", hisui.find((e) => e.entryNumber === 1)?.name === "rowlet");
+check("hisui #242 == darkrai", hisui.find((e) => e.entryNumber === 242)?.name === "darkrai");
+check(
+  "hisui #059 == kadabra (national #064), verified live vs Bulbapedia",
+  hisui.find((e) => e.entryNumber === 59)?.name === "kadabra" && hisui.find((e) => e.entryNumber === 59)?.id === 64
+);
+check(
+  "hisui #240 == manaphy (national #490), verified live vs Bulbapedia",
+  hisui.find((e) => e.entryNumber === 240)?.name === "manaphy" && hisui.find((e) => e.entryNumber === 240)?.id === 490
+);
+
 // Cross-dex containment facts (Gen VII), confirmed empirically rather
 // than assumed: original-alola's 302 species are a strict SUBSET of
 // updated-alola's 403 (the Ultra Sun/Ultra Moon dex is a superset that
@@ -620,7 +645,11 @@ const PDB_PAGES = {
   // independent of our PokeAPI seeder.
   galar: { url: "https://pokemondb.net/pokedex/game/sword-shield" },
   "isle-of-armor": { url: "https://pokemondb.net/pokedex/game/sword-shield/isle-of-armor" },
-  "crown-tundra": { url: "https://pokemondb.net/pokedex/game/sword-shield/crown-tundra" }
+  "crown-tundra": { url: "https://pokemondb.net/pokedex/game/sword-shield/crown-tundra" },
+  // Legends: Arceus (M14-a). pokemondb's page is a single-section page
+  // (0 dex-h2 markers, confirmed live) like every pre-Gen-VI-shaped
+  // single-dex page -- 242 entries, #1 rowlet .. #242 darkrai.
+  hisui: { url: "https://pokemondb.net/pokedex/game/legends-arceus" }
 };
 
 const ENTRY_PATTERN =
@@ -727,6 +756,55 @@ for (const { key, data } of DEXES) {
       pdbNum === seededNum,
       `pokemondb=#${pdbNum} seeded=#${seededNum}`
     );
+  }
+}
+
+// ---------------------------------------------------------------------
+// 3. BDSP second source (M14-a): BDSP has no dedicated dex file -- it
+// reuses original-sinnoh.json (PokeAPI ties BDSP's version group to
+// pokedex id 5, the same "original-sinnoh" pokedex Diamond/Pearl use).
+// This asserts that tie two ways: (a) PokeAPI's own /pokedex/5 record
+// lists version group "brilliant-diamond-shining-pearl" among its
+// consumers, and (b) pokemondb's independent BDSP page has the same
+// 151-species name SET as original-sinnoh.json (order/markup-independent,
+// same shape as the per-dex checks above).
+// ---------------------------------------------------------------------
+if (OFFLINE) {
+  report.push("SKIPPED (offline): BDSP second-source cross-check (pokemondb + PokeAPI /pokedex/5)");
+} else {
+  try {
+    const res = await fetch("https://pokeapi.co/api/v2/pokedex/5", { headers: { "User-Agent": "Mozilla/5.0" } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const pokedex5 = await res.json();
+    const versionGroupNames = (pokedex5.version_groups ?? []).map((vg) => vg.name);
+    check(
+      "PokeAPI /pokedex/5 (original-sinnoh) lists version group brilliant-diamond-shining-pearl (BDSP reuses this pokedex)",
+      versionGroupNames.includes("brilliant-diamond-shining-pearl"),
+      `version_groups=${JSON.stringify(versionGroupNames)}`
+    );
+  } catch (err) {
+    check("PokeAPI /pokedex/5 version_groups fetch", false, err.message);
+  }
+
+  const bdspUrl = "https://pokemondb.net/pokedex/game/brilliant-diamond-shining-pearl";
+  try {
+    const pdbEntries = await fetchPokemonDbEntries(bdspUrl, undefined);
+    check(
+      "BDSP pokemondb entry count == 151 (== original-sinnoh.json)",
+      pdbEntries.length === originalSinnoh.length,
+      `pokemondb=${pdbEntries.length} original-sinnoh=${originalSinnoh.length}`
+    );
+    const seededNames = new Set(originalSinnoh.map((e) => e.name));
+    const pdbNames = new Set(pdbEntries.map((e) => e.name));
+    const missingFromSeed = [...pdbNames].filter((n) => !seededNames.has(n));
+    const extraInSeed = [...seededNames].filter((n) => !pdbNames.has(n));
+    check(
+      "BDSP pokemondb species-name set matches original-sinnoh.json (BDSP has no dedicated dex file)",
+      missingFromSeed.length === 0 && extraInSeed.length === 0,
+      `missingFromSeed=${JSON.stringify(missingFromSeed)} extraInSeed=${JSON.stringify(extraInSeed)}`
+    );
+  } catch (err) {
+    check(`BDSP pokemondb fetch (${bdspUrl})`, false, err.message);
   }
 }
 

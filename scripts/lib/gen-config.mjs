@@ -218,11 +218,17 @@ export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7, 8];
 // 494-649). Used by seed-gen-data.mjs's per-gen id/name cross-validation
 // loop (buildGen refactor, M11-0). "johto" was renamed to
 // "original-johto" in M8a to disambiguate from Gen IV's "updated-johto".
+// Gen VIII's entry gains "hisui" (M14-a): Legends: Arceus' regional dex
+// adds species-range coverage (e.g. Rowlet/Cyndaquil/Oshawott lines,
+// Hisui-native species like Wyrdeer/Kleavor/Basculegion) beyond the
+// Sword/Shield-era trio seeded here already. Confirmed this table's only
+// consumer (seed-gen-data.mjs's per-gen id/name cross-validation loop)
+// still works after the widen by running `npm run verify:seeders`.
 export const GEN_DEX_REGIONS = {
   3: ["kanto", "original-johto", "hoenn"],
   4: ["original-sinnoh", "extended-sinnoh", "updated-johto"],
   5: ["original-unova", "updated-unova"],
   6: ["kalos-central", "kalos-coastal", "kalos-mountain", "updated-hoenn"],
   7: ["original-alola", "updated-alola", "letsgo-kanto"],
-  8: ["galar", "isle-of-armor", "crown-tundra"]
+  8: ["galar", "isle-of-armor", "crown-tundra", "hisui"]
 };

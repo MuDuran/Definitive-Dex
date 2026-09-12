@@ -32,7 +32,8 @@
       "unova": "Unova",
       "kalos": "Kalos",
       "alola": "Alola",
-      "galar": "Galar"
+      "galar": "Galar",
+      "hisui": "Hisui"
     },
     "desc": {
       "1": "Red, Blue & Yellow — the journey begins in Kanto.",
@@ -120,7 +121,8 @@
       "letsgo-kanto": "Kanto (Let's Go)",
       "galar": "Galar",
       "isle-of-armor": "Isle of Armor",
-      "crown-tundra": "Crown Tundra"
+      "crown-tundra": "Crown Tundra",
+      "hisui": "Hisui"
     }
   },
   "types": {

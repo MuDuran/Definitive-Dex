@@ -118,7 +118,17 @@ const POKEDEXES = {
   "letsgo-kanto": { expectedCount: 153, outFile: "letsgo-kanto.json" },
   galar: { expectedCount: 400, outFile: "galar.json" },
   "isle-of-armor": { expectedCount: 211, outFile: "isle-of-armor.json" },
-  "crown-tundra": { expectedCount: 210, outFile: "crown-tundra.json" }
+  "crown-tundra": { expectedCount: 210, outFile: "crown-tundra.json" },
+  // Legends: Arceus (M14-a), cross-checked live against PokeAPI
+  // /pokedex/hisui (id 30) + pokemondb.net/pokedex/game/legends-arceus
+  // (docs/DATA-SOURCES.md third source) + Bulbapedia's "List of Pokémon
+  // by Hisui Pokédex number": 242 entries, #1 rowlet -> #242 darkrai,
+  // one section on pokemondb's page (like every pre-Gen-VI-shaped
+  // single-dex game). `types` here are each species' CURRENT default-
+  // form types from PokeAPI (Hisuian-form type divergence, e.g. Hisuian
+  // Growlithe/Arcanine being Fire/Rock, is a documented M16 gap, not
+  // hand-edited here -- see the M14 plan's "Out of scope" section).
+  hisui: { expectedCount: 242, outFile: "hisui.json" }
 };
 
 mkdirSync(OUT, { recursive: true });
