@@ -1,13 +1,21 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-12. Branch `main` and `origin/main` are both at
-`66ad9d5` (`8ba0446` is the M13 feature release; `66ad9d5` is its Gen VIII
-hardening follow-on). `npm run verify:all` is green across **13/13 gates**;
-`npm run verify:offline`, `npm run verify:seeders`, `npm run lint`,
+Status as of 2026-09-12. Branch `main` is at `513d312` (**M14 shipped** —
+BDSP, Legends: Arceus and the per-version-group move layer; see the M14
+session record below). `npm run verify:all` is green across **13/13 gates**,
+**10,583 checks** (`history` 69, `dex` 261, `sprites` 194, `stats` 255,
+`abilities` 3116, `moves` 4136, `evolution` 128, `tms` 390, `type-chart` 226,
+`capabilities` 611, `dex-routing` 890, `availability` 110, `seeders` 197 —
+counted live 2026-09-12 from `npm run verify:all`'s own PASS/FAIL summary
+and each gate's own "N checks run" line). `npm run verify:offline` is also
+green: **2,880 checks run, 51 skipped** across the same 13 gates — the 51
+skips are all in 8 network-dependent gates (`history` 2, `dex` 20,
+`sprites` 2, `stats` 11, `abilities` 6, `moves` 2, `evolution` 6, `tms` 2;
+the remaining 5 gates skip nothing offline). `npm run verify:seeders`, `npm run lint`,
 `npx tsc --noEmit`, `npm run build`, and `git diff --check` are green too.
-**Generations I–VIII are shipped.** Phase 2 remains in progress toward the
-remaining M14–M16 scope: BDSP/Legends: Arceus, Generation IX, regional forms,
-and final polish.
+**Generations I–VIII are shipped, 34 games incl. BDSP + Legends: Arceus.**
+Phase 2's remaining scope is M15 (Generation IX) and M16 (regional forms +
+final polish).
 
 **Note on production verification:** the first spot-check after a push can
 hit the *previous* deployment with `Age: 0` and no cache header to give it
@@ -53,8 +61,9 @@ showed as Fairy in Red — it was Normal until Gen VI.
 
 **Stack:** Next.js 16 (App Router, typed routes, `src/proxy.ts` instead of
 middleware), React 19, Tailwind 4 (CSS-first `@theme`), next-intl v4 (en +
-pt-BR), TanStack Query v5. Scope: Generations I–VIII, 31 games (Sword and
-Shield included; each shares the Sword/Shield version-group datasets).
+pt-BR), TanStack Query v5. Scope: Generations I–VIII, 34 games (Sword and
+Shield, Brilliant Diamond and Shining Pearl, and Legends: Arceus all
+included as of M14).
 
 ## Non-negotiable working rules
 
@@ -75,21 +84,39 @@ Shield included; each shares the Sword/Shield version-group datasets).
 
 ```
 src/data/        seeded, committed JSON — no runtime API calls for core data
+                 (detail pages still fetch PokeAPI live for learnsets,
+                 flavor text and evolution chains)
   dex/           kanto | original-johto | hoenn | original-sinnoh |
-                 extended-sinnoh | updated-johto | galar | isle-of-armor |
-                 crown-tundra (per-GAME dex, entry numbers)
-                 national.json  (M15) — National Dex fallback, 1..NATIONAL_MAX
+                 extended-sinnoh | updated-johto | original-unova |
+                 updated-unova | kalos-central | kalos-coastal |
+                 kalos-mountain | updated-hoenn | original-alola |
+                 updated-alola | letsgo-kanto | galar | isle-of-armor |
+                 crown-tundra | hisui (M14, PokeAPI pokedex 30, 242)
+                 (per-GAME dex, entry numbers)
+                 national.json  (M9d) — National Dex fallback, 1..NATIONAL_MAX
   gen/           gen1..gen8  (base stats + abilities; gen1 has the single `spc`;
                  gen5+ have real isHidden:true entries)
-  moves/         gen1..gen8  (power/accuracy/pp/type/damageClass) plus
-                 sword-shield-availability.json (curated usable roster)
+  moves/         gen1..gen8  (power/accuracy/pp/type/damageClass)
+    rosters/     (M14) per-version-group usable-move-id sets: sword-shield,
+                 brilliant-diamond-shining-pearl, legends-arceus,
+                 lets-go-pikachu-lets-go-eevee — replaces the deleted
+                 sword-shield-availability.json (moved+generalized)
+    overrides/   (M14) per-version-group value overrides: legends-arceus,
+                 lets-go-pikachu-lets-go-eevee
   species/       sword-shield-availability.json (post-Crown-Tundra roster)
+  forms/         (M14) regional-form caveat fixtures: hisui-form-species.json
+                 (16 ids, `{id, variety}` — variety drives the PLA
+                 learnset-query redirect), galar-form-species.json (19 ids)
   sprites/       one file per game sprite set + default.json (default 1-905;
-                 Gen VIII falls through to the default sprite set)
+                 Sword/Shield and Legends: Arceus fall through to
+                 default.json; brilliant-diamond-shining-pearl (M14-c) has
+                 its own bucket, ids 1-493)
   history/       curated corrections: type-changes.json, move-overrides.json,
                  ability-overrides.json (Dream World hidden-ability waves)
   tms/           per-version-group TM/HM/TR lists; FRLG has 7 HMs, Gen IV 92+8,
-                 Gen V 95+6, Gen VIII TM00-99 + TR00-99 (no HMs)
+                 Gen V 95+6, Gen VIII (Sword/Shield) TM00-99 + TR00-99 (no HMs),
+                 brilliant-diamond-shining-pearl (M14-c) 100 TM/0 HM/0 TR,
+                 legends-arceus has no file at all (no TM/HM mechanic)
   type-chart/    gen1..gen8  (sparse attacker→defender→multiplier maps;
                  gen8 ≡ gen7, 18 types)
 src/lib/         pure resolvers over that data (the "as of gen N" layer)
@@ -393,11 +420,15 @@ M16.
   exact 664-species legal roster is the complement of the pinned unavailable
   source set through #898, with an independent oracle and resolver checks in
   `verify:availability`.
-- **M14 — Gen VIII part 2** (BDSP + **Legends Arceus**): BDSP =
-  original-sinnoh dex, TMs 100/8 (VG brilliant-diamond-and-shining-pearl);
-  PLA = hisui 242, region hisui, capabilities {no abilities/TMs/held
-  items}, PLA evolution overrides (Wyrdeer, Basculegion, Ursaluna…), Hisui
-  species-level caveat banner.
+- **M14 — Gen VIII part 2** (BDSP + **Legends Arceus**) — **shipped
+  2026-09-12**: BDSP = original-sinnoh dex (151), TMs **100/0/0** (VG name
+  is `brilliant-diamond-shining-pearl`, no hyphenated "-and-"; BDSP has no
+  HMs — TM93–TM100 carry the eight former Sinnoh HM moves via the Pokétch
+  Hidden Moves app); PLA = hisui dex (242), region hisui, **all**
+  capabilities false (no abilities, no TMs, no HMs, no TRs, no held
+  items), PLA evolution overrides (Wyrdeer, Overqwil, Basculegion,
+  Ursaluna…), Hisui/Galar species-level form caveat banners. See the full
+  session record below.
 - **M15 — Gen IX** (Scarlet/Violet + DLC): final widening to
   GENERATIONS=[1..9]; dexes paldea 400 / kitakami 200 / blueberry 243 as
   tabs; NATIONAL_MAX 1025; **full post-DLC TM list (TM001–229)**; gen 9
@@ -554,6 +585,7 @@ ones fixed in M9d-0's first pass.
 The next implementation milestone is M14. Its recorded scope is BDSP,
 Legends: Arceus, and the per-version-group move overrides shared with the
 deferred LGPE divergence; M16 retains regional-form data and final polish.
+**(shipped 2026-09-12 — see the M14 session record below.)**
 
 ### Corrections to the M9–M9d plan sketches (read before trusting M10–M16)
 
@@ -644,7 +676,12 @@ Sword/Shield + the Isle of Armor / Crown Tundra DLC. Delivered:
 M8 and `hasTrs` is already in `GameCapabilities`, both dormant until now);
 dexes galar 400 / isle-of-armor 211 / crown-tundra 210 as a `DexTabs`
 strip; **sprites fall through to `default.json` from here on** (no
-per-generation bucket exists past Gen VII); Gen VIII chart ≡ Gen VII; stats from
+per-generation bucket exists past Gen VII) — **corrected in M14-c**: this
+turned out not to hold for every M14 Gen VIII game. Sword/Shield and
+Legends: Arceus do fall through to `default.json` as stated, but Brilliant
+Diamond/Shining Pearl has its own genuine sprite bucket
+(`sprites.versions["generation-viii"]["brilliant-diamond-shining-pearl"]`,
+ids 1–493) — see the M14 session record below. Gen VIII chart ≡ Gen VII; stats from
 Showdown's `gen8` mod. `GEN_MAX_SPECIES[8] = 905` — the Hisui species
 (899–905) exist in Gen VIII, and the National-Pokedex fallback covers
 "not in Sword's dex". Galar-form evolutions (Sirfetch'd, Obstagoon,
@@ -670,6 +707,227 @@ Carry these forward from M12:
   compile errors (or, as M10 showed, their absence) are the checklist. The
   remaining generation widening is Gen IX in M15; M14 adds games within the
   already-active Generation VIII.
+
+### Session record — 2026-09-12 (M14, BDSP + Legends: Arceus + per-version-group move layer)
+
+**Six commits, committed locally** (`0cc04f0` M14-0, `a569935` M14-a,
+`e97c450` M14-b, `816fbee` M14-c, `9373b15` M14-d, `513d312` M14-e1).
+`npm run verify:all` green, **13 gates, 10,583 checks** (up from 9,071 at
+the end of M12 — M13 recorded no count of its own; see the status header
+above for the M14 per-gate breakdown). **34 games, Generations I–VIII all
+shipped.**
+
+| Commit | What landed |
+|---|---|
+| `0cc04f0` | Hardening: fixed the BDSP version-group key to PokeAPI's real name `brilliant-diamond-shining-pearl` (was `-and-`, matched nothing); generalized the Sword/Shield-only move filter into version-group-keyed `moveRoster`/`moveOverrides`/`moveCaveat`; new `national-cap` availability rule and `hisui` region |
+| `a569935` | Hisui Pokédex seeded (`src/data/dex/hisui.json`, PokeAPI pokedex 30, 242 entries #1 Rowlet–#242 Darkrai); BDSP dex confirmed as the existing `original-sinnoh` file (PokeAPI pokedex 5) |
+| `e97c450` | Per-version-group move rosters + overrides: `brilliant-diamond-shining-pearl` (512 usable), `legends-arceus` (177 roster + 177 overrides, 141 differing from Gen VIII mainline), `lets-go-pikachu-lets-go-eevee` (226 roster, 4 overrides) |
+| `816fbee` | BDSP TM roster (100/0/0, Bulbapedia-sourced since PokeAPI's `/machine` has no usable BDSP records); BDSP sprite set seeded from PokeAPI's `generation-viii` bucket; `BDSP_CAPS`/`PLA_CAPS` capability constants declared |
+| `9373b15` | Evolution: four new `EvoMethod` kinds (`agileStyleMove`, `strongStyleMove`, `recoilDamage`, `useItemFullMoon`); `ISOLATED_VERSION_GROUPS`; `LEGACY_MECHANICS_GAMES` (BDSP effective gen 4) |
+| `513d312` | Registered all three games (34 total); regional-form caveat mechanism (`src/data/forms/hisui-form-species.json` / `galar-form-species.json`); capability-driven UI (no TM section for PLA); Phione/Manaphy fix; LGPE caveat banner retired |
+
+#### What the plan got wrong and how it was corrected
+
+- **The six-group evolution isolation regressed real PLA branches.** A
+  first fix round widened `ISOLATED_VERSION_GROUPS` to all six Gen VIII
+  version groups to force BDSP ≡ Diamond/Pearl. Review proved this deleted
+  true PLA fallback branches (Magnezone/Leafeon/Glaceon's location methods)
+  and corrupted Ninetales (wrongly forced to Fire Stone) and Sylveon
+  (wrongly forced to affection). Reverted to the original two-group list
+  (`legends-arceus`, `lets-go-pikachu-lets-go-eevee`); BDSP's "resolve like
+  Diamond/Pearl" requirement is instead handled by the separate, narrowly-
+  targeted `LEGACY_MECHANICS_GAMES` rule (caps BDSP's fallback search at an
+  effective generation of 4, without touching any other game's isolation).
+  0 regressions confirmed after the revert, per the M14-d reviewer's own
+  scratch differential run (not a gate): 469 cached evolution chains × 31
+  registered games = 14,539 combinations, none newly wrong.
+- **The sprite premise was wrong.** The plan assumed no BDSP sprite bucket
+  existed upstream; a reviewer download + pixel check found PokeAPI DOES
+  have `sprites.versions["generation-viii"]["brilliant-diamond-shining-pearl"]`
+  — genuine BDSP renders, 256×256 RGBA, ids exactly 1–493. Seeded and
+  gated in M14-c. Legends: Arceus still has no bucket; PLA sprites fall
+  through to `default.json`.
+- **Hisui dex boundary check named the wrong species pair.** #059 is
+  Kadabra in the Hisui dex, not the originally-assumed neighbor; the
+  correct mid-dex boundary check pairs #059 Kadabra with #150 Hisuian
+  Growlithe (not #150 Mewtwo, which doesn't appear in the 242-entry Hisui
+  dex at all).
+- **Scizor and Weavile ARE in the Hisui dex** — an early draft assumed
+  they were Kleavor/Sneasler-only exclusions; both trade-evolution lines
+  (Scyther→Kleavor/Scizor, Sneasel→Sneasler/Weavile) render both branches
+  where the target species is actually a Hisui-dex member, pruned only
+  where it genuinely isn't.
+- **Sneasler's item wording.** Not "holding Razor Claw" (PLA has no
+  held-item mechanic at all — `PLA_CAPS.hasHeldItems: false`) but "exposed
+  to Razor Claw" per Bulbapedia's actual PLA-specific item-use phrasing;
+  `rewritePlaHeldItem` in `src/lib/evolution.ts` rewrites every mainline
+  `levelHoldingItem` detail into PLA's item-exposure equivalent.
+- **Ursaluna has no "at night" qualifier.** Bulbapedia's Peat Block method
+  is "during a full moon" only, not "at night during a full moon" as an
+  early draft assumed — `useItemFullMoon` models the full-moon condition
+  alone.
+- **Galarian Darmanitan was missed by an `.endsWith()` check.** The
+  original regional-form predicate used `.endsWith("-galar")`, which
+  misses `darmanitan-galar-standard`/`darmanitan-galar-zen` (the region
+  segment sits in the middle of the slug, not at the end). Fixed with a
+  segment-boundary regex (`/(^|-)galar(-|$)/`) and caught by an
+  independent Bulbapedia fixture cross-check, not by the PokeAPI-only
+  predicate that produced the bug in the first place.
+- **Psyshield Bash (move id 828) is 70 power / 90 accuracy**, not the
+  values an early draft guessed before the Bulbapedia PLA move table was
+  actually parsed.
+- **This doc's own "100/8" TM count and hyphenated VG-name errors** (both
+  in the M14 sketch above) were corrected in this same session, per plan
+  decision 10.
+
+#### New source traps (added to "Known source traps" below)
+
+- **PokeAPI's `/machine?limit=2000` silently truncates** — the live count
+  is **2372** (verified 2026-09-12 via a `?limit=1` count probe before
+  requesting the full list). The old hardcoded `2000` limit under-fetched
+  by 372 records; harmless today (all Gen IX/Scarlet-Violet/DLC/Legends
+  Z-A records this project doesn't target) but a silent truncation bug
+  regardless.
+- **PokeAPI has only 17 mislabeled BDSP `/machine` records** — 9 stray
+  `tm##` records plus 8 `hm01`–`hm08` records reusing Diamond/Pearl's HM
+  item ids. Neither the full 100-slot roster nor internally consistent
+  with "BDSP has zero HMs"; BDSP's TM roster is seeded entirely from
+  Bulbapedia instead.
+- **PLA learnsets live on the `-hisui` varieties, not the base species.**
+  PokeAPI attaches `legends-arceus` `version_group_details` to the Hisuian
+  variety (e.g. `growlithe-hisui`) for 15 of the 16 Hisuian-form species —
+  querying the base species' own moves returns an empty PLA table.
+  `src/lib/forms.ts`'s `learnsetVarietyForGame` redirects the query.
+  Basculin (550, White-Striped) has the same underlying bug (its PLA
+  learnset lives on `basculin-white-striped`) despite not being a member
+  of the Hisuian-form list at all — handled by a separate override table
+  rather than folded into the form list, since its types/stats genuinely
+  don't differ (no caveat banner needed, only the move-query redirect).
+- **PokeAPI tags Probopass's PLA Thunder Stone detail `scarlet-violet`**
+  (gen 9), even though the mechanic originates in Legends: Arceus per
+  Bulbapedia ("From Pokémon Legends: Arceus onwards, Nosepass is also able
+  to evolve into Probopass when exposed to a Thunder Stone"). Without an
+  unconditional override, Probopass's only other candidate detail is a
+  wrong-region Alola location, pruned by the region check, making
+  Probopass entirely unreachable under PLA. `PLA_METHOD_OVERRIDE` forces
+  the correct answer.
+- **Manaphy/Phione is a phantom evolution stage, not a documented
+  exception.** A chain link with a genuinely empty `evolution_details`
+  array (Phione→Manaphy) does not mean "some undocumented method exists"
+  — Bulbapedia's Phione page states verbatim: "It is not known to evolve
+  into or from any other Pokémon, but can be obtained by breeding Manaphy
+  or another Phione with Ditto." Once M14 gave PLA/BDSP UI a chain to
+  render, the prior "unknown/Special condition" stage became user-visible
+  and simply wrong; the child is now pruned entirely so Manaphy renders as
+  a root species and Phione's chain shows no further stage.
+- **The version-group-isolation rule is only two groups, and here is the
+  record of why not six** — see "What the plan got wrong" above. Isolating
+  a whole generation's worth of groups from every other same-generation
+  game is too blunt: PLA legitimately inherits several Gen VIII mechanics
+  wholesale, so isolating Sword/Shield's own tags broke it. The fix is
+  narrow per-purpose rules (`ISOLATED_VERSION_GROUPS` for "this detail is
+  never a fallback for another game", `LEGACY_MECHANICS_GAMES` for "this
+  game's fallback search is capped at gen N") rather than one blunt list.
+- **The `endsWith` form trap** — see "Galarian Darmanitan" above; recorded
+  here as its own general-purpose trap since any future multi-forme
+  species PokeAPI adds the same way (region segment mid-slug, not
+  suffixed) would reproduce it.
+- **The self-referential-gate lesson, twice.** The original
+  `hisui-form-species.json`/`galar-form-species.json` derivation and its
+  own gate both used the identical PokeAPI-varieties predicate — so the
+  Darmanitan miss was invisible to the gate, since the gate was re-deriving
+  the same wrong answer rather than checking it. Fixed twice in this
+  milestone (the form-species predicate, and independently the BDSP TM
+  roster) by requiring a gate to check against a source that was NOT
+  produced by the same code path it's meant to validate: a frozen
+  Bulbapedia fixture (`scripts/fixtures/regional-forms-2026-09-12.json`,
+  Bulbapedia "Regional form" rev 4624238) for forms, pokemondb's own BDSP
+  TM table for TMs.
+
+#### Residual truth gaps (from the reviewers)
+
+- **Hisui/Galar forms are species-level for types/stats/abilities/sprite**
+  until M16 — 16 Hisuian-form species and 19 Galarian-form species carry an
+  on-page caveat banner (`caveats.hisuiForm`/`galarForm`) naming the gap;
+  the base form's data is what's actually shown.
+- **PLA move-shop (tutor) coverage is ~20/242 species per PokeAPI** —
+  verified live 2026-09-12 against every Hisui-dex species: exactly 20 of
+  242 have any `tutor`-method move recorded under `legends-arceus`. Move-
+  shop moves render only where PokeAPI happens to record them; the gap is
+  disclosed by the `plaStyles` caveat banner, not silently absent.
+- **The 19 Galar-form species render Kantonian/Unovan data, with no
+  learnset redirect.** Sirfetch'd, Obstagoon, Perrserker, Cursola,
+  Runerigus and Mr. Rime are single-variety species (their evolved forms
+  have no non-Galarian counterpart at all) and render correctly today —
+  they are not the gap. The real gap is the 19 ids in
+  `galar-form-species.json` (Meowth, Ponyta, Rapidash, Slowpoke, Slowbro,
+  Farfetch'd, Weezing, Mr. Mime, Articuno, Zapdos, Moltres, Slowking,
+  Corsola, Zigzagoon, Linoone, Darumaka, Darmanitan, Yamask, Stunfisk):
+  under Sword/Shield their entire species page — types, stats, abilities,
+  sprite, **and** moves — is the Kantonian/Unovan base form's data, not
+  the Galarian form's. Unlike Legends: Arceus (`src/lib/forms.ts`'s
+  `learnsetVarietyForGame` redirects at least the move-table query to the
+  correct Hisuian variety), Sword/Shield has **no equivalent redirect for
+  Galar at all** — the caveat banner discloses the gap but nothing
+  compensates for it, carried forward unresolved from M13.
+- **Basculin White-Striped is deliberately excluded from the Hisui-form
+  caveat list.** Its types and stats genuinely match the other Basculin
+  varieties (confirmed live: identical payloads for red-striped and
+  white-striped) — only its move query needs redirecting (see the trap
+  above) — so showing the `hisuiForm` banner on it would be a false
+  positive, not a disclosure.
+- **PLA Agile/Strong Style power and accuracy are not modelled** — only
+  Standard Style values (the Bulbapedia PLA move table's Standard column).
+- **PLA sprites are the default (national) art** — no dedicated Legends:
+  Arceus bucket exists upstream.
+- **BDSP's Gen V+ additional evolution alternates are not shown** — e.g.
+  Feebas→Milotic via trading while holding a Prism Scale (a Gen V
+  addition PokeAPI tags `black-white` only, gen 5 > BDSP's effective gen
+  4 ceiling). BDSP's own Diamond/Pearl-era Beauty method for Milotic still
+  renders correctly; only the additional Gen V+ alternate is missing —
+  incomplete, not false.
+- **pt-BR terms "Estilo Ágil" / "Estilo Forte" / "Loja de movimentos"
+  (Agile Style / Strong Style / Move shop) are unverified** against an
+  official Portuguese localization — translated for this milestone without
+  a source citation, unlike the English strings which quote Bulbapedia
+  directly in code comments.
+- **LGPE roster exhaustiveness is corroborated, not proven** — the 226-move
+  roster and 4 value overrides are cross-checked against Showdown's
+  `gen7letsgo` mod and spot-checked against Bulbapedia per-move pages, but
+  no exhaustive per-move Bulbapedia sweep of the full roster was performed
+  (see `src/data/moves/overrides/lets-go-pikachu-lets-go-eevee.json`'s own
+  `source` field for the exact disclosed scope).
+
+#### Model roles and process note
+
+**Model roles (user decision, 2026-09-12):** planner is Fable 5.1,
+implementers are Sonnet 5, reviewers are Opus 5 — the same three-stage
+split as before, with the planner model renamed. The per-milestone plan
+lives at `~/.claude/plans/pokedex-m14-bdsp-legends-arceus.md`.
+
+**Two files this session must not touch, both flagged for the user:**
+`AGENTS.md` is user-owned and was already modified before this session
+started (`git status` showed it modified at session start) — never staged
+or committed by M14 work. `complete_pokemon_exclusives.md` is untracked at
+the repo root, placed there by the user outside of any M14 task — not part
+of M14's scope; ask the user what it's for and whether it should be
+tracked, ignored, or removed.
+
+### Remaining work
+
+- **M15 — Generation IX** (Scarlet/Violet + DLC): final `GENERATIONS`
+  widening to `[1..9]`; dexes paldea 400 / kitakami 200 / blueberry 243 as
+  tabs; `NATIONAL_MAX` 1025; full post-DLC TM list (TM001–229); gen 9 stats
+  from Showdown's head at the pinned SHA.
+- **M16 — Regional forms + final polish.** Now has a head start from M14:
+  the Hisui/Galar form-species fixtures already exist
+  (`src/data/forms/hisui-form-species.json` / `galar-form-species.json`,
+  35 species total), the variety-learnset redirect mechanism
+  (`src/lib/forms.ts`'s `learnsetVarietyForGame`) already resolves a
+  form's real move data, and BDSP's own sprite files already exist in
+  PokeAPI's `generation-viii` bucket — M16 mainly needs to extend these
+  from "caveat banner + move redirect" to full per-form type/stat/ability/
+  sprite data plus the LGPE partner-form and Paldea-form equivalents.
 
 ### Session-flow notes for the orchestrator
 
@@ -888,7 +1146,9 @@ Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
 `verify:type-chart` `verify:capabilities` `verify:dex-routing`
 `verify:availability` `verify:seeders`.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
-`seed:moves` `seed:sprites` `seed:tms` `seed:type-chart`.
+`seed:moves` `seed:move-rosters` `seed:move-overrides`
+`seed:species-availability` `seed:sprites` `seed:tms` `seed:type-chart`
+`seed:form-species` (regional-form fixtures).
 
 `verify:all` is `scripts/verify-all.mjs` — a single ordered runner over
 every gate above (replacing the old duplicated `&&` chains in

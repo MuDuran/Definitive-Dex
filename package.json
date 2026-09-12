@@ -15,6 +15,7 @@
     "seed:move-overrides": "node scripts/seed-move-overrides.mjs",
     "seed:species-availability": "node scripts/seed-species-availability.mjs",
     "seed:tms": "node scripts/seed-tms.mjs",
+    "seed:form-species": "node scripts/seed-form-species.mjs",
     "seed:type-chart": "node scripts/seed-type-chart.mjs",
     "verify:stats": "node scripts/verify-stats.mjs",
     "verify:abilities": "node scripts/verify-abilities.mjs",
