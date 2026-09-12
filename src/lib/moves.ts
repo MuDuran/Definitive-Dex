@@ -7,6 +7,11 @@ import gen6 from "@/data/moves/gen6.json";
 import gen7 from "@/data/moves/gen7.json";
 import gen8 from "@/data/moves/gen8.json";
 import swordShieldRoster from "@/data/moves/rosters/sword-shield.json";
+import bdspRoster from "@/data/moves/rosters/brilliant-diamond-shining-pearl.json";
+import legendsArceusRoster from "@/data/moves/rosters/legends-arceus.json";
+import letsGoRoster from "@/data/moves/rosters/lets-go-pikachu-lets-go-eevee.json";
+import legendsArceusOverrides from "@/data/moves/overrides/legends-arceus.json";
+import letsGoOverrides from "@/data/moves/overrides/lets-go-pikachu-lets-go-eevee.json";
 import { GAMES } from "@/lib/games.ts";
 import type { Game, Generation, VersionGroupName } from "@/lib/games";
 
@@ -100,13 +105,21 @@ interface MoveOverrideFile {
 }
 
 const ROSTER_FILES: Partial<Record<VersionGroupName, MoveRosterFile>> = {
-  "sword-shield": swordShieldRoster as MoveRosterFile
+  "sword-shield": swordShieldRoster as MoveRosterFile,
+  "brilliant-diamond-shining-pearl": bdspRoster as MoveRosterFile,
+  "legends-arceus": legendsArceusRoster as MoveRosterFile,
+  "lets-go-pikachu-lets-go-eevee": letsGoRoster as MoveRosterFile
 };
 
-// No src/data/moves/overrides/<vg>.json file exists yet -- M14-b adds
-// legends-arceus and lets-go-pikachu-lets-go-eevee. Table intentionally
-// empty today.
-const OVERRIDE_FILES: Partial<Record<VersionGroupName, MoveOverrideFile>> = {};
+// M14-b adds the legends-arceus and lets-go-pikachu-lets-go-eevee
+// override files (see scripts/seed-move-overrides.mjs). No Game
+// references either version group yet (M14-e), so this table has no
+// live consumer today -- the module-init totality guard below only
+// fires for games that actually set moveRoster/moveOverrides.
+const OVERRIDE_FILES: Partial<Record<VersionGroupName, MoveOverrideFile>> = {
+  "legends-arceus": legendsArceusOverrides as MoveOverrideFile,
+  "lets-go-pikachu-lets-go-eevee": letsGoOverrides as MoveOverrideFile
+};
 
 // Module-init totality guard: throws immediately if any registered Game
 // declares a moveRoster/moveOverrides version group with no matching

@@ -46,11 +46,15 @@ const CHAIN = SHOWDOWN_CHAIN;
 // src/data/moves/rosters/<vg>.json and src/data/moves/overrides/<vg>.json
 // are the per-version-group move roster/override files src/lib/moves.ts
 // reads (see that module's header comment for the two-step resolution
-// order). Only "sword-shield" has a roster file today and no override
-// files exist yet, but this loop validates whichever files actually
-// exist on disk, so a future roster/override addition (BDSP, Legends:
-// Arceus, LGPE -- M14-b) is checked automatically without touching this
-// gate, the same "validate what's there" shape as verify-seeders.mjs.
+// order). As of M14-b there are four roster files (sword-shield,
+// brilliant-diamond-shining-pearl, legends-arceus,
+// lets-go-pikachu-lets-go-eevee) and two override files (legends-arceus,
+// lets-go-pikachu-lets-go-eevee; BDSP has none -- it inherits every Gen
+// VIII value unchanged, Sword/Shield had none either). This loop
+// validates whichever files actually exist on disk, so a future
+// roster/override addition is checked automatically without touching
+// this gate, the same "validate what's there" shape as
+// verify-seeders.mjs.
 const ROSTERS_DIR = join(MOVES_DIR, "rosters");
 const OVERRIDES_DIR = join(MOVES_DIR, "overrides");
 
@@ -59,7 +63,12 @@ const OVERRIDES_DIR = join(MOVES_DIR, "overrides");
 // roster/override file is added (mirrors GEN_DEFAULT_VG in
 // verify-evolution.mjs -- this gate can't import src/lib/version-groups.ts
 // since it runs under plain `node`, no TS-stripping flag).
-const ROSTER_VG_GEN = { "sword-shield": 8 };
+const ROSTER_VG_GEN = {
+  "sword-shield": 8,
+  "brilliant-diamond-shining-pearl": 8,
+  "legends-arceus": 8,
+  "lets-go-pikachu-lets-go-eevee": 7
+};
 
 function sortedUniqueInts(arr) {
   return Array.isArray(arr) && arr.every(Number.isInteger) && arr.every((v, i) => i === 0 || arr[i - 1] < v);
@@ -122,6 +131,146 @@ function validateRosterAndOverrideFiles() {
     const namesMatch = moves.every((m) => genMoveById.get(m.id)?.name === m.name);
     check(`override ${file}: no field outside the allowed override schema`, fieldsOk);
     check(`override ${file}: every override name matches gen${gen}'s move name for that id`, namesMatch);
+  }
+
+  return { report: localReport, failures: localFailures };
+}
+
+// --- M14-b: BDSP/Legends: Arceus/LGPE pinned counts + named-value gates
+//
+// Fully offline (reads only src/data/moves/**, scripts/fixtures/** --
+// no network). Applies a roster/override to a base gen move the same
+// way src/lib/moves.ts's moveForGame does: start from the generation
+// snapshot, then patch only the fields an override entry sets.
+function applyOverrideForCheck(baseMove, overrideEntry) {
+  if (!overrideEntry) return baseMove;
+  const patched = { ...baseMove };
+  for (const key of ["type", "power", "accuracy", "pp", "damageClass"]) {
+    if (Object.prototype.hasOwnProperty.call(overrideEntry, key)) patched[key] = overrideEntry[key];
+  }
+  return patched;
+}
+
+function validateM14bPinnedCountsAndValues() {
+  const localReport = [];
+  let localFailures = 0;
+  const check = (label, ok, detail = "") => {
+    localReport.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+    if (!ok) localFailures++;
+  };
+
+  const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
+  const gen8 = readJson(join(MOVES_DIR, "gen8.json"));
+  const gen8ById = new Map(gen8.map((m) => [m.id, m]));
+  const gen7 = readJson(join(MOVES_DIR, "gen7.json"));
+  const gen7ById = new Map(gen7.map((m) => [m.id, m]));
+  const gen7ByName = new Map(gen7.map((m) => [m.name, m]));
+  const gen8ByName = new Map(gen8.map((m) => [m.name, m]));
+
+  const rosterPath = (vg) => join(ROSTERS_DIR, `${vg}.json`);
+  const overridePath = (vg) => join(OVERRIDES_DIR, `${vg}.json`);
+
+  const bdsp = existsSync(rosterPath("brilliant-diamond-shining-pearl")) ? readJson(rosterPath("brilliant-diamond-shining-pearl")) : null;
+  const pla = existsSync(rosterPath("legends-arceus")) ? readJson(rosterPath("legends-arceus")) : null;
+  const lgpe = existsSync(rosterPath("lets-go-pikachu-lets-go-eevee")) ? readJson(rosterPath("lets-go-pikachu-lets-go-eevee")) : null;
+  const plaOverrides = existsSync(overridePath("legends-arceus")) ? readJson(overridePath("legends-arceus")) : null;
+  const lgpeOverrides = existsSync(overridePath("lets-go-pikachu-lets-go-eevee")) ? readJson(overridePath("lets-go-pikachu-lets-go-eevee")) : null;
+  const swsh = existsSync(rosterPath("sword-shield")) ? readJson(rosterPath("sword-shield")) : null;
+
+  // Pinned counts (derivations documented in the roster files' own
+  // "source" strings and scripts/seed-move-rosters.mjs's header comment).
+  check("Legends: Arceus roster is pinned to 177 usable moves (Bulbapedia table row count)", pla?.usableMoveIds.length === 177, `got ${pla?.usableMoveIds.length}`);
+  check(
+    "BDSP roster is pinned to 512 usable / 319 excluded (computed from the Showdown overlay-chain derivation, see the roster file's source string)",
+    bdsp?.usableMoveIds.length === 512 && bdsp?.excludedMoveIds.length === 319,
+    `got usable=${bdsp?.usableMoveIds.length} excluded=${bdsp?.excludedMoveIds.length}`
+  );
+  check(
+    "LGPE roster is pinned to 226 usable moves (PokeAPI union + Showdown learnset-only additions)",
+    lgpe?.usableMoveIds.length === 226,
+    `got ${lgpe?.usableMoveIds.length}`
+  );
+
+  // Named-value cases, PLA (Bulbapedia: List of moves in Pokémon
+  // Legends: Arceus, https://bulbapedia.bulbagarden.net/wiki/List_of_moves_in_Pok%C3%A9mon_Legends:_Arceus).
+  if (pla && plaOverrides) {
+    const plaOverrideById = new Map(plaOverrides.moves.map((m) => [m.id, m]));
+    const plaCases = [
+      { name: "tackle", expected: { power: 40, accuracy: 100, pp: 30, damageClass: "physical" } },
+      { name: "gust", expected: { power: 40, damageClass: "special", pp: 25 } },
+      { name: "fire-punch", expected: { power: 75, accuracy: 100, pp: 10 } },
+      { name: "swords-dance", expected: { power: null } }
+    ];
+    for (const { name, expected } of plaCases) {
+      const base = gen8ByName.get(name);
+      const resolved = applyOverrideForCheck(base, base ? plaOverrideById.get(base.id) : undefined);
+      const ok = base && Object.entries(expected).every(([k, v]) => resolved[k] === v);
+      check(`Legends: Arceus ${name} === ${JSON.stringify(expected)} (Standard values)`, ok, `got ${JSON.stringify(resolved)}`);
+    }
+    check("Legends: Arceus roster includes psyshield-bash (PLA-only move)", gen8ByName.get("psyshield-bash") && pla.usableMoveIds.includes(gen8ByName.get("psyshield-bash").id));
+  }
+
+  // Named-value cases, LGPE (Bulbapedia per-move pages, cited in
+  // scripts/seed-move-overrides.mjs's source string).
+  if (lgpe && lgpeOverrides) {
+    const lgpeOverrideById = new Map(lgpeOverrides.moves.map((m) => [m.id, m]));
+    const lgpeCases = [
+      { name: "absorb", expected: { power: 40, accuracy: 100, pp: 15 } },
+      { name: "mega-drain", expected: { power: 75, accuracy: 100, pp: 10 } },
+      { name: "solar-beam", expected: { power: 200 } },
+      { name: "sky-attack", expected: { power: 200 } }
+    ];
+    for (const { name, expected } of lgpeCases) {
+      const base = gen7ByName.get(name);
+      const resolved = applyOverrideForCheck(base, base ? lgpeOverrideById.get(base.id) : undefined);
+      const ok = base && Object.entries(expected).every(([k, v]) => resolved[k] === v);
+      check(`LGPE ${name} === ${JSON.stringify(expected)}`, ok, `got ${JSON.stringify(resolved)}`);
+    }
+    check("LGPE roster ids are a subset of gen7 move ids (<= gen7's move cap)", lgpe.usableMoveIds.every((id) => gen7ById.has(id)));
+  }
+
+  // BDSP named cases: chatter in, pursuit out (verified against the
+  // gen8bdsp overlay before writing this gate -- see M14-b report).
+  // flamethrower has no BDSP override file at all (BDSP inherits every
+  // Gen VIII value unchanged) -- assert that file doesn't exist.
+  if (bdsp) {
+    const chatter = gen8ByName.get("chatter");
+    const pursuit = gen8ByName.get("pursuit");
+    check("BDSP roster includes chatter (restored via gen8bdsp isNonstandard:null)", chatter && bdsp.usableMoveIds.includes(chatter.id));
+    check("BDSP roster excludes pursuit (isNonstandard:\"Past\" in gen8bdsp)", pursuit && !bdsp.usableMoveIds.includes(pursuit.id));
+    check("BDSP has no overrides/brilliant-diamond-shining-pearl.json file (values inherited unchanged from gen8.json)", !existsSync(overridePath("brilliant-diamond-shining-pearl")));
+    const psyshieldBash = gen8ByName.get("psyshield-bash");
+    check("BDSP roster excludes psyshield-bash (PLA-only move)", psyshieldBash && !bdsp.usableMoveIds.includes(psyshieldBash.id));
+  }
+  if (swsh) {
+    const psyshieldBash = gen8ByName.get("psyshield-bash");
+    check("Sword/Shield roster excludes psyshield-bash (PLA-only move)", psyshieldBash && !swsh.usableMoveIds.includes(psyshieldBash.id));
+  }
+
+  // Frozen-fixture <-> generated-override diff must be empty: recompute
+  // the override fields from the frozen fixture's Standard column and
+  // compare against what's actually stored in the override file.
+  const fixturePath = join(__dirname, "fixtures", "legends-arceus-moves-2026-09-12.json");
+  if (existsSync(fixturePath) && plaOverrides) {
+    const fixture = readJson(fixturePath);
+    const categoryToDamageClass = { Physical: "physical", Special: "special", Status: "status" };
+    const recomputed = fixture.moves
+      .map((row) => {
+        const base = gen8ById.get(row.id);
+        const entry = { id: row.id, name: row.name };
+        if (row.type !== base.type) entry.type = row.type;
+        if (row.powerStandard !== base.power) entry.power = row.powerStandard;
+        if (row.accuracyStandardAgile !== base.accuracy) entry.accuracy = row.accuracyStandardAgile;
+        if (row.pp !== base.pp) entry.pp = row.pp;
+        if (categoryToDamageClass[row.category] !== base.damageClass) entry.damageClass = categoryToDamageClass[row.category];
+        return entry;
+      })
+      .sort((a, b) => a.id - b.id);
+    const stored = [...plaOverrides.moves].sort((a, b) => a.id - b.id);
+    const diffEmpty = JSON.stringify(recomputed) === JSON.stringify(stored);
+    check("frozen fixture <-> generated legends-arceus override diff is empty", diffEmpty);
+  } else {
+    check("frozen fixture legends-arceus-moves-2026-09-12.json exists", existsSync(fixturePath));
   }
 
   return { report: localReport, failures: localFailures };
@@ -967,15 +1116,19 @@ async function main() {
   console.log("\nRoster/override structural checks (src/data/moves/rosters, src/data/moves/overrides):");
   console.log(rosterValidation.report.join("\n"));
 
+  const m14bValidation = validateM14bPinnedCountsAndValues();
+  console.log("\nBDSP/Legends: Arceus/LGPE pinned counts + named-value checks (M14-b):");
+  console.log(m14bValidation.report.join("\n"));
+
   const perMoveChecksRun = unchangedPass + changedChecked + disputes.length + warnings;
-  const checksRun = hard.length + perMoveChecksRun + liveCapChecksRun + rosterValidation.report.length;
+  const checksRun = hard.length + perMoveChecksRun + liveCapChecksRun + rosterValidation.report.length + m14bValidation.report.length;
   const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
   console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
   if (OFFLINE && checksRun === 0) {
     console.log("OFFLINE: no local checks for this gate — nothing verified");
   }
 
-  const totalFailures = failures.length + hardFail + rosterValidation.failures;
+  const totalFailures = failures.length + hardFail + rosterValidation.failures + m14bValidation.failures;
   if (totalFailures === 0) {
     console.log(`\nALL CHECKS PASSED${warnings ? ` (${warnings} WARN(S))` : ""}`);
     process.exit(0);
