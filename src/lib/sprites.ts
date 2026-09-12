@@ -16,6 +16,7 @@ import blackWhite from "@/data/sprites/black-white.json";
 import xy from "@/data/sprites/x-y.json";
 import omegarubyAlphasapphire from "@/data/sprites/omegaruby-alphasapphire.json";
 import ultraSunUltraMoon from "@/data/sprites/ultra-sun-ultra-moon.json";
+import brilliantDiamondShiningPearl from "@/data/sprites/brilliant-diamond-shining-pearl.json";
 
 // Per-game sprite resolution for Generations I-III.
 //
@@ -69,7 +70,8 @@ export type SpriteKey =
   | "black-white"
   | "x-y"
   | "omegaruby-alphasapphire"
-  | "ultra-sun-ultra-moon";
+  | "ultra-sun-ultra-moon"
+  | "brilliant-diamond-shining-pearl";
 
 const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "red-blue": redBlue as Record<string, string>,
@@ -86,7 +88,13 @@ const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "black-white": blackWhite as Record<string, string>,
   "x-y": xy as Record<string, string>,
   "omegaruby-alphasapphire": omegarubyAlphasapphire as Record<string, string>,
-  "ultra-sun-ultra-moon": ultraSunUltraMoon as Record<string, string>
+  "ultra-sun-ultra-moon": ultraSunUltraMoon as Record<string, string>,
+  // Brilliant Diamond/Shining Pearl (M14-c review addition): real BDSP
+  // art, ids 1-493 exactly (GEN_MAX_SPECIES[4], BDSP's own national-cap
+  // availability boundary) -- see scripts/seed-sprites.mjs's KEYS entry
+  // for this key and the GAME_SPRITE_KEY comment below for why no game
+  // resolves to it yet.
+  "brilliant-diamond-shining-pearl": brilliantDiamondShiningPearl as Record<string, string>
 };
 
 const DEFAULT_SPRITES: Record<string, string> = defaultSprites as Record<string, string>;
@@ -134,6 +142,25 @@ const GAME_SPRITE_KEY: Partial<Record<GameId, SpriteKey>> = {
   "ultra-moon": "ultra-sun-ultra-moon"
   // lets-go-pikachu / lets-go-eevee intentionally omitted -- see the
   // comment above this map.
+  //
+  // brilliant-diamond / shining-pearl / legends-arceus (M14-c) are ALSO
+  // intentionally omitted here -- no GameId/GAMES entries exist for
+  // these three yet (M14-e registers them), so this map genuinely cannot
+  // have keys for them until then. M14-e's job is to map both the
+  // brilliant-diamond GameId and the shining-pearl GameId to the
+  // brilliant-diamond-shining-pearl sprite key added below (one shared
+  // key for both paired games, same pattern as diamond and pearl mapping
+  // to diamond-pearl above) -- that SpriteKey and its SPRITE_DATA/
+  // GENERATION_KEYS entries are already seeded and wired below, ahead of
+  // that registration, the same staging pattern this file already uses
+  // for TM/capability data.
+  // legends-arceus intentionally has and will have NO key: verified live
+  // against /pokemon/{id}'s sprites.versions payload (ids 1, 25, 387,
+  // 493, 494, 899) that PokeAPI has no "legends-arceus" key at all under
+  // sprites.versions["generation-viii"] for any sampled id -- unlike
+  // brilliant-diamond-shining-pearl (see below), there is no real bucket
+  // to wire up, so legends-arceus will fall through to default.json
+  // permanently, not just until a future task gets to it.
 };
 
 // Same-generation sprite keys, each list ordered starting from the key
@@ -155,7 +182,14 @@ const GENERATION_KEYS: SpriteKey[][] = [
   // siblings to fall back through, same shape as black-white above.
   // Let's Go Pikachu/Eevee have no key at all (see GAME_SPRITE_KEY), so
   // there's no group for them here either.
-  ["ultra-sun-ultra-moon"]
+  ["ultra-sun-ultra-moon"],
+  // Brilliant Diamond/Shining Pearl (M14-c review addition): only one
+  // sprite key (shared by both paired games, once M14-e's GAME_SPRITE_KEY
+  // entries exist) -- a single-element list with no siblings to fall
+  // back through, same shape as black-white/ultra-sun-ultra-moon above.
+  // Legends: Arceus has no key at all (see GAME_SPRITE_KEY's comment), so
+  // there's no group for it here either.
+  ["brilliant-diamond-shining-pearl"]
 ];
 
 const SIBLING_KEYS: Record<SpriteKey, SpriteKey[]> = Object.fromEntries(

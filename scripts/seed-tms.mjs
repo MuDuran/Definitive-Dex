@@ -181,7 +181,24 @@ async function fetchJson(url, cacheKey) {
 }
 
 async function fetchAllMachineIds() {
-  const list = await fetchJson("https://pokeapi.co/api/v2/machine?limit=2000", "machine-list");
+  // A hardcoded limit (this used to be `?limit=2000`) silently truncates
+  // once PokeAPI's total machine count exceeds it -- live-verified
+  // 2026-09-12 that it already had (count 2372, not 2000): the previous
+  // fixed limit was UNDER-fetching by 372 records (all Gen IX/Scarlet-
+  // Violet/DLC/Legends: Z-A machines, which happen to not matter to any
+  // version group this project targets today, but a silent truncation
+  // bug is a silent truncation bug regardless of whether today's blast
+  // radius happens to be zero). Fixed by reading the real `count` from a
+  // cheap `?limit=1` request first, then requesting exactly that many.
+  const countProbe = await fetchJson("https://pokeapi.co/api/v2/machine?limit=1", "machine-count");
+  const count = countProbe.count;
+  if (!Number.isInteger(count) || count <= 0) {
+    throw new Error(`PokeAPI /machine?limit=1 returned an unusable count: ${JSON.stringify(count)}`);
+  }
+  const list = await fetchJson(`https://pokeapi.co/api/v2/machine?limit=${count}`, "machine-list");
+  if (list.results.length !== count) {
+    throw new Error(`PokeAPI /machine?limit=${count} returned ${list.results.length} results, expected exactly ${count}`);
+  }
   return list.results.map((r) => {
     const parts = r.url.split("/").filter(Boolean);
     return parts[parts.length - 1];
@@ -211,6 +228,224 @@ function parseItem(itemName) {
     throw new Error(`unrecognized machine item name "${itemName}"`);
   }
   return { kind: match[1], number: parseInt(match[2], 10) };
+}
+
+// ---------------------------------------------------------------------
+// Bulbapedia-sourced branch: version groups PokeAPI's /machine has no
+// (usable) records for.
+//
+// M14-c (Brilliant Diamond/Shining Pearl): live-verified 2026-09-12 that
+// PokeAPI's raw /machine data for version_group "brilliant-diamond-
+// shining-pearl" is NOT absent, but is a stray, incomplete, and
+// misleadingly-labeled 17-record fragment -- 9 "tm##" records (TM10,
+// TM21, TM27, TM43, TM49, TM62, TM63, TM78, TM83) plus 8 "hm01".."hm08"
+// records reusing Diamond/Pearl's HM item ids. Cross-referencing
+// Bulbapedia's "TM" page (below) explains exactly why: those are the
+// ONLY 9 TM slots in BDSP that teach a different move than Diamond/Pearl
+// did, and BDSP's TM93-TM100 (which do NOT exist in PokeAPI's own "tm"
+// numbering scheme at all) are Diamond/Pearl's HM01-HM08 moves renumbered
+// as TMs -- PokeAPI's data was evidently never updated to relabel those 8
+// records from "hm0N" to "tm9N+92", and it has no records at all for the
+// 83 TM slots that stayed the same as Diamond/Pearl. This fragment is
+// therefore useless as a roster source on its own (it's neither the full
+// 100-slot roster nor internally consistent with "BDSP has zero HMs"),
+// and is NOT used below -- BDSP is seeded entirely from Bulbapedia
+// instead, per the plan.
+//
+// Derivation, from Bulbapedia "TM" page, section "Brilliant Diamond and
+// Shining Pearl" (discovered via `action=parse&page=TM&prop=sections`
+// rather than a hardcoded section index -- it was 15 on 2026-09-12, but
+// Bulbapedia's page structure is not guaranteed to keep that index
+// stable): "TMs stayed the same as in Diamond and Pearl, except [TM10,
+// TM21, TM27, TM43, TM49, TM62, TM63, TM78, and TM83] ... The eight HMs
+// from Diamond and Pearl are now TM93 through TM100, in the same order."
+// That prose names WHICH slots differ but not what they changed TO, so
+// this script fetches each of those 17 affected TM numbers' own
+// Bulbapedia item page (e.g. "TM010") and parses the move name from that
+// page's own "Generation VIII" section's Brilliant Diamond/Shining Pearl
+// {{TMtable/header|MoveName|Type}} row -- a second, independent
+// Bulbapedia source per changed slot, not a re-read of the same section.
+// The 83 unchanged TM slots (TM01-92 minus the 9 above) are taken
+// directly from the already-seeded, already-gated diamond-pearl.json
+// (Generation IV's own TM list, which Bulbapedia's "List_of_TMs"
+// Generation IV section documents as "consistent across all Generation 4
+// games" and which this project's own verify-tms.mjs hard-asserts).
+//
+// Every one of these 17 values was cross-checked live against a second,
+// fully independent source -- pokemondb.net/brilliant-diamond-shining-
+// pearl/tms's 100-row table -- with zero disagreements (see
+// docs/DATA-SOURCES.md and scripts/verify-tms.mjs's pokemondb diff
+// check).
+const BULBAPEDIA_API = "https://bulbapedia.bulbagarden.net/w/api.php";
+const BULBAPEDIA_USER_AGENT = "PokedexProject/1.0 (definitive-dex data seeder; contact: s0ckzz@gmail.com)";
+
+// TM slots BDSP changes relative to Diamond/Pearl (per the TM page prose
+// above) -- fetched individually below to discover WHAT they changed to.
+const BDSP_CHANGED_TM_NUMBERS = [10, 21, 27, 43, 49, 62, 63, 78, 83];
+// Diamond/Pearl's HM01-08 become BDSP's TM93-100, "in the same order"
+// (per the same prose) -- fetched individually below as an independent
+// check on that claim (rather than trusting the prose's ordering alone).
+const BDSP_FORMER_HM_TM_NUMBERS = [93, 94, 95, 96, 97, 98, 99, 100];
+
+async function fetchBulbapediaJson(params, cacheKey) {
+  const url = `${BULBAPEDIA_API}?${new URLSearchParams({ format: "json", ...params }).toString()}`;
+  mkdirSync(CACHE_DIR, { recursive: true });
+  const cachePath = join(CACHE_DIR, `${cacheKey}.json`);
+  if (existsSync(cachePath)) {
+    return JSON.parse(readFileSync(cachePath, "utf8"));
+  }
+  if (DRY_RUN) {
+    throw new DryRunNetworkNeeded(url);
+  }
+  const res = await fetch(url, { headers: { "User-Agent": BULBAPEDIA_USER_AGENT } });
+  if (!res.ok) {
+    throw new Error(`fetch ${url} -> HTTP ${res.status}`);
+  }
+  const json = await res.json();
+  writeFileSync(cachePath, JSON.stringify(json));
+  return json;
+}
+
+// Discovers the BDSP section's index on Bulbapedia's "TM" page rather
+// than hardcoding it (it was 15 on 2026-09-12, but is not pinned).
+async function discoverBdspSectionIndex() {
+  const data = await fetchBulbapediaJson({ action: "parse", page: "TM", prop: "sections" }, "bulbapedia-tm-sections");
+  const section = data.parse.sections.find((s) => s.line === "Brilliant Diamond and Shining Pearl");
+  if (!section) {
+    throw new Error('Bulbapedia "TM" page has no "Brilliant Diamond and Shining Pearl" section anymore');
+  }
+  return section.index;
+}
+
+// Parses the move name a given Bulbapedia TM item page (e.g. "TM010")
+// documents for BDSP, from that page's Generation VIII section's
+// Brilliant Diamond/Shining Pearl {{TMtable/header|MoveName|Type}} row.
+// A plain Bulbapedia move name is Title Case with only letters, digits,
+// spaces, apostrophes ('/'), periods, or hyphens (e.g. "Dazzling Gleam",
+// "Nasty Plot", "King's Shield"). If the captured text contains anything
+// else -- most importantly template syntax like "{{m|Work Up}}" (a move
+// LINK template, which the plain "In [[Pokémon Brilliant Diamond and
+// Shining Pearl]], TMs..." row never uses, but a differently-formatted
+// row elsewhere on the page might) -- that's a sign the anchor matched
+// the wrong spot on the page, and this must throw rather than slugify
+// mangled template syntax into a wrong-looking-but-plausible move name.
+const PLAIN_MOVE_NAME_RE = /^[A-Za-z0-9 '’.-]+$/;
+
+async function fetchBdspTmMoveFromItemPage(tmNumber) {
+  const page = `TM${String(tmNumber).padStart(3, "0")}`;
+  const data = await fetchBulbapediaJson(
+    { action: "parse", page, prop: "wikitext" },
+    `bulbapedia-${page}`
+  );
+  const wikitext = data.parse.wikitext["*"];
+  // Anchor on the exact prose sentence that immediately precedes BDSP's
+  // own {{TMtable/header|...}} row (e.g. "In [[Pokémon Brilliant Diamond
+  // and Shining Pearl]], TMs can only be used once.") rather than the
+  // looser substring "Brilliant Diamond" -- that looser anchor could
+  // match an earlier, unrelated mention of the game name on the same
+  // page (e.g. a cross-reference in a different generation's section)
+  // and then parse the WRONG {{TMtable/header|...}} row.
+  const ANCHOR = "In [[Pokémon Brilliant Diamond and Shining Pearl]]";
+  const bdspIdx = wikitext.indexOf(ANCHOR);
+  if (bdspIdx === -1) {
+    throw new Error(`Bulbapedia "${page}" page has no "${ANCHOR}" anchor`);
+  }
+  const segment = wikitext.slice(bdspIdx, bdspIdx + 500);
+  const match = /\{\{TMtable\/header\|([^|}]+)\|/.exec(segment);
+  if (!match) {
+    throw new Error(`could not parse BDSP move name from Bulbapedia "${page}" page`);
+  }
+  const rawName = match[1].trim();
+  if (!PLAIN_MOVE_NAME_RE.test(rawName)) {
+    throw new Error(
+      `Bulbapedia "${page}" page's BDSP TMtable/header captured "${rawName}", which isn't a plain move name (contains template syntax or unexpected characters) -- the anchor likely matched the wrong row; investigate before seeding`
+    );
+  }
+  // Normalize the validated Title Case name to a PokeAPI move slug
+  // (lowercase, hyphen-separated, apostrophes/periods dropped).
+  return rawName
+    .toLowerCase()
+    .replace(/['’.]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+async function seedBrilliantDiamondShiningPearl() {
+  const sectionIndex = await discoverBdspSectionIndex();
+  console.log(`Bulbapedia "TM" page "Brilliant Diamond and Shining Pearl" section index: ${sectionIndex}`);
+  const sectionData = await fetchBulbapediaJson(
+    { action: "parse", page: "TM", section: String(sectionIndex), prop: "wikitext" },
+    "bulbapedia-tm-bdsp-wikitext"
+  );
+  const wikitext = sectionData.parse.wikitext["*"];
+  // Live-verified 2026-09-12: this section's actual wording is "The
+  // eight HMs from Diamond and Pearl are now TM93 through TM100, in the
+  // same order" -- not the plan's paraphrase ("HMs have been removed;
+  // the Pokétch has a new Hidden Moves app", which describes the BDSP
+  // game more broadly, not this specific TM-page section). Either
+  // phrasing establishes zero HMs; this checks for the phrasing this
+  // section actually contains, so a real drift (Bulbapedia rewording the
+  // section entirely) still fails loudly instead of silently.
+  if (!/now TM93 through TM100/i.test(wikitext)) {
+    throw new Error(
+      'Bulbapedia "TM" page BDSP section no longer contains "now TM93 through TM100" -- re-derive BDSP_FORMER_HM_TM_NUMBERS and this check'
+    );
+  }
+  for (const n of BDSP_CHANGED_TM_NUMBERS) {
+    if (!wikitext.includes(`[[TM${n}]]`)) {
+      throw new Error(`Bulbapedia "TM" page BDSP section no longer lists TM${n} as a changed slot -- re-derive BDSP_CHANGED_TM_NUMBERS`);
+    }
+  }
+
+  // Baseline: Diamond/Pearl's own TM01-92 (already seeded + gated).
+  const dpPath = join(OUT_DIR, "diamond-pearl.json");
+  if (!existsSync(dpPath)) {
+    throw new Error("src/data/tms/diamond-pearl.json must exist before seeding BDSP (BDSP's baseline is Diamond/Pearl's TM list)");
+  }
+  const dp = JSON.parse(readFileSync(dpPath, "utf8"));
+  const dpTms = dp.filter((e) => e.kind === "tm").sort((a, b) => a.number - b.number);
+  if (dpTms.length !== 92) {
+    throw new Error(`diamond-pearl.json: expected 92 TMs as BDSP's baseline, found ${dpTms.length}`);
+  }
+
+  const changedMoves = new Map();
+  for (const n of BDSP_CHANGED_TM_NUMBERS) {
+    changedMoves.set(n, await fetchBdspTmMoveFromItemPage(n));
+  }
+  const formerHmMoves = [];
+  for (const n of BDSP_FORMER_HM_TM_NUMBERS) {
+    formerHmMoves.push(await fetchBdspTmMoveFromItemPage(n));
+  }
+
+  // Independent check on "in the same order": Diamond/Pearl's own
+  // HM01-08 list, compared to what each individual TM093-TM100 Bulbapedia
+  // page reported.
+  const dpHms = dp.filter((e) => e.kind === "hm").sort((a, b) => a.number - b.number);
+  if (dpHms.length !== 8) {
+    throw new Error(`diamond-pearl.json: expected 8 HMs to derive BDSP TM93-100 from, found ${dpHms.length}`);
+  }
+  const dpHmMoves = dpHms.map((e) => e.move);
+  if (JSON.stringify(dpHmMoves) !== JSON.stringify(formerHmMoves)) {
+    throw new Error(
+      `BDSP TM93-100 (${JSON.stringify(formerHmMoves)}) does not match Diamond/Pearl's HM01-08 in order (${JSON.stringify(dpHmMoves)}) -- Bulbapedia's "in the same order" claim did not hold; investigate before seeding`
+    );
+  }
+
+  const entries = [];
+  for (const tm of dpTms) {
+    const move = changedMoves.get(tm.number) ?? tm.move;
+    entries.push({ machine: `tm${String(tm.number).padStart(2, "0")}`, number: tm.number, kind: "tm", move });
+  }
+  formerHmMoves.forEach((move, i) => {
+    const number = 93 + i;
+    entries.push({ machine: `tm${number}`, number, kind: "tm", move });
+  });
+
+  if (entries.length !== 100) {
+    throw new Error(`brilliant-diamond-shining-pearl: expected 100 TMs, built ${entries.length}`);
+  }
+
+  return entries;
 }
 
 async function main() {
@@ -267,6 +502,20 @@ async function main() {
     writeOut(join(OUT_DIR, `${group}.json`), JSON.stringify(entries), DRY_RUN);
     console.log(`${group}.json: ${tmCount} TMs, ${hmCount} HMs, ${trCount} TRs`);
   }
+
+  // Brilliant Diamond/Shining Pearl: Bulbapedia-sourced, not PokeAPI --
+  // see seedBrilliantDiamondShiningPearl()'s header comment for why.
+  const bdspEntries = await seedBrilliantDiamondShiningPearl();
+  const bdspTmCount = bdspEntries.filter((e) => e.kind === "tm").length;
+  const bdspHmCount = bdspEntries.filter((e) => e.kind === "hm").length;
+  const bdspTrCount = bdspEntries.filter((e) => e.kind === "tr").length;
+  if (bdspTmCount !== 100 || bdspHmCount !== 0 || bdspTrCount !== 0) {
+    throw new Error(
+      `brilliant-diamond-shining-pearl: expected 100 TMs, 0 HMs, 0 TRs, got ${bdspTmCount} TMs, ${bdspHmCount} HMs, ${bdspTrCount} TRs`
+    );
+  }
+  writeOut(join(OUT_DIR, "brilliant-diamond-shining-pearl.json"), JSON.stringify(bdspEntries), DRY_RUN);
+  console.log(`brilliant-diamond-shining-pearl.json: ${bdspTmCount} TMs, ${bdspHmCount} HMs, ${bdspTrCount} TRs`);
 
   console.log("\nSeed complete.");
 }

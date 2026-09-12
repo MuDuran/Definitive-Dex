@@ -254,6 +254,62 @@ for (const [field, expected] of Object.entries(EXPECTED_GALAR_CAPS)) {
   check(`GALAR_CAPS.${field} === ${expected}`, galarCapsFields[field] === expected, `got ${galarCapsFields[field]}`);
 }
 
+// M14-c: BDSP_CAPS and PLA_CAPS are declared in src/lib/games.ts ahead of
+// their GAMES registration (M14-e) -- recognized here now (the same
+// staging pattern M9c/M12 used for their own capability constants) so
+// M14-e's EXPECTED_NON_DEFAULT_CAPS can reference them once
+// brilliant-diamond/shining-pearl/legends-arceus are registered. Same
+// shape as GALAR_CAPS above: identical except hasTrs (TRs are a Sword/
+// Shield-only mechanic -- Bulbapedia "TR" page). PLA_CAPS is the
+// project's first all-false capability set (Bulbapedia "Pokémon
+// Legends: Arceus": "Abilities, held items, breeding, Eggs, and Pokérus
+// have been removed"; TMs are listed among the features PLA does "not
+// feature"; BDSP's "HMs removed" note applies a fortiori to PLA, which
+// has no machine mechanic at all).
+const bdspCapsDeclMatch = /const BDSP_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check("BDSP_CAPS declaration found in src/lib/games.ts", !!bdspCapsDeclMatch);
+
+let bdspCapsFields = {};
+if (bdspCapsDeclMatch) {
+  const openIdx = bdspCapsDeclMatch.index + bdspCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  bdspCapsFields = parseBooleanFields(gamesSource.slice(openIdx, closeIdx + 1));
+}
+
+const EXPECTED_BDSP_CAPS = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: false
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_BDSP_CAPS)) {
+  check(`BDSP_CAPS.${field} === ${expected}`, bdspCapsFields[field] === expected, `got ${bdspCapsFields[field]}`);
+}
+
+const plaCapsDeclMatch = /const PLA_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check("PLA_CAPS declaration found in src/lib/games.ts", !!plaCapsDeclMatch);
+
+let plaCapsFields = {};
+if (plaCapsDeclMatch) {
+  const openIdx = plaCapsDeclMatch.index + plaCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  plaCapsFields = parseBooleanFields(gamesSource.slice(openIdx, closeIdx + 1));
+}
+
+const EXPECTED_PLA_CAPS = {
+  hasAbilities: false,
+  hasTms: false,
+  hasHeldItems: false,
+  hasHms: false,
+  hasTrs: false
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_PLA_CAPS)) {
+  check(`PLA_CAPS.${field} === ${expected}`, plaCapsFields[field] === expected, `got ${plaCapsFields[field]}`);
+}
+
 // ---------------------------------------------------------------------
 // Parse ALOLA_CAPS (M12): Sun/Moon/Ultra Sun/Ultra Moon share DEFAULT_CAPS
 // on everything except hasHms -- HMs were removed from the series
@@ -386,7 +442,7 @@ if (gamesArrayDeclMatch) {
     const versionGroupName = extractString(text, "versionGroupName");
 
     const capMatch =
-      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|GALAR_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
+      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|GALAR_CAPS|BDSP_CAPS|PLA_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
         text
       );
     let capabilities;
@@ -404,6 +460,12 @@ if (gamesArrayDeclMatch) {
       } else if (capMatch[1] === "GALAR_CAPS") {
         capabilitiesRaw = "GALAR_CAPS";
         capabilities = galarCapsFields;
+      } else if (capMatch[1] === "BDSP_CAPS") {
+        capabilitiesRaw = "BDSP_CAPS";
+        capabilities = bdspCapsFields;
+      } else if (capMatch[1] === "PLA_CAPS") {
+        capabilitiesRaw = "PLA_CAPS";
+        capabilities = plaCapsFields;
       } else if (capMatch[1] === "NO_ABILITIES_NO_HELD_ITEMS_CAPS") {
         capabilitiesRaw = "NO_ABILITIES_NO_HELD_ITEMS_CAPS";
         capabilities = noAbilitiesNoHeldItemsCapsFields;
@@ -537,6 +599,19 @@ for (const { id } of EXPECTED_NON_DEFAULT_CAPS) {
 // ---------------------------------------------------------------------
 // 3. hasTms cross-check against src/data/tms/*.json file existence --
 //    using each game's PARSED capabilities.hasTms, not a hardcoded table.
+//
+//    M14-c readiness note: this loop already generalizes to a
+//    hasTms:false game with NO tms file (Legends: Arceus, PLA_CAPS) with
+//    no changes needed -- it derives the expected file-existence
+//    direction per version group from each game's own PARSED
+//    capabilities.hasTms (not a hardcoded "every game has a file" table),
+//    so once M14-e registers legends-arceus with capabilities: PLA_CAPS,
+//    this loop will assert `!tmsFileNames.has("legends-arceus")`
+//    automatically, the same as any other hasTms:false version group.
+//    Verified directly today: src/data/tms/legends-arceus.json does not
+//    exist (also asserted independently in scripts/verify-tms.mjs) and
+//    PLA_CAPS.hasTms is false (checked above) -- the two facts this loop
+//    will cross-reference once the GAMES entry exists.
 // ---------------------------------------------------------------------
 
 const tmsFileNames = new Set(

@@ -104,6 +104,20 @@ const KEYS = {
     min: 1,
     max: 807,
     exact: true
+  },
+  // Brilliant Diamond/Shining Pearl (M14-c review addition): verified
+  // live against /pokemon/{1,25,150,251,300,387,450,493,494} that this
+  // key has exact, non-sparse coverage 1-493 (GEN_MAX_SPECIES[4], BDSP's
+  // own national-cap availability boundary) -- id 494 confirmed null.
+  // No GAME_SPRITE_KEY entries map to it yet (M14-e registers
+  // brilliant-diamond/shining-pearl); this key/its data file are staged
+  // ahead of that registration, same pattern M9c/M12 used for their own
+  // sprite keys.
+  "brilliant-diamond-shining-pearl": {
+    pathSeg: "generation-viii/brilliant-diamond-shining-pearl",
+    min: 1,
+    max: GEN_MAX_SPECIES[4],
+    exact: true
   }
 };
 
@@ -434,6 +448,24 @@ TRANSPARENCY_SAMPLE.push(
     [USUM_KEY, 807] // Zeraora (last species this key covers)
 );
 
+// Brilliant Diamond/Shining Pearl (M14-c review addition): byte-level
+// colorType checked live on the raw PokeAPI-sprites URLs across all
+// 8 sampled ids (1, 25, 150, 251, 300, 387, 450, 493) -- every one is
+// uniformly colorType 6 (RGBA, 256x256), no tRNS chunk. No
+// front_transparent variant exists for this key at all (checked the raw
+// JSON shape directly, same as every post-Gen-II key).
+const BDSP_KEY = "brilliant-diamond-shining-pearl";
+TRANSPARENCY_SAMPLE.push(
+  [BDSP_KEY, 1], // Bulbasaur
+  [BDSP_KEY, 25], // Pikachu
+  [BDSP_KEY, 150], // Mewtwo
+  [BDSP_KEY, 251], // Celebi
+  [BDSP_KEY, 300], // Skitty
+  [BDSP_KEY, 387], // Turtwig (Sinnoh starter)
+  [BDSP_KEY, 450], // Hippowdon
+  [BDSP_KEY, 493] // Arceus (last id this key covers)
+);
+
 function readUInt32BE(buf, off) {
   return (buf[off] << 24) | (buf[off + 1] << 16) | (buf[off + 2] << 8) | buf[off + 3];
 }
@@ -456,7 +488,14 @@ const EXPECTED_COLOR_TYPE = {
   // TRANSPARENCY_SAMPLE comment above) -- same mechanism as diamond-
   // pearl/heartgold-soulsilver, not the per-species mix x-y/
   // omegaruby-alphasapphire use.
-  "ultra-sun-ultra-moon": 6
+  "ultra-sun-ultra-moon": 6,
+  // brilliant-diamond-shining-pearl (M14-c review addition): uniformly
+  // colorType 6 (RGBA), verified live on 8 sampled raw sprite URLs
+  // spanning the full 1-493 range (see the TRANSPARENCY_SAMPLE comment
+  // above) -- same mechanism as diamond-pearl/heartgold-soulsilver/
+  // ultra-sun-ultra-moon, not the per-species mix x-y/
+  // omegaruby-alphasapphire use.
+  "brilliant-diamond-shining-pearl": 6
 };
 
 // Generation VI keys (x-y, omegaruby-alphasapphire), added M11 Task c:

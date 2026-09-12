@@ -243,6 +243,59 @@ const GALAR_CAPS: GameCapabilities = {
   hasTrs: true
 };
 
+// Brilliant Diamond/Shining Pearl (M14-c): identical shape to GALAR_CAPS
+// except hasTrs -- TRs are a Sword/Shield-only mechanic (Bulbapedia
+// "TR" page: "A Technical Record ... is a type of item introduced in
+// Generation VIII" and lists BDSP among the games where TMs, not TRs,
+// serve this role: "This makes them functionally similar to TMs in
+// Pokémon Brilliant Diamond and Shining Pearl, Scarlet and Violet, and
+// every Pokémon game prior to Generation V"). No GAMES entry uses this
+// yet (M14-e registers brilliant-diamond/shining-pearl); declared as its
+// own named constant now (rather than inline on those future entries) so
+// scripts/verify-capabilities.mjs can be extended to recognize it ahead
+// of that registration, the same staging pattern M9c/M12 used for their
+// own capability constants. hasHms: false because BDSP replaces HMs with
+// the Pokétch's Hidden Moves app (Bulbapedia "Pokémon Brilliant Diamond
+// and Shining Pearl" page, "New features" section: "HMs have been
+// removed; instead, the Pokétch has a new 'Hidden Moves' app allowing
+// the player to call wild Pokémon to perform field moves corresponding
+// to the original game's HMs").
+export const BDSP_CAPS: GameCapabilities = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: false
+};
+
+// Legends: Arceus (M14-c): the first ALL-false capability set. Per
+// Bulbapedia "Pokémon Legends: Arceus" page, "Features" ->
+// "Pokémon mechanics" section: "Abilities, held items, breeding, Eggs,
+// and Pokérus have been removed." -- hasAbilities/hasHeldItems: false.
+// The same page's "Trivia" section (NOT "Features"/"In development" --
+// corrected after review) lists "TMs" among the items in its "To not
+// feature:" bullet list, alongside Link battles, Event-exclusive
+// Pokémon, Master Balls, etc. -- hasTms: false. No separate HM bullet
+// exists on that list because BDSP's own "HMs removed" fact (see
+// BDSP_CAPS above) applies a fortiori to PLA, which has no machine
+// mechanic of any kind -- hasHms: false. hasTrs stays
+// false: TRs are the Sword/Shield-only mechanic BDSP_CAPS' comment
+// documents, and PLA predates and is unrelated to it. No GAMES entry
+// uses this yet (M14-e registers legends-arceus); declared now so
+// scripts/verify-capabilities.mjs can be extended ahead of that
+// registration, same staging pattern as BDSP_CAPS above. This is the
+// first `hasTms: false` game the project ships -- src/lib/tms.ts maps
+// "legends-arceus" to a permanent `[]`, and
+// scripts/verify-tms.mjs/verify-capabilities.mjs's hasTms<->file
+// cross-checks accept "false <-> no file" for it.
+export const PLA_CAPS: GameCapabilities = {
+  hasAbilities: false,
+  hasTms: false,
+  hasHeldItems: false,
+  hasHms: false,
+  hasTrs: false
+};
+
 // Fix round (M12 Task d): the six Gen I-II games were resolving to
 // DEFAULT_CAPS (hasAbilities: true) even though abilities don't exist
 // until Generation 3 -- gameHasAbilities' comment below used to claim

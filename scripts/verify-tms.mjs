@@ -70,14 +70,24 @@
 //
 // Run with: node scripts/verify-tms.mjs
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchJsonCached } from "./lib/cache.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const TMS_DIR = join(__dirname, "..", "src", "data", "tms");
 const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
 const GAMES_TS_PATH = join(__dirname, "..", "src", "lib", "games.ts");
+
+// M14-c: this gate previously made no network calls at all (see the
+// header comment above); it now optionally fetches pokemondb's BDSP TM
+// table live as a second source to diff against the Bulbapedia-derived
+// roster. --offline / VERIFY_OFFLINE skip that one live check, same
+// convention every other verify:*'s live-HTTP check uses (e.g.
+// scripts/verify-sprites.mjs).
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+let skipped = 0;
 
 function tryLoadTms(file) {
   try {
@@ -125,7 +135,14 @@ const FILES = [
   { key: "sun-moon", gen: 7, counts: { tm: 100, hm: 0, tr: 0 } },
   { key: "ultra-sun-ultra-moon", gen: 7, counts: { tm: 100, hm: 0, tr: 0 } },
   { key: "lets-go-pikachu-lets-go-eevee", gen: 7, counts: { tm: 60, hm: 0, tr: 0 } },
-  { key: "sword-shield", gen: 8, counts: { tm: 100, hm: 0, tr: 100 }, numberStart: 0 }
+  { key: "sword-shield", gen: 8, counts: { tm: 100, hm: 0, tr: 100 }, numberStart: 0 },
+  // M14-c: Brilliant Diamond/Shining Pearl -- unlike Sword/Shield, BDSP
+  // uses ordinary 1-based TM01..TM100 numbering (no TR mechanic, no
+  // HMs -- the Pokétch's Hidden Moves app replaces them; the eight
+  // former Diamond/Pearl HMs are TM93-TM100 instead). Bulbapedia-sourced
+  // (PokeAPI's /machine has no usable BDSP records -- see
+  // scripts/seed-tms.mjs's header comment).
+  { key: "brilliant-diamond-shining-pearl", gen: 8, counts: { tm: 100, hm: 0, tr: 0 } }
 ];
 
 let failures = 0;
@@ -436,7 +453,11 @@ if (usum7) {
 // lets-go-pikachu-lets-go-eevee are now registered in games.ts (Sun,
 // Moon, Ultra Sun, Ultra Moon, Let's Go Pikachu, Let's Go Eevee), so the
 // allowlist goes back to empty, same as it did after the M9-M11 flips.
-const PENDING_VERSION_GROUPS = new Set([]);
+// M14-c (2026-09-12): brilliant-diamond-shining-pearl's data file lands
+// ahead of its GAMES registration (M14-e registers brilliant-diamond/
+// shining-pearl) -- same staging pattern M9c used for Gen IV. Remove
+// once those games are registered.
+const PENDING_VERSION_GROUPS = new Set(["brilliant-diamond-shining-pearl"]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
@@ -651,7 +672,42 @@ const HARD = [
   { file: "sword-shield", machine: "tm00", move: "mega-punch" },
   { file: "sword-shield", machine: "tm99", move: "breaking-swipe" },
   { file: "sword-shield", machine: "tr00", move: "swords-dance" },
-  { file: "sword-shield", machine: "tr99", move: "body-press" }
+  { file: "sword-shield", machine: "tr99", move: "body-press" },
+
+  // Brilliant Diamond/Shining Pearl (M14-c): TM01-92 is Diamond/Pearl's
+  // own TM list EXCEPT nine slots that teach a different move (Bulbapedia
+  // "TM" page, section "Brilliant Diamond and Shining Pearl": "TMs
+  // stayed the same as in Diamond and Pearl, except TM10, TM21, TM27,
+  // TM43, TM49, TM62, TM63, TM78, and TM83"), and TM93-TM100 are
+  // Diamond/Pearl's own HM01-08 moves renumbered as TMs in the same
+  // order ("The eight HMs from Diamond and Pearl are now TM93 through
+  // TM100, in the same order"). Every value below was independently
+  // fetched from that TM number's own Bulbapedia item page (e.g.
+  // "TM010"'s Generation VIII/BDSP row) during seeding -- see
+  // scripts/seed-tms.mjs. A representative sample of unchanged slots is
+  // included too (TM01, TM50, TM92), asserting the Diamond/Pearl
+  // baseline carried through untouched.
+  { file: "brilliant-diamond-shining-pearl", machine: "tm01", move: "focus-punch" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm50", move: "overheat" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm92", move: "trick-room" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm10", move: "work-up" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm21", move: "dazzling-gleam" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm27", move: "low-sweep" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm43", move: "volt-switch" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm49", move: "scald" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm62", move: "bug-buzz" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm63", move: "nasty-plot" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm78", move: "snarl" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm83", move: "bulldoze" },
+  // TM93-TM100: the eight former Diamond/Pearl HMs, in order.
+  { file: "brilliant-diamond-shining-pearl", machine: "tm93", move: "cut" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm94", move: "fly" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm95", move: "surf" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm96", move: "strength" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm97", move: "defog" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm98", move: "rock-smash" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm99", move: "waterfall" },
+  { file: "brilliant-diamond-shining-pearl", machine: "tm100", move: "rock-climb" }
 ];
 
 console.log("Hard assertions:");
@@ -666,6 +722,191 @@ for (const h of HARD) {
 }
 failures += hardFail;
 
+// ---------------------------------------------------------------------
+// 5. Second-source diff (M14-c): pokemondb.net's BDSP TM table, live,
+//    against the Bulbapedia-derived roster seeded above. Any mismatch is
+//    adjudicated by Bulbapedia (project source hierarchy, see
+//    docs/DATA-SOURCES.md) and reported either way.
+// ---------------------------------------------------------------------
+
+if (OFFLINE) {
+  report.push("SKIPPED (offline): pokemondb brilliant-diamond-shining-pearl/tms second-source diff");
+  skipped++;
+} else {
+  try {
+    const res = await fetch("https://pokemondb.net/brilliant-diamond-shining-pearl/tms", {
+      headers: { "User-Agent": "PokedexProject/1.0 (definitive-dex verify gate)" }
+    });
+    if (!res.ok) {
+      check("pokemondb brilliant-diamond-shining-pearl/tms responds HTTP 200", false, `got HTTP ${res.status}`);
+    } else {
+      const html = await res.text();
+      const rowRe = /<td class="cell-num">(\d+)<\/td>\s*<td class="cell-name"><a class="ent-name" href="\/move\/([a-z0-9-]+)"/g;
+      const rows = [...html.matchAll(rowRe)].map((m) => ({ number: Number(m[1]), move: m[2] }));
+      check("pokemondb brilliant-diamond-shining-pearl/tms table has exactly 100 rows", rows.length === 100, `got ${rows.length}`);
+
+      const bdsp = dataByKey.get("brilliant-diamond-shining-pearl");
+      const mismatches = [];
+      if (bdsp) {
+        for (const row of rows) {
+          const entry = bdsp.find((e) => e.kind === "tm" && e.number === row.number);
+          if (!entry || entry.move !== row.move) {
+            mismatches.push(`TM${row.number}: bulbapedia=${entry?.move ?? "MISSING"} pokemondb=${row.move}`);
+          }
+        }
+      }
+      check(
+        "pokemondb brilliant-diamond-shining-pearl/tms agrees with the Bulbapedia-derived roster on all 100 slots (Bulbapedia adjudicates any disagreement)",
+        mismatches.length === 0,
+        mismatches.join("; ")
+      );
+    }
+  } catch (err) {
+    check("pokemondb brilliant-diamond-shining-pearl/tms fetch succeeds", false, err.message);
+  }
+}
+
+// ---------------------------------------------------------------------
+// 5b. Third-source diff (M14-c review addition): Bulbapedia's OWN
+//    dedicated page "List of TMs in Pokémon Brilliant Diamond and
+//    Shining Pearl" -- a full, independently-tabulated 100-row list
+//    ({{tmlist/loc8|NN|Move|Type|...}} rows), fetched via the MediaWiki
+//    API and cache-backed like every other seed/verify HTTP call. This
+//    is the piece that makes all 100 BDSP TM slots genuinely
+//    BDSP-source-derived: seed-tms.mjs derives TM01-92 mostly from
+//    diamond-pearl.json (83 unchanged slots) plus 9 individually-fetched
+//    exception pages, and TM93-100 from 8 more individually-fetched
+//    pages -- this dedicated list page corroborates ALL 100 slots at
+//    once, independently of that derivation path. Cache-backed (reuses
+//    CACHE_DIR via fetchJsonCached, same as every seed-*.mjs script);
+//    skippable with --offline like the pokemondb diff above.
+// ---------------------------------------------------------------------
+
+if (OFFLINE) {
+  report.push('SKIPPED (offline): Bulbapedia "List of TMs in Pokémon Brilliant Diamond and Shining Pearl" third-source diff');
+  skipped++;
+} else {
+  try {
+    const data = await fetchJsonCached(
+      "https://bulbapedia.bulbagarden.net/w/api.php?" +
+        new URLSearchParams({
+          action: "parse",
+          page: "List of TMs in Pokémon Brilliant Diamond and Shining Pearl",
+          prop: "wikitext",
+          format: "json"
+        }).toString(),
+      "bulbapedia-list-of-tms-bdsp"
+    );
+    if (data.error) {
+      check(
+        'Bulbapedia "List of TMs in Pokémon Brilliant Diamond and Shining Pearl" page parses',
+        false,
+        JSON.stringify(data.error)
+      );
+    } else {
+      const wikitext = data.parse.wikitext["*"];
+      const rowRe = /\{\{tmlist\/loc8\|(\d+)\|([^|]+)\|/g;
+      const rows = [...wikitext.matchAll(rowRe)].map((m) => ({ number: Number(m[1]), name: m[2].trim() }));
+      check(
+        'Bulbapedia "List of TMs in Pokémon Brilliant Diamond and Shining Pearl" has exactly 100 {{tmlist/loc8|...}} rows',
+        rows.length === 100,
+        `got ${rows.length}`
+      );
+
+      // Same Title-Case-name -> PokeAPI-slug normalization seed-tms.mjs's
+      // fetchBdspTmMoveFromItemPage uses, duplicated deliberately (this
+      // gate is meant to be an independent check on the seeder's output,
+      // not a call into the seeder's own code -- see the file header).
+      function slugifyMoveName(name) {
+        return name
+          .toLowerCase()
+          .replace(/['’.]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+      }
+
+      const bdsp = dataByKey.get("brilliant-diamond-shining-pearl");
+      const mismatches = [];
+      if (bdsp) {
+        for (const row of rows) {
+          const expectedMove = slugifyMoveName(row.name);
+          const entry = bdsp.find((e) => e.kind === "tm" && e.number === row.number);
+          if (!entry || entry.move !== expectedMove) {
+            mismatches.push(`TM${row.number}: shipped=${entry?.move ?? "MISSING"} list-page="${row.name}"->${expectedMove}`);
+          }
+        }
+      }
+      check(
+        'brilliant-diamond-shining-pearl.json is exactly equal, all 100 slots, to Bulbapedia\'s dedicated "List of TMs in Pokémon Brilliant Diamond and Shining Pearl" page',
+        mismatches.length === 0,
+        mismatches.join("; ")
+      );
+    }
+  } catch (err) {
+    check(
+      'Bulbapedia "List of TMs in Pokémon Brilliant Diamond and Shining Pearl" fetch succeeds',
+      false,
+      err.message
+    );
+  }
+}
+
+// ---------------------------------------------------------------------
+// 6. Every TM move BDSP teaches must be usable in BDSP per the curated
+//    move roster (src/data/moves/rosters/brilliant-diamond-shining-pearl.json)
+//    -- a TM teaching a move BDSP's own roster excludes would be a
+//    contradiction between the two curated datasets.
+// ---------------------------------------------------------------------
+
+{
+  const bdsp = dataByKey.get("brilliant-diamond-shining-pearl");
+  if (bdsp) {
+    const rosterPath = join(MOVES_DIR, "rosters", "brilliant-diamond-shining-pearl.json");
+    const roster = JSON.parse(readFileSync(rosterPath, "utf8"));
+    const usableIds = new Set(roster.usableMoveIds);
+    const gen8ByName = new Map(loadMoves(8).map((m) => [m.name, m.id]));
+    const notUsable = [];
+    for (const e of bdsp) {
+      const id = gen8ByName.get(e.move);
+      if (id === undefined || !usableIds.has(id)) {
+        notUsable.push(`${e.machine}:${e.move}`);
+      }
+    }
+    check(
+      "every brilliant-diamond-shining-pearl TM move is in the BDSP move roster (rosters/brilliant-diamond-shining-pearl.json)",
+      notUsable.length === 0,
+      notUsable.join(", ")
+    );
+  }
+}
+
+// ---------------------------------------------------------------------
+// 7. Legends: Arceus has NO tms file -- PLA has no machine mechanic at
+//    all. Fetched live via the MediaWiki API (action=parse&page=Pok%C3
+//    %A9mon_Legends%3A_Arceus) from Bulbapedia's "Pokémon Legends:
+//    Arceus" page -- two real, exact wikitext lines (there is NO
+//    literal "TM and HM items do not exist"/"Move Tutors" sentence
+//    anywhere on this page; an earlier version of this comment invented
+//    one, corrected here):
+//      ==Trivia== (section 20) -> "*This is the only core series game:"
+//      -> "**To not feature:" -> "***[[TM]]s." (TMs are listed among the
+//      features this game does not have, alongside Link battles, Event-
+//      exclusive Pokémon, Master Balls, Pokémon Centers/Poké Marts, etc.
+//      -- no separate HM bullet exists because HMs, like abilities, are
+//      covered by the removal sentence below, not this list).
+//      ==Features== -> ===Pokémon mechanics=== (section 7) -> "*[[Ability
+//      |Abilities]], [[held item]]s, [[Pokémon breeding|breeding]],
+//      [[Pokémon Egg|Eggs]], and [[Pokérus]] have been removed."
+//    Checked here (not just in verify-capabilities.mjs's hasTms<->file
+//    cross-check) because this file is the authority on src/data/tms/
+//    file existence.
+// ---------------------------------------------------------------------
+
+check(
+  'legends-arceus has no src/data/tms/legends-arceus.json file (PLA has no TM/HM mechanic -- Bulbapedia "Pokémon Legends: Arceus" Trivia section lists TMs among the features this game does not have; its Features/Pokémon mechanics section separately says abilities and held items "have been removed")',
+  !existsSync(join(TMS_DIR, "legends-arceus.json"))
+);
+
 console.log("\nStructural / cross-file / coverage checks:");
 console.log(report.join("\n"));
 
@@ -673,16 +914,22 @@ console.log("\nSummary:");
 console.log(`  structural/cross-file/coverage checks: ${report.length} (${report.filter((r) => r.startsWith("FAIL")).length} failed)`);
 console.log(`  hard assertions: ${HARD.length} (${hardFail} failed)`);
 
-// No network calls in this gate (see file header), so there is nothing to
-// skip offline -- --offline / VERIFY_OFFLINE are accepted (for a uniform
-// verify:offline chain) but never change what runs here.
 const checksRun = report.length + HARD.length;
-console.log(`\n${checksRun} checks run, 0 skipped (offline)`);
+console.log(`\n${checksRun} checks run, ${skipped} skipped (offline)`);
 
 if (failures === 0) {
   console.log("\nALL CHECKS PASSED");
-  process.exit(0);
+  process.exitCode = 0;
 } else {
   console.log(`\n${failures} CHECK(S) FAILED`);
-  process.exit(1);
+  process.exitCode = 1;
 }
+// process.exitCode (not process.exit()) -- M14-c added a live fetch to
+// pokemondb.net (the second-source diff above); on Windows, calling
+// process.exit() immediately after that particular host's connection
+// closes can crash with a libuv assertion
+// ("!(handle->flags & UV_HANDLE_CLOSING)") before the process actually
+// exits, which would make this gate look like it failed even when every
+// check passed. Setting exitCode and letting the event loop drain
+// naturally avoids the race entirely (reproduced and confirmed fixed
+// during M14-c).

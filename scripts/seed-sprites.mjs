@@ -146,7 +146,22 @@ const KEYS = {
   "black-white": { gen: "generation-v", maxId: GEN_MAX_SPECIES[5] },
   "x-y": { gen: "generation-vi", maxId: GEN_MAX_SPECIES[6] },
   "omegaruby-alphasapphire": { gen: "generation-vi", maxId: GEN_MAX_SPECIES[6] },
-  "ultra-sun-ultra-moon": { gen: "generation-vii", maxId: GEN_MAX_SPECIES[7], sparse: true }
+  "ultra-sun-ultra-moon": { gen: "generation-vii", maxId: GEN_MAX_SPECIES[7], sparse: true },
+  // Brilliant Diamond/Shining Pearl (M14-c review addition): verified
+  // live against /pokemon/{1,25,150,251,300,387,450,493} that PokeAPI's
+  // sprites.versions["generation-viii"]["brilliant-diamond-shining-
+  // pearl"].front_default IS populated -- one shared key for both paired
+  // games, same pattern as "diamond-pearl" -- with exact, non-sparse
+  // coverage 1..493 (GEN_MAX_SPECIES[4], BDSP's own national-cap
+  // availability boundary; id 494 confirmed live to be null for this
+  // key) and no front_transparent field at all (checked the raw JSON
+  // shape directly, same as every post-Gen-II key), so
+  // transparentPreferred is correctly omitted. Byte-level PNG inspection
+  // of that same 8-id sample found EVERY one is 256x256, colorType 6
+  // (truecolor+alpha, real RGBA) with no tRNS chunk -- uniform, unlike
+  // x-y/omegaruby-alphasapphire's per-species mix -- see
+  // verify-sprites.mjs's EXPECTED_COLOR_TYPE entry for this key.
+  "brilliant-diamond-shining-pearl": { gen: "generation-viii", maxId: GEN_MAX_SPECIES[4] }
 };
 
 mkdirSync(OUT, { recursive: true });

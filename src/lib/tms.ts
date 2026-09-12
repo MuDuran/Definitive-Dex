@@ -16,6 +16,7 @@ import sunMoon from "@/data/tms/sun-moon.json";
 import ultraSunUltraMoon from "@/data/tms/ultra-sun-ultra-moon.json";
 import letsGoPikachuLetsGoEevee from "@/data/tms/lets-go-pikachu-lets-go-eevee.json";
 import swordShield from "@/data/tms/sword-shield.json";
+import brilliantDiamondShiningPearl from "@/data/tms/brilliant-diamond-shining-pearl.json";
 import { GAMES } from "@/lib/games.ts";
 import type { GameId, VersionGroupName } from "@/lib/games";
 
@@ -62,14 +63,21 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   "ultra-sun-ultra-moon": ultraSunUltraMoon as TmEntry[],
   "lets-go-pikachu-lets-go-eevee": letsGoPikachuLetsGoEevee as TmEntry[],
   "sword-shield": swordShield as TmEntry[],
-  // Placeholders to keep this Record total over the M14-0-widened
-  // VersionGroupName union -- no GAMES entry references either key yet
-  // (no games are registered this task). M14-c fills BDSP from a
-  // curated Bulbapedia-sourced file (PokeAPI's /machine has no BDSP
-  // records). Legends: Arceus genuinely has no TMs/HMs/TRs at all (the
-  // Pokétch's Hidden Moves app replaces HMs; there is no machine
-  // mechanic) -- this key is expected to stay `[]` permanently.
-  "brilliant-diamond-shining-pearl": [],
+  // M14-c: BDSP's 100 TMs (0 HMs, 0 TRs), curated from Bulbapedia --
+  // PokeAPI's /machine has no usable BDSP records (a stray, incomplete,
+  // misleadingly-labeled 17-record fragment; see scripts/seed-tms.mjs's
+  // seedBrilliantDiamondShiningPearl() header comment for why it isn't
+  // used). No GAMES entry references this key yet (M14-e registers
+  // brilliant-diamond/shining-pearl) -- see the totality-assertion
+  // comment below for why a `[]` placeholder must never reach a game
+  // that declares capabilities.hasTms.
+  "brilliant-diamond-shining-pearl": brilliantDiamondShiningPearl as TmEntry[],
+  // Legends: Arceus genuinely has no TMs/HMs/TRs at all (the Pokétch's
+  // Hidden Moves app replaces HMs; there is no machine mechanic at all)
+  // -- this key is expected to stay `[]` permanently, not a placeholder
+  // awaiting data. M14-e's legends-arceus GAMES entry will declare
+  // capabilities.hasTms: false, so the totality assertion below never
+  // fires for it.
   "legends-arceus": []
 };
 
