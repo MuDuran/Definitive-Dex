@@ -1,0 +1,10 @@
+{
+  "source": "https://bulbapedia.bulbagarden.net/wiki/Regional_form",
+  "sourceRevisionId": 4624238,
+  "captureDate": "2026-09-13",
+  "description": "Frozen enumeration of the 'List of regional forms' table's national ids, one row per (species, region) pair, parsed from the page's own wikitext by matching each row's [[File:0<id><Name>-<Region>...png]] image link against the four region tags (Alola/Galar/Hisui/Paldea) -- same parser shape as the 2026-09-12 capture this file replaces, re-run in full (all four regions, not just Hisui/Galar) for M15-A5's review round. Live re-fetch 2026-09-13 (action=query&prop=revisions) confirms revid 4624238 is STILL the current revision (unchanged since the 2026-09-12 capture, parentid 4622556) -- so this is a genuine re-derivation against the same, still-current revision, not a stale copy. Used as an independent second source for src/data/forms/{hisui,galar,paldea,alola}-form-species.json (PokeAPI pokemon-species varieties is the primary source).",
+  "alolaFormSpeciesIds": [19, 20, 26, 27, 28, 37, 38, 50, 51, 52, 53, 74, 75, 76, 88, 89, 103, 105],
+  "galarFormSpeciesIds": [52, 77, 78, 79, 80, 83, 110, 122, 144, 145, 146, 199, 222, 263, 264, 554, 555, 562, 618],
+  "hisuiFormSpeciesIds": [58, 59, 100, 101, 157, 211, 215, 503, 549, 570, 571, 628, 705, 706, 713, 724],
+  "paldeaFormSpeciesIds": [128, 194]
+}

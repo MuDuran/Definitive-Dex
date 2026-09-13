@@ -42,18 +42,15 @@ import type { Generation } from "@/lib/games";
 // GENERATIONS source of truth.
 export type TypeChartGen = Generation;
 
-// M15-A2 staging lane (see src/lib/gen-data.ts's/moves.ts's identical
-// comment): gen9.json is real, seeded type-chart data (deep-equal to
-// gen8.json -- Gen IX made no type-effectiveness changes), but
-// GENERATIONS/TARGET_GENS stay [1..8] until the M15-A5 flip.
-// StagedTypeChartGen lets the Records below carry a real key 9 without
-// widening TypeChartGen (still aliased to Generation) or the public
-// typesForGen/effectiveness signatures -- no caller can pass gen 9 today.
-type StagedTypeChartGen = TypeChartGen | 9;
+// M15-A5 flip: GENERATIONS/TARGET_GENS now include 9, so gen9.json's
+// real, seeded type-chart data (deep-equal to gen8.json -- Gen IX made
+// no type-effectiveness changes) is live -- the Records below are keyed
+// directly by `TypeChartGen` (still aliased to `Generation`); the
+// M15-A2 staging alias `StagedTypeChartGen` is deleted.
 
 type SparseChart = Record<string, Record<string, number>>;
 
-const CHART_BY_GEN: Record<StagedTypeChartGen, SparseChart> = {
+const CHART_BY_GEN: Record<TypeChartGen, SparseChart> = {
   1: gen1Chart as SparseChart,
   2: gen2Chart as SparseChart,
   3: gen3Chart as SparseChart,
@@ -65,7 +62,7 @@ const CHART_BY_GEN: Record<StagedTypeChartGen, SparseChart> = {
   9: gen9Chart as SparseChart
 };
 
-const ROSTER_BY_GEN: Record<StagedTypeChartGen, string[]> = {
+const ROSTER_BY_GEN: Record<TypeChartGen, string[]> = {
   1: Object.keys(CHART_BY_GEN[1]).sort(),
   2: Object.keys(CHART_BY_GEN[2]).sort(),
   3: Object.keys(CHART_BY_GEN[3]).sort(),

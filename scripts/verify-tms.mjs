@@ -554,7 +554,10 @@ if (usum7) {
 // used. Remove once Scarlet/Violet are registered in games.ts.
 // M15-B2: legends-za's TM file lands the same way, ahead of its own
 // GAMES registration (M15-B4). Remove once legends-za is registered.
-const PENDING_VERSION_GROUPS = new Set(["scarlet-violet", "legends-za"]);
+// M15-A5: "scarlet-violet" is now registered (scarlet/violet games in
+// games.ts) -- removed from this allowlist. "legends-za" stays pending
+// until M15-B4 registers Legends: Z-A as a game.
+const PENDING_VERSION_GROUPS = new Set(["legends-za"]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(

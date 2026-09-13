@@ -158,7 +158,16 @@ const GAME_SPRITE_KEY: Partial<Record<GameId, SpriteKey>> = {
   // one BDSP sprite key, same pattern as diamond/pearl -> diamond-pearl
   // above.
   "brilliant-diamond": "brilliant-diamond-shining-pearl",
-  "shining-pearl": "brilliant-diamond-shining-pearl"
+  "shining-pearl": "brilliant-diamond-shining-pearl",
+  // Scarlet/Violet (M15-A5): both paired games share the one
+  // scarlet-violet sprite key, same pattern as diamond/pearl and BDSP
+  // above. The key's own data file is sparse (292 of the 1025 national
+  // ids missing an official-artwork entry, mostly pre-Gen-IX species
+  // PokeAPI never generated Scarlet/Violet box art for) -- callers fall
+  // through to default.json art for those ids via the normal per-id
+  // sprite resolution miss path, same as every other sparse key.
+  scarlet: "scarlet-violet",
+  violet: "scarlet-violet"
   // lets-go-pikachu / lets-go-eevee intentionally omitted -- see the
   // comment above this map.
   //

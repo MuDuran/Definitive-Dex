@@ -28,7 +28,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, STAGED_GENS, GEN_DEX_REGIONS } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, GEN_DEX_REGIONS, TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult, fetchTextCached } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -302,12 +302,13 @@ async function main() {
     return data.name;
   }
 
-  // STAGED_GENS (M15-A2: TARGET_GENS + 9) drives this loop -- data is
-  // allowed to lead TARGET_GENS/GENERATIONS (see gen-config.mjs's
-  // staging-rule comments), so gen 9's species names get cross-validated
-  // against paldea/kitakami/blueberry (already seeded, M15-A1) ahead of
-  // the M15-A5 runtime flip, the same way gen 7's did ahead of M12's.
-  for (const gen of STAGED_GENS.filter((g) => g >= 3)) {
+  // TARGET_GENS drives this loop. M15-A5 flip note: this used to read a
+  // STAGED_GENS superset (TARGET_GENS + 9) so gen 9's species names could
+  // be cross-validated against paldea/kitakami/blueberry ahead of the
+  // runtime flip -- TARGET_GENS itself now includes 9 (STAGED_GENS was
+  // deleted at the flip), so this loop needs no special-casing any more:
+  // gen 9 is validated the same way every other generation always was.
+  for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
     // Bounds always read GEN_MAX_SPECIES, never NATIONAL_MAX: NATIONAL_MAX
     // means "the project's national-id ceiling", not "this generation's
     // own species range" (see the NATIONAL_MAX overload note above).
@@ -896,10 +897,12 @@ async function main() {
   const gen2Out = buildGen(2, { snapshot: snapshots.gen2, hasAbilities: false, statShape: "six" });
   const gen1Out = buildGen(1, { snapshot: snapshots.gen1, hasAbilities: false, statShape: "five-spc" });
 
-  // Gen IX (M15-A2): STAGED_GENS-gated, not TARGET_GENS -- writes
-  // gen9.json ahead of the M15-A5 runtime flip (same staging-lane pattern
-  // gen7/gen8 used ahead of M12/M13).
-  const gen9Out = STAGED_GENS.includes(9)
+  // Gen IX: TARGET_GENS-gated. M15-A5 flip note: TARGET_GENS now
+  // includes 9 (the STAGED_GENS staging superset this used to read is
+  // deleted), so this condition is true for real -- gen9.json is a live,
+  // runtime-flipped generation's data now, not a staged-ahead-of-the-flip
+  // one (same shape gen7/gen8 settled into after M12/M13's own flips).
+  const gen9Out = TARGET_GENS.includes(9)
     ? buildGen(9, {
         snapshot: snapshots.gen9,
         hasAbilities: true,
@@ -976,7 +979,7 @@ async function main() {
   console.log(`  gen6.json: ${gen6Out.length} species`);
   console.log(`  gen7.json: ${gen7Out.length} species`);
   console.log(`  gen8.json: ${gen8Out.length} species`);
-  if (gen9Out) console.log(`  gen9.json: ${gen9Out.length} species (staged -- STAGED_GENS, not yet in TARGET_GENS)`);
+  if (gen9Out) console.log(`  gen9.json: ${gen9Out.length} species`);
   console.log(`  gen5 ability slots isHidden:true: ${gen5HiddenCount}`);
   console.log(`  gen5 ability-overrides.json applied: ${abilityOverridesGen5.size} species`);
   console.log(`  gen6 ability slots isHidden:true: ${gen6HiddenCount}`);

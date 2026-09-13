@@ -73,7 +73,12 @@ const SWEEP_VGS = {
   "lets-go-pikachu-lets-go-eevee": { gen: 7, region: "kanto" },
   "sword-shield": { gen: 8, region: "galar" },
   "the-isle-of-armor": { gen: 8, region: "galar" },
-  "the-crown-tundra": { gen: 8, region: "galar" }
+  "the-crown-tundra": { gen: 8, region: "galar" },
+  // M15-A5: gives the generic unknown-kind/species-cap sweep gen 9
+  // coverage (the structural "every gen in TARGET_GENS has >= 1
+  // SWEEP_VGS entry" gate below), on top of the dedicated, more detailed
+  // runSVSweep() pass already run separately for Scarlet/Violet.
+  "scarlet-violet": { gen: 9, region: "paldea" }
 };
 
 // Sword/Shield's post-Crown-Tundra roster is a hard reachability boundary
@@ -88,10 +93,21 @@ const SWORD_SHIELD_EVOLUTION_VGS = new Set([
 ]);
 const SWORD_SHIELD_EVOLUTION_IDS = new Set(swordShieldAvailability.availableSpeciesIds);
 
+// M15-A5: Scarlet/Violet's three version groups (scarlet-violet, the-teal-
+// mask, the-indigo-disk) share the same curated post-Indigo-Disk
+// reachability set SV_DEX_IDS uses elsewhere in this file (defined below,
+// re-declared here as a plain reference since this function is called
+// before SV_DEX_IDS's own declaration line runs at module load -- both
+// are `const`s built from the same imported JSON, so no ordering issue in
+// practice: this function is only ever CALLED from inside async gates
+// that run after the whole module has finished evaluating).
+const SCARLET_VIOLET_EVOLUTION_VGS = new Set(["scarlet-violet", "the-teal-mask", "the-indigo-disk"]);
+const SCARLET_VIOLET_EVOLUTION_IDS = new Set(scarletVioletAvailability.availableSpeciesIds);
+
 function evolutionIdsForVersionGroup(versionGroupName) {
-  return SWORD_SHIELD_EVOLUTION_VGS.has(versionGroupName)
-    ? SWORD_SHIELD_EVOLUTION_IDS
-    : undefined;
+  if (SWORD_SHIELD_EVOLUTION_VGS.has(versionGroupName)) return SWORD_SHIELD_EVOLUTION_IDS;
+  if (SCARLET_VIOLET_EVOLUTION_VGS.has(versionGroupName)) return SCARLET_VIOLET_EVOLUTION_IDS;
+  return undefined;
 }
 
 // M14-d/M14-e: PLA's closed Hisui dex (242 species) and BDSP's flat
@@ -180,6 +196,21 @@ async function loadEvolutionLib() {
 }
 
 const { filterChainForGen, LOCATION_REGION } = await loadEvolutionLib();
+
+// M15-A5 review round (F4): the SV sweep's `gen` argument used to be the
+// literal `9`, hand-copied from the registry rather than READ from it --
+// a future edit to games.ts's "scarlet" entry (e.g. a hypothetical future
+// generation renumbering) could drift from this literal silently. Now
+// read directly off the real, imported GAMES array (games.ts has zero
+// "@/" imports, same as evolution.ts, so the same strip-types dynamic
+// import works here with no alias-hook needed).
+const { GAMES: EVOLUTION_VERIFY_GAMES } = await import(new URL("../src/lib/games.ts", import.meta.url).href);
+const SV_REGISTRY_GAME = EVOLUTION_VERIFY_GAMES.find((g) => g.id === "scarlet");
+// SV_REGISTRY_GEN is read here (module init, before `check`/`report` exist
+// yet -- see below) so every sweep function defined below can close over
+// it; the actual PASS/FAIL assertions for this constant are emitted later
+// once `check` is initialized (grep "SV_REGISTRY_GAME" further down).
+const SV_REGISTRY_GEN = SV_REGISTRY_GAME?.gen ?? 9;
 
 // --- caching fetch ---
 
@@ -2133,23 +2164,15 @@ async function runBDSPSweep(bdspCapIds) {
   return { unknownCount, unmappedCount, offenders, diffsFromDP };
 }
 
-// --- M15-A4: Scarlet/Violet sweep (staged -- no Gen IX game registered) ---
+// --- M15-A5: Scarlet/Violet sweep (real registry entries) ---
 //
-// TARGET_GENS stays [1..8] this milestone (A5 widens it and registers
-// "scarlet"/"violet"), so this sweep cannot pass gen 9 to filterChainForGen
-// -- LocalGeneration/GEN_MAX_SPECIES_LOCAL in evolution.ts are still capped
-// at 8 by construction (see the structural cap gate below). Passing gen 8
-// would normally exclude every species above 905 entirely via the
-// existence check -- worked around exactly the way the plan's B0 spike
-// section anticipated: `dexIds` (the SV curated availability set, 733
-// species ids from scarlet-violet-availability.json) REPLACES the cap
-// check inside filterChainForGen, so species 906-1025 are reachable
-// through the dexIds boundary while the `gen` argument only still matters
-// for pickDetail's fallback-tier ceiling (irrelevant here since every SV
-// evolution method resolves via an EXACT scarlet-violet/the-teal-mask/
-// the-indigo-disk version-group match, never the gen-capped fallback).
-// A5 replaces this staging with the real thing: gen 9, a registered
-// "scarlet"/"violet" GAMES entry, and TARGET_GENS widened to include 9.
+// TARGET_GENS now includes 9 and "scarlet"/"violet" are registered GAMES
+// entries (see src/lib/games.ts) -- this sweep passes the real gen (9) to
+// filterChainForGen, same shape as every other generation's sweep.
+// `dexIds` (the SV curated availability set, 733 species ids from
+// scarlet-violet-availability.json) still narrows the sweep to the
+// species SV actually contains, same as before the flip -- that's an
+// availability-curation concern, not a staging workaround.
 async function runSVSweep(svDexIds) {
   const ids = Array.from(svDexIds).sort((a, b) => a - b);
   const seenChains = new Set();
@@ -2173,7 +2196,7 @@ async function runSVSweep(svDexIds) {
 
     const stages = filterChainForGen(
       chain,
-      8,
+      SV_REGISTRY_GEN,
       ["scarlet-violet", "the-teal-mask", "the-indigo-disk"],
       "paldea",
       "scarlet",
@@ -2278,7 +2301,7 @@ async function runSVSweep(svDexIds) {
     const { chain } = await getChainForSpeciesId(891);
     const svKubfu = filterChainForGen(
       chain,
-      8,
+      SV_REGISTRY_GEN,
       ["scarlet-violet", "the-teal-mask", "the-indigo-disk"],
       "paldea",
       "scarlet",
@@ -2575,6 +2598,21 @@ function runStructuralCapGate() {
       `LocalGeneration=[${localGensFromUnion.join(",")}] TARGET_GENS=[${expectedGens.join(",")}]`
     );
   }
+
+  // M15-A5 review round (F4): the SV sweep's `gen` argument is read off
+  // the real, imported GAMES registry (SV_REGISTRY_GAME/SV_REGISTRY_GEN,
+  // computed at module init above) rather than a hand-copied literal --
+  // assert that read actually succeeded and produced the true value, so
+  // a games.ts regression (missing "scarlet" entry, or its gen changing)
+  // fails this gate loudly instead of the sweep silently running against
+  // a stale gen. This is also the mutation-test target: flipping
+  // "scarlet"'s gen from 9 to 8 in games.ts must fail this exact check.
+  check("games.ts has a \"scarlet\" GAMES entry (needed for the SV sweep's gen)", !!SV_REGISTRY_GAME);
+  check(
+    "Structural: games.ts's \"scarlet\" entry has gen === 9 (SV sweep reads this, not a literal)",
+    SV_REGISTRY_GAME?.gen === 9,
+    `got gen=${SV_REGISTRY_GAME?.gen}`
+  );
 
   // games.ts: GENERATIONS = [...] literal.
   const gamesSrc = read("src/lib/games.ts");

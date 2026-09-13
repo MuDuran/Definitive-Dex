@@ -33,7 +33,7 @@
 // Independent second source (M14-e1 review, F1): this seeder's own
 // PokeAPI-derived predicate is not treated as self-certifying any more --
 // scripts/verify-availability.mjs's gate compares the seeded lists against
-// scripts/fixtures/regional-forms-2026-09-12.json, a FROZEN enumeration of
+// scripts/fixtures/regional-forms-2026-09-13.json, a FROZEN enumeration of
 // Bulbapedia's "Regional form" article's own list table (parsed from that
 // page's wikitext, not re-derived via this same PokeAPI-varieties
 // predicate), intersected with the relevant dex(es)' id sets. That fixture
@@ -95,6 +95,59 @@ const TARGETS = [
     dexFiles: ["galar", "isle-of-armor", "crown-tundra"],
     expectedCount: 19,
     withVariety: false
+  },
+  // M15-A5: Paldean-form caveat (same mechanism as galar-form-species
+  // above -- a plain id array, no learnset-variety redirect needed,
+  // since Scarlet/Violet's own learnset data is already keyed to the
+  // base species id for these two, unlike Legends: Arceus' Hisuian
+  // forms). Derived live 2026-09-13 against the three SV dexes'
+  // union (664 species ids, paldea+kitakami+blueberry): exactly two
+  // species have a variety matching /(^|-)paldea(-|$)/ -- Wooper (194,
+  // variety "wooper-paldea") and Tauros (128, three breed varieties
+  // "tauros-paldea-combat-breed"/"-blaze-breed"/"-aqua-breed"). Cross-
+  // checked against scripts/fixtures/regional-forms-2026-09-13.json's
+  // Paldean rows -- see that fixture's own header comment for the
+  // Bulbapedia source (re-fetched and re-frozen against the live,
+  // still-current revision as part of the M15-A5 review round).
+  {
+    key: "paldea-form-species",
+    segment: "paldea",
+    dexFiles: ["paldea", "kitakami", "blueberry"],
+    expectedCount: 2,
+    withVariety: false
+  },
+  // M15-A5 review round: Alolan-form species. Unlike hisui/galar/paldea
+  // above (each scoped to ONE game family's own dex(es)), the Alolan-form
+  // list needs to serve TWO different game families with DIFFERENT dexes
+  // (Sun/Moon/Ultra Sun/Ultra Moon's Alola dexes, and Scarlet/Violet's
+  // three SV dexes -- the Indigo Disk's Terarium features Alolan forms
+  // too, live-confirmed against Bulbapedia's "Terarium" article) -- so
+  // this target derives against the UNION of every dex that could
+  // plausibly contain an Alolan-form species and stores the FULL,
+  // un-intersected 18-id list; the per-game intersection happens at
+  // RUNTIME in src/lib/forms.ts (see that file's comment for why: a
+  // pre-intersected file per game would mean two near-duplicate
+  // committed lists instead of one).
+  //
+  // EXCLUDES Pikachu (25): PokeAPI's "pikachu-alola-cap" variety
+  // segment-matches `/(^|-)alola(-|$)/` (confirmed live 2026-09-13), but
+  // it is one of Pikachu's purely COSMETIC cap varieties (alongside
+  // hoenn-cap/sinnoh-cap/unova-cap/kalos-cap/original-cap/partner-cap/
+  // world-cap -- Cap Pikachu event forms, not a "regional form" in
+  // Bulbapedia's sense). Bulbapedia's "Regional form" article's own list
+  // table has NO Pikachu row (confirmed against the live-refetched
+  // wikitext) -- a genuine false positive in the plain segment-match
+  // predicate, same bug class as the Darmanitan/F1 finding but in the
+  // opposite direction (an extra id, not a missing one); excluded by
+  // name, same documented-exception pattern this project already uses
+  // elsewhere (e.g. evolution.ts's Manaphy/Basculin overrides).
+  {
+    key: "alola-form-species",
+    segment: "alola",
+    dexFiles: ["original-alola", "updated-alola", "letsgo-kanto", "paldea", "kitakami", "blueberry"],
+    expectedCount: 18,
+    withVariety: false,
+    exclude: [25]
   }
 ];
 
@@ -148,7 +201,8 @@ async function main() {
   if (!DRY_RUN) mkdirSync(OUT, { recursive: true });
 
   for (const target of TARGETS) {
-    const ids = idsForDexFiles(target.dexFiles);
+    const excludeSet = new Set(target.exclude ?? []);
+    const ids = idsForDexFiles(target.dexFiles).filter((id) => !excludeSet.has(id));
     const entries = await findFormEntries(ids, target.segment);
     if (entries.length !== target.expectedCount) {
       throw new Error(

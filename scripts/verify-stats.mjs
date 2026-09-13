@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
-import { GEN_MAX_SPECIES, STAGED_GENS } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES, TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
@@ -33,10 +33,10 @@ const gen5 = JSON.parse(readFileSync(join(dataDir, "gen5.json"), "utf8"));
 const gen6 = JSON.parse(readFileSync(join(dataDir, "gen6.json"), "utf8"));
 const gen7 = JSON.parse(readFileSync(join(dataDir, "gen7.json"), "utf8"));
 const gen8 = JSON.parse(readFileSync(join(dataDir, "gen8.json"), "utf8"));
-// gen9 (M15-A2): staged ahead of the M15-A5 flip, same STAGED_GENS lane
-// as moves/type-chart. Guarded by existsSync rather than assumed present
-// so this gate degrades gracefully if ever run before seed:gen has
-// produced it.
+// gen9: live data as of the M15-A5 flip (TARGET_GENS now includes 9,
+// same lane as moves/type-chart). Guarded by existsSync rather than
+// assumed present so this gate degrades gracefully if ever run before
+// seed:gen has produced it.
 const gen9Path = join(dataDir, "gen9.json");
 const gen9 = existsSync(gen9Path) ? JSON.parse(readFileSync(gen9Path, "utf8")) : null;
 
@@ -1325,9 +1325,9 @@ if (gen4ShapeFailures === 0) pass(`gen4-shape: all ${gen4.length} entries have e
 // loop over TARGET_GENS so a future gen (6+) gets this check for free
 // instead of needing a new hand-written block.
 const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6, 7: gen7, 8: gen8, 9: gen9 };
-// STAGED_GENS (M15-A2: TARGET_GENS + 9) drives this loop -- gen9 is
-// staged ahead of the M15-A5 flip, same lane as moves/type-chart.
-for (const gen of STAGED_GENS.filter((g) => g >= 3)) {
+// TARGET_GENS drives this loop -- gen9 is live data as of the M15-A5
+// flip (TARGET_GENS now includes 9), same lane as moves/type-chart.
+for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
   const arr = genArraysByGen[gen];
   if (!arr) {
     fail(`gen${gen}-count: gen${gen}.json not found (run npm run seed:gen)`);

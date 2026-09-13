@@ -41,7 +41,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, STAGED_GENS } from "./lib/gen-config.mjs";
+import { GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -355,16 +355,16 @@ async function verifyMoveCap(gen) {
 // seeded and verified here before games.ts's GENERATIONS widens to
 // include it.
 //
-// M15-A2: gen 9's move data (851-919) is now REAL, staged data --
-// filtered against STAGED_GENS (TARGET_GENS + 9) rather than TARGET_GENS
-// alone, so `npm run seed:moves` writes src/data/moves/gen9.json today
-// (ahead of the M15-A5 runtime flip, same staging-lane pattern M11/M12
-// used for gen 7/8). Self-heals at the flip: once TARGET_GENS itself
-// widens to include 9, STAGED_GENS === TARGET_GENS and this filter is a
-// no-op.
+// Gen 9's move data (851-919) is real, live data as of the M15-A5 flip:
+// TARGET_GENS now includes 9 (the STAGED_GENS superset this filter used
+// to read is deleted), so this `.filter((g) => TARGET_GENS.includes(g))`
+// no longer excludes gen 9 -- `npm run seed:moves` writes
+// src/data/moves/gen9.json the same unconditional way it writes every
+// other generation's file now, same shape gen 7/8 settled into after
+// M11/M12's own flips.
 const SEED_GENS = Object.keys(GEN_MAX_MOVE_ID)
   .map(Number)
-  .filter((g) => STAGED_GENS.includes(g));
+  .filter((g) => TARGET_GENS.includes(g));
 
 async function main() {
   // Only gens with a configured live-cap range get the live PokeAPI

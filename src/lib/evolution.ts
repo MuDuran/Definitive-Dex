@@ -469,7 +469,7 @@ function isRegionalFormDetail(detail: EvolutionDetail): boolean {
 // explicit Record annotation DOES buy: this object literal must have
 // exactly these keys, so a typo or a dropped/duplicated entry is still
 // a compile error rather than a silent gap.
-type LocalGeneration = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+type LocalGeneration = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 // Highest national dex id that exists in each generation's Pokédex.
 // Duplicated from src/lib/gen-mechanics.ts (GEN_MAX_SPECIES) rather than
@@ -483,7 +483,8 @@ const GEN_MAX_SPECIES_LOCAL: Record<LocalGeneration, number> = {
   5: 649,
   6: 721,
   7: 809,
-  8: 905
+  8: 905,
+  9: 1025
 };
 
 export interface EvoMethod {

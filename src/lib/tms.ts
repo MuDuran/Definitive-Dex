@@ -160,7 +160,9 @@ const ALL_GAME_IDS_TOTALITY_CHECK: Record<GameId, true> = {
   shield: true,
   "brilliant-diamond": true,
   "shining-pearl": true,
-  "legends-arceus": true
+  "legends-arceus": true,
+  scarlet: true,
+  violet: true
 };
 const ALL_GAME_IDS = Object.keys(ALL_GAME_IDS_TOTALITY_CHECK) as GameId[];
 

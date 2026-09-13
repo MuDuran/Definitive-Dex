@@ -36,7 +36,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { STAGED_GENS } from "./lib/gen-config.mjs";
+import { TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -205,11 +205,12 @@ function buildChartForGen(types, g) {
   return sorted;
 }
 
-// Write a gen{N}.json for every staged generation. TARGET_GENS remains the
-// runtime activation switch and is intentionally not widened here.
-// M15-A2: the write loop now iterates STAGED_GENS (TARGET_GENS + 9) so
-// gen9.json is seeded ahead of the M15-A5 flip, same staging-lane
-// pattern as seed-moves.mjs's SEED_GENS.
+// Write a gen{N}.json for every generation in TARGET_GENS -- the runtime
+// activation switch. As of the M15-A5 flip, TARGET_GENS includes 9 (the
+// STAGED_GENS superset this loop used to iterate instead is deleted), so
+// gen9.json is written the same unconditional way every other
+// generation's file is, same shape gen7/gen8 settled into after their
+// own flips.
 
 async function main() {
   const ids = await fetchAllTypeIds();
@@ -220,7 +221,7 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
   const charts = {};
-  for (const g of STAGED_GENS) {
+  for (const g of TARGET_GENS) {
     const chart = buildChartForGen(types, g);
     charts[g] = chart;
     writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart), DRY_RUN);

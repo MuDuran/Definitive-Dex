@@ -22,7 +22,8 @@
       "5": "Generation V",
       "6": "Generation VI",
       "7": "Generation VII",
-      "8": "Generation VIII"
+      "8": "Generation VIII",
+      "9": "Generation IX"
     },
     "region": {
       "kanto": "Kanto",
@@ -44,7 +45,8 @@
       "5": "Black, White, Black 2 & White 2 — venture into Unova.",
       "6": "X & Y, Omega Ruby & Alpha Sapphire — explore Kalos.",
       "7": "Sun, Moon, Ultra Sun & Ultra Moon in Alola, plus Let's Go Pikachu & Let's Go Eevee in Kanto.",
-      "8": "Sword & Shield in Galar, Brilliant Diamond & Shining Pearl in Sinnoh, and Legends: Arceus in Hisui — including the Isle of Armor and Crown Tundra."
+      "8": "Sword & Shield in Galar, Brilliant Diamond & Shining Pearl in Sinnoh, and Legends: Arceus in Hisui — including the Isle of Armor and Crown Tundra.",
+      "9": "Scarlet & Violet in Paldea, including The Teal Mask and The Indigo Disk."
     },
     "explore": "Explore"
   },
@@ -82,7 +84,9 @@
     "shield": "Pokémon Shield",
     "brilliant-diamond": "Pokémon Brilliant Diamond",
     "shining-pearl": "Pokémon Shining Pearl",
-    "legends-arceus": "Pokémon Legends: Arceus"
+    "legends-arceus": "Pokémon Legends: Arceus",
+    "scarlet": "Pokémon Scarlet",
+    "violet": "Pokémon Violet"
   },
   "nav": {
     "label": "Sections",
@@ -172,6 +176,7 @@
     "movesGameNote": "Moves as learned in {game}",
     "flavorTitle": "Pokédex entry",
     "flavorEnglishOnly": "Official Pokédex text for this game exists only in English.",
+    "flavorVersionFallback": "No {game} Pokédex entry exists in PokeAPI for this species; showing the {version} entry.",
     "height": "Height",
     "weight": "Weight",
     "nationalNumber": "National №",
@@ -369,6 +374,14 @@
     "plaStyles": "Move values shown are Legends: Arceus Standard Style figures; Agile and Strong Style power and accuracy are not shown. Move-shop moves appear under \"Move shop\" only where PokeAPI records them and may be incomplete.",
     "hisuiForm": "In Legends: Arceus this species appears as its Hisuian form. Types, stats, abilities, sprite and evolution shown are the base form's; the moves listed are the Hisuian form's own Legends: Arceus learnset.",
     "hisuiDex": "Some species in the Hisui Pokédex appear here as their Hisuian form; this list shows base-form data (see each entry's page for details).",
-    "galarForm": "In Sword/Shield this species appears as its Galarian form; the types, stats, abilities, sprite, evolution and moves shown are the base form's."
+    "galarForm": "In Sword/Shield this species appears as its Galarian form; the types, stats, abilities, sprite, evolution and moves shown are the base form's.",
+    "alolaForm": "In Sun/Moon/Ultra Sun/Ultra Moon this species appears as its Alolan form; the types, stats, abilities, sprite, evolution and moves shown are the base form's.",
+    "regionalForm": "In {game} this species also appears as its {count, plural, one {{forms} form} other {{forms} forms}}; the types, stats, abilities, sprite, evolution and moves shown are the base form''s."
+  },
+  "regionalFormNames": {
+    "alola": "Alolan",
+    "galar": "Galarian",
+    "hisui": "Hisuian",
+    "paldea": "Paldean"
   }
 }

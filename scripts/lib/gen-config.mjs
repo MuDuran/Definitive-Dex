@@ -27,12 +27,11 @@
 // 906-1025, confirmed live 2026-09-12 against PokeAPI /generation/9
 // (`.pokemon_species`: 120 entries, min 906, max 1025, contiguous --
 // re-verified by fetching the endpoint and sorting the extracted ids).
-// This key is a STAGING addition only: TARGET_GENS (below) does NOT
-// include 9 yet, so no seeder/verifier that loops over TARGET_GENS picks
-// this up. Callers that derive their own gen list from this table's own
-// keys (rather than TARGET_GENS) explicitly exclude 9 for now -- see
-// scripts/seed-moves.mjs's SEED_GENS and scripts/verify-moves.mjs's
-// CHECK_GENS.
+// TARGET_GENS (below) includes 9 as of the M15-A5 flip, so every
+// seeder/verifier that loops over TARGET_GENS (including callers that
+// derive their own gen list from this table's own keys, filtered against
+// TARGET_GENS -- see scripts/seed-moves.mjs's SEED_GENS) picks this key
+// up like any other generation's.
 export const GEN_MAX_SPECIES = {
   1: 151,
   2: 251,
@@ -69,8 +68,8 @@ export const GEN_MAX_SPECIES = {
 // including later PLA records retained in the generic snapshot.
 // GEN_MAX_MOVE_ID[9] = 919 (M15-0) -- confirmed live 2026-09-12 against
 // PokeAPI /generation/9 `.moves`: exactly 69 moves introduced in
-// Generation IX, ids 851-919, contiguous, no gaps. Staging-only key, same
-// caveat as GEN_MAX_SPECIES[9] above -- TARGET_GENS does not include 9.
+// Generation IX, ids 851-919, contiguous, no gaps. Live key as of the
+// M15-A5 flip -- TARGET_GENS includes 9, same as GEN_MAX_SPECIES[9] above.
 export const GEN_MAX_MOVE_ID = {
   1: 165,
   2: 251,
@@ -274,33 +273,16 @@ export const SHOWDOWN_SHA = "bb179fbf8449e3c31632bd56f671ffb4404fa6e7";
 // project targets (M15-A assumption).
 export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "gen2", "gen1"];
 
-// Generations this project seeds/verifies data for. Widened to include 7
-// as part of the M12 flip (games.ts's GENERATIONS is now [1..7] too --
+// Generations this project seeds/verifies data for. Widened to include 9
+// as part of the M15-A5 flip (games.ts's GENERATIONS is now [1..9] too --
 // verify-evolution.mjs's structural gate hard-asserts the two stay
 // equal). Drives seed-moves.mjs / seed-type-chart.mjs / verify-moves.mjs /
-// verify-type-chart.mjs. The M11/M12-staging-only STAGED_GENS knob (a
-// superset used to seed/verify a generation's data ahead of its runtime
-// flip) was deleted at the M12 flip -- every former STAGED_GENS caller
-// now reads TARGET_GENS directly, same pattern as the M10 and M11 flips
-// deleting their own staging-only knobs.
-export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7, 8];
-
-// M15-A2: STAGED_GENS re-introduced with REAL consumers this time (the gap
-// M15-0 review (F3) flagged above is now closed). This is the M11/M12
-// staging-knob shape again: a superset of TARGET_GENS used by
-// seeders/verifiers that must produce/check gen 9 data ahead of the
-// runtime flip (GENERATIONS/TARGET_GENS stay [1..8] until M15-A5).
-// Consumers switched from `TARGET_GENS.includes(g)`/`g <= 8` exclusion to
-// `STAGED_GENS.includes(g)` in this milestone: seed-gen-data.mjs's dex
-// cross-validation loop (gen 9 against paldea/kitakami/blueberry only --
-// lumiose-city/hyperspace don't exist yet, M15-B1), seed-moves.mjs's
-// SEED_GENS, verify-moves.mjs's CHECK_GENS, seed-type-chart.mjs's write
-// loop, verify-type-chart.mjs's structural/invariant loops,
-// verify-stats.mjs's gen-count loop, verify-abilities.mjs's debut-audit
-// loop. Deleted again at the M15-A5 flip, same as M10/M11/M12's own
-// staging knobs.
-export const STAGED_GENS = [...TARGET_GENS, 9];
-// it's meant to gate.
+// verify-type-chart.mjs. The M15-A2-staging-only STAGED_GENS knob (a
+// superset used to seed/verify gen 9's data ahead of the runtime flip,
+// the same staging pattern M10/M11/M12 each used for their own
+// generation) was deleted again at this flip -- every former
+// STAGED_GENS caller now reads TARGET_GENS directly.
+export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 // Regional dex JSON files (src/data/dex/*.json) that provide national-id
 // -> name coverage for the species range a generation ADDS (gen 3's entry
@@ -315,15 +297,17 @@ export const STAGED_GENS = [...TARGET_GENS, 9];
 // Sword/Shield-era trio seeded here already. Confirmed this table's only
 // consumer (seed-gen-data.mjs's per-gen id/name cross-validation loop)
 // still works after the widen by running `npm run verify:seeders`.
-// Gen 9 entry (M15-0): the five region dex JSON files it will need
-// (paldea/kitakami/blueberry for Scarlet/Violet + DLC, lumiose-city/
-// hyperspace for Legends: Z-A) do NOT exist yet -- src/data/dex/*.json
-// seeding is M15-A1/M15-B1. Safe to add this entry now with no impact:
-// this table's only consumer, seed-gen-data.mjs's per-gen id/name
-// cross-validation loop, iterates `TARGET_GENS.filter(g => g >= 3)`, NOT
-// `Object.keys(GEN_DEX_REGIONS)` -- so a gen-9 key here is inert (never
-// read) until TARGET_GENS itself widens at the M15-A flip, by which point
-// the dex files must already exist. Confirmed by reading that loop.
+// Gen 9 entry: all five region dex JSON files it needs
+// (paldea/kitakami/blueberry for Scarlet/Violet + DLC, seeded M15-A1;
+// lumiose-city/hyperspace for Legends: Z-A, seeded M15-B1) now exist.
+// TARGET_GENS includes 9 as of the M15-A5 flip, so this table's only
+// consumer -- seed-gen-data.mjs's per-gen id/name cross-validation loop,
+// which iterates `TARGET_GENS.filter(g => g >= 3)` -- now genuinely
+// reads this gen-9 entry and cross-validates paldea/kitakami/blueberry
+// species names the same way every other generation's entry always has
+// (Legends: Z-A's own species-availability wiring is a separate,
+// still-pending task -- lumiose-city/hyperspace are listed here but
+// legends-za is not yet a registered game).
 export const GEN_DEX_REGIONS = {
   3: ["kanto", "original-johto", "hoenn"],
   4: ["original-sinnoh", "extended-sinnoh", "updated-johto"],

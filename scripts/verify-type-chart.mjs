@@ -1,16 +1,17 @@
 // QA gate for the curated type-effectiveness charts (src/data/type-chart/*.json).
 //
-// M15-0 note (no assertion added yet): live-verified 2026-09-12 against
-// PokeAPI /type/stellar -- Stellar (id 19) is Gen IX's only new type and
-// has 0 Pokemon and (per the M15 plan) no effectiveness role in the
-// regular chart, so Gen IX's chart is expected to be the SAME 18-type
-// roster as Gen VI-VIII, with "stellar" explicitly excluded. Not asserted
-// here: this file has no TARGET_GENS/STAGED_GENS-driven roster table to
-// hook a gen-9 entry into (each gen's expected roster is a hand-written
-// literal in its own check call, unlike gen-config.mjs's per-gen tables),
-// and type-chart data for gen 9 has not been seeded (that's M15-A2). The
-// gen-9-vs-gen8 deep-equal + stellar-exclusion assertion is deferred to
-// M15-A2, alongside seeding src/data/type-chart/gen9.json.
+// M15-A5 flip note: live-verified 2026-09-12 against PokeAPI /type/stellar
+// -- Stellar (id 19) is Gen IX's only new type and has 0 Pokemon and (per
+// the M15 plan) no effectiveness role in the regular chart, so Gen IX's
+// chart is the SAME 18-type roster as Gen VI-VIII, with "stellar"
+// explicitly excluded. TARGET_GENS now includes 9 and
+// src/data/type-chart/gen9.json is seeded, live data -- the generic
+// "gens beyond 5: differs exactly on the cited whitelist, else deep-equal
+// the previous gen" loop further down this file (which iterates
+// TARGET_GENS) covers gen 9 the same way it covers every other
+// generation, with EXPECTED_CHART_DIFFS having no entry for gen 9 (i.e.
+// asserting gen9 deep-equals gen8) -- no bespoke gen-9 assertion was
+// needed here.
 //
 // No network calls. Mirrors the structure of scripts/verify-tms.mjs and
 // scripts/verify-moves.mjs:
@@ -46,11 +47,12 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { STAGED_GENS } from "./lib/gen-config.mjs";
+import { TARGET_GENS } from "./lib/gen-config.mjs";
 
-// STAGED_GENS (TARGET_GENS + 9, M15-A2) drives every structural/invariant
-// loop below, including the Gen VIII Sword/Shield chart (which
-// intentionally matches Gen VII) and the staged Gen IX chart.
+// TARGET_GENS (now [1..9] as of the M15-A5 flip) drives every
+// structural/invariant loop below, including the Gen VIII Sword/Shield
+// chart (which intentionally matches Gen VII) and Gen IX's chart (which
+// intentionally matches Gen VIII).
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -200,7 +202,7 @@ function assertChartDiffs(gen, prevChart, chart, diffs) {
 
 const chartByGen = new Map();
 
-for (const gen of STAGED_GENS) {
+for (const gen of TARGET_GENS) {
   const loaded = tryLoadChart(gen);
   if (loaded && loaded.__error) {
     check(`gen${gen} loads as valid JSON`, false, loaded.__error);
@@ -268,10 +270,10 @@ if (chartByGen.get(4) && chartByGen.get(5)) {
 
 // Gens beyond 5: use the "differs exactly on the cited whitelist" check
 // when EXPECTED_CHART_DIFFS has an entry for that gen, otherwise fall back
-// to the same plain deep-equal used for gens 2-5 above. TARGET_GENS (not
-// TARGET_GENS) drives this so gen7 -- staged ahead of the flip -- is
-// covered too.
-for (const gen of STAGED_GENS.filter((g) => g > 5)) {
+// to the same plain deep-equal used for gens 2-5 above. Driven by
+// TARGET_GENS, so every generation gets this check for free the moment
+// it's added there -- gen 9 included, since the M15-A5 flip.
+for (const gen of TARGET_GENS.filter((g) => g > 5)) {
   const prevChart = chartByGen.get(gen - 1);
   const chart = chartByGen.get(gen);
   if (!prevChart || !chart) continue;
@@ -554,7 +556,7 @@ failures += hardFail;
 // Curse's flip silently didn't happen. This is the "Curse -> Ghost falls
 // out of past_values automatically at gen 5" correction from
 // docs/HANDOFF.md's M9d session record: verified here, not hand-flipped.
-for (const gen of STAGED_GENS) {
+for (const gen of TARGET_GENS) {
   const chart = chartByGen.get(gen);
   if (!chart) continue;
   const rosterSet = new Set(Object.keys(chart));

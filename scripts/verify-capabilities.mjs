@@ -310,6 +310,32 @@ for (const [field, expected] of Object.entries(EXPECTED_PLA_CAPS)) {
   check(`PLA_CAPS.${field} === ${expected}`, plaCapsFields[field] === expected, `got ${plaCapsFields[field]}`);
 }
 
+// M15-A5: PALDEA_CAPS (Scarlet/Violet) -- same parse pattern as PLA_CAPS
+// above. Per Bulbapedia's "List of TMs in Pokemon Scarlet and Violet"
+// (229 TMs, no HMs) and the "TR"/"HM" pages (TRs are Sword/Shield-only;
+// HMs were removed starting Generation VII).
+const paldeaCapsDeclMatch = /const PALDEA_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check("PALDEA_CAPS declaration found in src/lib/games.ts", !!paldeaCapsDeclMatch);
+
+let paldeaCapsFields = {};
+if (paldeaCapsDeclMatch) {
+  const openIdx = paldeaCapsDeclMatch.index + paldeaCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  paldeaCapsFields = parseBooleanFields(gamesSource.slice(openIdx, closeIdx + 1));
+}
+
+const EXPECTED_PALDEA_CAPS = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: false
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_PALDEA_CAPS)) {
+  check(`PALDEA_CAPS.${field} === ${expected}`, paldeaCapsFields[field] === expected, `got ${paldeaCapsFields[field]}`);
+}
+
 // ---------------------------------------------------------------------
 // Parse ALOLA_CAPS (M12): Sun/Moon/Ultra Sun/Ultra Moon share DEFAULT_CAPS
 // on everything except hasHms -- HMs were removed from the series
@@ -442,7 +468,7 @@ if (gamesArrayDeclMatch) {
     const versionGroupName = extractString(text, "versionGroupName");
 
     const capMatch =
-      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|GALAR_CAPS|BDSP_CAPS|PLA_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
+      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|GALAR_CAPS|BDSP_CAPS|PLA_CAPS|PALDEA_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
         text
       );
     let capabilities;
@@ -466,6 +492,9 @@ if (gamesArrayDeclMatch) {
       } else if (capMatch[1] === "PLA_CAPS") {
         capabilitiesRaw = "PLA_CAPS";
         capabilities = plaCapsFields;
+      } else if (capMatch[1] === "PALDEA_CAPS") {
+        capabilitiesRaw = "PALDEA_CAPS";
+        capabilities = paldeaCapsFields;
       } else if (capMatch[1] === "NO_ABILITIES_NO_HELD_ITEMS_CAPS") {
         capabilitiesRaw = "NO_ABILITIES_NO_HELD_ITEMS_CAPS";
         capabilities = noAbilitiesNoHeldItemsCapsFields;
@@ -541,7 +570,9 @@ const HARD_GAMES = [
   { id: "shield", versionGroupName: "sword-shield", gen: 8 },
   { id: "brilliant-diamond", versionGroupName: "brilliant-diamond-shining-pearl", gen: 8 },
   { id: "shining-pearl", versionGroupName: "brilliant-diamond-shining-pearl", gen: 8 },
-  { id: "legends-arceus", versionGroupName: "legends-arceus", gen: 8 }
+  { id: "legends-arceus", versionGroupName: "legends-arceus", gen: 8 },
+  { id: "scarlet", versionGroupName: "scarlet-violet", gen: 9 },
+  { id: "violet", versionGroupName: "scarlet-violet", gen: 9 }
 ];
 
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));
@@ -580,7 +611,9 @@ const EXPECTED_NON_DEFAULT_CAPS = [
   { id: "shield", raw: "GALAR_CAPS" },
   { id: "brilliant-diamond", raw: "BDSP_CAPS" },
   { id: "shining-pearl", raw: "BDSP_CAPS" },
-  { id: "legends-arceus", raw: "PLA_CAPS" }
+  { id: "legends-arceus", raw: "PLA_CAPS" },
+  { id: "scarlet", raw: "PALDEA_CAPS" },
+  { id: "violet", raw: "PALDEA_CAPS" }
 ];
 const nonDefaultById = new Map(EXPECTED_NON_DEFAULT_CAPS.map((e) => [e.id, e.raw]));
 
@@ -707,7 +740,10 @@ const EXPECTED_NO_HMS = [
   "shield",
   "brilliant-diamond",
   "shining-pearl",
-  "legends-arceus"
+  "legends-arceus",
+  // Scarlet/Violet (M15-A5) also have no HMs -- see PALDEA_CAPS's comment.
+  "scarlet",
+  "violet"
 ];
 // Fix round 2 (M12 Task d, review item 2): held items debut in
 // Generation II (Bulbapedia), so Red/Blue/Yellow (Generation I) join
@@ -914,31 +950,125 @@ if (regionMatch) {
 // but doesn't appear here) fails loudly instead of silently.
 // ---------------------------------------------------------------------
 
+// M15-A5 review round: REGIONAL_FORM_CAVEAT_GAMES's values are now
+// FormSet[] (an inline `["hisui"]`-style array literal for every entry
+// except scarlet/violet, which both reference the shared FORM_SET_ORDER
+// identifier -- `["paldea","hisui","galar","alola"]`, defined earlier in
+// the same file) rather than a single caveat-key string. This parser
+// resolves both shapes: an inline array literal is read directly; a bare
+// identifier is resolved by finding that identifier's own
+// `const NAME: FormSet[] = [...]` declaration earlier in the file.
 const FORMS_TS_PATH = join(__dirname, "..", "src", "lib", "forms.ts");
 const formsSource = readFileSync(FORMS_TS_PATH, "utf8");
 const caveatTableMatch = /REGIONAL_FORM_CAVEAT_GAMES[^{]*=\s*\{([\s\S]*?)\n\};/.exec(formsSource);
 check("REGIONAL_FORM_CAVEAT_GAMES table found in src/lib/forms.ts", !!caveatTableMatch);
 
+function resolveFormSetArrayLiteral(source, name) {
+  const m = new RegExp(`const ${name}(?::\\s*FormSet\\[\\])?\\s*=\\s*\\[([^\\]]*)\\]`).exec(source);
+  if (!m) return null;
+  return m[1]
+    .split(",")
+    .map((s) => s.trim().replace(/^"|"$/g, ""))
+    .filter(Boolean);
+}
+
 if (caveatTableMatch) {
-  const entryRe = /"?([a-zA-Z0-9-]+)"?:\s*"(hisuiForm|galarForm)"/g;
+  const entryRe = /"?([a-zA-Z0-9-]+)"?:\s*(\[[^\]]*\]|[A-Za-z_][A-Za-z0-9_]*)/g;
   const parsedCaveatTable = {};
   let cm;
   while ((cm = entryRe.exec(caveatTableMatch[1]))) {
-    parsedCaveatTable[cm[1]] = cm[2];
+    const raw = cm[2];
+    let sets;
+    if (raw.startsWith("[")) {
+      sets = raw
+        .slice(1, -1)
+        .split(",")
+        .map((s) => s.trim().replace(/^"|"$/g, ""))
+        .filter(Boolean);
+    } else {
+      sets = resolveFormSetArrayLiteral(formsSource, raw);
+    }
+    parsedCaveatTable[cm[1]] = sets;
   }
   const EXPECTED_REGIONAL_FORM_CAVEAT_GAMES = {
-    "legends-arceus": "hisuiForm",
-    sword: "galarForm",
-    shield: "galarForm"
+    "legends-arceus": ["hisui"],
+    sword: ["galar"],
+    shield: ["galar"],
+    sun: ["alola"],
+    moon: ["alola"],
+    "ultra-sun": ["alola"],
+    "ultra-moon": ["alola"],
+    scarlet: ["paldea", "hisui", "galar", "alola"],
+    violet: ["paldea", "hisui", "galar", "alola"]
   };
   check(
-    "REGIONAL_FORM_CAVEAT_GAMES has exactly the expected {gameId: caveatKey} entries",
-    JSON.stringify(Object.entries(parsedCaveatTable).sort()) ===
-      JSON.stringify(Object.entries(EXPECTED_REGIONAL_FORM_CAVEAT_GAMES).sort()),
+    "REGIONAL_FORM_CAVEAT_GAMES has exactly the expected {gameId: FormSet[]} entries",
+    JSON.stringify(parsedCaveatTable, Object.keys(parsedCaveatTable).sort()) ===
+      JSON.stringify(EXPECTED_REGIONAL_FORM_CAVEAT_GAMES, Object.keys(EXPECTED_REGIONAL_FORM_CAVEAT_GAMES).sort()),
     `got ${JSON.stringify(parsedCaveatTable)}`
   );
   for (const gameId of Object.keys(parsedCaveatTable)) {
     check(`REGIONAL_FORM_CAVEAT_GAMES entry "${gameId}" exists in GAMES`, parsedById.has(gameId));
+  }
+}
+
+// ---------------------------------------------------------------------
+// M15-A5 review round (F6): gate FORM_SET_ORDER, GENERIC_CAVEAT_GAMES and
+// SINGLE_FORM_KEY's exact literal contents in src/lib/forms.ts, and
+// assert messages/en.json + messages/pt.json's `regionalFormNames` has
+// an entry for every FormSet ("alola"/"galar"/"hisui"/"paldea") -- a
+// missing adjective would otherwise only surface as a runtime
+// MISSING_MESSAGE the first time a multi-form species rendered under
+// Scarlet/Violet, not at gate time.
+// ---------------------------------------------------------------------
+{
+  const formSetOrderMatch = /const FORM_SET_ORDER: FormSet\[\] = \[([^\]]*)\]/.exec(formsSource);
+  check("FORM_SET_ORDER declaration found in src/lib/forms.ts", !!formSetOrderMatch);
+  const formSetOrder = formSetOrderMatch
+    ? formSetOrderMatch[1].split(",").map((s) => s.trim().replace(/^"|"$/g, ""))
+    : [];
+  check(
+    'FORM_SET_ORDER is exactly ["paldea", "hisui", "galar", "alola"]',
+    JSON.stringify(formSetOrder) === JSON.stringify(["paldea", "hisui", "galar", "alola"]),
+    `got ${JSON.stringify(formSetOrder)}`
+  );
+
+  const genericCaveatMatch = /const GENERIC_CAVEAT_GAMES = new Set<GameId>\(\[([^\]]*)\]\)/.exec(formsSource);
+  check("GENERIC_CAVEAT_GAMES declaration found in src/lib/forms.ts", !!genericCaveatMatch);
+  const genericCaveatGames = genericCaveatMatch
+    ? genericCaveatMatch[1].split(",").map((s) => s.trim().replace(/^"|"$/g, "")).filter(Boolean)
+    : [];
+  check(
+    'GENERIC_CAVEAT_GAMES is exactly ["scarlet", "violet"]',
+    JSON.stringify([...genericCaveatGames].sort()) === JSON.stringify(["scarlet", "violet"]),
+    `got ${JSON.stringify(genericCaveatGames)}`
+  );
+
+  const singleFormKeyMatch = /const SINGLE_FORM_KEY:[^=]*=\s*\{([\s\S]*?)\n\};/.exec(formsSource);
+  check("SINGLE_FORM_KEY declaration found in src/lib/forms.ts", !!singleFormKeyMatch);
+  const singleFormKey = {};
+  if (singleFormKeyMatch) {
+    const entryRe = /([a-zA-Z]+):\s*"([a-zA-Z]+)"/g;
+    let sm;
+    while ((sm = entryRe.exec(singleFormKeyMatch[1]))) singleFormKey[sm[1]] = sm[2];
+  }
+  check(
+    "SINGLE_FORM_KEY is exactly {hisui: hisuiForm, galar: galarForm, alola: alolaForm} -- NO paldea entry (F5: paldea is unreachable, both its games are GENERIC_CAVEAT_GAMES)",
+    JSON.stringify(singleFormKey) === JSON.stringify({ hisui: "hisuiForm", galar: "galarForm", alola: "alolaForm" }),
+    `got ${JSON.stringify(singleFormKey)}`
+  );
+
+  const ALL_FORM_SETS = ["alola", "galar", "hisui", "paldea"];
+  for (const [label, path] of [
+    ["messages/en.json", join(__dirname, "..", "messages", "en.json")],
+    ["messages/pt.json", join(__dirname, "..", "messages", "pt.json")]
+  ]) {
+    const messages = JSON.parse(readFileSync(path, "utf8"));
+    const names = messages.regionalFormNames ?? {};
+    for (const set of ALL_FORM_SETS) {
+      check(`${label}'s regionalFormNames has a "${set}" entry`, typeof names[set] === "string" && names[set].length > 0);
+    }
+    check(`${label}'s caveats has NO "paldeaForm" key (F5: dead/unreachable)`, !("paldeaForm" in (messages.caveats ?? {})));
   }
 }
 

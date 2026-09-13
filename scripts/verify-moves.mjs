@@ -26,7 +26,7 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, STAGED_GENS } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, ensureCacheDir, fetchJsonCached } from "./lib/cache.mjs";
 
 // Gens this gate cross-checks: every key in GEN_MAX_MOVE_ID (data can
@@ -34,13 +34,13 @@ import { CACHE_DIR, ensureCacheDir, fetchJsonCached } from "./lib/cache.mjs";
 // comments), not TARGET_GENS itself.
 //
 // M15-A2: gen 9's moves/gen9.json now exists (staged data, ahead of the
-// M15-A5 runtime flip) -- filtered against STAGED_GENS so this gate
+// M15-A5 runtime flip) -- filtered against TARGET_GENS so this gate
 // cross-checks it against the Showdown HEAD layer (see the snapshots[9]
 // comment below) the same way gens 1-8 are cross-checked against their
 // own mod layer.
 const CHECK_GENS = Object.keys(GEN_MAX_MOVE_ID)
   .map(Number)
-  .filter((g) => STAGED_GENS.includes(g));
+  .filter((g) => TARGET_GENS.includes(g));
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");

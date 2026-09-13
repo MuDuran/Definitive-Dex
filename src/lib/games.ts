@@ -7,7 +7,7 @@
 
 import type { PokedexId } from "./dex";
 
-export const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+export const GENERATIONS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 export type Generation = (typeof GENERATIONS)[number];
 
 export type GameId =
@@ -44,7 +44,9 @@ export type GameId =
   | "shield"
   | "brilliant-diamond"
   | "shining-pearl"
-  | "legends-arceus";
+  | "legends-arceus"
+  | "scarlet"
+  | "violet";
 
 // M15-A1: "paldea" added here, alongside `home.region.paldea` in both
 // messages/en.json and messages/pt.json in the same commit -- the same
@@ -55,14 +57,15 @@ export type GameId =
 // later task adds GAMES entries.
 export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola" | "galar" | "hisui" | "paldea";
 
-// The 25 PokeAPI version-group names (5 of them, the Gen IX ones, not
-// yet used by any registered game) for today's 34 games. Keyed
-// off of, not derived from, the GAMES array below (that array is
-// literal data, not a type-level source) -- so registering a new game
-// whose version group isn't in this union is a compile error in
-// src/lib/tms.ts's FILES_BY_VERSION_GROUP until this union (and that
-// map) are both widened. This is the ONE narrowing this project makes
-// to Game -- see the A4 note in docs/HANDOFF.md.
+// The 25 PokeAPI version-group names (4 of the 5 Gen IX ones -- all but
+// "scarlet-violet", which M15-A5 put to real use -- not yet used by any
+// registered game) for today's 36 games. Keyed off of, not derived from,
+// the GAMES array below (that array is literal data, not a type-level
+// source) -- so registering a new game whose version group isn't in this
+// union is a compile error in src/lib/tms.ts's FILES_BY_VERSION_GROUP
+// until this union (and that map) are both widened. This is the ONE
+// narrowing this project makes to Game -- see the A4 note in
+// docs/HANDOFF.md.
 export type VersionGroupName =
   | "red-blue"
   | "yellow"
@@ -322,6 +325,33 @@ export const PLA_CAPS: GameCapabilities = {
   hasAbilities: false,
   hasTms: false,
   hasHeldItems: false,
+  hasHms: false,
+  hasTrs: false
+};
+
+// Scarlet/Violet (M15-A5): identical shape to GALAR_CAPS/BDSP_CAPS
+// (hasAbilities/hasTms/hasHeldItems true, hasTrs false) except hasHms,
+// which stays false like every Gen VII+ game (HMs were removed starting
+// Generation VII -- see ALOLA_CAPS's comment; Scarlet/Violet's open-world
+// design replaces HM field moves with the player's mount, Koraidon/
+// Miraidon). hasTms: true / hasHms: false confirmed live against
+// Bulbapedia's "List of TMs in Pokemon Scarlet and Violet" page (its
+// TM table has exactly 229 distinct TM rows, TM001-TM229, and zero HM
+// rows/templates anywhere on the page -- re-verified 2026-09-13 by
+// counting {{Tmlist/loc9|...}} template invocations in the page's own
+// wikitext). hasTrs: false confirmed by Bulbapedia's "TR" page (M15-A5
+// review round F1 fix -- re-fetched and quoted VERBATIM 2026-09-13,
+// correcting an earlier paraphrase that did not exist on the page):
+// "This makes them functionally similar to TMs in Pokémon Brilliant
+// Diamond and Shining Pearl, Scarlet and Violet, and every Pokémon game
+// prior to Generation V." Declared as its own named constant per
+// precedent (ALOLA_CAPS/GALAR_CAPS/BDSP_CAPS all have identical-looking
+// sibling shapes but are kept separate, not aliased, since each
+// documents a different generation's own facts).
+export const PALDEA_CAPS: GameCapabilities = {
+  hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
   hasHms: false,
   hasTrs: false
 };
@@ -761,6 +791,58 @@ export const GAMES: Game[] = [
     versionGroupId: 24,
     versionGroupName: "legends-arceus",
     flavorVersions: ["legends-arceus"]
+  },
+  // Scarlet/Violet (M15-A5): registered post-Indigo-Disk (the curated
+  // availability dataset "scarlet-violet-post-indigo-disk" already
+  // includes every species reachable via the base game + both DLC waves
+  // -- see src/data/species/scarlet-violet-availability.json, M15-A1).
+  // Three pokedexes in dex-number-precedence order: "paldea" (base game,
+  // #1-400), "kitakami" (The Teal Mask, #1-200 local numbering) and
+  // "blueberry" (The Indigo Disk, #1-243 local numbering) -- see
+  // src/lib/dex.ts for how DexTabs resolves a species' number per dex.
+  // PALDEA_CAPS: see that constant's own comment above for the
+  // Bulbapedia citations (no HMs, no TRs).
+  //
+  // Flavor-text finding (M15-A5, live-checked 2026-09-13 against
+  // /pokemon-species/(1, 906, 1025, 194, 349, 25)): PokeAPI has "scarlet"/
+  // "violet" flavor_text_entries ONLY for the 120 Gen IX-native species
+  // (906-1025) -- species 1 (Bulbasaur), 194 (Wooper), 349 (Feebas) and
+  // 25 (Pikachu), all of which ARE reachable in Scarlet/Violet per the
+  // curated availability dataset, have NO scarlet/violet flavor text at
+  // all in PokeAPI's data. No truthful flavorVersions value covers those
+  // pre-Gen-IX species, so this project's existing "any English entry"
+  // fallback (src/lib/gen-data.ts's flavor-text resolver) is relied upon
+  // for them, same mechanism every other game already falls back on when
+  // its own flavorVersions has no entry for a given species. RECORDED
+  // LIMITATION for M15-C: every non-Gen-IX species' flavor text shown
+  // under Scarlet/Violet is borrowed from a different, unnamed game via
+  // that fallback, not genuinely Scarlet/Violet's own text -- because no
+  // such text exists to show.
+  {
+    id: "scarlet",
+    gen: 9,
+    region: "paldea",
+    pokedexes: ["paldea", "kitakami", "blueberry"],
+    capabilities: PALDEA_CAPS,
+    availability: { kind: "curated", dataset: "scarlet-violet-post-indigo-disk" },
+    moveRoster: "scarlet-violet",
+    evolutionVersionGroups: ["scarlet-violet", "the-teal-mask", "the-indigo-disk"],
+    versionGroupId: 25,
+    versionGroupName: "scarlet-violet",
+    flavorVersions: ["scarlet"]
+  },
+  {
+    id: "violet",
+    gen: 9,
+    region: "paldea",
+    pokedexes: ["paldea", "kitakami", "blueberry"],
+    capabilities: PALDEA_CAPS,
+    availability: { kind: "curated", dataset: "scarlet-violet-post-indigo-disk" },
+    moveRoster: "scarlet-violet",
+    evolutionVersionGroups: ["scarlet-violet", "the-teal-mask", "the-indigo-disk"],
+    versionGroupId: 25,
+    versionGroupName: "scarlet-violet",
+    flavorVersions: ["violet"]
   }
 ];
 

@@ -74,6 +74,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const tGames = await getTranslations("games");
   const tDex = await getTranslations("dex");
   const tCaveats = await getTranslations("caveats");
+  const tFormNames = await getTranslations("regionalFormNames");
   // Carries the arriving ?dex= (or its resolved fallback) back to the
   // regional dex page, so following the back link from a
   // ?dex=kalos-coastal detail page returns to the Coastal tab rather
@@ -215,7 +216,15 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
 
       {formCaveat && (
         <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {tCaveats(formCaveat)}
+          {formCaveat.key === "regionalForm"
+            ? tCaveats("regionalForm", {
+                game: tGames(game.id),
+                forms: new Intl.ListFormat(locale, { type: "conjunction" }).format(
+                  formCaveat.forms.map((set) => tFormNames(set))
+                ),
+                count: formCaveat.forms.length
+              })
+            : tCaveats(formCaveat.key)}
         </div>
       )}
 
