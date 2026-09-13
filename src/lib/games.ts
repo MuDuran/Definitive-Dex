@@ -46,19 +46,14 @@ export type GameId =
   | "shining-pearl"
   | "legends-arceus";
 
-// M15-0: "paldea" NOT added here -- confirmed this breaks verify:all.
-// scripts/verify-capabilities.mjs's home.region i18n-totality gate
-// (M14-a review follow-up) asserts messages/en.json's and pt.json's
-// `home.region` object has EXACTLY the Region union's keys, both
-// directions; widening this union without adding `home.region.paldea`
-// to both message files fails that gate immediately (confirmed
-// empirically -- `npm run verify:offline` FAILs "home.region has
-// exactly the 10 Region keys | missing=[paldea]" for both locales the
-// moment this union gains "paldea"), and messages/*.json is an explicit
-// MUST-NOT-TOUCH file for this task. Deferred to M15-A1, which adds the
-// "paldea" region alongside its i18n strings in the same commit (the
-// same pattern every prior region addition used).
-export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola" | "galar" | "hisui";
+// M15-A1: "paldea" added here, alongside `home.region.paldea` in both
+// messages/en.json and messages/pt.json in the same commit -- the same
+// pattern every prior region addition used (see the M15-0 note this
+// replaces). This is the region for all three Scarlet/Violet dexes
+// (paldea/kitakami/blueberry -- see src/lib/dex.ts's POKEDEX_REGION_KEY);
+// no game is registered yet, so this is a types+i18n-only change until a
+// later task adds GAMES entries.
+export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola" | "galar" | "hisui" | "paldea";
 
 // The 25 PokeAPI version-group names (5 of them, the Gen IX ones, not
 // yet used by any registered game) for today's 34 games. Keyed
@@ -104,14 +99,19 @@ export type GameAvailability =
   | { kind: "generation-cap" }
   | { kind: "dex-union" }
   // M15-0 review (F2): "scarlet-violet-post-indigo-disk" was added here
-  // speculatively, but src/lib/availability.ts's curated branch ignores
-  // `rule.dataset` entirely and always returns the Sword/Shield set --
+  // speculatively, but src/lib/availability.ts's curated branch ignored
+  // `rule.dataset` entirely and always returned the Sword/Shield set --
   // widening this union without a real second dataset file and a fixed
   // resolver would have let a future scarlet/violet GAMES entry silently
-  // inherit Sword/Shield's curated species. Reverted; M15-A1 re-adds this
-  // member in the same commit that seeds src/data/species/
-  // scarlet-violet-availability.json and fixes availability.ts together.
+  // inherit Sword/Shield's curated species. Reverted at M15-0; M15-A1
+  // re-adds this member in the same commit that seeds
+  // src/data/species/scarlet-violet-availability.json and fixes
+  // availability.ts's CURATED Record to key off `rule.dataset` for real
+  // (see that file). No GAMES entry uses this member yet -- it is wired
+  // and dataset-backed, but inert until a Scarlet/Violet game is
+  // registered (a later task).
   | { kind: "curated"; dataset: "sword-shield-post-crown-tundra" }
+  | { kind: "curated"; dataset: "scarlet-violet-post-indigo-disk" }
   // National-id ceiling below the generation cap (e.g. BDSP: ids 1..493
   // even though Gen VIII's own cap is 905) -- M14 (BDSP).
   | { kind: "national-cap"; max: number };

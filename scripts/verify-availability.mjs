@@ -41,17 +41,41 @@ function exactKeys(candidate, expected) {
   return JSON.stringify(Object.keys(candidate).sort()) === JSON.stringify([...expected].sort());
 }
 
+// Default config == Sword/Shield's exact historical shape (byte-identical
+// behavior to the pre-M15-A1, SS-only version of this validator). A second
+// dataset (Scarlet/Violet, below) passes its own config rather than
+// widening these literals -- each dataset keeps its own pinned numbers,
+// independent of the other's.
+const SWORD_SHIELD_CONFIG = {
+  expectedSource: "https://pokemondb.net/sword-shield/unobtainable",
+  expectedCaptureDate: "2026-09-11",
+  expectedUnavailableCount: 241,
+  oracleIdBound: 905,
+  availableCount: 664,
+  availableBound: 898,
+  plaOnly: [899, 900, 901, 902, 903, 904, 905]
+};
+
 /**
- * Pure validation for the generated Sword/Shield species artifact.
- * Neither argument is sorted, spliced, annotated, or otherwise mutated.
+ * Pure validation for a generated curated-availability species artifact
+ * against its pinned, independent oracle. Neither argument is sorted,
+ * spliced, annotated, or otherwise mutated. `config` carries the
+ * dataset-specific pinned numbers (source URL, capture date, expected row
+ * counts, id bounds, and whether a Sword/Shield-style `plaOnlyIds` field
+ * is expected) -- defaulting to Sword/Shield's own shape so every
+ * pre-existing call site (which never passed a third argument) is
+ * unaffected.
  */
-export function validateAvailabilityArtifact(candidate, pinnedOracle) {
+export function validateAvailabilityArtifact(candidate, pinnedOracle, config = SWORD_SHIELD_CONFIG) {
+  const { expectedSource, expectedCaptureDate, expectedUnavailableCount, oracleIdBound, availableCount, availableBound, plaOnly } = config;
   const diagnostics = [];
   const add = (code, path, message, expected, actual) => {
     diagnostics.push({ code, path, message, expected, actual });
   };
 
-  const artifactKeys = ["availableSpeciesIds", "plaOnlyIds", "source", "sourceUnavailableIds"];
+  const artifactKeys = plaOnly
+    ? ["availableSpeciesIds", "plaOnlyIds", "source", "sourceUnavailableIds"]
+    : ["availableSpeciesIds", "source", "sourceUnavailableIds"];
   const oracleKeys = ["captureDate", "description", "source", "sourceUnavailableIds"];
   if (!exactKeys(candidate, artifactKeys)) {
     add("artifact-schema", "$", "Availability artifact has unsupported fields or is missing required fields", [...artifactKeys].sort(), candidate && typeof candidate === "object" ? Object.keys(candidate).sort() : typeof candidate);
@@ -60,26 +84,25 @@ export function validateAvailabilityArtifact(candidate, pinnedOracle) {
     add("oracle-schema", "pinnedOracle", "Pinned oracle has unsupported fields or is missing required fields", [...oracleKeys].sort(), pinnedOracle && typeof pinnedOracle === "object" ? Object.keys(pinnedOracle).sort() : typeof pinnedOracle);
   }
 
-  const expectedSource = "https://pokemondb.net/sword-shield/unobtainable";
   if (pinnedOracle?.source !== expectedSource) {
     add("oracle-source", "pinnedOracle.source", "Pinned oracle must retain the independent PokémonDB source URL", expectedSource, pinnedOracle?.source);
   }
-  if (pinnedOracle?.captureDate !== "2026-09-11") {
-    add("oracle-capture-date", "pinnedOracle.captureDate", "Pinned oracle capture date must remain frozen", "2026-09-11", pinnedOracle?.captureDate);
+  if (pinnedOracle?.captureDate !== expectedCaptureDate) {
+    add("oracle-capture-date", "pinnedOracle.captureDate", "Pinned oracle capture date must remain frozen", expectedCaptureDate, pinnedOracle?.captureDate);
   }
-  if (typeof pinnedOracle?.description !== "string" || !/frozen/i.test(pinnedOracle.description) || !/independent/i.test(pinnedOracle.description) || !/241/.test(pinnedOracle.description)) {
-    add("oracle-description", "pinnedOracle.description", "Pinned oracle description must identify the frozen independent 241-row snapshot", "description containing frozen, independent, and 241", pinnedOracle?.description);
+  if (typeof pinnedOracle?.description !== "string" || !/frozen/i.test(pinnedOracle.description) || !/independent/i.test(pinnedOracle.description) || !new RegExp(String(expectedUnavailableCount)).test(pinnedOracle.description)) {
+    add("oracle-description", "pinnedOracle.description", `Pinned oracle description must identify the frozen independent ${expectedUnavailableCount}-row snapshot`, `description containing frozen, independent, and ${expectedUnavailableCount}`, pinnedOracle?.description);
   }
 
   const oracleIds = Array.isArray(pinnedOracle?.sourceUnavailableIds) ? pinnedOracle.sourceUnavailableIds : [];
-  if (oracleIds.length !== 241) {
-    add("oracle-unavailable-count", "pinnedOracle.sourceUnavailableIds", "Pinned oracle must contain exactly 241 unavailable rows", 241, oracleIds.length);
+  if (oracleIds.length !== expectedUnavailableCount) {
+    add("oracle-unavailable-count", "pinnedOracle.sourceUnavailableIds", `Pinned oracle must contain exactly ${expectedUnavailableCount} unavailable rows`, expectedUnavailableCount, oracleIds.length);
   }
   if (!sortedUnique(oracleIds)) {
     add("oracle-unavailable-order", "pinnedOracle.sourceUnavailableIds", "Pinned oracle IDs must be sorted unique integers", "strictly ascending unique integers", oracleIds);
   }
-  if (!oracleIds.every((id) => Number.isInteger(id) && id >= 1 && id <= 905)) {
-    add("oracle-unavailable-bounds", "pinnedOracle.sourceUnavailableIds", "Pinned oracle IDs must be bounded to #1-905", "all IDs in [1,905]", oracleIds);
+  if (!oracleIds.every((id) => Number.isInteger(id) && id >= 1 && id <= oracleIdBound)) {
+    add("oracle-unavailable-bounds", "pinnedOracle.sourceUnavailableIds", `Pinned oracle IDs must be bounded to #1-${oracleIdBound}`, `all IDs in [1,${oracleIdBound}]`, oracleIds);
   }
 
   if (candidate?.source !== pinnedOracle?.source) {
@@ -90,32 +113,33 @@ export function validateAvailabilityArtifact(candidate, pinnedOracle) {
   if (!sortedUnique(sourceUnavailableIds)) {
     add("source-unavailable-order", "sourceUnavailableIds", "Serialized source unavailable IDs must be sorted unique integers", "strictly ascending unique integers", sourceUnavailableIds);
   }
-  if (!sourceUnavailableIds.every((id) => Number.isInteger(id) && id >= 1 && id <= 905)) {
-    add("source-unavailable-bounds", "sourceUnavailableIds", "Serialized source unavailable IDs must be bounded to #1-905", "all IDs in [1,905]", sourceUnavailableIds);
+  if (!sourceUnavailableIds.every((id) => Number.isInteger(id) && id >= 1 && id <= oracleIdBound)) {
+    add("source-unavailable-bounds", "sourceUnavailableIds", `Serialized source unavailable IDs must be bounded to #1-${oracleIdBound}`, `all IDs in [1,${oracleIdBound}]`, sourceUnavailableIds);
   }
   if (JSON.stringify(sourceUnavailableIds) !== JSON.stringify(oracleIds)) {
     add("source-unavailable-mismatch", "sourceUnavailableIds", "Serialized source list must exactly match the pinned independent snapshot", oracleIds, sourceUnavailableIds);
   }
 
   const availableIds = Array.isArray(candidate?.availableSpeciesIds) ? candidate.availableSpeciesIds : [];
-  if (availableIds.length !== 664) {
-    add("available-count", "availableSpeciesIds", "Artifact must contain exactly 664 available species", 664, availableIds.length);
+  if (availableIds.length !== availableCount) {
+    add("available-count", "availableSpeciesIds", `Artifact must contain exactly ${availableCount} available species`, availableCount, availableIds.length);
   }
   if (!sortedUnique(availableIds)) {
     add("available-order", "availableSpeciesIds", "Available IDs must be sorted unique integers", "strictly ascending unique integers", availableIds);
   }
-  if (!availableIds.every((id) => Number.isInteger(id) && id >= 1 && id <= 898)) {
-    add("available-bounds", "availableSpeciesIds", "Available IDs must be bounded to #1-898", "all IDs in [1,898]", availableIds);
+  if (!availableIds.every((id) => Number.isInteger(id) && id >= 1 && id <= availableBound)) {
+    add("available-bounds", "availableSpeciesIds", `Available IDs must be bounded to #1-${availableBound}`, `all IDs in [1,${availableBound}]`, availableIds);
   }
 
-  const expectedPlaOnly = [899, 900, 901, 902, 903, 904, 905];
-  if (JSON.stringify(candidate?.plaOnlyIds) !== JSON.stringify(expectedPlaOnly)) {
-    add("pla-only", "plaOnlyIds", "PLA-only IDs must be exactly #899-905", expectedPlaOnly, candidate?.plaOnlyIds);
+  if (plaOnly) {
+    if (JSON.stringify(candidate?.plaOnlyIds) !== JSON.stringify(plaOnly)) {
+      add("pla-only", "plaOnlyIds", `PLA-only IDs must be exactly #${plaOnly[0]}-${plaOnly[plaOnly.length - 1]}`, plaOnly, candidate?.plaOnlyIds);
+    }
   }
 
   const oracleUnavailable = new Set(oracleIds);
   const availableSet = new Set(availableIds);
-  for (let id = 1; id <= 898; id++) {
+  for (let id = 1; id <= availableBound; id++) {
     if (!oracleUnavailable.has(id) && !availableSet.has(id)) {
       add("missing-allowed-species", "availableSpeciesIds", `Missing allowed species #${id}`, id, null);
     }
@@ -261,6 +285,147 @@ if (sword && shield) {
   for (const name of moveCases.plaOnlyMoveNames ?? []) {
     check(`representative PLA-only move ${name} exists in generic Gen VIII but is filtered from Sword`, !!moveForGen(name, 8) && moveForGame(name, sword) === null && !usableNames.has(name));
   }
+}
+
+// ---------------------------------------------------------------------
+// M15-A1: Scarlet/Violet post-Indigo-Disk curated availability. Second
+// user of validateAvailabilityArtifact/generalized DATASETS pattern
+// (scripts/seed-species-availability.mjs) -- config is entirely separate
+// from Sword/Shield's, no shared pinned numbers.
+// ---------------------------------------------------------------------
+const SV_DATA_FILE = join(__dirname, "..", "src", "data", "species", "scarlet-violet-availability.json");
+const SV_ORACLE_FILE = join(__dirname, "fixtures", "scarlet-violet-unavailable-oracle.json");
+const svData = JSON.parse(readFileSync(SV_DATA_FILE, "utf8"));
+const svOracle = JSON.parse(readFileSync(SV_ORACLE_FILE, "utf8"));
+
+const SCARLET_VIOLET_CONFIG = {
+  expectedSource: "https://pokemondb.net/scarlet-violet/unobtainable",
+  expectedCaptureDate: "2026-09-12",
+  expectedUnavailableCount: 292,
+  oracleIdBound: 1025,
+  availableCount: 733,
+  availableBound: 1025,
+  plaOnly: null
+};
+
+{
+  const svDataBeforeValidation = JSON.stringify(svData);
+  const svOracleBeforeValidation = JSON.stringify(svOracle);
+  const svValidation = validateAvailabilityArtifact(svData, svOracle, SCARLET_VIOLET_CONFIG);
+  const svDiagnosticFree = (code) => !svValidation.diagnostics.some((diagnostic) => diagnostic.code === code);
+
+  check("SV availability artifact validator accepts the checked-in artifact", svValidation.ok, svValidation.ok ? "" : JSON.stringify(svValidation.diagnostics));
+  check("SV availability validator is non-mutating", JSON.stringify(svData) === svDataBeforeValidation && JSON.stringify(svOracle) === svOracleBeforeValidation);
+  check("SV availability dataset has only the supported schema fields (no plaOnlyIds)", svDiagnosticFree("artifact-schema"));
+  check("SV species oracle has only the supported provenance/schema fields", svDiagnosticFree("oracle-schema"));
+  check("SV species oracle source is the pinned PokémonDB URL", svDiagnosticFree("oracle-source"));
+  check("SV species oracle capture date is 2026-09-12", svDiagnosticFree("oracle-capture-date"));
+  check("SV species oracle describes the frozen independent 292-row snapshot", svDiagnosticFree("oracle-description"));
+  check("SV source oracle has the pinned 292 unavailable rows", svDiagnosticFree("oracle-unavailable-count"));
+  check("SV source oracle IDs are sorted, unique, and bounded to #1-1025", svDiagnosticFree("oracle-unavailable-order") && svDiagnosticFree("oracle-unavailable-bounds"));
+  check("SV serialized source list matches the pinned oracle", svDiagnosticFree("source-unavailable-mismatch"));
+  check("SV serialized source unavailable list is sorted, unique, and bounded", svDiagnosticFree("source-unavailable-order") && svDiagnosticFree("source-unavailable-bounds"));
+  check("SV serialized availability has exactly 733 species", svDiagnosticFree("available-count"));
+  check("SV serialized availability is sorted, unique, and bounded to #1-1025", svDiagnosticFree("available-order") && svDiagnosticFree("available-bounds"));
+  check("SV availability is the exact #1-1025 complement of the pinned unavailable oracle", svDiagnosticFree("missing-allowed-species") && svDiagnosticFree("admitted-unavailable-species"));
+
+  // Mutation tests, both directions (same shape as the Sword/Shield
+  // mutation tests above, but against the SV artifact/config/oracle).
+  const svMissingAllowedMutation = structuredClone(svData);
+  svMissingAllowedMutation.availableSpeciesIds = svMissingAllowedMutation.availableSpeciesIds.filter((id) => id !== 906);
+  const svMissingAllowedResult = validateAvailabilityArtifact(svMissingAllowedMutation, svOracle, SCARLET_VIOLET_CONFIG);
+  check(
+    "SV mutation: removing allowed Sprigatito #906 produces the specific missing diagnostic",
+    svMissingAllowedResult.diagnostics.some(
+      (d) => d.code === "missing-allowed-species" && d.expected === 906 && d.actual === null
+    ),
+    JSON.stringify(svMissingAllowedResult.diagnostics)
+  );
+
+  const svAdmittedUnavailableMutation = structuredClone(svData);
+  svAdmittedUnavailableMutation.availableSpeciesIds.push(251);
+  svAdmittedUnavailableMutation.availableSpeciesIds.sort((a, b) => a - b);
+  const svAdmittedUnavailableResult = validateAvailabilityArtifact(svAdmittedUnavailableMutation, svOracle, SCARLET_VIOLET_CONFIG);
+  check(
+    "SV mutation: admitting unavailable Celebi #251 produces the specific admitted diagnostic",
+    svAdmittedUnavailableResult.diagnostics.some(
+      (d) => d.code === "admitted-unavailable-species" && d.expected === null && d.actual === 251
+    ),
+    JSON.stringify(svAdmittedUnavailableResult.diagnostics)
+  );
+
+  const svCorruptOracleMutation = structuredClone(svOracle);
+  svCorruptOracleMutation.sourceUnavailableIds = svCorruptOracleMutation.sourceUnavailableIds.slice(1);
+  const svCorruptOracleResult = validateAvailabilityArtifact(svData, svCorruptOracleMutation, SCARLET_VIOLET_CONFIG);
+  check(
+    "SV mutation: corrupting the oracle (dropping a row) fails validation",
+    !svCorruptOracleResult.ok,
+    JSON.stringify(svCorruptOracleResult.diagnostics)
+  );
+
+  // Named checks against the live-derived artifact.
+  const svUnavailable = new Set(svOracle.sourceUnavailableIds);
+  const svAvailable = new Set(svData.availableSpeciesIds);
+  check("Sprigatito #906 is available in Scarlet/Violet", svAvailable.has(906) && !svUnavailable.has(906));
+  // Adjudication (Pecharunt): pokemondb.net/scarlet-violet/unobtainable's
+  // 292-row list does NOT include Pecharunt (#1025). Confirmed against
+  // Bulbapedia's "List of Pokémon by availability" (MediaWiki API,
+  // wikitext): its per-species row is verbatim
+  // `{{Avail-9|1025|Pecharunt|EVD|EVD|-}}` -- "EVD" for both Scarlet and
+  // Violet, not "unobtainable". That page's own key defines "EV" as "The
+  // Pokémon can be caught in-game, but only via event distribution (such
+  // as [[Poké Portal News]]) or using an item obtained exclusively via
+  // event distribution (such as the [[Eon Ticket]])" and "D" as a suffix
+  // meaning "it can only be obtained through that method in paid DLC".
+  // Pecharunt (Pokémon)'s own page names the concrete method: `area=
+  // [[Loyalty Plaza]] <small>(requires [[Mythical Pecha Berry]])</small>
+  // ([[List of in-game event Pokémon in Pokémon Scarlet and
+  // Violet#Pecharunt|Only one]])` under The Hidden Treasure of Area Zero.
+  // So pokemondb's treatment (available, not on the unobtainable list)
+  // agrees with Bulbapedia's own EVD classification -- both sources rule
+  // Pecharunt "available", just via a restricted, event-gated, paid-DLC
+  // in-game method rather than open catching. Recorded here rather than
+  // silently resolved, per this task's data provenance rule.
+  check("Pecharunt #1025 is available in Scarlet/Violet (event Mythical, adjudicated available per pokemondb)", svAvailable.has(1025) && !svUnavailable.has(1025));
+  // Disagreement note: the task brief suggested Bulbasaur as a
+  // "well-known SV-unavailable species" example. Live-checked against
+  // pokemondb.net/scarlet-violet/unobtainable: Bulbasaur (#1) is NOT on
+  // the 292-row unavailable list (Indigo Disk's Terarium restored the
+  // original starter lines' transferability) -- so Bulbasaur is
+  // available, not unavailable. Celebi (#251) is used instead below as
+  // the actually-verified unavailable example.
+  check("Bulbasaur #1 is available in Scarlet/Violet (brief's suggested example was wrong; live-verified)", svAvailable.has(1) && !svUnavailable.has(1));
+  check("Celebi #251 is unavailable in Scarlet/Violet (live-verified unavailable example)", !svAvailable.has(251) && svUnavailable.has(251));
+
+  // All 251 Gen I-II ids checked against the page (exhaustive, not
+  // spot-checked): each id's availability must be the exact complement
+  // of the pinned oracle's unavailable set.
+  let gen1Gen2Mismatches = 0;
+  for (let id = 1; id <= 251; id++) {
+    const shouldBeAvailable = !svUnavailable.has(id);
+    if (svAvailable.has(id) !== shouldBeAvailable) gen1Gen2Mismatches++;
+  }
+  check("all 251 Gen I-II species ids resolve to the exact complement of the SV unavailable oracle", gen1Gen2Mismatches === 0, `${gen1Gen2Mismatches} mismatch(es)`);
+
+  // Synthetic Game double resolving via existsInGame/availableSpeciesIdsForGame,
+  // the same pattern M14-a used ahead of any Scarlet/Violet game being
+  // registered in GAMES.
+  const svGameDouble = {
+    id: "scarlet-test-double",
+    gen: 9,
+    region: "paldea",
+    pokedexes: ["paldea"],
+    versionGroupId: 25,
+    versionGroupName: "scarlet-violet",
+    flavorVersions: [],
+    capabilities: {},
+    availability: { kind: "curated", dataset: "scarlet-violet-post-indigo-disk" }
+  };
+  check("synthetic SV game double resolves Sprigatito #906 as available via existsInGame", existsInGame(906, svGameDouble));
+  check("synthetic SV game double resolves Bulbasaur #1 as available via existsInGame", existsInGame(1, svGameDouble));
+  check("synthetic SV game double resolves Celebi #251 as unavailable via existsInGame", !existsInGame(251, svGameDouble));
+  const svGameDoubleAvailable = availableSpeciesIdsForGame(svGameDouble);
+  check("synthetic SV game double's available set size == 733 (pinned)", svGameDoubleAvailable.size === 733, `got ${svGameDoubleAvailable.size}`);
 }
 
 // ---------------------------------------------------------------------

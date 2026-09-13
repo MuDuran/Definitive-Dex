@@ -119,6 +119,9 @@ const galar = loadDex("galar.json");
 const isleOfArmor = loadDex("isle-of-armor.json");
 const crownTundra = loadDex("crown-tundra.json");
 const hisui = loadDex("hisui.json");
+const paldea = loadDex("paldea.json");
+const kitakami = loadDex("kitakami.json");
+const blueberry = loadDex("blueberry.json");
 const national = loadDex("national.json");
 
 let failures = 0;
@@ -155,7 +158,10 @@ const DEXES = [
   { key: "galar", data: galar, expectedCount: 400 },
   { key: "isle-of-armor", data: isleOfArmor, expectedCount: 211 },
   { key: "crown-tundra", data: crownTundra, expectedCount: 210 },
-  { key: "hisui", data: hisui, expectedCount: 242 }
+  { key: "hisui", data: hisui, expectedCount: 242 },
+  { key: "paldea", data: paldea, expectedCount: 400 },
+  { key: "kitakami", data: kitakami, expectedCount: 200 },
+  { key: "blueberry", data: blueberry, expectedCount: 243 }
 ];
 
 for (const { key, data, expectedCount, entriesStartAtZero } of DEXES) {
@@ -420,6 +426,49 @@ check(
   hisui.find((e) => e.entryNumber === 240)?.name === "manaphy" && hisui.find((e) => e.entryNumber === 240)?.id === 490
 );
 
+// Scarlet/Violet dexes (M15-A1) boundary entries, confirmed live against
+// PokeAPI /pokedex/{31,32,33}: paldea #1 sprigatito -> #400 miraidon,
+// kitakami #1 spinarak -> #200 ogerpon, blueberry #1 doduo -> #243
+// pecharunt. Two mid-dex entries per dex cross-checked live against
+// Bulbapedia's MediaWiki API ("List of Pokémon by Paldea/Kitakami/
+// Blueberry Pokédex number", `{{rdex/<Region>|<entry>|<national>|<name>|...}}`
+// wikitext rows) -- all six agree exactly with PokeAPI. Bulbapedia's own
+// page title for the third dex is "List of Pokémon by Blueberry Pokédex
+// number" (i.e. Bulbapedia calls it the "Blueberry Pokédex"); messages'
+// `dex.names.blueberry` is just "Blueberry" (not "Blueberry Pokédex"),
+// since `dex.headingNamed` ("{name} Pokédex") already appends the word
+// "Pokédex" and would otherwise double-render it.
+check("paldea #1 == sprigatito", paldea.find((e) => e.entryNumber === 1)?.name === "sprigatito");
+check("paldea #400 == miraidon", paldea.find((e) => e.entryNumber === 400)?.name === "miraidon");
+check(
+  "paldea #150 == torkoal (national #324), verified live vs Bulbapedia",
+  paldea.find((e) => e.entryNumber === 150)?.name === "torkoal" && paldea.find((e) => e.entryNumber === 150)?.id === 324
+);
+check(
+  "paldea #200 == dedenne (national #702), verified live vs Bulbapedia",
+  paldea.find((e) => e.entryNumber === 200)?.name === "dedenne" && paldea.find((e) => e.entryNumber === 200)?.id === 702
+);
+check("kitakami #1 == spinarak", kitakami.find((e) => e.entryNumber === 1)?.name === "spinarak");
+check("kitakami #200 == ogerpon", kitakami.find((e) => e.entryNumber === 200)?.name === "ogerpon");
+check(
+  "kitakami #50 == swinub (national #220), verified live vs Bulbapedia",
+  kitakami.find((e) => e.entryNumber === 50)?.name === "swinub" && kitakami.find((e) => e.entryNumber === 50)?.id === 220
+);
+check(
+  "kitakami #100 == primeape (national #057), verified live vs Bulbapedia",
+  kitakami.find((e) => e.entryNumber === 100)?.name === "primeape" && kitakami.find((e) => e.entryNumber === 100)?.id === 57
+);
+check("blueberry #1 == doduo", blueberry.find((e) => e.entryNumber === 1)?.name === "doduo");
+check("blueberry #243 == pecharunt", blueberry.find((e) => e.entryNumber === 243)?.name === "pecharunt");
+check(
+  "blueberry #100 == excadrill (national #530), verified live vs Bulbapedia",
+  blueberry.find((e) => e.entryNumber === 100)?.name === "excadrill" && blueberry.find((e) => e.entryNumber === 100)?.id === 530
+);
+check(
+  "blueberry #150 == reuniclus (national #579), verified live vs Bulbapedia",
+  blueberry.find((e) => e.entryNumber === 150)?.name === "reuniclus" && blueberry.find((e) => e.entryNumber === 150)?.id === 579
+);
+
 // Cross-dex containment facts (Gen VII), confirmed empirically rather
 // than assumed: original-alola's 302 species are a strict SUBSET of
 // updated-alola's 403 (the Ultra Sun/Ultra Moon dex is a superset that
@@ -554,6 +603,10 @@ check("national #721 == volcanion", national.find((e) => e.id === 721)?.name ===
 check("national #809 == melmetal", national.find((e) => e.id === 809)?.name === "melmetal");
 check("national #898 == calyrex", national.find((e) => e.id === 898)?.name === "calyrex");
 check("national #905 == enamorus", national.find((e) => e.id === 905)?.name === "enamorus");
+// M15-A1: NATIONAL_MAX bumped 905 -> 1025 (Gen IX, confirmed live against
+// PokeAPI /generation/9, see gen-config.mjs). #1025 Pecharunt closes the
+// national dex.
+check("national #1025 == pecharunt", national.find((e) => e.id === 1025)?.name === "pecharunt");
 
 // Cross-file consistency: every entry in every regional dex must agree
 // with national's row for that same national id on id/name/types.
@@ -649,7 +702,15 @@ const PDB_PAGES = {
   // Legends: Arceus (M14-a). pokemondb's page is a single-section page
   // (0 dex-h2 markers, confirmed live) like every pre-Gen-VI-shaped
   // single-dex page -- 242 entries, #1 rowlet .. #242 darkrai.
-  hisui: { url: "https://pokemondb.net/pokedex/game/legends-arceus" }
+  hisui: { url: "https://pokemondb.net/pokedex/game/legends-arceus" },
+  // Scarlet/Violet (M15-A1). All three are single-section pages
+  // (0 dex-h2 markers, confirmed live 2026-09-12, HTTP 200): base game
+  // 400 entries, Teal Mask (Kitakami) 200 entries, Indigo Disk
+  // (Blueberry) 243 entries -- matching PokeAPI's /pokedex/{31,32,33}
+  // counts exactly.
+  paldea: { url: "https://pokemondb.net/pokedex/game/scarlet-violet" },
+  kitakami: { url: "https://pokemondb.net/pokedex/game/scarlet-violet/teal-mask" },
+  blueberry: { url: "https://pokemondb.net/pokedex/game/scarlet-violet/indigo-disk" }
 };
 
 const ENTRY_PATTERN =

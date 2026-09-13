@@ -219,7 +219,36 @@ export const GEN_MOVE_RANGE = {
 // (seed-dex.mjs, verify-dex.mjs, verify-evolution.mjs, verify-sprites.mjs,
 // verify-stats.mjs, seed-species-availability.mjs, src/lib/dex.ts) is in
 // this milestone's session report, for docs/HANDOFF.md (M15-C).
-export const NATIONAL_MAX = 905;
+//
+// M15-A1 bump (2026-09-12): 905 -> 1025 (Gen IX, Pecharunt). Re-audited
+// every consumer per docs/HANDOFF.md's "bump a shared constant -> run
+// every seeder" rule:
+//   - seed-dex.mjs: bounded via Math.max(...Object.values(GEN_MAX_SPECIES))
+//     for its regional loops (unaffected -- self-widens); its national
+//     entry uses NATIONAL_MAX directly for the exact-equality assert
+//     (`kept.length === NATIONAL_MAX`) -- this is the intended effect:
+//     re-seeding national.json for real, 1025 entries.
+//   - verify-dex.mjs: national checks (count/contiguity/boundaries) key
+//     off NATIONAL_MAX directly -- intended effect, now assert 1025 /
+//     #1025 Pecharunt instead of 905 / #905 Enamorus.
+//   - verify-evolution.mjs: species sweep upper bound is NATIONAL_MAX --
+//     only widens which chains get swept (905 -> 1025); no assertion
+//     assumes the old ceiling, confirmed by inspection.
+//   - verify-seeders.mjs: re-run after every seeder per this file's own
+//     protocol; green (see gate output in the session report).
+//   - verify-sprites.mjs: reads GEN_MAX_SPECIES[8] directly (fixed at an
+//     earlier bump), NOT NATIONAL_MAX -- unaffected; default.json
+//     widening to cover Gen IX sprites is a separate task (M15-A3), left
+//     untouched here.
+//   - scripts/seed-species-availability.mjs: had its OWN local
+//     `NATIONAL_MAX = 905` constant, entirely decoupled from this file's
+//     export (never imported it) -- NOT bumped by this edit. Generalized
+//     in this same milestone task (M15-A1 item 4) into a per-dataset
+//     table where the Sword/Shield dataset keeps its own literal 905
+//     roster-complement bound (byte-identical output preserved) and the
+//     new scarlet-violet-post-indigo-disk dataset computes its complement
+//     over 1..1025 explicitly, not by importing/bumping this constant.
+export const NATIONAL_MAX = 1025;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master

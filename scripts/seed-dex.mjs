@@ -128,7 +128,19 @@ const POKEDEXES = {
   // form types from PokeAPI (Hisuian-form type divergence, e.g. Hisuian
   // Growlithe/Arcanine being Fire/Rock, is a documented M16 gap, not
   // hand-edited here -- see the M14 plan's "Out of scope" section).
-  hisui: { expectedCount: 242, outFile: "hisui.json" }
+  hisui: { expectedCount: 242, outFile: "hisui.json" },
+  // Scarlet/Violet (M15-A1), cross-checked live against PokeAPI
+  // /pokedex/{31,32,33} (2026-09-12) + pokemondb.net
+  // /pokedex/game/scarlet-violet(/teal-mask|/indigo-disk) (single-section
+  // pages, docs/DATA-SOURCES.md third source) + Bulbapedia's "List of
+  // Pokémon by Paldea/Kitakami/Blueberry Pokédex number":
+  //   paldea (id 31):    400 entries, #1 sprigatito -> #400 miraidon
+  //   kitakami (id 32):  200 entries, #1 spinarak    -> #200 ogerpon
+  //   blueberry (id 33): 243 entries, #1 doduo       -> #243 pecharunt
+  // All three are 1-indexed.
+  paldea: { expectedCount: 400, outFile: "paldea.json" },
+  kitakami: { expectedCount: 200, outFile: "kitakami.json" },
+  blueberry: { expectedCount: 243, outFile: "blueberry.json" }
 };
 
 mkdirSync(OUT, { recursive: true });
