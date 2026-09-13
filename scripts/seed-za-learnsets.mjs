@@ -106,6 +106,7 @@ const ROOT = join(__dirname, "..");
 const OUT_PATH = join(ROOT, "src", "data", "learnsets", "legends-za.json");
 const FIXTURE_DATE = "2026-09-13";
 const FIXTURE_PATH = join(ROOT, "scripts", "fixtures", `legends-za-learnsets-${FIXTURE_DATE}.json`);
+const FORMS_FIXTURE_PATH = join(ROOT, "scripts", "fixtures", `legends-za-form-learnsets-${FIXTURE_DATE}.json`);
 const MOVES_PATH = join(ROOT, "src", "data", "moves", "legends-za.json");
 const TMS_PATH = join(ROOT, "src", "data", "tms", "legends-za.json");
 const LUMIOSE_PATH = join(ROOT, "src", "data", "dex", "lumiose-city.json");
@@ -297,6 +298,156 @@ async function fetchSpeciesWikitext(pageTitle, cacheKeySlug) {
   return { wikitext: data.parse.wikitext["*"], revid: data.parse.revid, title: data.parse.title };
 }
 
+// --- M16-A2 Job 2: 16 regional-form Z-A learnset blocks --------------------
+//
+// The species loop above deliberately captures only the FIRST (base-form)
+// headed block per page (see this file's header comment and
+// `multiBlockSpecies` in the manifest). This extends the same pages --
+// no new Bulbapedia fetches, same fetchSpeciesWikitext cache key as the
+// base-form pass above -- to also capture the SECOND (or third, for
+// Meowth) headed block for the 16 regional forms that appear in Z-A's own
+// Lumiose City / Hyperspace dex lists: lumiose-city (raichu-alola,
+// slowpoke-galar, slowbro-galar, slowking-galar, stunfisk-galar,
+// sliggoo-hisui, goodra-hisui, avalugg-hisui) and hyperspace (meowth-alola,
+// persian-alola, marowak-alola, meowth-galar, farfetchd-galar,
+// yamask-galar, mr-mime-galar, qwilfish-hisui).
+//
+// DISAMBIGUATING HEADING/TEMPLATE VARIANT: every one of these 16 species'
+// pages carries >=2 HEADED `{{learnlist/levelh/ZA|...}}` blocks (per the
+// M15-B3 `multiBlockSpecies` manifest -- Meowth carries 3: base, Alolan,
+// Galarian). The header template's own 2nd/3rd positional arguments are
+// the form's two types (e.g. `{{learnlist/levelh/ZA|Raichu|Electric|
+// Psychic|7}}` for Alolan Raichu vs `|Electric|Electric|1` for base
+// Kantonian Raichu) -- these are asserted against each variety's actual
+// PokeAPI types (FORM_TARGETS' `expectedTypes`, verified live 2026-09-13
+// against /pokemon/<variety-slug>) as the block-selection proof: the
+// chosen block index is right if and only if its header's types match the
+// variety's real types, a hard assertion here (buildFormLearnsets throws
+// otherwise), not an assumption. For 12 of the 16 species the page ALSO
+// carries a plain-text disambiguating subheading directly above the
+// chosen block (`=====Alolan Marowak=====`, `=====Galarian Farfetch'd
+// =====`, `=====Galarian Yamask=====`, `=====Galarian Stunfisk=====`),
+// confirmed to agree with the type-based selection everywhere it's
+// present; the other species with 2 headed blocks (Raichu, Meowth,
+// Persian, Slowpoke, Slowbro, Slowking, Sliggoo, Goodra, Avalugg,
+// Qwilfish, Mr. Mime) have NO such subheading text distinguishing their
+// two blocks -- the header template's own type arguments are the only
+// distinguishing signal for those, which is why the type-match assertion
+// (not the subheading) is this code's actual proof, applied uniformly.
+const FORM_TARGETS = [
+  // [slug, speciesId, cacheSlug (same base-species page/cache key as the
+  //  species loop above), headed-block index (0-based), expectedTypes
+  //  (PokeAPI types joined with "/", single type repeated for mono-type)]
+  ["raichu-alola", 26, "raichu", 1, "electric/psychic"],
+  ["slowpoke-galar", 79, "slowpoke", 1, "psychic"],
+  ["slowbro-galar", 80, "slowbro", 1, "poison/psychic"],
+  ["slowking-galar", 199, "slowking", 1, "poison/psychic"],
+  ["stunfisk-galar", 618, "stunfisk", 1, "ground/steel"],
+  ["sliggoo-hisui", 705, "sliggoo", 1, "steel/dragon"],
+  ["goodra-hisui", 706, "goodra", 1, "steel/dragon"],
+  ["avalugg-hisui", 713, "avalugg", 1, "ice/rock"],
+  ["meowth-alola", 52, "meowth", 1, "dark"],
+  ["persian-alola", 53, "persian", 1, "dark"],
+  ["marowak-alola", 105, "marowak", 1, "fire/ghost"],
+  ["meowth-galar", 52, "meowth", 2, "steel"],
+  ["farfetchd-galar", 83, "farfetchd", 1, "fighting"],
+  ["yamask-galar", 562, "yamask", 1, "ground/ghost"],
+  ["mr-mime-galar", 122, "mr-mime", 1, "ice/psychic"],
+  ["qwilfish-hisui", 211, "qwilfish", 1, "dark/poison"]
+];
+
+async function buildFormLearnsets(moveSlugSet, tmByNumber, baseSpeciesById) {
+  const forms = [];
+  const fixtureEntries = [];
+  const unmappedSlugs = new Set();
+  const unknownTmNumbers = [];
+  const tmMismatches = [];
+
+  for (const [slug, speciesId, cacheSlug, blockIndex, expectedTypes] of FORM_TARGETS) {
+    // Re-resolve the base species' own page title the same way the
+    // species loop above does, so this hits the SAME cache entry (no
+    // extra Bulbapedia fetch for a page already fetched this run/a prior
+    // run) rather than guessing a filename.
+    const baseSpecies = { id: speciesId, name: cacheSlug };
+    const title = await resolvePageTitle(baseSpecies);
+    const { wikitext, revid, title: resolvedTitle } = await fetchSpeciesWikitext(title, cacheSlug);
+    const lines = wikitext.split("\n").map((l) => l.trim());
+
+    const levelExtract = extractBlocksByRow(lines, "learnlist/levelh/ZA", "learnlist/levelZA");
+    const tmExtract = extractBlocksByRow(lines, "learnlist/tmh/ZA", "learnlist/tmZA");
+
+    if (levelExtract.headed.length <= blockIndex) {
+      throw new Error(`form ${slug}: expected >=${blockIndex + 1} headed level-up blocks on "${resolvedTitle}", got ${levelExtract.headed.length}`);
+    }
+    if (tmExtract.headed.length <= blockIndex) {
+      throw new Error(`form ${slug}: expected >=${blockIndex + 1} headed TM blocks on "${resolvedTitle}", got ${tmExtract.headed.length}`);
+    }
+
+    const levelBlock = levelExtract.headed[blockIndex];
+    const tmBlock = tmExtract.headed[blockIndex];
+
+    // Block-selection proof: header's own type arguments must match the
+    // variety's real PokeAPI types (see the header comment above).
+    const headerFields = splitTopLevel(levelBlock.headerInner);
+    const headerTypes = [headerFields[1], headerFields[2]].map((t) => t.trim().toLowerCase());
+    const headerTypeStr = headerTypes[0] === headerTypes[1] ? headerTypes[0] : headerTypes.join("/");
+    if (headerTypeStr !== expectedTypes) {
+      throw new Error(
+        `form ${slug}: block[${blockIndex}] header types "${headerTypeStr}" != expected "${expectedTypes}" -- wrong block index (verify against PokeAPI /pokemon/${slug})`
+      );
+    }
+
+    const levelUp = [];
+    for (const rawRow of levelBlock.rows) {
+      const fields = splitTopLevel(rawRow);
+      const [learnRaw, plusRaw, moveName] = fields;
+      const { value: learn, note: learnNote } = parseLevelField(learnRaw, "learn");
+      const { value: plus, note: plusNote } = parsePlusField(plusRaw);
+      const mslug = slugify(moveName.trim());
+      if (!moveSlugSet.has(mslug)) unmappedSlugs.add(`${slug}:${mslug}`);
+      const note = learnNote ?? plusNote ?? null;
+      const row = { move: mslug, learn, plus };
+      if (note) row.note = note;
+      levelUp.push(row);
+    }
+
+    const tm = [];
+    for (const rawRow of tmBlock.rows) {
+      const fields = splitTopLevel(rawRow);
+      const [tmIdRaw, moveName] = fields;
+      const tmNumber = Number(tmIdRaw.trim().replace(/^TM/i, ""));
+      const mslug = slugify(moveName.trim());
+      if (!moveSlugSet.has(mslug)) unmappedSlugs.add(`${slug}:${mslug}`);
+      const rosterEntry = tmByNumber.get(tmNumber);
+      if (!rosterEntry) {
+        unknownTmNumbers.push({ slug, tmNumber, moveName: moveName.trim() });
+      } else if (rosterEntry.move !== mslug) {
+        tmMismatches.push({ slug, tmNumber, pageMove: mslug, rosterMove: rosterEntry.move });
+      }
+      tm.push(rosterEntry ? rosterEntry.machine : `tm${String(tmNumber).padStart(2, "0")}`);
+    }
+
+    const base = baseSpeciesById.get(speciesId);
+    forms.push({ slug, speciesId, pageTitle: resolvedTitle, block: levelBlock.headerInner, levelUp, tm });
+    fixtureEntries.push({
+      slug,
+      speciesId,
+      pageTitle: resolvedTitle,
+      revid,
+      headerTypes: headerTypeStr,
+      levelUpRowCount: levelUp.length,
+      tmRowCount: tm.length,
+      baseLevelUpRowCount: base ? base.levelUp.length : null,
+      baseTmRowCount: base ? base.tm.length : null
+    });
+  }
+
+  forms.sort((a, b) => a.speciesId - b.speciesId || a.slug.localeCompare(b.slug));
+  fixtureEntries.sort((a, b) => a.speciesId - b.speciesId || a.slug.localeCompare(b.slug));
+
+  return { forms, fixtureEntries, unmappedSlugs, unknownTmNumbers, tmMismatches };
+}
+
 async function main() {
   const species = loadUnionSpecies();
   console.log(`Species universe: ${species.length} (lumiose-city.json + hyperspace.json union)`);
@@ -447,6 +598,28 @@ async function main() {
   console.log(`TM move mismatches (page vs roster): ${tmMismatches.length} -> ${JSON.stringify(tmMismatches)}`);
   console.log(`Title special cases: ${JSON.stringify(titleSpecialCases)}`);
 
+  // -- M16-A2 Job 2: 16 regional-form blocks (Lumiose City + Hyperspace) --
+  const baseSpeciesById = new Map(outSpecies.map((s) => [s.id, s]));
+  const {
+    forms,
+    fixtureEntries: formFixtureEntries,
+    unmappedSlugs: formUnmappedSlugs,
+    unknownTmNumbers: formUnknownTmNumbers,
+    tmMismatches: formTmMismatches
+  } = await buildFormLearnsets(moveSlugSet, tmByNumber, baseSpeciesById);
+
+  console.log(`\n=== FORM COVERAGE (M16-A2 Job 2) ===`);
+  console.log(`Forms total: ${forms.length} (expected 16)`);
+  for (const e of formFixtureEntries) {
+    console.log(
+      `  ${e.slug.padEnd(20)} speciesId=${String(e.speciesId).padStart(3)} types=${e.headerTypes.padEnd(16)} ` +
+        `levelUp=${e.levelUpRowCount} (base ${e.baseLevelUpRowCount}) tm=${e.tmRowCount} (base ${e.baseTmRowCount}) revid=${e.revid}`
+    );
+  }
+  console.log(`Form unmapped move slugs: ${formUnmappedSlugs.size} -> ${JSON.stringify([...formUnmappedSlugs])}`);
+  console.log(`Form unknown TM numbers: ${formUnknownTmNumbers.length} -> ${JSON.stringify(formUnknownTmNumbers)}`);
+  console.log(`Form TM move mismatches: ${formTmMismatches.length} -> ${JSON.stringify(formTmMismatches)}`);
+
   const out = {
     source:
       "Bulbapedia, per-species pages (\"<Name> (Pokémon)\"), Level-up/TM ZA blocks. " +
@@ -455,13 +628,33 @@ async function main() {
       "(Alolan/Galarian/Hisuian forms, Female Meowstic/Indeedee, Low Key Toxtricity, Hoopa Unbound, Eternal " +
       "Flower Floette, etc.), only the FIRST (base-form) table is captured here -- confirmed per species to " +
       "match the dex entry's own types. Alternate-form learnsets measured to differ materially (not just a " +
-      "single signature move) and are NOT in this dataset; left for a form-level dataset (M16).",
+      "single signature move) and are NOT in this dataset for `species`; a `forms` array (M16-A2 Job 2) now " +
+      "additionally captures the 16 regional-form Z-A learnsets that appear as their own rows in Z-A's " +
+      "Lumiose City / Hyperspace dex lists (raichu-alola, slowpoke-galar, slowbro-galar, slowking-galar, " +
+      "stunfisk-galar, sliggoo-hisui, goodra-hisui, avalugg-hisui, meowth-alola, persian-alola, marowak-alola, " +
+      "meowth-galar, farfetchd-galar, yamask-galar, mr-mime-galar, qwilfish-hisui) -- sourced from the SAME " +
+      "species pages as `species` (the alternate-form HEADED block, selected by matching the block header's " +
+      "own type arguments against PokeAPI's real variety types; see seed-za-learnsets.mjs's FORM_TARGETS " +
+      "comment). Every OTHER alternate-form learnset this project doesn't yet model (Female Meowstic/Indeedee, " +
+      "Low Key Toxtricity, Hoopa Unbound, Eternal Flower Floette, Rotom's TM-header anomaly notwithstanding) " +
+      "remains out of scope, left for a later form-level dataset.",
     capturedAt: FIXTURE_DATE,
-    species: outSpecies
+    species: outSpecies,
+    forms
   };
 
   mkdirSync(dirname(OUT_PATH), { recursive: true });
   writeOut(OUT_PATH, JSON.stringify(out, null, 2) + "\n", DRY_RUN);
+
+  const formsFixture = {
+    capturedAt: FIXTURE_DATE,
+    formsCount: forms.length,
+    unmappedSlugs: [...formUnmappedSlugs],
+    unknownTmNumbers: formUnknownTmNumbers,
+    tmMismatches: formTmMismatches,
+    entries: formFixtureEntries
+  };
+  writeOut(FORMS_FIXTURE_PATH, JSON.stringify(formsFixture, null, 2) + "\n", DRY_RUN);
 
   const fixture = {
     capturedAt: FIXTURE_DATE,
@@ -485,6 +678,7 @@ async function main() {
 
   console.log(`\nWrote ${OUT_PATH}`);
   console.log(`Wrote ${FIXTURE_PATH}`);
+  console.log(`Wrote ${FORMS_FIXTURE_PATH}`);
 }
 
 main().catch((err) => handleSeedResult(err, DRY_RUN));

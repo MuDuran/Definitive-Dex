@@ -1,0 +1,185 @@
+{
+  "capturedAt": "2026-09-13",
+  "formsCount": 16,
+  "unmappedSlugs": [],
+  "unknownTmNumbers": [],
+  "tmMismatches": [],
+  "entries": [
+    {
+      "slug": "raichu-alola",
+      "speciesId": 26,
+      "pageTitle": "Raichu (Pokémon)",
+      "revid": 4621443,
+      "headerTypes": "electric/psychic",
+      "levelUpRowCount": 16,
+      "tmRowCount": 36,
+      "baseLevelUpRowCount": 16,
+      "baseTmRowCount": 34
+    },
+    {
+      "slug": "meowth-alola",
+      "speciesId": 52,
+      "pageTitle": "Meowth (Pokémon)",
+      "revid": 4626291,
+      "headerTypes": "dark",
+      "levelUpRowCount": 16,
+      "tmRowCount": 41,
+      "baseLevelUpRowCount": 13,
+      "baseTmRowCount": 40
+    },
+    {
+      "slug": "meowth-galar",
+      "speciesId": 52,
+      "pageTitle": "Meowth (Pokémon)",
+      "revid": 4626291,
+      "headerTypes": "steel",
+      "levelUpRowCount": 15,
+      "tmRowCount": 51,
+      "baseLevelUpRowCount": 13,
+      "baseTmRowCount": 40
+    },
+    {
+      "slug": "persian-alola",
+      "speciesId": 53,
+      "pageTitle": "Persian (Pokémon)",
+      "revid": 4623312,
+      "headerTypes": "dark",
+      "levelUpRowCount": 18,
+      "tmRowCount": 46,
+      "baseLevelUpRowCount": 15,
+      "baseTmRowCount": 45
+    },
+    {
+      "slug": "slowpoke-galar",
+      "speciesId": 79,
+      "pageTitle": "Slowpoke (Pokémon)",
+      "revid": 4626615,
+      "headerTypes": "psychic",
+      "levelUpRowCount": 12,
+      "tmRowCount": 35,
+      "baseLevelUpRowCount": 12,
+      "baseTmRowCount": 36
+    },
+    {
+      "slug": "slowbro-galar",
+      "speciesId": 80,
+      "pageTitle": "Slowbro (Pokémon)",
+      "revid": 4626617,
+      "headerTypes": "poison/psychic",
+      "levelUpRowCount": 15,
+      "tmRowCount": 55,
+      "baseLevelUpRowCount": 13,
+      "baseTmRowCount": 48
+    },
+    {
+      "slug": "farfetchd-galar",
+      "speciesId": 83,
+      "pageTitle": "Farfetch'd (Pokémon)",
+      "revid": 4620920,
+      "headerTypes": "fighting",
+      "levelUpRowCount": 18,
+      "tmRowCount": 28,
+      "baseLevelUpRowCount": 17,
+      "baseTmRowCount": 26
+    },
+    {
+      "slug": "marowak-alola",
+      "speciesId": 105,
+      "pageTitle": "Marowak (Pokémon)",
+      "revid": 4627539,
+      "headerTypes": "fire/ghost",
+      "levelUpRowCount": 17,
+      "tmRowCount": 48,
+      "baseLevelUpRowCount": 14,
+      "baseTmRowCount": 39
+    },
+    {
+      "slug": "mr-mime-galar",
+      "speciesId": 122,
+      "pageTitle": "Mr. Mime (Pokémon)",
+      "revid": 4627611,
+      "headerTypes": "ice/psychic",
+      "levelUpRowCount": 21,
+      "tmRowCount": 51,
+      "baseLevelUpRowCount": 20,
+      "baseTmRowCount": 47
+    },
+    {
+      "slug": "slowking-galar",
+      "speciesId": 199,
+      "pageTitle": "Slowking (Pokémon)",
+      "revid": 4626616,
+      "headerTypes": "poison/psychic",
+      "levelUpRowCount": 17,
+      "tmRowCount": 58,
+      "baseLevelUpRowCount": 15,
+      "baseTmRowCount": 50
+    },
+    {
+      "slug": "qwilfish-hisui",
+      "speciesId": 211,
+      "pageTitle": "Qwilfish (Pokémon)",
+      "revid": 4626612,
+      "headerTypes": "dark/poison",
+      "levelUpRowCount": 16,
+      "tmRowCount": 34,
+      "baseLevelUpRowCount": 14,
+      "baseTmRowCount": 35
+    },
+    {
+      "slug": "yamask-galar",
+      "speciesId": 562,
+      "pageTitle": "Yamask (Pokémon)",
+      "revid": 4627547,
+      "headerTypes": "ground/ghost",
+      "levelUpRowCount": 13,
+      "tmRowCount": 31,
+      "baseLevelUpRowCount": 13,
+      "baseTmRowCount": 27
+    },
+    {
+      "slug": "stunfisk-galar",
+      "speciesId": 618,
+      "pageTitle": "Stunfisk (Pokémon)",
+      "revid": 4625719,
+      "headerTypes": "ground/steel",
+      "levelUpRowCount": 14,
+      "tmRowCount": 27,
+      "baseLevelUpRowCount": 13,
+      "baseTmRowCount": 24
+    },
+    {
+      "slug": "sliggoo-hisui",
+      "speciesId": 705,
+      "pageTitle": "Sliggoo (Pokémon)",
+      "revid": 4628759,
+      "headerTypes": "steel/dragon",
+      "levelUpRowCount": 15,
+      "tmRowCount": 27,
+      "baseLevelUpRowCount": 14,
+      "baseTmRowCount": 22
+    },
+    {
+      "slug": "goodra-hisui",
+      "speciesId": 706,
+      "pageTitle": "Goodra (Pokémon)",
+      "revid": 4628760,
+      "headerTypes": "steel/dragon",
+      "levelUpRowCount": 19,
+      "tmRowCount": 41,
+      "baseLevelUpRowCount": 16,
+      "baseTmRowCount": 36
+    },
+    {
+      "slug": "avalugg-hisui",
+      "speciesId": 713,
+      "pageTitle": "Avalugg (Pokémon)",
+      "revid": 4628751,
+      "headerTypes": "ice/rock",
+      "levelUpRowCount": 17,
+      "tmRowCount": 32,
+      "baseLevelUpRowCount": 15,
+      "baseTmRowCount": 28
+    }
+  ]
+}

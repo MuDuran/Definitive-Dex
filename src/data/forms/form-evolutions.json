@@ -1,0 +1,2504 @@
+{
+  "source": "Bulbapedia species pages (evolution data / Evobox templates), Yamask (Pokémon), Runerigus (Pokémon), Eevee (Pokémon), Thunder Stone, Stantler (Pokémon), Qwilfish (Pokémon), and PokeAPI /evolution-chain/{id} for cross-check",
+  "capturedAt": "2026-09-13",
+  "rowCount": 73,
+  "rows": [
+    {
+      "id": "fe-000",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon"
+      ],
+      "from": {
+        "speciesId": 19
+      },
+      "to": {
+        "speciesId": 20
+      },
+      "method": {
+        "kind": "levelNight",
+        "level": 20
+      },
+      "source": {
+        "title": "Rattata (Pokémon)",
+        "revid": 4622980,
+        "quote": "In {{game4|SMUSUM}}, {{rf|Alolan}} Rattata [[Evolution|evolve]]s into Alolan Raticate when [[level]]ed up at [[Time-based Evolution|night]] starting at level 20."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-001",
+      "games": [
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "from": {
+        "speciesId": 19
+      },
+      "to": {
+        "speciesId": 20
+      },
+      "method": {
+        "kind": "level",
+        "level": 20
+      },
+      "source": {
+        "title": "Rattata (Pokémon)",
+        "revid": 4622980,
+        "quote": "In {{LGPE}}, there is no [[time]] mechanic, so Alolan Rattata evolves starting at level 20, regardless of the time on the system clock."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-002",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 27
+      },
+      "to": {
+        "speciesId": 28
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "ice-stone"
+      },
+      "source": {
+        "title": "Sandshrew (Pokémon)",
+        "revid": 4628846,
+        "quote": "evo1={{Bag/s|Ice Stone|SV}}<br>{{color2|000|Ice Stone}}"
+      },
+      "pokeapi": {
+        "chainId": 11,
+        "agrees": "partial",
+        "note": "PokeAPI tags only version_group the-isle-of-armor; the 8-game list is Bulbapedia-availability-derived, not PokeAPI-derived"
+      },
+      "inferred": true
+    },
+    {
+      "id": "fe-003",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 37
+      },
+      "to": {
+        "speciesId": 38
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "ice-stone"
+      },
+      "source": {
+        "title": "Vulpix (Pokémon)",
+        "revid": 4624912,
+        "quote": "evo1={{Bag/s|Ice Stone|SV}}<br>{{color2|000|Ice Stone}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-004",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 50
+      },
+      "to": {
+        "speciesId": 51
+      },
+      "method": {
+        "kind": "level",
+        "level": 26
+      },
+      "source": {
+        "title": "Diglett (Pokémon)",
+        "revid": 4623307,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 26}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-005",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 74
+      },
+      "to": {
+        "speciesId": 75
+      },
+      "method": {
+        "kind": "level",
+        "level": 25
+      },
+      "source": {
+        "title": "Geodude (Pokémon)",
+        "revid": 4629303,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 25}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-006",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 75
+      },
+      "to": {
+        "speciesId": 76
+      },
+      "method": {
+        "kind": "trade"
+      },
+      "source": {
+        "title": "Geodude (Pokémon)",
+        "revid": 4629303,
+        "quote": "evo2=[[File:Link Trade icon SV.png|40px|link=Trade]]<br>{{color2|000|Trade}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-007",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 75
+      },
+      "to": {
+        "speciesId": 76
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "linking-cord"
+      },
+      "source": {
+        "title": "Geodude (Pokémon)",
+        "revid": 4629303,
+        "quote": "evo2=[[File:Link Trade icon SV.png|40px|link=Trade]]<br>{{color2|000|Trade}}<br><big><big>→</big></big><br>{{bag/s|Linking Cord|LA}}<br>{{color2|000|Linking Cord}}<br><small>{{gameIcon|LA}} only</small>"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-008",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 88
+      },
+      "to": {
+        "speciesId": 89
+      },
+      "method": {
+        "kind": "level",
+        "level": 38
+      },
+      "source": {
+        "title": "Grimer (Pokémon)",
+        "revid": 4610955,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 38}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-009",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 52
+      },
+      "to": {
+        "speciesId": 53
+      },
+      "method": {
+        "kind": "happiness"
+      },
+      "source": {
+        "title": "Meowth (Pokémon)",
+        "revid": 4626291,
+        "quote": "{{rf|Alolan}} Meowth evolves into Alolan Persian when [[friendship Evolution|leveled up with high friendship]]."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-010",
+      "games": [
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "from": {
+        "speciesId": 52
+      },
+      "to": {
+        "speciesId": 53
+      },
+      "method": {
+        "kind": "level",
+        "level": 28
+      },
+      "source": {
+        "title": "Meowth (Pokémon)",
+        "revid": 4626291,
+        "quote": "In {{LGPE}}, Alolan Meowth evolves into Alolan Persian starting at level 28."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-011",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon"
+      ],
+      "from": {
+        "speciesId": 102
+      },
+      "to": {
+        "speciesId": 103
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "leaf-stone"
+      },
+      "source": {
+        "title": "Exeggcute (Pokémon)",
+        "revid": 4627573,
+        "quote": "evo1b={{Bag/s|Leaf Stone|SV}} + [[File:Alola Champion Ribbon VIII.png|40px|link=Alola]]<br>{{color2|000|Leaf Stone}}<br>in {{color2|000|Alola}}"
+      },
+      "pokeapi": {
+        "chainId": 45,
+        "agrees": "partial",
+        "note": "PokeAPI chain 45 tags only sun-moon; ultra-sun/ultra-moon are the same debut-generation inheritance, not independently PokeAPI-tagged."
+      },
+      "note": "In Alola branch."
+    },
+    {
+      "id": "fe-012",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "brilliant-diamond",
+        "shining-pearl",
+        "sword",
+        "shield",
+        "legends-arceus",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 102
+      },
+      "to": {
+        "speciesId": 103
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "leaf-stone"
+      },
+      "source": {
+        "title": "Exeggcute (Pokémon)",
+        "revid": 4627573,
+        "quote": "evo1a={{Bag/s|Leaf Stone|SV}}<br>{{color2|000|Leaf Stone}}<br>outside of {{color2|000|Alola}}"
+      },
+      "pokeapi": {
+        "chainId": 45,
+        "agrees": "partial",
+        "note": "PokeAPI chain 45 tags only red-blue for this leg's item/trigger; the 28-game list beyond that is dex-membership-derived, not PokeAPI-derived (same situation as fe-002, graded partial there)."
+      },
+      "note": "Outside of Alola branch."
+    },
+    {
+      "id": "fe-013",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sword",
+        "shield",
+        "legends-za",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 104
+      },
+      "to": {
+        "speciesId": 105
+      },
+      "method": {
+        "kind": "level",
+        "level": 28
+      },
+      "source": {
+        "title": "Cubone (Pokémon)",
+        "revid": 4627538,
+        "quote": "evo1a={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 28}}<br>outside of {{color2|000|Alola}}"
+      },
+      "pokeapi": {
+        "chainId": 46,
+        "agrees": "partial",
+        "note": "PokeAPI chain 46 has no legends-za detail (chain 106, for a different species pair, does carry one -- see fe-036); this legends-za leg is curation-only."
+      },
+      "inferred": true,
+      "note": "Outside of Alola branch."
+    },
+    {
+      "id": "fe-014",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon"
+      ],
+      "from": {
+        "speciesId": 104
+      },
+      "to": {
+        "speciesId": 105
+      },
+      "method": {
+        "kind": "levelNight",
+        "level": 28
+      },
+      "source": {
+        "title": "Cubone (Pokémon)",
+        "revid": 4627538,
+        "quote": "evo1b={{Bag/s|Rare Candy|SV}} + [[File:Alola Champion Ribbon VIII.png|40px|link=Alola]]<br>[[File:Night Icon SV.png|40px|link=Time]]<br>{{color2|000|Level|Level 28}}<br>in {{color2|000|Alola}}<br><small>at {{color2|000|time|night}}</small>"
+      },
+      "pokeapi": {
+        "chainId": 46,
+        "agrees": true
+      },
+      "note": "Alolan branch (in Alola)"
+    },
+    {
+      "id": "fe-015",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 109
+      },
+      "to": {
+        "speciesId": 110
+      },
+      "method": {
+        "kind": "level",
+        "level": 35
+      },
+      "source": {
+        "title": "Koffing (Pokémon)",
+        "revid": 4611039,
+        "quote": "evo1a={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 35}}<br>outside of {{color2|000|Galar}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "Outside of Galar branch."
+    },
+    {
+      "id": "fe-016",
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 109
+      },
+      "to": {
+        "speciesId": 110
+      },
+      "method": {
+        "kind": "level",
+        "level": 35
+      },
+      "source": {
+        "title": "Koffing (Pokémon)",
+        "revid": 4611039,
+        "quote": "evo1b={{Bag/s|Rare Candy|SV}} + [[File:Galar Champion Ribbon VIII.png|40px|link=Galar]]<br>{{color2|000|Level|Level 35}}<br>in {{color2|000|Galar}}"
+      },
+      "pokeapi": {
+        "chainId": 49,
+        "agrees": true,
+        "note": "PokeAPI [vg=sword-shield] trigger=level-up min_level=35 region=galar"
+      },
+      "note": "In Galar branch."
+    },
+    {
+      "id": "fe-017",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-za",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 439
+      },
+      "to": {
+        "speciesId": 122
+      },
+      "method": {
+        "kind": "knownMove",
+        "move": "mimic"
+      },
+      "source": {
+        "title": "Mime Jr. (Pokémon)",
+        "revid": 4627614,
+        "quote": "evo1={{bag/s|Rare Candy|SV}} + [[File:Bag TM Normal SV Sprite.png|40px|link=Mimic (move)]]<br>{{color2|000|Level|Level up}}<br>knowing {{color2|000|Mimic (move)|Mimic}}<br>outside of {{color2|000|Galar}}"
+      },
+      "pokeapi": {
+        "chainId": 57,
+        "agrees": "partial",
+        "note": "PokeAPI chain 57 has no legends-za detail; this legends-za leg is curation-only (dex membership)."
+      },
+      "inferred": true,
+      "note": "Outside of Galar branch."
+    },
+    {
+      "id": "fe-018",
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 439
+      },
+      "to": {
+        "speciesId": 122
+      },
+      "method": {
+        "kind": "knownMove",
+        "move": "mimic"
+      },
+      "source": {
+        "title": "Mime Jr. (Pokémon)",
+        "revid": 4627614,
+        "quote": "evo1={{bag/s|Rare Candy|SV}} + [[File:Bag TM Normal SV Sprite.png|40px|link=Mimic (move)]] + [[File:Galar Champion Ribbon VIII.png|40px|link=Galar]]<br>{{color2|000|Level|Level up}}<br>knowing {{color2|000|Mimic (move)|Mimic}}<br>in {{color2|000|Galar}}"
+      },
+      "pokeapi": {
+        "chainId": 57,
+        "agrees": true
+      },
+      "note": "In Galar branch."
+    },
+    {
+      "id": "fe-019",
+      "games": [
+        "sword",
+        "shield",
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 122,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 866
+      },
+      "method": {
+        "kind": "level",
+        "level": 42
+      },
+      "source": {
+        "title": "Mime Jr. (Pokémon)",
+        "revid": 4627614,
+        "quote": "evo2={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 42}}"
+      },
+      "pokeapi": {
+        "chainId": 57,
+        "agrees": "partial",
+        "note": "PokeAPI has sword-shield only; legends-za leg added from Mr. Rime being a Hyperspace-dex row (Mega Dimension) with an unbranched level-42 method and no cited Z-A-specific override"
+      },
+      "inferred": true
+    },
+    {
+      "id": "fe-020",
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 52,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 863
+      },
+      "method": {
+        "kind": "level",
+        "level": 28
+      },
+      "source": {
+        "title": "Meowth (Pokémon)",
+        "revid": 4626291,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 28}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-021",
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 562,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 867
+      },
+      "method": {
+        "kind": "damageTaken",
+        "damage": 49,
+        "location": "dusty-bowl"
+      },
+      "source": {
+        "title": "Yamask (Pokémon)",
+        "revid": 4627547,
+        "quote": "In {{g|Sword and Shield}}, the arch to evolve Galarian Yamask is a rock formation in the [[Dusty Bowl]]; in {{g|Legends: Z-A}}, it is the bridges above the [[Coulant Waterway]]."
+      },
+      "pokeapi": {
+        "chainId": 287,
+        "agrees": "partial",
+        "note": "PokeAPI trigger/min_damage_taken agree for sword-shield; it has no legends-za detail at all (that gap is fe-021b's own row, not this one's)."
+      }
+    },
+    {
+      "id": "fe-022",
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 83,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 865
+      },
+      "method": {
+        "kind": "criticalHits",
+        "hits": 3,
+        "item": "leek"
+      },
+      "source": {
+        "title": "Farfetch'd (Pokémon)",
+        "revid": 4620920,
+        "quote": "evo1=[[File:Dream Stick Sprite.png|36px|link=Leek]] {{bag/s|Dire Hit|SV}}<br>Land three {{color2|000|critical hit|critical hits}}<br>in one battle"
+      },
+      "pokeapi": {
+        "chainId": 35,
+        "agrees": "partial",
+        "note": "PokeAPI chain 35 tags trigger=three-critical-hits for sword-shield only, with no item/leek field (a Bulbapedia-only detail); this row makes no scarlet-violet claim to reconcile."
+      }
+    },
+    {
+      "id": "fe-023",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 264,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 862
+      },
+      "method": {
+        "kind": "levelNight",
+        "level": 35
+      },
+      "source": {
+        "title": "Obstagoon (Pokémon)",
+        "revid": 4611186,
+        "quote": "evo2={{bag/s|Rare Candy|SV}} + [[File:Night Icon SV.png|40px|link=Time]]<br>{{color2|000|Level|Level 35}}<br><small>at {{color2|000|Time|night}}</small>"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-024",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 263,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 264,
+        "form": "galar"
+      },
+      "method": {
+        "kind": "level",
+        "level": 20
+      },
+      "source": {
+        "title": "Obstagoon (Pokémon)",
+        "revid": 4611186,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 20}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-025",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 222,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 864
+      },
+      "method": {
+        "kind": "level",
+        "level": 38
+      },
+      "source": {
+        "title": "Corsola (Pokémon)",
+        "revid": 4628836,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 38}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-026",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 79,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 80,
+        "form": "galar"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "galarica-cuff"
+      },
+      "source": {
+        "title": "Slowpoke (Pokémon)",
+        "revid": 4626615,
+        "quote": "evo1a={{Bag/s|Galarica Cuff|SV}}<br>{{color2|000|Galarica Cuff}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-027",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 79,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 199,
+        "form": "galar"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "galarica-wreath"
+      },
+      "source": {
+        "title": "Slowpoke (Pokémon)",
+        "revid": 4626615,
+        "quote": "evo1b={{Bag/s|Galarica Wreath|SV}}<br>{{color2|000|Galarica Wreath}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-028",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "brilliant-diamond",
+        "shining-pearl",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 79
+      },
+      "to": {
+        "speciesId": 80
+      },
+      "method": {
+        "kind": "level",
+        "level": 37
+      },
+      "source": {
+        "title": "Slowpoke (Pokémon)",
+        "revid": 4626615,
+        "quote": "evo1a={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 37}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-029",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "brilliant-diamond",
+        "shining-pearl",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 79
+      },
+      "to": {
+        "speciesId": 199
+      },
+      "method": {
+        "kind": "tradeItem",
+        "item": "kings-rock"
+      },
+      "source": {
+        "title": "Slowpoke (Pokémon)",
+        "revid": 4626615,
+        "quote": "evo1b=[[File:Link Trade icon SV.png|40px|link=Trade]] + {{Bag/s|King's Rock|SV}}<br>{{color2|000|Trade}}<br>holding {{color2|000|King's Rock}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-030",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 554,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 555,
+        "form": "galar"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "ice-stone"
+      },
+      "source": {
+        "title": "Darumaka (Pokémon)",
+        "revid": 4610783,
+        "quote": "evo1={{Bag/s|Ice Stone|SV}}<br>{{color2|000|Ice Stone}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-031",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 554
+      },
+      "to": {
+        "speciesId": 555
+      },
+      "method": {
+        "kind": "level",
+        "level": 35
+      },
+      "source": {
+        "title": "Darumaka (Pokémon)",
+        "revid": 4610783,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 35}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-032",
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 215,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 903
+      },
+      "method": {
+        "kind": "levelHoldingItem",
+        "item": "razor-claw",
+        "time": "day"
+      },
+      "source": {
+        "title": "Sneasel (Pokémon)",
+        "revid": 4611374,
+        "quote": "evo1={{bag/s|Rare Candy|SV}} + {{Bag/s|Razor Claw|SV}} + [[File:Day Icon SV.png|40px|link=Time]]<br>{{color2|000|Level|Level up}}<br>holding {{color2|000|Razor Claw}}<br><small>during the {{color2|000|Time|day}}</small>"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "This row now covers only the non-PLA (HOME-transfer) leg; PokeAPI has no scarlet-violet detail for this chain at all (chain 109 is legends-arceus only) -- see fe-032b for the PLA leg and its documented chain-agreement exemption."
+      },
+      "inferred": true
+    },
+    {
+      "id": "fe-033",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 215
+      },
+      "to": {
+        "speciesId": 461
+      },
+      "method": {
+        "kind": "levelHoldingItem",
+        "item": "razor-claw",
+        "time": "night"
+      },
+      "source": {
+        "title": "Sneasel (Pokémon)",
+        "revid": 4611374,
+        "quote": "evo1={{bag/s|Rare Candy|SV}} + {{Bag/s|Razor Claw|SV}} + [[File:Night Icon SV.png|40px|link=Time]]<br>{{color2|000|Level|Level up}}<br>holding {{color2|000|Razor Claw}}<br><small>at {{color2|000|Time|night}}</small>"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "This row now covers only the non-PLA leg; see fe-033b for the PLA leg and its documented chain-agreement exemption."
+      }
+    },
+    {
+      "id": "fe-034",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 211,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 904
+      },
+      "method": {
+        "kind": "useMoveStyle",
+        "move": "barb-barrage",
+        "count": 20,
+        "style": "strong"
+      },
+      "source": {
+        "title": "Qwilfish (Pokémon)",
+        "revid": 4626612,
+        "quote": "Use {{mcolor|Barb Barrage|000}}<br> in the {{color2|000|Move mastery|strong style}} 20 times<br><small>{{gameIcon|LA}} only</small>"
+      },
+      "pokeapi": {
+        "chainId": 106,
+        "agrees": true,
+        "note": "PokeAPI trigger strong-style-move"
+      }
+    },
+    {
+      "id": "fe-035",
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 211,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 904
+      },
+      "method": {
+        "kind": "knownMove",
+        "move": "barb-barrage",
+        "patch": "3.0.0"
+      },
+      "source": {
+        "title": "Qwilfish (Pokémon)",
+        "revid": 4626612,
+        "quote": "From {{g|Scarlet and Violet}}'s 3.0.0 update onward, {{rf|Hisuian}} Qwilfish evolves into {{p|Overqwil}} when leveled up while knowing {{m|Barb Barrage}}."
+      },
+      "pokeapi": {
+        "chainId": 106,
+        "agrees": true,
+        "note": "PokeAPI trigger level-up known_move=barb-barrage, scarlet-violet"
+      }
+    },
+    {
+      "id": "fe-036",
+      "games": [
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 211,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 904
+      },
+      "method": {
+        "kind": "landHitsWithMove",
+        "move": "barb-barrage",
+        "count": 20
+      },
+      "source": {
+        "title": "Qwilfish (Pokémon)",
+        "revid": 4626612,
+        "quote": "[[File:Bag TM Poison SV Sprite.png|40px|link=Barb Barrage (move)]]<br>Land 20 hits with<br>{{mcolor|Barb Barrage|000}}<br><small>{{gameIcon|ZA}} only</small>"
+      },
+      "pokeapi": {
+        "chainId": 106,
+        "agrees": true,
+        "note": "PokeAPI trigger use-move, min_move_count=20, used_move=barb-barrage"
+      }
+    },
+    {
+      "id": "fe-037",
+      "games": [
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 58,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 59,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "fire-stone"
+      },
+      "source": {
+        "title": "Growlithe (Pokémon)",
+        "revid": 4625057,
+        "quote": "evo1={{Bag/s|Fire Stone|SV}}<br>{{color2|000|Fire Stone}}"
+      },
+      "pokeapi": {
+        "chainId": 25,
+        "agrees": "partial",
+        "note": "PokeAPI tags legends-arceus only; scarlet/violet kept as inferred (HOME-transfer availability, Paldea-dex article rev 4529730 trivia)"
+      },
+      "inferred": true
+    },
+    {
+      "id": "fe-038",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 100,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 101,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "leaf-stone"
+      },
+      "source": {
+        "title": "Voltorb (Pokémon)",
+        "revid": 4611496,
+        "quote": "evo1={{Bag/s|Leaf Stone|SV}}<br>{{color2|000|Leaf Stone}}"
+      },
+      "pokeapi": {
+        "chainId": 44,
+        "agrees": true
+      }
+    },
+    {
+      "id": "fe-039",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 100
+      },
+      "to": {
+        "speciesId": 101
+      },
+      "method": {
+        "kind": "level",
+        "level": 30
+      },
+      "source": {
+        "title": "Voltorb (Pokémon)",
+        "revid": 4611496,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 30}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-040",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 570,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 571,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "level",
+        "level": 30
+      },
+      "source": {
+        "title": "Zorua (Pokémon)",
+        "revid": 4626383,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 30}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-041",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 722
+      },
+      "to": {
+        "speciesId": 723
+      },
+      "method": {
+        "kind": "level",
+        "level": 17
+      },
+      "source": {
+        "title": "Dartrix (Pokémon)",
+        "revid": 4610782,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 17}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-042",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 723
+      },
+      "to": {
+        "speciesId": 724
+      },
+      "method": {
+        "kind": "level",
+        "level": 34
+      },
+      "source": {
+        "title": "Dartrix (Pokémon)",
+        "revid": 4610782,
+        "quote": "evo2a={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 34}}<br>outside of {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "Outside of Hisui branch."
+    },
+    {
+      "id": "fe-043",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 723
+      },
+      "to": {
+        "speciesId": 724,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "level",
+        "level": 36
+      },
+      "source": {
+        "title": "Dartrix (Pokémon)",
+        "revid": 4610782,
+        "quote": "evo2b={{bag/s|Rare Candy|SV}} + [[File:Hisui Ribbon IX.png|40px|link=Hisui]]<br>{{color2|000|Level|Level 36}}<br>in {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "In Hisui branch."
+    },
+    {
+      "id": "fe-044",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "heartgold",
+        "soulsilver",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 155
+      },
+      "to": {
+        "speciesId": 156
+      },
+      "method": {
+        "kind": "level",
+        "level": 14
+      },
+      "source": {
+        "title": "Quilava (Pokémon)",
+        "revid": 4611271,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 14}}<br><small>(17 in {{gameIcon|LA}})</small>"
+      },
+      "pokeapi": {
+        "chainId": 80,
+        "agrees": true,
+        "note": "PokeAPI [vg=gold-silver] trigger=level-up min_level=14 (non-PLA games inherit this)"
+      }
+    },
+    {
+      "id": "fe-045",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "heartgold",
+        "soulsilver",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 156
+      },
+      "to": {
+        "speciesId": 157
+      },
+      "method": {
+        "kind": "level",
+        "level": 36
+      },
+      "source": {
+        "title": "Quilava (Pokémon)",
+        "revid": 4611271,
+        "quote": "evo2a={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 36}}<br>outside of {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "Outside of Hisui branch."
+    },
+    {
+      "id": "fe-046",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 156
+      },
+      "to": {
+        "speciesId": 157,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "level",
+        "level": 36
+      },
+      "source": {
+        "title": "Quilava (Pokémon)",
+        "revid": 4611271,
+        "quote": "evo2b={{Bag/s|Rare Candy|SV}} + [[File:Hisui Ribbon IX.png|40px|link=Hisui]]<br>{{color2|000|Level|Level 36}}<br>in {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "In Hisui branch."
+    },
+    {
+      "id": "fe-047",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 501
+      },
+      "to": {
+        "speciesId": 502
+      },
+      "method": {
+        "kind": "level",
+        "level": 17
+      },
+      "source": {
+        "title": "Dewott (Pokémon)",
+        "revid": 4610792,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 17}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-048",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 502
+      },
+      "to": {
+        "speciesId": 503
+      },
+      "method": {
+        "kind": "level",
+        "level": 36
+      },
+      "source": {
+        "title": "Dewott (Pokémon)",
+        "revid": 4610792,
+        "quote": "evo2a={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 36}}<br>outside of {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "Outside of Hisui branch."
+    },
+    {
+      "id": "fe-049",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 502
+      },
+      "to": {
+        "speciesId": 503,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "level",
+        "level": 36
+      },
+      "source": {
+        "title": "Dewott (Pokémon)",
+        "revid": 4610792,
+        "quote": "evo2b={{bag/s|Rare Candy|SV}} + [[File:Hisui Ribbon IX.png|40px|link=Hisui]]<br>{{color2|000|Level|Level 36}}<br>in {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "In Hisui branch."
+    },
+    {
+      "id": "fe-050",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 548
+      },
+      "to": {
+        "speciesId": 549
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "sun-stone"
+      },
+      "source": {
+        "title": "Petilil (Pokémon)",
+        "revid": 4611226,
+        "quote": "evo1a={{Bag/s|Sun Stone|SV}}<br>{{color2|000|Sun Stone}}<br>outside of {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "Outside of Hisui branch."
+    },
+    {
+      "id": "fe-051",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 548
+      },
+      "to": {
+        "speciesId": 549,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "sun-stone"
+      },
+      "source": {
+        "title": "Petilil (Pokémon)",
+        "revid": 4611226,
+        "quote": "evo1b={{Bag/s|Sun Stone|SV}} + [[File:Hisui Ribbon IX.png|40px|link=Hisui]]<br>{{color2|000|Sun Stone}}<br>in {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "In Hisui branch."
+    },
+    {
+      "id": "fe-052",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 627
+      },
+      "to": {
+        "speciesId": 628
+      },
+      "method": {
+        "kind": "level",
+        "level": 54
+      },
+      "source": {
+        "title": "Rufflet (Pokémon)",
+        "revid": 4612341,
+        "quote": "evo1a={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 54}}<br>outside of {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "Outside of Hisui branch."
+    },
+    {
+      "id": "fe-053",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 627
+      },
+      "to": {
+        "speciesId": 628,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "level",
+        "level": 54
+      },
+      "source": {
+        "title": "Rufflet (Pokémon)",
+        "revid": 4612341,
+        "quote": "evo1b={{bag/s|Rare Candy|SV}} + [[File:Hisui Ribbon IX.png|40px|link=Hisui]]<br>{{color2|000|Level|Level 54}}<br>in {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "In Hisui branch."
+    },
+    {
+      "id": "fe-054",
+      "games": [
+        "x",
+        "y",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 704
+      },
+      "to": {
+        "speciesId": 705
+      },
+      "method": {
+        "kind": "level",
+        "level": 40
+      },
+      "source": {
+        "title": "Goomy (Pokémon)",
+        "revid": 4628758,
+        "quote": "evo1a={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 40}}<br>outside of {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "inferred": true,
+      "note": "legends-za added: base (non-Hisuian) Goomy is a native Kalos/Lumiose-dex species (src/data/dex/lumiose-city.json), so this unbranched level-40 method applies there too -- Bulbapedia's own species page never names Z-A explicitly."
+    },
+    {
+      "id": "fe-055",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 704
+      },
+      "to": {
+        "speciesId": 705,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "level",
+        "level": 40
+      },
+      "source": {
+        "title": "Goomy (Pokémon)",
+        "revid": 4628758,
+        "quote": "evo1b={{Bag/s|Rare Candy|SV}} + [[File:Hisui Ribbon IX.png|40px|link=Hisui]]<br>{{color2|000|Level|Level 40}}<br>in {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "In Hisui branch."
+    },
+    {
+      "id": "fe-056",
+      "games": [
+        "x",
+        "y",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 705
+      },
+      "to": {
+        "speciesId": 706
+      },
+      "method": {
+        "kind": "rain",
+        "level": 50
+      },
+      "source": {
+        "title": "Goomy (Pokémon)",
+        "revid": 4628758,
+        "quote": "evo2a={{Bag/s|Rare Candy|SV}} + [[File:Rain icon SwSh.png|40px]]<br>{{color2|000|Level|Level 50}}<br><small>(during {{color2|000|rain}})</small>"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "inferred": true,
+      "note": "legends-za added: base (non-Hisuian) Sliggoo is a native Kalos/Lumiose-dex species, so this unbranched rain-at-level-50 method applies there too -- Bulbapedia's own species page never names Z-A explicitly."
+    },
+    {
+      "id": "fe-057",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 705,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 706,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "rain",
+        "level": 50
+      },
+      "source": {
+        "title": "Goomy (Pokémon)",
+        "revid": 4628758,
+        "quote": "evo2b={{Bag/s|Rare Candy|SV}} + [[File:Rain icon SwSh.png|40px]]<br>{{color2|000|Level|Level 50}}<br><small>(during {{color2|000|rain}})</small>"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-058",
+      "games": [
+        "x",
+        "y",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 712
+      },
+      "to": {
+        "speciesId": 713
+      },
+      "method": {
+        "kind": "level",
+        "level": 37
+      },
+      "source": {
+        "title": "Bergmite (Pokémon)",
+        "revid": 4623434,
+        "quote": "evo1a={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 37}}<br>outside of {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "inferred": true,
+      "note": "legends-za added: base (non-Hisuian) Bergmite is a native Kalos/Lumiose-dex species, so this unbranched level-37 method applies there too -- Bulbapedia's own species page never names Z-A explicitly."
+    },
+    {
+      "id": "fe-059",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 712
+      },
+      "to": {
+        "speciesId": 713,
+        "form": "hisui"
+      },
+      "method": {
+        "kind": "level",
+        "level": 37
+      },
+      "source": {
+        "title": "Bergmite (Pokémon)",
+        "revid": 4623434,
+        "quote": "evo1b={{bag/s|Rare Candy|SV}} + [[File:Hisui Ribbon IX.png|40px|link=Hisui]]<br>{{color2|000|Level|Level 37}}<br>in {{color2|000|Hisui}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "In Hisui branch."
+    },
+    {
+      "id": "fe-060",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 234
+      },
+      "to": {
+        "speciesId": 899
+      },
+      "method": {
+        "kind": "useMoveStyle",
+        "move": "psyshield-bash",
+        "count": 20,
+        "style": "agile"
+      },
+      "source": {
+        "title": "Stantler (Pokémon)",
+        "revid": 4611403,
+        "quote": "Stantler can only evolve into {{p|Wyrdeer}} in [[Pokémon Legends: Arceus]]."
+      },
+      "pokeapi": {
+        "chainId": 120,
+        "agrees": true,
+        "note": "PokeAPI trigger agile-style-move"
+      }
+    },
+    {
+      "id": "fe-061",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 217
+      },
+      "to": {
+        "speciesId": 901
+      },
+      "method": {
+        "kind": "useItemFullMoon",
+        "item": "peat-block"
+      },
+      "source": {
+        "title": "Ursaring (Pokémon)",
+        "revid": 4626104,
+        "quote": "evo2={{Bag/s|Peat Block|SV}} + [[File:Full Moon Icon.png|40px|link=Time]]<br>Use a {{color2|000|Peat Block}}<br>during a full moon"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-062",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 123
+      },
+      "to": {
+        "speciesId": 900
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "black-augurite"
+      },
+      "source": {
+        "title": "Scyther (Pokémon)",
+        "revid": 4615567,
+        "quote": "evo1b={{Bag/s|Black Augurite|SV}}<br>{{color2|000|Black Augurite}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-063",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 123
+      },
+      "to": {
+        "speciesId": 212
+      },
+      "method": {
+        "kind": "tradeItem",
+        "item": "metal-coat"
+      },
+      "source": {
+        "title": "Scyther (Pokémon)",
+        "revid": 4615567,
+        "quote": "evo1a=[[File:Link Trade icon SV.png|40px|link=Trade]] + {{Bag/s|Metal Coat|SV}}<br>{{color2|000|Trade}}<br>holding {{color2|000|Metal Coat}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-064",
+      "games": [
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 550,
+        "form": "white-striped"
+      },
+      "to": {
+        "speciesId": 902
+      },
+      "method": {
+        "kind": "recoilDamage",
+        "damage": 294
+      },
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "White-Striped Basculin evolves into {{p|Basculegion}}. Neither Red-Striped Basculin nor Blue-Striped Basculin can evolve."
+      },
+      "pokeapi": {
+        "chainId": 280,
+        "agrees": "partial",
+        "note": "PokeAPI chain 280 has legends-arceus only; scarlet/violet kept as inferred from Kitakami-dex membership (Basculegion (Pokémon) rev 4610628 names only Tera Raid/Trade for SV, never \"Evolve Basculin\")"
+      },
+      "inferred": true
+    },
+    {
+      "id": "fe-065",
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 194,
+        "form": "paldea"
+      },
+      "to": {
+        "speciesId": 980
+      },
+      "method": {
+        "kind": "level",
+        "level": 20
+      },
+      "source": {
+        "title": "Wooper (Pokémon)",
+        "revid": 4626280,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 20}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-066",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet",
+        "ruby-sapphire"
+      ],
+      "from": {
+        "speciesId": 194
+      },
+      "to": {
+        "speciesId": 195
+      },
+      "method": {
+        "kind": "level",
+        "level": 20
+      },
+      "source": {
+        "title": "Wooper (Pokémon)",
+        "revid": 4626280,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 20}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-067",
+      "games": [
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "from": {
+        "speciesId": 10158
+      },
+      "to": null,
+      "method": {
+        "kind": "unknown"
+      },
+      "source": {
+        "title": "Pikachu (Pokémon)",
+        "revid": 4626289,
+        "quote": "[[Cosplay Pikachu]], [[Pikachu in a cap]], the {{OBP|Partner Pokémon|Let's Go, Pikachu! and Let's Go, Eevee!|partner}} Pikachu, and Pikachu with the {{color2|000|Gigantamax#Gigantamax Factor|Gigantamax Factor}} cannot [[Evolution|evolve]]."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "cannotEvolve": true
+    },
+    {
+      "id": "fe-068",
+      "games": [
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "from": {
+        "speciesId": 10159
+      },
+      "to": null,
+      "method": {
+        "kind": "unknown"
+      },
+      "source": {
+        "title": "Eevee (Pokémon)",
+        "revid": 4626513,
+        "quote": "The {{OBP|Partner Pokémon|Let's Go, Pikachu! and Let's Go, Eevee!|partner Eevee}} and Eevee with the {{DL|Gigantamax|Gigantamax Factor}} cannot evolve."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "Partner Eevee cannot evolve.",
+      "cannotEvolve": true
+    },
+    {
+      "id": "fe-069",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "from": {
+        "speciesId": 25
+      },
+      "to": {
+        "speciesId": 26
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "thunder-stone"
+      },
+      "source": {
+        "title": "Pikachu (Pokémon)",
+        "revid": 4626289,
+        "quote": "evo2a={{Bag/s|Thunder Stone|SV}}<br>{{color2|000|Thunder Stone}}<br>outside of {{color2|000|Alola}}"
+      },
+      "pokeapi": {
+        "chainId": 10,
+        "agrees": "partial",
+        "note": "PokeAPI chain 10 tags only red-blue for the outside-of-Alola item/trigger; sword/shield/scarlet/violet/lets-go inherit the same mechanic without their own PokeAPI-tagged detail. No legends-za detail exists (see fe-069b)."
+      },
+      "note": "Outside of Alola branch."
+    },
+    {
+      "id": "fe-021b",
+      "games": [
+        "legends-za"
+      ],
+      "dlc": "mega-dimension",
+      "from": {
+        "speciesId": 562,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 867
+      },
+      "method": {
+        "kind": "damageTaken",
+        "damage": 49,
+        "location": "coulant-waterway"
+      },
+      "source": {
+        "title": "Yamask (Pokémon)",
+        "revid": 4627547,
+        "quote": "In {{g|Sword and Shield}}, the arch to evolve Galarian Yamask is a rock formation in the [[Dusty Bowl]]; in {{g|Legends: Z-A}}, it is the bridges above the [[Coulant Waterway]]."
+      },
+      "pokeapi": {
+        "chainId": 287,
+        "agrees": false,
+        "note": "PokeAPI has no legends-za detail for this chain; curation-only, corroborated by Runerigus rev 4616413's Mega Dimension availability entry (\"Evolve Galarian Yamask\")"
+      }
+    },
+    {
+      "id": "fe-044b",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 155
+      },
+      "to": {
+        "speciesId": 156
+      },
+      "method": {
+        "kind": "level",
+        "level": 17
+      },
+      "source": {
+        "title": "Quilava (Pokémon)",
+        "revid": 4611271,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 14}}<br><small>(17 in {{gameIcon|LA}})</small>"
+      },
+      "pokeapi": {
+        "chainId": 80,
+        "agrees": true,
+        "note": "PokeAPI [vg=legends-arceus] min_level=17 region=hisui; the pre-fix spike incorrectly used level 14 for legends-arceus too"
+      }
+    },
+    {
+      "id": "fe-069b",
+      "games": [
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 25
+      },
+      "to": {
+        "speciesId": 26
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "thunder-stone"
+      },
+      "pokeapi": {
+        "chainId": 10,
+        "agrees": false,
+        "note": "PokeAPI has no legends-za detail; curation-only. The Lumiose dex source confirms Pikachu's Z-A region is Lumiose/Kalos, not Alola, so the Thunder Stone's 'outside of Alola' branch applies -> Kantonian Raichu. Lumiose entry #054 lists BOTH Raichu and Raichu|form=-Alola, so dex membership alone does not exclude the Alolan branch -- the load-bearing argument is Thunder Stone's region gate, not dex membership."
+      },
+      "inferred": true,
+      "sources": [
+        {
+          "title": "Thunder Stone",
+          "revid": 4624055,
+          "quote": "*Causes {{p|Pikachu}} to evolve into {{p|Raichu}} (outside of [[Alola]]) or {{rf|Alolan}} {{p|Raichu}} (in Alola)"
+        },
+        {
+          "title": "List of Pokémon by Lumiose Pokédex number",
+          "revid": 4529796,
+          "quote": "{{rdex/Lumiose|53|25|Pikachu|1|Electric}}"
+        }
+      ]
+    },
+    {
+      "id": "fe-032b",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 215,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 903
+      },
+      "method": {
+        "kind": "useItemDay",
+        "item": "razor-claw"
+      },
+      "source": {
+        "title": "Sneasel (Pokémon)",
+        "revid": 4611374,
+        "quote": "In {{g|Legends: Arceus}}, it evolves into Sneasler when exposed to a Razor Claw during the day."
+      },
+      "pokeapi": {
+        "chainId": 109,
+        "agrees": "exempt",
+        "note": "DOCUMENTED EXEMPTION from the chain-agreement check: PokeAPI models this PLA evolution as trigger=level-up + held_item=razor-claw (a known PokeAPI simplification for PLA item evolutions), but Bulbapedia explicitly distinguishes the general mechanic (\"evolves into Sneasler when leveled up while holding a Razor Claw during the day\") from the PLA-specific one in the very next sentence (\"In Legends: Arceus, it evolves into Sneasler when exposed to a Razor Claw during the day\") -- a deliberate general-vs-PLA contrast, not loose wording. The Evobox this row used to cite is SV-styled ({{bag/s|Rare Candy|SV}}...), depicting the non-PLA mechanic. See the exemption list in verify-form-availability.mjs."
+      }
+    },
+    {
+      "id": "fe-033b",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 215
+      },
+      "to": {
+        "speciesId": 461
+      },
+      "method": {
+        "kind": "useItemNight",
+        "item": "razor-claw"
+      },
+      "source": {
+        "title": "Sneasel (Pokémon)",
+        "revid": 4611374,
+        "quote": "In {{g|Legends: Arceus}}, it evolves into Weavile when exposed to a Razor Claw during the night."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": "exempt",
+        "note": "DOCUMENTED EXEMPTION from the chain-agreement check (same reasoning as fe-032b): Bulbapedia explicitly distinguishes the general mechanic from the PLA-specific one in consecutive sentences (\"Sneasel evolves into Weavile when leveled up while holding a Razor Claw during the night. In Legends: Arceus, it evolves into Weavile when exposed to a Razor Claw during the night.\"). No PokeAPI chainId populated (not independently re-checked this session)."
+      }
+    }
+  ]
+}

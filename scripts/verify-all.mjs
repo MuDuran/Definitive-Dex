@@ -31,7 +31,9 @@ const GATES = [
   "capabilities",
   "dex-routing",
   "availability",
-  "seeders"
+  "seeders",
+  "forms",
+  "form-availability"
 ];
 
 // Most gates run as plain `node scripts/verify-<gate>.mjs`. A gate that

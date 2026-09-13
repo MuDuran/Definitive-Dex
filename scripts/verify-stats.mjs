@@ -1497,6 +1497,73 @@ if (gen9) {
     const line = `gen9-expect #${String(e.id).padStart(3, "0")} ${e.name.padEnd(10)} ${e.stat}: gen8=${p8?.stats[e.stat]} (want ${e.gen8}) gen9=${p9?.stats[e.stat]} (want ${e.gen9})`;
     if (ok) { pass(line); } else { fail(line); }
   }
+
+  // -- Check 3k-fixture: gen9-stat-changes-2026-09-13.json (M16-A2 Job 3) --
+  // Reverse-leak guard, per the M16 plan's spike outcome note: the
+  // GEN9_STAT_EXPECTATIONS table above and EXPECTED_DIFF_GEN9 are BOTH
+  // hand-maintained in this same file -- a future edit could change one
+  // without the other, or change both to agree with each other while
+  // silently drifting from what Bulbapedia's category page and the three
+  // species' own "Base stats" sections actually say, and this file's own
+  // internal cross-checks would never notice. This fixture is an
+  // independent, offline, revid-pinned artifact (frozen 2026-09-13, live
+  // MediaWiki API fetches, quotes copied verbatim from each page's
+  // wikitext -- see the fixture's own `quote` fields) that this check
+  // cross-validates gen8.json/gen9.json against directly, with no
+  // dependency on GEN9_STAT_EXPECTATIONS/EXPECTED_DIFF_GEN9 at all --
+  // if those two ever drift from each other OR from the fixture, this
+  // still catches it.
+  {
+    const fixturePath = join(__dirname, "fixtures", "gen9-stat-changes-2026-09-13.json");
+    if (!existsSync(fixturePath)) {
+      fail("gen9-stat-changes fixture: scripts/fixtures/gen9-stat-changes-2026-09-13.json not found");
+    } else {
+      const fixture = JSON.parse(readFileSync(fixturePath, "utf8"));
+      const entries = fixture.entries ?? [];
+      if (entries.length !== 4) {
+        fail(`gen9-stat-changes fixture: expected exactly 4 entries (Cresselia def+spd, Zacian atk, Zamazenta atk), got ${entries.length}`);
+      } else {
+        pass(`gen9-stat-changes fixture: exactly 4 entries, matching the 3-species/4-stat category membership`);
+      }
+      let fixtureMismatches = 0;
+      for (const e of entries) {
+        const p8 = gen8.find((x) => x.id === e.speciesId);
+        const p9v = gen9.find((x) => x.id === e.speciesId);
+        const ok =
+          p8 &&
+          p9v &&
+          p8.stats[e.stat] === e.gen8Value &&
+          p9v.stats[e.stat] === e.gen9Value &&
+          typeof e.revid === "number" &&
+          typeof e.quote === "string" &&
+          e.quote.length > 0;
+        const line = `gen9-fixture #${String(e.speciesId).padStart(3, "0")} ${(p8?.name ?? "?").padEnd(10)} ${e.stat}: gen8.json=${p8?.stats[e.stat]} (fixture gen8Value ${e.gen8Value}) gen9.json=${p9v?.stats[e.stat]} (fixture gen9Value ${e.gen9Value}) [${e.title}, revid ${e.revid}]`;
+        if (ok) {
+          pass(line);
+        } else {
+          fail(line);
+          fixtureMismatches++;
+        }
+      }
+      if (fixtureMismatches === 0) {
+        pass(`gen9-stat-changes fixture: all ${entries.length} entries match gen8.json/gen9.json exactly`);
+      }
+      // Cross-check the fixture's own species-id set against
+      // EXPECTED_DIFF_GEN9 (the hand-maintained whitelist above) -- they
+      // must name exactly the same 3 species, from two independently
+      // authored sources.
+      const fixtureSpeciesIds = new Set(entries.map((e) => e.speciesId));
+      const onlyInFixture = [...fixtureSpeciesIds].filter((id) => !EXPECTED_DIFF_GEN9.has(id));
+      const onlyInWhitelist = [...EXPECTED_DIFF_GEN9].filter((id) => !fixtureSpeciesIds.has(id));
+      if (onlyInFixture.length === 0 && onlyInWhitelist.length === 0) {
+        pass(`gen9-stat-changes fixture species set {${[...fixtureSpeciesIds].sort((a, b) => a - b).join(", ")}} exactly matches EXPECTED_DIFF_GEN9`);
+      } else {
+        fail(
+          `gen9-stat-changes fixture species set disagrees with EXPECTED_DIFF_GEN9 -- onlyInFixture=${JSON.stringify(onlyInFixture)}, onlyInWhitelist=${JSON.stringify(onlyInWhitelist)}`
+        );
+      }
+    }
+  }
 }
 
 const GEN1_SPC_ASSERTIONS = [

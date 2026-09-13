@@ -1,0 +1,43 @@
+{
+  "source": "Bulbapedia, MediaWiki API (action=parse, prop=wikitext|revid), User-Agent DefinitiveDex/M16",
+  "category": "Category:Pokémon whose base stats changed in Generation IX",
+  "categoryMembersFetchedAt": "2026-09-13",
+  "entries": [
+    {
+      "speciesId": 488,
+      "stat": "def",
+      "gen8Value": 120,
+      "gen9Value": 110,
+      "title": "Cresselia (Pokémon)",
+      "revid": 4610758,
+      "quote": "======Generations IV-VIII======\n{{BaseStats\n|type=Psychic\n|HP=120\n|Attack=70\n|Defense=120\n|SpAtk=75\n|SpDef=130\n|Speed=85}}\n\n======Generation IX======\n{{BaseStats\n|type=Psychic\n|HP=120\n|Attack=70\n|Defense=110\n|SpAtk=75\n|SpDef=120\n|Speed=85}}"
+    },
+    {
+      "speciesId": 488,
+      "stat": "spd",
+      "gen8Value": 130,
+      "gen9Value": 120,
+      "title": "Cresselia (Pokémon)",
+      "revid": 4610758,
+      "quote": "======Generations IV-VIII======\n{{BaseStats\n|type=Psychic\n|HP=120\n|Attack=70\n|Defense=120\n|SpAtk=75\n|SpDef=130\n|Speed=85}}\n\n======Generation IX======\n{{BaseStats\n|type=Psychic\n|HP=120\n|Attack=70\n|Defense=110\n|SpAtk=75\n|SpDef=120\n|Speed=85}}"
+    },
+    {
+      "speciesId": 888,
+      "stat": "atk",
+      "gen8Value": 130,
+      "gen9Value": 120,
+      "title": "Zacian (Pokémon)",
+      "revid": 4616439,
+      "quote": "=====Hero of Many Battles=====\n\n======Generation VIII======\n{{Stats\n|type=Fairy\n|HP=92\n|Attack=130\n|Defense=115\n|SpAtk=80\n|SpDef=115\n|Speed=138\n}}\n\n======Generation IX======\n{{Stats\n|type=Fairy\n|HP=92\n|Attack=120\n|Defense=115\n|SpAtk=80\n|SpDef=115\n|Speed=138\n}}"
+    },
+    {
+      "speciesId": 889,
+      "stat": "atk",
+      "gen8Value": 130,
+      "gen9Value": 120,
+      "title": "Zamazenta (Pokémon)",
+      "revid": 4621687,
+      "quote": "=====Hero of Many Battles=====\n======Generation VIII======\n{{Stats\n|type=Fighting\n|HP=92\n|Attack=130\n|Defense=115\n|SpAtk=80\n|SpDef=115\n|Speed=138\n}}\n======Generation IX======\n{{Stats\n|type=Fighting\n|HP=92\n|Attack=120\n|Defense=115\n|SpAtk=80\n|SpDef=115\n|Speed=138\n}}"
+    }
+  ]
+}

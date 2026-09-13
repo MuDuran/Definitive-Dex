@@ -34,7 +34,12 @@
     "verify:offline": "node scripts/verify-all.mjs --offline",
     "seed:sprites": "node scripts/seed-sprites.mjs",
     "verify:dex": "node scripts/verify-dex.mjs",
-    "verify:sprites": "node scripts/verify-sprites.mjs"
+    "verify:sprites": "node scripts/verify-sprites.mjs",
+    "seed:forms": "node scripts/seed-forms.mjs",
+    "verify:forms": "node scripts/verify-forms.mjs",
+    "seed:dex-forms": "node scripts/seed-dex-forms.mjs",
+    "seed:mega-availability": "node scripts/seed-mega-availability.mjs",
+    "verify:form-availability": "node scripts/verify-form-availability.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.102.8",

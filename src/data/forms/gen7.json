@@ -1,0 +1,1585 @@
+[
+  {
+    "slug": "rattata-alola",
+    "types": [
+      "dark",
+      "normal"
+    ],
+    "stats": {
+      "hp": 30,
+      "atk": 56,
+      "def": 35,
+      "spa": 25,
+      "spd": 35,
+      "spe": 72
+    },
+    "abilities": [
+      {
+        "name": "gluttony",
+        "isHidden": false
+      },
+      {
+        "name": "hustle",
+        "isHidden": false
+      },
+      {
+        "name": "thick-fat",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "raticate-alola",
+    "types": [
+      "dark",
+      "normal"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 71,
+      "def": 70,
+      "spa": 40,
+      "spd": 80,
+      "spe": 77
+    },
+    "abilities": [
+      {
+        "name": "gluttony",
+        "isHidden": false
+      },
+      {
+        "name": "hustle",
+        "isHidden": false
+      },
+      {
+        "name": "thick-fat",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "raichu-alola",
+    "types": [
+      "electric",
+      "psychic"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 85,
+      "def": 50,
+      "spa": 95,
+      "spd": 85,
+      "spe": 110
+    },
+    "abilities": [
+      {
+        "name": "surge-surfer",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "sandshrew-alola",
+    "types": [
+      "ice",
+      "steel"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 75,
+      "def": 90,
+      "spa": 10,
+      "spd": 35,
+      "spe": 40
+    },
+    "abilities": [
+      {
+        "name": "snow-cloak",
+        "isHidden": false
+      },
+      {
+        "name": "slush-rush",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "sandslash-alola",
+    "types": [
+      "ice",
+      "steel"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 100,
+      "def": 120,
+      "spa": 25,
+      "spd": 65,
+      "spe": 65
+    },
+    "abilities": [
+      {
+        "name": "snow-cloak",
+        "isHidden": false
+      },
+      {
+        "name": "slush-rush",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "vulpix-alola",
+    "types": [
+      "ice"
+    ],
+    "stats": {
+      "hp": 38,
+      "atk": 41,
+      "def": 40,
+      "spa": 50,
+      "spd": 65,
+      "spe": 65
+    },
+    "abilities": [
+      {
+        "name": "snow-cloak",
+        "isHidden": false
+      },
+      {
+        "name": "snow-warning",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "ninetales-alola",
+    "types": [
+      "ice",
+      "fairy"
+    ],
+    "stats": {
+      "hp": 73,
+      "atk": 67,
+      "def": 75,
+      "spa": 81,
+      "spd": 100,
+      "spe": 109
+    },
+    "abilities": [
+      {
+        "name": "snow-cloak",
+        "isHidden": false
+      },
+      {
+        "name": "snow-warning",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "diglett-alola",
+    "types": [
+      "ground",
+      "steel"
+    ],
+    "stats": {
+      "hp": 10,
+      "atk": 55,
+      "def": 30,
+      "spa": 35,
+      "spd": 45,
+      "spe": 90
+    },
+    "abilities": [
+      {
+        "name": "sand-veil",
+        "isHidden": false
+      },
+      {
+        "name": "tangling-hair",
+        "isHidden": false
+      },
+      {
+        "name": "sand-force",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "dugtrio-alola",
+    "types": [
+      "ground",
+      "steel"
+    ],
+    "stats": {
+      "hp": 35,
+      "atk": 100,
+      "def": 60,
+      "spa": 50,
+      "spd": 70,
+      "spe": 110
+    },
+    "abilities": [
+      {
+        "name": "sand-veil",
+        "isHidden": false
+      },
+      {
+        "name": "tangling-hair",
+        "isHidden": false
+      },
+      {
+        "name": "sand-force",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "meowth-alola",
+    "types": [
+      "dark"
+    ],
+    "stats": {
+      "hp": 40,
+      "atk": 35,
+      "def": 35,
+      "spa": 50,
+      "spd": 40,
+      "spe": 90
+    },
+    "abilities": [
+      {
+        "name": "pickup",
+        "isHidden": false
+      },
+      {
+        "name": "technician",
+        "isHidden": false
+      },
+      {
+        "name": "rattled",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "persian-alola",
+    "types": [
+      "dark"
+    ],
+    "stats": {
+      "hp": 65,
+      "atk": 60,
+      "def": 60,
+      "spa": 75,
+      "spd": 65,
+      "spe": 115
+    },
+    "abilities": [
+      {
+        "name": "fur-coat",
+        "isHidden": false
+      },
+      {
+        "name": "technician",
+        "isHidden": false
+      },
+      {
+        "name": "rattled",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "geodude-alola",
+    "types": [
+      "rock",
+      "electric"
+    ],
+    "stats": {
+      "hp": 40,
+      "atk": 80,
+      "def": 100,
+      "spa": 30,
+      "spd": 30,
+      "spe": 20
+    },
+    "abilities": [
+      {
+        "name": "magnet-pull",
+        "isHidden": false
+      },
+      {
+        "name": "sturdy",
+        "isHidden": false
+      },
+      {
+        "name": "galvanize",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "graveler-alola",
+    "types": [
+      "rock",
+      "electric"
+    ],
+    "stats": {
+      "hp": 55,
+      "atk": 95,
+      "def": 115,
+      "spa": 45,
+      "spd": 45,
+      "spe": 35
+    },
+    "abilities": [
+      {
+        "name": "magnet-pull",
+        "isHidden": false
+      },
+      {
+        "name": "sturdy",
+        "isHidden": false
+      },
+      {
+        "name": "galvanize",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "golem-alola",
+    "types": [
+      "rock",
+      "electric"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 130,
+      "spa": 55,
+      "spd": 65,
+      "spe": 45
+    },
+    "abilities": [
+      {
+        "name": "magnet-pull",
+        "isHidden": false
+      },
+      {
+        "name": "sturdy",
+        "isHidden": false
+      },
+      {
+        "name": "galvanize",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "grimer-alola",
+    "types": [
+      "poison",
+      "dark"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 80,
+      "def": 50,
+      "spa": 40,
+      "spd": 50,
+      "spe": 25
+    },
+    "abilities": [
+      {
+        "name": "poison-touch",
+        "isHidden": false
+      },
+      {
+        "name": "gluttony",
+        "isHidden": false
+      },
+      {
+        "name": "power-of-alchemy",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "muk-alola",
+    "types": [
+      "poison",
+      "dark"
+    ],
+    "stats": {
+      "hp": 105,
+      "atk": 105,
+      "def": 75,
+      "spa": 65,
+      "spd": 100,
+      "spe": 50
+    },
+    "abilities": [
+      {
+        "name": "poison-touch",
+        "isHidden": false
+      },
+      {
+        "name": "gluttony",
+        "isHidden": false
+      },
+      {
+        "name": "power-of-alchemy",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "exeggutor-alola",
+    "types": [
+      "grass",
+      "dragon"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 105,
+      "def": 85,
+      "spa": 125,
+      "spd": 75,
+      "spe": 45
+    },
+    "abilities": [
+      {
+        "name": "frisk",
+        "isHidden": false
+      },
+      {
+        "name": "harvest",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "marowak-alola",
+    "types": [
+      "fire",
+      "ghost"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 80,
+      "def": 110,
+      "spa": 50,
+      "spd": 80,
+      "spe": 45
+    },
+    "abilities": [
+      {
+        "name": "cursed-body",
+        "isHidden": false
+      },
+      {
+        "name": "lightning-rod",
+        "isHidden": false
+      },
+      {
+        "name": "rock-head",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "pikachu-starter",
+    "types": [
+      "electric"
+    ],
+    "stats": {
+      "hp": 45,
+      "atk": 80,
+      "def": 50,
+      "spa": 75,
+      "spd": 60,
+      "spe": 120
+    },
+    "abilities": [
+      {
+        "name": "static",
+        "isHidden": false
+      },
+      {
+        "name": "lightning-rod",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "eevee-starter",
+    "types": [
+      "normal"
+    ],
+    "stats": {
+      "hp": 65,
+      "atk": 75,
+      "def": 70,
+      "spa": 65,
+      "spd": 85,
+      "spe": 75
+    },
+    "abilities": [
+      {
+        "name": "run-away",
+        "isHidden": false
+      },
+      {
+        "name": "adaptability",
+        "isHidden": false
+      },
+      {
+        "name": "anticipation",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "venusaur-mega",
+    "types": [
+      "grass",
+      "poison"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 100,
+      "def": 123,
+      "spa": 122,
+      "spd": 120,
+      "spe": 80
+    },
+    "abilities": [
+      {
+        "name": "thick-fat",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "charizard-mega-x",
+    "types": [
+      "fire",
+      "dragon"
+    ],
+    "stats": {
+      "hp": 78,
+      "atk": 130,
+      "def": 111,
+      "spa": 130,
+      "spd": 85,
+      "spe": 100
+    },
+    "abilities": [
+      {
+        "name": "tough-claws",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "charizard-mega-y",
+    "types": [
+      "fire",
+      "flying"
+    ],
+    "stats": {
+      "hp": 78,
+      "atk": 104,
+      "def": 78,
+      "spa": 159,
+      "spd": 115,
+      "spe": 100
+    },
+    "abilities": [
+      {
+        "name": "drought",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "blastoise-mega",
+    "types": [
+      "water"
+    ],
+    "stats": {
+      "hp": 79,
+      "atk": 103,
+      "def": 120,
+      "spa": 135,
+      "spd": 115,
+      "spe": 78
+    },
+    "abilities": [
+      {
+        "name": "mega-launcher",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "beedrill-mega",
+    "types": [
+      "bug",
+      "poison"
+    ],
+    "stats": {
+      "hp": 65,
+      "atk": 150,
+      "def": 40,
+      "spa": 15,
+      "spd": 80,
+      "spe": 145
+    },
+    "abilities": [
+      {
+        "name": "adaptability",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "pidgeot-mega",
+    "types": [
+      "normal",
+      "flying"
+    ],
+    "stats": {
+      "hp": 83,
+      "atk": 80,
+      "def": 80,
+      "spa": 135,
+      "spd": 80,
+      "spe": 121
+    },
+    "abilities": [
+      {
+        "name": "no-guard",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "alakazam-mega",
+    "types": [
+      "psychic"
+    ],
+    "stats": {
+      "hp": 55,
+      "atk": 50,
+      "def": 65,
+      "spa": 175,
+      "spd": 105,
+      "spe": 150
+    },
+    "abilities": [
+      {
+        "name": "trace",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "slowbro-mega",
+    "types": [
+      "water",
+      "psychic"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 75,
+      "def": 180,
+      "spa": 130,
+      "spd": 80,
+      "spe": 30
+    },
+    "abilities": [
+      {
+        "name": "shell-armor",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "gengar-mega",
+    "types": [
+      "ghost",
+      "poison"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 65,
+      "def": 80,
+      "spa": 170,
+      "spd": 95,
+      "spe": 130
+    },
+    "abilities": [
+      {
+        "name": "shadow-tag",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "kangaskhan-mega",
+    "types": [
+      "normal"
+    ],
+    "stats": {
+      "hp": 105,
+      "atk": 125,
+      "def": 100,
+      "spa": 60,
+      "spd": 100,
+      "spe": 100
+    },
+    "abilities": [
+      {
+        "name": "parental-bond",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "pinsir-mega",
+    "types": [
+      "bug",
+      "flying"
+    ],
+    "stats": {
+      "hp": 65,
+      "atk": 155,
+      "def": 120,
+      "spa": 65,
+      "spd": 90,
+      "spe": 105
+    },
+    "abilities": [
+      {
+        "name": "aerilate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "gyarados-mega",
+    "types": [
+      "water",
+      "dark"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 155,
+      "def": 109,
+      "spa": 70,
+      "spd": 130,
+      "spe": 81
+    },
+    "abilities": [
+      {
+        "name": "mold-breaker",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "aerodactyl-mega",
+    "types": [
+      "rock",
+      "flying"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 135,
+      "def": 85,
+      "spa": 70,
+      "spd": 95,
+      "spe": 150
+    },
+    "abilities": [
+      {
+        "name": "tough-claws",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "mewtwo-mega-x",
+    "types": [
+      "psychic",
+      "fighting"
+    ],
+    "stats": {
+      "hp": 106,
+      "atk": 190,
+      "def": 100,
+      "spa": 154,
+      "spd": 100,
+      "spe": 130
+    },
+    "abilities": [
+      {
+        "name": "steadfast",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "mewtwo-mega-y",
+    "types": [
+      "psychic"
+    ],
+    "stats": {
+      "hp": 106,
+      "atk": 150,
+      "def": 70,
+      "spa": 194,
+      "spd": 120,
+      "spe": 140
+    },
+    "abilities": [
+      {
+        "name": "insomnia",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "ampharos-mega",
+    "types": [
+      "electric",
+      "dragon"
+    ],
+    "stats": {
+      "hp": 90,
+      "atk": 95,
+      "def": 105,
+      "spa": 165,
+      "spd": 110,
+      "spe": 45
+    },
+    "abilities": [
+      {
+        "name": "mold-breaker",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "steelix-mega",
+    "types": [
+      "steel",
+      "ground"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 125,
+      "def": 230,
+      "spa": 55,
+      "spd": 95,
+      "spe": 30
+    },
+    "abilities": [
+      {
+        "name": "sand-force",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "scizor-mega",
+    "types": [
+      "bug",
+      "steel"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 150,
+      "def": 140,
+      "spa": 65,
+      "spd": 100,
+      "spe": 75
+    },
+    "abilities": [
+      {
+        "name": "technician",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "heracross-mega",
+    "types": [
+      "bug",
+      "fighting"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 185,
+      "def": 115,
+      "spa": 40,
+      "spd": 105,
+      "spe": 75
+    },
+    "abilities": [
+      {
+        "name": "skill-link",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "houndoom-mega",
+    "types": [
+      "dark",
+      "fire"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 90,
+      "def": 90,
+      "spa": 140,
+      "spd": 90,
+      "spe": 115
+    },
+    "abilities": [
+      {
+        "name": "solar-power",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "tyranitar-mega",
+    "types": [
+      "rock",
+      "dark"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 164,
+      "def": 150,
+      "spa": 95,
+      "spd": 120,
+      "spe": 71
+    },
+    "abilities": [
+      {
+        "name": "sand-stream",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "sceptile-mega",
+    "types": [
+      "grass",
+      "dragon"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 110,
+      "def": 75,
+      "spa": 145,
+      "spd": 85,
+      "spe": 145
+    },
+    "abilities": [
+      {
+        "name": "lightning-rod",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "blaziken-mega",
+    "types": [
+      "fire",
+      "fighting"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 160,
+      "def": 80,
+      "spa": 130,
+      "spd": 80,
+      "spe": 100
+    },
+    "abilities": [
+      {
+        "name": "speed-boost",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "swampert-mega",
+    "types": [
+      "water",
+      "ground"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 150,
+      "def": 110,
+      "spa": 95,
+      "spd": 110,
+      "spe": 70
+    },
+    "abilities": [
+      {
+        "name": "swift-swim",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "gardevoir-mega",
+    "types": [
+      "psychic",
+      "fairy"
+    ],
+    "stats": {
+      "hp": 68,
+      "atk": 85,
+      "def": 65,
+      "spa": 165,
+      "spd": 135,
+      "spe": 100
+    },
+    "abilities": [
+      {
+        "name": "pixilate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "sableye-mega",
+    "types": [
+      "dark",
+      "ghost"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 85,
+      "def": 125,
+      "spa": 85,
+      "spd": 115,
+      "spe": 20
+    },
+    "abilities": [
+      {
+        "name": "magic-bounce",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "mawile-mega",
+    "types": [
+      "steel",
+      "fairy"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 105,
+      "def": 125,
+      "spa": 55,
+      "spd": 95,
+      "spe": 50
+    },
+    "abilities": [
+      {
+        "name": "huge-power",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "aggron-mega",
+    "types": [
+      "steel"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 140,
+      "def": 230,
+      "spa": 60,
+      "spd": 80,
+      "spe": 50
+    },
+    "abilities": [
+      {
+        "name": "filter",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "medicham-mega",
+    "types": [
+      "fighting",
+      "psychic"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 100,
+      "def": 85,
+      "spa": 80,
+      "spd": 85,
+      "spe": 100
+    },
+    "abilities": [
+      {
+        "name": "pure-power",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "manectric-mega",
+    "types": [
+      "electric"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 75,
+      "def": 80,
+      "spa": 135,
+      "spd": 80,
+      "spe": 135
+    },
+    "abilities": [
+      {
+        "name": "intimidate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "sharpedo-mega",
+    "types": [
+      "water",
+      "dark"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 140,
+      "def": 70,
+      "spa": 110,
+      "spd": 65,
+      "spe": 105
+    },
+    "abilities": [
+      {
+        "name": "strong-jaw",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "camerupt-mega",
+    "types": [
+      "fire",
+      "ground"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 120,
+      "def": 100,
+      "spa": 145,
+      "spd": 105,
+      "spe": 20
+    },
+    "abilities": [
+      {
+        "name": "sheer-force",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "altaria-mega",
+    "types": [
+      "dragon",
+      "fairy"
+    ],
+    "stats": {
+      "hp": 75,
+      "atk": 110,
+      "def": 110,
+      "spa": 110,
+      "spd": 105,
+      "spe": 80
+    },
+    "abilities": [
+      {
+        "name": "pixilate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "banette-mega",
+    "types": [
+      "ghost"
+    ],
+    "stats": {
+      "hp": 64,
+      "atk": 165,
+      "def": 75,
+      "spa": 93,
+      "spd": 83,
+      "spe": 75
+    },
+    "abilities": [
+      {
+        "name": "prankster",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "absol-mega",
+    "types": [
+      "dark"
+    ],
+    "stats": {
+      "hp": 65,
+      "atk": 150,
+      "def": 60,
+      "spa": 115,
+      "spd": 60,
+      "spe": 115
+    },
+    "abilities": [
+      {
+        "name": "magic-bounce",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "glalie-mega",
+    "types": [
+      "ice"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 120,
+      "def": 80,
+      "spa": 120,
+      "spd": 80,
+      "spe": 100
+    },
+    "abilities": [
+      {
+        "name": "refrigerate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "salamence-mega",
+    "types": [
+      "dragon",
+      "flying"
+    ],
+    "stats": {
+      "hp": 95,
+      "atk": 145,
+      "def": 130,
+      "spa": 120,
+      "spd": 90,
+      "spe": 120
+    },
+    "abilities": [
+      {
+        "name": "aerilate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "metagross-mega",
+    "types": [
+      "steel",
+      "psychic"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 145,
+      "def": 150,
+      "spa": 105,
+      "spd": 110,
+      "spe": 110
+    },
+    "abilities": [
+      {
+        "name": "tough-claws",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "latias-mega",
+    "types": [
+      "dragon",
+      "psychic"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 100,
+      "def": 120,
+      "spa": 140,
+      "spd": 150,
+      "spe": 110
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "latios-mega",
+    "types": [
+      "dragon",
+      "psychic"
+    ],
+    "stats": {
+      "hp": 80,
+      "atk": 130,
+      "def": 100,
+      "spa": 160,
+      "spd": 120,
+      "spe": 110
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "rayquaza-mega",
+    "types": [
+      "dragon",
+      "flying"
+    ],
+    "stats": {
+      "hp": 105,
+      "atk": 180,
+      "def": 100,
+      "spa": 180,
+      "spd": 100,
+      "spe": 115
+    },
+    "abilities": [
+      {
+        "name": "delta-stream",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "lopunny-mega",
+    "types": [
+      "normal",
+      "fighting"
+    ],
+    "stats": {
+      "hp": 65,
+      "atk": 136,
+      "def": 94,
+      "spa": 54,
+      "spd": 96,
+      "spe": 135
+    },
+    "abilities": [
+      {
+        "name": "scrappy",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "garchomp-mega",
+    "types": [
+      "dragon",
+      "ground"
+    ],
+    "stats": {
+      "hp": 108,
+      "atk": 170,
+      "def": 115,
+      "spa": 120,
+      "spd": 95,
+      "spe": 92
+    },
+    "abilities": [
+      {
+        "name": "sand-force",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "lucario-mega",
+    "types": [
+      "fighting",
+      "steel"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 145,
+      "def": 88,
+      "spa": 140,
+      "spd": 70,
+      "spe": 112
+    },
+    "abilities": [
+      {
+        "name": "adaptability",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "abomasnow-mega",
+    "types": [
+      "grass",
+      "ice"
+    ],
+    "stats": {
+      "hp": 90,
+      "atk": 132,
+      "def": 105,
+      "spa": 132,
+      "spd": 105,
+      "spe": 30
+    },
+    "abilities": [
+      {
+        "name": "snow-warning",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "gallade-mega",
+    "types": [
+      "psychic",
+      "fighting"
+    ],
+    "stats": {
+      "hp": 68,
+      "atk": 165,
+      "def": 95,
+      "spa": 65,
+      "spd": 115,
+      "spe": 110
+    },
+    "abilities": [
+      {
+        "name": "inner-focus",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "audino-mega",
+    "types": [
+      "normal",
+      "fairy"
+    ],
+    "stats": {
+      "hp": 103,
+      "atk": 60,
+      "def": 126,
+      "spa": 80,
+      "spd": 126,
+      "spe": 50
+    },
+    "abilities": [
+      {
+        "name": "healer",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "diancie-mega",
+    "types": [
+      "rock",
+      "fairy"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 160,
+      "def": 110,
+      "spa": 160,
+      "spd": 110,
+      "spe": 110
+    },
+    "abilities": [
+      {
+        "name": "magic-bounce",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "kyogre-primal",
+    "types": [
+      "water"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 150,
+      "def": 90,
+      "spa": 180,
+      "spd": 160,
+      "spe": 90
+    },
+    "abilities": [
+      {
+        "name": "primordial-sea",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "groudon-primal",
+    "types": [
+      "ground",
+      "fire"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 180,
+      "def": 160,
+      "spa": 150,
+      "spd": 90,
+      "spe": 90
+    },
+    "abilities": [
+      {
+        "name": "desolate-land",
+        "isHidden": false
+      }
+    ]
+  }
+]

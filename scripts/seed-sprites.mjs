@@ -19,6 +19,7 @@ const DRY_RUN = isDryRun();
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const OUT = join(__dirname, "..", "src", "data", "sprites");
+const REGISTRY_PATH = join(__dirname, "..", "src", "data", "forms", "registry.json");
 const BASE = "https://pokeapi.co/api/v2";
 
 // Raw-response cache shared with the other seed/verify scripts.
@@ -183,7 +184,78 @@ const KEYS = {
   "scarlet-violet": { gen: "generation-ix", maxId: GEN_MAX_SPECIES[9], sparse: true }
 };
 
+// --- Form (non-default variety) sprites (M16-A2 Job 1, fix round 1) ------
+//
+// Extends the species-id-keyed seeding above with a second, independent
+// pass over PokeAPI's non-default *varieties* (pokemon ids > 10000),
+// keyed by the variety's own PokeAPI slug (e.g. "venusaur-mega") rather
+// than a national id, since a single species can own several varieties.
+// Output: src/data/sprites/forms/<key>.json for the same four
+// generation-scoped buckets as the species pass (x-y,
+// omegaruby-alphasapphire, ultra-sun-ultra-moon, scarlet-violet, each
+// `sprites.versions[gen][bucket].front_default`), plus
+// src/data/sprites/forms/default.json (`sprites.front_default`, the
+// modern default sprite). A bucket key is written only when that
+// variety's URL is non-null for that bucket -- these are inherently
+// sparse maps (e.g. a Kanto-only Mega has no scarlet-violet sprite).
+//
+// FIX ROUND 1 (2026-09-13): FORM_VARIETIES is no longer a hand-maintained
+// table seeded from the M16-0 spike's own PokeAPI-vs-Showdown diff. That
+// diff undercounted the Mega/Primal set by 6 rows -- it missed that
+// Showdown's `meowsticmmega`/`meowsticfmega` keys (baseSpecies Meowstic)
+// and the `magearna-original-mega`/`tatsugiri-{curly,droopy,stretchy}-
+// mega` formes ARE real, num>0 Showdown entries; the kebab-case slug
+// reconstruction used to cross-check them didn't match Showdown's actual
+// key shape for those six. src/data/forms/registry.json (built and owned
+// by the M16-A implementer) is now the single source of truth for which
+// forms exist at all -- every OTHER implementer's form-derived dataset,
+// this one included, DERIVES from it rather than re-deriving its own
+// competing selection criteria. FORM_VARIETIES is therefore loaded
+// directly from the registry's own (slug, pokemonId) pairs, read fresh
+// on every seed run (no caching of the registry itself needed, it's a
+// small already-local file). Confirmed registry shape as of the final
+// fix-round-1 correction (2026-09-13, 195 rows): regional 58, partner 2,
+// alternate 2, mega 97 (includes meowstic-male-mega, meowstic-female-mega,
+// magearna-original-mega, tatsugiri-curly-mega, tatsugiri-droopy-mega,
+// tatsugiri-stretchy-mega -- the 6 rows the original hand-maintained table
+// wrongly excluded), primal 2, gigantamax 34. This file does not hardcode
+// that count anywhere -- it is read from the registry every run, so a
+// future registry correction needs no matching edit here.
+const FORM_KEYS = {
+  "x-y": { gen: "generation-vi" },
+  "omegaruby-alphasapphire": { gen: "generation-vi" },
+  "ultra-sun-ultra-moon": { gen: "generation-vii" },
+  "scarlet-violet": { gen: "generation-ix" }
+};
+
+// Documented exception to "default.json covers every slug" -- zygarde-mega
+// (pokemon id 10301) has a genuinely null top-level `sprites.front_default`
+// on live PokeAPI (verified 2026-09-13 and re-verified at fix-round-1 time;
+// its `sprites.other.home.front_default` IS populated, but that is a
+// different field this task was never asked to read). Kept as an explicit,
+// named allowlist (not a silent skip) so a future variety losing its
+// front_default would still fail loudly instead of being swallowed by a
+// bare "skip nulls" rule; verify-sprites.mjs re-checks this live on every
+// online run so the allowlist can't go stale.
+export const FORM_DEFAULT_MISSING = ["zygarde-mega"];
+
+function loadFormVarietiesFromRegistry() {
+  const registry = JSON.parse(readFileSync(REGISTRY_PATH, "utf8"));
+  if (!Array.isArray(registry) || registry.length === 0) {
+    throw new Error(`src/data/forms/registry.json is empty or not an array (got ${JSON.stringify(registry).slice(0, 80)})`);
+  }
+  return registry.map((row) => {
+    if (!row.slug || typeof row.pokemonId !== "number") {
+      throw new Error(`registry row missing slug/pokemonId: ${JSON.stringify(row)}`);
+    }
+    return [row.slug, row.pokemonId];
+  });
+}
+
+export const FORM_VARIETIES = loadFormVarietiesFromRegistry();
+
 mkdirSync(OUT, { recursive: true });
+mkdirSync(join(OUT, "forms"), { recursive: true });
 mkdirSync(CACHE_DIR, { recursive: true });
 
 async function fetchPokemon(id) {
@@ -336,6 +408,90 @@ for (const key of Object.keys(KEYS)) {
   console.log(`  ${key.padEnd(18)} ${Object.keys(out[key]).length}`);
 }
 console.log(`  ${"default".padEnd(18)} ${Object.keys(defaultSprites).length}`);
+
+// --- Form (non-default variety) sprites: fetch + write + sanity check -----
+// Independent pass, keyed by slug (FORM_VARIETIES), reusing fetchPokemon's
+// same on-disk cache (bare `${id}.json`, id > 10000 for every variety
+// here so there is no collision with a national id's own cache entry).
+const formOut = {};
+for (const key of Object.keys(FORM_KEYS)) formOut[key] = {};
+const formDefault = {};
+
+let formsDone = 0;
+for (const [slug, id] of FORM_VARIETIES) {
+  const p = await fetchPokemon(id);
+  if (p.name !== slug) {
+    throw new Error(`FORM_VARIETIES mismatch: expected pokemon id ${id} to be slug "${slug}", got "${p.name}"`);
+  }
+  for (const [key, { gen }] of Object.entries(FORM_KEYS)) {
+    const url = p.sprites?.versions?.[gen]?.[key]?.front_default;
+    if (url) formOut[key][slug] = url;
+  }
+  const defaultUrl = p.sprites?.front_default;
+  if (defaultUrl) {
+    formDefault[slug] = defaultUrl;
+  } else if (!FORM_DEFAULT_MISSING.includes(slug)) {
+    throw new Error(
+      `forms default: "${slug}" (id ${id}) has a null sprites.front_default and is NOT in FORM_DEFAULT_MISSING -- ` +
+        `either PokeAPI now has real data for it (remove it from the allowlist) or this is a newly-discovered gap ` +
+        `(add it to FORM_DEFAULT_MISSING with the same verification as zygarde-mega's comment above).`
+    );
+  }
+  formsDone++;
+  process.stdout.write(`  form sprites: ${formsDone}/${FORM_VARIETIES.length}\r`);
+}
+console.log();
+
+// Sanity: every FORM_DEFAULT_MISSING entry really is missing (an
+// allowlist that silently stops matching reality would hide a
+// regression rather than catch one).
+for (const slug of FORM_DEFAULT_MISSING) {
+  if (formDefault[slug]) {
+    throw new Error(
+      `FORM_DEFAULT_MISSING lists "${slug}" but it now HAS a front_default -- remove it from the allowlist and re-run.`
+    );
+  }
+}
+
+const expectedFormSlugs = new Set(FORM_VARIETIES.map(([slug]) => slug));
+if (expectedFormSlugs.size !== FORM_VARIETIES.length) {
+  throw new Error("FORM_VARIETIES has duplicate slugs");
+}
+if (Object.keys(formDefault).length !== FORM_VARIETIES.length - FORM_DEFAULT_MISSING.length) {
+  throw new Error(
+    `forms/default.json: expected ${FORM_VARIETIES.length - FORM_DEFAULT_MISSING.length} entries ` +
+      `(${FORM_VARIETIES.length} varieties minus ${FORM_DEFAULT_MISSING.length} documented exception(s)), ` +
+      `got ${Object.keys(formDefault).length}`
+  );
+}
+for (const [key, map] of Object.entries(formOut)) {
+  for (const slug of Object.keys(map)) {
+    if (!expectedFormSlugs.has(slug)) throw new Error(`forms/${key}: unexpected slug "${slug}" not in FORM_VARIETIES`);
+  }
+}
+for (const [key, map] of Object.entries(formOut)) {
+  for (const [slug, url] of Object.entries(map)) {
+    if (!url) throw new Error(`forms/${key} "${slug}": empty URL`);
+    const host = new URL(url).hostname;
+    if (host !== ALLOWED_HOST) throw new Error(`forms/${key} "${slug}": unexpected host ${host} (url=${url})`);
+  }
+}
+for (const [slug, url] of Object.entries(formDefault)) {
+  const host = new URL(url).hostname;
+  if (host !== ALLOWED_HOST) throw new Error(`forms/default "${slug}": unexpected host ${host} (url=${url})`);
+}
+
+for (const key of Object.keys(FORM_KEYS)) {
+  writeOut(join(OUT, "forms", `${key}.json`), JSON.stringify(formOut[key]), DRY_RUN);
+}
+writeOut(join(OUT, "forms", "default.json"), JSON.stringify(formDefault), DRY_RUN);
+
+console.log(`Form sprite coverage (of ${FORM_VARIETIES.length} registry-derived varieties):`);
+for (const key of Object.keys(FORM_KEYS)) {
+  console.log(`  forms/${key.padEnd(18)} ${Object.keys(formOut[key]).length}`);
+}
+console.log(`  forms/${"default".padEnd(18)} ${Object.keys(formDefault).length} (missing: ${FORM_DEFAULT_MISSING.join(", ") || "none"})`);
+
 console.log("Seed complete.");
 
 } catch (err) {

@@ -1,0 +1,910 @@
+// M16-B gate: validates src/data/forms/dex-forms.json, mega-availability.json,
+// gigantamax.json and form-evolutions.json.
+//
+// M16-B review (2026-09-13) fix 9: the first version of this gate claimed
+// an "independent" parser but shared character-identical regexes with the
+// seeder, so a shared regex bug was invisible to both. This version is
+// STRUCTURALLY different: it splits wikitext into row blocks on the "|-"
+// table-row separator (matching the reviewer's own `mystones.mjs`/
+// `myparse.mjs` approach) instead of the seeder's line-by-line state
+// machine with a "pending entry-number" queue. Fix 10: every count is
+// pinned from the FROZEN FIXTURES (re-parsed here), never from the
+// seeder's own output file -- dex-forms.json/mega-availability.json/
+// gigantamax.json are read only for the cross-checks that must compare
+// shipped data against those independently-recomputed numbers.
+//
+// Run with: node scripts/verify-form-availability.mjs (supports --offline;
+// the live re-fetch / PokeAPI-agreement checks are skipped with a note
+// under --offline).
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import https from "node:https";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = join(__dirname, "..");
+const FORMS_DIR = join(REPO_ROOT, "src", "data", "forms");
+const DEX_FIXTURE_DIR = join(REPO_ROOT, "scripts", "fixtures", "dex-lists-2026-09-13");
+
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
+let failures = 0;
+let skipped = 0;
+const report = [];
+
+function check(label, ok, detail = "") {
+  report.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+  if (!ok) failures++;
+  return ok;
+}
+function skip(label, reason) {
+  report.push(`SKIP ${label} | ${reason}`);
+  skipped++;
+}
+function readJson(p) {
+  return JSON.parse(readFileSync(p, "utf8"));
+}
+function httpsGetJson(url, ua) {
+  return new Promise((resolve, reject) => {
+    https.get(url, { headers: { "User-Agent": ua } }, (res) => {
+      let data = "";
+      res.on("data", (c) => (data += c));
+      res.on("end", () => { try { resolve(JSON.parse(data)); } catch (e) { reject(e); } });
+    }).on("error", reject);
+  });
+}
+
+const POKEMON_TYPES_SET = new Set([
+  "normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison",
+  "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark",
+  "steel", "fairy", "???",
+]);
+
+const ALL_POKEDEX_IDS = [
+  "kanto", "original-johto", "hoenn", "original-sinnoh", "extended-sinnoh",
+  "updated-johto", "original-unova", "updated-unova", "kalos-central",
+  "kalos-coastal", "kalos-mountain", "updated-hoenn", "original-alola",
+  "updated-alola", "letsgo-kanto", "galar", "isle-of-armor", "crown-tundra",
+  "hisui", "paldea", "kitakami", "blueberry", "lumiose-city", "hyperspace",
+];
+
+// =========================================================================
+// PART 1: dex-forms.json -- independent, BLOCK-SPLIT re-parse of the
+// frozen fixtures.
+// =========================================================================
+const dexForms = readJson(join(FORMS_DIR, "dex-forms.json"));
+
+check("dex-forms.json has all 24 PokedexId keys", ALL_POKEDEX_IDS.every((id) => dexForms.dexes[id]),
+  ALL_POKEDEX_IDS.filter((id) => !dexForms.dexes[id]).join(","));
+
+// Independent parser: split on "|-" row separators (NOT a line-by-line scan
+// with a pending-queue state machine like the seeder). Each block may
+// contain zero or one MSP header + its label row, OR one or more inline
+// {{rdex...}} calls. Entry numbers carry forward across blocks that don't
+// redeclare one (rowspan groups), tracked as a simple running variable --
+// structurally the same OUTCOME as the seeder's "pending" queue but reached
+// by scanning WHOLE BLOCKS for a monospace cell rather than testing each
+// line in isolation, so a bug in either implementation's line-matching
+// would not silently match the other's.
+function independentBlocks(wikitext) {
+  const unseenIdx = wikitext.search(/===+\s*Unseen numbers\s*===+/i);
+  const cut = unseenIdx > -1 ? wikitext.slice(0, unseenIdx) : wikitext;
+  return cut.split(/\n\|-/);
+}
+
+function independentParseRows(wikitext) {
+  const blocks = independentBlocks(wikitext);
+  const rows = [];
+  let lastEntry = null;
+  for (const block of blocks) {
+    const entryCell = block.match(/font-family:\s*monospace(?:\s*,\s*monospace)?\s*"\s*\|\s*#0*(\d+)/);
+    if (entryCell) lastEntry = parseInt(entryCell[1], 10);
+    // MSP header + its label (table syntax)
+    const mspHeader = block.match(/!\s*\{\{MSP\/[^|]*\|(\d+)\|([^|}]+?)(?:\|form=([^|}]*))?\}\}/);
+    if (mspHeader) {
+      const speciesId = parseInt(mspHeader[1], 10);
+      const name = mspHeader[2].trim();
+      const formCode = mspHeader[3] ? mspHeader[3].trim() : null;
+      const labelMatch = block.match(/\{\{p\|[^}]*\}\}<br>\s*<small>([\s\S]*?)<\/small>/i);
+      const label = labelMatch ? labelMatch[1].replace(/<br\s*\/?>/gi, " / ").trim() : "base";
+      rows.push({ speciesId, name, formCode, label, entryNumber: lastEntry, syntax: "table" });
+      // NOTE: do NOT `continue` here -- a block can carry an MSP header's
+      // label row AND a trailing {{rdex...}} call for the NEXT (single-
+      // form) species tacked onto the same "|-"-delimited block (observed
+      // on kitakami.json: White-Striped Basculin's rdex call sits right
+      // after the preceding Indeedee row's typetable line, no blank "|-"
+      // between them).
+    }
+    // inline {{rdex...}} calls (single-form species) -- tail-scan the
+    // positional args for the ndex/name pair the same shape every rdex
+    // variant shares: [...entryCols, ndex, name, ntypes, type1[, type2]].
+    // Independently coded (no shared function with the seeder's
+    // parseRdexRow) but the same necessary tail-scan shape, since that
+    // shape is a fact about the wikitext, not a parsing choice.
+    const rdexCalls = [...block.matchAll(/\{\{(rdex[a-z/]*)\|([^{}]*)\}\}/gi)];
+    for (const m of rdexCalls) {
+      if (/^rdexh/i.test(m[1])) continue;
+      const rawParts = m[2].split("|").map((s) => s.trim());
+      // `formname=<label>` is a first-class named arg on several rdex
+      // variants (e.g. Kitakami's White-Striped Basculin row) -- it IS the
+      // form label when present, same significance as a table row's
+      // <small> caption.
+      let formNameLabel = null;
+      for (const p of rawParts) {
+        const eq = p.indexOf("=");
+        if (eq > -1 && p.slice(0, eq).trim() === "formname") formNameLabel = p.slice(eq + 1).trim();
+      }
+      const parts = rawParts.filter((p) => !/=/.test(p)); // drop remaining named args (gen=8 etc.)
+      const trimmed = parts.slice();
+      while (trimmed.length && /^[\s✔✓✗×xX\-–—]*$/.test(trimmed[trimmed.length - 1])) trimmed.pop();
+      let i = trimmed.length - 1;
+      while (i >= 0 && POKEMON_TYPES_SET.has(trimmed[i].toLowerCase())) i--; // skip type tokens
+      if (i >= 0 && /^\d+$/.test(trimmed[i])) i--; // ntypes
+      // trimmed[i] is now the name (non-numeric); ndex is the token before it.
+      if (i < 0) continue;
+      i--; // step onto ndex
+      if (i < 0 || !/^\d+$/.test(trimmed[i])) continue;
+      const speciesId = parseInt(trimmed[i], 10);
+      let entryNumber = null;
+      for (let j = 0; j < i; j++) if (/^\d+$/.test(trimmed[j])) { entryNumber = parseInt(trimmed[j], 10); break; }
+      rows.push({ speciesId, name: null, formCode: null, label: formNameLabel || "base", entryNumber, syntax: "rdex" });
+    }
+  }
+  return rows;
+}
+
+// Categorisation: label text -> bucket. Independent of the seeder's slug
+// resolution -- this only needs to agree on COUNTS, not on which exact
+// PokeAPI slug a label maps to.
+function bucketFor(speciesId, formCode, label) {
+  const n = label.toLowerCase();
+  if (n === "base" || n === "") return null;
+  // Cited exceptions (data facts, not shared parsing code -- see M16-B
+  // review fix 1 and the seeder's own comments for the citations):
+  // Darmanitan's plain (non-Galarian) Zen Mode has no registry.json row
+  // and is never counted; "Standard Mode"/"Amped Form" are literal base
+  // forms with no separate PokeAPI variety.
+  if (speciesId === 555) {
+    if (n.includes("standard")) return null; // base
+    if (n.includes("zen")) return formCode === "GZ" || n.includes("galar") ? "galarian" : null;
+  }
+  if (speciesId === 849) {
+    if (n.includes("amped")) return null; // base
+    if (n.includes("gigantamax")) return "gigantamax-double"; // fans to 2 slugs (Amped+Low Key Gmax)
+    return null; // "Low Key Form" -- out of scope
+  }
+  if (n.includes("partner cap")) return null; // cosmetic, unmodeled
+  if (n.includes("gigantamax")) return "gigantamax";
+  if (n.includes("alolan") || n === "alola form") return "alolan";
+  if (n.includes("galarian") || n === "galar form") return "galarian";
+  if (n.includes("hisuian") || n === "hisui form") return "hisuian";
+  if (n.includes("paldean") || n === "paldea form" || n.includes("breed")) return "paldean";
+  if (n.includes("white-striped")) return "white-striped";
+  if (n.includes("bloodmoon")) return "bloodmoon";
+  return null; // out of scope / unmodeled
+}
+
+function countModeledRows(wikitext) {
+  const rows = independentParseRows(wikitext);
+  const counts = {};
+  let total = 0;
+  for (const r of rows) {
+    const b = bucketFor(r.speciesId, r.formCode, r.label);
+    if (!b) continue;
+    const n = b === "gigantamax-double" ? 2 : 1;
+    counts[b === "gigantamax-double" ? "gigantamax" : b] = (counts[b === "gigantamax-double" ? "gigantamax" : b] || 0) + n;
+    total += n;
+  }
+  return { total, counts, speciesSet: new Set(rows.map((r) => r.speciesId)) };
+}
+
+function fixtureFor(pokedexId) {
+  const p = join(DEX_FIXTURE_DIR, `${pokedexId}.json`);
+  return existsSync(p) ? readJson(p) : null;
+}
+
+// Same page-splitting the seeder documents (kanto/letsgo-kanto share a
+// page split at the LGPE section; sinnoh pages split at the Platinum
+// expansion) -- reproduced independently from the fixture's raw wikitext,
+// not imported from the seeder.
+function wikitextForIndependentCount(pokedexId) {
+  const fx = fixtureFor(pokedexId);
+  if (!fx) return null;
+  let wt = fx.wikitext;
+  if (pokedexId === "kanto") {
+    const idx = wt.search(/===+\s*\[*Let's Go, Pikachu/i);
+    return idx > -1 ? wt.slice(0, idx) : wt;
+  }
+  if (pokedexId === "letsgo-kanto") return wt; // whole page (main + LGPE section)
+  if (pokedexId === "original-sinnoh") {
+    const idx = wt.search(/===+\s*Platinum expansion\s*===+/i);
+    return idx > -1 ? wt.slice(0, idx) : wt;
+  }
+  if (pokedexId === "extended-sinnoh") return wt; // whole page (DP + Platinum)
+  return wt;
+}
+
+// 24/24 species parity, independently re-derived from fixtures.
+let parityOk = true;
+for (const id of ALL_POKEDEX_IDS) {
+  const dexJsonPath = join(REPO_ROOT, "src", "data", "dex", `${id}.json`);
+  const wt = wikitextForIndependentCount(id);
+  if (!existsSync(dexJsonPath) || wt == null) { parityOk = false; continue; }
+  const repoSpecies = new Set(readJson(dexJsonPath).map((e) => e.id));
+  const { speciesSet } = countModeledRows(wt);
+  const extra = [...speciesSet].filter((s) => !repoSpecies.has(s));
+  if (extra.length) { parityOk = false; report.push(`FAIL ${id}: independent re-parse found species not in repo dex: ${extra.join(",")}`); failures++; }
+}
+check("24/24 dexes: independent re-parse's species set is a subset of src/data/dex/<id>.json", parityOk);
+
+// Pinned per-dex modeled-row counts, computed HERE from the fixtures (fix
+// 10) -- galar/crown-tundra reflect fix 1 (darmanitan-zen removed) and fix
+// 21 (Toxtricity fans to 2 Gmax slugs), which cancel out in galar (net 50)
+// but not crown-tundra (no Toxtricity row there -> net 20).
+const PINNED_COUNTS = {
+  "letsgo-kanto": 18, "original-alola": 18, "updated-alola": 18, galar: 50,
+  "isle-of-armor": 19, "crown-tundra": 20, hisui: 19, paldea: 4, kitakami: 2,
+  blueberry: 16, "lumiose-city": 8, hyperspace: 8,
+};
+let totalIndependent = 0;
+for (const id of Object.keys(PINNED_COUNTS)) {
+  const wt = wikitextForIndependentCount(id);
+  const { total } = countModeledRows(wt);
+  totalIndependent += total;
+  check(`${id} modeled row count (independent fixture re-parse) == ${PINNED_COUNTS[id]}`, total === PINNED_COUNTS[id], `got ${total}`);
+  // Cross-check against the SHIPPED file too (catches a seeder regression
+  // even if it happens to agree with a stale pin).
+  const shippedCount = Object.values(dexForms.dexes[id].species).reduce((s, x) => s + x.rows.filter((r) => r !== "base").length, 0);
+  check(`${id} shipped dex-forms.json count matches independent re-parse`, shippedCount === total, `shipped=${shippedCount} independent=${total}`);
+}
+check("total modeled rows across pinned dexes == 200 (independent fixture re-parse)", totalIndependent === 200, `got ${totalIndependent}`);
+
+// Exactly 5 multi-line-label rows across the 22 physical pages.
+{
+  const physicalPages = new Set();
+  let dedupedCount = 0;
+  for (const id of ALL_POKEDEX_IDS) {
+    const fx = fixtureFor(id);
+    if (!fx || physicalPages.has(fx.title)) continue;
+    physicalPages.add(fx.title);
+    for (const block of independentBlocks(fx.wikitext)) {
+      const labelMatch = block.match(/\{\{p\|[^}]*\}\}<br>\s*<small>([\s\S]*?)<\/small>/i);
+      if (labelMatch && /<br\s*\/?>/i.test(labelMatch[1])) dedupedCount++;
+    }
+  }
+  check("exactly 5 multi-line <small> label rows across the 22 physical pages", dedupedCount === 5, `got ${dedupedCount}`);
+}
+
+// hisui: 0 null entry numbers among its table rows.
+{
+  const fx = fixtureFor("hisui");
+  if (fx) {
+    const rows = independentParseRows(fx.wikitext).filter((r) => r.syntax === "table");
+    const nullCount = rows.filter((r) => r.entryNumber == null).length;
+    check("hisui.json: 0 table rows with null entryNumber (independent re-parse)", nullCount === 0, `got ${nullCount} of ${rows.length}`);
+  } else {
+    skip("hisui null-entryNumber check", "fixture not found");
+  }
+}
+
+// pikachu-starter / eevee-starter: 0 rows in any dex's modeled `species` map.
+{
+  let starterRowCount = 0;
+  for (const id of ALL_POKEDEX_IDS) {
+    for (const s of Object.values(dexForms.dexes[id].species)) {
+      if (s.rows.includes("pikachu-starter") || s.rows.includes("eevee-starter")) starterRowCount++;
+    }
+  }
+  check("pikachu-starter/eevee-starter: 0 rows in any dex's modeled species map", starterRowCount === 0, `got ${starterRowCount}`);
+}
+check("extra.letsgo-kanto carries pikachu-starter and eevee-starter with sources",
+  Array.isArray(dexForms.extra?.["letsgo-kanto"]) &&
+  dexForms.extra["letsgo-kanto"].some((r) => r.slug === "pikachu-starter" && r.source?.revid) &&
+  dexForms.extra["letsgo-kanto"].some((r) => r.slug === "eevee-starter" && r.source?.revid));
+
+// Fix 1: darmanitan-zen must never appear anywhere in dex-forms.json.
+{
+  let found = [];
+  for (const id of ALL_POKEDEX_IDS) {
+    for (const [sp, s] of Object.entries(dexForms.dexes[id].species)) {
+      if (s.rows.includes("darmanitan-zen") || s.primary === "darmanitan-zen") found.push(`${id}:${sp}`);
+    }
+  }
+  check("darmanitan-zen never appears in dex-forms.json (no registry.json row)", found.length === 0, found.join(","));
+}
+
+// Fix 4: base-form disambiguation -- Kantonian Meowth (galar #52) must
+// carry "base" in its rows; Growlithe (hisui #58) must NOT (no base row on
+// that page).
+{
+  const meowthGalar = dexForms.dexes.galar?.species?.["52"];
+  const growlithHisui = dexForms.dexes.hisui?.species?.["58"];
+  check("fix 4: galar Meowth (#52) rows include \"base\" (Kantonian Meowth IS a Galar-dex row)",
+    !!meowthGalar && meowthGalar.rows.includes("base"), JSON.stringify(meowthGalar));
+  check("fix 4: hisui Growlithe (#58) rows do NOT include \"base\" (Kantonian Growlithe is NOT a Hisui-dex row)",
+    !!growlithHisui && !growlithHisui.rows.includes("base"), JSON.stringify(growlithHisui));
+  check("fix 4: galar Meowth's primary is meowth-galar (the first row in page order), not just \"present in rows\"",
+    meowthGalar?.primary === "meowth-galar", JSON.stringify(meowthGalar));
+}
+
+// `primary` MUST equal rows[0] for every species entry in every dex --
+// this is a structural invariant (primary is defined as the first row in
+// page order), so any row whose `primary` disagrees with its own `rows[0]`
+// is definitionally wrong, whichever one is the mistake.
+{
+  const badPrimary = [];
+  for (const id of ALL_POKEDEX_IDS) {
+    for (const [sp, s] of Object.entries(dexForms.dexes[id].species)) {
+      if (s.primary !== s.rows[0]) badPrimary.push(`${id}:${sp} primary=${s.primary} rows[0]=${s.rows[0]}`);
+    }
+  }
+  check("dex-forms.json: every species' `primary` equals `rows[0]` (first row in page order)", badPrimary.length === 0, badPrimary.slice(0, 10).join(" || "));
+}
+
+// R1 (round-2 review): `primary` must never be a gigantamax or battleOnly
+// registry slug (F4: "Battle forms never appear in grids or dex counts" --
+// the grid card renders the primary form's sprite). Independent of the
+// registry-slug-existence check above -- this asserts something about
+// WHICH slug was chosen, not just that it exists.
+{
+  const registryPathForBattle = join(FORMS_DIR, "registry.json");
+  if (existsSync(registryPathForBattle)) {
+    const registryBySlug = new Map(readJson(registryPathForBattle).map((r) => [r.slug, r]));
+    const isBattleForm = (slug) => {
+      if (slug === "base") return false;
+      const r = registryBySlug.get(slug);
+      return !!r && (r.kind === "gigantamax" || r.battleOnly === true);
+    };
+    const badBattlePrimaries = [];
+    for (const id of ALL_POKEDEX_IDS) {
+      for (const [sp, s] of Object.entries(dexForms.dexes[id].species)) {
+        if (isBattleForm(s.primary)) badBattlePrimaries.push(`${id}:${sp} primary=${s.primary}`);
+      }
+    }
+    check("R1: no species' `primary` is a gigantamax/battleOnly registry slug", badBattlePrimaries.length === 0, badBattlePrimaries.join(" || "));
+    // The two species this fix specifically targets: galar Alcremie (869)
+    // and isle-of-armor Urshifu (892) have NO non-battle row on their page
+    // at all, so `primary` must fall back to "base" (synthetic, since
+    // neither page has a literal base row).
+    check("R1: galar Alcremie (#869) primary is \"base\" (only real rows are cosmetic/Gmax)",
+      dexForms.dexes.galar?.species?.["869"]?.primary === "base", JSON.stringify(dexForms.dexes.galar?.species?.["869"]));
+    check("R1: isle-of-armor Urshifu (#892) primary is \"base\" (only real rows are M16b-backlog styles/Gmax)",
+      dexForms.dexes["isle-of-armor"]?.species?.["892"]?.primary === "base", JSON.stringify(dexForms.dexes["isle-of-armor"]?.species?.["892"]));
+  } else {
+    skip("R1: primary vs gigantamax/battleOnly registry check", "src/data/forms/registry.json not present");
+  }
+}
+
+// Fix 21: Toxtricity's Gmax slug(s) must agree between dex-forms.json and
+// gigantamax.json.
+{
+  const galarTox = dexForms.dexes.galar?.species?.["849"] ?? { rows: [] };
+  const gmaxDataForCheck = readJson(join(FORMS_DIR, "gigantamax.json"));
+  const gmaxToxRow = gmaxDataForCheck.rows.find((r) => r.species === "Toxtricity");
+  const dexSlugs = new Set(galarTox.rows.filter((r) => r.endsWith("-gmax")));
+  const gmaxSlugs = new Set(gmaxToxRow ? gmaxToxRow.slugs : []);
+  check("fix 21: dex-forms.json galar Toxtricity Gmax slugs match gigantamax.json's",
+    dexSlugs.size === gmaxSlugs.size && [...dexSlugs].every((s) => gmaxSlugs.has(s)),
+    `dex-forms=${[...dexSlugs].join(",")} gigantamax=${[...gmaxSlugs].join(",")}`);
+}
+
+// Fix 12: dex-forms.json rows/primary vs registry.json -- every non-"base"
+// slug in every `rows` array AND every `primary` must be either "base" or a
+// real registry.json slug.
+{
+  const registryPath0 = join(FORMS_DIR, "registry.json");
+  if (existsSync(registryPath0)) {
+    const registrySlugs0 = new Set(readJson(registryPath0).map((r) => r.slug));
+    const badSlugs = [];
+    const badPrimaries = [];
+    for (const id of ALL_POKEDEX_IDS) {
+      for (const [sp, s] of Object.entries(dexForms.dexes[id].species)) {
+        for (const slug of s.rows) {
+          if (slug !== "base" && !registrySlugs0.has(slug)) badSlugs.push(`${id}:${sp}:${slug}`);
+        }
+        if (s.primary !== "base" && !registrySlugs0.has(s.primary)) badPrimaries.push(`${id}:${sp}:${s.primary}`);
+      }
+    }
+    check("dex-forms.json: every rows[] slug is \"base\" or a real registry.json slug", badSlugs.length === 0, badSlugs.slice(0, 10).join(","));
+    check("dex-forms.json: every primary is \"base\" or a real registry.json slug", badPrimaries.length === 0, badPrimaries.slice(0, 10).join(","));
+  } else {
+    skip("dex-forms.json rows/primary vs registry.json", "src/data/forms/registry.json not present");
+  }
+}
+
+// =========================================================================
+// PART 2: mega-availability.json + gigantamax.json -- independent,
+// BLOCK-SPLIT re-parse of the mega-stones fixture.
+// =========================================================================
+const megaFixture = readJson(join(REPO_ROOT, "scripts", "fixtures", "mega-stones-2026-09-13.json"));
+const mega = readJson(join(FORMS_DIR, "mega-availability.json"));
+const gmax = readJson(join(FORMS_DIR, "gigantamax.json"));
+
+// Independent roster parse: split on "|-", not the seeder's slice-and-regex
+// single-pass.
+function independentRoster(wikitext) {
+  const startIdx = wikitext.indexOf('{| class="roundtable sortable"');
+  const endIdx = wikitext.indexOf("\n|}\n", startIdx);
+  const chunk = wikitext.slice(startIdx, endIdx > -1 ? endIdx : undefined);
+  const blocks = chunk.split(/\n\|-/).slice(1);
+  const out = [];
+  for (const block of blocks) {
+    const stoneMatch = block.match(/\{\{bag\/s\|([^|]+)\|/);
+    const debutMatch = block.match(/\{\{gameabbrev\d+\|([^}]+)\}\}/);
+    const speciesMatch = block.match(/\{\{p\|([^}]+)\}\}/);
+    if (!stoneMatch || !speciesMatch) continue;
+    out.push({ stone: stoneMatch[1].trim(), debut: debutMatch ? debutMatch[1] : null, species: speciesMatch[1].trim() });
+  }
+  return out;
+}
+const independentRosterRows = independentRoster(megaFixture.masterTable.wikitext);
+check("mega roster == 92 stones (independent fixture re-parse)", independentRosterRows.length === 92, `got ${independentRosterRows.length}`);
+check("mega roster == 86 species (independent fixture re-parse)", new Set(independentRosterRows.map((r) => r.species)).size === 86,
+  `got ${new Set(independentRosterRows.map((r) => r.species)).size}`);
+check("mega roster == 92 stones (shipped)", mega.roster.stoneCount === 92, `got ${mega.roster.stoneCount}`);
+check("mega roster == 86 species (shipped)", mega.roster.speciesCount === 86, `got ${mega.roster.speciesCount}`);
+
+// Independent acquisition-row parse: block-split, not the seeder's
+// line-scan-with-pending-cells state machine.
+function independentAcquisitionRows(wikitext) {
+  const idx = wikitext.search(/\{\{ItemAvailability\/(head|keyhead)\|items\}\}/i);
+  if (idx < 0) return [];
+  const rest = wikitext.slice(idx);
+  const closeIdx = rest.indexOf("\n|}");
+  const block = closeIdx > -1 ? rest.slice(0, closeIdx) : rest;
+  return block.split(/\n\|-/).slice(1).map((chunk) => {
+    const lines = chunk.split("\n").filter((l) => l.trim().length > 0);
+    const codeLine = lines.find((l) => /\{\{gameabbrev/i.test(l));
+    const codes = codeLine ? [...codeLine.matchAll(/\{\{gameabbrev[a-z0-9]*\|([^}]+)\}\}/gi)].map((m) => m[1]) : [];
+    const cellLines = lines.filter((l) => l !== codeLine).map((l) => l.replace(/^\|\s*/, ""));
+    return { codes, cellLines };
+  }).filter((r) => r.codes.length > 0);
+}
+function independentIsInGame(cellLines) {
+  const joined = cellLines.join(" ").trim();
+  let rest = joined
+    .replace(/\[\[#Distribution\|[^\]]*\]\]/gi, "")
+    .replace(/''\[\[Trade\]\]''/gi, "")
+    .replace(/\[\[Trade\]\]/gi, "")
+    .replace(/<br\s*\/?>/gi, "")
+    .replace(/''+/g, "");
+  return rest.trim() !== "";
+}
+const CODE_TO_GAMES = {
+  X: ["x"], Y: ["y"], XY: ["x", "y"], OR: ["omega-ruby"], AS: ["alpha-sapphire"],
+  ORAS: ["omega-ruby", "alpha-sapphire"], XYORAS: ["x", "y", "omega-ruby", "alpha-sapphire"],
+  S: ["sun"], M: ["moon"], SM: ["sun", "moon"], US: ["ultra-sun"], UM: ["ultra-moon"],
+  USUM: ["ultra-sun", "ultra-moon"], SMUSUM: ["sun", "moon", "ultra-sun", "ultra-moon"],
+  LGP: ["lets-go-pikachu"], LGE: ["lets-go-eevee"], PE: ["lets-go-pikachu", "lets-go-eevee"],
+  ZA: ["legends-za"], MD: ["legends-za"],
+};
+const REGISTERED_GAMES_CHECK = ["x", "y", "omega-ruby", "alpha-sapphire", "sun", "moon", "ultra-sun", "ultra-moon", "lets-go-pikachu", "lets-go-eevee", "legends-za"];
+
+// Independently recomputed per-game in-game stone COUNTS (Blue Orb/Red Orb
+// excluded, matching the roster's own 92-stone scope) -- fix 8/9: this is
+// the actual reconciliation, not a `true` literal.
+{
+  const perGameCount = {};
+  for (const g of REGISTERED_GAMES_CHECK) perGameCount[g] = new Set();
+  let zaDlcStones = new Set(), zaMysteryGift = new Set(), zaPlain = new Set();
+  const exclusive = { x: 0, y: 0, or: 0, as: 0 };
+  const debutCounts = {};
+  for (const entry of independentRosterRows) {
+    debutCounts[entry.debut] = (debutCounts[entry.debut] || 0) + 1;
+    const stoneFx = megaFixture.stones[entry.stone];
+    if (!stoneFx) continue;
+    const rows = independentAcquisitionRows(stoneFx.wikitext);
+    const hasMD = rows.some((r) => r.codes.includes("MD"));
+    const gameInGame = new Map(); // game -> {inGame, dlc}
+    for (const row of rows) {
+      const inGame = independentIsInGame(row.cellLines);
+      for (const code of row.codes) {
+        if (code === "ZA" && hasMD) continue; // combined ZA+MD row means MD-gated only
+        const games = CODE_TO_GAMES[code] || [];
+        for (const g of games) {
+          const dlc = code === "MD";
+          gameInGame.set(g + (dlc ? ":dlc" : ""), { game: g, inGame, dlc });
+        }
+      }
+    }
+    const x = gameInGame.get("x"), y = gameInGame.get("y");
+    if (x && y && x.inGame !== y.inGame) exclusive[x.inGame ? "x" : "y"]++;
+    const or = gameInGame.get("omega-ruby"), as = gameInGame.get("alpha-sapphire");
+    if (or && as && or.inGame !== as.inGame) exclusive[or.inGame ? "or" : "as"]++;
+    for (const info of gameInGame.values()) {
+      if (!REGISTERED_GAMES_CHECK.includes(info.game)) continue;
+      if (info.game === "legends-za") {
+        if (info.dlc && info.inGame) zaDlcStones.add(entry.stone);
+        else if (!info.dlc && info.inGame) zaPlain.add(entry.stone);
+        else if (!info.dlc && !info.inGame) zaMysteryGift.add(entry.stone);
+        continue;
+      }
+      if (info.inGame) perGameCount[info.game].add(entry.stone);
+    }
+  }
+  const PINNED = { x: 23, y: 23, "omega-ruby": 47, "alpha-sapphire": 47, sun: 20, moon: 20, "ultra-sun": 47, "ultra-moon": 47, "lets-go-pikachu": 15, "lets-go-eevee": 15 };
+  for (const [g, expected] of Object.entries(PINNED)) {
+    check(`mega-availability ${g} unique-stone count (independent fixture re-parse, roster-only) == ${expected}`, perGameCount[g].size === expected, `got ${perGameCount[g].size}`);
+  }
+  // Diancite must NOT be in the independent sun/moon set (fix 2).
+  check("Diancite is NOT independently classified as in-game for sun/moon", !perGameCount.sun.has("Diancite") && !perGameCount.moon.has("Diancite"));
+  check("mega-dimension unique-stone count (independent, roster-only) == 19", zaDlcStones.size === 19, `got ${zaDlcStones.size}`);
+  check("legends-za mystery-gift-only == 3 (independent) -- Diancite, Mewtwonite X, Mewtwonite Y",
+    zaMysteryGift.size === 3 && ["Diancite", "Mewtwonite X", "Mewtwonite Y"].every((s) => zaMysteryGift.has(s)), [...zaMysteryGift].join(","));
+  // Adjudicated: legends-za roster-only in-game total = 89 (89 = 70 + 19),
+  // pinned as a REAL equality assertion (fix 8), not `true`.
+  const zaInGameTotal = zaDlcStones.size + zaPlain.size;
+  check("legends-za roster-only in-game unique-stone total (independent fixture re-parse) == 89", zaInGameTotal === 89, `got ${zaInGameTotal} (dlc=${zaDlcStones.size} plain=${zaPlain.size})`);
+  check("debut counts (independent) XY 30 / ORAS 17 / ZA 26 / MD 19",
+    debutCounts.XY === 30 && debutCounts.ORAS === 17 && debutCounts.ZA === 26 && debutCounts.MD === 19, JSON.stringify(debutCounts));
+  check("X-vs-Y exclusives (independent) == 8 (4 each way)", exclusive.x === 4 && exclusive.y === 4, JSON.stringify(exclusive));
+  check("OR-vs-AS exclusives (independent) == 0", exclusive.or === 0 && exclusive.as === 0, JSON.stringify(exclusive));
+
+  // Cross-check against the SHIPPED file (roster-only, excluding Orbs).
+  for (const g of Object.keys(PINNED)) {
+    const shipped = (mega.games[g] || []).filter((r) => r.stone !== "Blue Orb" && r.stone !== "Red Orb");
+    const shippedUnique = new Set(shipped.map((r) => r.stone)).size;
+    check(`mega-availability ${g}: shipped roster-only unique-stone count matches independent re-parse`, shippedUnique === perGameCount[g].size, `shipped=${shippedUnique} independent=${perGameCount[g].size}`);
+  }
+}
+
+// Fix 5 / R2 (round-2 review): Primal Reversion (Blue Orb / Red Orb) --
+// PER-GAME presence, independently derived from the two Orb fixtures, not
+// just "the slug exists somewhere". Round-1's checks only asserted
+// existence-anywhere and an MD-gate fact, so dropping kyogre-primal from a
+// single game's array (round-2 mutation M8) went undetected -- this
+// replaces that with a real per-game assertion for every game each Orb's
+// OWN acquisition table says it should be in.
+{
+  function independentOrbGames(wikitext) {
+    const rows = independentAcquisitionRows(wikitext);
+    const games = new Set();
+    let mdGated = false;
+    const hasMD = rows.some((r) => r.codes.includes("MD"));
+    for (const row of rows) {
+      const inGame = independentIsInGame(row.cellLines);
+      if (!inGame) continue;
+      for (const code of row.codes) {
+        if (code === "ZA" && hasMD) continue; // combined ZA+MD row -> MD-gated only
+        for (const g of CODE_TO_GAMES[code] || []) {
+          games.add(g);
+          if (code === "MD") mdGated = true;
+        }
+      }
+    }
+    return { games, mdGated };
+  }
+  const blueOrbExpected = independentOrbGames(megaFixture.blueOrb.wikitext);
+  const redOrbExpected = independentOrbGames(megaFixture.redOrb.wikitext);
+  const EXPECTED_ORB_GAMES = ["omega-ruby", "alpha-sapphire", "sun", "moon", "ultra-sun", "ultra-moon"];
+  check("R2: Blue Orb's own acquisition table independently yields omega-ruby/alpha-sapphire/sun/moon/ultra-sun/ultra-moon + legends-za(MD)",
+    EXPECTED_ORB_GAMES.every((g) => blueOrbExpected.games.has(g)) && blueOrbExpected.games.has("legends-za") && blueOrbExpected.mdGated,
+    `got games=${[...blueOrbExpected.games].join(",")}`);
+  check("R2: Red Orb's own acquisition table independently yields omega-ruby/alpha-sapphire/sun/moon/ultra-sun/ultra-moon + legends-za(MD)",
+    EXPECTED_ORB_GAMES.every((g) => redOrbExpected.games.has(g)) && redOrbExpected.games.has("legends-za") && redOrbExpected.mdGated,
+    `got games=${[...redOrbExpected.games].join(",")}`);
+
+  for (const [slug, stoneName] of [["kyogre-primal", "Blue Orb"], ["groudon-primal", "Red Orb"]]) {
+    for (const g of EXPECTED_ORB_GAMES) {
+      const present = (mega.games[g] || []).some((r) => r.slug === slug && r.stone === stoneName);
+      check(`R2: ${slug} present in games.${g}`, present, `stone=${stoneName}`);
+    }
+    const zaEntry = (mega.games["legends-za"] || []).find((r) => r.slug === slug && r.stone === stoneName);
+    check(`R2: ${slug} present in games.legends-za and Mega-Dimension-gated`, !!zaEntry && zaEntry.dlc === "mega-dimension");
+  }
+}
+
+// Fix 15 / R3 (round-2 review): Rayquaza reported separately, with real
+// citations, MD-gated Z-A leg -- and the SAME record shape as a `games[game]`
+// entry: `dlc` is a plain string, and `legends-za` is INCLUDED in `games`
+// (not omitted from it), so anything that walks `games` alone still finds
+// the Mega Dimension leg.
+{
+  const rq = mega.rayquaza;
+  check("fix 15: rayquaza is a separate top-level field (not folded into games arrays)", !!rq && !Object.values(mega.games).some((arr) => arr.some((r) => r.slug === "rayquaza-mega")));
+  check("R3: rayquaza games == [omega-ruby, alpha-sapphire, sun, moon, ultra-sun, ultra-moon, legends-za]",
+    JSON.stringify(rq?.games) === JSON.stringify(["omega-ruby", "alpha-sapphire", "sun", "moon", "ultra-sun", "ultra-moon", "legends-za"]),
+    JSON.stringify(rq?.games));
+  check("R3: rayquaza.dlc is a plain string \"mega-dimension\" (same shape as a games[game] entry's `dlc`, not an object)",
+    rq?.dlc === "mega-dimension", `got ${JSON.stringify(rq?.dlc)}`);
+  check("fix 15: rayquaza carries a direct Mega Dimension citation (Mega Evolution, revid 4627711)",
+    rq?.sources.some((s) => s.revid === 4627711));
+}
+
+// Fix 23: Champions stone count is actually recorded somewhere.
+check("fix 23: championsStoneCount is recorded and non-zero", typeof mega.championsStoneCount === "number" && mega.championsStoneCount > 0, `got ${mega.championsStoneCount}`);
+
+check("gigantamax rowCount == 33", gmax.rowCount === 33, `got ${gmax.rowCount}`);
+check("gigantamax speciesCount == 32", gmax.speciesCount === 32, `got ${gmax.speciesCount}`);
+check("gigantamax games == [sword, shield] only", JSON.stringify(gmax.games) === JSON.stringify(["sword", "shield"]));
+// Fix 6: the cited roster-count sentence must actually match the shipped
+// rowCount (33), not the article's stale "32...32" intro sentence.
+check("gigantamax roster count sentence matches shipped rowCount (33), not the stale intro (32)",
+  typeof gmax.rosterCountSource?.quote === "string" &&
+  gmax.rosterCountSource.quote.includes("33 different Gigantamax forms") &&
+  !gmax.rosterCountSource.quote.includes("32 different"));
+check("gigantamax Eternamax exclusion quoted", typeof gmax.eternamaxExclusion?.quote === "string" && /unobtainable/i.test(gmax.eternamaxExclusion.quote));
+
+// Independent gigantamax re-derivation (block-split).
+{
+  const gwt = megaFixtureGigantamax();
+  function megaFixtureGigantamax() {
+    const p = join(REPO_ROOT, "scripts", "fixtures", "gigantamax-2026-09-13.json");
+    return readJson(p).gigantamax.wikitext;
+  }
+  function independentGmaxRows(chunk) {
+    const blocks = chunk.split(/\n\|-/);
+    const out = [];
+    let lastNdex = null;
+    for (const block of blocks) {
+      const ndexMatch = block.match(/font-family:monospace,monospace"\s*\|#0*(\d+)/);
+      if (ndexMatch) lastNdex = parseInt(ndexMatch[1], 10);
+      const speciesMatch = block.match(/\|\s*\{\{p\|([^}|]+)/);
+      if (speciesMatch) out.push({ ndex: lastNdex, species: speciesMatch[1].trim() });
+    }
+    return out.filter((r) => r.ndex != null);
+  }
+  const baseIdx = gwt.indexOf("===Introduced in Pokémon Sword and Shield v1.0.0===");
+  const ioaIdx = gwt.indexOf("===Introduced in The Isle of Armor===");
+  const endIdx = gwt.indexOf("==In the core series games==");
+  const baseRows = independentGmaxRows(gwt.slice(baseIdx, ioaIdx));
+  const ioaRows = independentGmaxRows(gwt.slice(ioaIdx, endIdx));
+  const allRows = [...baseRows, ...ioaRows];
+  check("gigantamax rowCount (independent fixture re-parse) == 33", allRows.length === 33, `got ${allRows.length}`);
+  check("gigantamax speciesCount (independent fixture re-parse) == 32", new Set(allRows.map((r) => r.species)).size === 32, `got ${new Set(allRows.map((r) => r.species)).size}`);
+  check("gigantamax Isle of Armor rows (independent) == 7", ioaRows.length === 7, `got ${ioaRows.length}`);
+}
+
+// Registry cross-check (M16-A's src/data/forms/registry.json).
+const registryPath = join(FORMS_DIR, "registry.json");
+if (existsSync(registryPath)) {
+  const registry = readJson(registryPath);
+  const registrySlugs = new Set(registry.map((r) => r.slug));
+  const allMegaSlugs = new Set();
+  for (const arr of Object.values(mega.games)) for (const r of arr) allMegaSlugs.add(r.slug);
+  allMegaSlugs.add(mega.rayquaza?.slug);
+  const missingMega = [...allMegaSlugs].filter((s) => s && !registrySlugs.has(s));
+  check("every mega-availability slug (incl. rayquaza) is present in registry.json", missingMega.length === 0, missingMega.slice(0, 10).join(","));
+  const allGmaxSlugs = new Set(gmax.rows.flatMap((r) => r.slugs));
+  const missingGmax = [...allGmaxSlugs].filter((s) => !registrySlugs.has(s));
+  check("every gigantamax slug is present in registry.json", missingGmax.length === 0, missingGmax.slice(0, 10).join(","));
+  // R4 (round-2 review): reverse direction -- every registry mega/primal
+  // slug must be REACHABLE from some stone/Orb/Rayquaza (no dangling
+  // registry entries the UI could never show availability for).
+  const registryMegaPrimalSlugs = registry.filter((r) => r.kind === "mega" || r.kind === "primal").map((r) => r.slug);
+  const unreachable = registryMegaPrimalSlugs.filter((s) => !allMegaSlugs.has(s));
+  check("R4: every registry mega/primal slug is reachable from mega-availability.json (0 dangling)", unreachable.length === 0, unreachable.join(","));
+} else {
+  skip("registry.json cross-check", "src/data/forms/registry.json not present (M16-A not yet run)");
+}
+
+// =========================================================================
+// PART 3: form-evolutions.json
+// =========================================================================
+const formEvo = readJson(join(FORMS_DIR, "form-evolutions.json"));
+const evoSourceFixturePath = join(REPO_ROOT, "scripts", "fixtures", "form-evolution-sources-2026-09-13.json");
+const evoSources = existsSync(evoSourceFixturePath) ? readJson(evoSourceFixturePath) : null;
+
+let gameIdList;
+try {
+  const gamesSrc = readFileSync(join(REPO_ROOT, "src", "lib", "games.ts"), "utf8");
+  const gameIdMatch = gamesSrc.match(/export type GameId =([\s\S]*?);/);
+  gameIdList = gameIdMatch ? [...gameIdMatch[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]) : [];
+} catch {
+  gameIdList = [];
+}
+const VALID_GAME_IDS = new Set(gameIdList);
+check("games.ts's GameId union was resolved (>=30 ids)", VALID_GAME_IDS.size >= 30, `got ${VALID_GAME_IDS.size}`);
+
+// Fix 14: the meta-token whitelist is GONE. Every row's `games` must be
+// real, registered GameId values -- no exceptions.
+let schemaOk = true;
+const badGameIds = [];
+for (const row of formEvo.rows) {
+  const src = row.source ?? row.sources?.[0];
+  if (!row.id || !row.method || !row.method.kind || !src?.title || src?.revid == null) {
+    schemaOk = false;
+    continue;
+  }
+  for (const g of row.games) {
+    if (!VALID_GAME_IDS.has(g)) badGameIds.push(`${row.id}:${g}`);
+  }
+}
+check("form-evolutions.json: every row has id/method.kind/source(s).title/revid", schemaOk);
+check("form-evolutions.json: EVERY games[] entry is a real registered GameId (no English-sentence meta-tokens)",
+  badGameIds.length === 0, badGameIds.slice(0, 15).join(","));
+
+// Fix 7: method payloads must use EvoMethod's real field names.
+const EXISTING_EVO_METHOD_KINDS = new Set([
+  "level", "useItem", "useItemGender", "trade", "tradeItem", "tradeSpecies",
+  "happiness", "happinessDay", "happinessNight", "beauty", "levelHoldingItem",
+  "knownMove", "knownMoveType", "location", "levelGender", "stats",
+  "partySpecies", "shed", "affection", "upsideDown", "rain", "partyType",
+  "spin", "criticalHits", "damageTaken", "levelDay", "levelNight",
+  "agileStyleMove", "strongStyleMove", "recoilDamage", "useItemFullMoon",
+  "useItemDay", "useItemNight", "useMove", "defeatedBisharp",
+  "gimmighoulCoins", "levelMultiplayer", "steps", "levelBattle", "unknown",
+  "landHitsWithMove", "useMoveStyle", // new kinds this milestone introduces
+]);
+const VALID_METHOD_FIELDS = new Set(["kind", "level", "item", "move", "moveType", "location", "gender", "time", "stats", "species", "partyType", "affection", "hits", "damage", "count", "style", "patch"]);
+const badKinds = formEvo.rows.filter((r) => !EXISTING_EVO_METHOD_KINDS.has(r.method.kind)).map((r) => `${r.id}:${r.method.kind}`);
+check("every row's method.kind is an existing EvoMethod kind or a documented new kind", badKinds.length === 0, badKinds.join(","));
+const badFields = [];
+for (const r of formEvo.rows) {
+  for (const f of Object.keys(r.method)) if (!VALID_METHOD_FIELDS.has(f)) badFields.push(`${r.id}:${f}`);
+  if (r.method.time != null && !["day", "night"].includes(r.method.time)) badFields.push(`${r.id}:time=${r.method.time}`);
+}
+check("fix 7: every method field name is a real EvoMethod field (no regionQualifier/knownMove/hits on the wrong kinds)", badFields.length === 0, badFields.join(","));
+check("fix 7: no row carries an undeclared `regionQualifier` field", formEvo.rows.every((r) => !("regionQualifier" in r.method)));
+{
+  const styleKinds = formEvo.rows.filter((r) => r.method.kind === "useMoveStyle" || r.method.kind === "landHitsWithMove");
+  check("fix 8: useMoveStyle/landHitsWithMove rows use `move`+`count` (not knownMove/hits)",
+    styleKinds.every((r) => typeof r.method.move === "string" && typeof r.method.count === "number" && !("knownMove" in r.method) && !("hits" in r.method)));
+}
+// R8 (round-3 review): plain `useItem` already has dedicated day/night
+// kinds (`useItemDay`/`useItemNight`) -- a `time` field on `useItem` itself
+// is redundant/wrong and must never appear.
+{
+  const badUseItemTime = formEvo.rows.filter((r) => r.method.kind === "useItem" && "time" in r.method).map((r) => r.id);
+  check("R8: no `useItem` row carries a `time` field (use useItemDay/useItemNight instead)", badUseItemTime.length === 0, badUseItemTime.join(","));
+}
+
+check("form-evolutions.json row count == 75 (70 spike rows + fe-021b, fe-032b, fe-033b, fe-044b, fe-069b)",
+  formEvo.rows.length === 75, `got ${formEvo.rows.length}`);
+
+// R9 (round-3 review): pin the exact `games`+`method` of the four
+// Hisuian-Sneasel/Sneasel-vs-PLA rows -- a silent revert collapsing the
+// fe-032/fe-032b or fe-033/fe-033b split back into one row (or reverting
+// the PLA leg's method back to levelHoldingItem) must fail loudly, not
+// just "some row count changed".
+{
+  const PINNED_METHODS = {
+    "fe-032": { games: ["scarlet", "violet"], method: { kind: "levelHoldingItem", item: "razor-claw", time: "day" } },
+    "fe-032b": { games: ["legends-arceus"], method: { kind: "useItemDay", item: "razor-claw" } },
+    "fe-033": { games: ["gold", "silver", "crystal", "diamond", "pearl", "platinum", "heartgold", "soulsilver", "black", "white", "black-2", "white-2", "x", "y", "omega-ruby", "alpha-sapphire", "sun", "moon", "ultra-sun", "ultra-moon", "sword", "shield", "brilliant-diamond", "shining-pearl", "scarlet", "violet"], method: { kind: "levelHoldingItem", item: "razor-claw", time: "night" } },
+    "fe-033b": { games: ["legends-arceus"], method: { kind: "useItemNight", item: "razor-claw" } },
+  };
+  for (const [id, expected] of Object.entries(PINNED_METHODS)) {
+    const row = formEvo.rows.find((r) => r.id === id);
+    check(`R9: ${id} games == ${JSON.stringify(expected.games)}`, JSON.stringify(row?.games) === JSON.stringify(expected.games), JSON.stringify(row?.games));
+    check(`R9: ${id} method == ${JSON.stringify(expected.method)}`, JSON.stringify(row?.method) === JSON.stringify(expected.method), JSON.stringify(row?.method));
+  }
+}
+
+// Fix 11: verify ALL rows' quotes byte-verbatim OFFLINE against the frozen
+// evolution-source fixture (scripts/fixtures/form-evolution-sources-2026-09-13.json).
+if (evoSources) {
+  let quoteFailures = [];
+  let checkedCount = 0;
+  for (const row of formEvo.rows) {
+    const srcs = row.sources ?? (row.source ? [row.source] : []);
+    for (const s of srcs) {
+      if (!s?.quote) continue;
+      checkedCount++;
+      const fx = evoSources[s.title];
+      if (!fx) { quoteFailures.push(`${row.id}: no frozen fixture for "${s.title}"`); continue; }
+      if (fx.revid !== s.revid) { quoteFailures.push(`${row.id}: revid mismatch (fixture ${fx.revid} vs row ${s.revid})`); continue; }
+      if (!fx.wikitext.includes(s.quote)) quoteFailures.push(`${row.id}: quote not byte-verbatim in "${s.title}" @ ${s.revid}`);
+    }
+  }
+  check(`ALL ${checkedCount} form-evolution quotes byte-verbatim against the frozen fixture (offline)`, quoteFailures.length === 0, quoteFailures.slice(0, 10).join(" || "));
+} else {
+  skip("offline quote verification", "scripts/fixtures/form-evolution-sources-2026-09-13.json not found");
+}
+
+// Mutation-detectable `primary`/registry checks already covered in Part 1
+// for dex-forms.json; form-evolutions has no "primary" concept.
+
+// 10 random quote re-fetches live + PokeAPI chain-agreement recomputation
+// (both network; skipped under --offline).
+async function fetchWikitextAtRevid(revid) {
+  const json = await httpsGetJson(`https://bulbapedia.bulbagarden.net/w/api.php?action=query&revids=${revid}&prop=revisions&rvslots=main&rvprop=content&format=json`, "DefinitiveDex/M16 (contact: s0ckzz@gmail.com)");
+  const pg = Object.values(json.query.pages)[0];
+  return pg.revisions?.[0]?.slots?.main?.["*"] ?? null;
+}
+
+// Map an EvoMethod kind to the PokeAPI evolution_details `trigger.name`(s)
+// it's expected to correspond to, for the chain-agreement check.
+const KIND_TO_POKEAPI_TRIGGER = {
+  level: ["level-up"], levelDay: ["level-up"], levelNight: ["level-up"],
+  useItem: ["use-item"], useItemDay: ["use-item"], useItemNight: ["use-item"], useItemFullMoon: ["use-item"], useItemGender: ["use-item"],
+  trade: ["trade"], tradeItem: ["trade"], tradeSpecies: ["trade"],
+  happiness: ["level-up"], happinessDay: ["level-up"], happinessNight: ["level-up"],
+  levelHoldingItem: ["level-up"], knownMove: ["level-up"], knownMoveType: ["level-up"],
+  location: ["level-up"], levelGender: ["level-up"], stats: ["level-up"],
+  criticalHits: ["three-critical-hits"], damageTaken: ["take-damage"],
+  agileStyleMove: ["agile-style-move"], strongStyleMove: ["strong-style-move"],
+  recoilDamage: ["recoil-damage"], useMove: ["use-move"], useMoveStyle: ["agile-style-move", "strong-style-move"],
+  landHitsWithMove: ["use-move"], defeatedBisharp: ["other"], gimmighoulCoins: ["level-up"],
+  levelMultiplayer: ["level-up"], steps: ["shed"], spin: ["spin"], shed: ["spin"],
+};
+
+if (OFFLINE) {
+  skip("10 random quote re-fetches at stored revid (online)", "--offline");
+  skip("PokeAPI evolution-chain agreement recomputation", "--offline");
+} else {
+  const withQuote = formEvo.rows.flatMap((r) => (r.sources ?? (r.source ? [r.source] : [])).map((s) => ({ row: r, source: s }))).filter((x) => x.source?.revid && x.source?.quote);
+  const sample = [];
+  const seen = new Set();
+  while (sample.length < Math.min(10, withQuote.length)) {
+    const idx = Math.floor(Math.random() * withQuote.length);
+    if (seen.has(idx)) continue;
+    seen.add(idx);
+    sample.push(withQuote[idx]);
+  }
+  let quoteResults = 0;
+  for (const { row, source } of sample) {
+    try {
+      const wt = await fetchWikitextAtRevid(source.revid);
+      const ok = typeof wt === "string" && wt.includes(source.quote);
+      check(`quote re-fetch (online): ${row.id} (${source.title} rev ${source.revid})`, ok);
+      if (ok) quoteResults++;
+    } catch (e) {
+      skip(`quote re-fetch: ${row.id}`, `network error: ${e.message}`);
+    }
+  }
+  report.push(`INFO quote re-fetch: ${quoteResults}/${sample.length} verbatim-verified live`);
+
+  // Fix 13: actually implement the chain-agreement check (live fetch; no
+  // local PokeAPI cache is available in this environment) -- for every row
+  // with a populated chainId, fetch that chain and confirm it contains at
+  // least one evolution_details entry whose trigger matches the row's
+  // method kind.
+  //
+  // R7 (round-2 review) DOCUMENTED EXEMPTION LIST: PokeAPI models certain
+  // Legends: Arceus item evolutions as a plain `level-up` trigger with a
+  // held_item -- a known PokeAPI simplification, not independent
+  // corroboration of the PLA mechanic. Bulbapedia explicitly distinguishes
+  // the general (level-up-holding-item) mechanic from the PLA-specific one
+  // ("exposed to a Razor Claw") in consecutive sentences on the SAME page,
+  // and the project's sourcing rule is Bulbapedia-first with PokeAPI as a
+  // cross-check, not the reverse -- so these rows are exempt from the
+  // agreement assertion (never silently re-reverted to chase chain
+  // agreement) and are reported separately with their reason instead of
+  // being asserted PASS/FAIL against PokeAPI.
+  const CHAIN_AGREEMENT_EXEMPTIONS = {
+    "fe-032b": "Hisuian Sneasel -> Sneasler (PLA): Bulbapedia's Sneasel page (revid 4611374) states the general mechanic (\"evolves into Sneasler when leveled up while holding a Razor Claw during the day\") and the PLA-specific one (\"In Legends: Arceus, it evolves into Sneasler when exposed to a Razor Claw during the day\") as two consecutive, deliberately distinct sentences. PokeAPI chain 109 models the PLA leg as trigger=level-up + held_item=razor-claw, which is PokeAPI's known simplification for PLA item evolutions, not independent evidence -- every OTHER PLA item evolution in this file (fe-007, fe-037, fe-038, fe-051, fe-061, fe-062) is modelled as useItem/useItemFullMoon, so useItem here restores consistency with the file's own convention rather than breaking it.",
+    "fe-033b": "Sneasel -> Weavile (PLA): the parallel case -- \"Sneasel evolves into Weavile when leveled up while holding a Razor Claw during the night. In Legends: Arceus, it evolves into Weavile when exposed to a Razor Claw during the night.\" Same reasoning as fe-032b.",
+  };
+  const withChain = formEvo.rows.filter((r) => r.pokeapi?.chainId != null && !CHAIN_AGREEMENT_EXEMPTIONS[r.id]);
+  let chainChecked = 0, chainAgree = 0;
+  const chainCache = new Map();
+  for (const row of withChain) {
+    const cid = row.pokeapi.chainId;
+    try {
+      let chain = chainCache.get(cid);
+      if (!chain) {
+        chain = await httpsGetJson(`https://pokeapi.co/api/v2/evolution-chain/${cid}/`, "DefinitiveDex/M16");
+        chainCache.set(cid, chain);
+      }
+      const triggers = new Set();
+      (function walk(link) {
+        for (const d of link.evolution_details) triggers.add(d.trigger.name);
+        for (const e of link.evolves_to) walk(e);
+      })(chain.chain);
+      const expected = KIND_TO_POKEAPI_TRIGGER[row.method.kind] || [];
+      const agree = expected.length === 0 || expected.some((t) => triggers.has(t));
+      chainChecked++;
+      if (agree) chainAgree++;
+      check(`PokeAPI chain agreement: ${row.id} (chain ${cid}, kind ${row.method.kind})`, agree, `chain triggers: ${[...triggers].join(",")}`);
+    } catch (e) {
+      skip(`PokeAPI chain agreement: ${row.id}`, `network error: ${e.message}`);
+    }
+  }
+  report.push(`INFO PokeAPI chain-agreement: ${chainAgree}/${chainChecked} chains contain a trigger consistent with the row's method.kind`);
+  for (const [id, reason] of Object.entries(CHAIN_AGREEMENT_EXEMPTIONS)) {
+    const row = formEvo.rows.find((r) => r.id === id);
+    if (row) report.push(`INFO chain-agreement EXEMPT: ${id} -- ${reason}`);
+  }
+  check("R7: every chain-agreement exemption row id actually exists in form-evolutions.json",
+    Object.keys(CHAIN_AGREEMENT_EXEMPTIONS).every((id) => formEvo.rows.some((r) => r.id === id)));
+}
+
+// =========================================================================
+// Summary
+// =========================================================================
+console.log(report.join("\n"));
+const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
+console.log(`\n${checksRun} checks run, ${skipped} skipped${OFFLINE ? " (offline)" : ""}`);
+console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
+process.exit(failures === 0 ? 0 : 1);

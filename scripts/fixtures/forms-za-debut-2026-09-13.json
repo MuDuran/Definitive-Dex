@@ -1,0 +1,404 @@
+{
+  "_meta": {
+    "description": "Per-species 'was introduced in' sentence from each Mega's own Bulbapedia species page, classifying the 49 Legends: Z-A-era Mega registry rows as debuting in the Z-A base game vs the Mega Dimension DLC. Live-fetched 2026-09-13 (MediaWiki API, revid-pinned, UA 'DefinitiveDex/M16 (contact: s0ckzz@gmail.com)'). Cross-check: M16-B's src/data/forms/mega-availability.json derives the same split independently from the 92 Mega Stone item pages' {{ItemAvailability}} templates -- both sources should agree; any disagreement should be investigated before shipping.",
+    "counts": {
+      "base": 26,
+      "megaDimension": 23,
+      "total": 49
+    }
+  },
+  "rows": {
+    "raichu-mega-x": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Raichu (Pokémon)",
+        "revid": 4621443,
+        "quote": "Both forms of Mega Raichu were introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}. Alolan Raichu cannot Mega Evolve."
+      }
+    },
+    "raichu-mega-y": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Raichu (Pokémon)",
+        "revid": 4621443,
+        "quote": "Both forms of Mega Raichu were introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}. Alolan Raichu cannot Mega Evolve."
+      }
+    },
+    "clefable-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Clefable (Pokémon)",
+        "revid": 4628732,
+        "quote": "Mega Clefable was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "victreebel-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Victreebel (Pokémon)",
+        "revid": 4626599,
+        "quote": "Mega Victreebel was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "starmie-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Starmie (Pokémon)",
+        "revid": 4622692,
+        "quote": "Mega Starmie was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "dragonite-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Dragonite (Pokémon)",
+        "revid": 4621894,
+        "quote": "Mega Dragonite was introduced in {{g|Legends: Z-A}}."
+      }
+    },
+    "meganium-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Meganium (Pokémon)",
+        "revid": 4621845,
+        "quote": "Mega Meganium was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "feraligatr-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Feraligatr (Pokémon)",
+        "revid": 4612833,
+        "quote": "Mega Feraligatr was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "skarmory-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Skarmory (Pokémon)",
+        "revid": 4621552,
+        "quote": "Mega Skarmory was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "chimecho-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Chimecho (Pokémon)",
+        "revid": 4627596,
+        "quote": "Mega Chimecho was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "absol-mega-z": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Absol (Pokémon)",
+        "revid": 4624230,
+        "quote": "Mega Absol Z was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "staraptor-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Staraptor (Pokémon)",
+        "revid": 4623405,
+        "quote": "Mega Staraptor was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "garchomp-mega-z": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Garchomp (Pokémon)",
+        "revid": 4621447,
+        "quote": "Mega Garchomp Z was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "lucario-mega-z": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Lucario (Pokémon)",
+        "revid": 4626537,
+        "quote": "Mega Lucario Z was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "froslass-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Froslass (Pokémon)",
+        "revid": 4621305,
+        "quote": "Mega Froslass was introduced in {{g|Legends: Z-A}}."
+      }
+    },
+    "heatran-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Heatran (Pokémon)",
+        "revid": 4628597,
+        "quote": "Mega Heatran was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "darkrai-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Darkrai (Pokémon)",
+        "revid": 4624096,
+        "quote": "Mega Darkrai was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "emboar-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Emboar (Pokémon)",
+        "revid": 4610849,
+        "quote": "Mega Emboar was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "excadrill-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Excadrill (Pokémon)",
+        "revid": 4616763,
+        "quote": "Mega Excadrill was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "scolipede-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Scolipede (Pokémon)",
+        "revid": 4628049,
+        "quote": "Mega Scolipede was introduced in {{g|Legends: Z-A}}."
+      }
+    },
+    "scrafty-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Scrafty (Pokémon)",
+        "revid": 4626534,
+        "quote": "Mega Scrafty was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "eelektross-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Eelektross (Pokémon)",
+        "revid": 4619788,
+        "quote": "Mega Eelektross was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "chandelure-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Chandelure (Pokémon)",
+        "revid": 4629770,
+        "quote": "Mega Chandelure was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "golurk-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Golurk (Pokémon)",
+        "revid": 4627546,
+        "quote": "Mega Golurk was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "chesnaught-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Chesnaught (Pokémon)",
+        "revid": 4626541,
+        "quote": "Mega Chesnaught was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "delphox-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Delphox (Pokémon)",
+        "revid": 4628679,
+        "quote": "Mega Delphox was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "greninja-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Greninja (Pokémon)",
+        "revid": 4628688,
+        "quote": "Mega Greninja was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "pyroar-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Pyroar (Pokémon)",
+        "revid": 4611265,
+        "quote": "Mega Pyroar was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "floette-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Floette (Pokémon)",
+        "revid": 4624206,
+        "quote": "Mega Floette was introduced in Pokémon Legends: Z-A."
+      }
+    },
+    "meowstic-female-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Meowstic (Pokémon)",
+        "revid": 4627578,
+        "quote": "Mega Meowstic was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "meowstic-male-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Meowstic (Pokémon)",
+        "revid": 4627578,
+        "quote": "Mega Meowstic was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "malamar-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Malamar (Pokémon)",
+        "revid": 4621310,
+        "quote": "Mega Malamar was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "barbaracle-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Barbaracle (Pokémon)",
+        "revid": 4628704,
+        "quote": "Mega Barbaracle was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "dragalge-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Dragalge (Pokémon)",
+        "revid": 4616424,
+        "quote": "Mega Dragalge was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "hawlucha-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Hawlucha (Pokémon)",
+        "revid": 4626532,
+        "quote": "Mega Hawlucha was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "zygarde-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Zygarde (Pokémon)",
+        "revid": 4628672,
+        "quote": "Mega Zygarde was introduced in {{g|Legends: Z-A}}."
+      }
+    },
+    "crabominable-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Crabominable (Pokémon)",
+        "revid": 4626125,
+        "quote": "Mega Crabominable was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "golisopod-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Golisopod (Pokémon)",
+        "revid": 4627559,
+        "quote": "Mega Golisopod was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "drampa-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Drampa (Pokémon)",
+        "revid": 4621311,
+        "quote": "Mega Drampa was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "magearna-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Magearna (Pokémon)",
+        "revid": 4622728,
+        "quote": "Mega Magearna was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] of {{g|Legends: Z-A}}."
+      }
+    },
+    "magearna-original-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Magearna (Pokémon)",
+        "revid": 4622728,
+        "quote": "Mega Magearna was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] of {{g|Legends: Z-A}}."
+      }
+    },
+    "zeraora-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Zeraora (Pokémon)",
+        "revid": 4621535,
+        "quote": "Mega Zeraora was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "falinks-mega": {
+      "zaDebut": "base",
+      "source": {
+        "title": "Falinks (Pokémon)",
+        "revid": 4626124,
+        "quote": "Mega Falinks was introduced in [[Pokémon Legends: Z-A]]."
+      }
+    },
+    "scovillain-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Scovillain (Pokémon)",
+        "revid": 4623924,
+        "quote": "Mega Scovillain was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "glimmora-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Glimmora (Pokémon)",
+        "revid": 4627747,
+        "quote": "Mega Glimmora was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    },
+    "tatsugiri-curly-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Tatsugiri (Pokémon)",
+        "revid": 4628711,
+        "quote": "Mega Tatsugiri was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] of {{g|Legends: Z-A}}."
+      }
+    },
+    "tatsugiri-droopy-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Tatsugiri (Pokémon)",
+        "revid": 4628711,
+        "quote": "Mega Tatsugiri was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] of {{g|Legends: Z-A}}."
+      }
+    },
+    "tatsugiri-stretchy-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Tatsugiri (Pokémon)",
+        "revid": 4628711,
+        "quote": "Mega Tatsugiri was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] of {{g|Legends: Z-A}}."
+      }
+    },
+    "baxcalibur-mega": {
+      "zaDebut": "mega-dimension",
+      "source": {
+        "title": "Baxcalibur (Pokémon)",
+        "revid": 4628757,
+        "quote": "Mega Baxcalibur was introduced with the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}."
+      }
+    }
+  }
+}

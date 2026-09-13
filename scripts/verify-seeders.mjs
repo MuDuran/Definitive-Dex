@@ -165,7 +165,30 @@ const EXPECTED_ORPHANS = [
   // (0 tagged entries found in a live scan of all 919 cached Gen I-IX
   // moves, 2026-09-12); stays here even once populated, since it is
   // always a gate-time input, never a runtime import.
-  "history/gen9-past-values.json"
+  "history/gen9-past-values.json",
+  // M16-A/A2/B staged data; wired by M16-C -- remove these entries in that
+  // task (same staging pattern brilliant-diamond-shining-pearl used before
+  // M14-e). Every file below is a real, live-verified, gate-checked
+  // (verify-forms.mjs / verify-form-availability.mjs / verify-sprites.mjs)
+  // output of this milestone's seeders -- it is orphaned only because
+  // src/lib/forms.ts (the M16-C UI-layer rewrite) has not yet been written
+  // to import it.
+  "forms/registry.json",
+  "forms/gen6.json",
+  "forms/gen7.json",
+  "forms/gen8.json",
+  "forms/gen9.json",
+  "forms/overrides/legends-za.json",
+  "forms/labels.json",
+  "forms/dex-forms.json",
+  "forms/mega-availability.json",
+  "forms/gigantamax.json",
+  "forms/form-evolutions.json",
+  "sprites/forms/default.json",
+  "sprites/forms/x-y.json",
+  "sprites/forms/omegaruby-alphasapphire.json",
+  "sprites/forms/ultra-sun-ultra-moon.json",
+  "sprites/forms/scarlet-violet.json"
   // M15-B3/B4: "learnsets/legends-za.json" REMOVED from this allowlist --
   // src/lib/learnsets.ts now imports it directly (consumed by MoveTable's
   // real-time branch, M15-B4), so it is no longer an orphan.

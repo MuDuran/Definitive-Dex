@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "description": "Curated pt-BR/en label strings for form kinds/mechanics, cited from live Bulbapedia fetches (MediaWiki API, revid-pinned) made 2026-09-13 with UA 'DefinitiveDex/M16 (contact: s0ckzz@gmail.com)'. Every quote is verbatim wikitext from the cited revision's |pt_br= (or |pt=, noted where pt_br itself is absent) langtable/Other-languages line. Every one of these 17 keys is now reachable: the 13 form/breed/mode keys via a registry row's `label.key` (regional/partner/alternate rows), and the 4 mechanic-term keys (`megaEvolution`, `megaEvolutionZ`, `gigantamax`, `primalReversion`) via `label.key` on the 97 mega / 2 primal / 34 gigantamax rows (review fix round 2, item 7) -- individual Mega/Gmax proper-noun display names live on the registry row itself as `displayName` (PokeAPI `names.en`, source `pokeapi-names-en`), not in this file. `regionalFormGeneric` is the one exception: it is a UI-composed fallback label (e.g. a region-agnostic summary list), never a per-row `label.key` target -- flagged for the coordinator/M16-C rather than forced onto a row it does not describe.",
+    "englishFallbackRule": "Per project convention (M14/M15 precedent): when Bulbapedia's page has no |pt_br= line at all (only other Portuguese variants, or none), pt falls back to the English proper noun rather than inventing a translation."
+  },
+  "alolanForm": {
+    "en": "Alolan Form",
+    "pt": "Forma de Alola",
+    "source": { "title": "Alolan form", "revid": 4626742, "quote": "|pt_br=Forma Alola{{tt|*|TCG}}<br>Forma de Alola{{tt|*|Pokémon GO, animated series}}" },
+    "note": "Two attested pt_br strings on the cited revision: 'Forma Alola' (TCG) and 'Forma de Alola' (Pokémon GO / animated series). This project uses 'Forma de Alola' as the primary display string per the brief; 'Forma Alola' recorded as the TCG alternative."
+  },
+  "galarianForm": {
+    "en": "Galarian Form",
+    "pt": "Forma de Galar",
+    "source": { "title": "Galarian form", "revid": 4627212, "quote": "|pt_br=Forma de Galar" }
+  },
+  "paldeanForm": {
+    "en": "Paldean Form",
+    "pt": "Forma de Paldea",
+    "source": { "title": "Paldean form", "revid": 4628553, "quote": "|pt_br=Forma de Paldea" }
+  },
+  "hisuianForm": {
+    "en": "Hisuian Form",
+    "pt": "Hisuian Form",
+    "source": "english-fallback",
+    "note": "Live-checked 2026-09-13 (Bulbapedia 'Hisuian form', revid 4627165, full page text): the article carries NO |pt_br= line at all (no 'In other languages' table with a Portuguese entry of any kind). Per project rule, pt falls back to the English proper noun -- do not invent a pt_br translation by analogy with the Alola/Galar/Paldea entries above."
+  },
+  "regionalFormGeneric": {
+    "en": "Regional Form",
+    "pt": "Forma regional",
+    "source": { "title": "Regional form", "revid": 4624238, "quote": "|pt_br=Forma regional{{tt|*|animated series (SM002), TCG}}<br>Variante regional{{tt|*|Nintendo eShop}}<br>Variação regional{{tt|*|animated series (SM043)}}" },
+    "note": "Three attested pt_br strings; 'Forma regional' (TCG / most of the animated series) used as the generic region-list fallback label per the brief."
+  },
+  "whiteStripedForm": {
+    "en": "White-Striped Form",
+    "pt": "Listras Brancas",
+    "source": { "title": "Basculin (Pokémon)", "revid": 4626363, "quote": "|pt_br=Listras Brancas" }
+  },
+  "bloodmoon": {
+    "en": "Bloodmoon",
+    "pt": "Lua Sangrenta",
+    "source": { "title": "Ursaluna (Pokémon)", "revid": 4621568, "quote": "|pt_br=Lua Sangrenta" }
+  },
+  "combatBreed": {
+    "en": "Combat Breed",
+    "pt": "Espécie de Combate",
+    "source": { "title": "Tauros (Pokémon)", "revid": 4610375, "quote": "|pt_br=Espécie de Combate" }
+  },
+  "blazeBreed": {
+    "en": "Blaze Breed",
+    "pt": "Espécie Labareda",
+    "source": { "title": "Tauros (Pokémon)", "revid": 4610375, "quote": "|pt_br=Espécie Labareda" }
+  },
+  "aquaBreed": {
+    "en": "Aqua Breed",
+    "pt": "Espécie Aquática",
+    "source": { "title": "Tauros (Pokémon)", "revid": 4610375, "quote": "|pt_br=Espécie Aquática" }
+  },
+  "partnerPikachu": {
+    "en": "Partner Pikachu",
+    "pt": "Partner Pikachu",
+    "source": "english-fallback",
+    "note": "Live-checked 2026-09-13 (Bulbapedia 'Partner Pokémon (Let's Go, Pikachu! and Let's Go, Eevee!)', revid 4619943): the page's langtable carries only a generic |pt= line ('Partner Pokémon', i.e. European Portuguese convention on this wiki, not |pt_br=) -- no pt_br entry exists, so this falls back to the English proper noun per project rule."
+  },
+  "partnerEevee": {
+    "en": "Partner Eevee",
+    "pt": "Partner Eevee",
+    "source": "english-fallback",
+    "note": "Same citation/finding as partnerPikachu (revid 4619943, Partner Pokémon (Let's Go, Pikachu! and Let's Go, Eevee!) page covers both)."
+  },
+  "zenMode": {
+    "en": "Zen Mode",
+    "pt": "Modo Zen",
+    "source": { "title": "Darmanitan (Pokémon)", "revid": 4610781, "quote": "|pt_br=Modo Zen" }
+  },
+  "megaEvolution": {
+    "en": "Mega Evolution",
+    "pt": "Megaevolução",
+    "source": { "title": "Mega Evolution", "revid": 4627711, "quote": "|pt_br=Megaevolução (games, [[XY096]]-present, TCG, Pokémon Characters Guidebook)<br>Mega Evolução ([[XY002]]-[[XY068]])" },
+    "note": "Reachable via `label.key: \"megaEvolution\"` on every non -mega-z mega registry row (94 of the 97 mega rows)."
+  },
+  "megaEvolutionZ": {
+    "en": "Mega Evolution Z",
+    "pt": "Megaevolução Z",
+    "source": { "title": "Mega Evolution", "revid": 4627711, "quote": "|pt_br=Megaevolução Z" },
+    "note": "Reachable via `label.key: \"megaEvolutionZ\"` on the 3 *-mega-z rows (absol-mega-z, garchomp-mega-z, lucario-mega-z)."
+  },
+  "gigantamax": {
+    "en": "Gigantamax",
+    "pt": "Gigamax",
+    "source": { "title": "Gigantamax", "revid": 4624145, "quote": "|pt_br=Gigamax" },
+    "note": "DISAGREEMENT WITH BRIEF: the brief assumed the pt_br term would be 'Gigantamax'; the live-fetched revision's actual pt_br value is 'Gigamax' (not a cognate of the English name). Recorded verbatim as found. Reachable via `label.key: \"gigantamax\"` on all 34 gigantamax registry rows."
+  },
+  "primalReversion": {
+    "en": "Primal Reversion",
+    "pt": "Reversão Primitiva",
+    "source": { "title": "Primal Reversion", "revid": 4618267, "quote": "|pt_br=Reversão Primitiva" },
+    "note": "Reachable via `label.key: \"primalReversion\"` on both primal registry rows (kyogre-primal, groudon-primal)."
+  }
+}

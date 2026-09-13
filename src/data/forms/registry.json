@@ -1,0 +1,3030 @@
+[
+  {
+    "slug": "rattata-alola",
+    "pokemonId": 10091,
+    "speciesId": 19,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "rattataalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "raticate-alola",
+    "pokemonId": 10092,
+    "speciesId": 20,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "raticatealola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "raichu-alola",
+    "pokemonId": 10100,
+    "speciesId": 26,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "raichualola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "sandshrew-alola",
+    "pokemonId": 10101,
+    "speciesId": 27,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "sandshrewalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "sandslash-alola",
+    "pokemonId": 10102,
+    "speciesId": 28,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "sandslashalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "vulpix-alola",
+    "pokemonId": 10103,
+    "speciesId": 37,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "vulpixalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "ninetales-alola",
+    "pokemonId": 10104,
+    "speciesId": 38,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "ninetalesalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "diglett-alola",
+    "pokemonId": 10105,
+    "speciesId": 50,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "diglettalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "dugtrio-alola",
+    "pokemonId": 10106,
+    "speciesId": 51,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "dugtrioalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "meowth-alola",
+    "pokemonId": 10107,
+    "speciesId": 52,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "meowthalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "meowth-galar",
+    "pokemonId": 10161,
+    "speciesId": 52,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "meowthgalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "persian-alola",
+    "pokemonId": 10108,
+    "speciesId": 53,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "persianalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "growlithe-hisui",
+    "pokemonId": 10229,
+    "speciesId": 58,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "growlithehisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "arcanine-hisui",
+    "pokemonId": 10230,
+    "speciesId": 59,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "arcaninehisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "geodude-alola",
+    "pokemonId": 10109,
+    "speciesId": 74,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "geodudealola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "graveler-alola",
+    "pokemonId": 10110,
+    "speciesId": 75,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "graveleralola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "golem-alola",
+    "pokemonId": 10111,
+    "speciesId": 76,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "golemalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "ponyta-galar",
+    "pokemonId": 10162,
+    "speciesId": 77,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "ponytagalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "rapidash-galar",
+    "pokemonId": 10163,
+    "speciesId": 78,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "rapidashgalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "slowpoke-galar",
+    "pokemonId": 10164,
+    "speciesId": 79,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "slowpokegalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "slowbro-galar",
+    "pokemonId": 10165,
+    "speciesId": 80,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "slowbrogalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "farfetchd-galar",
+    "pokemonId": 10166,
+    "speciesId": 83,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "farfetchdgalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "grimer-alola",
+    "pokemonId": 10112,
+    "speciesId": 88,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "grimeralola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "muk-alola",
+    "pokemonId": 10113,
+    "speciesId": 89,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "mukalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "voltorb-hisui",
+    "pokemonId": 10231,
+    "speciesId": 100,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "voltorbhisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "electrode-hisui",
+    "pokemonId": 10232,
+    "speciesId": 101,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "electrodehisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "exeggutor-alola",
+    "pokemonId": 10114,
+    "speciesId": 103,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "exeggutoralola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "marowak-alola",
+    "pokemonId": 10115,
+    "speciesId": 105,
+    "kind": "regional",
+    "region": "alola",
+    "showdownId": "marowakalola",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "alolanForm"
+    }
+  },
+  {
+    "slug": "weezing-galar",
+    "pokemonId": 10167,
+    "speciesId": 110,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "weezinggalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "mr-mime-galar",
+    "pokemonId": 10168,
+    "speciesId": 122,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "mrmimegalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "tauros-paldea-aqua-breed",
+    "pokemonId": 10252,
+    "speciesId": 128,
+    "kind": "regional",
+    "region": "paldea",
+    "showdownId": "taurospaldeaaqua",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "aquaBreed"
+    }
+  },
+  {
+    "slug": "tauros-paldea-blaze-breed",
+    "pokemonId": 10251,
+    "speciesId": 128,
+    "kind": "regional",
+    "region": "paldea",
+    "showdownId": "taurospaldeablaze",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "blazeBreed"
+    }
+  },
+  {
+    "slug": "tauros-paldea-combat-breed",
+    "pokemonId": 10250,
+    "speciesId": 128,
+    "kind": "regional",
+    "region": "paldea",
+    "showdownId": "taurospaldeacombat",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "combatBreed"
+    }
+  },
+  {
+    "slug": "articuno-galar",
+    "pokemonId": 10169,
+    "speciesId": 144,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "articunogalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "zapdos-galar",
+    "pokemonId": 10170,
+    "speciesId": 145,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "zapdosgalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "moltres-galar",
+    "pokemonId": 10171,
+    "speciesId": 146,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "moltresgalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "typhlosion-hisui",
+    "pokemonId": 10233,
+    "speciesId": 157,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "typhlosionhisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "wooper-paldea",
+    "pokemonId": 10253,
+    "speciesId": 194,
+    "kind": "regional",
+    "region": "paldea",
+    "showdownId": "wooperpaldea",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "paldeanForm"
+    }
+  },
+  {
+    "slug": "slowking-galar",
+    "pokemonId": 10172,
+    "speciesId": 199,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "slowkinggalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "qwilfish-hisui",
+    "pokemonId": 10234,
+    "speciesId": 211,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "qwilfishhisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "sneasel-hisui",
+    "pokemonId": 10235,
+    "speciesId": 215,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "sneaselhisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "corsola-galar",
+    "pokemonId": 10173,
+    "speciesId": 222,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "corsolagalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "zigzagoon-galar",
+    "pokemonId": 10174,
+    "speciesId": 263,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "zigzagoongalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "linoone-galar",
+    "pokemonId": 10175,
+    "speciesId": 264,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "linoonegalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "samurott-hisui",
+    "pokemonId": 10236,
+    "speciesId": 503,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "samurotthisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "lilligant-hisui",
+    "pokemonId": 10237,
+    "speciesId": 549,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "lilliganthisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "darumaka-galar",
+    "pokemonId": 10176,
+    "speciesId": 554,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "darumakagalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "darmanitan-galar-standard",
+    "pokemonId": 10177,
+    "speciesId": 555,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "darmanitangalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "darmanitan-galar-zen",
+    "pokemonId": 10178,
+    "speciesId": 555,
+    "kind": "regional",
+    "region": "galar",
+    "battleOnly": true,
+    "showdownId": "darmanitangalarzen",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "zenMode"
+    }
+  },
+  {
+    "slug": "yamask-galar",
+    "pokemonId": 10179,
+    "speciesId": 562,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "yamaskgalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "zorua-hisui",
+    "pokemonId": 10238,
+    "speciesId": 570,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "zoruahisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "zoroark-hisui",
+    "pokemonId": 10239,
+    "speciesId": 571,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "zoroarkhisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "stunfisk-galar",
+    "pokemonId": 10180,
+    "speciesId": 618,
+    "kind": "regional",
+    "region": "galar",
+    "showdownId": "stunfiskgalar",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "galarianForm"
+    }
+  },
+  {
+    "slug": "braviary-hisui",
+    "pokemonId": 10240,
+    "speciesId": 628,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "braviaryhisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "sliggoo-hisui",
+    "pokemonId": 10241,
+    "speciesId": 705,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "sliggoohisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "goodra-hisui",
+    "pokemonId": 10242,
+    "speciesId": 706,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "goodrahisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "avalugg-hisui",
+    "pokemonId": 10243,
+    "speciesId": 713,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "avalugghisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "decidueye-hisui",
+    "pokemonId": 10244,
+    "speciesId": 724,
+    "kind": "regional",
+    "region": "hisui",
+    "showdownId": "decidueyehisui",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "hisuianForm"
+    }
+  },
+  {
+    "slug": "pikachu-starter",
+    "pokemonId": 10158,
+    "speciesId": 25,
+    "kind": "partner",
+    "showdownId": "pikachustarter",
+    "introducedGen": 7,
+    "introducedVersionGroup": "lets-go-pikachu-lets-go-eevee",
+    "label": {
+      "key": "partnerPikachu"
+    }
+  },
+  {
+    "slug": "eevee-starter",
+    "pokemonId": 10159,
+    "speciesId": 133,
+    "kind": "partner",
+    "showdownId": "eeveestarter",
+    "introducedGen": 7,
+    "introducedVersionGroup": "lets-go-pikachu-lets-go-eevee",
+    "label": {
+      "key": "partnerEevee"
+    }
+  },
+  {
+    "slug": "basculin-white-striped",
+    "pokemonId": 10247,
+    "speciesId": 550,
+    "kind": "alternate",
+    "showdownId": "basculinwhitestriped",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "whiteStripedForm"
+    }
+  },
+  {
+    "slug": "ursaluna-bloodmoon",
+    "pokemonId": 10272,
+    "speciesId": 901,
+    "kind": "alternate",
+    "showdownId": "ursalunabloodmoon",
+    "introducedGen": 9,
+    "introducedVersionGroup": "the-teal-mask",
+    "label": {
+      "key": "bloodmoon"
+    }
+  },
+  {
+    "slug": "venusaur-mega",
+    "pokemonId": 10033,
+    "speciesId": 3,
+    "kind": "mega",
+    "showdownId": "venusaurmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Venusaur",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "charizard-mega-x",
+    "pokemonId": 10034,
+    "speciesId": 6,
+    "kind": "mega",
+    "showdownId": "charizardmegax",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Charizard X",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "charizard-mega-y",
+    "pokemonId": 10035,
+    "speciesId": 6,
+    "kind": "mega",
+    "showdownId": "charizardmegay",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Charizard Y",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "blastoise-mega",
+    "pokemonId": 10036,
+    "speciesId": 9,
+    "kind": "mega",
+    "showdownId": "blastoisemega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Blastoise",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "beedrill-mega",
+    "pokemonId": 10090,
+    "speciesId": 15,
+    "kind": "mega",
+    "showdownId": "beedrillmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Beedrill",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "pidgeot-mega",
+    "pokemonId": 10073,
+    "speciesId": 18,
+    "kind": "mega",
+    "showdownId": "pidgeotmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Pidgeot",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "raichu-mega-x",
+    "pokemonId": 10304,
+    "speciesId": 26,
+    "kind": "mega",
+    "showdownId": "raichumegax",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Raichu X",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "raichu-mega-y",
+    "pokemonId": 10305,
+    "speciesId": 26,
+    "kind": "mega",
+    "showdownId": "raichumegay",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Raichu Y",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "clefable-mega",
+    "pokemonId": 10278,
+    "speciesId": 36,
+    "kind": "mega",
+    "showdownId": "clefablemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Clefable",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "alakazam-mega",
+    "pokemonId": 10037,
+    "speciesId": 65,
+    "kind": "mega",
+    "showdownId": "alakazammega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Alakazam",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "victreebel-mega",
+    "pokemonId": 10279,
+    "speciesId": 71,
+    "kind": "mega",
+    "showdownId": "victreebelmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Victreebel",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "slowbro-mega",
+    "pokemonId": 10071,
+    "speciesId": 80,
+    "kind": "mega",
+    "showdownId": "slowbromega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Slowbro",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "gengar-mega",
+    "pokemonId": 10038,
+    "speciesId": 94,
+    "kind": "mega",
+    "showdownId": "gengarmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Gengar",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "kangaskhan-mega",
+    "pokemonId": 10039,
+    "speciesId": 115,
+    "kind": "mega",
+    "showdownId": "kangaskhanmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Kangaskhan",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "starmie-mega",
+    "pokemonId": 10280,
+    "speciesId": 121,
+    "kind": "mega",
+    "showdownId": "starmiemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Starmie",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "pinsir-mega",
+    "pokemonId": 10040,
+    "speciesId": 127,
+    "kind": "mega",
+    "showdownId": "pinsirmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Pinsir",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "gyarados-mega",
+    "pokemonId": 10041,
+    "speciesId": 130,
+    "kind": "mega",
+    "showdownId": "gyaradosmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Gyarados",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "aerodactyl-mega",
+    "pokemonId": 10042,
+    "speciesId": 142,
+    "kind": "mega",
+    "showdownId": "aerodactylmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Aerodactyl",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "dragonite-mega",
+    "pokemonId": 10281,
+    "speciesId": 149,
+    "kind": "mega",
+    "showdownId": "dragonitemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Dragonite",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "mewtwo-mega-x",
+    "pokemonId": 10043,
+    "speciesId": 150,
+    "kind": "mega",
+    "showdownId": "mewtwomegax",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Mewtwo X",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "mewtwo-mega-y",
+    "pokemonId": 10044,
+    "speciesId": 150,
+    "kind": "mega",
+    "showdownId": "mewtwomegay",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Mewtwo Y",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "meganium-mega",
+    "pokemonId": 10282,
+    "speciesId": 154,
+    "kind": "mega",
+    "showdownId": "meganiummega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Meganium",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "feraligatr-mega",
+    "pokemonId": 10283,
+    "speciesId": 160,
+    "kind": "mega",
+    "showdownId": "feraligatrmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Feraligatr",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "ampharos-mega",
+    "pokemonId": 10045,
+    "speciesId": 181,
+    "kind": "mega",
+    "showdownId": "ampharosmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Ampharos",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "steelix-mega",
+    "pokemonId": 10072,
+    "speciesId": 208,
+    "kind": "mega",
+    "showdownId": "steelixmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Steelix",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "scizor-mega",
+    "pokemonId": 10046,
+    "speciesId": 212,
+    "kind": "mega",
+    "showdownId": "scizormega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Scizor",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "heracross-mega",
+    "pokemonId": 10047,
+    "speciesId": 214,
+    "kind": "mega",
+    "showdownId": "heracrossmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Heracross",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "skarmory-mega",
+    "pokemonId": 10284,
+    "speciesId": 227,
+    "kind": "mega",
+    "showdownId": "skarmorymega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Skarmory",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "houndoom-mega",
+    "pokemonId": 10048,
+    "speciesId": 229,
+    "kind": "mega",
+    "showdownId": "houndoommega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Houndoom",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "tyranitar-mega",
+    "pokemonId": 10049,
+    "speciesId": 248,
+    "kind": "mega",
+    "showdownId": "tyranitarmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Tyranitar",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "sceptile-mega",
+    "pokemonId": 10065,
+    "speciesId": 254,
+    "kind": "mega",
+    "showdownId": "sceptilemega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Sceptile",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "blaziken-mega",
+    "pokemonId": 10050,
+    "speciesId": 257,
+    "kind": "mega",
+    "showdownId": "blazikenmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Blaziken",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "swampert-mega",
+    "pokemonId": 10064,
+    "speciesId": 260,
+    "kind": "mega",
+    "showdownId": "swampertmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Swampert",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "gardevoir-mega",
+    "pokemonId": 10051,
+    "speciesId": 282,
+    "kind": "mega",
+    "showdownId": "gardevoirmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Gardevoir",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "sableye-mega",
+    "pokemonId": 10066,
+    "speciesId": 302,
+    "kind": "mega",
+    "showdownId": "sableyemega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Sableye",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "mawile-mega",
+    "pokemonId": 10052,
+    "speciesId": 303,
+    "kind": "mega",
+    "showdownId": "mawilemega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Mawile",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "aggron-mega",
+    "pokemonId": 10053,
+    "speciesId": 306,
+    "kind": "mega",
+    "showdownId": "aggronmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Aggron",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "medicham-mega",
+    "pokemonId": 10054,
+    "speciesId": 308,
+    "kind": "mega",
+    "showdownId": "medichammega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Medicham",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "manectric-mega",
+    "pokemonId": 10055,
+    "speciesId": 310,
+    "kind": "mega",
+    "showdownId": "manectricmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Manectric",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "sharpedo-mega",
+    "pokemonId": 10070,
+    "speciesId": 319,
+    "kind": "mega",
+    "showdownId": "sharpedomega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Sharpedo",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "camerupt-mega",
+    "pokemonId": 10087,
+    "speciesId": 323,
+    "kind": "mega",
+    "showdownId": "cameruptmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Camerupt",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "altaria-mega",
+    "pokemonId": 10067,
+    "speciesId": 334,
+    "kind": "mega",
+    "showdownId": "altariamega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Altaria",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "banette-mega",
+    "pokemonId": 10056,
+    "speciesId": 354,
+    "kind": "mega",
+    "showdownId": "banettemega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Banette",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "chimecho-mega",
+    "pokemonId": 10306,
+    "speciesId": 358,
+    "kind": "mega",
+    "showdownId": "chimechomega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Chimecho",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "absol-mega",
+    "pokemonId": 10057,
+    "speciesId": 359,
+    "kind": "mega",
+    "showdownId": "absolmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Absol",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "absol-mega-z",
+    "pokemonId": 10307,
+    "speciesId": 359,
+    "kind": "mega",
+    "showdownId": "absolmegaz",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolutionZ"
+    },
+    "displayName": {
+      "en": "Mega Absol Z",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "glalie-mega",
+    "pokemonId": 10074,
+    "speciesId": 362,
+    "kind": "mega",
+    "showdownId": "glaliemega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Glalie",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "salamence-mega",
+    "pokemonId": 10089,
+    "speciesId": 373,
+    "kind": "mega",
+    "showdownId": "salamencemega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Salamence",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "metagross-mega",
+    "pokemonId": 10076,
+    "speciesId": 376,
+    "kind": "mega",
+    "showdownId": "metagrossmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Metagross",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "latias-mega",
+    "pokemonId": 10062,
+    "speciesId": 380,
+    "kind": "mega",
+    "showdownId": "latiasmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Latias",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "latios-mega",
+    "pokemonId": 10063,
+    "speciesId": 381,
+    "kind": "mega",
+    "showdownId": "latiosmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Latios",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "rayquaza-mega",
+    "pokemonId": 10079,
+    "speciesId": 384,
+    "kind": "mega",
+    "showdownId": "rayquazamega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Rayquaza",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "staraptor-mega",
+    "pokemonId": 10308,
+    "speciesId": 398,
+    "kind": "mega",
+    "showdownId": "staraptormega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Staraptor",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "lopunny-mega",
+    "pokemonId": 10088,
+    "speciesId": 428,
+    "kind": "mega",
+    "showdownId": "lopunnymega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Lopunny",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "garchomp-mega",
+    "pokemonId": 10058,
+    "speciesId": 445,
+    "kind": "mega",
+    "showdownId": "garchompmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Garchomp",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "garchomp-mega-z",
+    "pokemonId": 10309,
+    "speciesId": 445,
+    "kind": "mega",
+    "showdownId": "garchompmegaz",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolutionZ"
+    },
+    "displayName": {
+      "en": "Mega Garchomp Z",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "lucario-mega",
+    "pokemonId": 10059,
+    "speciesId": 448,
+    "kind": "mega",
+    "showdownId": "lucariomega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Lucario",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "lucario-mega-z",
+    "pokemonId": 10310,
+    "speciesId": 448,
+    "kind": "mega",
+    "showdownId": "lucariomegaz",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolutionZ"
+    },
+    "displayName": {
+      "en": "Mega Lucario Z",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "abomasnow-mega",
+    "pokemonId": 10060,
+    "speciesId": 460,
+    "kind": "mega",
+    "showdownId": "abomasnowmega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Abomasnow",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "gallade-mega",
+    "pokemonId": 10068,
+    "speciesId": 475,
+    "kind": "mega",
+    "showdownId": "gallademega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Gallade",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "froslass-mega",
+    "pokemonId": 10285,
+    "speciesId": 478,
+    "kind": "mega",
+    "showdownId": "froslassmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Froslass",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "heatran-mega",
+    "pokemonId": 10311,
+    "speciesId": 485,
+    "kind": "mega",
+    "showdownId": "heatranmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Heatran",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "darkrai-mega",
+    "pokemonId": 10312,
+    "speciesId": 491,
+    "kind": "mega",
+    "showdownId": "darkraimega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Darkrai",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "emboar-mega",
+    "pokemonId": 10286,
+    "speciesId": 500,
+    "kind": "mega",
+    "showdownId": "emboarmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Emboar",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "excadrill-mega",
+    "pokemonId": 10287,
+    "speciesId": 530,
+    "kind": "mega",
+    "showdownId": "excadrillmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Excadrill",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "audino-mega",
+    "pokemonId": 10069,
+    "speciesId": 531,
+    "kind": "mega",
+    "showdownId": "audinomega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Audino",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "scolipede-mega",
+    "pokemonId": 10288,
+    "speciesId": 545,
+    "kind": "mega",
+    "showdownId": "scolipedemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Scolipede",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "scrafty-mega",
+    "pokemonId": 10289,
+    "speciesId": 560,
+    "kind": "mega",
+    "showdownId": "scraftymega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Scrafty",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "eelektross-mega",
+    "pokemonId": 10290,
+    "speciesId": 604,
+    "kind": "mega",
+    "showdownId": "eelektrossmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Eelektross",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "chandelure-mega",
+    "pokemonId": 10291,
+    "speciesId": 609,
+    "kind": "mega",
+    "showdownId": "chandeluremega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Chandelure",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "golurk-mega",
+    "pokemonId": 10313,
+    "speciesId": 623,
+    "kind": "mega",
+    "showdownId": "golurkmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Golurk",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "chesnaught-mega",
+    "pokemonId": 10292,
+    "speciesId": 652,
+    "kind": "mega",
+    "showdownId": "chesnaughtmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Chesnaught",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "delphox-mega",
+    "pokemonId": 10293,
+    "speciesId": 655,
+    "kind": "mega",
+    "showdownId": "delphoxmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Delphox",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "greninja-mega",
+    "pokemonId": 10294,
+    "speciesId": 658,
+    "kind": "mega",
+    "showdownId": "greninjamega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Greninja",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "pyroar-mega",
+    "pokemonId": 10295,
+    "speciesId": 668,
+    "kind": "mega",
+    "showdownId": "pyroarmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Pyroar",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "floette-mega",
+    "pokemonId": 10296,
+    "speciesId": 670,
+    "kind": "mega",
+    "showdownId": "floettemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Floette",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "meowstic-female-mega",
+    "pokemonId": 10326,
+    "speciesId": 678,
+    "kind": "mega",
+    "showdownId": "meowsticfmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Meowstic",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "meowstic-male-mega",
+    "pokemonId": 10314,
+    "speciesId": 678,
+    "kind": "mega",
+    "showdownId": "meowsticmmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Meowstic",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "malamar-mega",
+    "pokemonId": 10297,
+    "speciesId": 687,
+    "kind": "mega",
+    "showdownId": "malamarmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Malamar",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "barbaracle-mega",
+    "pokemonId": 10298,
+    "speciesId": 689,
+    "kind": "mega",
+    "showdownId": "barbaraclemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Barbaracle",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "dragalge-mega",
+    "pokemonId": 10299,
+    "speciesId": 691,
+    "kind": "mega",
+    "showdownId": "dragalgemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Dragalge",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "hawlucha-mega",
+    "pokemonId": 10300,
+    "speciesId": 701,
+    "kind": "mega",
+    "showdownId": "hawluchamega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Hawlucha",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "zygarde-mega",
+    "pokemonId": 10301,
+    "speciesId": 718,
+    "kind": "mega",
+    "showdownId": "zygardemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Zygarde",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "diancie-mega",
+    "pokemonId": 10075,
+    "speciesId": 719,
+    "kind": "mega",
+    "showdownId": "dianciemega",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "zaDebut": null,
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Diancie",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "crabominable-mega",
+    "pokemonId": 10315,
+    "speciesId": 740,
+    "kind": "mega",
+    "showdownId": "crabominablemega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Crabominable",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "golisopod-mega",
+    "pokemonId": 10316,
+    "speciesId": 768,
+    "kind": "mega",
+    "showdownId": "golisopodmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Golisopod",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "drampa-mega",
+    "pokemonId": 10302,
+    "speciesId": 780,
+    "kind": "mega",
+    "showdownId": "drampamega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Drampa",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "magearna-mega",
+    "pokemonId": 10317,
+    "speciesId": 801,
+    "kind": "mega",
+    "showdownId": "magearnamega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Magearna",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "magearna-original-mega",
+    "pokemonId": 10318,
+    "speciesId": 801,
+    "kind": "mega",
+    "showdownId": "magearnaoriginalmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Original Magearna",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "zeraora-mega",
+    "pokemonId": 10319,
+    "speciesId": 807,
+    "kind": "mega",
+    "showdownId": "zeraoramega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Zeraora",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "falinks-mega",
+    "pokemonId": 10303,
+    "speciesId": 870,
+    "kind": "mega",
+    "showdownId": "falinksmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "base",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Falinks",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "scovillain-mega",
+    "pokemonId": 10320,
+    "speciesId": 952,
+    "kind": "mega",
+    "showdownId": "scovillainmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Scovillain",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "glimmora-mega",
+    "pokemonId": 10321,
+    "speciesId": 970,
+    "kind": "mega",
+    "showdownId": "glimmoramega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Glimmora",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "tatsugiri-curly-mega",
+    "pokemonId": 10322,
+    "speciesId": 978,
+    "kind": "mega",
+    "showdownId": "tatsugiricurlymega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Curly Tatsugiri",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "tatsugiri-droopy-mega",
+    "pokemonId": 10323,
+    "speciesId": 978,
+    "kind": "mega",
+    "showdownId": "tatsugiridroopymega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Droopy Tatsugiri",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "tatsugiri-stretchy-mega",
+    "pokemonId": 10324,
+    "speciesId": 978,
+    "kind": "mega",
+    "showdownId": "tatsugiristretchymega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Stretchy Tatsugiri",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "baxcalibur-mega",
+    "pokemonId": 10325,
+    "speciesId": 998,
+    "kind": "mega",
+    "showdownId": "baxcaliburmega",
+    "introducedGen": 9,
+    "introducedVersionGroup": "mega-dimension",
+    "zaDebut": "mega-dimension",
+    "label": {
+      "key": "megaEvolution"
+    },
+    "displayName": {
+      "en": "Mega Baxcalibur",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "kyogre-primal",
+    "pokemonId": 10077,
+    "speciesId": 382,
+    "kind": "primal",
+    "showdownId": "kyogreprimal",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "label": {
+      "key": "primalReversion"
+    },
+    "displayName": {
+      "en": "Primal Kyogre",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "groudon-primal",
+    "pokemonId": 10078,
+    "speciesId": 383,
+    "kind": "primal",
+    "showdownId": "groudonprimal",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "label": {
+      "key": "primalReversion"
+    },
+    "displayName": {
+      "en": "Primal Groudon",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "venusaur-gmax",
+    "pokemonId": 10195,
+    "speciesId": 3,
+    "kind": "gigantamax",
+    "showdownId": "venusaurgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Venusaur",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "charizard-gmax",
+    "pokemonId": 10196,
+    "speciesId": 6,
+    "kind": "gigantamax",
+    "showdownId": "charizardgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Charizard",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "blastoise-gmax",
+    "pokemonId": 10197,
+    "speciesId": 9,
+    "kind": "gigantamax",
+    "showdownId": "blastoisegmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Blastoise",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "butterfree-gmax",
+    "pokemonId": 10198,
+    "speciesId": 12,
+    "kind": "gigantamax",
+    "showdownId": "butterfreegmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Butterfree",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "pikachu-gmax",
+    "pokemonId": 10199,
+    "speciesId": 25,
+    "kind": "gigantamax",
+    "showdownId": "pikachugmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Pikachu",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "meowth-gmax",
+    "pokemonId": 10200,
+    "speciesId": 52,
+    "kind": "gigantamax",
+    "showdownId": "meowthgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Meowth",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "machamp-gmax",
+    "pokemonId": 10201,
+    "speciesId": 68,
+    "kind": "gigantamax",
+    "showdownId": "machampgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Machamp",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "gengar-gmax",
+    "pokemonId": 10202,
+    "speciesId": 94,
+    "kind": "gigantamax",
+    "showdownId": "gengargmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Gengar",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "kingler-gmax",
+    "pokemonId": 10203,
+    "speciesId": 99,
+    "kind": "gigantamax",
+    "showdownId": "kinglergmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Kingler",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "lapras-gmax",
+    "pokemonId": 10204,
+    "speciesId": 131,
+    "kind": "gigantamax",
+    "showdownId": "laprasgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Lapras",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "eevee-gmax",
+    "pokemonId": 10205,
+    "speciesId": 133,
+    "kind": "gigantamax",
+    "showdownId": "eeveegmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Eevee",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "snorlax-gmax",
+    "pokemonId": 10206,
+    "speciesId": 143,
+    "kind": "gigantamax",
+    "showdownId": "snorlaxgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Snorlax",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "garbodor-gmax",
+    "pokemonId": 10207,
+    "speciesId": 569,
+    "kind": "gigantamax",
+    "showdownId": "garbodorgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Garbodor",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "melmetal-gmax",
+    "pokemonId": 10208,
+    "speciesId": 809,
+    "kind": "gigantamax",
+    "showdownId": "melmetalgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Melmetal",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "rillaboom-gmax",
+    "pokemonId": 10209,
+    "speciesId": 812,
+    "kind": "gigantamax",
+    "showdownId": "rillaboomgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Rillaboom",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "cinderace-gmax",
+    "pokemonId": 10210,
+    "speciesId": 815,
+    "kind": "gigantamax",
+    "showdownId": "cinderacegmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Cinderace",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "inteleon-gmax",
+    "pokemonId": 10211,
+    "speciesId": 818,
+    "kind": "gigantamax",
+    "showdownId": "inteleongmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Inteleon",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "corviknight-gmax",
+    "pokemonId": 10212,
+    "speciesId": 823,
+    "kind": "gigantamax",
+    "showdownId": "corviknightgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Corviknight",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "orbeetle-gmax",
+    "pokemonId": 10213,
+    "speciesId": 826,
+    "kind": "gigantamax",
+    "showdownId": "orbeetlegmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Orbeetle",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "drednaw-gmax",
+    "pokemonId": 10214,
+    "speciesId": 834,
+    "kind": "gigantamax",
+    "showdownId": "drednawgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Drednaw",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "coalossal-gmax",
+    "pokemonId": 10215,
+    "speciesId": 839,
+    "kind": "gigantamax",
+    "showdownId": "coalossalgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Coalossal",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "flapple-gmax",
+    "pokemonId": 10216,
+    "speciesId": 841,
+    "kind": "gigantamax",
+    "showdownId": "flapplegmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Flapple",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "appletun-gmax",
+    "pokemonId": 10217,
+    "speciesId": 842,
+    "kind": "gigantamax",
+    "showdownId": "appletungmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Appletun",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "sandaconda-gmax",
+    "pokemonId": 10218,
+    "speciesId": 844,
+    "kind": "gigantamax",
+    "showdownId": "sandacondagmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Sandaconda",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "toxtricity-amped-gmax",
+    "pokemonId": 10219,
+    "speciesId": 849,
+    "kind": "gigantamax",
+    "showdownId": "toxtricitygmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Amped Toxtricity",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "toxtricity-low-key-gmax",
+    "pokemonId": 10228,
+    "speciesId": 849,
+    "kind": "gigantamax",
+    "showdownId": "toxtricitygmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Low Key Toxtricity",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "centiskorch-gmax",
+    "pokemonId": 10220,
+    "speciesId": 851,
+    "kind": "gigantamax",
+    "showdownId": "centiskorchgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Centiskorch",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "hatterene-gmax",
+    "pokemonId": 10221,
+    "speciesId": 858,
+    "kind": "gigantamax",
+    "showdownId": "hatterenegmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Hatterene",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "grimmsnarl-gmax",
+    "pokemonId": 10222,
+    "speciesId": 861,
+    "kind": "gigantamax",
+    "showdownId": "grimmsnarlgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Grimmsnarl",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "alcremie-gmax",
+    "pokemonId": 10223,
+    "speciesId": 869,
+    "kind": "gigantamax",
+    "showdownId": "alcremiegmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Alcremie",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "copperajah-gmax",
+    "pokemonId": 10224,
+    "speciesId": 879,
+    "kind": "gigantamax",
+    "showdownId": "copperajahgmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Copperajah",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "duraludon-gmax",
+    "pokemonId": 10225,
+    "speciesId": 884,
+    "kind": "gigantamax",
+    "showdownId": "duraludongmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Duraludon",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "urshifu-rapid-strike-gmax",
+    "pokemonId": 10227,
+    "speciesId": 892,
+    "kind": "gigantamax",
+    "showdownId": "urshifugmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Rapid Strike Urshifu",
+      "source": "pokeapi-names-en"
+    }
+  },
+  {
+    "slug": "urshifu-single-strike-gmax",
+    "pokemonId": 10226,
+    "speciesId": 892,
+    "kind": "gigantamax",
+    "showdownId": "urshifugmax",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gigantamax"
+    },
+    "displayName": {
+      "en": "Gigantamax Single Strike Urshifu",
+      "source": "pokeapi-names-en"
+    }
+  }
+]

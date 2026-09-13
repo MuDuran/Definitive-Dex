@@ -1,0 +1,6205 @@
+{
+  "source": "Bulbapedia 'List of Pokémon by <Region> Pokédex number' pages (MediaWiki API, action=query&prop=revisions&rvslots=main), fixtures frozen at scripts/fixtures/dex-lists-2026-09-13/",
+  "capturedAt": "2026-09-13",
+  "dexes": {
+    "kanto": {
+      "title": "List of Pokémon by Kanto Pokédex number",
+      "revid": 4615089,
+      "species": {}
+    },
+    "original-johto": {
+      "title": "List of Pokémon by New Pokédex number",
+      "revid": 4589554,
+      "species": {}
+    },
+    "hoenn": {
+      "title": "List of Pokémon by Hoenn Pokédex number in Generation III",
+      "revid": 4582017,
+      "species": {}
+    },
+    "original-sinnoh": {
+      "title": "List of Pokémon by Sinnoh Pokédex number",
+      "revid": 4594295,
+      "species": {}
+    },
+    "extended-sinnoh": {
+      "title": "List of Pokémon by Sinnoh Pokédex number",
+      "revid": 4594295,
+      "species": {}
+    },
+    "updated-johto": {
+      "title": "List of Pokémon by Johto Pokédex number",
+      "revid": 4582064,
+      "species": {}
+    },
+    "original-unova": {
+      "title": "List of Pokémon by Unova Pokédex number in Pokémon Black and White",
+      "revid": 4582117,
+      "species": {}
+    },
+    "updated-unova": {
+      "title": "List of Pokémon by Unova Pokédex number in Pokémon Black 2 and White 2",
+      "revid": 4582118,
+      "species": {}
+    },
+    "kalos-central": {
+      "title": "List of Pokémon by Central Kalos Pokédex number",
+      "revid": 4559480,
+      "species": {}
+    },
+    "kalos-coastal": {
+      "title": "List of Pokémon by Coastal Kalos Pokédex number",
+      "revid": 4559482,
+      "species": {}
+    },
+    "kalos-mountain": {
+      "title": "List of Pokémon by Mountain Kalos Pokédex number",
+      "revid": 4559484,
+      "species": {}
+    },
+    "updated-hoenn": {
+      "title": "List of Pokémon by Hoenn Pokédex number in Generation VI",
+      "revid": 4582018,
+      "species": {}
+    },
+    "original-alola": {
+      "title": "List of Pokémon by Alola Pokédex number in Pokémon Sun and Moon",
+      "revid": 4529438,
+      "species": {
+        "19": {
+          "rows": [
+            "rattata-alola",
+            "base"
+          ],
+          "primary": "rattata-alola"
+        },
+        "20": {
+          "rows": [
+            "raticate-alola",
+            "base"
+          ],
+          "primary": "raticate-alola"
+        },
+        "26": {
+          "rows": [
+            "raichu-alola",
+            "base"
+          ],
+          "primary": "raichu-alola"
+        },
+        "27": {
+          "rows": [
+            "sandshrew-alola",
+            "base"
+          ],
+          "primary": "sandshrew-alola"
+        },
+        "28": {
+          "rows": [
+            "sandslash-alola",
+            "base"
+          ],
+          "primary": "sandslash-alola"
+        },
+        "37": {
+          "rows": [
+            "vulpix-alola",
+            "base"
+          ],
+          "primary": "vulpix-alola"
+        },
+        "38": {
+          "rows": [
+            "ninetales-alola",
+            "base"
+          ],
+          "primary": "ninetales-alola"
+        },
+        "50": {
+          "rows": [
+            "diglett-alola",
+            "base"
+          ],
+          "primary": "diglett-alola"
+        },
+        "51": {
+          "rows": [
+            "dugtrio-alola",
+            "base"
+          ],
+          "primary": "dugtrio-alola"
+        },
+        "52": {
+          "rows": [
+            "meowth-alola",
+            "base"
+          ],
+          "primary": "meowth-alola"
+        },
+        "53": {
+          "rows": [
+            "persian-alola",
+            "base"
+          ],
+          "primary": "persian-alola"
+        },
+        "74": {
+          "rows": [
+            "geodude-alola",
+            "base"
+          ],
+          "primary": "geodude-alola"
+        },
+        "75": {
+          "rows": [
+            "graveler-alola",
+            "base"
+          ],
+          "primary": "graveler-alola"
+        },
+        "76": {
+          "rows": [
+            "golem-alola",
+            "base"
+          ],
+          "primary": "golem-alola"
+        },
+        "88": {
+          "rows": [
+            "grimer-alola",
+            "base"
+          ],
+          "primary": "grimer-alola"
+        },
+        "89": {
+          "rows": [
+            "muk-alola",
+            "base"
+          ],
+          "primary": "muk-alola"
+        },
+        "103": {
+          "rows": [
+            "exeggutor-alola",
+            "base"
+          ],
+          "primary": "exeggutor-alola"
+        },
+        "105": {
+          "rows": [
+            "marowak-alola",
+            "base"
+          ],
+          "primary": "marowak-alola"
+        }
+      }
+    },
+    "updated-alola": {
+      "title": "List of Pokémon by Alola Pokédex number in Pokémon Ultra Sun and Ultra Moon",
+      "revid": 4559489,
+      "species": {
+        "19": {
+          "rows": [
+            "rattata-alola",
+            "base"
+          ],
+          "primary": "rattata-alola"
+        },
+        "20": {
+          "rows": [
+            "raticate-alola",
+            "base"
+          ],
+          "primary": "raticate-alola"
+        },
+        "26": {
+          "rows": [
+            "raichu-alola",
+            "base"
+          ],
+          "primary": "raichu-alola"
+        },
+        "27": {
+          "rows": [
+            "sandshrew-alola",
+            "base"
+          ],
+          "primary": "sandshrew-alola"
+        },
+        "28": {
+          "rows": [
+            "sandslash-alola",
+            "base"
+          ],
+          "primary": "sandslash-alola"
+        },
+        "37": {
+          "rows": [
+            "vulpix-alola",
+            "base"
+          ],
+          "primary": "vulpix-alola"
+        },
+        "38": {
+          "rows": [
+            "ninetales-alola",
+            "base"
+          ],
+          "primary": "ninetales-alola"
+        },
+        "50": {
+          "rows": [
+            "diglett-alola",
+            "base"
+          ],
+          "primary": "diglett-alola"
+        },
+        "51": {
+          "rows": [
+            "dugtrio-alola",
+            "base"
+          ],
+          "primary": "dugtrio-alola"
+        },
+        "52": {
+          "rows": [
+            "meowth-alola",
+            "base"
+          ],
+          "primary": "meowth-alola"
+        },
+        "53": {
+          "rows": [
+            "persian-alola",
+            "base"
+          ],
+          "primary": "persian-alola"
+        },
+        "74": {
+          "rows": [
+            "geodude-alola",
+            "base"
+          ],
+          "primary": "geodude-alola"
+        },
+        "75": {
+          "rows": [
+            "graveler-alola",
+            "base"
+          ],
+          "primary": "graveler-alola"
+        },
+        "76": {
+          "rows": [
+            "golem-alola",
+            "base"
+          ],
+          "primary": "golem-alola"
+        },
+        "88": {
+          "rows": [
+            "grimer-alola",
+            "base"
+          ],
+          "primary": "grimer-alola"
+        },
+        "89": {
+          "rows": [
+            "muk-alola",
+            "base"
+          ],
+          "primary": "muk-alola"
+        },
+        "103": {
+          "rows": [
+            "exeggutor-alola",
+            "base"
+          ],
+          "primary": "exeggutor-alola"
+        },
+        "105": {
+          "rows": [
+            "marowak-alola",
+            "base"
+          ],
+          "primary": "marowak-alola"
+        }
+      }
+    },
+    "letsgo-kanto": {
+      "title": "List of Pokémon by Kanto Pokédex number",
+      "revid": 4615089,
+      "species": {
+        "19": {
+          "rows": [
+            "base",
+            "rattata-alola"
+          ],
+          "primary": "base"
+        },
+        "20": {
+          "rows": [
+            "base",
+            "raticate-alola"
+          ],
+          "primary": "base"
+        },
+        "26": {
+          "rows": [
+            "base",
+            "raichu-alola"
+          ],
+          "primary": "base"
+        },
+        "27": {
+          "rows": [
+            "base",
+            "sandshrew-alola"
+          ],
+          "primary": "base"
+        },
+        "28": {
+          "rows": [
+            "base",
+            "sandslash-alola"
+          ],
+          "primary": "base"
+        },
+        "37": {
+          "rows": [
+            "base",
+            "vulpix-alola"
+          ],
+          "primary": "base"
+        },
+        "38": {
+          "rows": [
+            "base",
+            "ninetales-alola"
+          ],
+          "primary": "base"
+        },
+        "50": {
+          "rows": [
+            "base",
+            "diglett-alola"
+          ],
+          "primary": "base"
+        },
+        "51": {
+          "rows": [
+            "base",
+            "dugtrio-alola"
+          ],
+          "primary": "base"
+        },
+        "52": {
+          "rows": [
+            "base",
+            "meowth-alola"
+          ],
+          "primary": "base"
+        },
+        "53": {
+          "rows": [
+            "base",
+            "persian-alola"
+          ],
+          "primary": "base"
+        },
+        "74": {
+          "rows": [
+            "base",
+            "geodude-alola"
+          ],
+          "primary": "base"
+        },
+        "75": {
+          "rows": [
+            "base",
+            "graveler-alola"
+          ],
+          "primary": "base"
+        },
+        "76": {
+          "rows": [
+            "base",
+            "golem-alola"
+          ],
+          "primary": "base"
+        },
+        "88": {
+          "rows": [
+            "base",
+            "grimer-alola"
+          ],
+          "primary": "base"
+        },
+        "89": {
+          "rows": [
+            "base",
+            "muk-alola"
+          ],
+          "primary": "base"
+        },
+        "103": {
+          "rows": [
+            "base",
+            "exeggutor-alola"
+          ],
+          "primary": "base"
+        },
+        "105": {
+          "rows": [
+            "base",
+            "marowak-alola"
+          ],
+          "primary": "base"
+        }
+      }
+    },
+    "galar": {
+      "title": "List of Pokémon by Galar Pokédex number",
+      "revid": 4582124,
+      "species": {
+        "6": {
+          "rows": [
+            "base",
+            "charizard-gmax"
+          ],
+          "primary": "base"
+        },
+        "12": {
+          "rows": [
+            "base",
+            "butterfree-gmax"
+          ],
+          "primary": "base"
+        },
+        "25": {
+          "rows": [
+            "base",
+            "pikachu-gmax"
+          ],
+          "primary": "base"
+        },
+        "26": {
+          "rows": [
+            "base",
+            "raichu-alola"
+          ],
+          "primary": "base"
+        },
+        "37": {
+          "rows": [
+            "base",
+            "vulpix-alola"
+          ],
+          "primary": "base"
+        },
+        "38": {
+          "rows": [
+            "base",
+            "ninetales-alola"
+          ],
+          "primary": "base"
+        },
+        "50": {
+          "rows": [
+            "base",
+            "diglett-alola"
+          ],
+          "primary": "base"
+        },
+        "51": {
+          "rows": [
+            "base",
+            "dugtrio-alola"
+          ],
+          "primary": "base"
+        },
+        "52": {
+          "rows": [
+            "meowth-galar",
+            "base",
+            "meowth-alola",
+            "meowth-gmax"
+          ],
+          "primary": "meowth-galar"
+        },
+        "53": {
+          "rows": [
+            "base",
+            "persian-alola"
+          ],
+          "primary": "base"
+        },
+        "68": {
+          "rows": [
+            "base",
+            "machamp-gmax"
+          ],
+          "primary": "base"
+        },
+        "77": {
+          "rows": [
+            "ponyta-galar",
+            "base"
+          ],
+          "primary": "ponyta-galar"
+        },
+        "78": {
+          "rows": [
+            "rapidash-galar",
+            "base"
+          ],
+          "primary": "rapidash-galar"
+        },
+        "83": {
+          "rows": [
+            "farfetchd-galar",
+            "base"
+          ],
+          "primary": "farfetchd-galar"
+        },
+        "94": {
+          "rows": [
+            "base",
+            "gengar-gmax"
+          ],
+          "primary": "base"
+        },
+        "99": {
+          "rows": [
+            "base",
+            "kingler-gmax"
+          ],
+          "primary": "base"
+        },
+        "110": {
+          "rows": [
+            "weezing-galar",
+            "base"
+          ],
+          "primary": "weezing-galar"
+        },
+        "122": {
+          "rows": [
+            "mr-mime-galar",
+            "base"
+          ],
+          "primary": "mr-mime-galar"
+        },
+        "131": {
+          "rows": [
+            "base",
+            "lapras-gmax"
+          ],
+          "primary": "base"
+        },
+        "133": {
+          "rows": [
+            "base",
+            "eevee-gmax"
+          ],
+          "primary": "base"
+        },
+        "143": {
+          "rows": [
+            "base",
+            "snorlax-gmax"
+          ],
+          "primary": "base"
+        },
+        "222": {
+          "rows": [
+            "corsola-galar",
+            "base"
+          ],
+          "primary": "corsola-galar"
+        },
+        "263": {
+          "rows": [
+            "zigzagoon-galar",
+            "base"
+          ],
+          "primary": "zigzagoon-galar"
+        },
+        "264": {
+          "rows": [
+            "linoone-galar",
+            "base"
+          ],
+          "primary": "linoone-galar"
+        },
+        "554": {
+          "rows": [
+            "darumaka-galar",
+            "base"
+          ],
+          "primary": "darumaka-galar"
+        },
+        "555": {
+          "rows": [
+            "darmanitan-galar-standard",
+            "darmanitan-galar-zen",
+            "base"
+          ],
+          "primary": "darmanitan-galar-standard"
+        },
+        "562": {
+          "rows": [
+            "yamask-galar",
+            "base"
+          ],
+          "primary": "yamask-galar"
+        },
+        "569": {
+          "rows": [
+            "base",
+            "garbodor-gmax"
+          ],
+          "primary": "base"
+        },
+        "618": {
+          "rows": [
+            "stunfisk-galar",
+            "base"
+          ],
+          "primary": "stunfisk-galar"
+        },
+        "812": {
+          "rows": [
+            "base",
+            "rillaboom-gmax"
+          ],
+          "primary": "base"
+        },
+        "815": {
+          "rows": [
+            "base",
+            "cinderace-gmax"
+          ],
+          "primary": "base"
+        },
+        "818": {
+          "rows": [
+            "base",
+            "inteleon-gmax"
+          ],
+          "primary": "base"
+        },
+        "823": {
+          "rows": [
+            "base",
+            "corviknight-gmax"
+          ],
+          "primary": "base"
+        },
+        "826": {
+          "rows": [
+            "base",
+            "orbeetle-gmax"
+          ],
+          "primary": "base"
+        },
+        "834": {
+          "rows": [
+            "base",
+            "drednaw-gmax"
+          ],
+          "primary": "base"
+        },
+        "839": {
+          "rows": [
+            "base",
+            "coalossal-gmax"
+          ],
+          "primary": "base"
+        },
+        "841": {
+          "rows": [
+            "base",
+            "flapple-gmax"
+          ],
+          "primary": "base"
+        },
+        "842": {
+          "rows": [
+            "base",
+            "appletun-gmax"
+          ],
+          "primary": "base"
+        },
+        "844": {
+          "rows": [
+            "base",
+            "sandaconda-gmax"
+          ],
+          "primary": "base"
+        },
+        "849": {
+          "rows": [
+            "base",
+            "toxtricity-amped-gmax",
+            "toxtricity-low-key-gmax"
+          ],
+          "primary": "base"
+        },
+        "851": {
+          "rows": [
+            "base",
+            "centiskorch-gmax"
+          ],
+          "primary": "base"
+        },
+        "858": {
+          "rows": [
+            "base",
+            "hatterene-gmax"
+          ],
+          "primary": "base"
+        },
+        "861": {
+          "rows": [
+            "base",
+            "grimmsnarl-gmax"
+          ],
+          "primary": "base"
+        },
+        "869": {
+          "rows": [
+            "base",
+            "alcremie-gmax"
+          ],
+          "primary": "base"
+        },
+        "879": {
+          "rows": [
+            "base",
+            "copperajah-gmax"
+          ],
+          "primary": "base"
+        },
+        "884": {
+          "rows": [
+            "base",
+            "duraludon-gmax"
+          ],
+          "primary": "base"
+        }
+      }
+    },
+    "isle-of-armor": {
+      "title": "List of Pokémon by Isle of Armor Pokédex number",
+      "revid": 4616941,
+      "species": {
+        "3": {
+          "rows": [
+            "base",
+            "venusaur-gmax"
+          ],
+          "primary": "base"
+        },
+        "9": {
+          "rows": [
+            "base",
+            "blastoise-gmax"
+          ],
+          "primary": "base"
+        },
+        "25": {
+          "rows": [
+            "base",
+            "pikachu-gmax"
+          ],
+          "primary": "base"
+        },
+        "26": {
+          "rows": [
+            "base",
+            "raichu-alola"
+          ],
+          "primary": "base"
+        },
+        "27": {
+          "rows": [
+            "base",
+            "sandshrew-alola"
+          ],
+          "primary": "base"
+        },
+        "28": {
+          "rows": [
+            "base",
+            "sandslash-alola"
+          ],
+          "primary": "base"
+        },
+        "79": {
+          "rows": [
+            "slowpoke-galar",
+            "base"
+          ],
+          "primary": "slowpoke-galar"
+        },
+        "80": {
+          "rows": [
+            "slowbro-galar",
+            "base"
+          ],
+          "primary": "slowbro-galar"
+        },
+        "99": {
+          "rows": [
+            "base",
+            "kingler-gmax"
+          ],
+          "primary": "base"
+        },
+        "103": {
+          "rows": [
+            "base",
+            "exeggutor-alola"
+          ],
+          "primary": "base"
+        },
+        "105": {
+          "rows": [
+            "base",
+            "marowak-alola"
+          ],
+          "primary": "base"
+        },
+        "199": {
+          "rows": [
+            "slowking-galar",
+            "base"
+          ],
+          "primary": "slowking-galar"
+        },
+        "826": {
+          "rows": [
+            "base",
+            "orbeetle-gmax"
+          ],
+          "primary": "base"
+        },
+        "834": {
+          "rows": [
+            "base",
+            "drednaw-gmax"
+          ],
+          "primary": "base"
+        },
+        "841": {
+          "rows": [
+            "base",
+            "flapple-gmax"
+          ],
+          "primary": "base"
+        },
+        "842": {
+          "rows": [
+            "base",
+            "appletun-gmax"
+          ],
+          "primary": "base"
+        },
+        "844": {
+          "rows": [
+            "base",
+            "sandaconda-gmax"
+          ],
+          "primary": "base"
+        },
+        "892": {
+          "rows": [
+            "base",
+            "urshifu-single-strike-gmax",
+            "urshifu-rapid-strike-gmax"
+          ],
+          "primary": "base"
+        }
+      }
+    },
+    "crown-tundra": {
+      "title": "List of Pokémon by Crown Tundra Pokédex number",
+      "revid": 4616940,
+      "species": {
+        "77": {
+          "rows": [
+            "ponyta-galar",
+            "base"
+          ],
+          "primary": "ponyta-galar"
+        },
+        "78": {
+          "rows": [
+            "rapidash-galar",
+            "base"
+          ],
+          "primary": "rapidash-galar"
+        },
+        "122": {
+          "rows": [
+            "mr-mime-galar",
+            "base"
+          ],
+          "primary": "mr-mime-galar"
+        },
+        "131": {
+          "rows": [
+            "base",
+            "lapras-gmax"
+          ],
+          "primary": "base"
+        },
+        "133": {
+          "rows": [
+            "base",
+            "eevee-gmax"
+          ],
+          "primary": "base"
+        },
+        "143": {
+          "rows": [
+            "base",
+            "snorlax-gmax"
+          ],
+          "primary": "base"
+        },
+        "144": {
+          "rows": [
+            "articuno-galar",
+            "base"
+          ],
+          "primary": "articuno-galar"
+        },
+        "145": {
+          "rows": [
+            "zapdos-galar",
+            "base"
+          ],
+          "primary": "zapdos-galar"
+        },
+        "146": {
+          "rows": [
+            "moltres-galar",
+            "base"
+          ],
+          "primary": "moltres-galar"
+        },
+        "263": {
+          "rows": [
+            "zigzagoon-galar",
+            "base"
+          ],
+          "primary": "zigzagoon-galar"
+        },
+        "264": {
+          "rows": [
+            "linoone-galar",
+            "base"
+          ],
+          "primary": "linoone-galar"
+        },
+        "554": {
+          "rows": [
+            "darumaka-galar",
+            "base"
+          ],
+          "primary": "darumaka-galar"
+        },
+        "555": {
+          "rows": [
+            "darmanitan-galar-standard",
+            "darmanitan-galar-zen",
+            "base"
+          ],
+          "primary": "darmanitan-galar-standard"
+        },
+        "823": {
+          "rows": [
+            "base",
+            "corviknight-gmax"
+          ],
+          "primary": "base"
+        },
+        "839": {
+          "rows": [
+            "base",
+            "coalossal-gmax"
+          ],
+          "primary": "base"
+        },
+        "851": {
+          "rows": [
+            "base",
+            "centiskorch-gmax"
+          ],
+          "primary": "base"
+        },
+        "858": {
+          "rows": [
+            "base",
+            "hatterene-gmax"
+          ],
+          "primary": "base"
+        },
+        "861": {
+          "rows": [
+            "base",
+            "grimmsnarl-gmax"
+          ],
+          "primary": "base"
+        },
+        "879": {
+          "rows": [
+            "base",
+            "copperajah-gmax"
+          ],
+          "primary": "base"
+        }
+      }
+    },
+    "hisui": {
+      "title": "List of Pokémon by Hisui Pokédex number",
+      "revid": 4538291,
+      "species": {
+        "37": {
+          "rows": [
+            "base",
+            "vulpix-alola"
+          ],
+          "primary": "base"
+        },
+        "38": {
+          "rows": [
+            "base",
+            "ninetales-alola"
+          ],
+          "primary": "base"
+        },
+        "58": {
+          "rows": [
+            "growlithe-hisui"
+          ],
+          "primary": "growlithe-hisui"
+        },
+        "59": {
+          "rows": [
+            "arcanine-hisui"
+          ],
+          "primary": "arcanine-hisui"
+        },
+        "100": {
+          "rows": [
+            "voltorb-hisui"
+          ],
+          "primary": "voltorb-hisui"
+        },
+        "101": {
+          "rows": [
+            "electrode-hisui"
+          ],
+          "primary": "electrode-hisui"
+        },
+        "157": {
+          "rows": [
+            "typhlosion-hisui"
+          ],
+          "primary": "typhlosion-hisui"
+        },
+        "211": {
+          "rows": [
+            "qwilfish-hisui"
+          ],
+          "primary": "qwilfish-hisui"
+        },
+        "215": {
+          "rows": [
+            "sneasel-hisui",
+            "base"
+          ],
+          "primary": "sneasel-hisui"
+        },
+        "503": {
+          "rows": [
+            "samurott-hisui"
+          ],
+          "primary": "samurott-hisui"
+        },
+        "549": {
+          "rows": [
+            "lilligant-hisui"
+          ],
+          "primary": "lilligant-hisui"
+        },
+        "550": {
+          "rows": [
+            "basculin-white-striped"
+          ],
+          "primary": "basculin-white-striped"
+        },
+        "570": {
+          "rows": [
+            "zorua-hisui"
+          ],
+          "primary": "zorua-hisui"
+        },
+        "571": {
+          "rows": [
+            "zoroark-hisui"
+          ],
+          "primary": "zoroark-hisui"
+        },
+        "628": {
+          "rows": [
+            "braviary-hisui"
+          ],
+          "primary": "braviary-hisui"
+        },
+        "705": {
+          "rows": [
+            "sliggoo-hisui"
+          ],
+          "primary": "sliggoo-hisui"
+        },
+        "706": {
+          "rows": [
+            "goodra-hisui"
+          ],
+          "primary": "goodra-hisui"
+        },
+        "713": {
+          "rows": [
+            "avalugg-hisui"
+          ],
+          "primary": "avalugg-hisui"
+        },
+        "724": {
+          "rows": [
+            "decidueye-hisui"
+          ],
+          "primary": "decidueye-hisui"
+        }
+      }
+    },
+    "paldea": {
+      "title": "List of Pokémon by Paldea Pokédex number",
+      "revid": 4529730,
+      "species": {
+        "128": {
+          "rows": [
+            "tauros-paldea-combat-breed",
+            "tauros-paldea-blaze-breed",
+            "tauros-paldea-aqua-breed"
+          ],
+          "primary": "tauros-paldea-combat-breed"
+        },
+        "194": {
+          "rows": [
+            "wooper-paldea"
+          ],
+          "primary": "wooper-paldea"
+        }
+      }
+    },
+    "kitakami": {
+      "title": "List of Pokémon by Kitakami Pokédex number",
+      "revid": 4582019,
+      "species": {
+        "550": {
+          "rows": [
+            "basculin-white-striped"
+          ],
+          "primary": "basculin-white-striped"
+        },
+        "901": {
+          "rows": [
+            "ursaluna-bloodmoon"
+          ],
+          "primary": "ursaluna-bloodmoon"
+        }
+      }
+    },
+    "blueberry": {
+      "title": "List of Pokémon by Blueberry Pokédex number",
+      "revid": 4529784,
+      "species": {
+        "27": {
+          "rows": [
+            "sandshrew-alola"
+          ],
+          "primary": "sandshrew-alola"
+        },
+        "28": {
+          "rows": [
+            "sandslash-alola"
+          ],
+          "primary": "sandslash-alola"
+        },
+        "37": {
+          "rows": [
+            "vulpix-alola"
+          ],
+          "primary": "vulpix-alola"
+        },
+        "38": {
+          "rows": [
+            "ninetales-alola"
+          ],
+          "primary": "ninetales-alola"
+        },
+        "50": {
+          "rows": [
+            "diglett-alola"
+          ],
+          "primary": "diglett-alola"
+        },
+        "51": {
+          "rows": [
+            "dugtrio-alola"
+          ],
+          "primary": "dugtrio-alola"
+        },
+        "74": {
+          "rows": [
+            "geodude-alola"
+          ],
+          "primary": "geodude-alola"
+        },
+        "75": {
+          "rows": [
+            "graveler-alola"
+          ],
+          "primary": "graveler-alola"
+        },
+        "76": {
+          "rows": [
+            "golem-alola"
+          ],
+          "primary": "golem-alola"
+        },
+        "79": {
+          "rows": [
+            "slowpoke-galar"
+          ],
+          "primary": "slowpoke-galar"
+        },
+        "80": {
+          "rows": [
+            "slowbro-galar"
+          ],
+          "primary": "slowbro-galar"
+        },
+        "88": {
+          "rows": [
+            "grimer-alola"
+          ],
+          "primary": "grimer-alola"
+        },
+        "89": {
+          "rows": [
+            "muk-alola"
+          ],
+          "primary": "muk-alola"
+        },
+        "103": {
+          "rows": [
+            "base",
+            "exeggutor-alola"
+          ],
+          "primary": "base"
+        },
+        "199": {
+          "rows": [
+            "slowking-galar"
+          ],
+          "primary": "slowking-galar"
+        },
+        "211": {
+          "rows": [
+            "qwilfish-hisui"
+          ],
+          "primary": "qwilfish-hisui"
+        }
+      }
+    },
+    "lumiose-city": {
+      "title": "List of Pokémon by Lumiose Pokédex number",
+      "revid": 4529796,
+      "species": {
+        "26": {
+          "rows": [
+            "base",
+            "raichu-alola"
+          ],
+          "primary": "base"
+        },
+        "79": {
+          "rows": [
+            "base",
+            "slowpoke-galar"
+          ],
+          "primary": "base"
+        },
+        "80": {
+          "rows": [
+            "base",
+            "slowbro-galar"
+          ],
+          "primary": "base"
+        },
+        "199": {
+          "rows": [
+            "base",
+            "slowking-galar"
+          ],
+          "primary": "base"
+        },
+        "618": {
+          "rows": [
+            "base",
+            "stunfisk-galar"
+          ],
+          "primary": "base"
+        },
+        "705": {
+          "rows": [
+            "base",
+            "sliggoo-hisui"
+          ],
+          "primary": "base"
+        },
+        "706": {
+          "rows": [
+            "base",
+            "goodra-hisui"
+          ],
+          "primary": "base"
+        },
+        "713": {
+          "rows": [
+            "base",
+            "avalugg-hisui"
+          ],
+          "primary": "base"
+        }
+      }
+    },
+    "hyperspace": {
+      "title": "List of Pokémon by Hyperspace Pokédex number",
+      "revid": 4532514,
+      "species": {
+        "52": {
+          "rows": [
+            "base",
+            "meowth-alola",
+            "meowth-galar"
+          ],
+          "primary": "base"
+        },
+        "53": {
+          "rows": [
+            "base",
+            "persian-alola"
+          ],
+          "primary": "base"
+        },
+        "83": {
+          "rows": [
+            "base",
+            "farfetchd-galar"
+          ],
+          "primary": "base"
+        },
+        "105": {
+          "rows": [
+            "base",
+            "marowak-alola"
+          ],
+          "primary": "base"
+        },
+        "122": {
+          "rows": [
+            "base",
+            "mr-mime-galar"
+          ],
+          "primary": "base"
+        },
+        "211": {
+          "rows": [
+            "base",
+            "qwilfish-hisui"
+          ],
+          "primary": "base"
+        },
+        "562": {
+          "rows": [
+            "base",
+            "yamask-galar"
+          ],
+          "primary": "base"
+        }
+      }
+    }
+  },
+  "unmodeled": {
+    "original-sinnoh": [
+      {
+        "speciesId": 412,
+        "label": "Plant Cloak",
+        "formCode": null
+      },
+      {
+        "speciesId": 412,
+        "label": "Sandy Cloak",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 412,
+        "label": "Trash Cloak",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 413,
+        "label": "Plant Cloak",
+        "formCode": null
+      },
+      {
+        "speciesId": 413,
+        "label": "Sandy Cloak",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 413,
+        "label": "Trash Cloak",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 421,
+        "label": "Overcast Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 421,
+        "label": "Sunshine Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 422,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 422,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 423,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 423,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": null
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "C"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "D"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "I"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "J"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "K"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "N"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Q"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "V"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "X"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Z"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "EX"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "QU"
+      }
+    ],
+    "extended-sinnoh": [
+      {
+        "speciesId": 412,
+        "label": "Plant Cloak",
+        "formCode": null
+      },
+      {
+        "speciesId": 412,
+        "label": "Sandy Cloak",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 412,
+        "label": "Trash Cloak",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 413,
+        "label": "Plant Cloak",
+        "formCode": null
+      },
+      {
+        "speciesId": 413,
+        "label": "Sandy Cloak",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 413,
+        "label": "Trash Cloak",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 421,
+        "label": "Overcast Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 421,
+        "label": "Sunshine Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 422,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 422,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 423,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 423,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": null
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "C"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "D"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "I"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "J"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "K"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "N"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Q"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "V"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "X"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Z"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "EX"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "QU"
+      },
+      {
+        "speciesId": 479,
+        "label": "Rotom",
+        "formCode": null
+      },
+      {
+        "speciesId": 479,
+        "label": "Heat Rotom",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 479,
+        "label": "Wash Rotom",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 479,
+        "label": "Frost Rotom",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 479,
+        "label": "Fan Rotom",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 479,
+        "label": "Mow Rotom",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 487,
+        "label": "Altered Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 487,
+        "label": "Origin Forme",
+        "formCode": "O"
+      }
+    ],
+    "updated-johto": [
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": null
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "C"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "D"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "I"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "J"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "K"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "N"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Q"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "V"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "X"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Z"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "EX"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "QU"
+      }
+    ],
+    "original-unova": [
+      {
+        "speciesId": 521,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 521,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 550,
+        "label": "Red-Striped Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 550,
+        "label": "Blue-Striped Form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 555,
+        "label": "Zen Mode",
+        "formCode": "Z"
+      },
+      {
+        "speciesId": 585,
+        "label": "Spring Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 585,
+        "label": "Summer Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 585,
+        "label": "Autumn Form",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 585,
+        "label": "Winter Form",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 586,
+        "label": "Spring Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 586,
+        "label": "Summer Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 586,
+        "label": "Autumn Form",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 586,
+        "label": "Winter Form",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 592,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 592,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 593,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 593,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 648,
+        "label": "Aria Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 648,
+        "label": "Pirouette Forme",
+        "formCode": "P"
+      }
+    ],
+    "updated-unova": [
+      {
+        "speciesId": 521,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 521,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 555,
+        "label": "Zen Mode",
+        "formCode": "Z"
+      },
+      {
+        "speciesId": 550,
+        "label": "Red-Striped Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 550,
+        "label": "Blue-Striped Form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 585,
+        "label": "Spring Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 585,
+        "label": "Summer Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 585,
+        "label": "Autumn Form",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 585,
+        "label": "Winter Form",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 586,
+        "label": "Spring Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 586,
+        "label": "Summer Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 586,
+        "label": "Autumn Form",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 586,
+        "label": "Winter Form",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 351,
+        "label": "Normal",
+        "formCode": null
+      },
+      {
+        "speciesId": 351,
+        "label": "Sunny Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 351,
+        "label": "Rainy Form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 351,
+        "label": "Snowy Form",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 592,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 592,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 593,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 593,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 641,
+        "label": "Incarnate Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 641,
+        "label": "Therian Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 642,
+        "label": "Incarnate Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 642,
+        "label": "Therian Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 645,
+        "label": "Incarnate Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 645,
+        "label": "Therian Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 646,
+        "label": "Kyurem",
+        "formCode": null
+      },
+      {
+        "speciesId": 646,
+        "label": "White Kyurem",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 646,
+        "label": "Black Kyurem",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 647,
+        "label": "Ordinary Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 647,
+        "label": "Resolute Form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 648,
+        "label": "Aria Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 648,
+        "label": "Pirouette Forme",
+        "formCode": "P"
+      }
+    ],
+    "kalos-central": [
+      {
+        "speciesId": 666,
+        "label": "Icy Snow Pattern",
+        "formCode": "Icy"
+      },
+      {
+        "speciesId": 666,
+        "label": "Polar Pattern",
+        "formCode": "Pol"
+      },
+      {
+        "speciesId": 666,
+        "label": "Tundra Pattern",
+        "formCode": "Tun"
+      },
+      {
+        "speciesId": 666,
+        "label": "Continental Pattern",
+        "formCode": "Con"
+      },
+      {
+        "speciesId": 666,
+        "label": "Garden Pattern",
+        "formCode": "Gar"
+      },
+      {
+        "speciesId": 666,
+        "label": "Elegant Pattern",
+        "formCode": "Ele"
+      },
+      {
+        "speciesId": 666,
+        "label": "Meadow Pattern",
+        "formCode": null
+      },
+      {
+        "speciesId": 666,
+        "label": "Modern Pattern",
+        "formCode": "Mod"
+      },
+      {
+        "speciesId": 666,
+        "label": "Marine Pattern",
+        "formCode": "Mar"
+      },
+      {
+        "speciesId": 666,
+        "label": "Archipelago Pattern",
+        "formCode": "Arc"
+      },
+      {
+        "speciesId": 666,
+        "label": "High Plains Pattern",
+        "formCode": "Hig"
+      },
+      {
+        "speciesId": 666,
+        "label": "Sandstorm Pattern",
+        "formCode": "San"
+      },
+      {
+        "speciesId": 666,
+        "label": "River Pattern",
+        "formCode": "Riv"
+      },
+      {
+        "speciesId": 666,
+        "label": "Monsoon Pattern",
+        "formCode": "Mon"
+      },
+      {
+        "speciesId": 666,
+        "label": "Savanna Pattern",
+        "formCode": "Sav"
+      },
+      {
+        "speciesId": 666,
+        "label": "Sun Pattern",
+        "formCode": "Sun"
+      },
+      {
+        "speciesId": 666,
+        "label": "Ocean Pattern",
+        "formCode": "Oce"
+      },
+      {
+        "speciesId": 666,
+        "label": "Jungle Pattern",
+        "formCode": "Jun"
+      },
+      {
+        "speciesId": 666,
+        "label": "Fancy Pattern",
+        "formCode": "Fan"
+      },
+      {
+        "speciesId": 666,
+        "label": "Poké Ball Pattern",
+        "formCode": "Pok"
+      },
+      {
+        "speciesId": 412,
+        "label": "Plant Cloak",
+        "formCode": null
+      },
+      {
+        "speciesId": 412,
+        "label": "Sandy Cloak",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 412,
+        "label": "Trash Cloak",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 413,
+        "label": "Plant Cloak",
+        "formCode": null
+      },
+      {
+        "speciesId": 413,
+        "label": "Sandy Cloak",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 413,
+        "label": "Trash Cloak",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 130,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 668,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 668,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 448,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 282,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 669,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 669,
+        "label": "Yellow Flower",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 669,
+        "label": "Orange Flower",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 669,
+        "label": "Blue Flower",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 669,
+        "label": "White Flower",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 670,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 670,
+        "label": "Yellow Flower",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 670,
+        "label": "Orange Flower",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 670,
+        "label": "Blue Flower",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 670,
+        "label": "White Flower",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 670,
+        "label": "Eternal Flower",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 671,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 671,
+        "label": "Yellow Flower",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 671,
+        "label": "Orange Flower",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 671,
+        "label": "Blue Flower",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 671,
+        "label": "White Flower",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 3,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 6,
+        "label": "Mega Evolution",
+        "formCode": "MX"
+      },
+      {
+        "speciesId": 6,
+        "label": "Mega Evolution",
+        "formCode": "MY"
+      },
+      {
+        "speciesId": 9,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 65,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 678,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 678,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 681,
+        "label": "Shield Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 681,
+        "label": "Blade Forme",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 308,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      }
+    ],
+    "kalos-coastal": [
+      {
+        "speciesId": 359,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 115,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 303,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 142,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 310,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 229,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 181,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 127,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 214,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      }
+    ],
+    "kalos-mountain": [
+      {
+        "speciesId": 445,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 94,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 550,
+        "label": "Red-Striped Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 550,
+        "label": "Blue-Striped Form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 479,
+        "label": "Rotom",
+        "formCode": null
+      },
+      {
+        "speciesId": 479,
+        "label": "Heat Rotom",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 479,
+        "label": "Wash Rotom",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 479,
+        "label": "Frost Rotom",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 479,
+        "label": "Fan Rotom",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 479,
+        "label": "Mow Rotom",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 460,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 306,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 248,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 354,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 212,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 716,
+        "label": "Neutral Mode",
+        "formCode": "N"
+      },
+      {
+        "speciesId": 716,
+        "label": "Active Mode",
+        "formCode": null
+      },
+      {
+        "speciesId": 150,
+        "label": "Mega Evolution",
+        "formCode": "MX"
+      },
+      {
+        "speciesId": 150,
+        "label": "Mega Evolution",
+        "formCode": "MY"
+      }
+    ],
+    "updated-hoenn": [
+      {
+        "speciesId": 254,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 257,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 260,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 282,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 475,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 65,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 130,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 302,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 303,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 306,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 308,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 310,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 319,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 323,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 334,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 351,
+        "label": "Normal",
+        "formCode": null
+      },
+      {
+        "speciesId": 351,
+        "label": "Sunny Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 351,
+        "label": "Rainy Form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 351,
+        "label": "Snowy Form",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 354,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 359,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 25,
+        "label": "Cosplay Pikachu",
+        "formCode": "Co"
+      },
+      {
+        "speciesId": 127,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 214,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 362,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 373,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 376,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 380,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 381,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 382,
+        "label": "Kyogre",
+        "formCode": null
+      },
+      {
+        "speciesId": 382,
+        "label": "Primal Reversion",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 383,
+        "label": "Groudon",
+        "formCode": null
+      },
+      {
+        "speciesId": 383,
+        "label": "Primal Reversion",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 384,
+        "label": "Mega Evolution",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 386,
+        "label": "Normal Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 386,
+        "label": "Attack Forme",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 386,
+        "label": "Defense Forme",
+        "formCode": "D"
+      },
+      {
+        "speciesId": 386,
+        "label": "Speed Forme",
+        "formCode": "S"
+      }
+    ],
+    "original-alola": [
+      {
+        "speciesId": 25,
+        "label": "Original Cap",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 25,
+        "label": "Hoenn Cap",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 25,
+        "label": "Sinnoh Cap",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 25,
+        "label": "Unova Cap",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 25,
+        "label": "Kalos Cap",
+        "formCode": "K"
+      },
+      {
+        "speciesId": 25,
+        "label": "Alola Cap",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 80,
+        "label": "Mega Slowbro",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 65,
+        "label": "Mega Alakazam",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 94,
+        "label": "Mega Gengar",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 741,
+        "label": "Pom-Pom Style",
+        "formCode": "Po"
+      },
+      {
+        "speciesId": 741,
+        "label": "Pa'u Style",
+        "formCode": "Pa"
+      },
+      {
+        "speciesId": 741,
+        "label": "Baile Style",
+        "formCode": null
+      },
+      {
+        "speciesId": 741,
+        "label": "Sensu Style",
+        "formCode": "Se"
+      },
+      {
+        "speciesId": 130,
+        "label": "Mega Gyarados",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 302,
+        "label": "Mega Sableye",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 745,
+        "label": "Midday Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 745,
+        "label": "Midnight Form",
+        "formCode": "Mn"
+      },
+      {
+        "speciesId": 746,
+        "label": "Solo Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 746,
+        "label": "School Form",
+        "formCode": "Sc"
+      },
+      {
+        "speciesId": 373,
+        "label": "Mega Salamence",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 115,
+        "label": "Mega Kangaskhan",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 127,
+        "label": "Mega Pinsir",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 351,
+        "label": "Normal",
+        "formCode": null
+      },
+      {
+        "speciesId": 351,
+        "label": "Sunny Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 351,
+        "label": "Rainy Form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 351,
+        "label": "Snowy Form",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Normal",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fighting",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Flying",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Poison",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ground",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Rock",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Bug",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ghost",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Steel",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fire",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Water",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Grass",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Electric",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Psychic",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ice",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Dragon",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Dark",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fairy",
+        "formCode": null
+      },
+      {
+        "speciesId": 718,
+        "label": "10% Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 718,
+        "label": "50% Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 718,
+        "label": "Complete Forme",
+        "formCode": "C"
+      },
+      {
+        "speciesId": 774,
+        "label": "Meteor Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 774,
+        "label": "Red Core",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 774,
+        "label": "Orange Core",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 774,
+        "label": "Yellow Core",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 774,
+        "label": "Green Core",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 774,
+        "label": "Blue Core",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 774,
+        "label": "Indigo Core",
+        "formCode": "I"
+      },
+      {
+        "speciesId": 774,
+        "label": "Violet Core",
+        "formCode": "V"
+      },
+      {
+        "speciesId": 376,
+        "label": "Mega Metagross",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 445,
+        "label": "Mega Garchomp",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 359,
+        "label": "Mega Absol",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 362,
+        "label": "Mega Glalie",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 422,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 422,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 423,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 423,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 319,
+        "label": "Mega Sharpedo",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 212,
+        "label": "Mega Scizor",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 448,
+        "label": "Mega Lucario",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 142,
+        "label": "Mega Aerodactyl",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 801,
+        "label": "Original Color",
+        "formCode": "O"
+      }
+    ],
+    "updated-alola": [
+      {
+        "speciesId": 428,
+        "label": "Mega Lopunny",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 676,
+        "label": "Natural Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 676,
+        "label": "Heart Trim",
+        "formCode": "He"
+      },
+      {
+        "speciesId": 676,
+        "label": "Star Trim",
+        "formCode": "St"
+      },
+      {
+        "speciesId": 676,
+        "label": "Diamond Trim",
+        "formCode": "Di"
+      },
+      {
+        "speciesId": 676,
+        "label": "Debutante Trim",
+        "formCode": "De"
+      },
+      {
+        "speciesId": 676,
+        "label": "Matron Trim",
+        "formCode": "Ma"
+      },
+      {
+        "speciesId": 676,
+        "label": "Dandy Trim",
+        "formCode": "Da"
+      },
+      {
+        "speciesId": 676,
+        "label": "La Reine Trim",
+        "formCode": "La"
+      },
+      {
+        "speciesId": 676,
+        "label": "Kabuki Trim",
+        "formCode": "Ka"
+      },
+      {
+        "speciesId": 676,
+        "label": "Pharaoh Trim",
+        "formCode": "Ph"
+      },
+      {
+        "speciesId": 25,
+        "label": "Original Cap",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 25,
+        "label": "Hoenn Cap",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 25,
+        "label": "Sinnoh Cap",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 25,
+        "label": "Unova Cap",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 25,
+        "label": "Kalos Cap",
+        "formCode": "K"
+      },
+      {
+        "speciesId": 25,
+        "label": "Alola Cap",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 25,
+        "label": "Partner Cap",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 80,
+        "label": "Mega Slowbro",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 65,
+        "label": "Mega Alakazam",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 94,
+        "label": "Mega Gengar",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 741,
+        "label": "Pom-Pom Style",
+        "formCode": "Po"
+      },
+      {
+        "speciesId": 741,
+        "label": "Pa'u Style",
+        "formCode": "Pa"
+      },
+      {
+        "speciesId": 741,
+        "label": "Baile Style",
+        "formCode": null
+      },
+      {
+        "speciesId": 741,
+        "label": "Sensu Style",
+        "formCode": "Se"
+      },
+      {
+        "speciesId": 669,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 669,
+        "label": "Yellow Flower",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 669,
+        "label": "Orange Flower",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 669,
+        "label": "Blue Flower",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 669,
+        "label": "White Flower",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 670,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 670,
+        "label": "Yellow Flower",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 670,
+        "label": "Orange Flower",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 670,
+        "label": "Blue Flower",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 670,
+        "label": "White Flower",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 670,
+        "label": "Eternal Flower",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 671,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 671,
+        "label": "Yellow Flower",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 671,
+        "label": "Orange Flower",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 671,
+        "label": "Blue Flower",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 671,
+        "label": "White Flower",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 130,
+        "label": "Mega Gyarados",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 302,
+        "label": "Mega Sableye",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 303,
+        "label": "Mega Mawile",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 745,
+        "label": "Midday Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 745,
+        "label": "Midnight Form",
+        "formCode": "Mn"
+      },
+      {
+        "speciesId": 745,
+        "label": "Dusk Form",
+        "formCode": "D"
+      },
+      {
+        "speciesId": 746,
+        "label": "Solo Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 746,
+        "label": "School Form",
+        "formCode": "Sc"
+      },
+      {
+        "speciesId": 373,
+        "label": "Mega Salamence",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 181,
+        "label": "Mega Ampharos",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 550,
+        "label": "Red-Striped Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 550,
+        "label": "Blue-Striped Form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 115,
+        "label": "Mega Kangaskhan",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 127,
+        "label": "Mega Pinsir",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 351,
+        "label": "Normal",
+        "formCode": null
+      },
+      {
+        "speciesId": 351,
+        "label": "Sunny Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 351,
+        "label": "Rainy Form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 351,
+        "label": "Snowy Form",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 248,
+        "label": "Mega Tyranitar",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Normal",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fighting",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Flying",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Poison",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ground",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Rock",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Bug",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ghost",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Steel",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fire",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Water",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Grass",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Electric",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Psychic",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ice",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Dragon",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Dark",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fairy",
+        "formCode": null
+      },
+      {
+        "speciesId": 718,
+        "label": "10% Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 718,
+        "label": "50% Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 718,
+        "label": "Complete Forme",
+        "formCode": "C"
+      },
+      {
+        "speciesId": 774,
+        "label": "Meteor Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 774,
+        "label": "Red Core",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 774,
+        "label": "Orange Core",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 774,
+        "label": "Yellow Core",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 774,
+        "label": "Green Core",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 774,
+        "label": "Blue Core",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 774,
+        "label": "Indigo Core",
+        "formCode": "I"
+      },
+      {
+        "speciesId": 774,
+        "label": "Violet Core",
+        "formCode": "V"
+      },
+      {
+        "speciesId": 376,
+        "label": "Mega Metagross",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 229,
+        "label": "Mega Houndoom",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 310,
+        "label": "Mega Manectric",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 445,
+        "label": "Mega Garchomp",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 354,
+        "label": "Mega Banette",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 592,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 592,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 593,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 593,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 359,
+        "label": "Mega Absol",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 362,
+        "label": "Mega Glalie",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 422,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 422,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 423,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 423,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 319,
+        "label": "Mega Sharpedo",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 212,
+        "label": "Mega Scizor",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 214,
+        "label": "Mega Heracross",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 668,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 668,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 448,
+        "label": "Mega Lucario",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 142,
+        "label": "Mega Aerodactyl",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 800,
+        "label": "Dusk Mane",
+        "formCode": "DM"
+      },
+      {
+        "speciesId": 800,
+        "label": "Dawn Wings",
+        "formCode": "DW"
+      },
+      {
+        "speciesId": 800,
+        "label": "Ultra Necrozma",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 801,
+        "label": "Original Color",
+        "formCode": "O"
+      }
+    ],
+    "letsgo-kanto": [
+      {
+        "speciesId": 3,
+        "label": "Mega Venusaur",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 6,
+        "label": "Mega Charizard X",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 6,
+        "label": "Mega Charizard Y",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 9,
+        "label": "Mega Blastoise",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 15,
+        "label": "Mega Beedrill",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 18,
+        "label": "Mega Pidgeot",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 65,
+        "label": "Mega Alakazam",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 80,
+        "label": "Mega Slowbro",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 94,
+        "label": "Mega Gengar",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 115,
+        "label": "Mega Kangaskhan",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 127,
+        "label": "Mega Pinsir",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 130,
+        "label": "Mega Gyarados",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 142,
+        "label": "Mega Aerodactyl",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 150,
+        "label": "Mega Mewtwo X",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 150,
+        "label": "Mega Mewtwo Y",
+        "formCode": "M"
+      }
+    ],
+    "galar": [
+      {
+        "speciesId": 521,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 521,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 421,
+        "label": "Overcast Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 421,
+        "label": "Sunshine Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 550,
+        "label": "Red-Striped Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 550,
+        "label": "Blue-Striped Form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 746,
+        "label": "Solo Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 746,
+        "label": "School Form",
+        "formCode": "Sc"
+      },
+      {
+        "speciesId": 869,
+        "label": "Vanilla Cream",
+        "formCode": null
+      },
+      {
+        "speciesId": 869,
+        "label": "Ruby Cream",
+        "formCode": "RuC"
+      },
+      {
+        "speciesId": 869,
+        "label": "Matcha Cream",
+        "formCode": "MaC"
+      },
+      {
+        "speciesId": 869,
+        "label": "Mint Cream",
+        "formCode": "MiC"
+      },
+      {
+        "speciesId": 869,
+        "label": "Lemon Cream",
+        "formCode": "LeC"
+      },
+      {
+        "speciesId": 869,
+        "label": "Salted Cream",
+        "formCode": "SaC"
+      },
+      {
+        "speciesId": 869,
+        "label": "Ruby Swirl",
+        "formCode": "RuS"
+      },
+      {
+        "speciesId": 869,
+        "label": "Caramel Swirl",
+        "formCode": "CaS"
+      },
+      {
+        "speciesId": 869,
+        "label": "Rainbow Swirl",
+        "formCode": "RaS"
+      },
+      {
+        "speciesId": 25,
+        "label": "Original Cap",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 25,
+        "label": "Hoenn Cap",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 25,
+        "label": "Sinnoh Cap",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 25,
+        "label": "Unova Cap",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 25,
+        "label": "Kalos Cap",
+        "formCode": "K"
+      },
+      {
+        "speciesId": 25,
+        "label": "Alola Cap",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 25,
+        "label": "Partner Cap",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 25,
+        "label": "World Cap",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 678,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 678,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 422,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 422,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 423,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 423,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 592,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 592,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 593,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 593,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 845,
+        "label": "Gulping Form",
+        "formCode": "Gu"
+      },
+      {
+        "speciesId": 845,
+        "label": "Gorging Form",
+        "formCode": "Go"
+      },
+      {
+        "speciesId": 849,
+        "label": "Low Key Form",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 681,
+        "label": "Shield Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 681,
+        "label": "Blade Forme",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 876,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 876,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 877,
+        "label": "Full Belly Mode",
+        "formCode": null
+      },
+      {
+        "speciesId": 877,
+        "label": "Hangry Mode",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 555,
+        "label": "Zen Mode",
+        "formCode": "Z"
+      },
+      {
+        "speciesId": 875,
+        "label": "Ice Face",
+        "formCode": null
+      },
+      {
+        "speciesId": 875,
+        "label": "Noice Face",
+        "formCode": "N"
+      },
+      {
+        "speciesId": 479,
+        "label": "Rotom",
+        "formCode": null
+      },
+      {
+        "speciesId": 479,
+        "label": "Heat Rotom",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 479,
+        "label": "Wash Rotom",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 479,
+        "label": "Frost Rotom",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 479,
+        "label": "Fan Rotom",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 479,
+        "label": "Mow Rotom",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Normal",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fighting",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Flying",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Poison",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ground",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Rock",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Bug",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ghost",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Steel",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fire",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Water",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Grass",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Electric",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Psychic",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Ice",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Dragon",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Dark",
+        "formCode": null
+      },
+      {
+        "speciesId": 773,
+        "label": "Type: Fairy",
+        "formCode": null
+      },
+      {
+        "speciesId": 888,
+        "label": "Hero of Many Battles",
+        "formCode": null
+      },
+      {
+        "speciesId": 888,
+        "label": "Crowned Sword",
+        "formCode": "C"
+      },
+      {
+        "speciesId": 889,
+        "label": "Hero of Many Battles",
+        "formCode": null
+      },
+      {
+        "speciesId": 889,
+        "label": "Crowned Shield",
+        "formCode": "C"
+      },
+      {
+        "speciesId": 890,
+        "label": "Eternamax",
+        "formCode": "E"
+      }
+    ],
+    "isle-of-armor": [
+      {
+        "speciesId": 25,
+        "label": "Original Cap",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 25,
+        "label": "Hoenn Cap",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 25,
+        "label": "Sinnoh Cap",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 25,
+        "label": "Unova Cap",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 25,
+        "label": "Kalos Cap",
+        "formCode": "K"
+      },
+      {
+        "speciesId": 25,
+        "label": "Alola Cap",
+        "formCode": "A"
+      },
+      {
+        "speciesId": 25,
+        "label": "Partner Cap",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 25,
+        "label": "World Cap",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 845,
+        "label": "Gulping Form",
+        "formCode": "Gu"
+      },
+      {
+        "speciesId": 845,
+        "label": "Gorging Form",
+        "formCode": "Go"
+      },
+      {
+        "speciesId": 892,
+        "label": "Single Strike Style",
+        "formCode": null
+      },
+      {
+        "speciesId": 892,
+        "label": "Rapid Strike Style",
+        "formCode": null
+      },
+      {
+        "speciesId": 877,
+        "label": "Full Belly Mode",
+        "formCode": null
+      },
+      {
+        "speciesId": 877,
+        "label": "Hangry Mode",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 746,
+        "label": "Solo Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 746,
+        "label": "School Form",
+        "formCode": "Sc"
+      },
+      {
+        "speciesId": 745,
+        "label": "Midday Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 745,
+        "label": "Midnight Form",
+        "formCode": "Mn"
+      },
+      {
+        "speciesId": 745,
+        "label": "Dusk Form",
+        "formCode": "D"
+      },
+      {
+        "speciesId": 592,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 592,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 593,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 593,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 893,
+        "label": "Dada",
+        "formCode": "D"
+      }
+    ],
+    "crown-tundra": [
+      {
+        "speciesId": 550,
+        "label": "Red-Striped Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 550,
+        "label": "Blue-Striped Form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 875,
+        "label": "Ice Face",
+        "formCode": null
+      },
+      {
+        "speciesId": 875,
+        "label": "Noice Face",
+        "formCode": "N"
+      },
+      {
+        "speciesId": 555,
+        "label": "Zen Mode",
+        "formCode": "Z"
+      },
+      {
+        "speciesId": 877,
+        "label": "Full Belly Mode",
+        "formCode": null
+      },
+      {
+        "speciesId": 877,
+        "label": "Hangry Mode",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 876,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 876,
+        "label": "Female",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 898,
+        "label": "Ice Rider",
+        "formCode": "I"
+      },
+      {
+        "speciesId": 898,
+        "label": "Shadow Rider",
+        "formCode": "S"
+      }
+    ],
+    "hisui": [
+      {
+        "speciesId": 412,
+        "label": "Plant Cloak",
+        "formCode": null
+      },
+      {
+        "speciesId": 412,
+        "label": "Sandy Cloak",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 412,
+        "label": "Trash Cloak",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 413,
+        "label": "Plant Cloak",
+        "formCode": null
+      },
+      {
+        "speciesId": 413,
+        "label": "Sandy Cloak",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 413,
+        "label": "Trash Cloak",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 421,
+        "label": "Overcast Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 421,
+        "label": "Sunshine Form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 422,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 422,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 423,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 423,
+        "label": "East Sea",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": null
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "B"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "C"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "D"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "E"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "G"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "H"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "I"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "J"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "K"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "M"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "N"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "P"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Q"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "S"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "U"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "V"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "X"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Y"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "Z"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "EX"
+      },
+      {
+        "speciesId": 201,
+        "label": "One form",
+        "formCode": "QU"
+      },
+      {
+        "speciesId": 902,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 902,
+        "label": "Female",
+        "formCode": "_f"
+      },
+      {
+        "speciesId": 479,
+        "label": "Rotom",
+        "formCode": null
+      },
+      {
+        "speciesId": 479,
+        "label": "Heat Rotom",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 479,
+        "label": "Wash Rotom",
+        "formCode": "W"
+      },
+      {
+        "speciesId": 479,
+        "label": "Frost Rotom",
+        "formCode": "R"
+      },
+      {
+        "speciesId": 479,
+        "label": "Fan Rotom",
+        "formCode": "F"
+      },
+      {
+        "speciesId": 479,
+        "label": "Mow Rotom",
+        "formCode": "L"
+      },
+      {
+        "speciesId": 641,
+        "label": "Incarnate Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 641,
+        "label": "Therian Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 642,
+        "label": "Incarnate Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 642,
+        "label": "Therian Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 645,
+        "label": "Incarnate Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 645,
+        "label": "Therian Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 905,
+        "label": "Incarnate Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 905,
+        "label": "Therian Forme",
+        "formCode": "T"
+      },
+      {
+        "speciesId": 483,
+        "label": "Origin Forme",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 484,
+        "label": "Origin Forme",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 487,
+        "label": "Altered Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 487,
+        "label": "Origin Forme",
+        "formCode": "O"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": null
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Fighting"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Flying"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Poison"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Ground"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Rock"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Bug"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Ghost"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Steel"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Fire"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Water"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Grass"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Electric"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Psychic"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Ice"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Dragon"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Dark"
+      },
+      {
+        "speciesId": 493,
+        "label": "Arceus",
+        "formCode": "Fairy"
+      },
+      {
+        "speciesId": 492,
+        "label": "Land Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 492,
+        "label": "Sky Forme",
+        "formCode": "S"
+      }
+    ],
+    "paldea": [
+      {
+        "speciesId": 916,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 916,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 666,
+        "label": "Icy Snow Pattern",
+        "formCode": "-Icy Snow"
+      },
+      {
+        "speciesId": 666,
+        "label": "Polar Pattern",
+        "formCode": "-Polar"
+      },
+      {
+        "speciesId": 666,
+        "label": "Tundra Pattern",
+        "formCode": "-Tundra"
+      },
+      {
+        "speciesId": 666,
+        "label": "Continental Pattern",
+        "formCode": "-Continental"
+      },
+      {
+        "speciesId": 666,
+        "label": "Garden Pattern",
+        "formCode": "-Garden"
+      },
+      {
+        "speciesId": 666,
+        "label": "Elegant Pattern",
+        "formCode": "-Elegant"
+      },
+      {
+        "speciesId": 666,
+        "label": "Meadow Pattern",
+        "formCode": null
+      },
+      {
+        "speciesId": 666,
+        "label": "Modern Pattern",
+        "formCode": "-Modern"
+      },
+      {
+        "speciesId": 666,
+        "label": "Marine Pattern",
+        "formCode": "-Marine"
+      },
+      {
+        "speciesId": 666,
+        "label": "Archipelago Pattern",
+        "formCode": "-Archipelago"
+      },
+      {
+        "speciesId": 666,
+        "label": "High Plains Pattern",
+        "formCode": "-High Plains"
+      },
+      {
+        "speciesId": 666,
+        "label": "Sandstorm Pattern",
+        "formCode": "-Sandstorm"
+      },
+      {
+        "speciesId": 666,
+        "label": "River Pattern",
+        "formCode": "-River"
+      },
+      {
+        "speciesId": 666,
+        "label": "Monsoon Pattern",
+        "formCode": "-Monsoon"
+      },
+      {
+        "speciesId": 666,
+        "label": "Savanna Pattern",
+        "formCode": "-Savanna"
+      },
+      {
+        "speciesId": 666,
+        "label": "Sun Pattern",
+        "formCode": "-Sun"
+      },
+      {
+        "speciesId": 666,
+        "label": "Ocean Pattern",
+        "formCode": "-Ocean"
+      },
+      {
+        "speciesId": 666,
+        "label": "Jungle Pattern",
+        "formCode": "-Jungle"
+      },
+      {
+        "speciesId": 666,
+        "label": "Fancy Pattern",
+        "formCode": "-Fancy"
+      },
+      {
+        "speciesId": 666,
+        "label": "Poké Ball Pattern",
+        "formCode": "-Poké Ball"
+      },
+      {
+        "speciesId": 925,
+        "label": "Family of Three",
+        "formCode": "-Three"
+      },
+      {
+        "speciesId": 925,
+        "label": "Family of Four",
+        "formCode": null
+      },
+      {
+        "speciesId": 25,
+        "label": "Original Cap",
+        "formCode": "-Original"
+      },
+      {
+        "speciesId": 25,
+        "label": "Hoenn Cap",
+        "formCode": "-Hoenn"
+      },
+      {
+        "speciesId": 25,
+        "label": "Sinnoh Cap",
+        "formCode": "-Sinnoh"
+      },
+      {
+        "speciesId": 25,
+        "label": "Unova Cap",
+        "formCode": "-Unova"
+      },
+      {
+        "speciesId": 25,
+        "label": "Kalos Cap",
+        "formCode": "-Kalos"
+      },
+      {
+        "speciesId": 25,
+        "label": "Alola Cap",
+        "formCode": "-Alola"
+      },
+      {
+        "speciesId": 25,
+        "label": "Partner Cap",
+        "formCode": "-Partner"
+      },
+      {
+        "speciesId": 25,
+        "label": "World Cap",
+        "formCode": "-World"
+      },
+      {
+        "speciesId": 745,
+        "label": "Midday Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 745,
+        "label": "Midnight Form",
+        "formCode": "-Midnight"
+      },
+      {
+        "speciesId": 745,
+        "label": "Dusk Form",
+        "formCode": "-Dusk"
+      },
+      {
+        "speciesId": 741,
+        "label": "Baile Style",
+        "formCode": null
+      },
+      {
+        "speciesId": 741,
+        "label": "Pom-Pom Style",
+        "formCode": "-Pom-Pom"
+      },
+      {
+        "speciesId": 741,
+        "label": "Pa'u Style",
+        "formCode": "-Pa'u"
+      },
+      {
+        "speciesId": 741,
+        "label": "Sensu Style",
+        "formCode": "-Sensu"
+      },
+      {
+        "speciesId": 931,
+        "label": "Green Plumage",
+        "formCode": null
+      },
+      {
+        "speciesId": 931,
+        "label": "Blue Plumage",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 931,
+        "label": "Yellow Plumage",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 931,
+        "label": "White Plumage",
+        "formCode": "-White"
+      },
+      {
+        "speciesId": 550,
+        "label": "Red-Striped Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 550,
+        "label": "Blue-Striped Form",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 669,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 669,
+        "label": "Yellow Flower",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 669,
+        "label": "Orange Flower",
+        "formCode": "-Orange"
+      },
+      {
+        "speciesId": 669,
+        "label": "Blue Flower",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 669,
+        "label": "White Flower",
+        "formCode": "-White"
+      },
+      {
+        "speciesId": 670,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 670,
+        "label": "Yellow Flower",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 670,
+        "label": "Orange Flower",
+        "formCode": "-Orange"
+      },
+      {
+        "speciesId": 670,
+        "label": "Blue Flower",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 670,
+        "label": "White Flower",
+        "formCode": "-White"
+      },
+      {
+        "speciesId": 671,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 671,
+        "label": "Yellow Flower",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 671,
+        "label": "Orange Flower",
+        "formCode": "-Orange"
+      },
+      {
+        "speciesId": 671,
+        "label": "Blue Flower",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 671,
+        "label": "White Flower",
+        "formCode": "-White"
+      },
+      {
+        "speciesId": 585,
+        "label": "Spring Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 585,
+        "label": "Summer Form",
+        "formCode": "-Summer"
+      },
+      {
+        "speciesId": 585,
+        "label": "Autumn Form",
+        "formCode": "-Autumn"
+      },
+      {
+        "speciesId": 585,
+        "label": "Winter Form",
+        "formCode": "-Winter"
+      },
+      {
+        "speciesId": 586,
+        "label": "Spring Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 586,
+        "label": "Summer Form",
+        "formCode": "-Summer"
+      },
+      {
+        "speciesId": 586,
+        "label": "Autumn Form",
+        "formCode": "-Autumn"
+      },
+      {
+        "speciesId": 586,
+        "label": "Winter Form",
+        "formCode": "-Winter"
+      },
+      {
+        "speciesId": 849,
+        "label": "Low Key Form",
+        "formCode": "-Low Key"
+      },
+      {
+        "speciesId": 668,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 668,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 876,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 876,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 964,
+        "label": "Zero Form",
+        "formCode": "-Zero"
+      },
+      {
+        "speciesId": 964,
+        "label": "Hero Form",
+        "formCode": "-Hero"
+      },
+      {
+        "speciesId": 479,
+        "label": "Rotom",
+        "formCode": null
+      },
+      {
+        "speciesId": 479,
+        "label": "Heat Rotom",
+        "formCode": "-Heat"
+      },
+      {
+        "speciesId": 479,
+        "label": "Wash Rotom",
+        "formCode": "-Wash"
+      },
+      {
+        "speciesId": 479,
+        "label": "Frost Rotom",
+        "formCode": "-Frost"
+      },
+      {
+        "speciesId": 479,
+        "label": "Fan Rotom",
+        "formCode": "-Fan"
+      },
+      {
+        "speciesId": 479,
+        "label": "Mow Rotom",
+        "formCode": "-Mow"
+      },
+      {
+        "speciesId": 875,
+        "label": "Ice Face",
+        "formCode": null
+      },
+      {
+        "speciesId": 875,
+        "label": "Noice Face",
+        "formCode": "-Noice"
+      },
+      {
+        "speciesId": 422,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 422,
+        "label": "East Sea",
+        "formCode": "-East"
+      },
+      {
+        "speciesId": 423,
+        "label": "West Sea",
+        "formCode": null
+      },
+      {
+        "speciesId": 423,
+        "label": "East Sea",
+        "formCode": "-East"
+      },
+      {
+        "speciesId": 978,
+        "label": "Curly Form",
+        "formCode": "-Curly"
+      },
+      {
+        "speciesId": 978,
+        "label": "Droopy Form",
+        "formCode": "-Droopy"
+      },
+      {
+        "speciesId": 978,
+        "label": "Stretchy Form",
+        "formCode": "-Stretchy"
+      },
+      {
+        "speciesId": 999,
+        "label": "Chest Form",
+        "formCode": "-Chest"
+      },
+      {
+        "speciesId": 999,
+        "label": "Roaming Form",
+        "formCode": "-Roaming"
+      },
+      {
+        "speciesId": 1007,
+        "label": "Apex Build",
+        "formCode": null
+      },
+      {
+        "speciesId": 1008,
+        "label": "Ultimate Mode",
+        "formCode": null
+      }
+    ],
+    "kitakami": [
+      {
+        "speciesId": 25,
+        "label": "Original Cap",
+        "formCode": "-Original"
+      },
+      {
+        "speciesId": 25,
+        "label": "Hoenn Cap",
+        "formCode": "-Hoenn"
+      },
+      {
+        "speciesId": 25,
+        "label": "Sinnoh Cap",
+        "formCode": "-Sinnoh"
+      },
+      {
+        "speciesId": 25,
+        "label": "Unova Cap",
+        "formCode": "-Unova"
+      },
+      {
+        "speciesId": 25,
+        "label": "Kalos Cap",
+        "formCode": "-Kalos"
+      },
+      {
+        "speciesId": 25,
+        "label": "Alola Cap",
+        "formCode": "-Alola"
+      },
+      {
+        "speciesId": 25,
+        "label": "Partner Cap",
+        "formCode": "-Partner"
+      },
+      {
+        "speciesId": 25,
+        "label": "World Cap",
+        "formCode": "-World"
+      },
+      {
+        "speciesId": 745,
+        "label": "Midday Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 745,
+        "label": "Midnight Form",
+        "formCode": "-Midnight"
+      },
+      {
+        "speciesId": 745,
+        "label": "Dusk Form",
+        "formCode": "-Dusk"
+      },
+      {
+        "speciesId": 877,
+        "label": "Full Belly Mode",
+        "formCode": null
+      },
+      {
+        "speciesId": 877,
+        "label": "Hangry Mode",
+        "formCode": "-Hangry"
+      },
+      {
+        "speciesId": 925,
+        "label": "Family of Three",
+        "formCode": "-Three"
+      },
+      {
+        "speciesId": 925,
+        "label": "Family of Four",
+        "formCode": null
+      },
+      {
+        "speciesId": 741,
+        "label": "Baile Style",
+        "formCode": null
+      },
+      {
+        "speciesId": 741,
+        "label": "Pom-Pom Style",
+        "formCode": "-Pom-Pom"
+      },
+      {
+        "speciesId": 741,
+        "label": "Pa'u Style",
+        "formCode": "-Pa'u"
+      },
+      {
+        "speciesId": 741,
+        "label": "Sensu Style",
+        "formCode": "-Sensu"
+      },
+      {
+        "speciesId": 845,
+        "label": "Gulping Form",
+        "formCode": "-Gulping"
+      },
+      {
+        "speciesId": 845,
+        "label": "Gorging Form",
+        "formCode": "-Gorging"
+      },
+      {
+        "speciesId": 876,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 876,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 902,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 902,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 1017,
+        "label": "Teal Mask",
+        "formCode": null
+      },
+      {
+        "speciesId": 1017,
+        "label": "Wellspring Mask",
+        "formCode": "-Wellspring Mask"
+      },
+      {
+        "speciesId": 1017,
+        "label": "Hearthflame Mask",
+        "formCode": "-Hearthflame Mask"
+      },
+      {
+        "speciesId": 1017,
+        "label": "Cornerstone Mask",
+        "formCode": "-Cornerstone Mask"
+      }
+    ],
+    "blueberry": [
+      {
+        "speciesId": 668,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 668,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 585,
+        "label": "Spring Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 585,
+        "label": "Summer Form",
+        "formCode": "-Summer"
+      },
+      {
+        "speciesId": 585,
+        "label": "Autumn Form",
+        "formCode": "-Autumn"
+      },
+      {
+        "speciesId": 585,
+        "label": "Winter Form",
+        "formCode": "-Winter"
+      },
+      {
+        "speciesId": 586,
+        "label": "Spring Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 586,
+        "label": "Summer Form",
+        "formCode": "-Summer"
+      },
+      {
+        "speciesId": 586,
+        "label": "Autumn Form",
+        "formCode": "-Autumn"
+      },
+      {
+        "speciesId": 586,
+        "label": "Winter Form",
+        "formCode": "-Winter"
+      },
+      {
+        "speciesId": 479,
+        "label": "Rotom",
+        "formCode": null
+      },
+      {
+        "speciesId": 479,
+        "label": "Heat Rotom",
+        "formCode": "-Heat"
+      },
+      {
+        "speciesId": 479,
+        "label": "Wash Rotom",
+        "formCode": "-Wash"
+      },
+      {
+        "speciesId": 479,
+        "label": "Frost Rotom",
+        "formCode": "-Frost"
+      },
+      {
+        "speciesId": 479,
+        "label": "Fan Rotom",
+        "formCode": "-Fan"
+      },
+      {
+        "speciesId": 479,
+        "label": "Mow Rotom",
+        "formCode": "-Mow"
+      },
+      {
+        "speciesId": 869,
+        "label": "Vanilla Cream",
+        "formCode": null
+      },
+      {
+        "speciesId": 869,
+        "label": "Ruby Cream",
+        "formCode": "-Ruby Cream"
+      },
+      {
+        "speciesId": 869,
+        "label": "Matcha Cream",
+        "formCode": "-Matcha Cream"
+      },
+      {
+        "speciesId": 869,
+        "label": "Mint Cream",
+        "formCode": "-Mint Cream"
+      },
+      {
+        "speciesId": 869,
+        "label": "Lemon Cream",
+        "formCode": "-Lemon Cream"
+      },
+      {
+        "speciesId": 869,
+        "label": "Salted Cream",
+        "formCode": "-Salted Cream"
+      },
+      {
+        "speciesId": 869,
+        "label": "Ruby Swirl",
+        "formCode": "-Ruby Swirl"
+      },
+      {
+        "speciesId": 869,
+        "label": "Caramel Swirl",
+        "formCode": "-Caramel Swirl"
+      },
+      {
+        "speciesId": 869,
+        "label": "Rainbow Swirl",
+        "formCode": "-Rainbow Swirl"
+      },
+      {
+        "speciesId": 741,
+        "label": "Baile Style",
+        "formCode": null
+      },
+      {
+        "speciesId": 741,
+        "label": "Pom-Pom Style",
+        "formCode": "-Pom-Pom"
+      },
+      {
+        "speciesId": 741,
+        "label": "Pa'u Style",
+        "formCode": "-Pa'u"
+      },
+      {
+        "speciesId": 741,
+        "label": "Sensu Style",
+        "formCode": "-Sensu"
+      },
+      {
+        "speciesId": 678,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 678,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 774,
+        "label": "Meteor Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 774,
+        "label": "Red Core",
+        "formCode": "-Red"
+      },
+      {
+        "speciesId": 774,
+        "label": "Orange Core",
+        "formCode": "-Orange"
+      },
+      {
+        "speciesId": 774,
+        "label": "Yellow Core",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 774,
+        "label": "Green Core",
+        "formCode": "-Green"
+      },
+      {
+        "speciesId": 774,
+        "label": "Blue Core",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 774,
+        "label": "Indigo Core",
+        "formCode": "-Indigo"
+      },
+      {
+        "speciesId": 774,
+        "label": "Violet Core",
+        "formCode": "-Violet"
+      },
+      {
+        "speciesId": 1024,
+        "label": "Normal Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 1024,
+        "label": "Terastal Form",
+        "formCode": "-Terastal"
+      },
+      {
+        "speciesId": 1024,
+        "label": "Stellar Form",
+        "formCode": "-Stellar"
+      }
+    ],
+    "lumiose-city": [
+      {
+        "speciesId": 666,
+        "label": "Icy Snow Pattern",
+        "formCode": "-Icy Snow"
+      },
+      {
+        "speciesId": 666,
+        "label": "Polar Pattern",
+        "formCode": "-Polar"
+      },
+      {
+        "speciesId": 666,
+        "label": "Tundra Pattern",
+        "formCode": "-Tundra"
+      },
+      {
+        "speciesId": 666,
+        "label": "Continental Pattern",
+        "formCode": "-Continental"
+      },
+      {
+        "speciesId": 666,
+        "label": "Garden Pattern",
+        "formCode": "-Garden"
+      },
+      {
+        "speciesId": 666,
+        "label": "Elegant Pattern",
+        "formCode": "-Elegant"
+      },
+      {
+        "speciesId": 666,
+        "label": "Meadow Pattern",
+        "formCode": null
+      },
+      {
+        "speciesId": 666,
+        "label": "Modern Pattern",
+        "formCode": "-Modern"
+      },
+      {
+        "speciesId": 666,
+        "label": "Marine Pattern",
+        "formCode": "-Marine"
+      },
+      {
+        "speciesId": 666,
+        "label": "Archipelago Pattern",
+        "formCode": "-Archipelago"
+      },
+      {
+        "speciesId": 666,
+        "label": "High Plains Pattern",
+        "formCode": "-High Plains"
+      },
+      {
+        "speciesId": 666,
+        "label": "Sandstorm Pattern",
+        "formCode": "-Sandstorm"
+      },
+      {
+        "speciesId": 666,
+        "label": "River Pattern",
+        "formCode": "-River"
+      },
+      {
+        "speciesId": 666,
+        "label": "Monsoon Pattern",
+        "formCode": "-Monsoon"
+      },
+      {
+        "speciesId": 666,
+        "label": "Savanna Pattern",
+        "formCode": "-Savanna"
+      },
+      {
+        "speciesId": 666,
+        "label": "Sun Pattern",
+        "formCode": "-Sun"
+      },
+      {
+        "speciesId": 666,
+        "label": "Ocean Pattern",
+        "formCode": "-Ocean"
+      },
+      {
+        "speciesId": 666,
+        "label": "Jungle Pattern",
+        "formCode": "-Jungle"
+      },
+      {
+        "speciesId": 666,
+        "label": "Fancy Pattern",
+        "formCode": "-Fancy"
+      },
+      {
+        "speciesId": 666,
+        "label": "Poké Ball Pattern",
+        "formCode": "-Poké Ball"
+      },
+      {
+        "speciesId": 669,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 669,
+        "label": "Yellow Flower",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 669,
+        "label": "Orange Flower",
+        "formCode": "-Orange"
+      },
+      {
+        "speciesId": 669,
+        "label": "Blue Flower",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 669,
+        "label": "White Flower",
+        "formCode": "-White"
+      },
+      {
+        "speciesId": 670,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 670,
+        "label": "Yellow Flower",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 670,
+        "label": "Orange Flower",
+        "formCode": "-Orange"
+      },
+      {
+        "speciesId": 670,
+        "label": "Blue Flower",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 670,
+        "label": "White Flower",
+        "formCode": "-White"
+      },
+      {
+        "speciesId": 670,
+        "label": "Eternal Flower",
+        "formCode": "-Eternal"
+      },
+      {
+        "speciesId": 671,
+        "label": "Red Flower",
+        "formCode": null
+      },
+      {
+        "speciesId": 671,
+        "label": "Yellow Flower",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 671,
+        "label": "Orange Flower",
+        "formCode": "-Orange"
+      },
+      {
+        "speciesId": 671,
+        "label": "Blue Flower",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 671,
+        "label": "White Flower",
+        "formCode": "-White"
+      },
+      {
+        "speciesId": 678,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 678,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 668,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 668,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 681,
+        "label": "Shield Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 681,
+        "label": "Blade Forme",
+        "formCode": "-Blade"
+      },
+      {
+        "speciesId": 676,
+        "label": "Natural Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 676,
+        "label": "Heart Trim",
+        "formCode": "-Heart"
+      },
+      {
+        "speciesId": 676,
+        "label": "Star Trim",
+        "formCode": "-Star"
+      },
+      {
+        "speciesId": 676,
+        "label": "Diamond Trim",
+        "formCode": "-Diamond"
+      },
+      {
+        "speciesId": 676,
+        "label": "Debutante Trim",
+        "formCode": "-Debutante"
+      },
+      {
+        "speciesId": 676,
+        "label": "Matron Trim",
+        "formCode": "-Matron"
+      },
+      {
+        "speciesId": 676,
+        "label": "Dandy Trim",
+        "formCode": "-Dandy"
+      },
+      {
+        "speciesId": 676,
+        "label": "La Reine Trim",
+        "formCode": "-La Reine"
+      },
+      {
+        "speciesId": 676,
+        "label": "Kabuki Trim",
+        "formCode": "-Kabuki"
+      },
+      {
+        "speciesId": 676,
+        "label": "Pharaoh Trim",
+        "formCode": "-Pharaoh"
+      },
+      {
+        "speciesId": 718,
+        "label": "10% Forme",
+        "formCode": "-10 Percent"
+      },
+      {
+        "speciesId": 718,
+        "label": "50% Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 718,
+        "label": "Complete Forme",
+        "formCode": "-Complete"
+      }
+    ],
+    "hyperspace": [
+      {
+        "speciesId": 479,
+        "label": "Rotom",
+        "formCode": null
+      },
+      {
+        "speciesId": 479,
+        "label": "Heat Rotom",
+        "formCode": "-Heat"
+      },
+      {
+        "speciesId": 479,
+        "label": "Wash Rotom",
+        "formCode": "-Wash"
+      },
+      {
+        "speciesId": 479,
+        "label": "Frost Rotom",
+        "formCode": "-Frost"
+      },
+      {
+        "speciesId": 479,
+        "label": "Fan Rotom",
+        "formCode": "-Fan"
+      },
+      {
+        "speciesId": 479,
+        "label": "Mow Rotom",
+        "formCode": "-Mow"
+      },
+      {
+        "speciesId": 978,
+        "label": "Curly Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 978,
+        "label": "Droopy Form",
+        "formCode": "-Droopy"
+      },
+      {
+        "speciesId": 978,
+        "label": "Stretchy Form",
+        "formCode": "-Stretchy"
+      },
+      {
+        "speciesId": 999,
+        "label": "Chest Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 999,
+        "label": "Roaming Form",
+        "formCode": "-Roaming"
+      },
+      {
+        "speciesId": 876,
+        "label": "Male",
+        "formCode": null
+      },
+      {
+        "speciesId": 876,
+        "label": "Female",
+        "formCode": "-Female"
+      },
+      {
+        "speciesId": 778,
+        "label": "Disguised Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 778,
+        "label": "Busted Form",
+        "formCode": "-Busted"
+      },
+      {
+        "speciesId": 877,
+        "label": "Full Belly Mode",
+        "formCode": null
+      },
+      {
+        "speciesId": 877,
+        "label": "Hangry Mode",
+        "formCode": "-Hangry"
+      },
+      {
+        "speciesId": 931,
+        "label": "Green Plumage",
+        "formCode": null
+      },
+      {
+        "speciesId": 931,
+        "label": "Blue Plumage",
+        "formCode": "-Blue"
+      },
+      {
+        "speciesId": 931,
+        "label": "Yellow Plumage",
+        "formCode": "-Yellow"
+      },
+      {
+        "speciesId": 931,
+        "label": "White Plumage",
+        "formCode": "-White"
+      },
+      {
+        "speciesId": 849,
+        "label": "Low Key Form",
+        "formCode": "-Low Key"
+      },
+      {
+        "speciesId": 647,
+        "label": "Ordinary Form",
+        "formCode": null
+      },
+      {
+        "speciesId": 647,
+        "label": "Resolute Form",
+        "formCode": "-Resolute"
+      },
+      {
+        "speciesId": 648,
+        "label": "Aria Forme",
+        "formCode": null
+      },
+      {
+        "speciesId": 648,
+        "label": "Pirouette Forme",
+        "formCode": "-Pirouette"
+      },
+      {
+        "speciesId": 649,
+        "label": "Douse Drive",
+        "formCode": "-Douse"
+      },
+      {
+        "speciesId": 649,
+        "label": "Shock Drive",
+        "formCode": "-Shock"
+      },
+      {
+        "speciesId": 649,
+        "label": "Burn Drive",
+        "formCode": "-Burn"
+      },
+      {
+        "speciesId": 649,
+        "label": "Chill Drive",
+        "formCode": "-Chill"
+      },
+      {
+        "speciesId": 720,
+        "label": "Hoopa Confined",
+        "formCode": null
+      },
+      {
+        "speciesId": 720,
+        "label": "Hoopa Unbound",
+        "formCode": "-Unbound"
+      },
+      {
+        "speciesId": 382,
+        "label": "Kyogre",
+        "formCode": null
+      },
+      {
+        "speciesId": 382,
+        "label": "Primal Reversion",
+        "formCode": "-Primal"
+      },
+      {
+        "speciesId": 383,
+        "label": "Groudon",
+        "formCode": null
+      },
+      {
+        "speciesId": 383,
+        "label": "Primal Reversion",
+        "formCode": "-Primal"
+      },
+      {
+        "speciesId": 801,
+        "label": "Original Color",
+        "formCode": "-Original"
+      }
+    ]
+  },
+  "extra": {
+    "letsgo-kanto": [
+      {
+        "slug": "pikachu-starter",
+        "game": "lets-go-pikachu",
+        "source": {
+          "title": "Partner Pokémon (Let's Go, Pikachu! and Let's Go, Eevee!)",
+          "revid": 4619943,
+          "quote": "refers to the special Pikachu or Eevee the player receives as their first partner Pokémon in Let's Go, Pikachu! or Let's Go, Eevee! respectively."
+        }
+      },
+      {
+        "slug": "eevee-starter",
+        "game": "lets-go-eevee",
+        "source": {
+          "title": "Partner Pokémon (Let's Go, Pikachu! and Let's Go, Eevee!)",
+          "revid": 4619943,
+          "quote": "refers to the special Pikachu or Eevee the player receives as their first partner Pokémon in Let's Go, Pikachu! or Let's Go, Eevee! respectively."
+        }
+      }
+    ]
+  }
+}

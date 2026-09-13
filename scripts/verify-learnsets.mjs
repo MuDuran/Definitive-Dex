@@ -475,6 +475,299 @@ async function main() {
     }
   }
 
+  // --- 7. Forms (M16-A2 Job 2): 16 regional-form Z-A learnset blocks ---
+  //
+  // src/data/learnsets/legends-za.json's new top-level `forms` array
+  // (added alongside the untouched `species` array -- checked
+  // byte-identical against a pre-change snapshot as part of this task's
+  // own verification, not repeated here since this gate only ever reads
+  // the shipped file).
+  const EXPECTED_FORM_SLUGS = {
+    "raichu-alola": 26,
+    "slowpoke-galar": 79,
+    "slowbro-galar": 80,
+    "slowking-galar": 199,
+    "stunfisk-galar": 618,
+    "sliggoo-hisui": 705,
+    "goodra-hisui": 706,
+    "avalugg-hisui": 713,
+    "meowth-alola": 52,
+    "persian-alola": 53,
+    "marowak-alola": 105,
+    "meowth-galar": 52,
+    "farfetchd-galar": 83,
+    "yamask-galar": 562,
+    "mr-mime-galar": 122,
+    "qwilfish-hisui": 211
+  };
+  const forms = learnsets.forms ?? [];
+  check("forms count === 16", forms.length === 16, `got ${forms.length}`);
+
+  // slug <-> speciesId consistency, and slug's region segment matches a
+  // real regional-form slug shape (alola/galar/hisui).
+  {
+    let slugIdMismatches = 0;
+    const details = [];
+    const REGION_RE = /-(alola|galar|hisui)$/;
+    for (const [slug, expectedId] of Object.entries(EXPECTED_FORM_SLUGS)) {
+      const f = forms.find((x) => x.slug === slug);
+      if (!f) {
+        slugIdMismatches++;
+        details.push(`${slug}: missing from forms array`);
+        continue;
+      }
+      if (f.speciesId !== expectedId) {
+        slugIdMismatches++;
+        details.push(`${slug}: speciesId=${f.speciesId}, expected ${expectedId}`);
+      }
+      if (!REGION_RE.test(slug)) {
+        slugIdMismatches++;
+        details.push(`${slug}: slug has no recognized region suffix`);
+      }
+    }
+    const extraSlugs = forms.filter((f) => !(f.slug in EXPECTED_FORM_SLUGS));
+    for (const f of extraSlugs) {
+      slugIdMismatches++;
+      details.push(`${f.slug}: present in forms array but not in EXPECTED_FORM_SLUGS`);
+    }
+    check("forms: slug <-> speciesId consistent, every slug region-suffixed, no extras", slugIdMismatches === 0, details.slice(0, 20).join("; "));
+  }
+
+  // Every form's block must differ from its base species' block -- these
+  // are genuinely different Z-A learnsets, not a copy/no-op capture.
+  // Named assertion per the brief: Alolan Marowak 17 level-up/48 TM rows
+  // vs base Marowak's 14/39.
+  {
+    const baseByName = new Map(learnsets.species.map((s) => [s.name, s]));
+    let sameBlockFailures = 0;
+    const details = [];
+    for (const f of forms) {
+      const base = learnsets.species.find((s) => s.id === f.speciesId);
+      if (!base) {
+        sameBlockFailures++;
+        details.push(`${f.slug}: no base species id ${f.speciesId} found`);
+        continue;
+      }
+      const identical =
+        JSON.stringify(f.levelUp) === JSON.stringify(base.levelUp) && JSON.stringify(f.tm) === JSON.stringify(base.tm);
+      if (identical) {
+        sameBlockFailures++;
+        details.push(`${f.slug}: form block is byte-identical to base species ${base.name}'s block`);
+      }
+    }
+    check("forms: every form's learnset block differs from its base species' block", sameBlockFailures === 0, details.slice(0, 20).join("; "));
+
+    const marowakAlola = forms.find((f) => f.slug === "marowak-alola");
+    const marowakBase = baseByName.get("marowak");
+    check(
+      "forms: Alolan Marowak 17 level-up / 48 TM rows vs base Marowak 14/39 (brief's named expectation)",
+      !!marowakAlola &&
+        !!marowakBase &&
+        marowakAlola.levelUp.length === 17 &&
+        marowakAlola.tm.length === 48 &&
+        marowakBase.levelUp.length === 14 &&
+        marowakBase.tm.length === 39,
+      `alola levelUp=${marowakAlola?.levelUp.length} tm=${marowakAlola?.tm.length}; base levelUp=${marowakBase?.levelUp.length} tm=${marowakBase?.tm.length}`
+    );
+  }
+
+  // TM ids subset of tm01..tm160 (the brief's own explicit range check,
+  // distinct from -- but consistent with -- the roster-membership check
+  // below) and every move slug resolves in the Z-A move roster.
+  {
+    const tmRangeRe = /^tm(\d{2,3})$/;
+    let tmRangeFailures = 0;
+    let formTmRosterFailures = 0;
+    let formMoveSlugFailures = 0;
+    const details = [];
+    for (const f of forms) {
+      for (const machine of f.tm) {
+        const m = tmRangeRe.exec(machine);
+        const num = m ? Number(m[1]) : NaN;
+        if (!m || num < 1 || num > 160) {
+          tmRangeFailures++;
+          details.push(`${f.slug}: TM id "${machine}" outside tm01..tm160`);
+        }
+        if (!tmMachineSet.has(machine)) {
+          formTmRosterFailures++;
+          details.push(`${f.slug}: TM "${machine}" not in Z-A TM roster`);
+        }
+      }
+      for (const row of f.levelUp) {
+        if (!moveSlugSet.has(row.move)) {
+          formMoveSlugFailures++;
+          details.push(`${f.slug}: level-up move "${row.move}" not in Z-A move roster`);
+        }
+      }
+    }
+    check("forms: every TM id is within tm01..tm160", tmRangeFailures === 0, details.filter((d) => d.includes("outside")).slice(0, 10).join("; "));
+    check("forms: every TM id resolves in the Z-A TM roster", formTmRosterFailures === 0, details.filter((d) => d.includes("not in Z-A TM roster")).slice(0, 10).join("; "));
+    check("forms: every level-up move slug resolves in the Z-A move roster", formMoveSlugFailures === 0, details.filter((d) => d.includes("not in Z-A move roster")).slice(0, 10).join("; "));
+  }
+
+  // --- 8. Forms fixture (offline equality) ------------------------------
+  // scripts/fixtures/legends-za-form-learnsets-<date>.json, discovered by
+  // directory listing (same N5 pattern as the species fixture above) so
+  // the date lives in exactly one place -- the seeder's FIXTURE_DATE.
+  function findFormsFixturePath() {
+    const candidates = readdirSync(FIXTURES_DIR).filter((f) => /^legends-za-form-learnsets-\d{4}-\d{2}-\d{2}\.json$/.test(f));
+    if (candidates.length === 0) return null;
+    candidates.sort();
+    return join(FIXTURES_DIR, candidates[candidates.length - 1]);
+  }
+  const formsFixturePath = findFormsFixturePath();
+  let formsFixture = null;
+  if (formsFixturePath) {
+    try {
+      formsFixture = JSON.parse(readFileSync(formsFixturePath, "utf8"));
+    } catch {
+      formsFixture = null;
+    }
+  }
+  check(`forms fixture exists (discovered: ${formsFixturePath ?? "none found"})`, formsFixture !== null);
+  if (formsFixture) {
+    check("forms fixture: formsCount === 16", formsFixture.formsCount === 16, `got ${formsFixture.formsCount}`);
+    check("forms fixture: unmappedSlugs empty", (formsFixture.unmappedSlugs ?? []).length === 0);
+    check("forms fixture: unknownTmNumbers empty", (formsFixture.unknownTmNumbers ?? []).length === 0);
+    check("forms fixture: tmMismatches empty", (formsFixture.tmMismatches ?? []).length === 0);
+    let fixtureMismatches = 0;
+    const fixtureDetails = [];
+    for (const entry of formsFixture.entries ?? []) {
+      const gen = forms.find((f) => f.slug === entry.slug);
+      if (!gen) {
+        fixtureMismatches++;
+        fixtureDetails.push(`${entry.slug}: in forms fixture but not in generated forms array`);
+        continue;
+      }
+      if (gen.levelUp.length !== entry.levelUpRowCount || gen.tm.length !== entry.tmRowCount || gen.speciesId !== entry.speciesId) {
+        fixtureMismatches++;
+        fixtureDetails.push(
+          `${entry.slug}: fixture says speciesId=${entry.speciesId}/levelUp=${entry.levelUpRowCount}/tm=${entry.tmRowCount}, generated has speciesId=${gen.speciesId}/levelUp=${gen.levelUp.length}/tm=${gen.tm.length}`
+        );
+      }
+      if (typeof entry.revid !== "number" || entry.revid <= 0) {
+        fixtureMismatches++;
+        fixtureDetails.push(`${entry.slug}: fixture revid missing/invalid (${entry.revid})`);
+      }
+    }
+    check(
+      "forms fixture: row counts, speciesId, and revid match the generated forms array for every entry",
+      fixtureMismatches === 0,
+      fixtureDetails.slice(0, 20).join("; ")
+    );
+    check("forms fixture: entries count matches generated forms count", (formsFixture.entries ?? []).length === forms.length);
+  }
+
+  // --- 9. Forms: online independent re-parse (different parser AND cache
+  // key from BOTH the seeder's own AND this gate's species-level re-fetch
+  // above -- `verify-za-form-learnset-<cacheSlug>` vs the seeder's
+  // `bulbapedia-za-learnset-<cacheSlug>` -- per the self-referential-gate
+  // trap documented in docs/HANDOFF.md: a gate that reads the same cache
+  // entry the seeder wrote can't tell a stale/corrupted seeder cache from
+  // a genuinely correct one. Uses extractBlocksByOffset (this file's own
+  // whole-text-offset scanner, not the seeder's line-array walker) to
+  // independently re-derive each form's row counts and header types. ---
+  if (OFFLINE) {
+    report.push("SKIPPED (offline): forms independent online re-parse (16 species pages, distinct cache key)");
+  } else {
+    const FORM_PAGE_TITLES = {
+      26: "Raichu (Pokémon)",
+      52: "Meowth (Pokémon)",
+      53: "Persian (Pokémon)",
+      79: "Slowpoke (Pokémon)",
+      80: "Slowbro (Pokémon)",
+      83: "Farfetch'd (Pokémon)",
+      105: "Marowak (Pokémon)",
+      122: "Mr. Mime (Pokémon)",
+      199: "Slowking (Pokémon)",
+      211: "Qwilfish (Pokémon)",
+      562: "Yamask (Pokémon)",
+      618: "Stunfisk (Pokémon)",
+      705: "Sliggoo (Pokémon)",
+      706: "Goodra (Pokémon)",
+      713: "Avalugg (Pokémon)"
+    };
+    const CACHE_SLUG_BY_SPECIES_ID = {
+      26: "raichu",
+      52: "meowth",
+      53: "persian",
+      79: "slowpoke",
+      80: "slowbro",
+      83: "farfetchd",
+      105: "marowak",
+      122: "mr-mime",
+      199: "slowking",
+      211: "qwilfish",
+      562: "yamask",
+      618: "stunfisk",
+      705: "sliggoo",
+      706: "goodra",
+      713: "avalugg"
+    };
+    // FORM_BLOCK_INDEX: which headed block (0-based) is this form, re-
+    // derived independently here (not imported from the seeder) from the
+    // same per-species multiBlockSpecies knowledge the seeder documents.
+    const FORM_BLOCK_INDEX = {
+      "raichu-alola": 1,
+      "meowth-alola": 1,
+      "meowth-galar": 2,
+      "persian-alola": 1,
+      "slowpoke-galar": 1,
+      "slowbro-galar": 1,
+      "farfetchd-galar": 1,
+      "marowak-alola": 1,
+      "mr-mime-galar": 1,
+      "slowking-galar": 1,
+      "qwilfish-hisui": 1,
+      "yamask-galar": 1,
+      "stunfisk-galar": 1,
+      "sliggoo-hisui": 1,
+      "goodra-hisui": 1,
+      "avalugg-hisui": 1
+    };
+    const seenSpeciesIds = new Set();
+    for (const [, speciesId] of Object.entries(EXPECTED_FORM_SLUGS)) {
+      if (seenSpeciesIds.has(speciesId)) continue; // Meowth's page is fetched once, reused for both its forms
+      seenSpeciesIds.add(speciesId);
+      const cacheSlug = CACHE_SLUG_BY_SPECIES_ID[speciesId];
+      const pageTitle = FORM_PAGE_TITLES[speciesId];
+      const url =
+        "https://bulbapedia.bulbagarden.net/w/api.php?" +
+        new URLSearchParams({ action: "parse", page: pageTitle, prop: "wikitext", format: "json" }).toString();
+      const data = await fetchJsonCached(url, `verify-za-form-learnset-${cacheSlug}`);
+      if (data.error) {
+        check(`forms live re-fetch "${pageTitle}"`, false, JSON.stringify(data.error));
+        continue;
+      }
+      const wikitext = data.parse.wikitext["*"];
+      const levelExtract = extractBlocksByOffset(wikitext, "learnlist/levelh/ZA", "learnlist/levelZA");
+      const tmExtract = extractBlocksByOffset(wikitext, "learnlist/tmh/ZA", "learnlist/tmZA");
+
+      for (const [fslug, fSpeciesId] of Object.entries(EXPECTED_FORM_SLUGS)) {
+        if (fSpeciesId !== speciesId) continue;
+        const blockIndex = FORM_BLOCK_INDEX[fslug];
+        const gen = forms.find((f) => f.slug === fslug);
+        if (!gen) continue;
+        if (levelExtract.headed.length <= blockIndex || tmExtract.headed.length <= blockIndex) {
+          check(`forms live re-parse "${fslug}": has headed block[${blockIndex}]`, false, `levelBlocks=${levelExtract.headed.length} tmBlocks=${tmExtract.headed.length}`);
+          continue;
+        }
+        const liveLevelCount = levelExtract.headed[blockIndex].rows.length;
+        const liveTmCount = tmExtract.headed[blockIndex].rows.length;
+        check(
+          `forms live re-parse "${fslug}": levelUp row count matches dataset`,
+          liveLevelCount === gen.levelUp.length,
+          `live=${liveLevelCount} dataset=${gen.levelUp.length}`
+        );
+        check(
+          `forms live re-parse "${fslug}": tm row count matches dataset`,
+          liveTmCount === gen.tm.length,
+          `live=${liveTmCount} dataset=${gen.tm.length}`
+        );
+      }
+    }
+  }
+
   // --- M15-B4: MoveTable's own data path (src/lib/learnsets.ts) exposes
   // every species in the dex union -- this is the module MoveTable's
   // real-time branch actually reads (not this file's raw JSON parse

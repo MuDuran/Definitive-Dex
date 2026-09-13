@@ -1,0 +1,4662 @@
+{
+  "source": "Bulbapedia 'Mega Stone' master table (revid 4626376), all 92 individual stone articles, 'Rayquaza (Pokémon)', 'Blue Orb', 'Red Orb'",
+  "capturedAt": "2026-09-13",
+  "roster": {
+    "stoneCount": 92,
+    "speciesCount": 86
+  },
+  "games": {
+    "x": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": "[[Laverre City]] (from a {{tc|Hex Maniac}}; requires having {{p|Gastly}}, {{p|Haunter}}, or {{p|Gengar}} seen in the [[Pokédex]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gardevoir-mega",
+        "stone": "Gardevoirite",
+        "sources": [
+          {
+            "title": "Gardevoirite",
+            "revid": 4590983,
+            "rowText": "[[Lumiose City]] ([[Café Soleil]], held by [[Diantha]]'s [[In-game trade|traded]] {{p|Ralts}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "ampharos-mega",
+        "stone": "Ampharosite",
+        "sources": [
+          {
+            "title": "Ampharosite",
+            "revid": 4568874,
+            "rowText": "[[Azure Bay]] (from an old man) | "
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "{{kal|Pokémon Research Lab|Sycamore Pokémon Lab}} (if {{p|Bulbasaur}} is chosen)<br/>[[Stone Emporium]] (if {{p|Bulbasaur}} is not chosen)"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "{{kal|Pokémon Research Lab|Sycamore Pokémon Lab}} (if {{p|Charmander}} is chosen)<br/>[[Stone Emporium]] (if {{p|Charmander}} is not chosen)"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "{{kal|Pokémon Research Lab|Sycamore Pokémon Lab}} (if {{p|Squirtle}} is chosen)<br>[[Stone Emporium]] (if {{p|Squirtle}} is not chosen)"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": "{{kal|Unknown Dungeon}} (after catching {{p|Mewtwo}}){{sup/6|X}} | "
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": "{{kal|Unknown Dungeon}} (after catching {{p|Mewtwo}}){{sup/6|Y}} | "
+          }
+        ]
+      },
+      {
+        "slug": "medicham-mega",
+        "stone": "Medichamite",
+        "sources": [
+          {
+            "title": "Medichamite",
+            "revid": 4590827,
+            "rowText": "[[Laverre City]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "banette-mega",
+        "stone": "Banettite",
+        "sources": [
+          {
+            "title": "Banettite",
+            "revid": 4590826,
+            "rowText": "[[Chamber of Emptiness]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "tyranitar-mega",
+        "stone": "Tyranitarite",
+        "sources": [
+          {
+            "title": "Tyranitarite",
+            "revid": 4568900,
+            "rowText": "[[Cyllage Gym]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": "[[Frost Cavern]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": "[[Santalune Forest]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": "[[Ambrette Town]] Fossil Lab (after finding the scientist in [[Glittering Cave]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": "[[Tower of Mastery]] (held by [[Korrina]]'s {{pkmn2|gift}} {{TP|Korrina|Lucario}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "abomasnow-mega",
+        "stone": "Abomasite",
+        "sources": [
+          {
+            "title": "Abomasite",
+            "revid": 4590839,
+            "rowText": "[[Frost Cavern]] (from {{p|Abomasnow}} after defeating [[Team Flare]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": "[[Glittering Cave]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": "[[Couriway Town]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": "[[Kiloude City]] (from {{ga|Calem}}/{{ga|Serena}} after defeating them) | "
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Reflection Cave]] (B2F, requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "mawile-mega",
+        "stone": "Mawilite",
+        "sources": [
+          {
+            "title": "Mawilite",
+            "revid": 4573625,
+            "rowText": "[[Shabboneau Castle]] 2F (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "manectric-mega",
+        "stone": "Manectite",
+        "sources": [
+          {
+            "title": "Manectite",
+            "revid": 4590825,
+            "rowText": "{{rt|16|Kalos}} (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": "{{OBP|Victory Road|Kalos}} (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      }
+    ],
+    "y": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": "[[Laverre City]] (from a {{tc|Hex Maniac}}; requires having {{p|Gastly}}, {{p|Haunter}}, or {{p|Gengar}} seen in the [[Pokédex]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gardevoir-mega",
+        "stone": "Gardevoirite",
+        "sources": [
+          {
+            "title": "Gardevoirite",
+            "revid": 4590983,
+            "rowText": "[[Lumiose City]] ([[Café Soleil]], held by [[Diantha]]'s [[In-game trade|traded]] {{p|Ralts}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "ampharos-mega",
+        "stone": "Ampharosite",
+        "sources": [
+          {
+            "title": "Ampharosite",
+            "revid": 4568874,
+            "rowText": "[[Azure Bay]] (from an old man) | "
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "{{kal|Pokémon Research Lab|Sycamore Pokémon Lab}} (if {{p|Bulbasaur}} is chosen)<br/>[[Stone Emporium]] (if {{p|Bulbasaur}} is not chosen)"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "{{kal|Pokémon Research Lab|Sycamore Pokémon Lab}} (if {{p|Squirtle}} is chosen)<br>[[Stone Emporium]] (if {{p|Squirtle}} is not chosen)"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": "{{kal|Unknown Dungeon}} (after catching {{p|Mewtwo}}){{sup/6|X}} | "
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": "{{kal|Unknown Dungeon}} (after catching {{p|Mewtwo}}){{sup/6|Y}} | "
+          }
+        ]
+      },
+      {
+        "slug": "medicham-mega",
+        "stone": "Medichamite",
+        "sources": [
+          {
+            "title": "Medichamite",
+            "revid": 4590827,
+            "rowText": "[[Laverre City]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "houndoom-mega",
+        "stone": "Houndoominite",
+        "sources": [
+          {
+            "title": "Houndoominite",
+            "revid": 4620509,
+            "rowText": "{{rt|16|Kalos}} (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "aggron-mega",
+        "stone": "Aggronite",
+        "sources": [
+          {
+            "title": "Aggronite",
+            "revid": 4568927,
+            "rowText": "[[Cyllage Gym]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "banette-mega",
+        "stone": "Banettite",
+        "sources": [
+          {
+            "title": "Banettite",
+            "revid": 4590826,
+            "rowText": "[[Chamber of Emptiness]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": "[[Frost Cavern]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": "[[Ambrette Town]] Fossil Lab (after finding the scientist in [[Glittering Cave]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": "[[Tower of Mastery]] (held by [[Korrina]]'s {{pkmn2|gift}} {{TP|Korrina|Lucario}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "abomasnow-mega",
+        "stone": "Abomasite",
+        "sources": [
+          {
+            "title": "Abomasite",
+            "revid": 4590839,
+            "rowText": "[[Frost Cavern]] (from {{p|Abomasnow}} after defeating [[Team Flare]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": "[[Glittering Cave]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": "[[Couriway Town]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": "[[Kiloude City]] (from {{ga|Calem}}/{{ga|Serena}} after defeating them) | "
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "{{kal|Pokémon Research Lab|Sycamore Pokémon Lab}} (if {{p|Charmander}} is chosen)<br/>[[Stone Emporium]] (if {{p|Charmander}} is not chosen)"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Reflection Cave]] (B2F, requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "heracross-mega",
+        "stone": "Heracronite",
+        "sources": [
+          {
+            "title": "Heracronite",
+            "revid": 4590828,
+            "rowText": "[[Santalune Forest]] (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "mawile-mega",
+        "stone": "Mawilite",
+        "sources": [
+          {
+            "title": "Mawilite",
+            "revid": 4573625,
+            "rowText": "[[Shabboneau Castle]] 2F (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": "{{OBP|Victory Road|Kalos}} (requires an upgraded [[Mega Ring]]) | "
+          }
+        ]
+      }
+    ],
+    "omega-ruby": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": "[[Battle Resort]] | "
+          }
+        ]
+      },
+      {
+        "slug": "gardevoir-mega",
+        "stone": "Gardevoirite",
+        "sources": [
+          {
+            "title": "Gardevoirite",
+            "revid": 4590983,
+            "rowText": "[[Verdanturf Town]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "ampharos-mega",
+        "stone": "Ampharosite",
+        "sources": [
+          {
+            "title": "Ampharosite",
+            "revid": 4568874,
+            "rowText": "[[New Mauville]] | "
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "{{rt|119|Hoenn}} (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}})"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Fiery Path]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}})"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[S.S. Tidal]]"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": "[[Littleroot Town]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": "{{ho|Pokémon League}} (outside the front door) | "
+          }
+        ]
+      },
+      {
+        "slug": "blaziken-mega",
+        "stone": "Blazikenite",
+        "sources": [
+          {
+            "title": "Blazikenite",
+            "revid": 4587808,
+            "rowText": "{{rt|120|Hoenn}} (if the player's [[first partner Pokémon]] was {{p|Torchic}})<br>{{rt|114|Hoenn}} (if the player's [[first partner Pokémon]] was not {{p|Torchic}}, after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "medicham-mega",
+        "stone": "Medichamite",
+        "sources": [
+          {
+            "title": "Medichamite",
+            "revid": 4590827,
+            "rowText": "[[Mt. Pyre]] | "
+          }
+        ]
+      },
+      {
+        "slug": "houndoom-mega",
+        "stone": "Houndoominite",
+        "sources": [
+          {
+            "title": "Houndoominite",
+            "revid": 4620509,
+            "rowText": "[[Lavaridge Town]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "aggron-mega",
+        "stone": "Aggronite",
+        "sources": [
+          {
+            "title": "Aggronite",
+            "revid": 4568927,
+            "rowText": "[[Rusturf Tunnel]] | "
+          }
+        ]
+      },
+      {
+        "slug": "banette-mega",
+        "stone": "Banettite",
+        "sources": [
+          {
+            "title": "Banettite",
+            "revid": 4590826,
+            "rowText": "[[Mt. Pyre]] | "
+          }
+        ]
+      },
+      {
+        "slug": "tyranitar-mega",
+        "stone": "Tyranitarite",
+        "sources": [
+          {
+            "title": "Tyranitarite",
+            "revid": 4568900,
+            "rowText": "[[Jagged Pass]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": "[[Petalburg Woods]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": "{{rt|124|Hoenn}} (requires {{m|Dive}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": "[[Meteor Falls]] | "
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": "Any [[Contest Hall]] (from {{ga|Chaz}} after defeating [[Lisia]] in a [[Pokémon Contest|Pokémon Contest Spectacular]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "abomasnow-mega",
+        "stone": "Abomasite",
+        "sources": [
+          {
+            "title": "Abomasite",
+            "revid": 4590839,
+            "rowText": "{{rt|123|Hoenn}} (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": "[[Pacifidlog Town]] | "
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": "{{rt|123|Hoenn}} (from Chomper the {{p|Poochyena}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": "{{safari|Hoenn}} (requires [[Acro Bike]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Scorched Slab]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}})"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Slateport City]] ({{DL|Slateport City|Slateport Market}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "heracross-mega",
+        "stone": "Heracronite",
+        "sources": [
+          {
+            "title": "Heracronite",
+            "revid": 4590828,
+            "rowText": "{{rt|127|Hoenn}} | "
+          }
+        ]
+      },
+      {
+        "slug": "mawile-mega",
+        "stone": "Mawilite",
+        "sources": [
+          {
+            "title": "Mawilite",
+            "revid": 4573625,
+            "rowText": "[[Verdanturf Town]] | "
+          }
+        ]
+      },
+      {
+        "slug": "manectric-mega",
+        "stone": "Manectite",
+        "sources": [
+          {
+            "title": "Manectite",
+            "revid": 4590825,
+            "rowText": "[[Seaside Cycling Road]] | "
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": "[[Fortree City]] (from [[Aarune]] once the {{player}}'s [[Secret Base]] reaches the Platinum rank) | "
+          }
+        ]
+      },
+      {
+        "slug": "latias-mega",
+        "stone": "Latiasite",
+        "sources": [
+          {
+            "title": "Latiasite",
+            "revid": 4568933,
+            "rowText": "[[Littleroot Town]] (from {{ho|Mom}} after completing the [[Delta Episode]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "latios-mega",
+        "stone": "Latiosite",
+        "sources": [
+          {
+            "title": "Latiosite",
+            "revid": 4568934,
+            "rowText": "[[Southern Island]] (held by {{p|Latios}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "swampert-mega",
+        "stone": "Swampertite",
+        "sources": [
+          {
+            "title": "Swampertite",
+            "revid": 4587810,
+            "rowText": "{{rt|120|Hoenn}} (if the player's [[first partner Pokémon]] was {{p|Mudkip}})<br>{{rt|114|Hoenn}} (if the player's [[first partner Pokémon]] was not {{p|Mudkip}}, after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "sceptile-mega",
+        "stone": "Sceptilite",
+        "sources": [
+          {
+            "title": "Sceptilite",
+            "revid": 4587809,
+            "rowText": "{{rt|120|Hoenn}} (if the player's [[first partner Pokémon]] was {{p|Treecko}})<br>{{rt|114|Hoenn}} (if the player's [[first partner Pokémon]] was not {{p|Treecko}}, after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "sableye-mega",
+        "stone": "Sablenite",
+        "sources": [
+          {
+            "title": "Sablenite",
+            "revid": 4605077,
+            "rowText": "[[Sootopolis City]] | "
+          }
+        ]
+      },
+      {
+        "slug": "altaria-mega",
+        "stone": "Altarianite",
+        "sources": [
+          {
+            "title": "Altarianite",
+            "revid": 4574637,
+            "rowText": "[[Lilycove City]] (requires {{p|Altaria}} in [[party]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gallade-mega",
+        "stone": "Galladite",
+        "sources": [
+          {
+            "title": "Galladite",
+            "revid": 4574360,
+            "rowText": "[[Fallarbor Town]] (given by [[Professor Cozmo]] after the [[Delta Episode]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "audino-mega",
+        "stone": "Audinite",
+        "sources": [
+          {
+            "title": "Audinite",
+            "revid": 4605187,
+            "rowText": "[[Battle Resort]] (given by [[Looker]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "metagross-mega",
+        "stone": "Metagrossite",
+        "sources": [
+          {
+            "title": "Metagrossite",
+            "revid": 4574358,
+            "rowText": "{{ho|Pokémon League}} (from {{Steven}} after the first [[rematch]])<br>[[#Distribution|Event]] | "
+          }
+        ]
+      },
+      {
+        "slug": "sharpedo-mega",
+        "stone": "Sharpedonite",
+        "sources": [
+          {
+            "title": "Sharpedonite",
+            "revid": 4574347,
+            "rowText": "[[Battle Resort]] (from [[Team Aqua]] during the first visit) | "
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": "[[Shoal Cave]] (after making a [[Shell Bell]] for the first time) | "
+          }
+        ]
+      },
+      {
+        "slug": "steelix-mega",
+        "stone": "Steelixite",
+        "sources": [
+          {
+            "title": "Steelixite",
+            "revid": 4569660,
+            "rowText": "[[Granite Cave]]<br>Transfer from the [[Pokémon Omega Ruby and Pokémon Alpha Sapphire Special Demo Version|Special Demo Version]] (Japanese region) | "
+          }
+        ]
+      },
+      {
+        "slug": "pidgeot-mega",
+        "stone": "Pidgeotite",
+        "sources": [
+          {
+            "title": "Pidgeotite",
+            "revid": 4569656,
+            "rowText": "[[Devon Corporation]] (replaces the [[Intriguing Stone]] when shown to [[Mr. Stone]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "glalie-mega",
+        "stone": "Glalitite",
+        "sources": [
+          {
+            "title": "Glalitite",
+            "revid": 4580409,
+            "rowText": "[[Shoal Cave]]<br>Transfer from the [[Pokémon Omega Ruby and Pokémon Alpha Sapphire Special Demo Version|Special Demo Version]] (American, PAL, Korean, Taiwanese regions) | "
+          }
+        ]
+      },
+      {
+        "slug": "diancie-mega",
+        "stone": "Diancite",
+        "sources": [
+          {
+            "title": "Diancite",
+            "revid": 4574363,
+            "rowText": "Any [[Pokémon Center]] (upon entering with a [[fateful encounter]] Diancie in the party) | "
+          }
+        ]
+      },
+      {
+        "slug": "camerupt-mega",
+        "stone": "Cameruptite",
+        "sources": [
+          {
+            "title": "Cameruptite",
+            "revid": 4574348,
+            "rowText": "[[Team Magma Hideout]] (from [[Maxie]] during the [[Delta Episode]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "lopunny-mega",
+        "stone": "Lopunnite",
+        "sources": [
+          {
+            "title": "Lopunnite",
+            "revid": 4574359,
+            "rowText": "[[Mauville City]] (Mauville Hills) | "
+          }
+        ]
+      },
+      {
+        "slug": "salamence-mega",
+        "stone": "Salamencite",
+        "sources": [
+          {
+            "title": "Salamencite",
+            "revid": 4626356,
+            "rowText": "[[Meteor Falls]] (from [[Zinnia]]'s grandmother after completing the [[Delta Episode]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "beedrill-mega",
+        "stone": "Beedrillite",
+        "sources": [
+          {
+            "title": "Beedrillite",
+            "revid": 4569402,
+            "rowText": "[[Sea Mauville]] (Storage Room) | "
+          }
+        ]
+      },
+      {
+        "slug": "kyogre-primal",
+        "stone": "Blue Orb",
+        "sources": [
+          {
+            "title": "Blue Orb",
+            "revid": 4629420,
+            "rowText": "[[Mt. Pyre]]'s summit (after defeating [[Courtney]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "groudon-primal",
+        "stone": "Red Orb",
+        "sources": [
+          {
+            "title": "Red Orb",
+            "revid": 4629419,
+            "rowText": "[[Sootopolis City]] (from [[Maxie]] after battling {{p|Groudon}}) | "
+          }
+        ]
+      }
+    ],
+    "alpha-sapphire": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": "[[Battle Resort]] | "
+          }
+        ]
+      },
+      {
+        "slug": "gardevoir-mega",
+        "stone": "Gardevoirite",
+        "sources": [
+          {
+            "title": "Gardevoirite",
+            "revid": 4590983,
+            "rowText": "[[Verdanturf Town]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "ampharos-mega",
+        "stone": "Ampharosite",
+        "sources": [
+          {
+            "title": "Ampharosite",
+            "revid": 4568874,
+            "rowText": "[[New Mauville]] | "
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "{{rt|119|Hoenn}} (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}})"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Fiery Path]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}})"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[S.S. Tidal]]"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": "[[Littleroot Town]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": "{{ho|Pokémon League}} (outside the front door) | "
+          }
+        ]
+      },
+      {
+        "slug": "blaziken-mega",
+        "stone": "Blazikenite",
+        "sources": [
+          {
+            "title": "Blazikenite",
+            "revid": 4587808,
+            "rowText": "{{rt|120|Hoenn}} (if the player's [[first partner Pokémon]] was {{p|Torchic}})<br>{{rt|114|Hoenn}} (if the player's [[first partner Pokémon]] was not {{p|Torchic}}, after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "medicham-mega",
+        "stone": "Medichamite",
+        "sources": [
+          {
+            "title": "Medichamite",
+            "revid": 4590827,
+            "rowText": "[[Mt. Pyre]] | "
+          }
+        ]
+      },
+      {
+        "slug": "houndoom-mega",
+        "stone": "Houndoominite",
+        "sources": [
+          {
+            "title": "Houndoominite",
+            "revid": 4620509,
+            "rowText": "[[Lavaridge Town]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "aggron-mega",
+        "stone": "Aggronite",
+        "sources": [
+          {
+            "title": "Aggronite",
+            "revid": 4568927,
+            "rowText": "[[Rusturf Tunnel]] | "
+          }
+        ]
+      },
+      {
+        "slug": "banette-mega",
+        "stone": "Banettite",
+        "sources": [
+          {
+            "title": "Banettite",
+            "revid": 4590826,
+            "rowText": "[[Mt. Pyre]] | "
+          }
+        ]
+      },
+      {
+        "slug": "tyranitar-mega",
+        "stone": "Tyranitarite",
+        "sources": [
+          {
+            "title": "Tyranitarite",
+            "revid": 4568900,
+            "rowText": "[[Jagged Pass]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": "[[Petalburg Woods]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": "{{rt|124|Hoenn}} (requires {{m|Dive}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": "[[Meteor Falls]] | "
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": "Any [[Contest Hall]] (from {{ga|Chaz}} after defeating [[Lisia]] in a [[Pokémon Contest|Pokémon Contest Spectacular]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "abomasnow-mega",
+        "stone": "Abomasite",
+        "sources": [
+          {
+            "title": "Abomasite",
+            "revid": 4590839,
+            "rowText": "{{rt|123|Hoenn}} (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": "[[Pacifidlog Town]] | "
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": "{{rt|123|Hoenn}} (from Chomper the {{p|Poochyena}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": "{{safari|Hoenn}} (requires [[Acro Bike]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Scorched Slab]] (after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}})"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Slateport City]] ({{DL|Slateport City|Slateport Market}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "heracross-mega",
+        "stone": "Heracronite",
+        "sources": [
+          {
+            "title": "Heracronite",
+            "revid": 4590828,
+            "rowText": "{{rt|127|Hoenn}} | "
+          }
+        ]
+      },
+      {
+        "slug": "mawile-mega",
+        "stone": "Mawilite",
+        "sources": [
+          {
+            "title": "Mawilite",
+            "revid": 4573625,
+            "rowText": "[[Verdanturf Town]] | "
+          }
+        ]
+      },
+      {
+        "slug": "manectric-mega",
+        "stone": "Manectite",
+        "sources": [
+          {
+            "title": "Manectite",
+            "revid": 4590825,
+            "rowText": "[[Seaside Cycling Road]] | "
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": "[[Fortree City]] (from [[Aarune]] once the {{player}}'s [[Secret Base]] reaches the Platinum rank) | "
+          }
+        ]
+      },
+      {
+        "slug": "latias-mega",
+        "stone": "Latiasite",
+        "sources": [
+          {
+            "title": "Latiasite",
+            "revid": 4568933,
+            "rowText": "[[Southern Island]] (held by {{p|Latias}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "latios-mega",
+        "stone": "Latiosite",
+        "sources": [
+          {
+            "title": "Latiosite",
+            "revid": 4568934,
+            "rowText": "[[Littleroot Town]] (from {{ho|Mom}} after completing the [[Delta Episode]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "swampert-mega",
+        "stone": "Swampertite",
+        "sources": [
+          {
+            "title": "Swampertite",
+            "revid": 4587810,
+            "rowText": "{{rt|120|Hoenn}} (if the player's [[first partner Pokémon]] was {{p|Mudkip}})<br>{{rt|114|Hoenn}} (if the player's [[first partner Pokémon]] was not {{p|Mudkip}}, after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "sceptile-mega",
+        "stone": "Sceptilite",
+        "sources": [
+          {
+            "title": "Sceptilite",
+            "revid": 4587809,
+            "rowText": "{{rt|120|Hoenn}} (if the player's [[first partner Pokémon]] was {{p|Treecko}})<br>{{rt|114|Hoenn}} (if the player's [[first partner Pokémon]] was not {{p|Treecko}}, after defeating or capturing {{p|Groudon}}{{sup/6|OR}}/{{p|Kyogre}}{{sup/6|AS}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "sableye-mega",
+        "stone": "Sablenite",
+        "sources": [
+          {
+            "title": "Sablenite",
+            "revid": 4605077,
+            "rowText": "[[Sootopolis City]] | "
+          }
+        ]
+      },
+      {
+        "slug": "altaria-mega",
+        "stone": "Altarianite",
+        "sources": [
+          {
+            "title": "Altarianite",
+            "revid": 4574637,
+            "rowText": "[[Lilycove City]] (requires {{p|Altaria}} in [[party]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gallade-mega",
+        "stone": "Galladite",
+        "sources": [
+          {
+            "title": "Galladite",
+            "revid": 4574360,
+            "rowText": "[[Fallarbor Town]] (given by [[Professor Cozmo]] after the [[Delta Episode]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "audino-mega",
+        "stone": "Audinite",
+        "sources": [
+          {
+            "title": "Audinite",
+            "revid": 4605187,
+            "rowText": "[[Battle Resort]] (given by [[Looker]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "metagross-mega",
+        "stone": "Metagrossite",
+        "sources": [
+          {
+            "title": "Metagrossite",
+            "revid": 4574358,
+            "rowText": "{{ho|Pokémon League}} (from {{Steven}} after the first [[rematch]])<br>[[#Distribution|Event]] | "
+          }
+        ]
+      },
+      {
+        "slug": "sharpedo-mega",
+        "stone": "Sharpedonite",
+        "sources": [
+          {
+            "title": "Sharpedonite",
+            "revid": 4574347,
+            "rowText": "[[Team Aqua Hideout]] (from [[Archie]] during the [[Delta Episode]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": "[[Shoal Cave]] (after making a [[Shell Bell]] for the first time) | "
+          }
+        ]
+      },
+      {
+        "slug": "steelix-mega",
+        "stone": "Steelixite",
+        "sources": [
+          {
+            "title": "Steelixite",
+            "revid": 4569660,
+            "rowText": "[[Granite Cave]]<br>Transfer from the [[Pokémon Omega Ruby and Pokémon Alpha Sapphire Special Demo Version|Special Demo Version]] (Japanese region) | "
+          }
+        ]
+      },
+      {
+        "slug": "pidgeot-mega",
+        "stone": "Pidgeotite",
+        "sources": [
+          {
+            "title": "Pidgeotite",
+            "revid": 4569656,
+            "rowText": "[[Devon Corporation]] (replaces the [[Intriguing Stone]] when shown to [[Mr. Stone]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "glalie-mega",
+        "stone": "Glalitite",
+        "sources": [
+          {
+            "title": "Glalitite",
+            "revid": 4580409,
+            "rowText": "[[Shoal Cave]]<br>Transfer from the [[Pokémon Omega Ruby and Pokémon Alpha Sapphire Special Demo Version|Special Demo Version]] (American, PAL, Korean, Taiwanese regions) | "
+          }
+        ]
+      },
+      {
+        "slug": "diancie-mega",
+        "stone": "Diancite",
+        "sources": [
+          {
+            "title": "Diancite",
+            "revid": 4574363,
+            "rowText": "Any [[Pokémon Center]] (upon entering with a [[fateful encounter]] Diancie in the party) | "
+          }
+        ]
+      },
+      {
+        "slug": "camerupt-mega",
+        "stone": "Cameruptite",
+        "sources": [
+          {
+            "title": "Cameruptite",
+            "revid": 4574348,
+            "rowText": "[[Battle Resort]] (from [[Team Magma]] during the first visit) | "
+          }
+        ]
+      },
+      {
+        "slug": "lopunny-mega",
+        "stone": "Lopunnite",
+        "sources": [
+          {
+            "title": "Lopunnite",
+            "revid": 4574359,
+            "rowText": "[[Mauville City]] (Mauville Hills) | "
+          }
+        ]
+      },
+      {
+        "slug": "salamence-mega",
+        "stone": "Salamencite",
+        "sources": [
+          {
+            "title": "Salamencite",
+            "revid": 4626356,
+            "rowText": "[[Meteor Falls]] (from [[Zinnia]]'s grandmother after completing the [[Delta Episode]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "beedrill-mega",
+        "stone": "Beedrillite",
+        "sources": [
+          {
+            "title": "Beedrillite",
+            "revid": 4569402,
+            "rowText": "[[Sea Mauville]] (Storage Room) | "
+          }
+        ]
+      },
+      {
+        "slug": "kyogre-primal",
+        "stone": "Blue Orb",
+        "sources": [
+          {
+            "title": "Blue Orb",
+            "revid": 4629420,
+            "rowText": "[[Sootopolis City]] (from [[Archie]] after battling {{p|Kyogre}}) | "
+          }
+        ]
+      },
+      {
+        "slug": "groudon-primal",
+        "stone": "Red Orb",
+        "sources": [
+          {
+            "title": "Red Orb",
+            "revid": 4629419,
+            "rowText": "[[Mt. Pyre]]'s summit (after defeating [[Matt]]) | "
+          }
+        ]
+      }
+    ],
+    "sun": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Ancient Poni Path]]{{sup/7|SM}}/[[Poni Plains]]{{sup/7|USUM}} (from [[Dexio]] after becoming {{pkmn|Champion}}) | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sableye-mega",
+        "stone": "Sablenite",
+        "sources": [
+          {
+            "title": "Sablenite",
+            "revid": 4605077,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "metagross-mega",
+        "stone": "Metagrossite",
+        "sources": [
+          {
+            "title": "Metagrossite",
+            "revid": 4574358,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sharpedo-mega",
+        "stone": "Sharpedonite",
+        "sources": [
+          {
+            "title": "Sharpedonite",
+            "revid": 4574347,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "glalie-mega",
+        "stone": "Glalitite",
+        "sources": [
+          {
+            "title": "Glalitite",
+            "revid": 4580409,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "salamence-mega",
+        "stone": "Salamencite",
+        "sources": [
+          {
+            "title": "Salamencite",
+            "revid": 4626356,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "kyogre-primal",
+        "stone": "Blue Orb",
+        "sources": [
+          {
+            "title": "Blue Orb",
+            "revid": 4629420,
+            "rowText": "[[Hau'oli City]] Mall (Antiquities of the Ages) | "
+          }
+        ]
+      },
+      {
+        "slug": "groudon-primal",
+        "stone": "Red Orb",
+        "sources": [
+          {
+            "title": "Red Orb",
+            "revid": 4629419,
+            "rowText": "[[Hau'oli City]] Mall (Antiquities of the Ages) | "
+          }
+        ]
+      }
+    ],
+    "moon": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Ancient Poni Path]]{{sup/7|SM}}/[[Poni Plains]]{{sup/7|USUM}} (from [[Dexio]] after becoming {{pkmn|Champion}}) | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sableye-mega",
+        "stone": "Sablenite",
+        "sources": [
+          {
+            "title": "Sablenite",
+            "revid": 4605077,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "metagross-mega",
+        "stone": "Metagrossite",
+        "sources": [
+          {
+            "title": "Metagrossite",
+            "revid": 4574358,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sharpedo-mega",
+        "stone": "Sharpedonite",
+        "sources": [
+          {
+            "title": "Sharpedonite",
+            "revid": 4574347,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "glalie-mega",
+        "stone": "Glalitite",
+        "sources": [
+          {
+            "title": "Glalitite",
+            "revid": 4580409,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "salamence-mega",
+        "stone": "Salamencite",
+        "sources": [
+          {
+            "title": "Salamencite",
+            "revid": 4626356,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "kyogre-primal",
+        "stone": "Blue Orb",
+        "sources": [
+          {
+            "title": "Blue Orb",
+            "revid": 4629420,
+            "rowText": "[[Hau'oli City]] Mall (Antiquities of the Ages) | "
+          }
+        ]
+      },
+      {
+        "slug": "groudon-primal",
+        "stone": "Red Orb",
+        "sources": [
+          {
+            "title": "Red Orb",
+            "revid": 4629419,
+            "rowText": "[[Hau'oli City]] Mall (Antiquities of the Ages) | "
+          }
+        ]
+      }
+    ],
+    "ultra-sun": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "gardevoir-mega",
+        "stone": "Gardevoirite",
+        "sources": [
+          {
+            "title": "Gardevoirite",
+            "revid": 4590983,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "ampharos-mega",
+        "stone": "Ampharosite",
+        "sources": [
+          {
+            "title": "Ampharosite",
+            "revid": 4568874,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "blaziken-mega",
+        "stone": "Blazikenite",
+        "sources": [
+          {
+            "title": "Blazikenite",
+            "revid": 4587808,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "medicham-mega",
+        "stone": "Medichamite",
+        "sources": [
+          {
+            "title": "Medichamite",
+            "revid": 4590827,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "houndoom-mega",
+        "stone": "Houndoominite",
+        "sources": [
+          {
+            "title": "Houndoominite",
+            "revid": 4620509,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "aggron-mega",
+        "stone": "Aggronite",
+        "sources": [
+          {
+            "title": "Aggronite",
+            "revid": 4568927,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "banette-mega",
+        "stone": "Banettite",
+        "sources": [
+          {
+            "title": "Banettite",
+            "revid": 4590826,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "tyranitar-mega",
+        "stone": "Tyranitarite",
+        "sources": [
+          {
+            "title": "Tyranitarite",
+            "revid": 4568900,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "abomasnow-mega",
+        "stone": "Abomasite",
+        "sources": [
+          {
+            "title": "Abomasite",
+            "revid": 4590839,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Ancient Poni Path]]{{sup/7|SM}}/[[Poni Plains]]{{sup/7|USUM}} (from [[Dexio]] after becoming {{pkmn|Champion}}) | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "heracross-mega",
+        "stone": "Heracronite",
+        "sources": [
+          {
+            "title": "Heracronite",
+            "revid": 4590828,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "mawile-mega",
+        "stone": "Mawilite",
+        "sources": [
+          {
+            "title": "Mawilite",
+            "revid": 4573625,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "manectric-mega",
+        "stone": "Manectite",
+        "sources": [
+          {
+            "title": "Manectite",
+            "revid": 4590825,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "latias-mega",
+        "stone": "Latiasite",
+        "sources": [
+          {
+            "title": "Latiasite",
+            "revid": 4568933,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "latios-mega",
+        "stone": "Latiosite",
+        "sources": [
+          {
+            "title": "Latiosite",
+            "revid": 4568934,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "swampert-mega",
+        "stone": "Swampertite",
+        "sources": [
+          {
+            "title": "Swampertite",
+            "revid": 4587810,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sceptile-mega",
+        "stone": "Sceptilite",
+        "sources": [
+          {
+            "title": "Sceptilite",
+            "revid": 4587809,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sableye-mega",
+        "stone": "Sablenite",
+        "sources": [
+          {
+            "title": "Sablenite",
+            "revid": 4605077,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "altaria-mega",
+        "stone": "Altarianite",
+        "sources": [
+          {
+            "title": "Altarianite",
+            "revid": 4574637,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "gallade-mega",
+        "stone": "Galladite",
+        "sources": [
+          {
+            "title": "Galladite",
+            "revid": 4574360,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "audino-mega",
+        "stone": "Audinite",
+        "sources": [
+          {
+            "title": "Audinite",
+            "revid": 4605187,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "metagross-mega",
+        "stone": "Metagrossite",
+        "sources": [
+          {
+            "title": "Metagrossite",
+            "revid": 4574358,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sharpedo-mega",
+        "stone": "Sharpedonite",
+        "sources": [
+          {
+            "title": "Sharpedonite",
+            "revid": 4574347,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "steelix-mega",
+        "stone": "Steelixite",
+        "sources": [
+          {
+            "title": "Steelixite",
+            "revid": 4569660,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "pidgeot-mega",
+        "stone": "Pidgeotite",
+        "sources": [
+          {
+            "title": "Pidgeotite",
+            "revid": 4569656,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "glalie-mega",
+        "stone": "Glalitite",
+        "sources": [
+          {
+            "title": "Glalitite",
+            "revid": 4580409,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "diancie-mega",
+        "stone": "Diancite",
+        "sources": [
+          {
+            "title": "Diancite",
+            "revid": 4574363,
+            "rowText": "[[Konikoni City]] ([[Olivia]]'s jewelry store; if the player has a Diancie in their [[party]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "camerupt-mega",
+        "stone": "Cameruptite",
+        "sources": [
+          {
+            "title": "Cameruptite",
+            "revid": 4574348,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "lopunny-mega",
+        "stone": "Lopunnite",
+        "sources": [
+          {
+            "title": "Lopunnite",
+            "revid": 4574359,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "salamence-mega",
+        "stone": "Salamencite",
+        "sources": [
+          {
+            "title": "Salamencite",
+            "revid": 4626356,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "beedrill-mega",
+        "stone": "Beedrillite",
+        "sources": [
+          {
+            "title": "Beedrillite",
+            "revid": 4569402,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "kyogre-primal",
+        "stone": "Blue Orb",
+        "sources": [
+          {
+            "title": "Blue Orb",
+            "revid": 4629420,
+            "rowText": "[[Hau'oli City]] Mall (Antiquities of the Ages) | "
+          }
+        ]
+      },
+      {
+        "slug": "groudon-primal",
+        "stone": "Red Orb",
+        "sources": [
+          {
+            "title": "Red Orb",
+            "revid": 4629419,
+            "rowText": "[[Hau'oli City]] Mall (Antiquities of the Ages) | "
+          }
+        ]
+      }
+    ],
+    "ultra-moon": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "gardevoir-mega",
+        "stone": "Gardevoirite",
+        "sources": [
+          {
+            "title": "Gardevoirite",
+            "revid": 4590983,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "ampharos-mega",
+        "stone": "Ampharosite",
+        "sources": [
+          {
+            "title": "Ampharosite",
+            "revid": 4568874,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "blaziken-mega",
+        "stone": "Blazikenite",
+        "sources": [
+          {
+            "title": "Blazikenite",
+            "revid": 4587808,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "medicham-mega",
+        "stone": "Medichamite",
+        "sources": [
+          {
+            "title": "Medichamite",
+            "revid": 4590827,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "houndoom-mega",
+        "stone": "Houndoominite",
+        "sources": [
+          {
+            "title": "Houndoominite",
+            "revid": 4620509,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "aggron-mega",
+        "stone": "Aggronite",
+        "sources": [
+          {
+            "title": "Aggronite",
+            "revid": 4568927,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "banette-mega",
+        "stone": "Banettite",
+        "sources": [
+          {
+            "title": "Banettite",
+            "revid": 4590826,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "tyranitar-mega",
+        "stone": "Tyranitarite",
+        "sources": [
+          {
+            "title": "Tyranitarite",
+            "revid": 4568900,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "abomasnow-mega",
+        "stone": "Abomasite",
+        "sources": [
+          {
+            "title": "Abomasite",
+            "revid": 4590839,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Battle Tree]] (from {{ga|Red}} after defeating him in a Single Challenge{{sup/7|SM}}, or him or {{ga|Blue}} in any Challenge{{sup/7|USUM}})"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Ancient Poni Path]]{{sup/7|SM}}/[[Poni Plains]]{{sup/7|USUM}} (from [[Dexio]] after becoming {{pkmn|Champion}}) | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "heracross-mega",
+        "stone": "Heracronite",
+        "sources": [
+          {
+            "title": "Heracronite",
+            "revid": 4590828,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "mawile-mega",
+        "stone": "Mawilite",
+        "sources": [
+          {
+            "title": "Mawilite",
+            "revid": 4573625,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "manectric-mega",
+        "stone": "Manectite",
+        "sources": [
+          {
+            "title": "Manectite",
+            "revid": 4590825,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": " | [[Battle Tree]]  (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "latias-mega",
+        "stone": "Latiasite",
+        "sources": [
+          {
+            "title": "Latiasite",
+            "revid": 4568933,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "latios-mega",
+        "stone": "Latiosite",
+        "sources": [
+          {
+            "title": "Latiosite",
+            "revid": 4568934,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "swampert-mega",
+        "stone": "Swampertite",
+        "sources": [
+          {
+            "title": "Swampertite",
+            "revid": 4587810,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sceptile-mega",
+        "stone": "Sceptilite",
+        "sources": [
+          {
+            "title": "Sceptilite",
+            "revid": 4587809,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sableye-mega",
+        "stone": "Sablenite",
+        "sources": [
+          {
+            "title": "Sablenite",
+            "revid": 4605077,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "altaria-mega",
+        "stone": "Altarianite",
+        "sources": [
+          {
+            "title": "Altarianite",
+            "revid": 4574637,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "gallade-mega",
+        "stone": "Galladite",
+        "sources": [
+          {
+            "title": "Galladite",
+            "revid": 4574360,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "audino-mega",
+        "stone": "Audinite",
+        "sources": [
+          {
+            "title": "Audinite",
+            "revid": 4605187,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "metagross-mega",
+        "stone": "Metagrossite",
+        "sources": [
+          {
+            "title": "Metagrossite",
+            "revid": 4574358,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "sharpedo-mega",
+        "stone": "Sharpedonite",
+        "sources": [
+          {
+            "title": "Sharpedonite",
+            "revid": 4574347,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "steelix-mega",
+        "stone": "Steelixite",
+        "sources": [
+          {
+            "title": "Steelixite",
+            "revid": 4569660,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "pidgeot-mega",
+        "stone": "Pidgeotite",
+        "sources": [
+          {
+            "title": "Pidgeotite",
+            "revid": 4569656,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "glalie-mega",
+        "stone": "Glalitite",
+        "sources": [
+          {
+            "title": "Glalitite",
+            "revid": 4580409,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "diancie-mega",
+        "stone": "Diancite",
+        "sources": [
+          {
+            "title": "Diancite",
+            "revid": 4574363,
+            "rowText": "[[Konikoni City]] ([[Olivia]]'s jewelry store; if the player has a Diancie in their [[party]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "camerupt-mega",
+        "stone": "Cameruptite",
+        "sources": [
+          {
+            "title": "Cameruptite",
+            "revid": 4574348,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "lopunny-mega",
+        "stone": "Lopunnite",
+        "sources": [
+          {
+            "title": "Lopunnite",
+            "revid": 4574359,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "salamence-mega",
+        "stone": "Salamencite",
+        "sources": [
+          {
+            "title": "Salamencite",
+            "revid": 4626356,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "beedrill-mega",
+        "stone": "Beedrillite",
+        "sources": [
+          {
+            "title": "Beedrillite",
+            "revid": 4569402,
+            "rowText": " | [[Battle Tree]] (64 [[Battle Point|BP]])"
+          }
+        ]
+      },
+      {
+        "slug": "kyogre-primal",
+        "stone": "Blue Orb",
+        "sources": [
+          {
+            "title": "Blue Orb",
+            "revid": 4629420,
+            "rowText": "[[Hau'oli City]] Mall (Antiquities of the Ages) | "
+          }
+        ]
+      },
+      {
+        "slug": "groudon-primal",
+        "stone": "Red Orb",
+        "sources": [
+          {
+            "title": "Red Orb",
+            "revid": 4629419,
+            "rowText": "[[Hau'oli City]] Mall (Antiquities of the Ages) | "
+          }
+        ]
+      }
+    ],
+    "lets-go-pikachu": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "[[Professor Oak's Laboratory]] (from {{ga|Blue}} after earning seven [[Badge]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Professor Oak's Laboratory]] (from {{ga|Blue}} after earning seven [[Badge]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[Professor Oak's Laboratory]] (from {{ga|Blue}} after earning seven [[Badge]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": "[[Cerulean Cave]] (from {{ga|Green}} after defeating her) | "
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": "[[Cerulean Cave]] (from {{ga|Green}} after defeating her) | "
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Professor Oak's Laboratory]] (from {{ga|Blue}} after earning seven [[Badge]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "pidgeot-mega",
+        "stone": "Pidgeotite",
+        "sources": [
+          {
+            "title": "Pidgeotite",
+            "revid": 4569656,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "beedrill-mega",
+        "stone": "Beedrillite",
+        "sources": [
+          {
+            "title": "Beedrillite",
+            "revid": 4569402,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      }
+    ],
+    "lets-go-eevee": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "[[Professor Oak's Laboratory]] (from {{ga|Blue}} after earning seven [[Badge]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Professor Oak's Laboratory]] (from {{ga|Blue}} after earning seven [[Badge]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[Professor Oak's Laboratory]] (from {{ga|Blue}} after earning seven [[Badge]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": "[[Cerulean Cave]] (from {{ga|Green}} after defeating her) | "
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": "[[Cerulean Cave]] (from {{ga|Green}} after defeating her) | "
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Professor Oak's Laboratory]] (from {{ga|Blue}} after earning seven [[Badge]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "pidgeot-mega",
+        "stone": "Pidgeotite",
+        "sources": [
+          {
+            "title": "Pidgeotite",
+            "revid": 4569656,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      },
+      {
+        "slug": "beedrill-mega",
+        "stone": "Beedrillite",
+        "sources": [
+          {
+            "title": "Beedrillite",
+            "revid": 4569402,
+            "rowText": "[[Indigo Plateau]] | "
+          }
+        ]
+      }
+    ],
+    "legends-za": [
+      {
+        "slug": "gengar-mega",
+        "stone": "Gengarite",
+        "sources": [
+          {
+            "title": "Gengarite",
+            "revid": 4590831,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gardevoir-mega",
+        "stone": "Gardevoirite",
+        "sources": [
+          {
+            "title": "Gardevoirite",
+            "revid": 4590983,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 24: \"Reaching Rank C\"]])<br>[[#Distribution|Event]] | "
+          }
+        ]
+      },
+      {
+        "slug": "ampharos-mega",
+        "stone": "Ampharosite",
+        "sources": [
+          {
+            "title": "Ampharosite",
+            "revid": 4568874,
+            "rowText": "[[Rouge Sector 6]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Ampharos}} during [[Mission (Legends: Z-A)|Main Mission 23: \"A Rogue Mega Ampharos\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "venusaur-mega",
+        "stone": "Venusaurite",
+        "sources": [
+          {
+            "title": "Venusaurite",
+            "revid": 4567762,
+            "rowText": "[[Jaune Sector 8]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Venusaur}} during [[Mission (Legends: Z-A)|Main Mission 29: \"A Rogue Mega Venusaur\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-x",
+        "stone": "Charizardite X",
+        "sources": [
+          {
+            "title": "Charizardite X",
+            "revid": 4605161,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "blastoise-mega",
+        "stone": "Blastoisinite",
+        "sources": [
+          {
+            "title": "Blastoisinite",
+            "revid": 4568318,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-x",
+        "stone": "Mewtwonite X",
+        "mysteryGift": true,
+        "sources": [
+          {
+            "title": "Mewtwonite X",
+            "revid": 4590841,
+            "rowText": "[[#Distribution|Event]] | "
+          }
+        ]
+      },
+      {
+        "slug": "mewtwo-mega-y",
+        "stone": "Mewtwonite Y",
+        "mysteryGift": true,
+        "sources": [
+          {
+            "title": "Mewtwonite Y",
+            "revid": 4605163,
+            "rowText": "[[#Distribution|Event]] | "
+          }
+        ]
+      },
+      {
+        "slug": "blaziken-mega",
+        "stone": "Blazikenite",
+        "sources": [
+          {
+            "title": "Blazikenite",
+            "revid": 4587808,
+            "rowText": "Reach '''Rank S''' in Ranked Battles Season 7 (February 19 - March 12, 2026) | "
+          }
+        ]
+      },
+      {
+        "slug": "medicham-mega",
+        "stone": "Medichamite",
+        "sources": [
+          {
+            "title": "Medichamite",
+            "revid": 4590827,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "houndoom-mega",
+        "stone": "Houndoominite",
+        "sources": [
+          {
+            "title": "Houndoominite",
+            "revid": 4620509,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (180 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "aggron-mega",
+        "stone": "Aggronite",
+        "sources": [
+          {
+            "title": "Aggronite",
+            "revid": 4568927,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (360 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 19: \"Reaching Rank D\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "banette-mega",
+        "stone": "Banettite",
+        "sources": [
+          {
+            "title": "Banettite",
+            "revid": 4590826,
+            "rowText": "[[Jaune Sector 9]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Banette}} during [[Mission (Legends: Z-A)|Main Mission 18: \"A Rogue Mega Banette\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "tyranitar-mega",
+        "stone": "Tyranitarite",
+        "sources": [
+          {
+            "title": "Tyranitarite",
+            "revid": 4568900,
+            "rowText": "[[Jaune Sector 4]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Tyranitar}} during [[Mission (Legends: Z-A)|Main Mission 33: \"A Rogue Mega Tyranitar\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "scizor-mega",
+        "stone": "Scizorite",
+        "sources": [
+          {
+            "title": "Scizorite",
+            "revid": 4590835,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "pinsir-mega",
+        "stone": "Pinsirite",
+        "sources": [
+          {
+            "title": "Pinsirite",
+            "revid": 4590823,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 14: \"Reaching Rank E\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "aerodactyl-mega",
+        "stone": "Aerodactylite",
+        "sources": [
+          {
+            "title": "Aerodactylite",
+            "revid": 4590829,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "lucario-mega",
+        "stone": "Lucarionite",
+        "sources": [
+          {
+            "title": "Lucarionite",
+            "revid": 4590984,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "abomasnow-mega",
+        "stone": "Abomasite",
+        "sources": [
+          {
+            "title": "Abomasite",
+            "revid": 4590839,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "kangaskhan-mega",
+        "stone": "Kangaskhanite",
+        "sources": [
+          {
+            "title": "Kangaskhanite",
+            "revid": 4590824,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gyarados-mega",
+        "stone": "Gyaradosite",
+        "sources": [
+          {
+            "title": "Gyaradosite",
+            "revid": 4590833,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "absol-mega",
+        "stone": "Absolite",
+        "sources": [
+          {
+            "title": "Absolite",
+            "revid": 4590832,
+            "rowText": "[[Jaune Sector 6]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Absol}} during [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "charizard-mega-y",
+        "stone": "Charizardite Y",
+        "sources": [
+          {
+            "title": "Charizardite Y",
+            "revid": 4619094,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "alakazam-mega",
+        "stone": "Alakazite",
+        "sources": [
+          {
+            "title": "Alakazite",
+            "revid": 4590836,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (360 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "heracross-mega",
+        "stone": "Heracronite",
+        "sources": [
+          {
+            "title": "Heracronite",
+            "revid": 4590828,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "mawile-mega",
+        "stone": "Mawilite",
+        "sources": [
+          {
+            "title": "Mawilite",
+            "revid": 4573625,
+            "rowText": "[[Magenta Sector 6]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Mawile}} during [[Mission (Legends: Z-A)|Main Mission 21: \"A Rogue Mega Mawile\"]] | "
+          }
+        ]
+      },
+      {
+        "slug": "manectric-mega",
+        "stone": "Manectite",
+        "sources": [
+          {
+            "title": "Manectite",
+            "revid": 4590825,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (180 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "garchomp-mega",
+        "stone": "Garchompite",
+        "sources": [
+          {
+            "title": "Garchompite",
+            "revid": 4605186,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "latias-mega",
+        "stone": "Latiasite",
+        "sources": [
+          {
+            "title": "Latiasite",
+            "revid": 4568933,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating Brother and Sister during [[Mission (Legends: Z-A)|Side Mission 189: \"Siblings of the Sky\"]]) | "
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "latios-mega",
+        "stone": "Latiosite",
+        "sources": [
+          {
+            "title": "Latiosite",
+            "revid": 4568934,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating Brother and Sister during [[Mission (Legends: Z-A)|Side Mission 189: \"Siblings of the Sky\"]]) | "
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "swampert-mega",
+        "stone": "Swampertite",
+        "sources": [
+          {
+            "title": "Swampertite",
+            "revid": 4587810,
+            "rowText": "Reach '''Rank S''' in Ranked Battles Season 6 (January 29 - February 19, 2026)<br>Reach '''Rank T''' in Ranked Battles Season 7 or later (February 19, 2026 onwards)"
+          }
+        ]
+      },
+      {
+        "slug": "sceptile-mega",
+        "stone": "Sceptilite",
+        "sources": [
+          {
+            "title": "Sceptilite",
+            "revid": 4587809,
+            "rowText": "Reach '''Rank S''' in Ranked Battles Season 5 (January 8 - 28, 2026)<br>Reach '''Rank U''' in Ranked Battles Season 6 or later (January 29, 2026 onwards) | "
+          }
+        ]
+      },
+      {
+        "slug": "sableye-mega",
+        "stone": "Sablenite",
+        "sources": [
+          {
+            "title": "Sablenite",
+            "revid": 4605077,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (180 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "altaria-mega",
+        "stone": "Altarianite",
+        "sources": [
+          {
+            "title": "Altarianite",
+            "revid": 4574637,
+            "rowText": "[[Magenta Sector 4]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Altaria}} during [[Mission (Legends: Z-A)|Main Mission 28: \"A Rogue Mega Altaria\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "gallade-mega",
+        "stone": "Galladite",
+        "sources": [
+          {
+            "title": "Galladite",
+            "revid": 4574360,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 24: \"Reaching Rank C\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "audino-mega",
+        "stone": "Audinite",
+        "sources": [
+          {
+            "title": "Audinite",
+            "revid": 4605187,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (180 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "metagross-mega",
+        "stone": "Metagrossite",
+        "sources": [
+          {
+            "title": "Metagrossite",
+            "revid": 4574358,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (360 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 30: \"Reaching Rank B\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "sharpedo-mega",
+        "stone": "Sharpedonite",
+        "sources": [
+          {
+            "title": "Sharpedonite",
+            "revid": 4574347,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (180 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "slowbro-mega",
+        "stone": "Slowbronite",
+        "sources": [
+          {
+            "title": "Slowbronite",
+            "revid": 4569658,
+            "rowText": "[[Aymlis Park]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Slowbro}} during [[Mission (Legends: Z-A)|Main Mission 11: \"A Rogue Mega Slowbro\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "steelix-mega",
+        "stone": "Steelixite",
+        "sources": [
+          {
+            "title": "Steelixite",
+            "revid": 4569660,
+            "rowText": "[[Stone Emporium]] (after completing [[Mission (Legends: Z-A)|Main Mission 09: \"Chase That Mysterious Pokémon!\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "pidgeot-mega",
+        "stone": "Pidgeotite",
+        "sources": [
+          {
+            "title": "Pidgeotite",
+            "revid": 4569656,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (180 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "glalie-mega",
+        "stone": "Glalitite",
+        "sources": [
+          {
+            "title": "Glalitite",
+            "revid": 4580409,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 14: \"Reaching Rank E\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "diancie-mega",
+        "stone": "Diancite",
+        "mysteryGift": true,
+        "sources": [
+          {
+            "title": "Diancite",
+            "revid": 4574363,
+            "rowText": "[[#Distribution|Event]] | "
+          }
+        ]
+      },
+      {
+        "slug": "camerupt-mega",
+        "stone": "Cameruptite",
+        "sources": [
+          {
+            "title": "Cameruptite",
+            "revid": 4574348,
+            "rowText": "[[Jaune Sector 3]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Camerupt}} during [[Mission (Legends: Z-A)|Main Mission 12: \"A Rogue Mega Camerupt\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "lopunny-mega",
+        "stone": "Lopunnite",
+        "sources": [
+          {
+            "title": "Lopunnite",
+            "revid": 4574359,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (180 [[Mega Shard]]s) | "
+          }
+        ]
+      },
+      {
+        "slug": "salamence-mega",
+        "stone": "Salamencite",
+        "sources": [
+          {
+            "title": "Salamencite",
+            "revid": 4626356,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (360 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 30: \"Reaching Rank B\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "beedrill-mega",
+        "stone": "Beedrillite",
+        "sources": [
+          {
+            "title": "Beedrillite",
+            "revid": 4569402,
+            "rowText": "[[Vert Sector 5]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Beedrill}} during [[Mission (Legends: Z-A)|Main Mission 16: \"A Rogue Mega Beedrill\"]]) | "
+          }
+        ]
+      },
+      {
+        "slug": "clefable-mega",
+        "stone": "Clefablite",
+        "sources": [
+          {
+            "title": "Clefablite",
+            "revid": 4568888,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 30: \"Reaching Rank B\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "victreebel-mega",
+        "stone": "Victreebelite",
+        "sources": [
+          {
+            "title": "Victreebelite",
+            "revid": 4569384,
+            "rowText": "[[Magenta Sector 9]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Victreebel}} during [[Mission (Legends: Z-A)|Main Mission 13: \"A Rogue Mega Victreebel\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "starmie-mega",
+        "stone": "Starminite",
+        "sources": [
+          {
+            "title": "Starminite",
+            "revid": 4573585,
+            "rowText": "[[Bleu Sector 8]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Starmie}} during [[Mission (Legends: Z-A)|Main Mission 34: \"A Rogue Mega Starmie\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "dragonite-mega",
+        "stone": "Dragoninite",
+        "sources": [
+          {
+            "title": "Dragoninite",
+            "revid": 4569443,
+            "rowText": "[[Vert Sector 3]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Dragonite}} during [[Mission (Legends: Z-A)|Main Mission 32: \"A Rogue Mega Dragonite\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "meganium-mega",
+        "stone": "Meganiumite",
+        "sources": [
+          {
+            "title": "Meganiumite",
+            "revid": 4569448,
+            "rowText": "[[Hotel Z]] (from [[AZ]] during [[Mission (Legends: Z-A)|Main Mission 10: \"The Secrets of Mega Evolution\"]], if the {{player}}'s [[first partner Pokémon]] was {{p|Chikorita}})<br>[[Stone Emporium]] (if the player's first partner Pokémon was not Chikorita, after completing [[Mission (Legends: Z-A)|Main Mission 37: \"Operation Protect Lumiose\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "feraligatr-mega",
+        "stone": "Feraligite",
+        "sources": [
+          {
+            "title": "Feraligite",
+            "revid": 4569449,
+            "rowText": "[[Hotel Z]] (from [[AZ]] during [[Mission (Legends: Z-A)|Main Mission 10: \"The Secrets of Mega Evolution\"]], if the {{player}}'s [[first partner Pokémon]] was {{p|Totodile}})<br>[[Stone Emporium]] (if the player's first partner Pokémon was not Totodile, after completing [[Mission (Legends: Z-A)|Main Mission 37: \"Operation Protect Lumiose\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "skarmory-mega",
+        "stone": "Skarmorite",
+        "sources": [
+          {
+            "title": "Skarmorite",
+            "revid": 4569369,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 24: \"Reaching Rank C\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "froslass-mega",
+        "stone": "Froslassite",
+        "sources": [
+          {
+            "title": "Froslassite",
+            "revid": 4569450,
+            "rowText": "[[Aymlis Park]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Froslass}} during [[Mission (Legends: Z-A)|Main Mission 27: \"A Rogue Mega Froslass\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "heatran-mega",
+        "stone": "Heatranite",
+        "sources": [
+          {
+            "title": "Heatranite",
+            "revid": 4496914,
+            "rowText": "[[Hyperspace Infernal Arena]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Heatran}} during [[Mission (Legends: Z-A)|Hyperspace Mission 09: \"Hyperspace Lumiose Survey No. 5\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "darkrai-mega",
+        "stone": "Darkranite",
+        "sources": [
+          {
+            "title": "Darkranite",
+            "revid": 4496917,
+            "rowText": "[[Hyperspace Newmoon Nightmare]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Darkrai}} during [[Mission (Legends: Z-A)|Hyperspace Mission 11: \"Hyperspace Lumiose Survey No. 6\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "emboar-mega",
+        "stone": "Emboarite",
+        "sources": [
+          {
+            "title": "Emboarite",
+            "revid": 4569454,
+            "rowText": "[[Hotel Z]] (from [[AZ]] during [[Mission (Legends: Z-A)|Main Mission 10: \"The Secrets of Mega Evolution\"]], if the {{player}}'s [[first partner Pokémon]] was {{p|Tepig}})<br>[[Stone Emporium]] (if the player's first partner Pokémon was not Tepig, after completing [[Mission (Legends: Z-A)|Main Mission 37: \"Operation Protect Lumiose\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "excadrill-mega",
+        "stone": "Excadrite",
+        "sources": [
+          {
+            "title": "Excadrite",
+            "revid": 4616768,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (360 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 14: \"Reaching Rank E\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "scolipede-mega",
+        "stone": "Scolipite",
+        "sources": [
+          {
+            "title": "Scolipite",
+            "revid": 4574366,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 24: \"Reaching Rank C\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "scrafty-mega",
+        "stone": "Scraftinite",
+        "sources": [
+          {
+            "title": "Scraftinite",
+            "revid": 4616769,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 30: \"Reaching Rank B\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "eelektross-mega",
+        "stone": "Eelektrossite",
+        "sources": [
+          {
+            "title": "Eelektrossite",
+            "revid": 4574370,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 14: \"Reaching Rank E\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "chandelure-mega",
+        "stone": "Chandelurite",
+        "sources": [
+          {
+            "title": "Chandelurite",
+            "revid": 4616770,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (360 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 19: \"Reaching Rank D\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "chesnaught-mega",
+        "stone": "Chesnaughtite",
+        "sources": [
+          {
+            "title": "Chesnaughtite",
+            "revid": 4574378,
+            "rowText": "Reach '''Rank S''' in Ranked Battles Season 3 (November 27 - December 17, 2025)<br>Reach '''Rank U''' in Ranked Battles Season 4 (December 18, 2025 - January 7, 2026)<br>Reach '''Rank W''' in Ranked Battles Season 5 or later (January 8, 2026 onwards)"
+          }
+        ]
+      },
+      {
+        "slug": "delphox-mega",
+        "stone": "Delphoxite",
+        "sources": [
+          {
+            "title": "Delphoxite",
+            "revid": 4574386,
+            "rowText": "Reach '''Rank S''' in Ranked Battles Season 2 (November 6 - 26, 2025)<br>Reach '''Rank V''' in Ranked Battles Season 3 (November 27 - December 17, 2025)<br>Reach '''Rank W''' in Ranked Battles Season 4 (December 18, 2025 - January 7, 2026)<br>Reach '''Rank X''' in Ranked Battles Season 5 or later (January 8, 2026 onwards)"
+          }
+        ]
+      },
+      {
+        "slug": "greninja-mega",
+        "stone": "Greninjite",
+        "sources": [
+          {
+            "title": "Greninjite",
+            "revid": 4574388,
+            "rowText": "Reach '''Rank K''' in Ranked Battles Season 1 (October 16 - November 5, 2025)<br>Reach '''Rank Y''' in Ranked Battles Season 2 or later (November 6, 2025 onwards)"
+          }
+        ]
+      },
+      {
+        "slug": "pyroar-mega",
+        "stone": "Pyroarite",
+        "sources": [
+          {
+            "title": "Pyroarite",
+            "revid": 4574389,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 35: \"Reaching Rank A\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "floette-mega",
+        "stone": "Floettite",
+        "sources": [
+          {
+            "title": "Floettite",
+            "revid": 4576705,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (from [[Urbain]]/[[Taunie]] after defeating them in the [[Z-A Royale|Infinite Z-A Royale]], during [[Mission (Legends: Z-A)|Main Mission 39: The Infinite Z-A Royale]])"
+          }
+        ]
+      },
+      {
+        "slug": "malamar-mega",
+        "stone": "Malamarite",
+        "sources": [
+          {
+            "title": "Malamarite",
+            "revid": 4574394,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 35: \"Reaching Rank A\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "barbaracle-mega",
+        "stone": "Barbaracite",
+        "sources": [
+          {
+            "title": "Barbaracite",
+            "revid": 4574398,
+            "rowText": "[[Bleu Sector 5]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Barbaracle}} during [[Mission (Legends: Z-A)|Main Mission 22: \"A Rogue Mega Barbaracle\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "dragalge-mega",
+        "stone": "Dragalgite",
+        "sources": [
+          {
+            "title": "Dragalgite",
+            "revid": 4574402,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 30: \"Reaching Rank B\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "hawlucha-mega",
+        "stone": "Hawluchanite",
+        "sources": [
+          {
+            "title": "Hawluchanite",
+            "revid": 4626362,
+            "rowText": "[[Magenta Sector 3]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Hawlucha}} during [[Mission (Legends: Z-A)|Main Mission 17: \"A Rogue Mega Hawlucha\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "zygarde-mega",
+        "stone": "Zygardite",
+        "sources": [
+          {
+            "title": "Zygardite",
+            "revid": 4612703,
+            "rowText": "[[Centrico Plaza]] (replaces the [[Pebble]] after defeating {{DL|Ange|Hyperrogue Ange Floette}} during [[Mission (Legends: Z-A)|Main Mission 37: \"Operation Protect Lumiose\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "drampa-mega",
+        "stone": "Drampanite",
+        "sources": [
+          {
+            "title": "Drampanite",
+            "revid": 4574410,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (360 [[Mega Shard]]s)"
+          }
+        ]
+      },
+      {
+        "slug": "zeraora-mega",
+        "stone": "Zeraorite",
+        "sources": [
+          {
+            "title": "Zeraorite",
+            "revid": 4496898,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Zeraora}} during [[Mission (Legends: Z-A)|Side Mission EX3: \"Raging Lightning\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "falinks-mega",
+        "stone": "Falinksite",
+        "sources": [
+          {
+            "title": "Falinksite",
+            "revid": 4585129,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (240 [[Mega Shard]]s, after completing [[Mission (Legends: Z-A)|Main Mission 19: \"Reaching Rank D\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "raichu-mega-x",
+        "stone": "Raichunite X",
+        "sources": [
+          {
+            "title": "Raichunite X",
+            "revid": 4574450,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating {{tc|Raichu Duo|Tracie and Griddella}} during [[Mission (Legends: Z-A)|Side Mission 139: \"The Dauntless Raichu Duo\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "raichu-mega-y",
+        "stone": "Raichunite Y",
+        "sources": [
+          {
+            "title": "Raichunite Y",
+            "revid": 4574471,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating {{tc|Raichu Duo|Tracie and Griddella}} during [[Mission (Legends: Z-A)|Side Mission 139: \"The Dauntless Raichu Duo\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "chimecho-mega",
+        "stone": "Chimechite",
+        "sources": [
+          {
+            "title": "Chimechite",
+            "revid": 4569418,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Chimecho}})"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "absol-mega-z",
+        "stone": "Absolite Z",
+        "sources": [
+          {
+            "title": "Absolite Z",
+            "revid": 4626360,
+            "rowText": "[[Hyperspace Disaster Arena]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Absol|Absol Z}} during [[Mission (Legends: Z-A)|Hyperspace Mission 01: \"Hyperspace Lumiose Survey No. 1\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "staraptor-mega",
+        "stone": "Staraptite",
+        "sources": [
+          {
+            "title": "Staraptite",
+            "revid": 4574451,
+            "rowText": "[[Hyperspace Hunting Grounds]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Staraptor}} during [[Mission (Legends: Z-A)|Hyperspace Mission 03: \"Hyperspace Lumiose Survey No. 2\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "garchomp-mega-z",
+        "stone": "Garchompite Z",
+        "sources": [
+          {
+            "title": "Garchompite Z",
+            "revid": 4626359,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Garchomp|Garchomp Z}}) <small>(requires [[Mystery Gift]] activation)"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "lucario-mega-z",
+        "stone": "Lucarionite Z",
+        "sources": [
+          {
+            "title": "Lucarionite Z",
+            "revid": 4626358,
+            "rowText": "[[Hotel Z]] (from [[Korrina]] after defeating her during [[Mission (Legends: Z-A)|Side Mission 197: \"Ultra-Hardcore Lucario Showdown\"]])"
+          }
+        ]
+      },
+      {
+        "slug": "golurk-mega",
+        "stone": "Golurkite",
+        "sources": [
+          {
+            "title": "Golurkite",
+            "revid": 4577582,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Golurk}})"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "meowstic-male-mega",
+        "stone": "Meowsticite",
+        "sources": [
+          {
+            "title": "Meowsticite",
+            "revid": 4577583,
+            "rowText": "[[Hyperspace Second-Sight Arena]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Meowstic}} during [[Mission (Legends: Z-A)|Hyperspace Mission 08: \"Hyperspace Lumiose Survey No. 4\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "meowstic-female-mega",
+        "stone": "Meowsticite",
+        "sources": [
+          {
+            "title": "Meowsticite",
+            "revid": 4577583,
+            "rowText": "[[Hyperspace Second-Sight Arena]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Meowstic}} during [[Mission (Legends: Z-A)|Hyperspace Mission 08: \"Hyperspace Lumiose Survey No. 4\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "crabominable-mega",
+        "stone": "Crabominite",
+        "sources": [
+          {
+            "title": "Crabominite",
+            "revid": 4577579,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating the two [[Rogue Mega Evolution|Rogue Mega]] {{p|Crabominable}} during [[Mission (Legends: Z-A)|Side Mission 141: \"Rogue Mega Showdown\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "golisopod-mega",
+        "stone": "Golisopite",
+        "sources": [
+          {
+            "title": "Golisopite",
+            "revid": 4626357,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Golisopod}})"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "magearna-mega",
+        "stone": "Magearnite",
+        "sources": [
+          {
+            "title": "Magearnite",
+            "revid": 4497050,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (from [[Jett]] after giving her 999 [[Mega Shard]]s during [[Mission (Legends: Z-A)|Side Mission 195: \"Restarting Magearna\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "magearna-original-mega",
+        "stone": "Magearnite",
+        "sources": [
+          {
+            "title": "Magearnite",
+            "revid": 4497050,
+            "rowText": "{{OBP|Quasartico Inc.|building}} (from [[Jett]] after giving her 999 [[Mega Shard]]s during [[Mission (Legends: Z-A)|Side Mission 195: \"Restarting Magearna\"]])"
+          },
+          {
+            "title": "Magearna (Pokémon)",
+            "revid": 4622728,
+            "quote": "|form4=Mega Magearna<br>(Original Color)"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "scovillain-mega",
+        "stone": "Scovillainite",
+        "sources": [
+          {
+            "title": "Scovillainite",
+            "revid": 4577585,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Scovillain}})"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "baxcalibur-mega",
+        "stone": "Baxcalibrite",
+        "sources": [
+          {
+            "title": "Baxcalibrite",
+            "revid": 4626361,
+            "rowText": "Reach '''Rank S''' in Ranked Battles Season 4 (December 18, 2025 - January 7, 2026)<br>Reach '''Rank V''' in Ranked Battles Season 5 or later (January 8, 2026 onwards)"
+          }
+        ]
+      },
+      {
+        "slug": "tatsugiri-curly-mega",
+        "stone": "Tatsugirinite",
+        "sources": [
+          {
+            "title": "Tatsugirinite",
+            "revid": 4529281,
+            "rowText": "[[Hyperspace Sushi Paradise]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Tatsugiri}} during [[Mission (Legends: Z-A)|Hyperspace Mission 06: \"Hyperspace Lumiose Survey No. 3\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "tatsugiri-droopy-mega",
+        "stone": "Tatsugirinite",
+        "sources": [
+          {
+            "title": "Tatsugirinite",
+            "revid": 4529281,
+            "rowText": "[[Hyperspace Sushi Paradise]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Tatsugiri}} during [[Mission (Legends: Z-A)|Hyperspace Mission 06: \"Hyperspace Lumiose Survey No. 3\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "tatsugiri-stretchy-mega",
+        "stone": "Tatsugirinite",
+        "sources": [
+          {
+            "title": "Tatsugirinite",
+            "revid": 4529281,
+            "rowText": "[[Hyperspace Sushi Paradise]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Mega]] {{p|Tatsugiri}} during [[Mission (Legends: Z-A)|Hyperspace Mission 06: \"Hyperspace Lumiose Survey No. 3\"]])"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "glimmora-mega",
+        "stone": "Glimmoranite",
+        "sources": [
+          {
+            "title": "Glimmoranite",
+            "revid": 4577580,
+            "rowText": "[[Hyperspace Lumiose]] (after defeating the [[Rogue Mega Evolution|Rogue Mega]] {{p|Glimmora}})"
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "kyogre-primal",
+        "stone": "Blue Orb",
+        "sources": [
+          {
+            "title": "Blue Orb",
+            "revid": 4629420,
+            "rowText": "[[Hyperspace Primordial Sea]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Primal]] {{p|Kyogre}} in [[Mission (Legends: Z-A)|Hyperspace Mission 14: \"A Sapphire-Blue Legend\"]]) | "
+          }
+        ],
+        "dlc": "mega-dimension"
+      },
+      {
+        "slug": "groudon-primal",
+        "stone": "Red Orb",
+        "sources": [
+          {
+            "title": "Red Orb",
+            "revid": 4629419,
+            "rowText": "[[Hyperspace Desolate Land]] (after defeating and catching the [[Rogue Mega Evolution|Rogue Primal]] {{p|Groudon}} in [[Mission (Legends: Z-A)|Hyperspace Mission 13: \"A Ruby-Red Legend\"]]) | "
+          }
+        ],
+        "dlc": "mega-dimension"
+      }
+    ]
+  },
+  "rayquaza": {
+    "slug": "rayquaza-mega",
+    "games": [
+      "omega-ruby",
+      "alpha-sapphire",
+      "sun",
+      "moon",
+      "ultra-sun",
+      "ultra-moon",
+      "legends-za"
+    ],
+    "dlc": "mega-dimension",
+    "sources": [
+      {
+        "title": "Rayquaza (Pokémon)",
+        "revid": 4623234,
+        "quote": "Rayquaza can [[Mega Evolution|Mega Evolve]] into '''Mega Rayquaza''' if it knows {{m|Dragon Ascent}}, but only if it is not holding a [[Z-Crystal]]. Mega Rayquaza was introduced in {{g|Omega Ruby and Alpha Sapphire}}."
+      },
+      {
+        "title": "Mega Evolution",
+        "revid": 4627711,
+        "quote": "{{gameabbrev6|ORAS}}<br>{{gameabbrev7|SMUSUM}}<br>{{gameabbrev9|MD}}"
+      },
+      {
+        "title": "Rayquaza (Pokémon)",
+        "revid": 4623234,
+        "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Sky Pillar]] ([[List of in-game event Pokémon in Pokémon Legends: Z-A#Rayquaza|Only one]])}}"
+      }
+    ]
+  },
+  "debutCounts": {
+    "XY": 30,
+    "ORAS": 17,
+    "ZA": 26,
+    "MD": 19
+  },
+  "exclusiveCounts": {
+    "x": 4,
+    "y": 4,
+    "or": 0,
+    "as": 0
+  },
+  "championsStoneCount": 81
+}

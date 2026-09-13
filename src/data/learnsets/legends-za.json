@@ -1,5 +1,5 @@
 {
-  "source": "Bulbapedia, per-species pages (\"<Name> (Pokémon)\"), Level-up/TM ZA blocks. Species universe is BASE-FORM-ONLY (the lumiose-city.json/hyperspace.json dex union has no separate regional/gender/rotation-form dex slots): where a page documents more than one Z-A learnset table (Alolan/Galarian/Hisuian forms, Female Meowstic/Indeedee, Low Key Toxtricity, Hoopa Unbound, Eternal Flower Floette, etc.), only the FIRST (base-form) table is captured here -- confirmed per species to match the dex entry's own types. Alternate-form learnsets measured to differ materially (not just a single signature move) and are NOT in this dataset; left for a form-level dataset (M16).",
+  "source": "Bulbapedia, per-species pages (\"<Name> (Pokémon)\"), Level-up/TM ZA blocks. Species universe is BASE-FORM-ONLY (the lumiose-city.json/hyperspace.json dex union has no separate regional/gender/rotation-form dex slots): where a page documents more than one Z-A learnset table (Alolan/Galarian/Hisuian forms, Female Meowstic/Indeedee, Low Key Toxtricity, Hoopa Unbound, Eternal Flower Floette, etc.), only the FIRST (base-form) table is captured here -- confirmed per species to match the dex entry's own types. Alternate-form learnsets measured to differ materially (not just a single signature move) and are NOT in this dataset for `species`; a `forms` array (M16-A2 Job 2) now additionally captures the 16 regional-form Z-A learnsets that appear as their own rows in Z-A's Lumiose City / Hyperspace dex lists (raichu-alola, slowpoke-galar, slowbro-galar, slowking-galar, stunfisk-galar, sliggoo-hisui, goodra-hisui, avalugg-hisui, meowth-alola, persian-alola, marowak-alola, meowth-galar, farfetchd-galar, yamask-galar, mr-mime-galar, qwilfish-hisui) -- sourced from the SAME species pages as `species` (the alternate-form HEADED block, selected by matching the block header's own type arguments against PokeAPI's real variety types; see seed-za-learnsets.mjs's FORM_TARGETS comment). Every OTHER alternate-form learnset this project doesn't yet model (Female Meowstic/Indeedee, Low Key Toxtricity, Hoopa Unbound, Eternal Flower Floette, Rotom's TM-header anomaly notwithstanding) remains out of scope, left for a later form-level dataset.",
   "capturedAt": "2026-09-13",
   "species": [
     {
@@ -39541,6 +39541,2105 @@
         "tm126",
         "tm130",
         "tm157"
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "slug": "raichu-alola",
+      "speciesId": 26,
+      "pageTitle": "Raichu (Pokémon)",
+      "block": "Raichu|Electric|Psychic|7",
+      "levelUp": [
+        {
+          "move": "tail-whip",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "thunder-shock",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "quick-attack",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "draining-kiss",
+          "learn": "Rem.",
+          "plus": 10,
+          "note": "Version 2.0.0 onwards"
+        },
+        {
+          "move": "eerie-impulse",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "psychic",
+          "learn": "Evo.",
+          "plus": 10
+        },
+        {
+          "move": "thunder-wave",
+          "learn": 4,
+          "plus": 7
+        },
+        {
+          "move": "nuzzle",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "spark",
+          "learn": 16,
+          "plus": 19
+        },
+        {
+          "move": "charm",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "thunderbolt",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "charge",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "light-screen",
+          "learn": 35,
+          "plus": 38
+        },
+        {
+          "move": "thunder",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "volt-tackle",
+          "learn": 99,
+          "plus": 100
+        }
+      ],
+      "tm": [
+        "tm03",
+        "tm06",
+        "tm08",
+        "tm10",
+        "tm16",
+        "tm17",
+        "tm20",
+        "tm23",
+        "tm27",
+        "tm28",
+        "tm31",
+        "tm32",
+        "tm33",
+        "tm35",
+        "tm39",
+        "tm44",
+        "tm47",
+        "tm55",
+        "tm63",
+        "tm66",
+        "tm67",
+        "tm73",
+        "tm83",
+        "tm85",
+        "tm86",
+        "tm87",
+        "tm92",
+        "tm101",
+        "tm102",
+        "tm106",
+        "tm109",
+        "tm115",
+        "tm126",
+        "tm130",
+        "tm141",
+        "tm146"
+      ]
+    },
+    {
+      "slug": "meowth-alola",
+      "speciesId": 52,
+      "pageTitle": "Meowth (Pokémon)",
+      "block": "Meowth|Dark|Dark|7",
+      "levelUp": [
+        {
+          "move": "pay-day",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "tail-whip",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "snarl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "parting-shot",
+          "learn": 6,
+          "plus": 9
+        },
+        {
+          "move": "bite",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "taunt",
+          "learn": 13,
+          "plus": 16
+        },
+        {
+          "move": "metal-claw",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "screech",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "night-slash",
+          "learn": 22,
+          "plus": 25
+        },
+        {
+          "move": "nasty-plot",
+          "learn": 27,
+          "plus": 30
+        },
+        {
+          "move": "hypnosis",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "take-down",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "charm",
+          "learn": 37,
+          "plus": 40
+        },
+        {
+          "move": "fake-tears",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "play-rough",
+          "learn": 48,
+          "plus": 51
+        }
+      ],
+      "tm": [
+        "tm01",
+        "tm08",
+        "tm17",
+        "tm19",
+        "tm20",
+        "tm22",
+        "tm27",
+        "tm28",
+        "tm32",
+        "tm33",
+        "tm34",
+        "tm35",
+        "tm41",
+        "tm45",
+        "tm47",
+        "tm49",
+        "tm56",
+        "tm61",
+        "tm67",
+        "tm71",
+        "tm74",
+        "tm82",
+        "tm83",
+        "tm85",
+        "tm88",
+        "tm90",
+        "tm91",
+        "tm95",
+        "tm97",
+        "tm99",
+        "tm100",
+        "tm103",
+        "tm106",
+        "tm109",
+        "tm110",
+        "tm115",
+        "tm116",
+        "tm122",
+        "tm125",
+        "tm128",
+        "tm141"
+      ]
+    },
+    {
+      "slug": "meowth-galar",
+      "speciesId": 52,
+      "pageTitle": "Meowth (Pokémon)",
+      "block": "Meowth|Steel|Steel|8",
+      "levelUp": [
+        {
+          "move": "pay-day",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "tail-whip",
+          "learn": 6,
+          "plus": 9
+        },
+        {
+          "move": "bite",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "taunt",
+          "learn": 13,
+          "plus": 16
+        },
+        {
+          "move": "metal-claw",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "screech",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "slash",
+          "learn": 22,
+          "plus": 25
+        },
+        {
+          "move": "nasty-plot",
+          "learn": 27,
+          "plus": 30
+        },
+        {
+          "move": "hypnosis",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "take-down",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "charm",
+          "learn": 37,
+          "plus": 40
+        },
+        {
+          "move": "metal-sound",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "mimic",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "outrage",
+          "learn": 48,
+          "plus": 51
+        }
+      ],
+      "tm": [
+        "tm01",
+        "tm08",
+        "tm10",
+        "tm11",
+        "tm17",
+        "tm20",
+        "tm22",
+        "tm25",
+        "tm27",
+        "tm28",
+        "tm30",
+        "tm33",
+        "tm34",
+        "tm35",
+        "tm37",
+        "tm41",
+        "tm45",
+        "tm49",
+        "tm56",
+        "tm58",
+        "tm61",
+        "tm67",
+        "tm71",
+        "tm74",
+        "tm80",
+        "tm81",
+        "tm82",
+        "tm83",
+        "tm84",
+        "tm85",
+        "tm87",
+        "tm88",
+        "tm90",
+        "tm91",
+        "tm93",
+        "tm95",
+        "tm97",
+        "tm99",
+        "tm100",
+        "tm103",
+        "tm106",
+        "tm107",
+        "tm109",
+        "tm115",
+        "tm116",
+        "tm122",
+        "tm125",
+        "tm128",
+        "tm139",
+        "tm141",
+        "tm157"
+      ]
+    },
+    {
+      "slug": "persian-alola",
+      "speciesId": 53,
+      "pageTitle": "Persian (Pokémon)",
+      "block": "Persian|Dark|Dark|7",
+      "levelUp": [
+        {
+          "move": "power-gem",
+          "learn": "Evo.",
+          "plus": 10
+        },
+        {
+          "move": "pay-day",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "tail-whip",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "snarl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "parting-shot",
+          "learn": 6,
+          "plus": 9
+        },
+        {
+          "move": "bite",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "taunt",
+          "learn": 13,
+          "plus": 16
+        },
+        {
+          "move": "metal-claw",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "screech",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "night-slash",
+          "learn": 22,
+          "plus": 25
+        },
+        {
+          "move": "nasty-plot",
+          "learn": 27,
+          "plus": 30
+        },
+        {
+          "move": "hypnosis",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "take-down",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "charm",
+          "learn": 37,
+          "plus": 40
+        },
+        {
+          "move": "fake-tears",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "mimic",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "play-rough",
+          "learn": 48,
+          "plus": 51
+        }
+      ],
+      "tm": [
+        "tm01",
+        "tm05",
+        "tm08",
+        "tm17",
+        "tm19",
+        "tm20",
+        "tm22",
+        "tm27",
+        "tm28",
+        "tm32",
+        "tm33",
+        "tm34",
+        "tm35",
+        "tm41",
+        "tm44",
+        "tm45",
+        "tm47",
+        "tm49",
+        "tm55",
+        "tm56",
+        "tm61",
+        "tm67",
+        "tm71",
+        "tm74",
+        "tm82",
+        "tm83",
+        "tm85",
+        "tm87",
+        "tm88",
+        "tm89",
+        "tm90",
+        "tm91",
+        "tm95",
+        "tm97",
+        "tm99",
+        "tm100",
+        "tm103",
+        "tm106",
+        "tm109",
+        "tm110",
+        "tm115",
+        "tm116",
+        "tm122",
+        "tm125",
+        "tm128",
+        "tm141"
+      ]
+    },
+    {
+      "slug": "slowpoke-galar",
+      "speciesId": 79,
+      "pageTitle": "Slowpoke (Pokémon)",
+      "block": "Slowpoke|Psychic|Psychic|8",
+      "levelUp": [
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confusion",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "curse",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 3,
+          "plus": 6
+        },
+        {
+          "move": "water-gun",
+          "learn": 6,
+          "plus": 9
+        },
+        {
+          "move": "psybeam",
+          "learn": 14,
+          "plus": 17
+        },
+        {
+          "move": "water-pulse",
+          "learn": 18,
+          "plus": 21
+        },
+        {
+          "move": "headbutt",
+          "learn": 21,
+          "plus": 24
+        },
+        {
+          "move": "zen-headbutt",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "amnesia",
+          "learn": 27,
+          "plus": 30
+        },
+        {
+          "move": "surf",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "psychic",
+          "learn": 42,
+          "plus": 45
+        }
+      ],
+      "tm": [
+        "tm01",
+        "tm03",
+        "tm06",
+        "tm08",
+        "tm13",
+        "tm16",
+        "tm17",
+        "tm27",
+        "tm28",
+        "tm33",
+        "tm35",
+        "tm38",
+        "tm41",
+        "tm46",
+        "tm49",
+        "tm51",
+        "tm59",
+        "tm62",
+        "tm63",
+        "tm69",
+        "tm70",
+        "tm73",
+        "tm74",
+        "tm76",
+        "tm85",
+        "tm87",
+        "tm91",
+        "tm96",
+        "tm98",
+        "tm105",
+        "tm109",
+        "tm110",
+        "tm127",
+        "tm146",
+        "tm147"
+      ]
+    },
+    {
+      "slug": "slowbro-galar",
+      "speciesId": 80,
+      "pageTitle": "Slowbro (Pokémon)",
+      "block": "Slowbro|Poison|Psychic|8",
+      "levelUp": [
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confusion",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "curse",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 3,
+          "plus": 6
+        },
+        {
+          "move": "water-gun",
+          "learn": 6,
+          "plus": 9
+        },
+        {
+          "move": "psybeam",
+          "learn": 14,
+          "plus": 17
+        },
+        {
+          "move": "water-pulse",
+          "learn": 18,
+          "plus": 21
+        },
+        {
+          "move": "headbutt",
+          "learn": 21,
+          "plus": 24
+        },
+        {
+          "move": "zen-headbutt",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "amnesia",
+          "learn": 27,
+          "plus": 30
+        },
+        {
+          "move": "poison-jab",
+          "learn": 33,
+          "plus": 36
+        },
+        {
+          "move": "surf",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "sludge-bomb",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "psychic",
+          "learn": 42,
+          "plus": 45
+        },
+        {
+          "move": "future-sight",
+          "learn": 45,
+          "plus": 48
+        }
+      ],
+      "tm": [
+        "tm01",
+        "tm03",
+        "tm06",
+        "tm07",
+        "tm08",
+        "tm13",
+        "tm16",
+        "tm17",
+        "tm23",
+        "tm27",
+        "tm28",
+        "tm29",
+        "tm33",
+        "tm35",
+        "tm38",
+        "tm41",
+        "tm44",
+        "tm46",
+        "tm49",
+        "tm51",
+        "tm53",
+        "tm55",
+        "tm56",
+        "tm59",
+        "tm60",
+        "tm62",
+        "tm63",
+        "tm69",
+        "tm70",
+        "tm73",
+        "tm74",
+        "tm76",
+        "tm77",
+        "tm83",
+        "tm85",
+        "tm87",
+        "tm89",
+        "tm91",
+        "tm96",
+        "tm97",
+        "tm98",
+        "tm99",
+        "tm100",
+        "tm102",
+        "tm105",
+        "tm109",
+        "tm110",
+        "tm112",
+        "tm120",
+        "tm127",
+        "tm131",
+        "tm140",
+        "tm146",
+        "tm147",
+        "tm148"
+      ]
+    },
+    {
+      "slug": "farfetchd-galar",
+      "speciesId": 83,
+      "pageTitle": "Farfetch'd (Pokémon)",
+      "block": "Farfetch'd|Fighting|Fighting|8",
+      "levelUp": [
+        {
+          "move": "leer",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "peck",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "detect",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "rock-smash",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "steel-wing",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "aerial-ace",
+          "learn": 16,
+          "plus": 19
+        },
+        {
+          "move": "knock-off",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "quick-attack",
+          "learn": 22,
+          "plus": 25
+        },
+        {
+          "move": "brutal-swing",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "false-swipe",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "focus-energy",
+          "learn": 27,
+          "plus": 30
+        },
+        {
+          "move": "slash",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "swords-dance",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "feather-dance",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "brick-break",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "leaf-blade",
+          "learn": 42,
+          "plus": 45
+        },
+        {
+          "move": "agility",
+          "learn": 47,
+          "plus": 50
+        },
+        {
+          "move": "brave-bird",
+          "learn": 55,
+          "plus": 58
+        }
+      ],
+      "tm": [
+        "tm04",
+        "tm10",
+        "tm17",
+        "tm22",
+        "tm27",
+        "tm30",
+        "tm33",
+        "tm34",
+        "tm35",
+        "tm43",
+        "tm45",
+        "tm47",
+        "tm56",
+        "tm77",
+        "tm82",
+        "tm85",
+        "tm87",
+        "tm91",
+        "tm103",
+        "tm107",
+        "tm109",
+        "tm122",
+        "tm134",
+        "tm142",
+        "tm145",
+        "tm150",
+        "tm152",
+        "tm153"
+      ]
+    },
+    {
+      "slug": "marowak-alola",
+      "speciesId": 105,
+      "pageTitle": "Marowak (Pokémon)",
+      "block": "Marowak|Fire|Ghost|7",
+      "levelUp": [
+        {
+          "move": "flame-wheel",
+          "learn": "Evo.",
+          "plus": 31
+        },
+        {
+          "move": "shadow-bone",
+          "learn": "Evo.",
+          "plus": 31
+        },
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "tail-whip",
+          "learn": 4,
+          "plus": 7
+        },
+        {
+          "move": "leer",
+          "learn": 7,
+          "plus": 10
+        },
+        {
+          "move": "false-swipe",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "headbutt",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "detect",
+          "learn": 18,
+          "plus": 21
+        },
+        {
+          "move": "bulldoze",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "brutal-swing",
+          "learn": 29,
+          "plus": 32
+        },
+        {
+          "move": "focus-energy",
+          "learn": 32,
+          "plus": 35
+        },
+        {
+          "move": "bonemerang",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "swords-dance",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "double-edge",
+          "learn": 48,
+          "plus": 51
+        },
+        {
+          "move": "perish-song",
+          "learn": 55,
+          "plus": 58
+        },
+        {
+          "move": "flare-blitz",
+          "learn": 58,
+          "plus": 61
+        }
+      ],
+      "tm": [
+        "tm01",
+        "tm10",
+        "tm12",
+        "tm13",
+        "tm17",
+        "tm18",
+        "tm23",
+        "tm27",
+        "tm28",
+        "tm29",
+        "tm30",
+        "tm33",
+        "tm35",
+        "tm36",
+        "tm37",
+        "tm38",
+        "tm44",
+        "tm49",
+        "tm52",
+        "tm55",
+        "tm56",
+        "tm57",
+        "tm58",
+        "tm62",
+        "tm65",
+        "tm67",
+        "tm68",
+        "tm69",
+        "tm72",
+        "tm74",
+        "tm78",
+        "tm80",
+        "tm85",
+        "tm87",
+        "tm90",
+        "tm91",
+        "tm93",
+        "tm102",
+        "tm104",
+        "tm105",
+        "tm106",
+        "tm109",
+        "tm114",
+        "tm120",
+        "tm122",
+        "tm136",
+        "tm146",
+        "tm154"
+      ]
+    },
+    {
+      "slug": "mr-mime-galar",
+      "speciesId": 122,
+      "pageTitle": "Mr. Mime (Pokémon)",
+      "block": "Mr. Mime|Ice|Psychic|8",
+      "levelUp": [
+        {
+          "move": "mist",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "smokescreen",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "haze",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "hypnosis",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confuse-ray",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "ice-shard",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "charm",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "confusion",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "dream-eater",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "infestation",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "protect",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "stealth-rock",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "psybeam",
+          "learn": 28,
+          "plus": 31
+        },
+        {
+          "move": "mimic",
+          "learn": 32,
+          "plus": 35
+        },
+        {
+          "move": "light-screen",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "reflect",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "safeguard",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "freeze-dry",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "dazzling-gleam",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "psychic",
+          "learn": 48,
+          "plus": 51
+        }
+      ],
+      "tm": [
+        "tm01",
+        "tm03",
+        "tm06",
+        "tm08",
+        "tm10",
+        "tm13",
+        "tm16",
+        "tm17",
+        "tm23",
+        "tm24",
+        "tm26",
+        "tm31",
+        "tm33",
+        "tm35",
+        "tm37",
+        "tm44",
+        "tm49",
+        "tm51",
+        "tm55",
+        "tm59",
+        "tm60",
+        "tm63",
+        "tm64",
+        "tm67",
+        "tm74",
+        "tm80",
+        "tm83",
+        "tm85",
+        "tm92",
+        "tm95",
+        "tm97",
+        "tm99",
+        "tm102",
+        "tm105",
+        "tm106",
+        "tm108",
+        "tm109",
+        "tm110",
+        "tm121",
+        "tm125",
+        "tm126",
+        "tm127",
+        "tm130",
+        "tm131",
+        "tm138",
+        "tm139",
+        "tm141",
+        "tm142",
+        "tm144",
+        "tm149",
+        "tm155"
+      ]
+    },
+    {
+      "slug": "slowking-galar",
+      "speciesId": 199,
+      "pageTitle": "Slowking (Pokémon)",
+      "block": "Slowking|Poison|Psychic|8",
+      "levelUp": [
+        {
+          "move": "toxic",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "confusion",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "curse",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "power-gem",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "nasty-plot",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 3,
+          "plus": 6
+        },
+        {
+          "move": "water-gun",
+          "learn": 6,
+          "plus": 9
+        },
+        {
+          "move": "psybeam",
+          "learn": 14,
+          "plus": 17
+        },
+        {
+          "move": "water-pulse",
+          "learn": 18,
+          "plus": 21
+        },
+        {
+          "move": "headbutt",
+          "learn": 21,
+          "plus": 24
+        },
+        {
+          "move": "zen-headbutt",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "amnesia",
+          "learn": 27,
+          "plus": 30
+        },
+        {
+          "move": "surf",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "sludge-wave",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "psychic",
+          "learn": 42,
+          "plus": 45
+        },
+        {
+          "move": "future-sight",
+          "learn": 45,
+          "plus": 48
+        }
+      ],
+      "tm": [
+        "tm01",
+        "tm03",
+        "tm06",
+        "tm07",
+        "tm08",
+        "tm13",
+        "tm16",
+        "tm17",
+        "tm19",
+        "tm23",
+        "tm27",
+        "tm28",
+        "tm29",
+        "tm33",
+        "tm35",
+        "tm38",
+        "tm41",
+        "tm44",
+        "tm46",
+        "tm49",
+        "tm51",
+        "tm53",
+        "tm55",
+        "tm59",
+        "tm60",
+        "tm62",
+        "tm63",
+        "tm69",
+        "tm70",
+        "tm73",
+        "tm74",
+        "tm76",
+        "tm77",
+        "tm83",
+        "tm85",
+        "tm87",
+        "tm89",
+        "tm91",
+        "tm95",
+        "tm96",
+        "tm97",
+        "tm98",
+        "tm99",
+        "tm100",
+        "tm102",
+        "tm105",
+        "tm109",
+        "tm110",
+        "tm112",
+        "tm113",
+        "tm119",
+        "tm120",
+        "tm127",
+        "tm131",
+        "tm139",
+        "tm140",
+        "tm146",
+        "tm147"
+      ]
+    },
+    {
+      "slug": "qwilfish-hisui",
+      "speciesId": 211,
+      "pageTitle": "Qwilfish (Pokémon)",
+      "block": "Qwilfish|Dark|Poison|2",
+      "levelUp": [
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "poison-sting",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "bite",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "harden",
+          "learn": 4,
+          "plus": 7
+        },
+        {
+          "move": "water-gun",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "bubble-beam",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "haze",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "aqua-jet",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "spikes",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "barb-barrage",
+          "learn": 28,
+          "plus": 31
+        },
+        {
+          "move": "poison-jab",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "pin-missile",
+          "learn": 32,
+          "plus": 35
+        },
+        {
+          "move": "toxic-spikes",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "toxic",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "crunch",
+          "learn": 46,
+          "plus": 49
+        },
+        {
+          "move": "gunk-shot",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm07",
+        "tm08",
+        "tm13",
+        "tm17",
+        "tm25",
+        "tm27",
+        "tm30",
+        "tm35",
+        "tm41",
+        "tm46",
+        "tm47",
+        "tm48",
+        "tm49",
+        "tm53",
+        "tm55",
+        "tm56",
+        "tm73",
+        "tm74",
+        "tm76",
+        "tm77",
+        "tm85",
+        "tm88",
+        "tm89",
+        "tm90",
+        "tm91",
+        "tm95",
+        "tm96",
+        "tm98",
+        "tm100",
+        "tm105",
+        "tm109",
+        "tm110",
+        "tm112",
+        "tm143"
+      ]
+    },
+    {
+      "slug": "yamask-galar",
+      "speciesId": 562,
+      "pageTitle": "Yamask (Pokémon)",
+      "block": "Yamask|Ground|Ghost|8",
+      "levelUp": [
+        {
+          "move": "confusion",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "protect",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "haze",
+          "learn": 4,
+          "plus": 7
+        },
+        {
+          "move": "confuse-ray",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "fake-tears",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "brutal-swing",
+          "learn": 16,
+          "plus": 19
+        },
+        {
+          "move": "infestation",
+          "learn": 22,
+          "plus": 25
+        },
+        {
+          "move": "psyshock",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "curse",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "shadow-ball",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "earthquake",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "phantom-force",
+          "learn": 46,
+          "plus": 49
+        },
+        {
+          "move": "parting-shot",
+          "learn": 48,
+          "plus": 51
+        }
+      ],
+      "tm": [
+        "tm03",
+        "tm06",
+        "tm08",
+        "tm12",
+        "tm17",
+        "tm26",
+        "tm35",
+        "tm36",
+        "tm37",
+        "tm45",
+        "tm46",
+        "tm48",
+        "tm51",
+        "tm52",
+        "tm57",
+        "tm59",
+        "tm61",
+        "tm63",
+        "tm69",
+        "tm74",
+        "tm80",
+        "tm83",
+        "tm85",
+        "tm89",
+        "tm90",
+        "tm91",
+        "tm97",
+        "tm109",
+        "tm118",
+        "tm119",
+        "tm127"
+      ]
+    },
+    {
+      "slug": "stunfisk-galar",
+      "speciesId": 618,
+      "pageTitle": "Stunfisk (Pokémon)",
+      "block": "Stunfisk|Ground|Steel|8",
+      "levelUp": [
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "water-gun",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "screech",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "metal-claw",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "endure",
+          "learn": 5,
+          "plus": 8
+        },
+        {
+          "move": "mud-shot",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "rock-tomb",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "metal-sound",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "iron-defense",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "earthquake",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "bounce",
+          "learn": 35,
+          "plus": 38
+        },
+        {
+          "move": "sludge-wave",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "crunch",
+          "learn": 45,
+          "plus": 48
+        },
+        {
+          "move": "stealth-rock",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm07",
+        "tm08",
+        "tm12",
+        "tm15",
+        "tm17",
+        "tm25",
+        "tm28",
+        "tm35",
+        "tm36",
+        "tm37",
+        "tm46",
+        "tm52",
+        "tm53",
+        "tm65",
+        "tm69",
+        "tm73",
+        "tm78",
+        "tm80",
+        "tm84",
+        "tm85",
+        "tm91",
+        "tm109",
+        "tm126",
+        "tm140",
+        "tm148",
+        "tm154",
+        "tm157"
+      ]
+    },
+    {
+      "slug": "sliggoo-hisui",
+      "speciesId": 705,
+      "pageTitle": "Sliggoo (Pokémon)",
+      "block": "Sliggoo|Steel|Dragon|8",
+      "levelUp": [
+        {
+          "move": "iron-defense",
+          "learn": "Evo.",
+          "plus": 43
+        },
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "absorb",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "acid-armor",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "water-gun",
+          "learn": 5,
+          "plus": 8
+        },
+        {
+          "move": "charm",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "dragon-breath",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "protect",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "mud-shot",
+          "learn": 18,
+          "plus": 21
+        },
+        {
+          "move": "water-pulse",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "dragon-pulse",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "take-down",
+          "learn": 35,
+          "plus": 38
+        },
+        {
+          "move": "curse",
+          "learn": 41,
+          "plus": 44
+        },
+        {
+          "move": "body-slam",
+          "learn": 45,
+          "plus": 48
+        },
+        {
+          "move": "surf",
+          "learn": 56,
+          "plus": 59
+        }
+      ],
+      "tm": [
+        "tm07",
+        "tm12",
+        "tm13",
+        "tm17",
+        "tm33",
+        "tm35",
+        "tm36",
+        "tm41",
+        "tm46",
+        "tm53",
+        "tm54",
+        "tm58",
+        "tm67",
+        "tm73",
+        "tm75",
+        "tm80",
+        "tm85",
+        "tm91",
+        "tm93",
+        "tm105",
+        "tm106",
+        "tm109",
+        "tm110",
+        "tm112",
+        "tm126",
+        "tm140",
+        "tm157"
+      ]
+    },
+    {
+      "slug": "goodra-hisui",
+      "speciesId": 706,
+      "pageTitle": "Goodra (Pokémon)",
+      "block": "Goodra|Steel|Dragon|8",
+      "levelUp": [
+        {
+          "move": "breaking-swipe",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "absorb",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "acid-armor",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "iron-defense",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "water-gun",
+          "learn": 5,
+          "plus": 8
+        },
+        {
+          "move": "charm",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "dragon-breath",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "protect",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "mud-shot",
+          "learn": 18,
+          "plus": 21
+        },
+        {
+          "move": "water-pulse",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "dragon-pulse",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "take-down",
+          "learn": 35,
+          "plus": 38
+        },
+        {
+          "move": "curse",
+          "learn": 41,
+          "plus": 44
+        },
+        {
+          "move": "iron-tail",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "body-slam",
+          "learn": 45,
+          "plus": 48
+        },
+        {
+          "move": "heavy-slam",
+          "learn": 55,
+          "plus": 58
+        },
+        {
+          "move": "surf",
+          "learn": 56,
+          "plus": 59
+        },
+        {
+          "move": "sludge-wave",
+          "learn": 58,
+          "plus": 61
+        }
+      ],
+      "tm": [
+        "tm02",
+        "tm07",
+        "tm12",
+        "tm13",
+        "tm17",
+        "tm23",
+        "tm29",
+        "tm33",
+        "tm35",
+        "tm36",
+        "tm38",
+        "tm41",
+        "tm44",
+        "tm45",
+        "tm46",
+        "tm53",
+        "tm54",
+        "tm55",
+        "tm58",
+        "tm62",
+        "tm67",
+        "tm69",
+        "tm73",
+        "tm75",
+        "tm78",
+        "tm80",
+        "tm84",
+        "tm85",
+        "tm87",
+        "tm91",
+        "tm93",
+        "tm96",
+        "tm105",
+        "tm106",
+        "tm109",
+        "tm110",
+        "tm112",
+        "tm120",
+        "tm126",
+        "tm140",
+        "tm157"
+      ]
+    },
+    {
+      "slug": "avalugg-hisui",
+      "speciesId": 713,
+      "pageTitle": "Avalugg (Pokémon)",
+      "block": "Avalugg|Ice|Rock|8",
+      "levelUp": [
+        {
+          "move": "harden",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "heavy-slam",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "tackle",
+          "learn": 3,
+          "plus": 6
+        },
+        {
+          "move": "curse",
+          "learn": 9,
+          "plus": 12
+        },
+        {
+          "move": "icy-wind",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "protect",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "bite",
+          "learn": 21,
+          "plus": 24
+        },
+        {
+          "move": "ice-fang",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "iron-defense",
+          "learn": 27,
+          "plus": 30
+        },
+        {
+          "move": "recover",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "crunch",
+          "learn": 33,
+          "plus": 36
+        },
+        {
+          "move": "take-down",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "rock-blast",
+          "learn": 39,
+          "plus": 42
+        },
+        {
+          "move": "double-edge",
+          "learn": 42,
+          "plus": 45
+        },
+        {
+          "move": "stone-edge",
+          "learn": 46,
+          "plus": 49
+        },
+        {
+          "move": "iron-head",
+          "learn": 48,
+          "plus": 51
+        },
+        {
+          "move": "blizzard",
+          "learn": 54,
+          "plus": 57
+        }
+      ],
+      "tm": [
+        "tm12",
+        "tm13",
+        "tm15",
+        "tm17",
+        "tm25",
+        "tm28",
+        "tm33",
+        "tm35",
+        "tm36",
+        "tm37",
+        "tm44",
+        "tm49",
+        "tm55",
+        "tm56",
+        "tm58",
+        "tm65",
+        "tm69",
+        "tm73",
+        "tm78",
+        "tm80",
+        "tm84",
+        "tm85",
+        "tm91",
+        "tm96",
+        "tm105",
+        "tm109",
+        "tm110",
+        "tm120",
+        "tm146",
+        "tm149",
+        "tm155",
+        "tm156"
       ]
     }
   ]

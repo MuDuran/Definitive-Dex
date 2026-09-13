@@ -1,0 +1,454 @@
+{
+  "source": "Bulbapedia \"Gigantamax\" article (revid 4624145)",
+  "capturedAt": "2026-09-13",
+  "revid": 4624145,
+  "games": [
+    "sword",
+    "shield"
+  ],
+  "rowCount": 33,
+  "speciesCount": 32,
+  "rosterCountSource": {
+    "title": "Gigantamax",
+    "revid": 4624145,
+    "quote": "There are 32 species of Pokémon that are capable of Gigantamaxing, and there are 33 different Gigantamax forms."
+  },
+  "eternamaxExclusion": {
+    "title": "Eternamax",
+    "revid": 4484741,
+    "quote": "Unlike [[Dynamax]] or [[Gigantamax]], the transformation is unobtainable to the player, but appears when {{m|Eternabeam}} is used."
+  },
+  "rows": [
+    {
+      "ndex": 6,
+      "species": "Charizard",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "charizard-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 12,
+      "species": "Butterfree",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "butterfree-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 25,
+      "species": "Pikachu",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "pikachu-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 52,
+      "species": "Meowth",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "meowth-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 68,
+      "species": "Machamp",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "machamp-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 94,
+      "species": "Gengar",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "gengar-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 99,
+      "species": "Kingler",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "kingler-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 131,
+      "species": "Lapras",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "lapras-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 133,
+      "species": "Eevee",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "eevee-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 143,
+      "species": "Snorlax",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "snorlax-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 569,
+      "species": "Garbodor",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "garbodor-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 809,
+      "species": "Melmetal",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "melmetal-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 823,
+      "species": "Corviknight",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "corviknight-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 826,
+      "species": "Orbeetle",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "orbeetle-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 834,
+      "species": "Drednaw",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "drednaw-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 839,
+      "species": "Coalossal",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "coalossal-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 841,
+      "species": "Flapple",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "flapple-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 842,
+      "species": "Appletun",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "appletun-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 844,
+      "species": "Sandaconda",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "sandaconda-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 849,
+      "species": "Toxtricity",
+      "formLabel": "(Both forms)",
+      "isleOfArmor": false,
+      "slugs": [
+        "toxtricity-amped-gmax",
+        "toxtricity-low-key-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "note": "The same sentence continues: \"{{p|Urshifu}} has two Gigantamax forms depending on its form (though {{p|Alcremie}} and {{p|Toxtricity}} have one Gigantamax form regardless of their form).\" This row is still counted ONCE in rowCount/speciesCount, matching that framing; `slugs` lists both PokeAPI varieties (toxtricity-amped-gmax, toxtricity-low-key-gmax) because each base forme keeps its own ability/stat block even while Gigantamaxed, and dex-forms.json's galar Toxtricity row cites the same two slugs for consistency (fix 21)."
+    },
+    {
+      "ndex": 851,
+      "species": "Centiskorch",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "centiskorch-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 858,
+      "species": "Hatterene",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "hatterene-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 861,
+      "species": "Grimmsnarl",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "grimmsnarl-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 869,
+      "species": "Alcremie",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "alcremie-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 879,
+      "species": "Copperajah",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "copperajah-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 884,
+      "species": "Duraludon",
+      "formLabel": null,
+      "isleOfArmor": false,
+      "slugs": [
+        "duraludon-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 3,
+      "species": "Venusaur",
+      "formLabel": null,
+      "isleOfArmor": true,
+      "slugs": [
+        "venusaur-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 9,
+      "species": "Blastoise",
+      "formLabel": null,
+      "isleOfArmor": true,
+      "slugs": [
+        "blastoise-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 812,
+      "species": "Rillaboom",
+      "formLabel": null,
+      "isleOfArmor": true,
+      "slugs": [
+        "rillaboom-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 815,
+      "species": "Cinderace",
+      "formLabel": null,
+      "isleOfArmor": true,
+      "slugs": [
+        "cinderace-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 818,
+      "species": "Inteleon",
+      "formLabel": null,
+      "isleOfArmor": true,
+      "slugs": [
+        "inteleon-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 892,
+      "species": "Urshifu",
+      "formLabel": "Single Strike Style",
+      "isleOfArmor": true,
+      "slugs": [
+        "urshifu-single-strike-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    },
+    {
+      "ndex": 892,
+      "species": "Urshifu",
+      "formLabel": "Rapid Strike Style",
+      "isleOfArmor": true,
+      "slugs": [
+        "urshifu-rapid-strike-gmax"
+      ],
+      "games": [
+        "sword",
+        "shield"
+      ]
+    }
+  ]
+}

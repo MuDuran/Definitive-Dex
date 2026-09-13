@@ -829,6 +829,277 @@ for (const [gameId, key] of Object.entries(GAME_SPRITE_KEY)) {
   }
 }
 
+// -- Form (non-default variety) sprites (M16-A2 Job 1, fix round 1) --------
+//
+// Verifies src/data/sprites/forms/*.json, seeded by seed-sprites.mjs's
+// FORM_VARIETIES table -- which, as of fix round 1, is itself DERIVED
+// from src/data/forms/registry.json (owned by the M16-A implementer,
+// the single source of truth for which forms exist at all -- see
+// seed-sprites.mjs's header comment on why the earlier hand-maintained
+// table undercounted the Mega/Primal set by 6 rows). This gate mirrors
+// that: it reads registry.json directly (NOT seed-sprites.mjs's source
+// text, and NOT by importing seed-sprites.mjs, which would trigger a
+// full re-seed as a side effect of import) as the expected-slug source
+// of truth, so a drift between the seeded files and the registry is
+// caught here independently of whatever seed-sprites.mjs itself did.
+//
+// Checks:
+//   1. Registry shape: pinned per-kind counts (regional 58, partner 2,
+//      alternate 2, mega 97, primal 2, gigantamax 34 = 195 total),
+//      confirmed live 2026-09-13 fix round 1 -- any registry drift from
+//      this is a deliberate, reviewed change, not silent drift.
+//   2. forms/default.json coverage: exactly every registry slug minus
+//      the documented FORM_DEFAULT_MISSING exception(s) (currently just
+//      zygarde-mega -- PokeAPI's sprites.front_default is genuinely null
+//      for this variety, re-verified live below on every online run so
+//      the allowlist can't go stale).
+//   3. Every forms/<bucket>.json key is a slug that's actually in the
+//      registry (no stray/renamed entries).
+// Species sprite files (the per-national-id keys/default.json checked
+// earlier in this file) must stay byte-identical to their pinned
+// checksums below -- Job 1 is an ADDITIVE second pass, never a rewrite
+// of the species pass.
+
+const REGISTRY_PATH = join(__dirname, "..", "src", "data", "forms", "registry.json");
+
+let registry = [];
+try {
+  registry = JSON.parse(readFileSync(REGISTRY_PATH, "utf8"));
+  if (!Array.isArray(registry)) throw new Error("not an array");
+} catch (err) {
+  fail(`forms: could not load src/data/forms/registry.json -- ${err.message}`);
+}
+
+// Registry shape pin (fix round 1's final, coordinator-confirmed counts).
+{
+  const byKind = {};
+  for (const row of registry) byKind[row.kind] = (byKind[row.kind] ?? 0) + 1;
+  const EXPECTED_KIND_COUNTS = { regional: 58, partner: 2, alternate: 2, mega: 97, primal: 2, gigantamax: 34 };
+  const expectedTotal = Object.values(EXPECTED_KIND_COUNTS).reduce((a, b) => a + b, 0);
+  let kindMismatches = 0;
+  const details = [];
+  for (const [kind, expected] of Object.entries(EXPECTED_KIND_COUNTS)) {
+    const got = byKind[kind] ?? 0;
+    if (got !== expected) {
+      kindMismatches++;
+      details.push(`${kind}: expected ${expected}, got ${got}`);
+    }
+  }
+  const extraKinds = Object.keys(byKind).filter((k) => !(k in EXPECTED_KIND_COUNTS));
+  for (const k of extraKinds) {
+    kindMismatches++;
+    details.push(`unexpected kind "${k}": ${byKind[k]} row(s)`);
+  }
+  if (registry.length === expectedTotal && kindMismatches === 0) {
+    pass(`forms: registry.json has exactly ${expectedTotal} rows matching the pinned per-kind breakdown (${JSON.stringify(EXPECTED_KIND_COUNTS)})`);
+  } else {
+    fail(`forms: registry.json shape mismatch (total=${registry.length}, expected ${expectedTotal}) -- ${details.join("; ")}`);
+  }
+}
+
+const formVarieties = registry.map((row) => [row.slug, row.pokemonId]);
+const formSlugSet = new Set(formVarieties.map(([slug]) => slug));
+{
+  const uniqueSlugs = new Set(formVarieties.map(([slug]) => slug));
+  if (uniqueSlugs.size === formVarieties.length) {
+    pass(`forms: registry.json has no duplicate slugs (${formVarieties.length} unique)`);
+  } else {
+    fail(`forms: registry.json has duplicate slugs (${formVarieties.length} rows, ${uniqueSlugs.size} unique)`);
+  }
+}
+
+const formDefaultMissing = ["zygarde-mega"];
+{
+  const seedScriptText = readFileSync(join(__dirname, "seed-sprites.mjs"), "utf8");
+  const m = /export const FORM_DEFAULT_MISSING = \[([\s\S]*?)\];/.exec(seedScriptText);
+  const seederMissing = m ? [...m[1].matchAll(/"([a-z0-9-]+)"/g)].map((x) => x[1]) : [];
+  if (JSON.stringify(seederMissing) === JSON.stringify(formDefaultMissing)) {
+    pass(`forms: seed-sprites.mjs's FORM_DEFAULT_MISSING matches this gate's expectation (${JSON.stringify(formDefaultMissing)})`);
+  } else {
+    fail(`forms: seed-sprites.mjs's FORM_DEFAULT_MISSING is ${JSON.stringify(seederMissing)}, this gate expects ${JSON.stringify(formDefaultMissing)}`);
+  }
+}
+
+const FORMS_DIR = join(DATA_DIR, "forms");
+const formData = {};
+for (const key of ["x-y", "omegaruby-alphasapphire", "ultra-sun-ultra-moon", "scarlet-violet", "default"]) {
+  try {
+    formData[key] = JSON.parse(readFileSync(join(FORMS_DIR, `${key}.json`), "utf8"));
+  } catch (err) {
+    fail(`forms/${key}.json: could not load -- ${err.message}`);
+    formData[key] = {};
+  }
+}
+
+// forms/default.json coverage: exactly every registry slug minus the
+// documented FORM_DEFAULT_MISSING exception(s).
+{
+  const expectedSlugs = new Set([...formSlugSet].filter((s) => !formDefaultMissing.includes(s)));
+  const actualSlugs = new Set(Object.keys(formData.default));
+  const missingFromFile = [...expectedSlugs].filter((s) => !actualSlugs.has(s));
+  const extraInFile = [...actualSlugs].filter((s) => !expectedSlugs.has(s));
+  if (missingFromFile.length === 0 && extraInFile.length === 0) {
+    pass(`forms/default.json: exact coverage (${actualSlugs.size} of ${formSlugSet.size} registry slugs, ${formDefaultMissing.join(", ")} documented as missing)`);
+  } else {
+    fail(
+      `forms/default.json: coverage mismatch -- missingFromFile=${JSON.stringify(missingFromFile)}, extraInFile=${JSON.stringify(extraInFile)}`
+    );
+  }
+}
+
+// -- Review fix: URL filename must match THIS slug's own registry
+// pokemonId ---------------------------------------------------------------
+// A reviewer demonstrated that swapping a form's URL for a DIFFERENT
+// valid sprite id (same host, HTTP 200, real PNG) sailed past every check
+// above -- host/coverage/live-fetch all still pass because they never
+// look at WHICH id the URL actually points to. Every seeded URL's
+// filename is `<pokemonId>.png` (see seed-sprites.mjs's fetchPokemon/
+// writeOut path), so this asserts, for every slug in every bucket
+// (including forms/default.json), that the URL's basename is EXACTLY
+// `${registryPokemonId(slug)}.png` -- a swapped-in sibling id fails this
+// even though it's a perfectly valid, live, same-host sprite for some
+// OTHER slug.
+const pokemonIdBySlug = new Map(formVarieties.map(([slug, id]) => [slug, id]));
+function checkFilenameMatchesSlug(bucketKey, map) {
+  let mismatches = 0;
+  const details = [];
+  for (const [slug, url] of Object.entries(map)) {
+    if (!url) continue; // already reported as a bad/empty URL elsewhere
+    const expectedId = pokemonIdBySlug.get(slug);
+    if (expectedId === undefined) continue; // already reported as an unknown slug elsewhere
+    const expectedFilename = `${expectedId}.png`;
+    const actualFilename = url.split("/").pop();
+    if (actualFilename !== expectedFilename) {
+      mismatches++;
+      details.push(`${slug}: expected filename "${expectedFilename}", got "${actualFilename}" (url=${url})`);
+    }
+  }
+  if (mismatches === 0) {
+    pass(`forms/${bucketKey}.json: every URL's filename matches its own slug's registry pokemonId`);
+  } else {
+    fail(`forms/${bucketKey}.json: ${mismatches} URL(s) with a filename NOT matching their slug's registry pokemonId -- ${details.slice(0, 10).join("; ")}`);
+  }
+}
+checkFilenameMatchesSlug("default", formData.default);
+
+// Bucket keys must be a subset of the registry's own slugs.
+for (const key of ["x-y", "omegaruby-alphasapphire", "ultra-sun-ultra-moon", "scarlet-violet"]) {
+  const slugs = Object.keys(formData[key]);
+  const bad = slugs.filter((s) => !formSlugSet.has(s));
+  if (bad.length === 0) {
+    pass(`forms/${key}.json: all ${slugs.length} keys are known registry slugs`);
+  } else {
+    fail(`forms/${key}.json: ${bad.length} key(s) not in registry.json: ${bad.join(", ")}`);
+  }
+  const badUrls = Object.values(formData[key]).filter((url) => !url || new URL(url).hostname !== "raw.githubusercontent.com");
+  if (badUrls.length === 0) {
+    pass(`forms/${key}.json: all URLs non-empty and on the allowed host`);
+  } else {
+    fail(`forms/${key}.json: ${badUrls.length} bad/empty URL(s)`);
+  }
+  checkFilenameMatchesSlug(key, formData[key]);
+}
+
+// Live HTTP sample: 12 random (slug, bucket) URLs re-checked against
+// PokeAPI's sprite CDN, same PASS/FAIL shape as the species-level
+// sample above. Deterministic seed-free sample: every 15th present
+// entry per bucket, capped at 12 total, so re-runs sample consistently
+// without needing a PRNG.
+if (OFFLINE) {
+  report.push("SKIPPED (offline): forms live HTTP sample (12 sprite URLs)");
+} else {
+  const sample = [];
+  for (const key of ["x-y", "omegaruby-alphasapphire", "ultra-sun-ultra-moon", "scarlet-violet", "default"]) {
+    const entries = Object.entries(formData[key]);
+    for (let i = 0; i < entries.length && sample.length < 12; i += 15) {
+      sample.push([key, entries[i][0], entries[i][1]]);
+    }
+    if (sample.length >= 12) break;
+  }
+  for (const [key, slug, url] of sample.slice(0, 12)) {
+    try {
+      let res = await fetch(url, { method: "HEAD" });
+      if (!res.ok) res = await fetch(url);
+      const contentType = res.headers.get("content-type") ?? "";
+      if (res.ok && contentType.includes("image/png")) {
+        pass(`forms live check ${key} "${slug}": HTTP ${res.status}, content-type ${contentType} -> ${url}`);
+      } else {
+        fail(`forms live check ${key} "${slug}": HTTP ${res.status}, content-type ${contentType} -> ${url}`);
+      }
+    } catch (err) {
+      fail(`forms live check ${key} "${slug}": request error ${err.message} -> ${url}`);
+    }
+  }
+
+  // Re-verify the documented zygarde-mega exception is still a genuine
+  // upstream gap and not a stale allowlist entry.
+  for (const slug of formDefaultMissing) {
+    const entry = formVarieties.find(([s]) => s === slug);
+    if (!entry) {
+      fail(`forms: FORM_DEFAULT_MISSING slug "${slug}" not found in registry.json`);
+      continue;
+    }
+    try {
+      const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${entry[1]}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (data.sprites?.front_default) {
+        fail(`forms: "${slug}" now HAS a live front_default -- FORM_DEFAULT_MISSING/seeder allowlist is stale, remove it and re-seed`);
+      } else {
+        pass(`forms: "${slug}" confirmed live to still have a null sprites.front_default (documented brief discrepancy still holds)`);
+      }
+    } catch (err) {
+      fail(`forms: live re-check of "${slug}" failed -- ${err.message}`);
+    }
+  }
+}
+
+// -- Species sprite files must remain byte-identical (Job 1 is additive) ---
+// Pinned sha256 checksums, captured immediately before Job 1's first
+// seed-sprites.mjs run that added the forms/ output (2026-09-13, base
+// commit bc4f3ff). Any drift here means the forms extension somehow
+// touched the species-keyed pass, which it must never do.
+const EXPECTED_SPECIES_SHA256 = {
+  "black-white": "2c1deedb861da6975f734e37fe36b16f82f864bcd89b073a170cd697899cca11",
+  "brilliant-diamond-shining-pearl": "eacef81d7cf363565be13e47486d3436fd1ad43065288dde5ed667398d900409",
+  crystal: "07a587951b25f36748d1fe7f7f44f4243ba85d8cbb556ebadcd2ccaf9d30b189",
+  default: "f604fe496112d7be7512ab96a9ff648d207e8e34273d664358d85063b9a48ca9",
+  "diamond-pearl": "b9931227895c7a33db2a3df0f2ee7be514db5a1ebadc0e3b9da7fd8bae8cbfbc",
+  emerald: "7c8a82a9ab9f57992282c9c8bc45d94984e17f2ec6148d8720546e582b4001ab",
+  "firered-leafgreen": "aa79aa858cf72866c6602a3c0471a9cb1659ad26df9e4ee18cd754e40b4cef69",
+  gold: "dee001952ae0add5763b083d0570f6c0e371f5dab5e88d6187bbd1e0e60460ba",
+  "heartgold-soulsilver": "789c52724cc52493ae2ba95ee285fefa692aa304169b97de62a73335d63d82af",
+  "omegaruby-alphasapphire": "1a18604fa72309a65ea311d894b3d650f8f9855532b998495d83a97743eb3b0a",
+  platinum: "ecd60bd6a59cc2529274f10c50ed842dbd6468b27c6c0c75b462c68e46c489fc",
+  "red-blue": "190a9891cbb2f570fa2e24803190975bc165eb424c68bdfa34f233cb18d26c75",
+  "ruby-sapphire": "1a478741ef6663153e0f0a0620600095aab203fb06c20adef6de71be23396c7a",
+  "scarlet-violet": "918e7826b428f47d963a4b5394bec0af8a283cde76956a20bd1c12c8a12bb7b9",
+  silver: "10a5803297f7cf9dbb37183a194cdd2c7366a87d47d6fa75b3a29a5744da7dc2",
+  "ultra-sun-ultra-moon": "66265babfc84cc65fc76db950ec6c0e17c27548621ad3fb3bb14ad5e3e9b87e4",
+  "x-y": "bb45bd55aa41c44f325433f66e08b5e62d2736bdcf7366ceaed4dfb1f927678c",
+  yellow: "f41ba7e8962c86cb956358bec141df92a41134e57c09e12a1893d414d3e74ef6"
+};
+{
+  const { createHash } = await import("node:crypto");
+  let mismatches = 0;
+  for (const [key, expected] of Object.entries(EXPECTED_SPECIES_SHA256)) {
+    const filePath = join(DATA_DIR, `${key}.json`);
+    if (!existsSync(filePath)) {
+      fail(`species checksum: src/data/sprites/${key}.json missing`);
+      mismatches++;
+      continue;
+    }
+    const actual = createHash("sha256").update(readFileSync(filePath)).digest("hex");
+    if (actual !== expected) {
+      fail(`species checksum: src/data/sprites/${key}.json changed (expected ${expected}, got ${actual})`);
+      mismatches++;
+    }
+  }
+  if (mismatches === 0) {
+    pass(`species sprite files: all ${Object.keys(EXPECTED_SPECIES_SHA256).length} files byte-identical to their pinned checksums (Job 1 is additive-only)`);
+  }
+}
+
 // -- Summary ------------------------------------------------------------
 
 console.log(report.join("\n"));
