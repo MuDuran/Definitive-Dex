@@ -27,7 +27,7 @@ import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from 
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, STAGED_GENS } from "./lib/gen-config.mjs";
-import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
+import { CACHE_DIR, ensureCacheDir, fetchJsonCached } from "./lib/cache.mjs";
 
 // Gens this gate cross-checks: every key in GEN_MAX_MOVE_ID (data can
 // lead TARGET_GENS/GENERATIONS -- see gen-config.mjs's staging-rule
@@ -427,6 +427,384 @@ function validateM14bPinnedCountsAndValues() {
   } else {
     check("frozen fixture legends-arceus-moves-2026-09-12.json exists", existsSync(fixturePath));
   }
+
+  return { report: localReport, failures: localFailures };
+}
+
+// --- M15-B2: Legends: Z-A real-time move dataset gates ------------------
+//
+// Fully offline (reads only src/data/moves/legends-za.json and
+// scripts/fixtures/legends-za-moves-2026-09-13.json -- no network).
+// Structural schema checks, pinned counts, a fixture<->generated diff
+// (re-deriving the 340 base rows from the frozen fixture's 786 rows the
+// same way scripts/seed-za-moves.mjs does, independent of trusting the
+// seeder ran correctly), the Growth->Grass/Nihil Light findings, 8
+// named-value spot checks (quoting the wikitext cells, mirroring the
+// legends-arceus named-value checks above), and the Plus/Rogue coverage
+// facts scripts/seed-za-moves.mjs computed at seed time.
+function validateZaMovesFile() {
+  const localReport = [];
+  let localFailures = 0;
+  const check = (label, ok, detail = "") => {
+    localReport.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+    if (!ok) localFailures++;
+  };
+
+  const zaPath = join(MOVES_DIR, "legends-za.json");
+  const fixturePath = join(__dirname, "..", "scripts", "fixtures", "legends-za-moves-2026-09-13.json");
+
+  check("src/data/moves/legends-za.json exists", existsSync(zaPath));
+  check("scripts/fixtures/legends-za-moves-2026-09-13.json exists", existsSync(fixturePath));
+  if (!existsSync(zaPath) || !existsSync(fixturePath)) {
+    return { report: localReport, failures: localFailures };
+  }
+
+  const za = JSON.parse(readFileSync(zaPath, "utf8"));
+  const fixture = JSON.parse(readFileSync(fixturePath, "utf8"));
+
+  // 1. Structural schema checks.
+  const REQUIRED_FIELDS = [
+    "id",
+    "pokeapiId",
+    "name",
+    "displayName",
+    "type",
+    "category",
+    "power",
+    "multiHit",
+    "duration",
+    "cooldown",
+    "frames",
+    "range"
+  ];
+  check("legends-za.json has a `moves` array", Array.isArray(za.moves));
+  const moves = Array.isArray(za.moves) ? za.moves : [];
+  // `synthetic: true` is an OPTIONAL extra key (M15-B2 review nit),
+  // present only on Nihil Light (the one non-PokeAPI-backed move) --
+  // every move must have all of REQUIRED_FIELDS, plus at most that one
+  // extra key, and if present it must be exactly `synthetic: true`.
+  check(
+    "every move has exactly the required fields, plus at most the optional `synthetic: true`",
+    moves.every((m) => {
+      const keys = Object.keys(m);
+      const extras = keys.filter((k) => !REQUIRED_FIELDS.includes(k));
+      const extrasOk = extras.length === 0 || (extras.length === 1 && extras[0] === "synthetic" && m.synthetic === true);
+      return REQUIRED_FIELDS.every((f) => keys.includes(f)) && extrasOk;
+    })
+  );
+  check(
+    "`synthetic: true` is set on exactly the moves with pokeapiId: null (and never elsewhere)",
+    moves.every((m) => (m.pokeapiId === null ? m.synthetic === true : m.synthetic === undefined))
+  );
+  check(
+    "every move's `frames` has exactly {windUp, exec}",
+    moves.every((m) => m.frames && Object.keys(m.frames).sort().join(",") === "exec,windUp")
+  );
+  check(
+    "every move's `range` has exactly {min, max, effective}",
+    moves.every((m) => m.range && Object.keys(m.range).sort().join(",") === "effective,max,min")
+  );
+  const numericOrNullFields = ["power", "multiHit", "duration", "cooldown"];
+  check(
+    "power/multiHit/duration/cooldown are each a finite number or null (never NaN/undefined/string)",
+    moves.every((m) =>
+      numericOrNullFields.every((f) => m[f] === null || (typeof m[f] === "number" && Number.isFinite(m[f])))
+    )
+  );
+  check(
+    "frames.windUp/frames.exec and range.min/max/effective are each a finite number or null",
+    moves.every(
+      (m) =>
+        [m.frames.windUp, m.frames.exec, m.range.min, m.range.max, m.range.effective].every(
+          (v) => v === null || (typeof v === "number" && Number.isFinite(v))
+        )
+    )
+  );
+  check(
+    "every move's id is a positive integer",
+    moves.every((m) => Number.isInteger(m.id) && m.id > 0)
+  );
+  check(
+    "ids are sorted ascending with no duplicates",
+    sortedUniqueInts(moves.map((m) => m.id))
+  );
+  check(
+    "pokeapiId is either null or a positive integer, never NaN",
+    moves.every((m) => m.pokeapiId === null || (Number.isInteger(m.pokeapiId) && m.pokeapiId > 0))
+  );
+  check(
+    "exactly one move has pokeapiId: null (Nihil Light -- no PokeAPI move exists for it)",
+    moves.filter((m) => m.pokeapiId === null).length === 1 &&
+      moves.find((m) => m.pokeapiId === null)?.displayName === "Nihil Light"
+  );
+
+  // 2. Pinned counts (recomputed from the fixture, not trusted blindly).
+  check("legends-za.json has exactly 340 base moves", moves.length === 340, `got ${moves.length}`);
+  check("fixture has exactly 786 total rows (340 base + 340 plus + 106 rogue)", fixture.rowCount === 786, `got ${fixture.rowCount}`);
+  check(
+    "fixture counts recompute to base=340, plus=340, rogue=106",
+    fixture.counts?.base === 340 && fixture.counts?.plus === 340 && fixture.counts?.rogue === 106,
+    JSON.stringify(fixture.counts)
+  );
+  const recount = { base: 0, plus: 0, rogue: 0 };
+  for (const row of fixture.rows ?? []) recount[row.variant] = (recount[row.variant] ?? 0) + 1;
+  check(
+    "fixture rows independently recount to the same base=340/plus=340/rogue=106 split",
+    recount.base === 340 && recount.plus === 340 && recount.rogue === 106,
+    JSON.stringify(recount)
+  );
+
+  // 3. Fixture <-> generated diff: independently re-derive the 340 base
+  // rows from the fixture's 786 raw rows and diff against the shipped
+  // file, the same way validateM14bPinnedCountsAndValues() above does
+  // for legends-arceus's override file.
+  function slugify(name) {
+    return name
+      .toLowerCase()
+      .replace(/['’.]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+  const pokeapiIdByName = new Map(moves.map((m) => [m.name, m.pokeapiId]));
+  const baseRows = (fixture.rows ?? []).filter((r) => r.variant === "base");
+  const recomputed = baseRows
+    .map((r) => {
+      const name = slugify(r.displayName);
+      const pokeapiId = pokeapiIdByName.get(name) ?? null;
+      return {
+        id: pokeapiId ?? r.index,
+        pokeapiId,
+        name,
+        displayName: r.displayName,
+        type: r.type,
+        category: r.category,
+        power: r.power,
+        multiHit: r.multiHit,
+        duration: r.duration,
+        cooldown: r.cooldown,
+        frames: { windUp: r.windUp, exec: r.exec },
+        range: { min: r.min, max: r.max, effective: r.effective },
+        ...(pokeapiId === null ? { synthetic: true } : {})
+      };
+    })
+    .sort((a, b) => a.id - b.id);
+  const shipped = [...moves].sort((a, b) => a.id - b.id);
+  check("frozen fixture <-> generated legends-za.json diff is empty", JSON.stringify(recomputed) === JSON.stringify(shipped));
+
+  // 4. Growth->Grass, Nihil Light flagged (already partly covered above;
+  // this asserts the SPECIFIC values, not just "exactly one null").
+  const growth = moves.find((m) => m.name === "growth");
+  check("Growth's Z-A type is grass (Bulbapedia: 'Growth had its type changed from Normal to Grass')", growth?.type === "grass", JSON.stringify(growth));
+  const nihilLight = moves.find((m) => m.displayName === "Nihil Light");
+  check(
+    "Nihil Light is flagged: pokeapiId null, id falls back to its Bulbapedia index (920), synthetic: true",
+    nihilLight?.pokeapiId === null && nihilLight?.id === 920 && nihilLight?.synthetic === true,
+    JSON.stringify(nihilLight)
+  );
+
+  // 5. Named-value spot checks -- quoting the wikitext cells (via the
+  // frozen fixture) for 8 moves named in the task brief.
+  const NAMED = {
+    tackle: { power: 40, duration: null, cooldown: 4, windUp: 1, exec: 20, min: 0.5, max: 1.5, effective: 99 },
+    gust: { power: 40, duration: null, cooldown: 6, windUp: 12, exec: 10, min: 1, max: 99, effective: 99 },
+    "fire-punch": { power: 75, duration: null, cooldown: 7, windUp: 10, exec: 20, min: 0.5, max: 2, effective: 99 },
+    "double-edge": { power: 120, duration: null, cooldown: 10, windUp: 15, exec: 20, min: 0, max: 6, effective: 5 },
+    "take-down": { power: 90, duration: null, cooldown: 8, windUp: 15, exec: 24, min: 0, max: 6, effective: 5 },
+    "tail-whip": { power: null, duration: 12, cooldown: 7, windUp: 30, exec: 20, min: 0.5, max: 4, effective: 3 },
+    "body-slam": { power: 85, duration: null, cooldown: 8, windUp: 15, exec: 20, min: 0, max: 2, effective: 99 },
+    "comet-punch": { power: 30, multiHit: 5, duration: 15, cooldown: 6, windUp: 10, exec: 20, min: 0.5, max: 2, effective: 99 }
+  };
+  for (const [name, expected] of Object.entries(NAMED)) {
+    const m = moves.find((mv) => mv.name === name);
+    const actual = m && {
+      power: m.power,
+      ...(expected.multiHit !== undefined ? { multiHit: m.multiHit } : {}),
+      duration: m.duration,
+      cooldown: m.cooldown,
+      windUp: m.frames.windUp,
+      exec: m.frames.exec,
+      min: m.range.min,
+      max: m.range.max,
+      effective: m.range.effective
+    };
+    check(`named-value ${name} matches the Bulbapedia table row`, m && JSON.stringify(actual) === JSON.stringify(expected), JSON.stringify(actual));
+  }
+
+  // 6. Plus/Rogue coverage facts (from the fixture's own frozen
+  // coverage block, recomputed independently here too).
+  const baseIds = new Set(baseRows.map((r) => r.index));
+  const plusRows = (fixture.rows ?? []).filter((r) => r.variant === "plus");
+  const rogueRows = (fixture.rows ?? []).filter((r) => r.variant === "rogue");
+  const plusBaseIds = new Set(plusRows.map((r) => r.index - 1000));
+  const rogueBaseIds = new Set(rogueRows.map((r) => r.index - 2000));
+  const baseWithoutPlus = [...baseIds].filter((id) => !plusBaseIds.has(id));
+  const plusWithoutBase = [...plusBaseIds].filter((id) => !baseIds.has(id));
+  const rogueWithoutBase = [...rogueBaseIds].filter((id) => !baseIds.has(id));
+  check("every base move has a matching Plus row", baseWithoutPlus.length === 0, JSON.stringify(baseWithoutPlus));
+  check("no Plus row lacks a base move", plusWithoutBase.length === 0, JSON.stringify(plusWithoutBase));
+  localReport.push(
+    `INFO: Rogue rows lacking a base move: ${rogueWithoutBase.length} (${JSON.stringify(rogueWithoutBase)}) -- ` +
+      "not a failure (a Rogue-only move id is possible; recorded as a finding, per the fixture's own coverage block)"
+  );
+  check(
+    "fixture's own frozen coverage block matches this independent recount",
+    JSON.stringify(fixture.coverage?.baseWithoutPlus ?? []) === JSON.stringify(baseWithoutPlus) &&
+      JSON.stringify(fixture.coverage?.plusWithoutBase ?? []) === JSON.stringify(plusWithoutBase) &&
+      JSON.stringify(fixture.coverage?.rogueWithoutBase ?? []) === JSON.stringify(rogueWithoutBase),
+    JSON.stringify(fixture.coverage)
+  );
+
+  return { report: localReport, failures: localFailures };
+}
+
+// --- M15-B2 review (F2): live independent re-parse ----------------------
+//
+// validateZaMovesFile() above only diffs the shipped file against the
+// FROZEN FIXTURE -- a systematic bug in scripts/seed-za-moves.mjs's row
+// parser (its "read a strict 12-line sequence per row" approach) would
+// have baked the same wrong values into both the fixture and the
+// shipped file, and that diff would still show 0 mismatches. This
+// section re-fetches the live Bulbapedia page (cached, same as the
+// seeder) and parses it with a DELIBERATELY DIFFERENT algorithm: rather
+// than reading rows as an ordered sequence of 12 lines, it brace-aware
+// normalizes {{typetable|X}}/{{statustable|Y}} into explicit `|X`/`|Y`
+// pipe-delimited cells, strips {{m|Name}} down to bare `Name` text
+// in-place, flattens the whole row to one line (removing newlines
+// entirely), and only THEN splits on literal "|" to get its cell list --
+// a bug specific to line-counting/positional-index logic would not
+// reproduce here, since this parser never looks at line boundaries at
+// all. Offline-skippable, like every other live-HTTP check in this file.
+function independentlyParseZaMoveRows(wikitext) {
+  const rowBlocks = wikitext.split(/\|-style='background:#fff;'/).slice(1);
+  const rows = [];
+  for (const block of rowBlocks) {
+    const normalized = block
+      .replace(/\{\{m\|([^}]+)\}\}/g, "$1")
+      .replace(/\{\{typetable\|([^}|]+)\}\}/g, "|$1")
+      .replace(/\{\{statustable\|([^}|]+)\}\}/g, "|$1")
+      .replace(/'''<big>\+<\/big>'''/g, "")
+      .replace(/'''<sup>R<\/sup>'''/g, "");
+    const flat = normalized.replace(/\n/g, "");
+    const cells = flat
+      .split("|")
+      .map((c) => c.trim())
+      .filter((c) => c.length > 0);
+    if (cells.length < 12) continue; // trailing non-row wikitext (table-close markers)
+    const [idStr, name, type, category, powerCell, durationCell, cooldownCell, windupCell, execCell, minCell, maxCell, effCell] = cells;
+    if (!/^\d+$/.test(idStr)) continue;
+    const id = Number(idStr);
+
+    function numOrNull(cell) {
+      const t = cell.trim();
+      if (t === "—" || t === "") return null;
+      const v = Number(t.replace(/<sub>×\d+<\/sub>/, "").trim());
+      if (!Number.isFinite(v)) throw new Error(`independent Z-A parser: unparseable cell "${cell}" in row #${id}`);
+      return v;
+    }
+    const multiHitMatch = /<sub>×(\d+)<\/sub>/.exec(powerCell);
+
+    rows.push({
+      index: id,
+      displayName: name,
+      type: type.trim().toLowerCase(),
+      category: category.trim(),
+      power: numOrNull(powerCell),
+      multiHit: multiHitMatch ? Number(multiHitMatch[1]) : null,
+      duration: numOrNull(durationCell),
+      cooldown: numOrNull(cooldownCell),
+      windUp: numOrNull(windupCell),
+      exec: numOrNull(execCell),
+      min: numOrNull(minCell),
+      max: numOrNull(maxCell),
+      effective: numOrNull(effCell)
+    });
+  }
+  return rows;
+}
+
+function slugifyForZaCrossCheck(name) {
+  return name
+    .toLowerCase()
+    .replace(/['’.]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+async function validateZaMovesLiveCrossCheck() {
+  const localReport = [];
+  let localFailures = 0;
+  const check = (label, ok, detail = "") => {
+    localReport.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+    if (!ok) localFailures++;
+  };
+
+  if (OFFLINE) {
+    localReport.push("SKIPPED (offline): live independent Bulbapedia Z-A move-table re-parse + field diff");
+    return { report: localReport, failures: localFailures };
+  }
+
+  const zaPath = join(MOVES_DIR, "legends-za.json");
+  if (!existsSync(zaPath)) {
+    check("src/data/moves/legends-za.json exists (live cross-check)", false);
+    return { report: localReport, failures: localFailures };
+  }
+  const shipped = JSON.parse(readFileSync(zaPath, "utf8")).moves;
+
+  const data = await fetchJsonCached(
+    "https://bulbapedia.bulbagarden.net/w/api.php?" +
+      new URLSearchParams({
+        action: "parse",
+        page: "List of moves in Pokémon Legends: Z-A",
+        prop: "wikitext",
+        format: "json"
+      }).toString(),
+    "bulbapedia-za-moves"
+  );
+  if (data.error) {
+    check("Bulbapedia Z-A move-table page parses (independent re-parse)", false, JSON.stringify(data.error));
+    return { report: localReport, failures: localFailures };
+  }
+  const wikitext = data.parse.wikitext["*"];
+  const rows = independentlyParseZaMoveRows(wikitext);
+
+  check("independent parser: 786 total rows", rows.length === 786, `got ${rows.length}`);
+  const base = rows.filter((r) => r.index < 1000);
+  const plus = rows.filter((r) => r.index >= 1000 && r.index < 2000);
+  const rogue = rows.filter((r) => r.index >= 2000);
+  check(
+    "independent parser: 340 base / 340 plus / 106 rogue",
+    base.length === 340 && plus.length === 340 && rogue.length === 106,
+    `got base=${base.length} plus=${plus.length} rogue=${rogue.length}`
+  );
+
+  const shippedByReconstructedIndex = new Map();
+  for (const m of shipped) shippedByReconstructedIndex.set(slugifyForZaCrossCheck(m.displayName), m);
+
+  const diffs = [];
+  for (const row of base) {
+    const name = slugifyForZaCrossCheck(row.displayName);
+    const shippedMove = shippedByReconstructedIndex.get(name);
+    if (!shippedMove) {
+      diffs.push(`${row.displayName} (#${row.index}): no shipped move found for this name`);
+      continue;
+    }
+    const fields = ["type", "category", "power", "multiHit", "duration", "cooldown"];
+    for (const f of fields) {
+      if (shippedMove[f] !== row[f]) {
+        diffs.push(`${row.displayName}: ${f} shipped=${JSON.stringify(shippedMove[f])} independentParse=${JSON.stringify(row[f])}`);
+      }
+    }
+    if (shippedMove.frames.windUp !== row.windUp) diffs.push(`${row.displayName}: frames.windUp shipped=${shippedMove.frames.windUp} independentParse=${row.windUp}`);
+    if (shippedMove.frames.exec !== row.exec) diffs.push(`${row.displayName}: frames.exec shipped=${shippedMove.frames.exec} independentParse=${row.exec}`);
+    if (shippedMove.range.min !== row.min) diffs.push(`${row.displayName}: range.min shipped=${shippedMove.range.min} independentParse=${row.min}`);
+    if (shippedMove.range.max !== row.max) diffs.push(`${row.displayName}: range.max shipped=${shippedMove.range.max} independentParse=${row.max}`);
+    if (shippedMove.range.effective !== row.effective) diffs.push(`${row.displayName}: range.effective shipped=${shippedMove.range.effective} independentParse=${row.effective}`);
+  }
+  check(
+    "independent live re-parse of all 340 base rows matches shipped legends-za.json field-by-field (0 diffs)",
+    diffs.length === 0,
+    diffs.join("; ")
+  );
 
   return { report: localReport, failures: localFailures };
 }
@@ -1413,15 +1791,31 @@ async function main() {
   console.log("\nBDSP/Legends: Arceus/LGPE pinned counts + named-value checks (M14-b):");
   console.log(m14bValidation.report.join("\n"));
 
+  const zaValidation = validateZaMovesFile();
+  console.log("\nLegends: Z-A real-time move dataset checks (M15-B2):");
+  console.log(zaValidation.report.join("\n"));
+
+  const zaLiveValidation = await validateZaMovesLiveCrossCheck();
+  console.log("\nLegends: Z-A live independent re-parse cross-check (M15-B2 review F2):");
+  console.log(zaLiveValidation.report.join("\n"));
+
   const perMoveChecksRun = unchangedPass + changedChecked + disputes.length + warnings;
-  const checksRun = hard.length + perMoveChecksRun + liveCapChecksRun + rosterValidation.report.length + m14bValidation.report.length;
+  const checksRun =
+    hard.length +
+    perMoveChecksRun +
+    liveCapChecksRun +
+    rosterValidation.report.length +
+    m14bValidation.report.length +
+    zaValidation.report.length +
+    zaLiveValidation.report.length;
   const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
   console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
   if (OFFLINE && checksRun === 0) {
     console.log("OFFLINE: no local checks for this gate — nothing verified");
   }
 
-  const totalFailures = failures.length + hardFail + rosterValidation.failures + m14bValidation.failures;
+  const totalFailures =
+    failures.length + hardFail + rosterValidation.failures + m14bValidation.failures + zaValidation.failures + zaLiveValidation.failures;
   if (totalFailures === 0) {
     console.log(`\nALL CHECKS PASSED${warnings ? ` (${warnings} WARN(S))` : ""}`);
     process.exit(0);

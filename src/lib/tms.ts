@@ -18,6 +18,7 @@ import letsGoPikachuLetsGoEevee from "@/data/tms/lets-go-pikachu-lets-go-eevee.j
 import swordShield from "@/data/tms/sword-shield.json";
 import brilliantDiamondShiningPearl from "@/data/tms/brilliant-diamond-shining-pearl.json";
 import scarletViolet from "@/data/tms/scarlet-violet.json";
+import legendsZa from "@/data/tms/legends-za.json";
 import { GAMES } from "@/lib/games.ts";
 import type { GameId, VersionGroupName } from "@/lib/games";
 
@@ -43,6 +44,13 @@ export interface TmEntry {
   number: number;
   kind: "tm" | "hm" | "tr";
   move: string;
+  /**
+   * M15-B2 review (F3): which DLC wave this TM debuted/is exclusive to,
+   * if any. Optional so every existing TM file (none of which have a
+   * DLC split) stays byte-identical -- only Legends: Z-A's tm108-tm160
+   * (the Mega Dimension DLC's PokeAPI version group) set this today.
+   */
+  dlc?: "mega-dimension";
 }
 
 const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
@@ -93,13 +101,24 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   // NOT separate output files -- their TM data is folded into
   // scarlet-violet's roster above (they're DLC re-record version groups,
   // not separate games); left as empty placeholders since nothing
-  // resolves through these two SpriteKey-style entries directly.
-  // legends-za / mega-dimension roster lands at M15-B2 (107 + 53 = 160).
-  // No GAMES entry references any of these four keys yet, so the
-  // totality assertion below never fires for them.
+  // resolves through these two SpriteKey-style entries directly. No
+  // GAMES entry references either key yet.
   "the-teal-mask": [],
   "the-indigo-disk": [],
-  "legends-za": [],
+  // M15-B2: Legends: Z-A's real 160-TM roster (union of PokeAPI's
+  // legends-za (tm01-tm107) + mega-dimension (tm108-tm160) version
+  // groups -- see scripts/seed-tms.mjs's seedLegendsZa() header
+  // comment). No GAMES entry references this key yet (legends-za isn't
+  // registered as a game -- staged ahead of registration, same pattern
+  // as scarlet-violet before its own registration), so the totality
+  // assertion below never fires for it.
+  "legends-za": legendsZa as TmEntry[],
+  // "mega-dimension" is Legends: Z-A's Mega Dimension DLC -- a PokeAPI
+  // version group, not a separate core-series game (see the M15 plan's
+  // VersionGroupName table) -- so it stays `[]` permanently, exactly
+  // like the-teal-mask/the-indigo-disk above: its TM slots (tm108-160)
+  // are folded into legends-za's roster, not a distinct file. No GAMES
+  // entry will ever reference this key.
   "mega-dimension": []
 };
 

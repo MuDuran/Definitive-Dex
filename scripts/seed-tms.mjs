@@ -553,6 +553,89 @@ function seedScarletViolet(machines) {
   return entries;
 }
 
+// ---------------------------------------------------------------------
+// M15-B2 (Legends: Z-A): unlike scarlet-violet's three-version-group
+// OVERLAPPING union above, Z-A's roster is a union of exactly two
+// DISJOINT version groups -- live-verified 2026-09-13 by probing
+// /machine/{id} across the id range: "legends-za" holds machine ids
+// 2213-2319 (tm01-tm107, 107 records) and "mega-dimension" (the Mega
+// Dimension DLC, live only as its own PokeAPI version group -- not a
+// separate game, see src/lib/tms.ts) holds ids 2320-2372 (tm108-tm160,
+// 53 records). No TM slot appears in both groups, so the "assert no
+// slot disagreement" check below is expected to never fire for this
+// group (unlike scarlet-violet, where it's a live possibility) -- kept
+// anyway as a structural guarantee rather than assuming the split stays
+// clean forever.
+//
+// Machine labels are used verbatim as PokeAPI returns them (tm01..tm160,
+// width matching PokeAPI's own zero-padding -- 2-digit throughout, per
+// scripts/verify-tms.mjs's "labels are widths as PokeAPI stores them,
+// not a display convention" precedent for scarlet-violet).
+//
+// Cross-checked against Bulbapedia's "List of TMs in Pokémon Legends:
+// Z-A" (160 {{Tmlist/locZA|NNN|Move|Type|Category|Power|Cooldown|
+// Wind-up|Location|Price?}} rows) for full slot->move equality, and
+// against src/data/moves/legends-za.json (M15-B2's move dataset, same
+// milestone) for Power/Cooldown/Wind-up agreement -- see
+// scripts/verify-tms.mjs's live diff checks, which is also where the
+// documented TM108 Comet Punch cell-shift disagreement (this page's
+// Cooldown/Wind-up columns hold the move list's Duration/Cooldown
+// values instead, per the M15-B0 spike) is recorded as an adjudicated
+// exception (the move dataset is authoritative).
+const ZA_VERSION_GROUPS = ["legends-za", "mega-dimension"];
+const ZA_EXPECTED_COUNT = 160;
+
+function seedLegendsZa(machines) {
+  const bySlot = new Map();
+  for (const machine of machines) {
+    const vg = machine.version_group.name;
+    if (!ZA_VERSION_GROUPS.includes(vg)) continue;
+    const item = machine.item.name;
+    if (!bySlot.has(item)) bySlot.set(item, new Map());
+    bySlot.get(item).set(vg, machine.move.name);
+  }
+
+  const disagreements = [];
+  const entries = [];
+  for (const [item, byVgMove] of bySlot) {
+    const moves = new Set(byVgMove.values());
+    if (moves.size > 1) {
+      disagreements.push({ item, byVgMove: Object.fromEntries(byVgMove) });
+      continue;
+    }
+    const { kind, number } = parseItem(item);
+    if (kind !== "tm") {
+      throw new Error(`legends-za: unexpected non-TM machine "${item}" among legends-za/mega-dimension`);
+    }
+    // M15-B2 review (F3): tag each entry with the PokeAPI version group
+    // it actually came from, so tm108-tm160 (exclusively sourced from
+    // "mega-dimension") carry `dlc: "mega-dimension"` -- a slot can only
+    // ever have one source vg here (the disagreement branch above throws
+    // before reaching this line otherwise), so `[...byVgMove.keys()][0]`
+    // is unambiguous.
+    const vg = [...byVgMove.keys()][0];
+    const entry = { machine: item, number, kind, move: [...moves][0] };
+    if (vg === "mega-dimension") entry.dlc = "mega-dimension";
+    entries.push(entry);
+  }
+
+  if (disagreements.length > 0) {
+    throw new Error(
+      `legends-za: ${disagreements.length} TM slot(s) disagree across legends-za/mega-dimension -- Bulbapedia must adjudicate before seeding: ${JSON.stringify(disagreements)}`
+    );
+  }
+
+  entries.sort((a, b) => a.number - b.number);
+  if (entries.length !== ZA_EXPECTED_COUNT) {
+    throw new Error(`legends-za: expected ${ZA_EXPECTED_COUNT} TMs (union of legends-za + mega-dimension), built ${entries.length}`);
+  }
+  const numbers = new Set(entries.map((e) => e.number));
+  for (let n = 1; n <= ZA_EXPECTED_COUNT; n++) {
+    if (!numbers.has(n)) throw new Error(`legends-za: missing TM${n} from the union`);
+  }
+  return entries;
+}
+
 async function main() {
   const ids = await fetchAllMachineIds();
   console.log(`Fetching ${ids.length} machines from PokeAPI (cache: ${CACHE_DIR}) ...`);
@@ -627,6 +710,12 @@ async function main() {
   const svEntries = seedScarletViolet(machines);
   writeOut(join(OUT_DIR, "scarlet-violet.json"), JSON.stringify(svEntries), DRY_RUN);
   console.log(`scarlet-violet.json: ${svEntries.length} TMs, 0 HMs, 0 TRs (union of scarlet-violet/the-teal-mask/the-indigo-disk)`);
+
+  // Legends: Z-A (M15-B2): PokeAPI-sourced, unioned across two disjoint
+  // version groups -- see seedLegendsZa()'s header comment.
+  const zaEntries = seedLegendsZa(machines);
+  writeOut(join(OUT_DIR, "legends-za.json"), JSON.stringify(zaEntries), DRY_RUN);
+  console.log(`legends-za.json: ${zaEntries.length} TMs, 0 HMs, 0 TRs (union of legends-za + mega-dimension)`);
 
   console.log("\nSeed complete.");
 }

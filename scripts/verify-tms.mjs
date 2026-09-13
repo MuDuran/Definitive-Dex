@@ -119,6 +119,20 @@ function loadGen9MoveNames() {
   return new Set(JSON.parse(readFileSync(path, "utf8")).map((m) => m.name));
 }
 
+// M15-B2: mirrors loadGen9MoveNames() above but for
+// src/data/moves/legends-za.json's own real-time move dataset (this
+// task's own file, not a concurrent task's) -- null only if this
+// script somehow runs before that file exists.
+function loadZaMoveNames() {
+  const path = join(MOVES_DIR, "legends-za.json");
+  if (!existsSync(path)) return null;
+  return new Set(JSON.parse(readFileSync(path, "utf8")).moves.map((m) => m.name));
+}
+
+function loadZaMoves() {
+  return JSON.parse(readFileSync(join(MOVES_DIR, "legends-za.json"), "utf8"));
+}
+
 // Mirrors seed-tms.mjs's TARGET_GROUPS {tm,hm,tr} shape.
 //
 // NOTE: this table is intentionally duplicated from seed-tms.mjs's
@@ -171,7 +185,20 @@ const FILES = [
   // (M15-A2's file, now present) via loadGen9MoveNames() -- see that
   // function's header comment for the SKIPPED fallback if it's ever
   // absent again.
-  { key: "scarlet-violet", gen: 9, counts: { tm: 229, hm: 0, tr: 0 } }
+  { key: "scarlet-violet", gen: 9, counts: { tm: 229, hm: 0, tr: 0 } },
+  // M15-B2: Legends: Z-A. 160 TMs, 0 HMs, 0 TRs -- Bulbapedia's Z-A page
+  // has no HM/TR mention anywhere (the M15-B0 spike's capability sweep
+  // found none, and the dedicated TM list page's own header only ever
+  // says "TM"), matching the Ride-Pokemon-replaces-HMs pattern every
+  // Gen VII+ game already uses. `gen: "za"` is a sentinel (not a real
+  // Generation number) telling the move-resolution lookup below to
+  // check each TM's move against src/data/moves/legends-za.json's own
+  // move set instead of a src/data/moves/gen{N}.json file -- Z-A's TM
+  // roster includes moves this project's curated per-gen move files
+  // don't carry under the same name (none currently, but the mechanism
+  // exists so a future PokeAPI move added to Z-A doesn't have to be
+  // Gen9-move-file-shaped to pass this check).
+  { key: "legends-za", gen: "za", counts: { tm: 160, hm: 0, tr: 0 } }
 ];
 
 let failures = 0;
@@ -203,7 +230,13 @@ for (const { key, gen, counts, numberStart = 1 } of FILES) {
     // gen 9's curated move file is owned by a concurrent task (M15-A2);
     // null here means it's absent -- see loadGen9MoveNames's header
     // comment and the SKIPPED handling at the move-check call site below.
-    movesByGen.set(gen, gen === 9 ? loadGen9MoveNames() : new Set(loadMoves(gen).map((m) => m.name)));
+    // gen "za" (M15-B2 sentinel, see the FILES table comment) resolves
+    // against src/data/moves/legends-za.json's own move set instead.
+    if (gen === "za") {
+      movesByGen.set(gen, loadZaMoveNames());
+    } else {
+      movesByGen.set(gen, gen === 9 ? loadGen9MoveNames() : new Set(loadMoves(gen).map((m) => m.name)));
+    }
   }
 
   const { tm: tmCount, hm: hmCount, tr: trCount } = counts;
@@ -519,7 +552,9 @@ if (usum7) {
 // (Scarlet/Violet aren't registered as games yet -- see this task's
 // brief, "staged, no game registered"). Same staging pattern M9c/M14-c
 // used. Remove once Scarlet/Violet are registered in games.ts.
-const PENDING_VERSION_GROUPS = new Set(["scarlet-violet"]);
+// M15-B2: legends-za's TM file lands the same way, ahead of its own
+// GAMES registration (M15-B4). Remove once legends-za is registered.
+const PENDING_VERSION_GROUPS = new Set(["scarlet-violet", "legends-za"]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
@@ -1046,6 +1081,272 @@ if (OFFLINE) {
     }
   } catch (err) {
     check("pokemondb scarlet-violet/tms fetch succeeds", false, err.message);
+  }
+}
+
+// ---------------------------------------------------------------------
+// M15-B2 (Legends: Z-A): second-source slot->move diff against
+// Bulbapedia's dedicated "List of TMs in Pokémon Legends: Z-A" list page
+// (160 {{Tmlist/locZA|NNN|Move|Type|Category|Power|Cooldown|Wind-up|
+// Location|Price?}} rows), PLUS a per-row Power/Cooldown/Wind-up
+// cross-check against src/data/moves/legends-za.json (this task's own
+// move dataset, seeded the same milestone) -- decision Z1/task brief:
+// "the move list is authoritative", so any TM-row numeric disagreement
+// with the move dataset is recorded as an ADJUDICATED EXCEPTION below,
+// not silently overwritten and not a hard failure, UNLESS it's outside
+// the curated exception table (an unexpected new disagreement still
+// fails loudly). pokemondb.net's own Legends: Z-A TM page (slot-only
+// third source) is cross-checked separately below. Skippable with
+// --offline like every other live-HTTP check in this file.
+//
+// ADJUDICATED EXCEPTIONS (Bulbapedia-page-internal cell shift, found by
+// the M15-B0 spike and reconfirmed live 2026-09-13): the "List of TMs"
+// page's own Cooldown/Wind-up columns for these slots do not hold what
+// their headers say -- they hold the move-list's DIFFERENT columns
+// instead (a page-authoring cell shift, not a real gameplay
+// disagreement). The move dataset (src/data/moves/legends-za.json) is
+// authoritative per the task brief; these slots are expected to
+// disagree and are not treated as a discovered/unexpected mismatch.
+const ZA_TM_ADJUDICATED_EXCEPTIONS = {
+  // TM108 Comet Punch: TM-page row is `...|Comet Punch|Normal|Physical|
+  // 30|15|6|...` (Power|Cooldown|Wind-up columns read 30/15/6), but the
+  // move list (id 4, Comet Punch) says Duration=15, Cooldown=6,
+  // Wind-up=10 -- i.e. the TM page's "Cooldown" cell actually holds the
+  // move list's Duration value, and its "Wind-up" cell holds the move
+  // list's Cooldown value; the move list's real Wind-up (10) does not
+  // appear on the TM row at all. Evidence (Bulbapedia wikitext, fetched
+  // 2026-09-13): "{{Tmlist/locZA|108|Comet Punch|Normal|Physical|30|15|
+  // 6|[[Vert Sector 7]]...}}".
+  108: {
+    move: "comet-punch",
+    tmPageCooldown: 15,
+    tmPageWindUp: 6,
+    moveListDuration: 15,
+    moveListCooldown: 6,
+    moveListWindUp: 10,
+    note:
+      "TM page's Cooldown cell (15) == move list's Duration; TM page's Wind-up cell (6) == move list's Cooldown; " +
+      "move list's real Wind-up (10) is authoritative and not reproduced on the TM page at all."
+  },
+  // TM4 Rock Smash: found live 2026-09-13 during this task (not named in
+  // the M15-B0 spike, which only called out TM108 as an example) -- the
+  // SAME cell-shift pattern as TM108: TM page row
+  // "{{Tmlist/locZA|004|Rock Smash|Fighting|Physical|40|8|6|...}}" reads
+  // Cooldown=8/Wind-up=6, while the move list (id 249, Rock Smash) says
+  // Duration=8, Cooldown=6, Wind-up=10. TM page Cooldown (8) == move
+  // list Duration; TM page Wind-up (6) == move list Cooldown; move
+  // list's real Wind-up (10) is authoritative and absent from the TM
+  // page.
+  4: {
+    move: "rock-smash",
+    tmPageCooldown: 8,
+    tmPageWindUp: 6,
+    moveListDuration: 8,
+    moveListCooldown: 6,
+    moveListWindUp: 10,
+    note:
+      "Same cell-shift pattern as TM108 Comet Punch: TM page's Cooldown (8) == move list's Duration; TM page's " +
+      "Wind-up (6) == move list's Cooldown; move list's real Wind-up (10) is authoritative and not on the TM page."
+  },
+  // TM54 Draco Meteor: found live 2026-09-13 during this task -- a
+  // DIFFERENT kind of disagreement from the TM4/TM108 shift pattern (no
+  // column lines up with any of the move list's three duration-family
+  // columns): TM page row
+  // "{{Tmlist/locZA|054|Draco Meteor|Dragon|Special|130|10|20|...}}"
+  // reads Cooldown=10 (which DOES match the move list's Cooldown=10)
+  // but Wind-up=20, while the move list (id 434, Draco Meteor) says
+  // Duration=30, Cooldown=10, Wind-up=40 -- the TM page's Wind-up (20)
+  // is exactly half the move list's Wind-up (40) and matches none of
+  // Duration/Cooldown either. Per the task brief the move list is
+  // authoritative regardless of the exact shape of the TM page's error;
+  // recorded here rather than silently normalized away.
+  54: {
+    move: "draco-meteor",
+    tmPageCooldown: 10,
+    tmPageWindUp: 20,
+    moveListDuration: 30,
+    moveListCooldown: 10,
+    moveListWindUp: 40,
+    note:
+      "Not the TM4/TM108 shift pattern -- TM page's Wind-up (20) is exactly half the move list's Wind-up (40) and " +
+      "matches none of the move list's Duration/Cooldown values either. Move list is authoritative per the task brief."
+  }
+};
+
+if (OFFLINE) {
+  report.push('SKIPPED (offline): Bulbapedia "List of TMs in Pokémon Legends: Z-A" second-source diff + move-list cross-check');
+  report.push("SKIPPED (offline): pokemondb legends-z-a/tms third-source slot diff");
+  skipped += 2;
+} else {
+  const za = dataByKey.get("legends-za");
+  const zaMoves = loadZaMoves();
+  const zaMoveByName = new Map(zaMoves.moves.map((m) => [m.name, m]));
+
+  try {
+    const data = await fetchJsonCached(
+      "https://bulbapedia.bulbagarden.net/w/api.php?" +
+        new URLSearchParams({
+          action: "parse",
+          page: "List of TMs in Pokémon Legends: Z-A",
+          prop: "wikitext",
+          format: "json"
+        }).toString(),
+      "bulbapedia-list-of-tms-legends-za"
+    );
+    if (data.error) {
+      check('Bulbapedia "List of TMs in Pokémon Legends: Z-A" page parses', false, JSON.stringify(data.error));
+    } else {
+      const wikitext = data.parse.wikitext["*"];
+      // {{Tmlist/locZA|NNN|Move|Type|Category|Power|Cooldown|Wind-up|Location|Price?}}
+      // NNN, Power, Cooldown, Wind-up may be "&mdash;" for status-move
+      // Power only (the other three numeric columns are never dashed in
+      // this table, live-verified across all 160 rows 2026-09-13).
+      // Trailing delimiter after Wind-up is `(?:\||\}\})`, not a bare
+      // `\|`: rows with no Location value (e.g. TM008 Thunder Wave,
+      // TM158-160 the three Elemental Beams) close the template right
+      // after Wind-up with no further "|Location" segment at all --
+      // live-verified 2026-09-13 across 18 of the 160 rows.
+      const rowRe =
+        /\{\{Tmlist\/locZA\|(\d+)\|([^|]+)\|([^|]+)\|([^|]+)\|(&mdash;|[\d.]+)(?:\s*<sub>×(\d+)<\/sub>)?\|(&mdash;|[\d.]+)\|(&mdash;|[\d.]+)(?:\||\}\})/g;
+      const rows = [...wikitext.matchAll(rowRe)].map((m) => ({
+        number: Number(m[1]),
+        name: m[2].trim(),
+        type: m[3].trim(),
+        category: m[4].trim(),
+        power: m[5] === "&mdash;" ? null : Number(m[5]),
+        multiHit: m[6] ? Number(m[6]) : null,
+        cooldown: m[7] === "&mdash;" ? null : Number(m[7]),
+        windUp: m[8] === "&mdash;" ? null : Number(m[8])
+      }));
+      check(
+        'Bulbapedia "List of TMs in Pokémon Legends: Z-A" has exactly 160 {{Tmlist/locZA|...}} rows',
+        rows.length === 160,
+        `got ${rows.length}`
+      );
+
+      const slotMismatches = [];
+      const numericDisagreements = [];
+      const unexpectedNumericDisagreements = [];
+      if (za) {
+        for (const row of rows) {
+          const expectedMove = slugifyBulbapediaMoveName(row.name);
+          const entry = za.find((e) => e.kind === "tm" && e.number === row.number);
+          if (!entry || entry.move !== expectedMove) {
+            slotMismatches.push(`TM${row.number}: shipped=${entry?.move ?? "MISSING"} bulbapedia="${row.name}"->${expectedMove}`);
+            continue;
+          }
+          const zaMove = zaMoveByName.get(entry.move);
+          if (!zaMove) {
+            numericDisagreements.push(`TM${row.number} (${entry.move}): move not found in legends-za.json`);
+            continue;
+          }
+          const disagrees = row.cooldown !== zaMove.cooldown || row.windUp !== zaMove.frames.windUp;
+          if (disagrees) {
+            const exception = ZA_TM_ADJUDICATED_EXCEPTIONS[row.number];
+            const record = `TM${row.number} (${entry.move}): tmPage(cooldown=${row.cooldown},windUp=${row.windUp}) vs moveList(cooldown=${zaMove.cooldown},windUp=${zaMove.frames.windUp})`;
+            numericDisagreements.push(record);
+            if (!exception || exception.move !== entry.move || exception.tmPageCooldown !== row.cooldown || exception.tmPageWindUp !== row.windUp) {
+              unexpectedNumericDisagreements.push(record);
+            }
+          }
+        }
+      }
+      check(
+        'legends-za.json agrees with Bulbapedia\'s "List of TMs in Pokémon Legends: Z-A" on all 160 slots (Bulbapedia adjudicates any disagreement)',
+        slotMismatches.length === 0,
+        slotMismatches.join("; ")
+      );
+      report.push(
+        `INFO: legends-za TM-row vs move-list Cooldown/Wind-up disagreements found: ${numericDisagreements.length} ` +
+          `(${numericDisagreements.join(" | ")})`
+      );
+      check(
+        "every legends-za TM-row Cooldown/Wind-up disagreement with the move dataset is on the curated adjudicated-exceptions table (move list is authoritative)",
+        unexpectedNumericDisagreements.length === 0,
+        unexpectedNumericDisagreements.join("; ")
+      );
+    }
+  } catch (err) {
+    check('Bulbapedia "List of TMs in Pokémon Legends: Z-A" fetch succeeds', false, err.message);
+  }
+
+  // Third source (M15-B2 review F1): pokemondb DOES have a Legends: Z-A
+  // TM page, at the hyphenated "legends-z-a" slug (the same slug trap
+  // M15-B1 hit for the dex pages) -- an earlier draft of this gate wrongly
+  // claimed no such page exists after only probing "legends-za"/
+  // "legends-z-a" dex-style guesses; corrected here. This is a
+  // SLOT-ONLY (number->move) cross-check, mirroring the BDSP precedent
+  // above (section 5) -- pokemondb's Power/Accuracy/PP columns on this
+  // page are mainline turn-based values (its table has no Z-A-specific
+  // Cooldown/Wind-up columns at all), NOT Z-A's real-time stats, so they
+  // are deliberately NOT compared here (live-verified 2026-09-13: 20 of
+  // 160 slots disagree on those columns, e.g. Comet Punch pokemondb
+  // power=18 vs Z-A's 30 -- an expected, uninteresting mismatch given
+  // the two pages describe different game mechanics, not evidence of a
+  // data error). Comparing move identity per slot is still a genuine,
+  // useful independent check and is what's asserted.
+  if (za) {
+    try {
+      const res = await fetch("https://pokemondb.net/legends-z-a/tms", {
+        headers: { "User-Agent": "PokedexProject/1.0 (definitive-dex verify gate)" }
+      });
+      if (!res.ok) {
+        check("pokemondb legends-z-a/tms responds HTTP 200", false, `got HTTP ${res.status}`);
+      } else {
+        const html = await res.text();
+        const rowRe = /<td class="cell-num">(\d+)<\/td>\s*<td class="cell-name"><a class="ent-name" href="\/move\/([a-z0-9-]+)"/g;
+        const rows = [...html.matchAll(rowRe)].map((m) => ({ number: Number(m[1]), move: m[2] }));
+        check("pokemondb legends-z-a/tms table has exactly 160 rows", rows.length === 160, `got ${rows.length}`);
+
+        const mismatches = [];
+        for (const row of rows) {
+          const entry = za.find((e) => e.kind === "tm" && e.number === row.number);
+          if (!entry || entry.move !== row.move) {
+            mismatches.push(`TM${row.number}: shipped=${entry?.move ?? "MISSING"} pokemondb=${row.move}`);
+          }
+        }
+        check(
+          "pokemondb legends-z-a/tms agrees with legends-za.json on all 160 slot->move mappings (Power/Accuracy/PP columns intentionally not compared -- see header comment above)",
+          mismatches.length === 0,
+          mismatches.join("; ")
+        );
+      }
+    } catch (err) {
+      check("pokemondb legends-z-a/tms fetch succeeds", false, err.message);
+    }
+  } else {
+    report.push("SKIPPED (no legends-za data loaded): pokemondb legends-z-a/tms third-source diff");
+    skipped++;
+  }
+
+  // Every TM move must exist in the Z-A move dataset (src/data/moves/legends-za.json).
+  if (za) {
+    const zaMoveNames = new Set(zaMoves.moves.map((m) => m.name));
+    const missing = za.filter((e) => !zaMoveNames.has(e.move)).map((e) => `${e.machine}:${e.move}`);
+    check("every legends-za TM move exists in src/data/moves/legends-za.json", missing.length === 0, missing.join(", "));
+  }
+
+  // M15-B2 review (F3): DLC provenance. TmEntry.dlc is optional (kept
+  // this way, not a sibling manifest, so every other TM file stays
+  // byte-identical -- verified at seed time via a sha256 diff of every
+  // src/data/tms/*.json before/after this field was added). Exactly the
+  // 53 mega-dimension-sourced slots (tm108-tm160, per the PokeAPI VG
+  // split -- see seedLegendsZa()'s header comment) carry
+  // `dlc: "mega-dimension"`; tm01-tm107 (legends-za proper) carry no
+  // `dlc` field at all (not `dlc: undefined` as a written key -- the
+  // "no extra keys" shape check below also guards against that).
+  if (za) {
+    const dlcEntries = za.filter((e) => e.dlc !== undefined);
+    check("exactly 53 TM entries carry dlc: \"mega-dimension\"", dlcEntries.length === 53, `got ${dlcEntries.length}`);
+    check(
+      "every dlc-tagged entry has dlc === \"mega-dimension\" and number in 108..160",
+      dlcEntries.every((e) => e.dlc === "mega-dimension" && e.number >= 108 && e.number <= 160)
+    );
+    const nonDlcEntries = za.filter((e) => e.dlc === undefined);
+    check(
+      "every non-dlc entry has number in 1..107 and no `dlc` key at all",
+      nonDlcEntries.every((e) => e.number >= 1 && e.number <= 107 && !("dlc" in e))
+    );
   }
 }
 

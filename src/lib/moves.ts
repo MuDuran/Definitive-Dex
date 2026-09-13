@@ -21,6 +21,14 @@ import letsGoRoster from "@/data/moves/rosters/lets-go-pikachu-lets-go-eevee.jso
 import scarletVioletRoster from "@/data/moves/rosters/scarlet-violet.json";
 import legendsArceusOverrides from "@/data/moves/overrides/legends-arceus.json";
 import letsGoOverrides from "@/data/moves/overrides/lets-go-pikachu-lets-go-eevee.json";
+// M15-B2: Legends: Z-A's real-time move dataset. Deliberately NOT added
+// to MOVES_ARRAY_BY_GEN/MOVES_BY_NAME_BY_GEN/ROSTER_FILES/OVERRIDE_FILES
+// above -- those all assume GenMove's {power, accuracy, pp} shape, which
+// Z-A's data cannot honor (see the ZaMove section below and the
+// `moveSchema` doc comment on Game in src/lib/games.ts). No game
+// registers `legends-za` yet (M15-B4), so this import is inert at
+// runtime today, same staging shape as scarletVioletRoster above.
+import legendsZaMoves from "@/data/moves/legends-za.json";
 import { GAMES } from "@/lib/games.ts";
 import type { Game, Generation, VersionGroupName } from "@/lib/games";
 
@@ -223,4 +231,90 @@ export function movesForGen(gen: Generation): GenMove[] {
 export function movesForGame(game: Game): GenMove[] {
   const moves = movesForGen(game.gen).map((move) => applyOverride(move, game));
   return game.moveRoster ? moves.filter((move) => isInRoster(move, game)) : moves;
+}
+
+// --- Legends: Z-A real-time move schema (M15-B2, decision Z1) -----------
+//
+// Z-A's own move data model, entirely separate from GenMove above: no
+// accuracy, no PP -- Bulbapedia's "List of moves in Pokémon Legends:
+// Z-A" table has Power/Duration/Cooldown/Frames(Wind-up,Exec.)/
+// Range(Min,Max,Eff.) instead (see scripts/seed-za-moves.mjs's header
+// comment for the exact field-to-column mapping and the parsing trap
+// that motivated reading the table row-by-row rather than by naive
+// pipe-splitting). `id` is the move's PokeAPI id where one exists
+// (339 of 340 base moves); "Nihil Light" has no PokeAPI move at all, so
+// its `id` falls back to its Bulbapedia table index (920) and
+// `pokeapiId` is null -- callers that need to distinguish a "real"
+// PokeAPI-backed move from this one lone synthetic entry should check
+// `pokeapiId !== null`, not `id`.
+export interface ZaMove {
+  id: number;
+  pokeapiId: number | null;
+  name: string;
+  displayName: string;
+  // `type` stays `string`, matching GenMove.type above (this project has
+  // no 18-type literal union in use anywhere else -- see GenMove -- and
+  // introducing one only here, for consistency's sake, would need a
+  // second one for Growth's own "grass" value and every other move's
+  // gen9-derived value to be re-typed too. `category` narrows instead
+  // (below), since the wikitext table only ever emits these 3 literal
+  // strings and there's no case-normalization ambiguity to preserve.
+  type: string;
+  category: "Physical" | "Special" | "Status";
+  power: number | null;
+  multiHit: number | null;
+  duration: number | null;
+  cooldown: number | null;
+  frames: { windUp: number | null; exec: number | null };
+  range: { min: number | null; max: number | null; effective: number | null };
+  // M15-B2 review nit: Nihil Light (#920) has no PokeAPI move -- rather
+  // than inventing a fake pokeapiId or overloading `id`'s meaning
+  // silently, this explicit flag marks it: `id` still holds its
+  // Bulbapedia table index (920) as a stable, unique sort key, but
+  // `synthetic: true` is how a caller should actually detect "this
+  // entry isn't PokeAPI-backed" (equivalent to `pokeapiId === null`,
+  // named more directly for readability at call sites).
+  synthetic?: true;
+}
+
+interface ZaMoveFile {
+  source: string;
+  growthTypeOverride: string;
+  count: number;
+  moves: ZaMove[];
+}
+
+const ZA_MOVES = legendsZaMoves as ZaMoveFile;
+const ZA_MOVES_BY_NAME = new Map<string, ZaMove>(ZA_MOVES.moves.map((m) => [m.name, m]));
+
+// Both gated on `game.moveSchema === "real-time"` (currently true only
+// for a staged, not-yet-registered `legends-za` Game -- see the
+// `moveSchema` doc comment in src/lib/games.ts) so a turn-based game can
+// never be accidentally routed through Z-A's data: every one of this
+// project's 34 registered games has `moveSchema` omitted (i.e.
+// "turn-based"), so these two functions are unreachable dead code paths
+// for every currently-registered game, and movesForGame/moveForGame
+// above are completely untouched by this addition -- proven by the
+// byte-identity differential in this task's verification pass rather
+// than merely asserted here.
+// M15-B2 review nit: deep-copies each move (not just `.slice()`'s
+// shallow array copy) -- movesForGame/moveForGame above return GenMove
+// objects that are entirely flat (no nested objects to alias), but
+// ZaMove's `frames`/`range` are nested, so a plain `.slice()` here would
+// hand every caller a reference to the SAME shared frames/range object
+// backing ZA_MOVES.moves, letting one caller's mutation corrupt the
+// shared source data for every other caller (and future calls).
+function cloneZaMove(m: ZaMove): ZaMove {
+  return { ...m, frames: { ...m.frames }, range: { ...m.range } };
+}
+
+export function zaMovesForGame(game: Game): ZaMove[] {
+  if (game.moveSchema !== "real-time") return [];
+  return ZA_MOVES.moves.map(cloneZaMove);
+}
+
+export function zaMoveForGame(name: string, game: Game): ZaMove | null {
+  if (game.moveSchema !== "real-time") return null;
+  const move = ZA_MOVES_BY_NAME.get(name);
+  return move ? cloneZaMove(move) : null;
 }
