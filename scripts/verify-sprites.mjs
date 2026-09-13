@@ -219,6 +219,11 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 // seed-sprites.mjs's TOTAL constant stay in lockstep by construction the
 // next time NATIONAL_MAX leads a not-yet-seeded generation.
 
+// M15-0: left at GEN_MAX_SPECIES[8] (905) deliberately -- widening
+// default.json's asserted coverage to GEN_MAX_SPECIES[9] (1025) requires
+// default.json to actually BE re-seeded over 906-1025 first (seed-sprites.mjs
+// would need to run for real against live PokeAPI sprite data), which is
+// M15-A3's job, not this milestone's ("no data files, no runtime change").
 {
   const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[8];
   const ids = Object.keys(defaultData).map(Number);

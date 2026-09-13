@@ -46,9 +46,22 @@ export type GameId =
   | "shining-pearl"
   | "legends-arceus";
 
+// M15-0: "paldea" NOT added here -- confirmed this breaks verify:all.
+// scripts/verify-capabilities.mjs's home.region i18n-totality gate
+// (M14-a review follow-up) asserts messages/en.json's and pt.json's
+// `home.region` object has EXACTLY the Region union's keys, both
+// directions; widening this union without adding `home.region.paldea`
+// to both message files fails that gate immediately (confirmed
+// empirically -- `npm run verify:offline` FAILs "home.region has
+// exactly the 10 Region keys | missing=[paldea]" for both locales the
+// moment this union gains "paldea"), and messages/*.json is an explicit
+// MUST-NOT-TOUCH file for this task. Deferred to M15-A1, which adds the
+// "paldea" region alongside its i18n strings in the same commit (the
+// same pattern every prior region addition used).
 export type Region = "kanto" | "johto" | "hoenn" | "sinnoh" | "unova" | "kalos" | "alola" | "galar" | "hisui";
 
-// The 14 PokeAPI version-group names used by today's 23 games. Keyed
+// The 25 PokeAPI version-group names (5 of them, the Gen IX ones, not
+// yet used by any registered game) for today's 34 games. Keyed
 // off of, not derived from, the GAMES array below (that array is
 // literal data, not a type-level source) -- so registering a new game
 // whose version group isn't in this union is a compile error in
@@ -75,11 +88,29 @@ export type VersionGroupName =
   | "lets-go-pikachu-lets-go-eevee"
   | "sword-shield"
   | "brilliant-diamond-shining-pearl"
-  | "legends-arceus";
+  | "legends-arceus"
+  // M15-0 (types only): the five Gen IX version groups this project will
+  // register games for (M15-A/M15-B). `champions` (PokeAPI version-group
+  // 32, "Pokemon Champions") is deliberately NOT added here -- it is not
+  // a core-series game and is never registered (see
+  // src/lib/version-groups.ts's comment on its generation mapping).
+  | "scarlet-violet"
+  | "the-teal-mask"
+  | "the-indigo-disk"
+  | "legends-za"
+  | "mega-dimension";
 
 export type GameAvailability =
   | { kind: "generation-cap" }
   | { kind: "dex-union" }
+  // M15-0 review (F2): "scarlet-violet-post-indigo-disk" was added here
+  // speculatively, but src/lib/availability.ts's curated branch ignores
+  // `rule.dataset` entirely and always returns the Sword/Shield set --
+  // widening this union without a real second dataset file and a fixed
+  // resolver would have let a future scarlet/violet GAMES entry silently
+  // inherit Sword/Shield's curated species. Reverted; M15-A1 re-adds this
+  // member in the same commit that seeds src/data/species/
+  // scarlet-violet-availability.json and fixes availability.ts together.
   | { kind: "curated"; dataset: "sword-shield-post-crown-tundra" }
   // National-id ceiling below the generation cap (e.g. BDSP: ids 1..493
   // even though Gen VIII's own cap is 905) -- M14 (BDSP).
@@ -161,6 +192,19 @@ export interface Game {
    * Every other game omits this field (defaults to false/undefined).
    */
   closedDex?: boolean;
+  /**
+   * M15-0 (type only, no GAMES entry sets this yet): which move-data
+   * shape this game's UI should render. Legends: Z-A's moves are a
+   * genuinely different system from every other game -- Bulbapedia's
+   * "List of moves in Pokemon Legends: Z-A" columns are Power/Duration/
+   * Cooldown/Frames/Range, with NO accuracy and NO PP -- so `GenMove`'s
+   * {power, accuracy, pp} shape cannot represent them (M15 plan decision
+   * Z1). `"real-time"` switches the move catalog/TM table/detail move
+   * table to Z-A's columns and its own data source
+   * (`src/data/moves/legends-za.json`, M15-B). Omitted (or `"turn-based"`)
+   * means every other game's ordinary power/accuracy/PP move table.
+   */
+  moveSchema?: "turn-based" | "real-time";
 }
 
 export interface GameCapabilities {

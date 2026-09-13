@@ -23,6 +23,16 @@
 // GEN_MAX_SPECIES[8] = 905 (Enamorus) -- Sword/Shield-era national ceiling,
 // including the post-Crown-Tundra data lane and PLA species for later
 // cross-generation consumers.
+// GEN_MAX_SPECIES[9] = 1025 (Pecharunt) -- M15-0, Gen IX species range
+// 906-1025, confirmed live 2026-09-12 against PokeAPI /generation/9
+// (`.pokemon_species`: 120 entries, min 906, max 1025, contiguous --
+// re-verified by fetching the endpoint and sorting the extracted ids).
+// This key is a STAGING addition only: TARGET_GENS (below) does NOT
+// include 9 yet, so no seeder/verifier that loops over TARGET_GENS picks
+// this up. Callers that derive their own gen list from this table's own
+// keys (rather than TARGET_GENS) explicitly exclude 9 for now -- see
+// scripts/seed-moves.mjs's SEED_GENS and scripts/verify-moves.mjs's
+// CHECK_GENS.
 export const GEN_MAX_SPECIES = {
   1: 151,
   2: 251,
@@ -31,7 +41,8 @@ export const GEN_MAX_SPECIES = {
   5: 649,
   6: 721,
   7: 809,
-  8: 905
+  8: 905,
+  9: 1025
 };
 
 // GEN_MAX_MOVE_ID[4] = 467 (Shadow Force) -- confirmed live against
@@ -56,6 +67,10 @@ export const GEN_MAX_SPECIES = {
 // GEN_MAX_MOVE_ID[7] = 742 -- M12, the 121 Gen VII moves (622-742).
 // GEN_MAX_MOVE_ID[8] = 850 -- M13, the 108 Gen VIII moves (743-850),
 // including later PLA records retained in the generic snapshot.
+// GEN_MAX_MOVE_ID[9] = 919 (M15-0) -- confirmed live 2026-09-12 against
+// PokeAPI /generation/9 `.moves`: exactly 69 moves introduced in
+// Generation IX, ids 851-919, contiguous, no gaps. Staging-only key, same
+// caveat as GEN_MAX_SPECIES[9] above -- TARGET_GENS does not include 9.
 export const GEN_MAX_MOVE_ID = {
   1: 165,
   2: 251,
@@ -64,7 +79,8 @@ export const GEN_MAX_MOVE_ID = {
   5: 559,
   6: 621,
   7: 742,
-  8: 850
+  8: 850,
+  9: 919
 };
 
 // Per-generation move-id range for the "live cap" assertion (verifyMoveCap
@@ -83,12 +99,15 @@ export const GEN_MAX_MOVE_ID = {
 // PokeAPI /generation/7 list. Gen VIII adds ids 743-850 (108 moves),
 // confirmed by /generation/8; the Sword/Shield usable subset is a
 // separate curated roster consumed by the game-aware move resolver.
+// gen 9 added as part of M15-0. Confirmed live 2026-09-12 against
+// PokeAPI /generation/9: moves 851-919 (69 moves), contiguous, no gaps.
 export const GEN_MOVE_RANGE = {
   4: { min: 355, count: 113 },
   5: { min: 468, count: 92 },
   6: { min: 560, count: 62 },
   7: { min: 622, count: 121 },
-  8: { min: 743, count: 108 }
+  8: { min: 743, count: 108 },
+  9: { min: 851, count: 69 }
 };
 
 // NATIONAL_MAX bumped 386 -> 493 in M9c part 2, now that Gen IV sprites
@@ -190,14 +209,40 @@ export const GEN_MOVE_RANGE = {
 // seed:type-chart) was re-run after this bump per docs/HANDOFF.md's
 // "bump a shared constant -> run every seeder" rule; see the M11-a
 // session record in HANDOFF.md for the result.
+//
+// M15-0 audit (2026-09-12): NOT bumped to 1025 this milestone -- doing so
+// would make `npm run seed:dex` rewrite src/data/dex/national.json for
+// real (seed-dex.mjs's `kept.length === NATIONAL_MAX` exact-equality
+// assert; PokeAPI's live national dex already has all 1025 entries), a
+// forbidden data change here. Deferred to M15-A1, alongside the
+// paldea/kitakami/blueberry dex files. Full per-consumer audit table
+// (seed-dex.mjs, verify-dex.mjs, verify-evolution.mjs, verify-sprites.mjs,
+// verify-stats.mjs, seed-species-availability.mjs, src/lib/dex.ts) is in
+// this milestone's session report, for docs/HANDOFF.md (M15-C).
 export const NATIONAL_MAX = 905;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
 export const SHOWDOWN_SHA = "bb179fbf8449e3c31632bd56f671ffb4404fa6e7";
 
-// Real Gen VIII-era chain, newest to oldest for this release. A future
-// Gen IX milestone will prepend a gen9 head layer here.
+// Real Gen VIII-era chain, newest to oldest for this release.
+//
+// M15-0: confirmed live (GitHub contents API at the pinned SHOWDOWN_SHA)
+// that Generation IX has NO mods/gen9 directory -- Showdown's gen 9 data
+// lives at the repo's HEAD, data/pokedex.ts, which scripts/seed-gen-data.mjs
+// already fetches unconditionally (as `currentText`) before this CHAIN is
+// even walked, since every existing generation's rollback starts from
+// that same "current" snapshot. So the "head layer" this array's old
+// comment anticipated needs no new CHAIN entry: appending a literal
+// "head" or "gen9" string here would only make the mods-fetch loop 404
+// against a path that doesn't exist (mods/head/pokedex.ts or
+// mods/gen9/pokedex.ts -- tolerated, but pointless). seed-gen-data.mjs
+// captures the Gen IX state as `snapshots.gen9` right before this CHAIN's
+// rollback begins; see that script's comment at the capture site. This
+// array itself stays exactly the real Gen VIII-and-older mod chain.
+// `mods/gen9dlc1` and `mods/gen9predlc` exist upstream too but are PRE-DLC
+// snapshots -- explicitly NOT used for the post-Indigo-Disk SV state this
+// project targets (M15-A assumption).
 export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "gen2", "gen1"];
 
 // Generations this project seeds/verifies data for. Widened to include 7
@@ -210,6 +255,18 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 // now reads TARGET_GENS directly, same pattern as the M10 and M11 flips
 // deleting their own staging-only knobs.
 export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+// M15-0 review (F3): a STAGED_GENS = [...TARGET_GENS, 9] export was added
+// here mirroring the M11/M12 staging-knob precedent, but nothing in this
+// milestone actually reads it -- the callers that need to see gen 9 ahead
+// of the flip (seed-moves.mjs's SEED_GENS/verify-moves.mjs's CHECK_GENS)
+// already derive their gen list from GEN_MAX_MOVE_ID directly and
+// explicitly EXCLUDE 9 (see those files' comments), which is the opposite
+// of what a "staged, included" knob would do for them. Deleted rather
+// than left as a real, wired knob whose comment named a consumer that
+// doesn't exist; M15-A2 re-introduces STAGED_GENS (or repoints
+// SEED_GENS/CHECK_GENS at it) together with the real gen 9 data seeding
+// it's meant to gate.
 
 // Regional dex JSON files (src/data/dex/*.json) that provide national-id
 // -> name coverage for the species range a generation ADDS (gen 3's entry
@@ -224,11 +281,21 @@ export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7, 8];
 // Sword/Shield-era trio seeded here already. Confirmed this table's only
 // consumer (seed-gen-data.mjs's per-gen id/name cross-validation loop)
 // still works after the widen by running `npm run verify:seeders`.
+// Gen 9 entry (M15-0): the five region dex JSON files it will need
+// (paldea/kitakami/blueberry for Scarlet/Violet + DLC, lumiose-city/
+// hyperspace for Legends: Z-A) do NOT exist yet -- src/data/dex/*.json
+// seeding is M15-A1/M15-B1. Safe to add this entry now with no impact:
+// this table's only consumer, seed-gen-data.mjs's per-gen id/name
+// cross-validation loop, iterates `TARGET_GENS.filter(g => g >= 3)`, NOT
+// `Object.keys(GEN_DEX_REGIONS)` -- so a gen-9 key here is inert (never
+// read) until TARGET_GENS itself widens at the M15-A flip, by which point
+// the dex files must already exist. Confirmed by reading that loop.
 export const GEN_DEX_REGIONS = {
   3: ["kanto", "original-johto", "hoenn"],
   4: ["original-sinnoh", "extended-sinnoh", "updated-johto"],
   5: ["original-unova", "updated-unova"],
   6: ["kalos-central", "kalos-coastal", "kalos-mountain", "updated-hoenn"],
   7: ["original-alola", "updated-alola", "letsgo-kanto"],
-  8: ["galar", "isle-of-armor", "crown-tundra", "hisui"]
+  8: ["galar", "isle-of-armor", "crown-tundra", "hisui"],
+  9: ["paldea", "kitakami", "blueberry", "lumiose-city", "hyperspace"]
 };

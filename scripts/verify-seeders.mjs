@@ -157,7 +157,15 @@ const EXPECTED_ORPHANS = [
   // by scripts/seed-gen-data.mjs while building src/data/gen/gen5.json.
   // Baked into that committed file at seed time; nothing at runtime
   // re-reads this table either.
-  "history/ability-overrides.json"
+  "history/ability-overrides.json",
+  // M15-0 review (F5): fail-closed adjudication table for
+  // champions/legends-za/mega-dimension-tagged move past_values, read at
+  // VERIFY time by scripts/verify-moves.mjs (readFileSync, not a static
+  // src/ import -- nothing at runtime reads this either). Empty today
+  // (0 tagged entries found in a live scan of all 919 cached Gen I-IX
+  // moves, 2026-09-12); stays here even once populated, since it is
+  // always a gate-time input, never a runtime import.
+  "history/gen9-past-values.json"
   // M12 flip (2026-09-08): the Gen VII dex/gen/moves/tms/type-chart/
   // sprites files that were staged ahead of the flip (M12-a/b/c) are now
   // all imported at runtime by src/lib/dex.ts, gen-data.ts, moves.ts,

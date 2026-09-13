@@ -26,13 +26,25 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, TARGET_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 // Gens this gate cross-checks: every key in GEN_MAX_MOVE_ID (data can
 // lead TARGET_GENS/GENERATIONS -- see gen-config.mjs's staging-rule
 // comments), not TARGET_GENS itself.
-const CHECK_GENS = Object.keys(GEN_MAX_MOVE_ID).map(Number);
+//
+// M15-0 EXCEPTION: gen 9 is excluded here for the same reason
+// scripts/seed-moves.mjs's SEED_GENS excludes it (see that file's
+// comment) -- GEN_MAX_MOVE_ID[9] was added as hardening/widening
+// groundwork only, with no moves/gen9.json seeded yet (that's M15-A2).
+// Without this exclusion, `npm run verify:moves` (and verify:all) throws
+// ENOENT trying to read a file that doesn't exist yet -- confirmed
+// empirically the moment GEN_MAX_MOVE_ID gained its "9" key. Filtered
+// against TARGET_GENS rather than a hardcoded `!== 9` so this self-heals
+// at the M15-A flip with no edit needed here.
+const CHECK_GENS = Object.keys(GEN_MAX_MOVE_ID)
+  .map(Number)
+  .filter((g) => TARGET_GENS.includes(g));
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
@@ -595,6 +607,66 @@ async function main() {
       const line = `gen8 local move shape invalid: expected ${GEN_MAX_MOVE_ID[8]} unique ids 1..${GEN_MAX_MOVE_ID[8]}, got ${gen8Moves.length}`;
       report.push(`FAIL ${line}`);
       failures.push(line);
+    }
+  }
+
+  // M15-0 review (F5): fail-closed gate over every CACHED move's
+  // past_values for the three version-group tags that fall outside
+  // VERSION_GROUP_GEN's ordinary generation ladder -- champions
+  // (defensively mapped to gen 10), legends-za, and mega-dimension (both
+  // gen 9, see src/lib/version-groups.ts's comment on the `champions`
+  // trap). Offline and cache-only (reads move-*.json files already on
+  // disk under CACHE_DIR/POKEAPI_CACHE_DIR; makes no network call and is
+  // NOT skipped by --offline), so it runs every time this gate does. A
+  // tagged past_value that is NOT explicitly adjudicated in
+  // src/data/history/gen9-past-values.json is a hard FAIL: this project
+  // must never silently resolve a Gen <= 9 move value from a Champions/
+  // Legends: Z-A/Mega Dimension current-value entry (see that JSON
+  // file's header comment). Live scan 2026-09-12: 919 cached moves, 168
+  // with any past_values, 0 tagged with any of the three watched groups
+  // -- the adjudication table is (correctly) empty today.
+  {
+    const WATCHED_TAGS = new Set(["champions", "legends-za", "mega-dimension"]);
+    const adjudicationPath = join(__dirname, "..", "src", "data", "history", "gen9-past-values.json");
+    const adjudication = JSON.parse(readFileSync(adjudicationPath, "utf8"));
+    const adjudicated = new Set((adjudication.entries ?? []).map((e) => `${e.move}::${e.versionGroup}`));
+
+    const moveCacheFiles = existsSync(CACHE_DIR)
+      ? readdirSync(CACHE_DIR).filter((f) => /^move-\d+\.json$/.test(f))
+      : [];
+    let scanned = 0;
+    let taggedTotal = 0;
+    const unadjudicated = [];
+    for (const file of moveCacheFiles) {
+      let move;
+      try {
+        move = JSON.parse(readFileSync(join(CACHE_DIR, file), "utf8"));
+      } catch {
+        continue; // not a valid/complete cache entry -- ignored by this scan, not this gate's concern
+      }
+      scanned++;
+      for (const pv of move.past_values ?? []) {
+        const vg = pv.version_group?.name;
+        if (!WATCHED_TAGS.has(vg)) continue;
+        taggedTotal++;
+        const key = `${move.name}::${vg}`;
+        if (!adjudicated.has(key)) unadjudicated.push(key);
+      }
+    }
+    const label = `past_values tag gate: no unadjudicated champions/legends-za/mega-dimension entries (scanned ${scanned} cached moves, ${taggedTotal} tagged entries found)`;
+    if (unadjudicated.length === 0) {
+      report.push(`PASS ${label}`);
+    } else {
+      report.push(
+        `FAIL ${label} -- unadjudicated: ${unadjudicated.join(", ")} (add to src/data/history/gen9-past-values.json with a Bulbapedia citation, or this is a real Gen <= 9 value leak)`
+      );
+      failures.push(label);
+    }
+    if (moveCacheFiles.length === 0) {
+      report.push(
+        "WARN past_values tag gate: no cached move-*.json files found (nothing scanned) -- run `npm run seed:moves` at least once to populate the cache before trusting this gate"
+      );
+      warnings++;
     }
   }
 

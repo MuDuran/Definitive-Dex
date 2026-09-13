@@ -977,9 +977,11 @@ async function runNamedCases() {
   // barb-barrage, min_move_count 20, tagged legends-arceus -- MUST win over
   // the same species' scarlet-violet (known_move, no trigger tag we model)
   // and legends-za (use-move) details, both of which are excluded from
-  // every Gen VIII game's fallback by vgGen > 8 (scarlet-violet=9) or by
-  // not appearing in VERSION_GROUP_GEN at all (legends-za is unmapped, so
-  // vgGen is undefined and the candidate is skipped). Bulbapedia
+  // every Gen VIII game's fallback: scarlet-violet by vgGen 9 > 8, and
+  // legends-za doubly so as of M15-0 -- it's both mapped in
+  // VERSION_GROUP_GEN (vgGen 9 > 8, same exclusion as scarlet-violet) AND
+  // listed in ISOLATED_VERSION_GROUPS (excluded from every OTHER version
+  // group's fallback pool outright, the PLA/LGPE mechanism). Bulbapedia
   // "Overqwil (Pokémon)": evolves after using Barb Barrage (a Strong Style
   // move) 20 times.
   {
@@ -2250,9 +2252,20 @@ function runStructuralCapGate() {
       check("Structural: ISOLATED_VERSION_GROUPS literal found in evolution.ts", false);
     } else {
       const found = Array.from(isolatedMatch[1].matchAll(/["']([\w-]+)["']/g)).map((m) => m[1]).sort();
-      const expected = ["legends-arceus", "lets-go-pikachu-lets-go-eevee"].sort();
+      // M15-0: widened to five -- legends-arceus/lets-go-pikachu-lets-go-eevee
+      // (M14-d) plus legends-za/mega-dimension/champions (M15-0, see
+      // evolution.ts's comment on this Set for why). Still an EXACT list,
+      // not a superset check -- mutation-tested by both directions (drop
+      // one of the five -> FAIL; add a sixth, unlisted entry -> FAIL).
+      const expected = [
+        "legends-arceus",
+        "lets-go-pikachu-lets-go-eevee",
+        "legends-za",
+        "mega-dimension",
+        "champions"
+      ].sort();
       check(
-        "Structural: ISOLATED_VERSION_GROUPS contains exactly legends-arceus and lets-go-pikachu-lets-go-eevee",
+        "Structural: ISOLATED_VERSION_GROUPS contains exactly the five documented version groups",
         JSON.stringify(found) === JSON.stringify(expected),
         `found=${JSON.stringify(found)}`
       );

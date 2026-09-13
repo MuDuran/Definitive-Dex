@@ -38,5 +38,27 @@ export const VERSION_GROUP_GEN: Record<string, number> = {
   "legends-arceus": 8,
   "scarlet-violet": 9,
   "the-teal-mask": 9,
-  "the-indigo-disk": 9
+  "the-indigo-disk": 9,
+  // M15-0, live-verified 2026-09-12: PokeAPI /version-group/legends-za
+  // (id 30) and /version-group/mega-dimension (id 31) are both
+  // generation-ix, dexes lumiose-city/hyperspace (Legends: Z-A + its
+  // Mega Dimension DLC).
+  "legends-za": 9,
+  "mega-dimension": 9,
+  // /version-group/champions (id 32, "Pokémon Champions") is ALSO
+  // generation-ix but is NOT a core-series game (its own dex is named
+  // "champions", not a region). Mapped to 10 (one above the highest real
+  // generation this table can reach today), NOT 9: Bulbapedia already
+  // shows moves whose value changed "prior to Champions" (e.g. Psyshield
+  // Bash, live-checked 2026-09-12 -- PokeAPI has no `champions`-tagged
+  // past_value yet, returns 70 unconditionally), so once PokeAPI adds
+  // one, a move's past_values resolver walks entries whose version group
+  // maps to a gen > the target gen to find the value that applied BEFORE
+  // that boundary. Mapping `champions` to 9 would make a future
+  // champions-tagged past_value resolve as "the Gen IX value", handing
+  // Scarlet/Violet a value that only ever applied in a non-core spinoff.
+  // Mapping it to 10 makes it resolve as "the value before Champions" for
+  // every gen this project models (<=9), which is the truthful reading.
+  // `champions` itself is never registered as a game (see M15 plan).
+  champions: 10
 };

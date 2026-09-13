@@ -1,0 +1,4 @@
+{
+  "_comment": "M15-0 review (F5). Adjudication table for move past_values entries tagged with a version group NOT modeled by VERSION_GROUP_GEN's normal generation ladder -- champions (mapped defensively to gen 10, see src/lib/version-groups.ts), legends-za, or mega-dimension (both gen 9). scripts/verify-moves.mjs's fail-closed gate scans every cached move-*.json's past_values for these three tags and FAILs unless the exact (move, versionGroup) pair is listed here. Empty today: a live scan of all 919 cached Gen I-IX moves (2026-09-12) found 168 moves with past_values and ZERO entries tagged champions/legends-za/mega-dimension. Add an entry here (with a Bulbapedia citation) only once PokeAPI actually attaches one of these tags to a real move and the resolution has been adjudicated -- never to silence a FAIL without checking the underlying fact first.",
+  "entries": []
+}

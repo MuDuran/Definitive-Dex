@@ -205,7 +205,20 @@ for (const { key, gen, counts, numberStart = 1 } of FILES) {
   for (let n = numberStart; n < numberStart + trCount; n++) if (!trNumbers.has(n)) trContiguous = false;
   check(`${key} TR numbers ${numberStart}..${numberStart + trCount - 1} unique/contiguous`, trContiguous);
 
-  // machine label == kind + zero-padded number.
+  // machine label == kind + zero-padded number, width 2.
+  //
+  // M15-0 review (F1): a first attempt made this width "data-driven"
+  // (>100 -> 3-digit) on the strength of Bulbapedia's "TM" article
+  // claiming SV uses 3-digit numbers. Reverted -- the reviewer enumerated
+  // all 2,372 cached PokeAPI /machine records and found the real slugs
+  // seed-tms.mjs writes verbatim are tm01..tm99, tm100..tm229 for
+  // scarlet-violet and tm01..tm160 for legends-za: WIDTH 2 throughout,
+  // Bulbapedia's in-game-display claim notwithstanding (that 3-digit
+  // wording describes the on-screen label rendering, not the machine
+  // slug this project stores). The data-driven attempt would have
+  // produced 99 mismatches once a real SV file lands. Any future
+  // convention change is a seeder+verifier change together, at M15-A3
+  // (scarlet-violet) / M15-B2 (legends-za), not a verifier-only guess.
   let labelsOk = true;
   const badLabels = [];
   for (const e of data) {

@@ -470,6 +470,21 @@ async function main() {
     return copy;
   }
 
+  // M15-0: the Gen IX ("head") snapshot IS `resolved` right now, before
+  // any CHAIN mod is applied -- confirmed live 2026-09-12 (GitHub contents
+  // at the pinned SHOWDOWN_SHA): there is no mods/gen9 directory, so
+  // data/pokedex.ts (already fetched above as `currentText`/`currentEntries`,
+  // unconditionally, for every prior generation's rollback chain too) IS
+  // the Gen IX layer. No new fetch, no new SHOWDOWN_CHAIN entry needed --
+  // adding a literal "head"/"gen9" string to CHAIN would only cause a
+  // 404 against the nonexistent mods/head/pokedex.ts or mods/gen9/pokedex.ts
+  // (tolerated, but pointless). Captured here, not written: gen9.json
+  // seeding is M15-A2's job, gated by TARGET_GENS (still [1..8]) the same
+  // way gen1..gen8 already are via the hardcoded writeOut calls below --
+  // this snapshot is computed for M15-A2 to consume later and is not
+  // referenced by any write path today.
+  snapshots.gen9 = cloneSnapshot();
+
   for (const genName of CHAIN) {
     applyMod(genName);
     // Gen VIII snapshot: the state immediately after the gen8 rollback

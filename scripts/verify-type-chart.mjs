@@ -1,5 +1,17 @@
 // QA gate for the curated type-effectiveness charts (src/data/type-chart/*.json).
 //
+// M15-0 note (no assertion added yet): live-verified 2026-09-12 against
+// PokeAPI /type/stellar -- Stellar (id 19) is Gen IX's only new type and
+// has 0 Pokemon and (per the M15 plan) no effectiveness role in the
+// regular chart, so Gen IX's chart is expected to be the SAME 18-type
+// roster as Gen VI-VIII, with "stellar" explicitly excluded. Not asserted
+// here: this file has no TARGET_GENS/STAGED_GENS-driven roster table to
+// hook a gen-9 entry into (each gen's expected roster is a hand-written
+// literal in its own check call, unlike gen-config.mjs's per-gen tables),
+// and type-chart data for gen 9 has not been seeded (that's M15-A2). The
+// gen-9-vs-gen8 deep-equal + stellar-exclusion assertion is deferred to
+// M15-A2, alongside seeding src/data/type-chart/gen9.json.
+//
 // No network calls. Mirrors the structure of scripts/verify-tms.mjs and
 // scripts/verify-moves.mjs:
 //

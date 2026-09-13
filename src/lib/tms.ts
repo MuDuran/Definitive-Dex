@@ -78,7 +78,20 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   // awaiting data. M14-e's legends-arceus GAMES entry will declare
   // capabilities.hasTms: false, so the totality assertion below never
   // fires for it.
-  "legends-arceus": []
+  "legends-arceus": [],
+  // M15-0: placeholders for the five Gen IX version groups (types only,
+  // src/lib/games.ts). Real rosters land at M15-A3 (scarlet-violet, 229
+  // TMs, the-teal-mask/the-indigo-disk DLC re-records reconciled into
+  // that same roster) and M15-B2 (legends-za 107 + mega-dimension 53 =
+  // 160). No GAMES entry references any of these five keys yet, so the
+  // totality assertion below never fires for them -- same staging
+  // pattern as the brilliant-diamond-shining-pearl/legends-arceus
+  // placeholders above before M14-e registered those games.
+  "scarlet-violet": [],
+  "the-teal-mask": [],
+  "the-indigo-disk": [],
+  "legends-za": [],
+  "mega-dimension": []
 };
 
 // This Record<GameId, true> literal is checked for totality by the

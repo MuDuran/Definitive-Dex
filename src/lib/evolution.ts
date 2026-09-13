@@ -375,7 +375,26 @@ const VERSION_LOCKED_CHILD_GAMES: Record<string, string[]> = {
 // Pikachu->Raichu under PLA has no legends-arceus-tagged detail at all, so
 // it falls through to the ordinary nearest-gen selection over Raichu's
 // red-blue/sun-moon details exactly as before -- unaffected by this rule.
-const ISOLATED_VERSION_GROUPS = new Set(["legends-arceus", "lets-go-pikachu-lets-go-eevee"]);
+// M15-0: adds the three Gen IX version groups the plan flags -- Legends:
+// Z-A (`legends-za`; its `use-move` details already appear on Overqwil in
+// the cached evolution data) and its Mega Dimension DLC
+// (`mega-dimension`), for the same reason PLA/LGPE are isolated (a
+// distinct-mechanics spinoff should not leak details into another
+// version group's fallback pool within the same generation); and
+// `champions` (Pokemon Champions, id 32 -- never registered as a game at
+// all, see src/lib/version-groups.ts's comment on its generation mapping)
+// defensively, in case PokeAPI ever attaches an evolution_details entry
+// to it. No registered game's fallback pool can reach any of these three
+// today (no Gen IX game is registered yet -- GENERATIONS stays [1..8]
+// this milestone), so this addition is inert/unreachable until M15-A/B,
+// confirmed by the differential in this milestone's report.
+const ISOLATED_VERSION_GROUPS = new Set([
+  "legends-arceus",
+  "lets-go-pikachu-lets-go-eevee",
+  "legends-za",
+  "mega-dimension",
+  "champions"
+]);
 
 // M14-d fix round 2 (planner decision, item 2): BDSP's OWN evolution
 // mechanics never advanced past what Diamond/Pearl (and Platinum/HGSS)
