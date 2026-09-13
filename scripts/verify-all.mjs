@@ -24,6 +24,7 @@ const GATES = [
   "stats",
   "abilities",
   "moves",
+  "learnsets",
   "evolution",
   "tms",
   "type-chart",

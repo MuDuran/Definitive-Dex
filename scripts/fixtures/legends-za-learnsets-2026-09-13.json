@@ -1,0 +1,3851 @@
+{
+  "capturedAt": "2026-09-13",
+  "speciesCount": 364,
+  "totalLevelUpRows": 4944,
+  "totalTmRows": 11159,
+  "speciesWithLevelUp": 364,
+  "speciesWithTm": 364,
+  "speciesWithNeither": 0,
+  "multiBlockSpecies": [
+    {
+      "id": 26,
+      "name": "raichu",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 52,
+      "name": "meowth",
+      "levelBlockCount": 3,
+      "tmBlockCount": 3,
+      "chosen": "first"
+    },
+    {
+      "id": 53,
+      "name": "persian",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 79,
+      "name": "slowpoke",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 80,
+      "name": "slowbro",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 83,
+      "name": "farfetchd",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 105,
+      "name": "marowak",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 122,
+      "name": "mr-mime",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 199,
+      "name": "slowking",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 211,
+      "name": "qwilfish",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 562,
+      "name": "yamask",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 618,
+      "name": "stunfisk",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 670,
+      "name": "floette",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 678,
+      "name": "meowstic",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 705,
+      "name": "sliggoo",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 706,
+      "name": "goodra",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 713,
+      "name": "avalugg",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    },
+    {
+      "id": 720,
+      "name": "hoopa",
+      "levelBlockCount": 2,
+      "tmBlockCount": 1,
+      "chosen": "first"
+    },
+    {
+      "id": 849,
+      "name": "toxtricity",
+      "levelBlockCount": 2,
+      "tmBlockCount": 1,
+      "chosen": "first"
+    },
+    {
+      "id": 876,
+      "name": "indeedee",
+      "levelBlockCount": 2,
+      "tmBlockCount": 2,
+      "chosen": "first"
+    }
+  ],
+  "recoveredBlocks": [
+    {
+      "id": 479,
+      "name": "rotom",
+      "kind": "tm",
+      "rowCount": 30,
+      "precedingLine": "{{learnlist/levelh/ZA|Rotom|Electric|Ghost|4}}"
+    }
+  ],
+  "noLevelUpBlock": [],
+  "noTmBlock": [],
+  "unmappedSlugs": [],
+  "unknownTmNumbers": [],
+  "tmMismatches": [],
+  "titleSpecialCases": [
+    {
+      "id": 83,
+      "name": "farfetchd",
+      "title": "Farfetch'd (Pokémon)",
+      "reason": "PokeAPI curly apostrophe (’) normalized to straight (') for Bulbapedia's page title."
+    },
+    {
+      "id": 122,
+      "name": "mr-mime",
+      "title": "Mr. Mime (Pokémon)",
+      "reason": "Space + period, not a hyphen."
+    },
+    {
+      "id": 439,
+      "name": "mime-jr",
+      "title": "Mime Jr. (Pokémon)",
+      "reason": "Space + period, not a hyphen -- dex slug 'mime-jr' does not literalize to the page title."
+    },
+    {
+      "id": 474,
+      "name": "porygon-z",
+      "title": "Porygon-Z (Pokémon)",
+      "reason": "Capital Z kept; MediaWiki title casing is case-insensitive on the first character only, this one isn't first."
+    },
+    {
+      "id": 669,
+      "name": "flabebe",
+      "title": "Flabébé (Pokémon)",
+      "reason": "PokeAPI name used verbatim (accented é, no apostrophe issue)."
+    },
+    {
+      "id": 865,
+      "name": "sirfetchd",
+      "title": "Sirfetch'd (Pokémon)",
+      "reason": "Same normalization as Farfetch'd."
+    },
+    {
+      "id": 866,
+      "name": "mr-rime",
+      "title": "Mr. Rime (Pokémon)",
+      "reason": "Space + period, not a hyphen."
+    }
+  ],
+  "manifest": [
+    {
+      "id": 1,
+      "name": "bulbasaur",
+      "pageTitle": "Bulbasaur (Pokémon)",
+      "revid": 4628537,
+      "levelUpRowCount": 15,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 2,
+      "name": "ivysaur",
+      "pageTitle": "Ivysaur (Pokémon)",
+      "revid": 4628542,
+      "levelUpRowCount": 15,
+      "tmRowCount": 22,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 3,
+      "name": "venusaur",
+      "pageTitle": "Venusaur (Pokémon)",
+      "revid": 4628541,
+      "levelUpRowCount": 16,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 4,
+      "name": "charmander",
+      "pageTitle": "Charmander (Pokémon)",
+      "revid": 4626591,
+      "levelUpRowCount": 11,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 5,
+      "name": "charmeleon",
+      "pageTitle": "Charmeleon (Pokémon)",
+      "revid": 4624908,
+      "levelUpRowCount": 11,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 6,
+      "name": "charizard",
+      "pageTitle": "Charizard (Pokémon)",
+      "revid": 4626592,
+      "levelUpRowCount": 14,
+      "tmRowCount": 47,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 7,
+      "name": "squirtle",
+      "pageTitle": "Squirtle (Pokémon)",
+      "revid": 4628699,
+      "levelUpRowCount": 10,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 8,
+      "name": "wartortle",
+      "pageTitle": "Wartortle (Pokémon)",
+      "revid": 4618679,
+      "levelUpRowCount": 10,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 9,
+      "name": "blastoise",
+      "pageTitle": "Blastoise (Pokémon)",
+      "revid": 4628698,
+      "levelUpRowCount": 12,
+      "tmRowCount": 45,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 13,
+      "name": "weedle",
+      "pageTitle": "Weedle (Pokémon)",
+      "revid": 4622430,
+      "levelUpRowCount": 2,
+      "tmRowCount": 2,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 14,
+      "name": "kakuna",
+      "pageTitle": "Kakuna (Pokémon)",
+      "revid": 4622431,
+      "levelUpRowCount": 3,
+      "tmRowCount": 3,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 15,
+      "name": "beedrill",
+      "pageTitle": "Beedrill (Pokémon)",
+      "revid": 4622433,
+      "levelUpRowCount": 12,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 16,
+      "name": "pidgey",
+      "pageTitle": "Pidgey (Pokémon)",
+      "revid": 4622698,
+      "levelUpRowCount": 12,
+      "tmRowCount": 16,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 17,
+      "name": "pidgeotto",
+      "pageTitle": "Pidgeotto (Pokémon)",
+      "revid": 4622515,
+      "levelUpRowCount": 12,
+      "tmRowCount": 19,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 18,
+      "name": "pidgeot",
+      "pageTitle": "Pidgeot (Pokémon)",
+      "revid": 4622958,
+      "levelUpRowCount": 12,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 23,
+      "name": "ekans",
+      "pageTitle": "Ekans (Pokémon)",
+      "revid": 4623024,
+      "levelUpRowCount": 12,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 24,
+      "name": "arbok",
+      "pageTitle": "Arbok (Pokémon)",
+      "revid": 4623036,
+      "levelUpRowCount": 13,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 25,
+      "name": "pikachu",
+      "pageTitle": "Pikachu (Pokémon)",
+      "revid": 4626289,
+      "levelUpRowCount": 14,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 26,
+      "name": "raichu",
+      "pageTitle": "Raichu (Pokémon)",
+      "revid": 4621443,
+      "levelUpRowCount": 16,
+      "tmRowCount": 34,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 35,
+      "name": "clefairy",
+      "pageTitle": "Clefairy (Pokémon)",
+      "revid": 4628731,
+      "levelUpRowCount": 15,
+      "tmRowCount": 44,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 36,
+      "name": "clefable",
+      "pageTitle": "Clefable (Pokémon)",
+      "revid": 4628732,
+      "levelUpRowCount": 16,
+      "tmRowCount": 47,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 39,
+      "name": "jigglypuff",
+      "pageTitle": "Jigglypuff (Pokémon)",
+      "revid": 4628737,
+      "levelUpRowCount": 17,
+      "tmRowCount": 50,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 40,
+      "name": "wigglytuff",
+      "pageTitle": "Wigglytuff (Pokémon)",
+      "revid": 4628738,
+      "levelUpRowCount": 17,
+      "tmRowCount": 53,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 41,
+      "name": "zubat",
+      "pageTitle": "Zubat (Pokémon)",
+      "revid": 4624795,
+      "levelUpRowCount": 13,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 42,
+      "name": "golbat",
+      "pageTitle": "Golbat (Pokémon)",
+      "revid": 4624796,
+      "levelUpRowCount": 14,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 52,
+      "name": "meowth",
+      "pageTitle": "Meowth (Pokémon)",
+      "revid": 4626291,
+      "levelUpRowCount": 13,
+      "tmRowCount": 40,
+      "levelBlockCount": 3,
+      "tmBlockCount": 3
+    },
+    {
+      "id": 53,
+      "name": "persian",
+      "pageTitle": "Persian (Pokémon)",
+      "revid": 4623312,
+      "levelUpRowCount": 15,
+      "tmRowCount": 45,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 56,
+      "name": "mankey",
+      "pageTitle": "Mankey (Pokémon)",
+      "revid": 4626131,
+      "levelUpRowCount": 15,
+      "tmRowCount": 47,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 57,
+      "name": "primeape",
+      "pageTitle": "Primeape (Pokémon)",
+      "revid": 4628106,
+      "levelUpRowCount": 16,
+      "tmRowCount": 52,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 63,
+      "name": "abra",
+      "pageTitle": "Abra (Pokémon)",
+      "revid": 4623331,
+      "levelUpRowCount": 1,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 64,
+      "name": "kadabra",
+      "pageTitle": "Kadabra (Pokémon)",
+      "revid": 4623332,
+      "levelUpRowCount": 11,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 65,
+      "name": "alakazam",
+      "pageTitle": "Alakazam (Pokémon)",
+      "revid": 4623670,
+      "levelUpRowCount": 11,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 66,
+      "name": "machop",
+      "pageTitle": "Machop (Pokémon)",
+      "revid": 4623334,
+      "levelUpRowCount": 13,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 67,
+      "name": "machoke",
+      "pageTitle": "Machoke (Pokémon)",
+      "revid": 4626530,
+      "levelUpRowCount": 13,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 68,
+      "name": "machamp",
+      "pageTitle": "Machamp (Pokémon)",
+      "revid": 4626531,
+      "levelUpRowCount": 14,
+      "tmRowCount": 36,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 69,
+      "name": "bellsprout",
+      "pageTitle": "Bellsprout (Pokémon)",
+      "revid": 4623347,
+      "levelUpRowCount": 15,
+      "tmRowCount": 17,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 70,
+      "name": "weepinbell",
+      "pageTitle": "Weepinbell (Pokémon)",
+      "revid": 4626598,
+      "levelUpRowCount": 16,
+      "tmRowCount": 17,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 71,
+      "name": "victreebel",
+      "pageTitle": "Victreebel (Pokémon)",
+      "revid": 4626599,
+      "levelUpRowCount": 17,
+      "tmRowCount": 20,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 79,
+      "name": "slowpoke",
+      "pageTitle": "Slowpoke (Pokémon)",
+      "revid": 4626615,
+      "levelUpRowCount": 12,
+      "tmRowCount": 36,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 80,
+      "name": "slowbro",
+      "pageTitle": "Slowbro (Pokémon)",
+      "revid": 4626617,
+      "levelUpRowCount": 13,
+      "tmRowCount": 48,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 83,
+      "name": "farfetchd",
+      "pageTitle": "Farfetch'd (Pokémon)",
+      "revid": 4620920,
+      "levelUpRowCount": 17,
+      "tmRowCount": 26,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 92,
+      "name": "gastly",
+      "pageTitle": "Gastly (Pokémon)",
+      "revid": 4610908,
+      "levelUpRowCount": 11,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 93,
+      "name": "haunter",
+      "pageTitle": "Haunter (Pokémon)",
+      "revid": 4617308,
+      "levelUpRowCount": 14,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 94,
+      "name": "gengar",
+      "pageTitle": "Gengar (Pokémon)",
+      "revid": 4612281,
+      "levelUpRowCount": 14,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 95,
+      "name": "onix",
+      "pageTitle": "Onix (Pokémon)",
+      "revid": 4627535,
+      "levelUpRowCount": 16,
+      "tmRowCount": 19,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 104,
+      "name": "cubone",
+      "pageTitle": "Cubone (Pokémon)",
+      "revid": 4627538,
+      "levelUpRowCount": 14,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 105,
+      "name": "marowak",
+      "pageTitle": "Marowak (Pokémon)",
+      "revid": 4627539,
+      "levelUpRowCount": 14,
+      "tmRowCount": 39,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 115,
+      "name": "kangaskhan",
+      "pageTitle": "Kangaskhan (Pokémon)",
+      "revid": 4611028,
+      "levelUpRowCount": 11,
+      "tmRowCount": 45,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 120,
+      "name": "staryu",
+      "pageTitle": "Staryu (Pokémon)",
+      "revid": 4622691,
+      "levelUpRowCount": 14,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 121,
+      "name": "starmie",
+      "pageTitle": "Starmie (Pokémon)",
+      "revid": 4622692,
+      "levelUpRowCount": 16,
+      "tmRowCount": 44,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 122,
+      "name": "mr-mime",
+      "pageTitle": "Mr. Mime (Pokémon)",
+      "revid": 4627611,
+      "levelUpRowCount": 20,
+      "tmRowCount": 47,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 123,
+      "name": "scyther",
+      "pageTitle": "Scyther (Pokémon)",
+      "revid": 4615567,
+      "levelUpRowCount": 12,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 127,
+      "name": "pinsir",
+      "pageTitle": "Pinsir (Pokémon)",
+      "revid": 4616524,
+      "levelUpRowCount": 11,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 129,
+      "name": "magikarp",
+      "pageTitle": "Magikarp (Pokémon)",
+      "revid": 4628705,
+      "levelUpRowCount": 2,
+      "tmRowCount": 2,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 130,
+      "name": "gyarados",
+      "pageTitle": "Gyarados (Pokémon)",
+      "revid": 4628706,
+      "levelUpRowCount": 15,
+      "tmRowCount": 40,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 133,
+      "name": "eevee",
+      "pageTitle": "Eevee (Pokémon)",
+      "revid": 4626513,
+      "levelUpRowCount": 11,
+      "tmRowCount": 15,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 134,
+      "name": "vaporeon",
+      "pageTitle": "Vaporeon (Pokémon)",
+      "revid": 4626514,
+      "levelUpRowCount": 19,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 135,
+      "name": "jolteon",
+      "pageTitle": "Jolteon (Pokémon)",
+      "revid": 4626515,
+      "levelUpRowCount": 20,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 136,
+      "name": "flareon",
+      "pageTitle": "Flareon (Pokémon)",
+      "revid": 4628453,
+      "levelUpRowCount": 18,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 137,
+      "name": "porygon",
+      "pageTitle": "Porygon (Pokémon)",
+      "revid": 4626522,
+      "levelUpRowCount": 14,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 142,
+      "name": "aerodactyl",
+      "pageTitle": "Aerodactyl (Pokémon)",
+      "revid": 4628745,
+      "levelUpRowCount": 13,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 147,
+      "name": "dratini",
+      "pageTitle": "Dratini (Pokémon)",
+      "revid": 4610811,
+      "levelUpRowCount": 12,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 148,
+      "name": "dragonair",
+      "pageTitle": "Dragonair (Pokémon)",
+      "revid": 4610807,
+      "levelUpRowCount": 12,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 149,
+      "name": "dragonite",
+      "pageTitle": "Dragonite (Pokémon)",
+      "revid": 4621894,
+      "levelUpRowCount": 17,
+      "tmRowCount": 50,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 150,
+      "name": "mewtwo",
+      "pageTitle": "Mewtwo (Pokémon)",
+      "revid": 4625661,
+      "levelUpRowCount": 12,
+      "tmRowCount": 62,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 152,
+      "name": "chikorita",
+      "pageTitle": "Chikorita (Pokémon)",
+      "revid": 4611728,
+      "levelUpRowCount": 13,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 153,
+      "name": "bayleef",
+      "pageTitle": "Bayleef (Pokémon)",
+      "revid": 4611725,
+      "levelUpRowCount": 14,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 154,
+      "name": "meganium",
+      "pageTitle": "Meganium (Pokémon)",
+      "revid": 4621845,
+      "levelUpRowCount": 15,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 158,
+      "name": "totodile",
+      "pageTitle": "Totodile (Pokémon)",
+      "revid": 4626278,
+      "levelUpRowCount": 11,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 159,
+      "name": "croconaw",
+      "pageTitle": "Croconaw (Pokémon)",
+      "revid": 4619743,
+      "levelUpRowCount": 12,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 160,
+      "name": "feraligatr",
+      "pageTitle": "Feraligatr (Pokémon)",
+      "revid": 4612833,
+      "levelUpRowCount": 13,
+      "tmRowCount": 44,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 167,
+      "name": "spinarak",
+      "pageTitle": "Spinarak (Pokémon)",
+      "revid": 4623369,
+      "levelUpRowCount": 15,
+      "tmRowCount": 20,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 168,
+      "name": "ariados",
+      "pageTitle": "Ariados (Pokémon)",
+      "revid": 4621527,
+      "levelUpRowCount": 17,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 169,
+      "name": "crobat",
+      "pageTitle": "Crobat (Pokémon)",
+      "revid": 4624797,
+      "levelUpRowCount": 15,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 172,
+      "name": "pichu",
+      "pageTitle": "Pichu (Pokémon)",
+      "revid": 4626294,
+      "levelUpRowCount": 13,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 173,
+      "name": "cleffa",
+      "pageTitle": "Cleffa (Pokémon)",
+      "revid": 4610922,
+      "levelUpRowCount": 14,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 174,
+      "name": "igglybuff",
+      "pageTitle": "Igglybuff (Pokémon)",
+      "revid": 4628739,
+      "levelUpRowCount": 12,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 179,
+      "name": "mareep",
+      "pageTitle": "Mareep (Pokémon)",
+      "revid": 4626296,
+      "levelUpRowCount": 11,
+      "tmRowCount": 20,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 180,
+      "name": "flaaffy",
+      "pageTitle": "Flaaffy (Pokémon)",
+      "revid": 4623359,
+      "levelUpRowCount": 11,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 181,
+      "name": "ampharos",
+      "pageTitle": "Ampharos (Pokémon)",
+      "revid": 4615437,
+      "levelUpRowCount": 15,
+      "tmRowCount": 36,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 196,
+      "name": "espeon",
+      "pageTitle": "Espeon (Pokémon)",
+      "revid": 4626516,
+      "levelUpRowCount": 18,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 197,
+      "name": "umbreon",
+      "pageTitle": "Umbreon (Pokémon)",
+      "revid": 4626517,
+      "levelUpRowCount": 18,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 199,
+      "name": "slowking",
+      "pageTitle": "Slowking (Pokémon)",
+      "revid": 4626616,
+      "levelUpRowCount": 15,
+      "tmRowCount": 50,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 208,
+      "name": "steelix",
+      "pageTitle": "Steelix (Pokémon)",
+      "revid": 4629254,
+      "levelUpRowCount": 18,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 211,
+      "name": "qwilfish",
+      "pageTitle": "Qwilfish (Pokémon)",
+      "revid": 4626612,
+      "levelUpRowCount": 14,
+      "tmRowCount": 35,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 212,
+      "name": "scizor",
+      "pageTitle": "Scizor (Pokémon)",
+      "revid": 4613620,
+      "levelUpRowCount": 16,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 214,
+      "name": "heracross",
+      "pageTitle": "Heracross (Pokémon)",
+      "revid": 4629586,
+      "levelUpRowCount": 14,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 225,
+      "name": "delibird",
+      "pageTitle": "Delibird (Pokémon)",
+      "revid": 4623431,
+      "levelUpRowCount": 9,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 227,
+      "name": "skarmory",
+      "pageTitle": "Skarmory (Pokémon)",
+      "revid": 4621552,
+      "levelUpRowCount": 14,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 228,
+      "name": "houndour",
+      "pageTitle": "Houndour (Pokémon)",
+      "revid": 4620506,
+      "levelUpRowCount": 10,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 229,
+      "name": "houndoom",
+      "pageTitle": "Houndoom (Pokémon)",
+      "revid": 4621541,
+      "levelUpRowCount": 13,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 233,
+      "name": "porygon2",
+      "pageTitle": "Porygon2 (Pokémon)",
+      "revid": 4626523,
+      "levelUpRowCount": 15,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 246,
+      "name": "larvitar",
+      "pageTitle": "Larvitar (Pokémon)",
+      "revid": 4627543,
+      "levelUpRowCount": 12,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 247,
+      "name": "pupitar",
+      "pageTitle": "Pupitar (Pokémon)",
+      "revid": 4627544,
+      "levelUpRowCount": 13,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 248,
+      "name": "tyranitar",
+      "pageTitle": "Tyranitar (Pokémon)",
+      "revid": 4614035,
+      "levelUpRowCount": 16,
+      "tmRowCount": 52,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 252,
+      "name": "treecko",
+      "pageTitle": "Treecko (Pokémon)",
+      "revid": 4628717,
+      "levelUpRowCount": 15,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 253,
+      "name": "grovyle",
+      "pageTitle": "Grovyle (Pokémon)",
+      "revid": 4610964,
+      "levelUpRowCount": 18,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 254,
+      "name": "sceptile",
+      "pageTitle": "Sceptile (Pokémon)",
+      "revid": 4628718,
+      "levelUpRowCount": 19,
+      "tmRowCount": 46,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 255,
+      "name": "torchic",
+      "pageTitle": "Torchic (Pokémon)",
+      "revid": 4626542,
+      "levelUpRowCount": 13,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 256,
+      "name": "combusken",
+      "pageTitle": "Combusken (Pokémon)",
+      "revid": 4626543,
+      "levelUpRowCount": 15,
+      "tmRowCount": 39,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 257,
+      "name": "blaziken",
+      "pageTitle": "Blaziken (Pokémon)",
+      "revid": 4626544,
+      "levelUpRowCount": 16,
+      "tmRowCount": 51,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 258,
+      "name": "mudkip",
+      "pageTitle": "Mudkip (Pokémon)",
+      "revid": 4627551,
+      "levelUpRowCount": 17,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 259,
+      "name": "marshtomp",
+      "pageTitle": "Marshtomp (Pokémon)",
+      "revid": 4613994,
+      "levelUpRowCount": 21,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 260,
+      "name": "swampert",
+      "pageTitle": "Swampert (Pokémon)",
+      "revid": 4627552,
+      "levelUpRowCount": 22,
+      "tmRowCount": 46,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 280,
+      "name": "ralts",
+      "pageTitle": "Ralts (Pokémon)",
+      "revid": 4611277,
+      "levelUpRowCount": 15,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 281,
+      "name": "kirlia",
+      "pageTitle": "Kirlia (Pokémon)",
+      "revid": 4626545,
+      "levelUpRowCount": 15,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 282,
+      "name": "gardevoir",
+      "pageTitle": "Gardevoir (Pokémon)",
+      "revid": 4626546,
+      "levelUpRowCount": 18,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 302,
+      "name": "sableye",
+      "pageTitle": "Sableye (Pokémon)",
+      "revid": 4621297,
+      "levelUpRowCount": 16,
+      "tmRowCount": 46,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 303,
+      "name": "mawile",
+      "pageTitle": "Mawile (Pokémon)",
+      "revid": 4610418,
+      "levelUpRowCount": 12,
+      "tmRowCount": 46,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 304,
+      "name": "aron",
+      "pageTitle": "Aron (Pokémon)",
+      "revid": 4610613,
+      "levelUpRowCount": 17,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 305,
+      "name": "lairon",
+      "pageTitle": "Lairon (Pokémon)",
+      "revid": 4611049,
+      "levelUpRowCount": 17,
+      "tmRowCount": 22,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 306,
+      "name": "aggron",
+      "pageTitle": "Aggron (Pokémon)",
+      "revid": 4610586,
+      "levelUpRowCount": 17,
+      "tmRowCount": 51,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 307,
+      "name": "meditite",
+      "pageTitle": "Meditite (Pokémon)",
+      "revid": 4611117,
+      "levelUpRowCount": 12,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 308,
+      "name": "medicham",
+      "pageTitle": "Medicham (Pokémon)",
+      "revid": 4626133,
+      "levelUpRowCount": 16,
+      "tmRowCount": 39,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 309,
+      "name": "electrike",
+      "pageTitle": "Electrike (Pokémon)",
+      "revid": 4610845,
+      "levelUpRowCount": 15,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 310,
+      "name": "manectric",
+      "pageTitle": "Manectric (Pokémon)",
+      "revid": 4621295,
+      "levelUpRowCount": 16,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 315,
+      "name": "roselia",
+      "pageTitle": "Roselia (Pokémon)",
+      "revid": 4626596,
+      "levelUpRowCount": 16,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 316,
+      "name": "gulpin",
+      "pageTitle": "Gulpin (Pokémon)",
+      "revid": 4626511,
+      "levelUpRowCount": 14,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 317,
+      "name": "swalot",
+      "pageTitle": "Swalot (Pokémon)",
+      "revid": 4626512,
+      "levelUpRowCount": 14,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 318,
+      "name": "carvanha",
+      "pageTitle": "Carvanha (Pokémon)",
+      "revid": 4613066,
+      "levelUpRowCount": 11,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 319,
+      "name": "sharpedo",
+      "pageTitle": "Sharpedo (Pokémon)",
+      "revid": 4613080,
+      "levelUpRowCount": 14,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 322,
+      "name": "numel",
+      "pageTitle": "Numel (Pokémon)",
+      "revid": 4616103,
+      "levelUpRowCount": 14,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 323,
+      "name": "camerupt",
+      "pageTitle": "Camerupt (Pokémon)",
+      "revid": 4612245,
+      "levelUpRowCount": 15,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 325,
+      "name": "spoink",
+      "pageTitle": "Spoink (Pokémon)",
+      "revid": 4627599,
+      "levelUpRowCount": 13,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 326,
+      "name": "grumpig",
+      "pageTitle": "Grumpig (Pokémon)",
+      "revid": 4627600,
+      "levelUpRowCount": 14,
+      "tmRowCount": 47,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 333,
+      "name": "swablu",
+      "pageTitle": "Swablu (Pokémon)",
+      "revid": 4626547,
+      "levelUpRowCount": 14,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 334,
+      "name": "altaria",
+      "pageTitle": "Altaria (Pokémon)",
+      "revid": 4626548,
+      "levelUpRowCount": 15,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 335,
+      "name": "zangoose",
+      "pageTitle": "Zangoose (Pokémon)",
+      "revid": 4620919,
+      "levelUpRowCount": 13,
+      "tmRowCount": 53,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 336,
+      "name": "seviper",
+      "pageTitle": "Seviper (Pokémon)",
+      "revid": 4626601,
+      "levelUpRowCount": 14,
+      "tmRowCount": 40,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 349,
+      "name": "feebas",
+      "pageTitle": "Feebas (Pokémon)",
+      "revid": 4628707,
+      "levelUpRowCount": 2,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 350,
+      "name": "milotic",
+      "pageTitle": "Milotic (Pokémon)",
+      "revid": 4612779,
+      "levelUpRowCount": 17,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 352,
+      "name": "kecleon",
+      "pageTitle": "Kecleon (Pokémon)",
+      "revid": 4620934,
+      "levelUpRowCount": 15,
+      "tmRowCount": 39,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 353,
+      "name": "shuppet",
+      "pageTitle": "Shuppet (Pokémon)",
+      "revid": 4611346,
+      "levelUpRowCount": 12,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 354,
+      "name": "banette",
+      "pageTitle": "Banette (Pokémon)",
+      "revid": 4617306,
+      "levelUpRowCount": 13,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 358,
+      "name": "chimecho",
+      "pageTitle": "Chimecho (Pokémon)",
+      "revid": 4627596,
+      "levelUpRowCount": 14,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 359,
+      "name": "absol",
+      "pageTitle": "Absol (Pokémon)",
+      "revid": 4624230,
+      "levelUpRowCount": 18,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 361,
+      "name": "snorunt",
+      "pageTitle": "Snorunt (Pokémon)",
+      "revid": 4611378,
+      "levelUpRowCount": 12,
+      "tmRowCount": 20,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 362,
+      "name": "glalie",
+      "pageTitle": "Glalie (Pokémon)",
+      "revid": 4621298,
+      "levelUpRowCount": 14,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 371,
+      "name": "bagon",
+      "pageTitle": "Bagon (Pokémon)",
+      "revid": 4610622,
+      "levelUpRowCount": 12,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 372,
+      "name": "shelgon",
+      "pageTitle": "Shelgon (Pokémon)",
+      "revid": 4615975,
+      "levelUpRowCount": 13,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 373,
+      "name": "salamence",
+      "pageTitle": "Salamence (Pokémon)",
+      "revid": 4622725,
+      "levelUpRowCount": 15,
+      "tmRowCount": 40,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 374,
+      "name": "beldum",
+      "pageTitle": "Beldum (Pokémon)",
+      "revid": 4610642,
+      "levelUpRowCount": 1,
+      "tmRowCount": 7,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 375,
+      "name": "metang",
+      "pageTitle": "Metang (Pokémon)",
+      "revid": 4611124,
+      "levelUpRowCount": 12,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 376,
+      "name": "metagross",
+      "pageTitle": "Metagross (Pokémon)",
+      "revid": 4616460,
+      "levelUpRowCount": 15,
+      "tmRowCount": 41,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 380,
+      "name": "latias",
+      "pageTitle": "Latias (Pokémon)",
+      "revid": 4613315,
+      "levelUpRowCount": 15,
+      "tmRowCount": 48,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 381,
+      "name": "latios",
+      "pageTitle": "Latios (Pokémon)",
+      "revid": 4624100,
+      "levelUpRowCount": 15,
+      "tmRowCount": 51,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 382,
+      "name": "kyogre",
+      "pageTitle": "Kyogre (Pokémon)",
+      "revid": 4622360,
+      "levelUpRowCount": 15,
+      "tmRowCount": 39,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 383,
+      "name": "groudon",
+      "pageTitle": "Groudon (Pokémon)",
+      "revid": 4622359,
+      "levelUpRowCount": 17,
+      "tmRowCount": 50,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 384,
+      "name": "rayquaza",
+      "pageTitle": "Rayquaza (Pokémon)",
+      "revid": 4623234,
+      "levelUpRowCount": 13,
+      "tmRowCount": 54,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 396,
+      "name": "starly",
+      "pageTitle": "Starly (Pokémon)",
+      "revid": 4620876,
+      "levelUpRowCount": 13,
+      "tmRowCount": 17,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 397,
+      "name": "staravia",
+      "pageTitle": "Staravia (Pokémon)",
+      "revid": 4620878,
+      "levelUpRowCount": 13,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 398,
+      "name": "staraptor",
+      "pageTitle": "Staraptor (Pokémon)",
+      "revid": 4623405,
+      "levelUpRowCount": 15,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 406,
+      "name": "budew",
+      "pageTitle": "Budew (Pokémon)",
+      "revid": 4610673,
+      "levelUpRowCount": 4,
+      "tmRowCount": 16,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 407,
+      "name": "roserade",
+      "pageTitle": "Roserade (Pokémon)",
+      "revid": 4626597,
+      "levelUpRowCount": 17,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 427,
+      "name": "buneary",
+      "pageTitle": "Buneary (Pokémon)",
+      "revid": 4625064,
+      "levelUpRowCount": 11,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 428,
+      "name": "lopunny",
+      "pageTitle": "Lopunny (Pokémon)",
+      "revid": 4625843,
+      "levelUpRowCount": 15,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 433,
+      "name": "chingling",
+      "pageTitle": "Chingling (Pokémon)",
+      "revid": 4627595,
+      "levelUpRowCount": 11,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 439,
+      "name": "mime-jr",
+      "pageTitle": "Mime Jr. (Pokémon)",
+      "revid": 4627614,
+      "levelUpRowCount": 19,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 443,
+      "name": "gible",
+      "pageTitle": "Gible (Pokémon)",
+      "revid": 4612279,
+      "levelUpRowCount": 10,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 444,
+      "name": "gabite",
+      "pageTitle": "Gabite (Pokémon)",
+      "revid": 4612241,
+      "levelUpRowCount": 10,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 445,
+      "name": "garchomp",
+      "pageTitle": "Garchomp (Pokémon)",
+      "revid": 4621447,
+      "levelUpRowCount": 11,
+      "tmRowCount": 43,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 447,
+      "name": "riolu",
+      "pageTitle": "Riolu (Pokémon)",
+      "revid": 4626536,
+      "levelUpRowCount": 10,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 448,
+      "name": "lucario",
+      "pageTitle": "Lucario (Pokémon)",
+      "revid": 4626537,
+      "levelUpRowCount": 16,
+      "tmRowCount": 49,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 449,
+      "name": "hippopotas",
+      "pageTitle": "Hippopotas (Pokémon)",
+      "revid": 4610988,
+      "levelUpRowCount": 11,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 450,
+      "name": "hippowdon",
+      "pageTitle": "Hippowdon (Pokémon)",
+      "revid": 4610553,
+      "levelUpRowCount": 11,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 459,
+      "name": "snover",
+      "pageTitle": "Snover (Pokémon)",
+      "revid": 4611379,
+      "levelUpRowCount": 11,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 460,
+      "name": "abomasnow",
+      "pageTitle": "Abomasnow (Pokémon)",
+      "revid": 4628762,
+      "levelUpRowCount": 13,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 470,
+      "name": "leafeon",
+      "pageTitle": "Leafeon (Pokémon)",
+      "revid": 4626519,
+      "levelUpRowCount": 19,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 471,
+      "name": "glaceon",
+      "pageTitle": "Glaceon (Pokémon)",
+      "revid": 4629150,
+      "levelUpRowCount": 18,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 474,
+      "name": "porygon-z",
+      "pageTitle": "Porygon-Z (Pokémon)",
+      "revid": 4626524,
+      "levelUpRowCount": 15,
+      "tmRowCount": 36,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 475,
+      "name": "gallade",
+      "pageTitle": "Gallade (Pokémon)",
+      "revid": 4621539,
+      "levelUpRowCount": 24,
+      "tmRowCount": 54,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 478,
+      "name": "froslass",
+      "pageTitle": "Froslass (Pokémon)",
+      "revid": 4621305,
+      "levelUpRowCount": 20,
+      "tmRowCount": 36,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 479,
+      "name": "rotom",
+      "pageTitle": "Rotom (Pokémon)",
+      "revid": 4628727,
+      "levelUpRowCount": 19,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 0
+    },
+    {
+      "id": 485,
+      "name": "heatran",
+      "pageTitle": "Heatran (Pokémon)",
+      "revid": 4628597,
+      "levelUpRowCount": 17,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 491,
+      "name": "darkrai",
+      "pageTitle": "Darkrai (Pokémon)",
+      "revid": 4624096,
+      "levelUpRowCount": 16,
+      "tmRowCount": 44,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 498,
+      "name": "tepig",
+      "pageTitle": "Tepig (Pokémon)",
+      "revid": 4623729,
+      "levelUpRowCount": 12,
+      "tmRowCount": 20,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 499,
+      "name": "pignite",
+      "pageTitle": "Pignite (Pokémon)",
+      "revid": 4611238,
+      "levelUpRowCount": 14,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 500,
+      "name": "emboar",
+      "pageTitle": "Emboar (Pokémon)",
+      "revid": 4610849,
+      "levelUpRowCount": 16,
+      "tmRowCount": 50,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 504,
+      "name": "patrat",
+      "pageTitle": "Patrat (Pokémon)",
+      "revid": 4611219,
+      "levelUpRowCount": 10,
+      "tmRowCount": 18,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 505,
+      "name": "watchog",
+      "pageTitle": "Watchog (Pokémon)",
+      "revid": 4611510,
+      "levelUpRowCount": 14,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 509,
+      "name": "purrloin",
+      "pageTitle": "Purrloin (Pokémon)",
+      "revid": 4628682,
+      "levelUpRowCount": 15,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 510,
+      "name": "liepard",
+      "pageTitle": "Liepard (Pokémon)",
+      "revid": 4628683,
+      "levelUpRowCount": 15,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 511,
+      "name": "pansage",
+      "pageTitle": "Pansage (Pokémon)",
+      "revid": 4628712,
+      "levelUpRowCount": 13,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 512,
+      "name": "simisage",
+      "pageTitle": "Simisage (Pokémon)",
+      "revid": 4628713,
+      "levelUpRowCount": 13,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 513,
+      "name": "pansear",
+      "pageTitle": "Pansear (Pokémon)",
+      "revid": 4611215,
+      "levelUpRowCount": 13,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 514,
+      "name": "simisear",
+      "pageTitle": "Simisear (Pokémon)",
+      "revid": 4628692,
+      "levelUpRowCount": 13,
+      "tmRowCount": 36,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 515,
+      "name": "panpour",
+      "pageTitle": "Panpour (Pokémon)",
+      "revid": 4628700,
+      "levelUpRowCount": 13,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 516,
+      "name": "simipour",
+      "pageTitle": "Simipour (Pokémon)",
+      "revid": 4628701,
+      "levelUpRowCount": 13,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 517,
+      "name": "munna",
+      "pageTitle": "Munna (Pokémon)",
+      "revid": 4627574,
+      "levelUpRowCount": 11,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 518,
+      "name": "musharna",
+      "pageTitle": "Musharna (Pokémon)",
+      "revid": 4627609,
+      "levelUpRowCount": 11,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 529,
+      "name": "drilbur",
+      "pageTitle": "Drilbur (Pokémon)",
+      "revid": 4610816,
+      "levelUpRowCount": 12,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 530,
+      "name": "excadrill",
+      "pageTitle": "Excadrill (Pokémon)",
+      "revid": 4616763,
+      "levelUpRowCount": 16,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 531,
+      "name": "audino",
+      "pageTitle": "Audino (Pokémon)",
+      "revid": 4627748,
+      "levelUpRowCount": 11,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 538,
+      "name": "throh",
+      "pageTitle": "Throh (Pokémon)",
+      "revid": 4622766,
+      "levelUpRowCount": 14,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 539,
+      "name": "sawk",
+      "pageTitle": "Sawk (Pokémon)",
+      "revid": 4622765,
+      "levelUpRowCount": 14,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 543,
+      "name": "venipede",
+      "pageTitle": "Venipede (Pokémon)",
+      "revid": 4624807,
+      "levelUpRowCount": 12,
+      "tmRowCount": 14,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 544,
+      "name": "whirlipede",
+      "pageTitle": "Whirlipede (Pokémon)",
+      "revid": 4624808,
+      "levelUpRowCount": 13,
+      "tmRowCount": 14,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 545,
+      "name": "scolipede",
+      "pageTitle": "Scolipede (Pokémon)",
+      "revid": 4628049,
+      "levelUpRowCount": 17,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 551,
+      "name": "sandile",
+      "pageTitle": "Sandile (Pokémon)",
+      "revid": 4611307,
+      "levelUpRowCount": 10,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 552,
+      "name": "krokorok",
+      "pageTitle": "Krokorok (Pokémon)",
+      "revid": 4611045,
+      "levelUpRowCount": 10,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 553,
+      "name": "krookodile",
+      "pageTitle": "Krookodile (Pokémon)",
+      "revid": 4612262,
+      "levelUpRowCount": 12,
+      "tmRowCount": 42,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 559,
+      "name": "scraggy",
+      "pageTitle": "Scraggy (Pokémon)",
+      "revid": 4626533,
+      "levelUpRowCount": 13,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 560,
+      "name": "scrafty",
+      "pageTitle": "Scrafty (Pokémon)",
+      "revid": 4626534,
+      "levelUpRowCount": 13,
+      "tmRowCount": 48,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 562,
+      "name": "yamask",
+      "pageTitle": "Yamask (Pokémon)",
+      "revid": 4627547,
+      "levelUpRowCount": 13,
+      "tmRowCount": 27,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 563,
+      "name": "cofagrigus",
+      "pageTitle": "Cofagrigus (Pokémon)",
+      "revid": 4627548,
+      "levelUpRowCount": 14,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 568,
+      "name": "trubbish",
+      "pageTitle": "Trubbish (Pokémon)",
+      "revid": 4611461,
+      "levelUpRowCount": 14,
+      "tmRowCount": 19,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 569,
+      "name": "garbodor",
+      "pageTitle": "Garbodor (Pokémon)",
+      "revid": 4625853,
+      "levelUpRowCount": 15,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 582,
+      "name": "vanillite",
+      "pageTitle": "Vanillite (Pokémon)",
+      "revid": 4611478,
+      "levelUpRowCount": 11,
+      "tmRowCount": 16,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 583,
+      "name": "vanillish",
+      "pageTitle": "Vanillish (Pokémon)",
+      "revid": 4611477,
+      "levelUpRowCount": 11,
+      "tmRowCount": 16,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 584,
+      "name": "vanilluxe",
+      "pageTitle": "Vanilluxe (Pokémon)",
+      "revid": 4625864,
+      "levelUpRowCount": 12,
+      "tmRowCount": 19,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 587,
+      "name": "emolga",
+      "pageTitle": "Emolga (Pokémon)",
+      "revid": 4616407,
+      "levelUpRowCount": 14,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 590,
+      "name": "foongus",
+      "pageTitle": "Foongus (Pokémon)",
+      "revid": 4628715,
+      "levelUpRowCount": 12,
+      "tmRowCount": 19,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 591,
+      "name": "amoonguss",
+      "pageTitle": "Amoonguss (Pokémon)",
+      "revid": 4628716,
+      "levelUpRowCount": 12,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 602,
+      "name": "tynamo",
+      "pageTitle": "Tynamo (Pokémon)",
+      "revid": 4611467,
+      "levelUpRowCount": 3,
+      "tmRowCount": 4,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 603,
+      "name": "eelektrik",
+      "pageTitle": "Eelektrik (Pokémon)",
+      "revid": 4610837,
+      "levelUpRowCount": 13,
+      "tmRowCount": 20,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 604,
+      "name": "eelektross",
+      "pageTitle": "Eelektross (Pokémon)",
+      "revid": 4619788,
+      "levelUpRowCount": 14,
+      "tmRowCount": 42,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 607,
+      "name": "litwick",
+      "pageTitle": "Litwick (Pokémon)",
+      "revid": 4611071,
+      "levelUpRowCount": 13,
+      "tmRowCount": 22,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 608,
+      "name": "lampent",
+      "pageTitle": "Lampent (Pokémon)",
+      "revid": 4611050,
+      "levelUpRowCount": 13,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 609,
+      "name": "chandelure",
+      "pageTitle": "Chandelure (Pokémon)",
+      "revid": 4621550,
+      "levelUpRowCount": 13,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 615,
+      "name": "cryogonal",
+      "pageTitle": "Cryogonal (Pokémon)",
+      "revid": 4628753,
+      "levelUpRowCount": 16,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 618,
+      "name": "stunfisk",
+      "pageTitle": "Stunfisk (Pokémon)",
+      "revid": 4625719,
+      "levelUpRowCount": 13,
+      "tmRowCount": 24,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 622,
+      "name": "golett",
+      "pageTitle": "Golett (Pokémon)",
+      "revid": 4627545,
+      "levelUpRowCount": 12,
+      "tmRowCount": 36,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 623,
+      "name": "golurk",
+      "pageTitle": "Golurk (Pokémon)",
+      "revid": 4627546,
+      "levelUpRowCount": 12,
+      "tmRowCount": 48,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 638,
+      "name": "cobalion",
+      "pageTitle": "Cobalion (Pokémon)",
+      "revid": 4610740,
+      "levelUpRowCount": 15,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 639,
+      "name": "terrakion",
+      "pageTitle": "Terrakion (Pokémon)",
+      "revid": 4610474,
+      "levelUpRowCount": 16,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 640,
+      "name": "virizion",
+      "pageTitle": "Virizion (Pokémon)",
+      "revid": 4611491,
+      "levelUpRowCount": 16,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 647,
+      "name": "keldeo",
+      "pageTitle": "Keldeo (Pokémon)",
+      "revid": 4610479,
+      "levelUpRowCount": 16,
+      "tmRowCount": 44,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 648,
+      "name": "meloetta",
+      "pageTitle": "Meloetta (Pokémon)",
+      "revid": 4622791,
+      "levelUpRowCount": 13,
+      "tmRowCount": 47,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 649,
+      "name": "genesect",
+      "pageTitle": "Genesect (Pokémon)",
+      "revid": 4610909,
+      "levelUpRowCount": 14,
+      "tmRowCount": 40,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 650,
+      "name": "chespin",
+      "pageTitle": "Chespin (Pokémon)",
+      "revid": 4626539,
+      "levelUpRowCount": 11,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 651,
+      "name": "quilladin",
+      "pageTitle": "Quilladin (Pokémon)",
+      "revid": 4626540,
+      "levelUpRowCount": 11,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 652,
+      "name": "chesnaught",
+      "pageTitle": "Chesnaught (Pokémon)",
+      "revid": 4626541,
+      "levelUpRowCount": 15,
+      "tmRowCount": 48,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 653,
+      "name": "fennekin",
+      "pageTitle": "Fennekin (Pokémon)",
+      "revid": 4628677,
+      "levelUpRowCount": 12,
+      "tmRowCount": 18,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 654,
+      "name": "braixen",
+      "pageTitle": "Braixen (Pokémon)",
+      "revid": 4628678,
+      "levelUpRowCount": 13,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 655,
+      "name": "delphox",
+      "pageTitle": "Delphox (Pokémon)",
+      "revid": 4628679,
+      "levelUpRowCount": 16,
+      "tmRowCount": 41,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 656,
+      "name": "froakie",
+      "pageTitle": "Froakie (Pokémon)",
+      "revid": 4628687,
+      "levelUpRowCount": 12,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 657,
+      "name": "frogadier",
+      "pageTitle": "Frogadier (Pokémon)",
+      "revid": 4628686,
+      "levelUpRowCount": 14,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 658,
+      "name": "greninja",
+      "pageTitle": "Greninja (Pokémon)",
+      "revid": 4628688,
+      "levelUpRowCount": 15,
+      "tmRowCount": 41,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 659,
+      "name": "bunnelby",
+      "pageTitle": "Bunnelby (Pokémon)",
+      "revid": 4626451,
+      "levelUpRowCount": 10,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 660,
+      "name": "diggersby",
+      "pageTitle": "Diggersby (Pokémon)",
+      "revid": 4610563,
+      "levelUpRowCount": 11,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 661,
+      "name": "fletchling",
+      "pageTitle": "Fletchling (Pokémon)",
+      "revid": 4619771,
+      "levelUpRowCount": 11,
+      "tmRowCount": 18,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 662,
+      "name": "fletchinder",
+      "pageTitle": "Fletchinder (Pokémon)",
+      "revid": 4610876,
+      "levelUpRowCount": 12,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 663,
+      "name": "talonflame",
+      "pageTitle": "Talonflame (Pokémon)",
+      "revid": 4626455,
+      "levelUpRowCount": 13,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 664,
+      "name": "scatterbug",
+      "pageTitle": "Scatterbug (Pokémon)",
+      "revid": 4624770,
+      "levelUpRowCount": 3,
+      "tmRowCount": 3,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 665,
+      "name": "spewpa",
+      "pageTitle": "Spewpa (Pokémon)",
+      "revid": 4624771,
+      "levelUpRowCount": 7,
+      "tmRowCount": 4,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 666,
+      "name": "vivillon",
+      "pageTitle": "Vivillon (Pokémon)",
+      "revid": 4624772,
+      "levelUpRowCount": 19,
+      "tmRowCount": 22,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 667,
+      "name": "litleo",
+      "pageTitle": "Litleo (Pokémon)",
+      "revid": 4611067,
+      "levelUpRowCount": 13,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 668,
+      "name": "pyroar",
+      "pageTitle": "Pyroar (Pokémon)",
+      "revid": 4611265,
+      "levelUpRowCount": 15,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 669,
+      "name": "flabebe",
+      "pageTitle": "Flabébé (Pokémon)",
+      "revid": 4610871,
+      "levelUpRowCount": 12,
+      "tmRowCount": 18,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 670,
+      "name": "floette",
+      "pageTitle": "Floette (Pokémon)",
+      "revid": 4624206,
+      "levelUpRowCount": 13,
+      "tmRowCount": 22,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 671,
+      "name": "florges",
+      "pageTitle": "Florges (Pokémon)",
+      "revid": 4626136,
+      "levelUpRowCount": 14,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 672,
+      "name": "skiddo",
+      "pageTitle": "Skiddo (Pokémon)",
+      "revid": 4611501,
+      "levelUpRowCount": 15,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 673,
+      "name": "gogoat",
+      "pageTitle": "Gogoat (Pokémon)",
+      "revid": 4615943,
+      "levelUpRowCount": 17,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 674,
+      "name": "pancham",
+      "pageTitle": "Pancham (Pokémon)",
+      "revid": 4626528,
+      "levelUpRowCount": 10,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 675,
+      "name": "pangoro",
+      "pageTitle": "Pangoro (Pokémon)",
+      "revid": 4626529,
+      "levelUpRowCount": 16,
+      "tmRowCount": 47,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 676,
+      "name": "furfrou",
+      "pageTitle": "Furfrou (Pokémon)",
+      "revid": 4620932,
+      "levelUpRowCount": 13,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 677,
+      "name": "espurr",
+      "pageTitle": "Espurr (Pokémon)",
+      "revid": 4627577,
+      "levelUpRowCount": 11,
+      "tmRowCount": 22,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 678,
+      "name": "meowstic",
+      "pageTitle": "Meowstic (Pokémon)",
+      "revid": 4627578,
+      "levelUpRowCount": 16,
+      "tmRowCount": 35,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 679,
+      "name": "honedge",
+      "pageTitle": "Honedge (Pokémon)",
+      "revid": 4610996,
+      "levelUpRowCount": 12,
+      "tmRowCount": 18,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 680,
+      "name": "doublade",
+      "pageTitle": "Doublade (Pokémon)",
+      "revid": 4610803,
+      "levelUpRowCount": 12,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 681,
+      "name": "aegislash",
+      "pageTitle": "Aegislash (Pokémon)",
+      "revid": 4616419,
+      "levelUpRowCount": 14,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 682,
+      "name": "spritzee",
+      "pageTitle": "Spritzee (Pokémon)",
+      "revid": 4611398,
+      "levelUpRowCount": 13,
+      "tmRowCount": 14,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 683,
+      "name": "aromatisse",
+      "pageTitle": "Aromatisse (Pokémon)",
+      "revid": 4610612,
+      "levelUpRowCount": 13,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 684,
+      "name": "swirlix",
+      "pageTitle": "Swirlix (Pokémon)",
+      "revid": 4628730,
+      "levelUpRowCount": 12,
+      "tmRowCount": 16,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 685,
+      "name": "slurpuff",
+      "pageTitle": "Slurpuff (Pokémon)",
+      "revid": 4628729,
+      "levelUpRowCount": 12,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 686,
+      "name": "inkay",
+      "pageTitle": "Inkay (Pokémon)",
+      "revid": 4620909,
+      "levelUpRowCount": 12,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 687,
+      "name": "malamar",
+      "pageTitle": "Malamar (Pokémon)",
+      "revid": 4621310,
+      "levelUpRowCount": 13,
+      "tmRowCount": 36,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 688,
+      "name": "binacle",
+      "pageTitle": "Binacle (Pokémon)",
+      "revid": 4628703,
+      "levelUpRowCount": 12,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 689,
+      "name": "barbaracle",
+      "pageTitle": "Barbaracle (Pokémon)",
+      "revid": 4628704,
+      "levelUpRowCount": 14,
+      "tmRowCount": 43,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 690,
+      "name": "skrelp",
+      "pageTitle": "Skrelp (Pokémon)",
+      "revid": 4615955,
+      "levelUpRowCount": 14,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 691,
+      "name": "dragalge",
+      "pageTitle": "Dragalge (Pokémon)",
+      "revid": 4616424,
+      "levelUpRowCount": 14,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 692,
+      "name": "clauncher",
+      "pageTitle": "Clauncher (Pokémon)",
+      "revid": 4615974,
+      "levelUpRowCount": 12,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 693,
+      "name": "clawitzer",
+      "pageTitle": "Clawitzer (Pokémon)",
+      "revid": 4615973,
+      "levelUpRowCount": 13,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 694,
+      "name": "helioptile",
+      "pageTitle": "Helioptile (Pokémon)",
+      "revid": 4613686,
+      "levelUpRowCount": 13,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 695,
+      "name": "heliolisk",
+      "pageTitle": "Heliolisk (Pokémon)",
+      "revid": 4613685,
+      "levelUpRowCount": 14,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 696,
+      "name": "tyrunt",
+      "pageTitle": "Tyrunt (Pokémon)",
+      "revid": 4628741,
+      "levelUpRowCount": 11,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 697,
+      "name": "tyrantrum",
+      "pageTitle": "Tyrantrum (Pokémon)",
+      "revid": 4628742,
+      "levelUpRowCount": 14,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 698,
+      "name": "amaura",
+      "pageTitle": "Amaura (Pokémon)",
+      "revid": 4628743,
+      "levelUpRowCount": 13,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 699,
+      "name": "aurorus",
+      "pageTitle": "Aurorus (Pokémon)",
+      "revid": 4628744,
+      "levelUpRowCount": 14,
+      "tmRowCount": 39,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 700,
+      "name": "sylveon",
+      "pageTitle": "Sylveon (Pokémon)",
+      "revid": 4626521,
+      "levelUpRowCount": 17,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 701,
+      "name": "hawlucha",
+      "pageTitle": "Hawlucha (Pokémon)",
+      "revid": 4626532,
+      "levelUpRowCount": 13,
+      "tmRowCount": 37,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 702,
+      "name": "dedenne",
+      "pageTitle": "Dedenne (Pokémon)",
+      "revid": 4628723,
+      "levelUpRowCount": 13,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 703,
+      "name": "carbink",
+      "pageTitle": "Carbink (Pokémon)",
+      "revid": 4610689,
+      "levelUpRowCount": 13,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 704,
+      "name": "goomy",
+      "pageTitle": "Goomy (Pokémon)",
+      "revid": 4628758,
+      "levelUpRowCount": 13,
+      "tmRowCount": 18,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 705,
+      "name": "sliggoo",
+      "pageTitle": "Sliggoo (Pokémon)",
+      "revid": 4628759,
+      "levelUpRowCount": 14,
+      "tmRowCount": 22,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 706,
+      "name": "goodra",
+      "pageTitle": "Goodra (Pokémon)",
+      "revid": 4628760,
+      "levelUpRowCount": 16,
+      "tmRowCount": 36,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 707,
+      "name": "klefki",
+      "pageTitle": "Klefki (Pokémon)",
+      "revid": 4610484,
+      "levelUpRowCount": 9,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 708,
+      "name": "phantump",
+      "pageTitle": "Phantump (Pokémon)",
+      "revid": 4611229,
+      "levelUpRowCount": 10,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 709,
+      "name": "trevenant",
+      "pageTitle": "Trevenant (Pokémon)",
+      "revid": 4611459,
+      "levelUpRowCount": 11,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 710,
+      "name": "pumpkaboo",
+      "pageTitle": "Pumpkaboo (Pokémon)",
+      "revid": 4611261,
+      "levelUpRowCount": 12,
+      "tmRowCount": 22,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 711,
+      "name": "gourgeist",
+      "pageTitle": "Gourgeist (Pokémon)",
+      "revid": 4610947,
+      "levelUpRowCount": 15,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 712,
+      "name": "bergmite",
+      "pageTitle": "Bergmite (Pokémon)",
+      "revid": 4623434,
+      "levelUpRowCount": 13,
+      "tmRowCount": 19,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 713,
+      "name": "avalugg",
+      "pageTitle": "Avalugg (Pokémon)",
+      "revid": 4628751,
+      "levelUpRowCount": 15,
+      "tmRowCount": 28,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 714,
+      "name": "noibat",
+      "pageTitle": "Noibat (Pokémon)",
+      "revid": 4626552,
+      "levelUpRowCount": 13,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 715,
+      "name": "noivern",
+      "pageTitle": "Noivern (Pokémon)",
+      "revid": 4626551,
+      "levelUpRowCount": 16,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 716,
+      "name": "xerneas",
+      "pageTitle": "Xerneas (Pokémon)",
+      "revid": 4626453,
+      "levelUpRowCount": 11,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 717,
+      "name": "yveltal",
+      "pageTitle": "Yveltal (Pokémon)",
+      "revid": 4626454,
+      "levelUpRowCount": 13,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 718,
+      "name": "zygarde",
+      "pageTitle": "Zygarde (Pokémon)",
+      "revid": 4628672,
+      "levelUpRowCount": 18,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 719,
+      "name": "diancie",
+      "pageTitle": "Diancie (Pokémon)",
+      "revid": 4610489,
+      "levelUpRowCount": 13,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 720,
+      "name": "hoopa",
+      "pageTitle": "Hoopa (Pokémon)",
+      "revid": 4620915,
+      "levelUpRowCount": 10,
+      "tmRowCount": 37,
+      "levelBlockCount": 2,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 721,
+      "name": "volcanion",
+      "pageTitle": "Volcanion (Pokémon)",
+      "revid": 4610491,
+      "levelUpRowCount": 15,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 739,
+      "name": "crabrawler",
+      "pageTitle": "Crabrawler (Pokémon)",
+      "revid": 4626127,
+      "levelUpRowCount": 12,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 740,
+      "name": "crabominable",
+      "pageTitle": "Crabominable (Pokémon)",
+      "revid": 4626125,
+      "levelUpRowCount": 14,
+      "tmRowCount": 39,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 767,
+      "name": "wimpod",
+      "pageTitle": "Wimpod (Pokémon)",
+      "revid": 4627558,
+      "levelUpRowCount": 2,
+      "tmRowCount": 11,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 768,
+      "name": "golisopod",
+      "pageTitle": "Golisopod (Pokémon)",
+      "revid": 4627559,
+      "levelUpRowCount": 16,
+      "tmRowCount": 41,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 769,
+      "name": "sandygast",
+      "pageTitle": "Sandygast (Pokémon)",
+      "revid": 4627540,
+      "levelUpRowCount": 12,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 770,
+      "name": "palossand",
+      "pageTitle": "Palossand (Pokémon)",
+      "revid": 4627541,
+      "levelUpRowCount": 12,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 778,
+      "name": "mimikyu",
+      "pageTitle": "Mimikyu (Pokémon)",
+      "revid": 4627571,
+      "levelUpRowCount": 11,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 780,
+      "name": "drampa",
+      "pageTitle": "Drampa (Pokémon)",
+      "revid": 4621311,
+      "levelUpRowCount": 15,
+      "tmRowCount": 44,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 801,
+      "name": "magearna",
+      "pageTitle": "Magearna (Pokémon)",
+      "revid": 4622728,
+      "levelUpRowCount": 16,
+      "tmRowCount": 42,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 802,
+      "name": "marshadow",
+      "pageTitle": "Marshadow (Pokémon)",
+      "revid": 4615966,
+      "levelUpRowCount": 14,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 807,
+      "name": "zeraora",
+      "pageTitle": "Zeraora (Pokémon)",
+      "revid": 4621535,
+      "levelUpRowCount": 16,
+      "tmRowCount": 38,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 808,
+      "name": "meltan",
+      "pageTitle": "Meltan (Pokémon)",
+      "revid": 4629689,
+      "levelUpRowCount": 8,
+      "tmRowCount": 15,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 809,
+      "name": "melmetal",
+      "pageTitle": "Melmetal (Pokémon)",
+      "revid": 4615121,
+      "levelUpRowCount": 14,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 821,
+      "name": "rookidee",
+      "pageTitle": "Rookidee (Pokémon)",
+      "revid": 4624784,
+      "levelUpRowCount": 12,
+      "tmRowCount": 16,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 822,
+      "name": "corvisquire",
+      "pageTitle": "Corvisquire (Pokémon)",
+      "revid": 4624785,
+      "levelUpRowCount": 12,
+      "tmRowCount": 18,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 823,
+      "name": "corviknight",
+      "pageTitle": "Corviknight (Pokémon)",
+      "revid": 4624786,
+      "levelUpRowCount": 18,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 827,
+      "name": "nickit",
+      "pageTitle": "Nickit (Pokémon)",
+      "revid": 4628684,
+      "levelUpRowCount": 12,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 828,
+      "name": "thievul",
+      "pageTitle": "Thievul (Pokémon)",
+      "revid": 4628685,
+      "levelUpRowCount": 12,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 848,
+      "name": "toxel",
+      "pageTitle": "Toxel (Pokémon)",
+      "revid": 4628720,
+      "levelUpRowCount": 2,
+      "tmRowCount": 4,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 849,
+      "name": "toxtricity",
+      "pageTitle": "Toxtricity (Pokémon)",
+      "revid": 4628721,
+      "levelUpRowCount": 20,
+      "tmRowCount": 32,
+      "levelBlockCount": 2,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 852,
+      "name": "clobbopus",
+      "pageTitle": "Clobbopus (Pokémon)",
+      "revid": 4622749,
+      "levelUpRowCount": 13,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 853,
+      "name": "grapploct",
+      "pageTitle": "Grapploct (Pokémon)",
+      "revid": 4622750,
+      "levelUpRowCount": 15,
+      "tmRowCount": 33,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 863,
+      "name": "perrserker",
+      "pageTitle": "Perrserker (Pokémon)",
+      "revid": 4624984,
+      "levelUpRowCount": 16,
+      "tmRowCount": 57,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 865,
+      "name": "sirfetchd",
+      "pageTitle": "Sirfetch'd (Pokémon)",
+      "revid": 4611355,
+      "levelUpRowCount": 20,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 866,
+      "name": "mr-rime",
+      "pageTitle": "Mr. Rime (Pokémon)",
+      "revid": 4627612,
+      "levelUpRowCount": 22,
+      "tmRowCount": 51,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 867,
+      "name": "runerigus",
+      "pageTitle": "Runerigus (Pokémon)",
+      "revid": 4616413,
+      "levelUpRowCount": 17,
+      "tmRowCount": 40,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 870,
+      "name": "falinks",
+      "pageTitle": "Falinks (Pokémon)",
+      "revid": 4626124,
+      "levelUpRowCount": 13,
+      "tmRowCount": 31,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 876,
+      "name": "indeedee",
+      "pageTitle": "Indeedee (Pokémon)",
+      "revid": 4620927,
+      "levelUpRowCount": 11,
+      "tmRowCount": 28,
+      "levelBlockCount": 2,
+      "tmBlockCount": 2
+    },
+    {
+      "id": 877,
+      "name": "morpeko",
+      "pageTitle": "Morpeko (Pokémon)",
+      "revid": 4628725,
+      "levelUpRowCount": 15,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 900,
+      "name": "kleavor",
+      "pageTitle": "Kleavor (Pokémon)",
+      "revid": 4627568,
+      "levelUpRowCount": 14,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 904,
+      "name": "overqwil",
+      "pageTitle": "Overqwil (Pokémon)",
+      "revid": 4626613,
+      "levelUpRowCount": 17,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 926,
+      "name": "fidough",
+      "pageTitle": "Fidough (Pokémon)",
+      "revid": 4628733,
+      "levelUpRowCount": 15,
+      "tmRowCount": 20,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 927,
+      "name": "dachsbun",
+      "pageTitle": "Dachsbun (Pokémon)",
+      "revid": 4628734,
+      "levelUpRowCount": 15,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 931,
+      "name": "squawkabilly",
+      "pageTitle": "Squawkabilly (Pokémon)",
+      "revid": 4620884,
+      "levelUpRowCount": 15,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 932,
+      "name": "nacli",
+      "pageTitle": "Nacli (Pokémon)",
+      "revid": 4628747,
+      "levelUpRowCount": 14,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 933,
+      "name": "naclstack",
+      "pageTitle": "Naclstack (Pokémon)",
+      "revid": 4629130,
+      "levelUpRowCount": 15,
+      "tmRowCount": 28,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 934,
+      "name": "garganacl",
+      "pageTitle": "Garganacl (Pokémon)",
+      "revid": 4628748,
+      "levelUpRowCount": 18,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 935,
+      "name": "charcadet",
+      "pageTitle": "Charcadet (Pokémon)",
+      "revid": 4628693,
+      "levelUpRowCount": 8,
+      "tmRowCount": 13,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 936,
+      "name": "armarouge",
+      "pageTitle": "Armarouge (Pokémon)",
+      "revid": 4628694,
+      "levelUpRowCount": 15,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 937,
+      "name": "ceruledge",
+      "pageTitle": "Ceruledge (Pokémon)",
+      "revid": 4628695,
+      "levelUpRowCount": 16,
+      "tmRowCount": 35,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 942,
+      "name": "maschiff",
+      "pageTitle": "Maschiff (Pokémon)",
+      "revid": 4628680,
+      "levelUpRowCount": 15,
+      "tmRowCount": 22,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 943,
+      "name": "mabosstiff",
+      "pageTitle": "Mabosstiff (Pokémon)",
+      "revid": 4628681,
+      "levelUpRowCount": 16,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 944,
+      "name": "shroodle",
+      "pageTitle": "Shroodle (Pokémon)",
+      "revid": 4620925,
+      "levelUpRowCount": 14,
+      "tmRowCount": 26,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 945,
+      "name": "grafaiai",
+      "pageTitle": "Grafaiai (Pokémon)",
+      "revid": 4621530,
+      "levelUpRowCount": 14,
+      "tmRowCount": 34,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 951,
+      "name": "capsakid",
+      "pageTitle": "Capsakid (Pokémon)",
+      "revid": 4610686,
+      "levelUpRowCount": 15,
+      "tmRowCount": 13,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 952,
+      "name": "scovillain",
+      "pageTitle": "Scovillain (Pokémon)",
+      "revid": 4623924,
+      "levelUpRowCount": 18,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 957,
+      "name": "tinkatink",
+      "pageTitle": "Tinkatink (Pokémon)",
+      "revid": 4628689,
+      "levelUpRowCount": 12,
+      "tmRowCount": 23,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 958,
+      "name": "tinkatuff",
+      "pageTitle": "Tinkatuff (Pokémon)",
+      "revid": 4628690,
+      "levelUpRowCount": 12,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 959,
+      "name": "tinkaton",
+      "pageTitle": "Tinkaton (Pokémon)",
+      "revid": 4628691,
+      "levelUpRowCount": 16,
+      "tmRowCount": 25,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 967,
+      "name": "cyclizar",
+      "pageTitle": "Cyclizar (Pokémon)",
+      "revid": 4624632,
+      "levelUpRowCount": 15,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 969,
+      "name": "glimmet",
+      "pageTitle": "Glimmet (Pokémon)",
+      "revid": 4626605,
+      "levelUpRowCount": 13,
+      "tmRowCount": 24,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 970,
+      "name": "glimmora",
+      "pageTitle": "Glimmora (Pokémon)",
+      "revid": 4627747,
+      "levelUpRowCount": 17,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 971,
+      "name": "greavard",
+      "pageTitle": "Greavard (Pokémon)",
+      "revid": 4627569,
+      "levelUpRowCount": 16,
+      "tmRowCount": 22,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 972,
+      "name": "houndstone",
+      "pageTitle": "Houndstone (Pokémon)",
+      "revid": 4627570,
+      "levelUpRowCount": 17,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 973,
+      "name": "flamigo",
+      "pageTitle": "Flamigo (Pokémon)",
+      "revid": 4627437,
+      "levelUpRowCount": 13,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 977,
+      "name": "dondozo",
+      "pageTitle": "Dondozo (Pokémon)",
+      "revid": 4628710,
+      "levelUpRowCount": 13,
+      "tmRowCount": 27,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 978,
+      "name": "tatsugiri",
+      "pageTitle": "Tatsugiri (Pokémon)",
+      "revid": 4628711,
+      "levelUpRowCount": 13,
+      "tmRowCount": 29,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 979,
+      "name": "annihilape",
+      "pageTitle": "Annihilape (Pokémon)",
+      "revid": 4626051,
+      "levelUpRowCount": 18,
+      "tmRowCount": 54,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 996,
+      "name": "frigibax",
+      "pageTitle": "Frigibax (Pokémon)",
+      "revid": 4628755,
+      "levelUpRowCount": 14,
+      "tmRowCount": 17,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 997,
+      "name": "arctibax",
+      "pageTitle": "Arctibax (Pokémon)",
+      "revid": 4628756,
+      "levelUpRowCount": 14,
+      "tmRowCount": 21,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 998,
+      "name": "baxcalibur",
+      "pageTitle": "Baxcalibur (Pokémon)",
+      "revid": 4628757,
+      "levelUpRowCount": 18,
+      "tmRowCount": 32,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 999,
+      "name": "gimmighoul",
+      "pageTitle": "Gimmighoul (Pokémon)",
+      "revid": 4627572,
+      "levelUpRowCount": 2,
+      "tmRowCount": 9,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    },
+    {
+      "id": 1000,
+      "name": "gholdengo",
+      "pageTitle": "Gholdengo (Pokémon)",
+      "revid": 4612275,
+      "levelUpRowCount": 12,
+      "tmRowCount": 30,
+      "levelBlockCount": 1,
+      "tmBlockCount": 1
+    }
+  ]
+}
