@@ -1,21 +1,26 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-12. Branch `main` is at `513d312` (**M14 shipped** —
-BDSP, Legends: Arceus and the per-version-group move layer; see the M14
-session record below). `npm run verify:all` is green across **13/13 gates**,
-**10,583 checks** (`history` 69, `dex` 261, `sprites` 194, `stats` 255,
-`abilities` 3116, `moves` 4136, `evolution` 128, `tms` 390, `type-chart` 226,
-`capabilities` 611, `dex-routing` 890, `availability` 110, `seeders` 197 —
-counted live 2026-09-12 from `npm run verify:all`'s own PASS/FAIL summary
-and each gate's own "N checks run" line). `npm run verify:offline` is also
-green: **2,880 checks run, 51 skipped** across the same 13 gates — the 51
-skips are all in 8 network-dependent gates (`history` 2, `dex` 20,
-`sprites` 2, `stats` 11, `abilities` 6, `moves` 2, `evolution` 6, `tms` 2;
-the remaining 5 gates skip nothing offline). `npm run verify:seeders`, `npm run lint`,
-`npx tsc --noEmit`, `npm run build`, and `git diff --check` are green too.
-**Generations I–VIII are shipped, 34 games incl. BDSP + Legends: Arceus.**
-Phase 2's remaining scope is M15 (Generation IX) and M16 (regional forms +
-final polish).
+Status as of 2026-09-13. Branch `main` is at `e92cf33` (**M15 shipped** —
+Generation IX: Scarlet/Violet + DLC and Legends: Z-A; see the M15 session
+record below). `npm run verify:all` is green across **14/14 gates**,
+**12,110 checks** (`history` 69, `dex` 341, `sprites` 226, `stats` 264,
+`abilities` 3134, `moves` 5103, `learnsets` 71, `evolution` 169, `tms` 429,
+`type-chart` 234, `capabilities` 697, `dex-routing` 977, `availability` 161,
+`seeders` 235 — counted live 2026-09-13 from `npm run verify:all`'s own
+PASS/FAIL summary and each gate's own "N checks run" line). `npm run
+verify:offline` is also green: **3,369 checks run, 66 skipped** across the
+same 14 gates — the 66 skips are all in 9 network-dependent gates (`history`
+2, `dex` 27, `sprites` 2, `stats` 11, `abilities` 7, `moves` 2, `learnsets` 1,
+`evolution` 8, `tms` 6; the remaining 5 gates — `type-chart`, `capabilities`,
+`dex-routing`, `availability`, `seeders` — skip nothing offline; note
+`availability` itself is 161 checks online vs. 160 offline, a 1-check
+delta not counted in the 66 above since that check is entirely absent
+offline rather than a labelled skip). `npm run
+verify:seeders`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and
+`git diff --check` are all green too (re-run live 2026-09-13). **Generations I–IX
+are shipped, 37 games incl. Scarlet, Violet and Legends: Z-A.** Phase 2's
+remaining scope is M16 (regional/alternate forms + final polish) and M17
+(version exclusives), then the UI revamp.
 
 **Note on production verification:** the first spot-check after a push can
 hit the *previous* deployment with `Age: 0` and no cache header to give it
@@ -61,9 +66,8 @@ showed as Fairy in Red — it was Normal until Gen VI.
 
 **Stack:** Next.js 16 (App Router, typed routes, `src/proxy.ts` instead of
 middleware), React 19, Tailwind 4 (CSS-first `@theme`), next-intl v4 (en +
-pt-BR), TanStack Query v5. Scope: Generations I–VIII, 34 games (Sword and
-Shield, Brilliant Diamond and Shining Pearl, and Legends: Arceus all
-included as of M14).
+pt-BR), TanStack Query v5. Scope: Generations I–IX, 37 games (Scarlet,
+Violet, and Legends: Z-A all included as of M15).
 
 ## Non-negotiable working rules
 
@@ -340,6 +344,36 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   **`Type/Type chart`** (the dedicated per-generation subpage). Fixed in
   `scripts/seed-type-chart.mjs`, `scripts/verify-type-chart.mjs`,
   `src/lib/type-chart.ts` and `docs/DATA-SOURCES.md` as part of M11-d.
+- **Legends: Z-A's move/TM/learnset tables have zero PokeAPI
+  corroboration for their actual values** (M15) — PokeAPI only supplies
+  species/move *identity* crosswalks (ids, names), never Z-A's real-time
+  power/duration/cooldown/frames/range or its per-species learnsets.
+  Every other milestone's Bulbapedia citation backstops a PokeAPI or
+  Showdown value that disagrees with it; here there is no second machine
+  source to disagree with at all — the Bulbapedia table (cross-checked by
+  two independent parsers) is the only source, full stop.
+- **A Bulbapedia species-page section header can be simply wrong, or
+  mistyped to an entirely different section's template** (M15) —
+  Dragalge's Z-A learnset page header claims Poison/Water (Dragalge is
+  Poison/Dragon in every generation); Rotom's Z-A TM block uses the
+  level-up header template instead of the TM one. Neither is visible
+  from the table's own column headers; both were only caught by a
+  second, row-driven re-parse rather than trusting the header to say
+  what block follows it.
+- **A version-group tag like `champions`/`legends-za`/`mega-dimension`
+  can appear on any move's `past_values`, not just moves in that
+  generation's own id range** (M15) — the audit gate must scan the
+  entire cached move set, the same "audit the whole dataset, not just
+  the new range" lesson as the Showdown `inherit: true` and `battleOnly`
+  traps above.
+- **Computing a per-game species intersection from regional-dex file
+  membership can silently undercount** (M15) — a species can be
+  *available* in a game (via National Dex transfer) without being a
+  member of any of that game's own regional dexes. Scarlet/Violet's
+  Galarian-form caveat count is 8 species by availability, but only 5 by
+  dex-file membership; the wrong (dex-file) method looks like a
+  perfectly reasonable thing to compute and silently produces a smaller,
+  wrong set.
 
 ## Remaining work
 
@@ -429,13 +463,35 @@ M16.
   items), PLA evolution overrides (Wyrdeer, Overqwil, Basculegion,
   Ursaluna…), Hisui/Galar species-level form caveat banners. See the full
   session record below.
-- **M15 — Gen IX** (Scarlet/Violet + DLC): final widening to
-  GENERATIONS=[1..9]; dexes paldea 400 / kitakami 200 / blueberry 243 as
-  tabs; NATIONAL_MAX 1025; **full post-DLC TM list (TM001–229)**; gen 9
-  stats = Showdown head at the pinned SHA (CHAIN gains a gen9 head layer).
-- **M16 — Regional forms + final polish** (confirm scope with the user
-  first): per-form data (pokemon ids 10000+) for hisui/alola/galar/paldea
-  dexes + LGPE partner forms, verify-forms gate, caveat banners removed.
+- **M15 — Gen IX** (Scarlet/Violet + DLC, and Legends: Z-A) — **shipped
+  2026-09-13**: `GENERATIONS = [1..9]`; dexes paldea 400 / kitakami 200 /
+  blueberry 243 as tabs for Scarlet/Violet, lumiose-city 232 / hyperspace
+  132 as tabs for Legends: Z-A (a closed-dex union of 364, no game
+  registered for the generic national cap); `NATIONAL_MAX` 1025; full
+  post-DLC TM list (TM001–229) for Scarlet/Violet, a real-time 160-TM
+  roster for Z-A; gen 9 stats from Showdown's head at the pinned SHA;
+  Legends: Z-A ships its own real-time move/TM/learnset schema, seeded
+  entirely from Bulbapedia (PokeAPI carries none of it). See the full
+  session record below.
+- **M16 — Regional forms + final polish.** Now has a considerably bigger
+  head start than the M14 sketch assumed: fixtures already exist for
+  Alola (18), Galar (19), Hisui (16) **and Paldea (2)** regional-form
+  species (`src/data/forms/*.json`, all four cross-checked against the
+  Bulbapedia "Regional form" fixture, revid 4624238); the
+  variety-learnset redirect mechanism (`learnsetVarietyForGame`) already
+  resolves a Hisuian form's real move data; BDSP's own sprite files
+  already exist in PokeAPI's `generation-viii` bucket; and Legends: Z-A's
+  15 regional-form + 5 alternate-form species already have documented,
+  cited base-form-only learnset blocks on Bulbapedia's species pages
+  ready to be split out per form. M16 mainly needs to extend all of this
+  from "caveat banner + move redirect" to full per-form type/stat/
+  ability/sprite data plus the LGPE partner-form equivalent, and to give
+  Z-A's own alternate-form blocks the same per-form learnset split.
+- **M17 — Version exclusives** (after M16): per-game exclusive-species
+  data. `complete_pokemon_exclusives.md` (untracked at the repo root,
+  user-owned) is flagged as likely M17 input — see "Two files this
+  session must not touch" below.
+- **UI revamp** — after M17, scope not yet planned.
 
 ### Session record — 2026-08-30 (M9a–M9c, Generation IV)
 
@@ -913,21 +969,293 @@ the repo root, placed there by the user outside of any M14 task — not part
 of M14's scope; ask the user what it's for and whether it should be
 tracked, ignored, or removed.
 
+### Session record — 2026-09-13 (M15, Generation IX: Scarlet/Violet + DLC and Legends: Z-A)
+
+**Nine commits** (`19f997e` M15-0 hardening, `3aaba5d` M15-A1 dexes +
+availability, `19485c0` M15-A2/A3 staged stats/moves/roster/TMs/sprites,
+`32397aa` M15-A4/B1 evolution + Z-A dexes, `45960d3` M15-B2 Z-A moves +
+TMs, `e3d840c` M15-B3 Z-A learnsets, `1d4b82a` M15-A5 the Gen IX flip,
+`e92cf33` M15-B4 Legends: Z-A goes live, plus `01307d1` recording the
+Fable/Sonnet 5/Opus 5 workflow in `AGENTS.md`). `npm run verify:all`
+green, **14 gates, 12,110 checks** (up from 10,583 at the end of M14 —
+counted live 2026-09-13, see the status header above for the full
+per-gate breakdown). `npm run verify:offline` green: **3,369 checks run,
+66 skipped** across the same 14 gates. `npm run lint`, `npx tsc --noEmit`,
+`npm run build`, `npm run verify:seeders` and `git diff --check` all
+green. **37 games, Generations I–IX all shipped.**
+
+| Commit | What landed |
+|---|---|
+| `19f997e` | Hardening: `GEN_MAX_SPECIES[9]=1025`, `GEN_MAX_MOVE_ID[9]=919`, `GEN_MOVE_RANGE[9]={851,69}`; version-group tables gain `scarlet-violet`/`the-teal-mask`/`the-indigo-disk`/`legends-za`/`mega-dimension` → 9 and `champions` → 10; `ISOLATED_VERSION_GROUPS` gains `legends-za`/`mega-dimension`/`champions`; `NATIONAL_MAX`, `GENERATIONS` and the runtime `Record`s deliberately stay at Gen VIII until M15-A lands the data — this milestone's own hardening step does not widen `StagedGeneration`/`StagedTypeChartGen` itself, unlike some earlier milestones where hardening and staging landed together |
+| `3aaba5d` | Paldea (400) / Kitakami (200) / Blueberry (243) dexes; `NATIONAL_MAX` 905 → 1025 (bumped here, alongside the dexes it makes room for — not in M15-0's hardening pass); Scarlet/Violet post-Indigo-Disk availability (733 = complement of a pinned 292-row unobtainable oracle) |
+| `19485c0` | Staged (behind `STAGED_GENS`, `GENERATIONS` still `[1..8]`): gen9.json stats/abilities (1025), moves/gen9.json (919), `rosters/scarlet-violet.json` (685 usable), type-chart/gen9.json (≡ gen8), `tms/scarlet-violet.json` (TM001–229), `sprites/scarlet-violet.json` (sparse, 733 ids) |
+| `32397aa` | Six new evolution method kinds (`useMove`, `defeatedBisharp`, `gimmighoulCoins`, `levelMultiplayer`, `steps`, `levelBattle`), plus Kubfu's version-group-aware towers/scrolls and Poltchageist→Sinistcha's two-teacup "or" (multi-detail rendering changes, not new kinds); Milotic's Beauty-still-works truth fix across 14 games; Z-A keeps trade evolutions; `lumiose-city.json` (232) / `hyperspace.json` (132) dexes, closed-dex-union availability |
+| `45960d3` | `src/data/moves/legends-za.json` (340 base moves, Z-A's own real-time fields; Growth is Grass only here; Nihil Light #920 synthetic; Mega Drain is Rogue-only); `src/data/tms/legends-za.json` (TM01–160, `mega-dimension` DLC tag from TM108 on); `ZaMove` type and `zaMovesForGame`/`zaMoveForGame`, gated on `moveSchema === "real-time"`; no game registered yet |
+| `e3d840c` | `src/data/learnsets/legends-za.json`: 4944 level-up rows + 11,159 TM rows across all 364 Z-A species, parsed from Bulbapedia's per-species `learnlist/levelZA`/`tmZA` templates (base-form blocks only); new `verify:learnsets` gate (14th) |
+| `1d4b82a` | **The flip**: `GENERATIONS = [1..9]`; Scarlet/Violet registered (`PALDEA_CAPS`, curated availability, three dex tabs); regional-form caveats generalized to per-game `FormSet[]` lists — Scarlet/Violet flag 40 species obtainable via a foreign regional form (Bulbapedia "Terarium"), and Sun/Moon/Ultra Sun/Ultra Moon gain the Alolan-form caveat for the first time (a gap open since M12); Regional-form fixture re-derived (revid 4624238, all four regions) |
+| `e92cf33` | Legends: Z-A registered (`ZA_CAPS`, closed dex-union, `moveSchema: "real-time"`, version group 30 with the `mega-dimension` DLC evolution group); real-time columns wired into `MoveCatalog`/`TmList`/`MoveTable`; the Z-A evolution sweep (registry-driven) surfaces Crabrawler→Crabominable's Gen-IX-onward Ice Stone method, pinning the sweep at 364 lines |
+| `01307d1` | Docs only: records the Fable/Sonnet 5/Opus 5 implementation workflow in `AGENTS.md`, replacing the earlier GPT model names |
+
+#### What the plan got wrong and how it was corrected
+
+- **The champions version-group trap, guarded before it could bite.**
+  Bulbapedia already shows some move values as "before Pokémon Champions"
+  even though PokeAPI has not yet added a `champions`-tagged `past_value`
+  anywhere. `champions` maps to **10**, not 9, in both version-group
+  tables (`src/lib/version-groups.ts`, `scripts/seed-moves.mjs`) —
+  mapping it to 9 would hand a future Champions value to Scarlet/Violet
+  the moment PokeAPI adds it. `verify-moves.mjs` scans every cached
+  move's `past_values` for a `champions`/`legends-za`/`mega-dimension` tag
+  against an (empty, fail-closed) adjudication table
+  (`src/data/history/gen9-past-values.json`) so a real one can't slip in
+  unnoticed.
+- **`StagedGeneration`/`StagedTypeChartGen` were NOT widened in M15-0.**
+  Unlike M10–M14's pattern of widening the staging alias in the same
+  hardening step that touched the per-gen config table, M15-0's commit
+  message states plainly that "`NATIONAL_MAX`, `GENERATIONS` and the
+  runtime Records stay at Gen VIII until the data lands (M15-A)" — the
+  staging aliases (`StagedGeneration = Generation | 9` in `gen-data.ts`/
+  `moves.ts`, `StagedTypeChartGen` in `type-chart.ts`) were only
+  introduced in M15-A2/A3, alongside the actual gen9 data files. Worth
+  flagging for whoever plans M16: don't assume every milestone's
+  hardening step also widens the Records — check the actual commit, not
+  the general pattern.
+- **`NATIONAL_MAX`'s bump belongs with the dexes, not the hardening
+  pass.** `NATIONAL_MAX` stayed 905 through M15-0 and only became 1025 in
+  M15-A1, the commit that also seeds the three new dexes it makes room
+  for — confirmed by diffing `scripts/lib/gen-config.mjs` across both
+  commits. Consistent with the "NATIONAL_MAX means the project's ceiling,
+  not a dataset's own range" trap already recorded below, but worth
+  naming explicitly since a reader could otherwise expect the bump in the
+  hardening commit by analogy with earlier milestones.
+- **The 3-digit TM label rule was tried, then reverted.** A first attempt
+  made `verify-tms.mjs`'s machine-label check "data-driven" — labels
+  ≥ TM100 render 3 digits — on the strength of Bulbapedia's "TM" article
+  describing Scarlet/Violet's **in-game display** as 3-digit numbers. The
+  reviewer enumerated all 2,372 cached PokeAPI `/machine` records and
+  found the actual slugs `seed-tms.mjs` writes verbatim are `tm01`..`tm229`
+  for `scarlet-violet` and `tm01`..`tm160` for `legends-za` — **width 2
+  throughout**, no exception. Bulbapedia's claim describes the on-screen
+  label, not the machine slug this project stores. Reverted to a flat
+  width-2 rule; any future convention change is a seeder+verifier change
+  together, not a verifier-only guess.
+- **Bulbasaur is Lumiose #148, not "out of the Z-A dex."** An early
+  assumption used Bulbasaur as a "not in Z-A" example, the way Legends:
+  Arceus uses classic-starter callbacks. It's wrong: Bulbasaur genuinely
+  is Lumiose City Pokédex entry #148 (confirmed live against the seeded
+  `lumiose-city.json`) — the callback pattern extends to Z-A too.
+- **pokemondb's Legends: Z-A slug is `legends-z-a` (hyphenated), not
+  `legends-za`.** The M15-B0 spike's "pokemondb has no Z-A pages" finding
+  was a 404 on the wrong slug. Both `pokemondb.net/pokedex/game/legends-z-a`
+  (232, Lumiose) and its `/mega-dimension` sub-page (132, Hyperspace)
+  exist and are wired as second/third-source cross-checks in `verify-dex`
+  and `verify-tms`.
+- **Mega Drain exists in Legends: Z-A only as a Rogue variant** (move id
+  2072, no base #72 at all) — an upstream fact about the Bulbapedia move
+  table, not a parsing gap; confirmed by two independent parsers.
+- **Nihil Light (#920) has no PokeAPI move** — kept as a synthetic record
+  (`pokeapiId: null`, `synthetic: true`) with its Bulbapedia citation,
+  rather than dropped or force-mapped to an unrelated id.
+- **Three Z-A TM-page cells disagree with the move list — TM4 (Rock
+  Smash), TM54 (Draco Meteor), TM108 (Comet Punch).** TM4 and TM108 share
+  one shape (the TM page's Cooldown cell actually holds the move list's
+  Duration value, and its Wind-up cell holds the move list's Cooldown
+  value — the real Wind-up doesn't appear on the TM row at all); TM54 is
+  a different shape (the TM page's Wind-up, 20, is exactly half the move
+  list's 40, matching none of the move list's other columns). Per the
+  task brief the move list is authoritative in all three cases;
+  `verify-tms.mjs`'s `ZA_TM_ADJUDICATED_EXCEPTIONS` table records each
+  one by name rather than silently normalizing them away.
+- **Rotom's Z-A TM section header is mistyped on its own Bulbapedia
+  page** — it carries the level-up header template
+  (`learnlist/levelh/ZA`) instead of the TM header, and is the one
+  species in the whole 364-species corpus with this shape. The seeder
+  parses learnset blocks by their **row** template (`tmZA`), not by
+  header, specifically so this doesn't silently drop Rotom's 30-move TM
+  list; `verify-learnsets.mjs` asserts Rotom's TM list is present and
+  exactly the recovered 30-machine set.
+- **Dragalge's Z-A species-page header claims Poison/Water**, but
+  Dragalge is Poison/Dragon in every generation, PokeAPI included. Left
+  as a cited, recorded disagreement in the learnset extractor rather than
+  silently trusted or silently overridden — the header type has no
+  bearing on the learnset rows themselves.
+- **Version footnotes on numeric levels.** A Z-A level-up row's number
+  can carry a `{{tt|*|Version 2.0.0 onwards}}`-style tooltip footnote;
+  the seeder strips the number first and keeps the footnote text as a
+  separate `note` field rather than losing it or leaving it glued to the
+  level.
+- **Milotic: Beauty still works without Contests.** An earlier fix round
+  wrongly modeled Feebas→Milotic's Beauty method as unavailable in every
+  Contest-less game. Bulbapedia's Feebas page, verbatim: "In games in
+  which Pokémon Contests are absent, condition stats are hidden, but a
+  Feebas that has enough Beauty points will still evolve when it is
+  leveled up." Beauty is a real hidden stat that never stops being
+  checked — Contests are only the in-game way to *raise* it. The
+  corrected shape is "Beauty OR Prism Scale" for every Gen V+ game with
+  Prism Scale obtainable — confirmed independently by re-running the
+  34-game evolution differential, which surfaced exactly **14 corrected
+  games** (Black, White, Black 2, White 2, X, Y, Omega Ruby, Alpha
+  Sapphire, Sun, Moon, Ultra Sun, Ultra Moon, Sword, Shield). Brilliant
+  Diamond/Shining Pearl stays Beauty-only — Prism Scale has no
+  Bulbapedia acquisition row for BDSP at all, so showing it there would
+  fabricate an item.
+- **Sinistcha has two simultaneous, undisambiguated PokeAPI details** for
+  Poltchageist→Sinistcha, the same "or" shape Kubfu already needed —
+  rendered as both teacups (Unremarkable first, then Masterpiece, per
+  Bulbapedia's own prose order) rather than picking one arbitrarily.
+- **Kubfu→Urshifu needed to become version-group-aware, not just
+  version-locked.** Under Sword/Shield (Isle of Armor) it's a Tower
+  choice; under Scarlet/Violet it's using a Scroll of Darkness/Waters
+  directly, no tower at all — confirmed live that no other Gen VIII/DLC
+  version group ever carries this detail, so a single one-element-list
+  table now drives both games' entry guard and detail filter, with no
+  dead padding entries left over from the original multi-group guard.
+- **Crabrawler→Crabominable gains a second method, Gen IX onward.**
+  Sun/Moon/USUM keep the Mount Lanakila level-up method; Scarlet/Violet
+  add an Ice Stone method (Bulbapedia: "In Scarlet and Violet, Crabrawler
+  evolves when exposed to an Ice Stone"), rendered as an additional
+  stage — this is why the Z-A evolution sweep pins at **364** lines, not
+  363: gen 9's wider cap includes this extra Ice Stone detail that gen
+  8's cap excluded (Crabrawler/Crabominable are Gen VII species).
+- **The Scarlet/Violet regional-form caveat set is 40 species, and
+  computing it needs availability, not dex-file membership.** Of the 19
+  Galarian-form species, only **8** are actually catchable in Scarlet/
+  Violet (confirmed independently against
+  `scarlet-violet-availability.json`'s 733-id set) — computing the
+  intersection against the three SV **dex files** instead gives the
+  wrong answer, **5**, because a species can be available in SV (via
+  National Dex transfer) without being a member of any of SV's three
+  regional dexes. The full caveat set is paldea 2 + hisui 16 + galar 8 +
+  alola 15 = **41 memberships across 40 distinct species** (Meowth #52 is
+  in both galar and alola), all independently re-derived against the
+  committed data for this report.
+- **The Alolan-form caveat closes a gap shipped since M12.** Alolan forms
+  have been obtainable in every mainline Alola game since Generation VII
+  with zero caveat modelled at all, until this milestone's review round
+  added `alola-form-species.json` (18 ids) and wired `sun`/`moon`/
+  `ultra-sun`/`ultra-moon` into `REGIONAL_FORM_CAVEAT_GAMES`.
+- **The PALDEA_CAPS TR quote and the Terarium quote both needed a
+  re-fetch to become genuinely verbatim.** A review round caught that
+  `PALDEA_CAPS`'s comment paraphrased Bulbapedia's "TR" page, and that
+  the Terarium comment in `src/lib/forms.ts` had silently inserted an
+  "and" and dropped the source sentence's own trailing clause. Both were
+  re-fetched and corrected to exact quotes, cited inline in
+  `src/lib/games.ts` and `src/lib/forms.ts` respectively.
+- **Two reviewers stalled on the AGENTS.md snapshot, and one child agent
+  overlapped with another's file ownership.** Carried forward as a
+  process note: `AGENTS.md` is user-owned and regenerated by `next dev`
+  on every session start (see the top of this repo's `AGENTS.md`/
+  `CLAUDE.md`); a session that snapshots it at start and later diffs
+  against that snapshot can misreport a change that `next dev` itself
+  made. A reviewer also ran `git checkout --` against `src/lib/games.ts`
+  during this milestone, which silently restored it from a stale build
+  source map rather than HEAD — the next reviewer had to re-verify the
+  file against the actual commit rather than trusting the working tree.
+- **Galarian legendary birds (Articuno/Zapdos/Moltres, ids 144-146) are
+  part of the 19-id `galar-form-species.json` set**, not a special case —
+  confirmed as ordinary members of the existing Sword/Shield-scoped
+  fixture, re-derived rather than assumed for this milestone's SV/Z-A
+  intersection work.
+
+#### New source traps (added to "Known source traps" below)
+
+- Legends: Z-A's move table, TM list and learnset pages are the **only**
+  data this project seeds from Bulbapedia with **zero** PokeAPI
+  corroboration for the actual values (only species/move *identity*
+  crosswalks to PokeAPI ids) — every other milestone's Bulbapedia
+  citations backstop a PokeAPI or Showdown value that disagrees; here
+  there is no such value to disagree with in the first place.
+- A Bulbapedia species-page's own section header can be simply wrong
+  (Dragalge's Poison/Water Z-A header) or mistyped to the wrong template
+  entirely (Rotom's TM block using the level-up header) — neither is
+  visible from the table's own column headers; both were only caught by
+  a second, row-driven parse.
+- `champions`, `legends-za` and `mega-dimension` are Pokémon Champions/
+  Legends: Z-A/Z-A-DLC version-group tags that can appear on ANY move's
+  `past_values`, not just Gen IX moves — the audit gate scans all 919+
+  cached moves, not just the Gen IX id range, the same "audit the whole
+  dataset, not just the new range" lesson `champions`' own risk item 3
+  named in the plan.
+
+#### Residual truth gaps (from the reviewers)
+
+- **Scarlet/Violet flavor text**: PokeAPI carries Scarlet/Violet-tagged
+  Pokédex entries for only the 120 Gen IX native species (#906–1025).
+  Every other species shown under Scarlet or Violet falls back to
+  another game's entry, and the page states plainly which game's entry
+  it's showing (`caveats.flavorVersionFallback`, both locales). Legends:
+  Z-A has **no** Pokédex flavor text in PokeAPI at all — every species
+  falls back the same way, unconditionally.
+- **Regional and alternate forms stay species-level for Scarlet/Violet
+  and Legends: Z-A**, same shape as Sword/Shield and Legends: Arceus
+  before them — carried forward to M16, not solved this milestone.
+  Legends: Z-A's own dexes additionally carry 15 regional-form species
+  (Alolan/Galarian/Hisuian Meowth, Marowak, Qwilfish, etc.) and 5
+  alternate-form species (Female Meowstic, Female Indeedee, Low Key
+  Toxtricity, Hoopa Unbound, Eternal Flower Floette — the B3 finding's
+  named list) whose real Z-A learnsets differ materially from the
+  base-form blocks actually shipped (e.g. Alolan Marowak's real 17
+  level-up / 48 TM moves vs. the base Marowak's 14/39) — a species-level
+  learnset gap on top of the type/stat/sprite
+  gap, disclosed via `caveats.zaLearnsetBaseForm`.
+- **Mega Evolution is a shipped Legends: Z-A mechanic but not modeled by this project yet.**
+  Species pages under `?game=legends-za` show base stats only, disclosed
+  via `caveats.zaMegas`. Showdown's `gen9legends/pokedex.ts` already
+  carries the new Mega stats for whenever this is built (M16, battle
+  forms).
+- **TM label padding**: this project's internal `machine` field is
+  always zero-padded width 2 (`tm01`..`tm229`), matching PokeAPI's raw
+  slugs exactly. No UI currently renders a 3-digit `TM001`-style label —
+  if one ever does, it should format for display rather than change the
+  stored `machine` value, per the reverted-3-digit-rule trap above.
+- **pt-BR terms for Legends: Z-A's real-time move mechanics** (duration,
+  cooldown, wind-up/execution frames, range, "Plus"/"Rogue" variant
+  names) are translated but not verified against an official Portuguese
+  localization — Z-A released worldwide 2025-10-16 (Bulbapedia infobox;
+  updates through 4.0.0 as of 2026-04-02), but no official Brazilian
+  Portuguese localization of its real-time move terminology has been
+  located. Same disclosed-gap shape as PLA's Agile/Strong Style terms
+  from M14.
+- **BDSP's Milotic still renders Beauty only** (unchanged from M14) —
+  its Prism Scale acquisition table has no BDSP row on Bulbapedia at
+  all, so unlike the 14 games corrected this milestone, showing a
+  Prism Scale alternative there would fabricate an item that doesn't
+  exist in that game.
+- **Legends: Z-A keeps trade evolutions as genuine trades**, not
+  rewritten to an item-use equivalent the way Legends: Arceus's PLA trade
+  evolutions are. Bulbapedia's "Trade Evolution" page, §Legends: Z-A,
+  verbatim (also cited in `scripts/verify-evolution.mjs`): "With the
+  exception of Milotic, all trade-Evolution Pokémon that exist in this
+  game can be found in their fully evolved stage in Hyperspace Lumiose."
+  Z-A has an in-game Porygon trade, unlike PLA which Bulbapedia's same
+  page calls out as "uniquely within the core series" trade-free — so
+  Z-A's trade-evolution details are left as real trades rather than
+  curated away.
+
+#### Model roles note
+
+Unchanged from M14: planner is Fable 5.1, implementer is Sonnet 5,
+reviewer is Opus 5 — recorded in `AGENTS.md` itself as of `01307d1`
+(superseding the older "Sol/Luna/Terra"-style GPT model names an earlier
+session had written there). The per-milestone plan lives at
+`~/.claude/plans/pokedex-m15-gen9-sv-legends-za.md`.
+
+**The untracked `complete_pokemon_exclusives.md`** at the repo root is
+still not part of this project's tracked scope — not staged, not
+committed, not read for content by this milestone's work. It's flagged
+above as likely M17 (version exclusives) input; ask the user before
+tracking, ignoring, or removing it.
+
 ### Remaining work
 
-- **M15 — Generation IX** (Scarlet/Violet + DLC): final `GENERATIONS`
-  widening to `[1..9]`; dexes paldea 400 / kitakami 200 / blueberry 243 as
-  tabs; `NATIONAL_MAX` 1025; full post-DLC TM list (TM001–229); gen 9 stats
-  from Showdown's head at the pinned SHA.
-- **M16 — Regional forms + final polish.** Now has a head start from M14:
-  the Hisui/Galar form-species fixtures already exist
-  (`src/data/forms/hisui-form-species.json` / `galar-form-species.json`,
-  35 species total), the variety-learnset redirect mechanism
-  (`src/lib/forms.ts`'s `learnsetVarietyForGame`) already resolves a
-  form's real move data, and BDSP's own sprite files already exist in
-  PokeAPI's `generation-viii` bucket — M16 mainly needs to extend these
-  from "caveat banner + move redirect" to full per-form type/stat/ability/
-  sprite data plus the LGPE partner-form and Paldea-form equivalents.
+- **M16 — Regional forms + final polish.** See the roadmap entry above
+  for the head start M15 leaves behind (four form-species fixtures
+  instead of two, the variety-learnset redirect mechanism, BDSP's sprite
+  files, and Legends: Z-A's own alternate-form Bulbapedia blocks ready to
+  split out per form).
+- **M17 — Version exclusives**, after M16. `complete_pokemon_exclusives.md`
+  (untracked, user-owned) is likely input for this milestone.
+- **UI revamp**, after M17 — scope not yet planned.
 
 ### Session-flow notes for the orchestrator
 
@@ -1136,19 +1464,21 @@ confirms the time-of-day requirement and the old code was dropping it.
 
 ```bash
 npm run dev            # develop
-npm run verify:all     # 13 QA gates — run before every commit
+npm run verify:all     # 14 QA gates — run before every commit
 npm run verify:offline # same gates, network-dependent checks skipped (see summary)
 npm run build          # must stay green
 ```
 
 Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
-`verify:abilities` `verify:moves` `verify:evolution` `verify:tms`
-`verify:type-chart` `verify:capabilities` `verify:dex-routing`
+`verify:abilities` `verify:moves` `verify:learnsets` `verify:evolution`
+`verify:tms` `verify:type-chart` `verify:capabilities` `verify:dex-routing`
 `verify:availability` `verify:seeders`.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
 `seed:moves` `seed:move-rosters` `seed:move-overrides`
 `seed:species-availability` `seed:sprites` `seed:tms` `seed:type-chart`
-`seed:form-species` (regional-form fixtures).
+`seed:form-species` (regional-form fixtures) `seed:za-moves` (Legends: Z-A
+move/TM dataset, M15-B2) `seed:za-learnsets` (Legends: Z-A per-species
+learnsets from Bulbapedia, M15-B3).
 
 `verify:all` is `scripts/verify-all.mjs` — a single ordered runner over
 every gate above (replacing the old duplicated `&&` chains in
