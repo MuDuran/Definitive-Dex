@@ -129,7 +129,9 @@
       "hisui": "Hisui",
       "paldea": "Paldea",
       "kitakami": "Kitakami",
-      "blueberry": "Blueberry"
+      "blueberry": "Blueberry",
+      "lumiose-city": "Lumiose City",
+      "hyperspace": "Hyperspace"
     }
   },
   "types": {
@@ -258,6 +260,12 @@
     "useItemFullMoon": "Use {item} during a full moon",
     "useItemDay": "Use {item} during the day",
     "useItemNight": "Use {item} at night",
+    "useMove": "Use {move} {count} times",
+    "defeatedBisharp": "Level up after defeating three Bisharp that hold a {item}",
+    "gimmighoulCoins": "Level up with 999 Gimmighoul Coins",
+    "levelMultiplayer": "Level {level} while in a Union Circle group",
+    "steps": "Level up after walking {count} steps outside its Poké Ball using Let's Go!",
+    "levelBattle": "Level {level} in a battle",
     "unknown": "Special condition"
   },
   "gender": {
@@ -326,7 +334,15 @@
     "reaper-cloth": "Reaper Cloth",
     "peat-block": "Peat Block",
     "black-augurite": "Black Augurite",
-    "linking-cord": "Linking Cord"
+    "linking-cord": "Linking Cord",
+    "syrupy-apple": "Syrupy Apple",
+    "masterpiece-teacup": "Masterpiece Teacup",
+    "unremarkable-teacup": "Unremarkable Teacup",
+    "auspicious-armor": "Auspicious Armor",
+    "malicious-armor": "Malicious Armor",
+    "leaders-crest": "Leader's Crest",
+    "scroll-of-darkness": "Scroll of Darkness",
+    "scroll-of-waters": "Scroll of Waters"
   },
   "locations": {
     "mt-coronet": "Mt. Coronet",

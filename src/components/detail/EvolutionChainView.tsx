@@ -190,6 +190,21 @@ function methodLabel(
       return t("useItemDay", { item: method.item ? itemLabel(method.item, tItems) : "" });
     case "useItemNight":
       return t("useItemNight", { item: method.item ? itemLabel(method.item, tItems) : "" });
+    case "useMove":
+      return t("useMove", {
+        move: method.move ? moveLabel(method.move) : "",
+        count: method.count ?? 0
+      });
+    case "defeatedBisharp":
+      return t("defeatedBisharp", { item: method.item ? itemLabel(method.item, tItems) : "" });
+    case "gimmighoulCoins":
+      return t("gimmighoulCoins");
+    case "levelMultiplayer":
+      return t("levelMultiplayer", { level: method.level ?? 0 });
+    case "steps":
+      return t("steps", { count: method.count ?? 0 });
+    case "levelBattle":
+      return t("levelBattle", { level: method.level ?? 0 });
     case "unknown":
       return t("unknown");
     default:

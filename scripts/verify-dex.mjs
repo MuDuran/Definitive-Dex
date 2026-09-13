@@ -122,6 +122,8 @@ const hisui = loadDex("hisui.json");
 const paldea = loadDex("paldea.json");
 const kitakami = loadDex("kitakami.json");
 const blueberry = loadDex("blueberry.json");
+const lumioseCity = loadDex("lumiose-city.json");
+const hyperspace = loadDex("hyperspace.json");
 const national = loadDex("national.json");
 
 let failures = 0;
@@ -161,7 +163,10 @@ const DEXES = [
   { key: "hisui", data: hisui, expectedCount: 242 },
   { key: "paldea", data: paldea, expectedCount: 400 },
   { key: "kitakami", data: kitakami, expectedCount: 200 },
-  { key: "blueberry", data: blueberry, expectedCount: 243 }
+  { key: "blueberry", data: blueberry, expectedCount: 243 },
+  // Legends: Z-A (M15-B1, staged -- no game registers these dexes yet).
+  { key: "lumiose-city", data: lumioseCity, expectedCount: 232 },
+  { key: "hyperspace", data: hyperspace, expectedCount: 132 }
 ];
 
 for (const { key, data, expectedCount, entriesStartAtZero } of DEXES) {
@@ -469,6 +474,69 @@ check(
   blueberry.find((e) => e.entryNumber === 150)?.name === "reuniclus" && blueberry.find((e) => e.entryNumber === 150)?.id === 579
 );
 
+// Legends: Z-A dexes (M15-B1, staged -- no game registers these yet)
+// boundary entries, confirmed live against PokeAPI /pokedex/{34,35}:
+// lumiose-city #1 chikorita -> #232 mewtwo, hyperspace #1 mankey ->
+// #132 zeraora. Both are 1-indexed. Two mid-dex entries per dex
+// cross-checked live against Bulbapedia's MediaWiki API wikitext for
+// "List of Pokémon by Lumiose Pokédex number" / "...by Hyperspace
+// Pokédex number": most rows are `{{rdex/Lumiose|entry|national|Name|
+// numTypes|Type1|Type2}}` template calls (both list pages reuse the
+// same "rdex/Lumiose" template name -- confirmed live, not a copy-paste
+// bug), but species with multiple forms (e.g. Vivillon's 20 pattern
+// forms at Lumiose #17) are written as raw rowspan table rows instead:
+// two consecutive `| rowspan="N" style="font-family:monospace,monospace"
+// | #0XX` cells (entry number, then national id) followed by one
+// `{{MSP/ZA|natid|Name|form=...}}` row per form. Both shapes were
+// parsed (scripts run: parse-bulba.mjs in this task's scratchpad, not
+// checked in) and cross-checked against PokeAPI for ALL 232 + 132
+// entries with zero mismatches -- see the full-set equality check
+// below. #100/#50 (lumiose) and #50/#100 (hyperspace) below are two
+// template-row entries per dex, picked to avoid the Vivillon multi-form
+// edge case for a simple single-species assertion.
+check("lumiose-city #1 == chikorita", lumioseCity.find((e) => e.entryNumber === 1)?.name === "chikorita");
+check("lumiose-city #232 == mewtwo", lumioseCity.find((e) => e.entryNumber === 232)?.name === "mewtwo");
+check(
+  "lumiose-city #100 == eevee (national #133), verified live vs Bulbapedia",
+  lumioseCity.find((e) => e.entryNumber === 100)?.name === "eevee" && lumioseCity.find((e) => e.entryNumber === 100)?.id === 133
+);
+check(
+  "lumiose-city #50 == garbodor (national #569), verified live vs Bulbapedia",
+  lumioseCity.find((e) => e.entryNumber === 50)?.name === "garbodor" && lumioseCity.find((e) => e.entryNumber === 50)?.id === 569
+);
+check("hyperspace #1 == mankey", hyperspace.find((e) => e.entryNumber === 1)?.name === "mankey");
+check("hyperspace #132 == zeraora", hyperspace.find((e) => e.entryNumber === 132)?.name === "zeraora");
+check(
+  "hyperspace #50 == chingling (national #433), verified live vs Bulbapedia",
+  hyperspace.find((e) => e.entryNumber === 50)?.name === "chingling" && hyperspace.find((e) => e.entryNumber === 50)?.id === 433
+);
+check(
+  "hyperspace #100 == maschiff (national #942), verified live vs Bulbapedia",
+  hyperspace.find((e) => e.entryNumber === 100)?.name === "maschiff" && hyperspace.find((e) => e.entryNumber === 100)?.id === 942
+);
+
+// The two Z-A dexes share NO species (0 overlap) -- confirmed by direct
+// set comparison against the seeded data, not assumed from PokeAPI's
+// separate version_groups. This is the fact verify-availability.mjs's
+// dex-union double relies on: union size == 232 + 132 == 364.
+{
+  const lumIds = new Set(lumioseCity.map((e) => e.id));
+  const hypIds = new Set(hyperspace.map((e) => e.id));
+  const overlap = [...lumIds].filter((id) => hypIds.has(id));
+  check(
+    "lumiose-city and hyperspace share no species (0 overlap)",
+    overlap.length === 0,
+    overlap.length ? `overlap ids: ${JSON.stringify(overlap)}` : ""
+  );
+}
+
+// Bulbasaur (national #1) is genuinely IN the lumiose-city dex (Legends:
+// Arceus/Hisui's classic-starter-callback pattern extends to Z-A too --
+// confirmed live) and, like every other species, absent from hyperspace
+// unless it happens to also be a hyperspace entry (it is not).
+check("lumiose-city contains bulbasaur (#1)", lumioseCity.find((e) => e.id === 1) !== undefined);
+check("hyperspace excludes bulbasaur (#1)", hyperspace.find((e) => e.id === 1) === undefined);
+
 // Cross-dex containment facts (Gen VII), confirmed empirically rather
 // than assumed: original-alola's 302 species are a strict SUBSET of
 // updated-alola's 403 (the Ultra Sun/Ultra Moon dex is a superset that
@@ -710,7 +778,17 @@ const PDB_PAGES = {
   // counts exactly.
   paldea: { url: "https://pokemondb.net/pokedex/game/scarlet-violet" },
   kitakami: { url: "https://pokemondb.net/pokedex/game/scarlet-violet/teal-mask" },
-  blueberry: { url: "https://pokemondb.net/pokedex/game/scarlet-violet/indigo-disk" }
+  blueberry: { url: "https://pokemondb.net/pokedex/game/scarlet-violet/indigo-disk" },
+  // Legends: Z-A (M15-B1). CORRECTION to the M15-B0 spike note: pokemondb
+  // DOES have Z-A pages -- the spike checked the wrong slug ("legends-za",
+  // which 404s). The real slug is "legends-z-a" (hyphenated like
+  // "black-white-2", not squashed), confirmed live (HTTP 200) with the
+  // Hyperspace/Mega Dimension dex nested under it exactly like Sword/
+  // Shield's DLC dexes above: single-section pages, 232 and 132 entries
+  // respectively, matching PokeAPI and Bulbapedia exactly (see
+  // docs/DATA-SOURCES.md note for M15-C).
+  "lumiose-city": { url: "https://pokemondb.net/pokedex/game/legends-z-a" },
+  hyperspace: { url: "https://pokemondb.net/pokedex/game/legends-z-a/mega-dimension" }
 };
 
 const ENTRY_PATTERN =
@@ -866,6 +944,143 @@ if (OFFLINE) {
     );
   } catch (err) {
     check(`BDSP pokemondb fetch (${bdspUrl})`, false, err.message);
+  }
+}
+
+// ---------------------------------------------------------------------
+// 4. Legends: Z-A (M15-B1) third-source cross-check: Bulbapedia's own
+// list pages, parsed directly from wikitext (not pokemondb's rendered
+// HTML) for a FULL entry<->species order+identity equality against every
+// one of the 232 + 132 seeded entries (not a sample). This is the same
+// "mixed template + raw rowspan rows" shape the M15-A1 reviewer noted
+// for Scarlet/Violet's own list pages: most rows are
+// `{{rdex/Lumiose|entry|national|Name|numTypes|...}}` template calls
+// (both the Lumiose AND Hyperspace list pages reuse the "rdex/Lumiose"
+// template name -- confirmed live), but multi-form species (Vivillon's
+// patterns on the Lumiose list, at entry #17) are written as two
+// consecutive monospace rowspan cells (entry number, then national id)
+// followed by one `{{MSP/ZA|natid|Name|form=...}}` row per form; both
+// shapes resolve to the SAME species/entry pair, so they don't inflate
+// the entry count.
+// ---------------------------------------------------------------------
+const BULBA_PAGES = {
+  "lumiose-city": "List of Pokémon by Lumiose Pokédex number",
+  hyperspace: "List of Pokémon by Hyperspace Pokédex number"
+};
+
+function parseBulbapediaRdexWikitext(wikitext) {
+  const lines = wikitext.split("\n");
+  const bySpecies = new Map(); // entryNumber -> Set(nationalId)
+  const rdexRe = /\{\{rdex\/Lumiose\|(\d+)\|(\d+)\|/;
+  const monoRowspanRe = /rowspan="\d+" style="font-family:monospace,monospace" \|\s*#0*(\d+)\s*$/;
+  const mspRe = /\{\{MSP\/ZA\|(\d+)\|/;
+  let pendingEntry = null;
+  let expectEntryNext = true; // the two monospace cells alternate: entry#, then natid# (natid ignored -- taken from MSP/ZA)
+  for (const line of lines) {
+    const m = rdexRe.exec(line);
+    if (m) {
+      const entryNum = Number(m[1]);
+      const natId = Number(m[2]);
+      if (!bySpecies.has(entryNum)) bySpecies.set(entryNum, new Set());
+      bySpecies.get(entryNum).add(natId);
+      continue;
+    }
+    const em = monoRowspanRe.exec(line.trim());
+    if (em) {
+      if (expectEntryNext) pendingEntry = Number(em[1]);
+      expectEntryNext = !expectEntryNext;
+      continue;
+    }
+    const msp = mspRe.exec(line);
+    if (msp && pendingEntry != null) {
+      if (!bySpecies.has(pendingEntry)) bySpecies.set(pendingEntry, new Set());
+      bySpecies.get(pendingEntry).add(Number(msp[1]));
+      expectEntryNext = true;
+    }
+  }
+  const map = new Map();
+  for (const [entry, natIds] of bySpecies) {
+    map.set(entry, [...natIds][0]); // each entry resolves to exactly one national id (asserted by the check below)
+  }
+  return { map, ambiguous: [...bySpecies].filter(([, s]) => s.size > 1).map(([e]) => e) };
+}
+
+// Inline self-test of the rowspan branch above (offline, no network):
+// a minimal fixture reproducing the real Lumiose list's Vivillon block
+// (entry #17 written as two monospace rowspan cells -- entry number,
+// then national id -- followed by one {{MSP/ZA|...}} row per pattern
+// form) plus one preceding/following {{rdex/Lumiose|...}} template row,
+// asserting the parser resolves entry<->id pairing correctly for both
+// shapes and doesn't let the rowspan block bleed into its neighbors.
+{
+  const fixture = [
+    "{{rdex/Lumiose|16|665|Spewpa|1|Bug}}",
+    '| rowspan="2" style="font-family:monospace,monospace" | #017',
+    '| rowspan="2" style="font-family:monospace,monospace" | #0666',
+    "! {{MSP/ZA|0666|Vivillon|form=-Icy Snow}}",
+    "! {{MSP/ZA|0666|Vivillon|form=-Polar}}",
+    "{{rdex/Lumiose|18|667|Litleo|1|Fire}}"
+  ].join("\n");
+  const { map: fixtureMap, ambiguous: fixtureAmbiguous } = parseBulbapediaRdexWikitext(fixture);
+  check(
+    "rowspan-parser self-test: entry #16 (rdex template row) -> national id 665",
+    fixtureMap.get(16) === 665
+  );
+  check(
+    "rowspan-parser self-test: entry #17 (rowspan multi-form block) -> national id 666, not 17 or a monospace cell value",
+    fixtureMap.get(17) === 666
+  );
+  check(
+    "rowspan-parser self-test: entry #18 (rdex template row after the rowspan block) -> national id 667",
+    fixtureMap.get(18) === 667
+  );
+  check(
+    "rowspan-parser self-test: no entry resolves to more than one national id",
+    fixtureAmbiguous.length === 0,
+    fixtureAmbiguous.length ? `ambiguous=${JSON.stringify(fixtureAmbiguous)}` : ""
+  );
+}
+
+if (OFFLINE) {
+  report.push("SKIPPED (offline): lumiose-city Bulbapedia full-set cross-check");
+  report.push("SKIPPED (offline): hyperspace Bulbapedia full-set cross-check");
+} else {
+  for (const [key, data] of [
+    ["lumiose-city", lumioseCity],
+    ["hyperspace", hyperspace]
+  ]) {
+    const page = BULBA_PAGES[key];
+    try {
+      const url = `https://bulbapedia.bulbagarden.net/w/api.php?action=parse&page=${encodeURIComponent(page)}&prop=wikitext&format=json`;
+      const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (json.error) throw new Error(JSON.stringify(json.error));
+      const { map: bulbaMap, ambiguous } = parseBulbapediaRdexWikitext(json.parse.wikitext["*"]);
+      check(
+        `${key} Bulbapedia parse resolves every entry to exactly one national id`,
+        ambiguous.length === 0,
+        ambiguous.length ? `ambiguous entries: ${JSON.stringify(ambiguous)}` : ""
+      );
+      check(
+        `${key} Bulbapedia list has same entry count as seeded (${data.length})`,
+        bulbaMap.size === data.length,
+        `bulbapedia=${bulbaMap.size} seeded=${data.length}`
+      );
+      const mismatches = [];
+      for (const entry of data) {
+        if (bulbaMap.get(entry.entryNumber) !== entry.id) {
+          mismatches.push({ entryNumber: entry.entryNumber, seeded: entry.id, bulbapedia: bulbaMap.get(entry.entryNumber) });
+        }
+      }
+      check(
+        `${key} every entry's national id matches Bulbapedia exactly (full set, not a sample)`,
+        mismatches.length === 0,
+        mismatches.length ? `mismatches: ${JSON.stringify(mismatches.slice(0, 10))}${mismatches.length > 10 ? "…" : ""}` : ""
+      );
+    } catch (err) {
+      check(`${key} Bulbapedia full-set cross-check (${page})`, false, err.message);
+    }
   }
 }
 

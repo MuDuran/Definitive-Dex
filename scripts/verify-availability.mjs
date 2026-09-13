@@ -498,6 +498,110 @@ const SCARLET_VIOLET_CONFIG = {
 }
 
 // ---------------------------------------------------------------------
+// M15-B1: Legends: Z-A dex-union double over ["lumiose-city",
+// "hyperspace"] -- staged ahead of any Z-A game being registered in
+// GAMES, same synthetic-double pattern M14-a used for PLA and M15-A1
+// used for SV before their own registration milestones. dexUnion()
+// unions ALL pokedexes on `game.pokedexes` (src/lib/availability.ts),
+// so a two-entry pokedexes array is enough -- no change to
+// src/lib/availability.ts itself.
+//
+// Overlap count: the two seeded dexes share 0 species (verify-dex.mjs
+// asserts this directly against the seeded data), so the union size is
+// exactly 232 + 132 - 0 == 364.
+//
+// CORRECTION to this task's brief: Bulbasaur (#1) is genuinely IN the
+// lumiose-city dex (confirmed against PokeAPI, Bulbapedia, and
+// pokemondb -- see verify-dex.mjs), not out. The brief's guess was
+// wrong; the check below asserts the verified fact instead.
+// ---------------------------------------------------------------------
+{
+  const zaDouble = {
+    id: "legends-za-test-double",
+    gen: 9,
+    region: "kalos",
+    pokedexes: ["lumiose-city", "hyperspace"],
+    // 26 is the-teal-mask; legends-za's real PokeAPI version-group id is
+    // 30 (31 is mega-dimension, the DLC) -- coordinator review fix.
+    versionGroupId: 30,
+    versionGroupName: "legends-za",
+    flavorVersions: [],
+    // Z-A capabilities per the plan's ZA_CAPS shape. B4 replaces this
+    // whole synthetic double with the real GAMES registry entry.
+    capabilities: { hasAbilities: false, hasTms: true, hasHeldItems: true, hasHms: false, hasTrs: false },
+    availability: { kind: "dex-union" }
+  };
+  check("dex-union(lumiose-city+hyperspace): Chikorita (#152) is in", existsInGame(152, zaDouble));
+  check("dex-union(lumiose-city+hyperspace): Mankey (#56) is in", existsInGame(56, zaDouble));
+  check("dex-union(lumiose-city+hyperspace): Zeraora (#807) is in", existsInGame(807, zaDouble));
+  check("dex-union(lumiose-city+hyperspace): Sprigatito (#906) is out", !existsInGame(906, zaDouble));
+  check("dex-union(lumiose-city+hyperspace): Bulbasaur (#1) is in (verified live -- see comment above)", existsInGame(1, zaDouble));
+
+  const zaAvailable = availableSpeciesIdsForGame(zaDouble);
+  const lumioseDexPath = join(__dirname, "..", "src", "data", "dex", "lumiose-city.json");
+  const hyperspaceDexPath = join(__dirname, "..", "src", "data", "dex", "hyperspace.json");
+  const lumioseDex = JSON.parse(readFileSync(lumioseDexPath, "utf8"));
+  const hyperspaceDex = JSON.parse(readFileSync(hyperspaceDexPath, "utf8"));
+  const lumioseIds = new Set(lumioseDex.map((e) => e.id));
+  const hyperspaceIds = new Set(hyperspaceDex.map((e) => e.id));
+  const overlapCount = [...lumioseIds].filter((id) => hyperspaceIds.has(id)).length;
+  check("dex-union(lumiose-city+hyperspace): the two dexes overlap by 0 species", overlapCount === 0, `got ${overlapCount}`);
+  check(
+    "dex-union(lumiose-city+hyperspace): available set size == lumiose-city.json length + hyperspace.json length - overlap",
+    zaAvailable.size === lumioseDex.length + hyperspaceDex.length - overlapCount,
+    `available=${zaAvailable.size} lumiose=${lumioseDex.length} hyperspace=${hyperspaceDex.length} overlap=${overlapCount}`
+  );
+  // Pinned literal (same follow-up as the PLA hisui double above): pin
+  // the independently-known expected union size (364 == 232 + 132 - 0,
+  // both counts == verify-dex.mjs's expectedCount for these two dexes)
+  // so a shrunk/grown dex file is caught even though it'd agree with
+  // itself.
+  check("dex-union(lumiose-city+hyperspace): available set size == 364 (pinned)", zaAvailable.size === 364, `got ${zaAvailable.size}`);
+
+  check(
+    "availableSpeciesIdsForGame caches: Z-A dex-union repeat call returns the same Set instance",
+    availableSpeciesIdsForGame(zaDouble) === zaAvailable
+  );
+  // A second, distinct game object with the identical pokedexes array
+  // shape must also hit the same cache entry (cached by
+  // `pokedexes.join("|")`, not by object identity).
+  const zaClone = { ...zaDouble, id: "legends-za-test-double-2" };
+  check(
+    "availableSpeciesIdsForGame caches: a distinct object with the same pokedexes array reuses the cached Set",
+    availableSpeciesIdsForGame(zaClone) === zaAvailable
+  );
+
+  // Mutation test both directions: dropping a row from either dex must
+  // shrink the union (both individually and combined), proving the
+  // check above isn't vacuously true. Simulated in-memory -- no file is
+  // actually mutated, and the shared cache is bypassed with a fresh
+  // pokedexes key each time so the mutated union isn't cached over the
+  // real one.
+  {
+    const mutatedLumiose = lumioseDex.slice(1); // drop lumiose-city's #1 row (chikorita/#152)
+    const mutatedIds = new Set(mutatedLumiose.map((e) => e.id));
+    for (const id of hyperspaceIds) mutatedIds.add(id);
+    const expectedShrunkSize = lumioseDex.length - 1 + hyperspaceDex.length - overlapCount;
+    check(
+      "mutation test: dropping a row from lumiose-city shrinks the union by 1 (232+132-0 -> 231+132-0)",
+      mutatedIds.size === expectedShrunkSize && mutatedIds.size === zaAvailable.size - 1,
+      `mutated=${mutatedIds.size} expected=${expectedShrunkSize} original=${zaAvailable.size}`
+    );
+  }
+  {
+    const mutatedHyperspace = hyperspaceDex.slice(0, -1); // drop hyperspace's last row (zeraora/#807)
+    const mutatedIds = new Set(lumioseIds);
+    for (const e of mutatedHyperspace) mutatedIds.add(e.id);
+    const expectedShrunkSize = lumioseDex.length + hyperspaceDex.length - 1 - overlapCount;
+    check(
+      "mutation test: dropping a row from hyperspace shrinks the union by 1 (232+132-0 -> 232+131-0)",
+      mutatedIds.size === expectedShrunkSize && mutatedIds.size === zaAvailable.size - 1,
+      `mutated=${mutatedIds.size} expected=${expectedShrunkSize} original=${zaAvailable.size}`
+    );
+  }
+}
+
+// ---------------------------------------------------------------------
 // M14-e1 (hardened in the M14-e1 review, F1): hisui-form-species.json /
 // galar-form-species.json (the Hisuian/Galarian-form caveat mechanism).
 //

@@ -140,7 +140,23 @@ const POKEDEXES = {
   // All three are 1-indexed.
   paldea: { expectedCount: 400, outFile: "paldea.json" },
   kitakami: { expectedCount: 200, outFile: "kitakami.json" },
-  blueberry: { expectedCount: 243, outFile: "blueberry.json" }
+  blueberry: { expectedCount: 243, outFile: "blueberry.json" },
+  // Legends: Z-A (M15-B1, staged -- no game registers these yet), cross-
+  // checked live (2026-09-12/13) against PokeAPI /pokedex/{34,35} +
+  // Bulbapedia's "List of Pokémon by Lumiose Pokédex number" / "...by
+  // Hyperspace Pokédex number" + pokemondb.net/pokedex/game/legends-z-a
+  // (/mega-dimension for Hyperspace) -- all three agree on order and
+  // species for every entry (see scripts/verify-dex.mjs). Correction to
+  // the M15-B0 spike note: pokemondb DOES have Z-A pages; the slug is
+  // "legends-z-a" (hyphenated), not "legends-za" (which 404s).
+  //   lumiose-city (id 34): 232 entries, #1 chikorita   -> #232 mewtwo
+  //   hyperspace   (id 35): 132 entries, #1 mankey      -> #132 zeraora
+  // Both are 1-indexed. The two dexes share NO species (0 overlap); per
+  // Bulbapedia's "Pokémon Legends: Z-A" §Connectivity, only species in
+  // one of these two dexes can be transferred into the game (a closed
+  // dex-union, like Legends: Arceus) -- see verify-availability.mjs.
+  "lumiose-city": { expectedCount: 232, outFile: "lumiose-city.json" },
+  hyperspace: { expectedCount: 132, outFile: "hyperspace.json" }
 };
 
 mkdirSync(OUT, { recursive: true });

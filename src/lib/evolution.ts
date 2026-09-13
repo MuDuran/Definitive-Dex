@@ -521,6 +521,12 @@ export interface EvoMethod {
     | "useItemFullMoon"
     | "useItemDay"
     | "useItemNight"
+    | "useMove"
+    | "defeatedBisharp"
+    | "gimmighoulCoins"
+    | "levelMultiplayer"
+    | "steps"
+    | "levelBattle"
     | "unknown";
   level?: number;
   item?: string;
@@ -728,6 +734,136 @@ function pickDetail(
 type PickedDetail = { detail: EvolutionDetail | undefined; exact: boolean };
 
 const KUBFU_TOWER_TRIGGER_ORDER = ["tower-of-darkness", "tower-of-waters"] as const;
+// Ordered so Single Strike (darkness) always renders before Rapid Strike
+// (waters), matching KUBFU_TOWER_TRIGGER_ORDER's convention.
+const KUBFU_SCROLL_ITEM_ORDER = ["scroll-of-darkness", "scroll-of-waters"] as const;
+
+// M15-A4 fix round (reviewer item 3): Kubfu -> Urshifu is version-group-
+// aware, not just version-locked to Isle of Armor. Bulbapedia "Urshifu
+// (Pokémon)": under Sword/Shield (Isle of Armor DLC) Kubfu evolves by
+// mastering one of the two Towers of Two Fists; under Scarlet/Violet the
+// true method is USING a Scroll of Darkness/Scroll of Waters directly (no
+// tower). PokeAPI tags the tower pair "the-isle-of-armor" and the scroll
+// pair "scarlet-violet" ONLY -- live-confirmed 2026-09-12 (evo-470.json):
+// no OTHER Sword/Shield-family group (sword-shield, the-crown-tundra) or
+// SV-DLC group (the-teal-mask, the-indigo-disk) ever carries a Kubfu/
+// Urshifu detail. The original version had each family's caller-side
+// guard list padded with those never-tagged siblings (matching the
+// runtime caller's OWN evolutionVersionGroups array, which legitimately
+// includes them for OTHER species) -- but that made every guard element
+// except the one real tag dead weight: dropping any of the padding
+// members from the guard changed nothing, because the OTHER members
+// still matched. A single table now drives both the entry guard AND the
+// detail filter/order from the SAME one-element list per family, so the
+// list has no members left that aren't load-bearing -- removing the
+// (only) element is the only way to stop matching.
+interface KubfuFamily {
+  callerGroups: readonly string[];
+  detailGroup: string;
+  order: readonly string[];
+  matchField: "trigger" | "item";
+}
+const KUBFU_FAMILIES: readonly KubfuFamily[] = [
+  { callerGroups: ["the-isle-of-armor"], detailGroup: "the-isle-of-armor", order: KUBFU_TOWER_TRIGGER_ORDER, matchField: "trigger" },
+  { callerGroups: ["scarlet-violet"], detailGroup: "scarlet-violet", order: KUBFU_SCROLL_ITEM_ORDER, matchField: "item" }
+];
+
+// M15-A4 fix round (item 5, reviewer-requested): Poltchageist(1012) ->
+// Sinistcha(1013) has the exact same "or" shape as Kubfu -- PokeAPI
+// carries two simultaneous the-teal-mask-tagged use-item details on the
+// SAME target species, both is_default: true, with no base_form/
+// evolved_form or other field to disambiguate them (live-confirmed,
+// evo-539.json). Bulbapedia "Poltchageist (Pokémon)": "Counterfeit Form
+// ... requires an Unremarkable Teacup to evolve into Unremarkable Form
+// Sinistcha" / "Artisan Form ... requires a Masterpiece Teacup to evolve
+// into Masterpiece Form Sinistcha" -- Unremarkable ordered first to match
+// that prose order.
+const SINISTCHA_ITEM_ORDER = ["unremarkable-teacup", "masterpiece-teacup"] as const;
+
+// M15-A4 fix round 2 (reviewer re-review, truth fix corrected): Feebas
+// (349) -> Milotic(350). PokeAPI carries exactly THREE evolution_details:
+// a beauty170 detail tagged "ruby-sapphire" (vgGen 3), a trade/held_item
+// prism-scale detail tagged "black-white" (vgGen 5), and a SECOND
+// beauty170 detail tagged "omega-ruby-alpha-sapphire" (vgGen 6) --
+// live-confirmed, evo-178.json.
+//
+// Fix round 1 wrongly modeled Beauty as UNAVAILABLE in every Contest-less
+// game. Bulbapedia "Feebas (Pokémon)" §Evolution data, verbatim: "Feebas
+// evolves into Milotic when leveled up with its Beauty condition high
+// enough. Starting from Generation V, it also evolves into Milotic when
+// traded while holding a Prism Scale." and, critically: "In games in
+// which Pokémon Contests are absent, condition stats are hidden, but a
+// Feebas that has enough Beauty condition points will still evolve when
+// it is leveled up." Beauty is a REAL hidden stat that never stops being
+// checked -- Contests are merely the (in-game) way to RAISE it, not a
+// precondition for the evolution trigger itself. So Prism Scale, from
+// Generation V onward, is always an ADDITIONAL alternative alongside
+// Beauty, never a replacement -- the correct shape for every Gen V+ game
+// is "beauty OR tradeItem prism-scale" (the ORAS shape), collapsing fix
+// round 1's two separate tables (a Contest-less "prism-scale only" set
+// and a Contest-having "beauty+alt" set) into ONE: every Gen V+ game
+// with Prism Scale obtainable gets both.
+//   - Ruby/Sapphire, Emerald, Diamond/Pearl/Platinum, HeartGold/
+//     SoulSilver, FireRed/LeafGreen: pre-Generation-V -- Prism Scale
+//     doesn't exist yet ("Starting from Generation V"). Beauty only,
+//     unchanged (exact/nearest-tier already serves it; not in the set
+//     below).
+//   - Black/White/Black 2/White 2, X/Y, Omega Ruby/Alpha Sapphire, Sun/
+//     Moon/Ultra Sun/Ultra Moon, Sword/Shield, Scarlet/Violet: Prism
+//     Scale is obtainable in every one of these (Bulbapedia "Prism Scale"
+//     Acquisition table lists a route for BW/B2W2/XY/ORAS(Trade)/
+//     SMUSUM/SwSh/SV) -> MILOTIC_BEAUTY_PLUS_PRISM_SCALE_GAMES renders
+//     beauty first, tradeItem prism-scale as the alternative, for ALL of
+//     them -- including Black/White/Black 2/White 2, which fix round 1
+//     left alone because "black-white" exact-matches the trade detail
+//     alone; that exact match is now overridden by this table so Beauty
+//     (still genuinely valid per the quote above) isn't silently dropped
+//     there either. (Scarlet/Violet have no registered game yet this
+//     milestone -- "scarlet"/"violet" are added defensively, inert until
+//     A5, exercised today by the staged SV sweep via gameId "scarlet".)
+//   - Brilliant Diamond/Shining Pearl: Prism Scale is ABSENT from that
+//     same Acquisition table -- no row exists for BDSP at all, unlike
+//     every other Gen V+ game -- so the item genuinely cannot be obtained
+//     there (not merely inconvenient); showing a prism-scale alternative
+//     would be fabricating an item that doesn't exist in this game.
+//     LEGACY_MECHANICS_GAMES's existing gen-4 cap already serves plain
+//     "beauty" (BDSP's Super Contests/Poffins make it legitimately
+//     raisable, matching Diamond/Pearl) -- left unchanged, NOT added to
+//     the set below.
+//   - Legends: Arceus: Feebas/Milotic are not members of the Hisui dex at
+//     all (confirmed: src/data/dex/hisui.json has no id 349/350) --
+//     Bulbapedia "Milotic (Pokémon)" availability table lists Legends:
+//     Arceus as "Unobtainable" -- the transition never renders under that
+//     game regardless of this table.
+//   - Legends: Z-A: Bulbapedia "Trade Evolution" §Legends: Z-A, verbatim:
+//     "With the exception of Milotic, all trade-Evolution Pokémon that
+//     exist in this game can be found in their fully evolved stage in
+//     Hyperspace Lumiose." -- Milotic is the one species NOT obtainable
+//     pre-evolved, so its evolution mechanic genuinely exists there;
+//     Prism Scale is confirmed obtainable ("Prism Scale" Acquisition
+//     table: reward for Side Mission 160, "Feebas's New Friends") -> in
+//     the set below (inert until Z-A is registered, per B4; both
+//     Feebas(349) and Milotic(350) ARE members of the lumiose-city/
+//     hyperspace dex union, exercised today by the Z-A sweep).
+const MILOTIC_BEAUTY_PLUS_PRISM_SCALE_GAMES = new Set([
+  "black",
+  "white",
+  "black-2",
+  "white-2",
+  "x",
+  "y",
+  "omega-ruby",
+  "alpha-sapphire",
+  "sun",
+  "moon",
+  "ultra-sun",
+  "ultra-moon",
+  "sword",
+  "shield",
+  "scarlet",
+  "violet",
+  "legends-za"
+]);
 
 // PokeAPI has two simultaneous, source-backed Isle of Armor details for
 // Kubfu -> Urshifu. This is the only transition for which the species-level
@@ -745,19 +881,49 @@ function pickDetailsForStage(
   region?: string
 ): PickedDetail[] {
   const versionGroups = Array.isArray(versionGroupName) ? versionGroupName : [versionGroupName];
-  if (
-    parentSpeciesId === 891 &&
-    targetSpeciesId === 892 &&
-    versionGroups.includes("the-isle-of-armor")
+  if (parentSpeciesId === 891 && targetSpeciesId === 892) {
+    for (const family of KUBFU_FAMILIES) {
+      if (!versionGroups.some((vg) => family.callerGroups.includes(vg))) continue;
+      const familyDetails = details.filter((detail) => detail.version_group?.name === family.detailGroup);
+      const ordered = family.order.map((key) =>
+        familyDetails.find((detail) =>
+          (family.matchField === "trigger" ? detail.trigger?.name : detail.item?.name) === key
+        )
+      );
+      if (ordered.every((detail): detail is EvolutionDetail => detail != null)) {
+        return ordered.map((detail) => ({ detail, exact: true }));
+      }
+      break;
+    }
+  } else if (
+    parentSpeciesId === 1012 &&
+    targetSpeciesId === 1013 &&
+    versionGroups.includes("the-teal-mask")
   ) {
-    const isleDetails = details.filter(
-      (detail) => detail.version_group?.name === "the-isle-of-armor"
-    );
-    const ordered = KUBFU_TOWER_TRIGGER_ORDER.map((trigger) =>
-      isleDetails.find((detail) => detail.trigger?.name === trigger)
+    const tealMaskDetails = details.filter((detail) => detail.version_group?.name === "the-teal-mask");
+    const ordered = SINISTCHA_ITEM_ORDER.map((item) =>
+      tealMaskDetails.find((detail) => detail.item?.name === item)
     );
     if (ordered.every((detail): detail is EvolutionDetail => detail != null)) {
       return ordered.map((detail) => ({ detail, exact: true }));
+    }
+  } else if (
+    parentSpeciesId === 349 &&
+    targetSpeciesId === 350 &&
+    gameId != null &&
+    MILOTIC_BEAUTY_PLUS_PRISM_SCALE_GAMES.has(gameId)
+  ) {
+    const beautyDetail = details.find(
+      (detail) => detail.version_group?.name === "omega-ruby-alpha-sapphire" && detail.min_beauty != null
+    ) ?? details.find((detail) => detail.version_group?.name === "ruby-sapphire" && detail.min_beauty != null);
+    const prismScaleDetail = details.find(
+      (detail) => detail.version_group?.name === "black-white" && detail.held_item?.name === "prism-scale"
+    );
+    if (beautyDetail && prismScaleDetail) {
+      return [
+        { detail: beautyDetail, exact: true },
+        { detail: prismScaleDetail, exact: true }
+      ];
     }
   }
 
@@ -866,7 +1032,55 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
     return { kind: "recoilDamage", damage: detail.min_damage_taken ?? 294 };
   }
 
+  // Scarlet/Violet's "use a move N times" trigger. Live-confirmed
+  // 2026-09-12 (evo-24.json): Primeape(57)->Annihilape(979) is
+  // scarlet-violet, used_move rage-fist, min_move_count 20 -- Bulbapedia
+  // "Annihilape (Pokémon)": "after using Rage Fist 20 times". This is a
+  // DIFFERENT PokeAPI trigger name ("use-move") from Legends: Arceus's
+  // "agile-style-move"/"strong-style-move" (same shape, different trigger
+  // string, so handled separately rather than merged) -- also reused
+  // as-is by Legends: Z-A's Qwilfish(211)->Overqwil(904) legends-za-tagged
+  // detail (evo-106.json: use-move, barb-barrage, min_move_count 20).
+  if (trigger === "use-move") {
+    return {
+      kind: "useMove",
+      move: detail.used_move?.name,
+      count: detail.min_move_count ?? undefined
+    };
+  }
+
+  // Kingambit's "defeat three Bisharp holding a Leader's Crest" trigger.
+  // Live-confirmed 2026-09-12 (evo-317.json): Bisharp(625)->Kingambit(983)
+  // is scarlet-violet, trigger "three-defeated-bisharp", with NO item/held
+  // item field on the detail itself (the Leader's Crest requirement is
+  // Bulbapedia-documented prose, not a PokeAPI-modeled field) --
+  // Bulbapedia "Kingambit (Pokémon)": "Level up after defeating three
+  // Bisharp that hold a Leader's Crest." Rendered as a fixed-shape method;
+  // the item name is supplied by the i18n label, not this detail.
+  if (trigger === "three-defeated-bisharp") {
+    return { kind: "defeatedBisharp", item: "leaders-crest" };
+  }
+
+  // Gholdengo's "999 Gimmighoul Coins" trigger. Live-confirmed 2026-09-12
+  // (evo-528.json): Gimmighoul(999)->Gholdengo(1000) is scarlet-violet,
+  // trigger "gimmighoul-coins", with no coin-count field on the detail
+  // (PokeAPI does not model the "999" quantity) -- Bulbapedia "Gholdengo
+  // (Pokémon)": "Level up with 999 Gimmighoul Coins in the Bag." The fixed
+  // "999" is supplied by the i18n label, not this detail.
+  if (trigger === "gimmighoul-coins") {
+    return { kind: "gimmighoulCoins" };
+  }
+
   if (trigger === "level-up") {
+    // Palafin's Union Circle multiplayer requirement. Live-confirmed
+    // 2026-09-12 (evo-504.json): Finizen(963)->Palafin(964) is
+    // scarlet-violet, level-up, min_level 38, needs_multiplayer: true --
+    // Bulbapedia "Palafin (Pokémon)" infobox, verbatim: "Level 38 while in
+    // a Union Circle group." Checked before the generic min_level branches
+    // below so the multiplayer qualifier isn't silently dropped.
+    if (detail.needs_multiplayer) {
+      return { kind: "levelMultiplayer", level: detail.min_level ?? undefined };
+    }
     if (detail.held_item) {
       return {
         kind: "levelHoldingItem",
@@ -919,6 +1133,19 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
     if (detail.min_level != null && detail.gender != null) {
       return { kind: "levelGender", level: detail.min_level, gender: genderFromDetail(detail.gender) };
     }
+    // Scarlet/Violet's "walk 1000 steps using the Let's Go! feature"
+    // mechanic -- surfaced by the M15-A4 SV sweep (not in the original
+    // brief). Live-confirmed 2026-09-12: Pawmo(922)->Pawmot(923),
+    // Bramblin(946)->Brambleghast(947), Rellor(953)->Rabsca(954) each
+    // carry a level-up detail with min_level null but min_steps: 1000.
+    // Bulbapedia (each species' own page, identical wording):
+    // "evolves ... when leveled up while outside of its Poké Ball after
+    // the player walks 1000 steps using the Let's Go! feature." Checked
+    // before the plain min_level branch below since these details never
+    // set min_level at all (min_steps is the only gate).
+    if (detail.min_steps != null) {
+      return { kind: "steps", count: detail.min_steps };
+    }
     if (detail.min_level != null) {
       // Rockruff (Gen VII): its three Sun/Moon/USUM/LGPE evolution_details
       // entries (into the same species, "lycanroc", just different
@@ -966,6 +1193,18 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
       return { kind: "tradeItem", item: detail.held_item.name };
     }
     return { kind: "trade" };
+  }
+
+  // Scarlet/Violet's Tandemaus(924)->Maushold(925) -- surfaced by the
+  // M15-A4 SV sweep (not in the original brief). PokeAPI uses a custom
+  // trigger literally named "other" (min_level 25, no other field set).
+  // Bulbapedia "Tandemaus (Pokémon)": "It evolves into Maushold when
+  // leveled up in a battle starting at level 25." (a battle-only
+  // qualifier the ordinary "level-up" trigger doesn't carry -- distinct
+  // from plain "level", hence its own kind rather than reusing it).
+  // Live-confirmed against evo-485.json.
+  if (trigger === "other" && detail.min_level != null) {
+    return { kind: "levelBattle", level: detail.min_level };
   }
 
   return { kind: "unknown" };

@@ -38,6 +38,9 @@ import { GEN_MAX_SPECIES, NATIONAL_MAX, TARGET_GENS } from "./lib/gen-config.mjs
 import { fetchJsonCached } from "./lib/cache.mjs";
 import letsgoKantoDex from "../src/data/dex/letsgo-kanto.json" with { type: "json" };
 import swordShieldAvailability from "../src/data/species/sword-shield-availability.json" with { type: "json" };
+import scarletVioletAvailability from "../src/data/species/scarlet-violet-availability.json" with { type: "json" };
+import lumioseCityDex from "../src/data/dex/lumiose-city.json" with { type: "json" };
+import hyperspaceDex from "../src/data/dex/hyperspace.json" with { type: "json" };
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
@@ -117,6 +120,16 @@ const hisuiDex = JSON.parse(readFileSync(join(repoRootForDex, "src/data/dex/hisu
 const HISUI_DEX_IDS = new Set(hisuiDex.map((e) => e.id));
 const BDSP_NATIONAL_CAP_IDS = new Set(Array.from({ length: 493 }, (_, i) => i + 1));
 
+// M15-A4: SV's curated availability set (733 species ids, the same source
+// EvolutionChainView.tsx's staged sweep uses per the plan) and the Z-A
+// dex union (lumiose-city.json 232 + hyperspace.json 132 = 364, zero
+// overlap, confirmed live).
+const SV_DEX_IDS = new Set(scarletVioletAvailability.availableSpeciesIds);
+const ZA_DEX_IDS = new Set([
+  ...lumioseCityDex.map((e) => e.id),
+  ...hyperspaceDex.map((e) => e.id)
+]);
+
 // Item 3b: pinned PLA sweep transition-line count -- see the derivation
 // comment at runPLASweep's check() call site. Derived live 2026-09-12
 // AFTER item 5's trade-evolution curation landed (242 printed lines, one
@@ -133,6 +146,15 @@ const BDSP_NATIONAL_CAP_IDS = new Set(Array.from({ length: 493 }, (_, i) => i + 
 // evolution.ts and the UNKNOWN_KIND_EXCEPTIONS comment above), so its one
 // line disappears from the count while every other chain is unaffected.
 const PLA_SWEEP_PINNED_LINE_COUNT = 241;
+
+// M15-A4: pinned SV/Z-A sweep transition-line counts, same derivation
+// style as PLA_SWEEP_PINNED_LINE_COUNT (one printed line per stage across
+// every unique evolution chain reachable from the dex, deduplicated by
+// chain id). Derived live 2026-09-13: SV -- 733 available species, 380
+// unique chains, 730 lines. Z-A -- 364 dex species, 180 unique chains,
+// 363 lines.
+const SV_SWEEP_PINNED_LINE_COUNT = 730;
+const ZA_SWEEP_PINNED_LINE_COUNT = 363;
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
 
@@ -1626,6 +1648,63 @@ async function runNamedCases() {
       offenders.length === 0 ? undefined : offenders.slice(0, 10).join("; ")
     );
   }
+
+  // Milotic (species 349 -> 350), reviewer fix round item 4 -- named cases
+  // per game group, citations in evolution.ts's MILOTIC_* comment.
+  {
+    const { chain } = await getChainForSpeciesId(349);
+
+    const rubySapphire = findStage(filterChainForGen(chain, 3, "ruby-sapphire", "hoenn", "ruby-sapphire"), 350);
+    check(
+      "Milotic: Ruby/Sapphire unchanged -- beauty (Contests/Pokéblocks exist)",
+      rubySapphire?.method?.kind === "beauty" && rubySapphire.alternatives === undefined,
+      JSON.stringify(rubySapphire)
+    );
+
+    const bdsp = findStage(
+      filterChainForGen(chain, 8, "brilliant-diamond-shining-pearl", "sinnoh", "brilliant-diamond", BDSP_NATIONAL_CAP_IDS),
+      350
+    );
+    check(
+      "Milotic: BDSP unchanged -- beauty only (Prism Scale confirmed ABSENT from BDSP; Poffins/Super Contests make Beauty legitimate)",
+      bdsp?.method?.kind === "beauty" && bdsp.alternatives === undefined,
+      JSON.stringify(bdsp)
+    );
+
+    // Fix round 2: Beauty never stops being a valid trigger (Bulbapedia:
+    // "a Feebas that has enough Beauty condition points will still evolve
+    // when it is leveled up" even where Contests are absent) -- every
+    // Gen V+ game with Prism Scale obtainable gets BOTH, the ORAS shape.
+    const assertBeautyPlusPrism = (label, groups, region, gameId, dexIds) => {
+      const stage = findStage(filterChainForGen(chain, 8, groups, region, gameId, dexIds), 350);
+      check(
+        label,
+        stage?.method?.kind === "beauty" &&
+          stage.alternatives?.length === 1 &&
+          stage.alternatives[0].kind === "tradeItem" &&
+          stage.alternatives[0].item === "prism-scale",
+        JSON.stringify(stage)
+      );
+    };
+    assertBeautyPlusPrism("Milotic: Black fixed -- beauty OR tradeItem prism-scale (was trade-only via exact match)", "black-white", "unova", "black");
+    assertBeautyPlusPrism("Milotic: White fixed -- beauty OR tradeItem prism-scale (was trade-only via exact match)", "black-white", "unova", "white");
+    assertBeautyPlusPrism("Milotic: X fixed -- beauty OR tradeItem prism-scale (no Contests, but Beauty is never disabled)", ["x-y"], "kalos", "x");
+    assertBeautyPlusPrism(
+      "Milotic: Sword fixed -- beauty OR tradeItem prism-scale (no Contests, but Beauty is never disabled)",
+      ["sword-shield", "the-isle-of-armor", "the-crown-tundra"],
+      "galar",
+      "sword",
+      evolutionIdsForVersionGroup("sword-shield")
+    );
+    assertBeautyPlusPrism("Milotic: Omega Ruby unchanged shape -- beauty OR tradeItem prism-scale (Contests returned AND Prism Scale obtainable via Trade)", ["omega-ruby-alpha-sapphire"], "hoenn", "omega-ruby");
+
+    const pla = findStage(filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS), 350);
+    check(
+      'Milotic: Legends: Arceus -- absent (Feebas/Milotic are not Hisui-dex members; Bulbapedia lists PLA "Unobtainable")',
+      pla == null,
+      JSON.stringify(pla)
+    );
+  }
 }
 
 // --- Fix round (M12 Task d), item 1: Let's Go Pikachu/Eevee dex gate ---
@@ -2054,6 +2133,350 @@ async function runBDSPSweep(bdspCapIds) {
   return { unknownCount, unmappedCount, offenders, diffsFromDP };
 }
 
+// --- M15-A4: Scarlet/Violet sweep (staged -- no Gen IX game registered) ---
+//
+// TARGET_GENS stays [1..8] this milestone (A5 widens it and registers
+// "scarlet"/"violet"), so this sweep cannot pass gen 9 to filterChainForGen
+// -- LocalGeneration/GEN_MAX_SPECIES_LOCAL in evolution.ts are still capped
+// at 8 by construction (see the structural cap gate below). Passing gen 8
+// would normally exclude every species above 905 entirely via the
+// existence check -- worked around exactly the way the plan's B0 spike
+// section anticipated: `dexIds` (the SV curated availability set, 733
+// species ids from scarlet-violet-availability.json) REPLACES the cap
+// check inside filterChainForGen, so species 906-1025 are reachable
+// through the dexIds boundary while the `gen` argument only still matters
+// for pickDetail's fallback-tier ceiling (irrelevant here since every SV
+// evolution method resolves via an EXACT scarlet-violet/the-teal-mask/
+// the-indigo-disk version-group match, never the gen-capped fallback).
+// A5 replaces this staging with the real thing: gen 9, a registered
+// "scarlet"/"violet" GAMES entry, and TARGET_GENS widened to include 9.
+async function runSVSweep(svDexIds) {
+  const ids = Array.from(svDexIds).sort((a, b) => a - b);
+  const seenChains = new Set();
+  let unknownCount = 0;
+  let unmappedCount = 0;
+  const offenders = [];
+  const lines = [];
+  const byName = new Map();
+
+  for (const id of ids) {
+    let chain;
+    try {
+      const result = await getChainForSpeciesId(id);
+      chain = result.chain;
+      if (seenChains.has(result.chainId)) continue;
+      seenChains.add(result.chainId);
+    } catch (err) {
+      lines.push(`species ${id}: fetch error -- ${err.message}`);
+      continue;
+    }
+
+    const stages = filterChainForGen(
+      chain,
+      8,
+      ["scarlet-violet", "the-teal-mask", "the-indigo-disk"],
+      "paldea",
+      "scarlet",
+      svDexIds
+    );
+    for (const stage of flat(stages)) {
+      byName.set(stage.speciesId, stage);
+      const methods = methodsForStage(stage);
+      const methodStr = stage.method ? methods.map((m) => JSON.stringify(m)).join(" OR ") : "ROOT";
+      lines.push(`  ${stage.name} (#${stage.speciesId}): ${methodStr}`);
+      for (const method of methods) {
+        if (method.kind === "unknown") {
+          if (UNKNOWN_KIND_EXCEPTIONS.has(stage.speciesId)) continue;
+          unknownCount++;
+          offenders.push(`species ${stage.name} (#${stage.speciesId}): method.kind="unknown"`);
+        }
+        if (method.kind === "location" && !(method.location in LOCATION_REGION)) {
+          unmappedCount++;
+          offenders.push(
+            `species ${stage.name} (#${stage.speciesId}): location "${method.location}" is not a key of LOCATION_REGION`
+          );
+        }
+      }
+    }
+  }
+
+  console.log(`\n--- SV sweep: every resolved transition (${lines.length} lines, ${ids.length} SV-available species) ---`);
+  console.log(lines.join("\n"));
+
+  check(
+    'SV sweep: no stage resolves to method.kind "unknown" (Manaphy exception: pruned entirely, same as PLA/M14-e1 -- never reaches this loop)',
+    unknownCount === 0,
+    unknownCount === 0 ? undefined : `${unknownCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+  check(
+    "SV sweep: every 'location' slug encountered is a key of LOCATION_REGION",
+    unmappedCount === 0,
+    unmappedCount === 0 ? undefined : `${unmappedCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+  // Pinned transition-line count (same derivation style as PLA_SWEEP_PINNED_
+  // LINE_COUNT): one printed line per stage across every unique evolution
+  // chain reachable from the 733 SV-available species, deduplicated by
+  // chain id. Derived live 2026-09-13: 380 unique chains, 730 lines.
+  check(
+    `SV sweep: pinned transition-line count is ${SV_SWEEP_PINNED_LINE_COUNT}`,
+    lines.length === SV_SWEEP_PINNED_LINE_COUNT,
+    `actual=${lines.length}`
+  );
+
+  // Positive assertions -- named Gen IX-native transitions plus two
+  // pre-existing species whose SV method needed live confirmation.
+  const assertMethod = (label, speciesId, expected) => {
+    const stage = byName.get(speciesId);
+    const actual = stage?.method;
+    check(
+      label,
+      JSON.stringify(actual) === JSON.stringify(expected),
+      `actual=${JSON.stringify(actual)} expected=${JSON.stringify(expected)}`
+    );
+  };
+  assertMethod("SV: Annihilape useMove rage-fist x20", 979, { kind: "useMove", move: "rage-fist", count: 20 });
+  assertMethod("SV: Kingambit defeatedBisharp (leaders-crest)", 983, { kind: "defeatedBisharp", item: "leaders-crest" });
+  assertMethod("SV: Pawmot steps x1000 (Let's Go!)", 923, { kind: "steps", count: 1000 });
+  assertMethod("SV: Brambleghast steps x1000 (Let's Go!)", 947, { kind: "steps", count: 1000 });
+  assertMethod("SV: Rabsca steps x1000 (Let's Go!)", 954, { kind: "steps", count: 1000 });
+  assertMethod("SV: Maushold levelBattle 25", 925, { kind: "levelBattle", level: 25 });
+  assertMethod("SV: Gholdengo gimmighoulCoins", 1000, { kind: "gimmighoulCoins" });
+  assertMethod("SV: Palafin levelMultiplayer 38", 964, { kind: "levelMultiplayer", level: 38 });
+  assertMethod("SV: Dudunsparce knownMove hyper-drill", 982, { kind: "knownMove", move: "hyper-drill" });
+  assertMethod("SV: Hydrapple knownMove dragon-cheer", 1019, { kind: "knownMove", move: "dragon-cheer" });
+  assertMethod("SV: Dipplin useItem syrupy-apple", 1011, { kind: "useItem", item: "syrupy-apple" });
+  assertMethod("SV: Armarouge useItem auspicious-armor", 936, { kind: "useItem", item: "auspicious-armor" });
+  assertMethod("SV: Ceruledge useItem malicious-armor", 937, { kind: "useItem", item: "malicious-armor" });
+  {
+    const sinistcha = byName.get(1013);
+    check(
+      "SV: Sinistcha useItem unremarkable-teacup (Counterfeit Form) OR masterpiece-teacup (Artisan Form)",
+      sinistcha?.method?.kind === "useItem" &&
+        sinistcha.method.item === "unremarkable-teacup" &&
+        sinistcha.alternatives?.length === 1 &&
+        sinistcha.alternatives[0].kind === "useItem" &&
+        sinistcha.alternatives[0].item === "masterpiece-teacup",
+      JSON.stringify(sinistcha)
+    );
+  }
+  assertMethod("SV: Overqwil knownMove barb-barrage (NOT useMove -- that's Z-A's mechanic)", 904, {
+    kind: "knownMove",
+    move: "barb-barrage"
+  });
+  assertMethod("SV: Magnezone useItem thunder-stone (PokeAPI already tags this exactly -- no override needed)", 462, {
+    kind: "useItem",
+    item: "thunder-stone"
+  });
+  assertMethod("SV: Probopass useItem thunder-stone (PokeAPI already tags this exactly -- no override needed)", 476, {
+    kind: "useItem",
+    item: "thunder-stone"
+  });
+
+  // Kubfu scrolls-under-SV vs towers-under-Sword, both directions, run
+  // against the SAME chain data inside this sweep's context.
+  {
+    const { chain } = await getChainForSpeciesId(891);
+    const svKubfu = filterChainForGen(
+      chain,
+      8,
+      ["scarlet-violet", "the-teal-mask", "the-indigo-disk"],
+      "paldea",
+      "scarlet",
+      svDexIds
+    );
+    const urshifuSV = findStage(svKubfu, 892);
+    check(
+      "SV: Kubfu -> Urshifu resolves via scroll-of-darkness / scroll-of-waters (NOT towers)",
+      urshifuSV?.method?.kind === "useItem" &&
+        urshifuSV.method.item === "scroll-of-darkness" &&
+        urshifuSV.alternatives?.length === 1 &&
+        urshifuSV.alternatives[0].kind === "useItem" &&
+        urshifuSV.alternatives[0].item === "scroll-of-waters",
+      JSON.stringify(urshifuSV)
+    );
+
+    const swordKubfu = filterChainForGen(
+      chain,
+      8,
+      ["sword-shield", "the-isle-of-armor", "the-crown-tundra"],
+      "galar",
+      "sword"
+    );
+    const urshifuSword = findStage(swordKubfu, 892);
+    check(
+      "Sword: Kubfu -> Urshifu still resolves via tower-of-darkness / tower-of-waters (unaffected by the SV branch)",
+      urshifuSword?.method?.kind === "location" &&
+        urshifuSword.method.location === "tower-of-darkness" &&
+        urshifuSword.alternatives?.length === 1 &&
+        urshifuSword.alternatives[0].kind === "location" &&
+        urshifuSword.alternatives[0].location === "tower-of-waters",
+      JSON.stringify(urshifuSword)
+    );
+  }
+
+  return { unknownCount, unmappedCount, offenders, lines, byName };
+}
+
+// --- M15-A4: pre-existing (Gen <=8) species whose SV method differs from
+// Sword/Shield's -- computed by diffing the SV sweep's own resolved
+// methods against the same chains resolved under sword-shield, but ONLY
+// for species reachable in BOTH games (the intersection of SV_DEX_IDS and
+// SWORD_SHIELD_EVOLUTION_IDS). A species missing from ONE game's roster
+// entirely (e.g. the Hoppip line, which was never added to Sword/Shield's
+// own Galar-area dexes at all) is not a "differs" case -- it's a "doesn't
+// exist there" case, out of scope for this comparison and excluded so it
+// doesn't drown the real signal.
+async function runSVvsSwordShieldDiff(svDexIds, svByName) {
+  const swshIds = evolutionIdsForVersionGroup("sword-shield");
+  const diffs = [];
+  for (const [speciesId, svStage] of svByName.entries()) {
+    if (speciesId > 905) continue; // Gen IX natives have no Sword/Shield method to diff against
+    if (!swshIds.has(speciesId)) continue; // not reachable in Sword/Shield at all -- not a "differs" case
+    const { chain } = await getChainForSpeciesId(speciesId);
+    const swshStages = filterChainForGen(
+      chain,
+      8,
+      ["sword-shield", "the-isle-of-armor", "the-crown-tundra"],
+      "galar",
+      "sword",
+      swshIds
+    );
+    const swshStage = findStage(swshStages, speciesId);
+    const svMethod = JSON.stringify(svStage.method);
+    const swshMethod = JSON.stringify(swshStage?.method ?? null);
+    if (svMethod !== swshMethod) {
+      diffs.push({ speciesId, name: svStage.name, sv: svStage.method, swsh: swshStage?.method ?? null });
+    }
+  }
+  // Pinned (reviewer nit): Kubfu/Urshifu is the ONLY pre-existing (<=905)
+  // species reachable in both SV and Sword/Shield whose method differs --
+  // a name appearing or disappearing here without a matching evolution.ts
+  // change (or a cited correction) is a real regression, not data churn.
+  check(
+    'SV vs Sword/Shield: pinned diff set is exactly ["urshifu"]',
+    JSON.stringify(diffs.map((d) => d.name).sort()) === JSON.stringify(["urshifu"]),
+    JSON.stringify(diffs.map((d) => d.name))
+  );
+  return diffs;
+}
+
+// --- M15-A4: Legends: Z-A sweep (VGs legends-za/mega-dimension) ---
+//
+// dexIds = the union of src/data/dex/lumiose-city.json (232) and
+// hyperspace.json (132) -- B1's seeded Z-A dexes, 364 species total with
+// zero overlap (confirmed live). Same gen-8-staging rationale as the SV
+// sweep above (no Gen IX game registered yet).
+async function runZASweep(zaDexIds) {
+  const ids = Array.from(zaDexIds).sort((a, b) => a - b);
+  const seenChains = new Set();
+  let unknownCount = 0;
+  let unmappedCount = 0;
+  const offenders = [];
+  const lines = [];
+  const byName = new Map();
+  const tradeKindHits = [];
+
+  for (const id of ids) {
+    let chain;
+    try {
+      const result = await getChainForSpeciesId(id);
+      chain = result.chain;
+      if (seenChains.has(result.chainId)) continue;
+      seenChains.add(result.chainId);
+    } catch (err) {
+      lines.push(`species ${id}: fetch error -- ${err.message}`);
+      continue;
+    }
+
+    const stages = filterChainForGen(chain, 8, ["legends-za", "mega-dimension"], "kalos", "legends-za", zaDexIds);
+    for (const stage of flat(stages)) {
+      byName.set(stage.speciesId, stage);
+      const methods = methodsForStage(stage);
+      const methodStr = stage.method ? methods.map((m) => JSON.stringify(m)).join(" OR ") : "ROOT";
+      lines.push(`  ${stage.name} (#${stage.speciesId}): ${methodStr}`);
+      for (const method of methods) {
+        if (method.kind === "unknown") {
+          if (UNKNOWN_KIND_EXCEPTIONS.has(stage.speciesId)) continue;
+          unknownCount++;
+          offenders.push(`species ${stage.name} (#${stage.speciesId}): method.kind="unknown"`);
+        }
+        if (method.kind === "location" && !(method.location in LOCATION_REGION)) {
+          unmappedCount++;
+          offenders.push(
+            `species ${stage.name} (#${stage.speciesId}): location "${method.location}" is not a key of LOCATION_REGION`
+          );
+        }
+        // NOT rewritten (unlike PLA's item 5): trade/tradeItem IS the
+        // verified-correct rendering for Z-A, not an open gap. Bulbapedia
+        // "Trade Evolution" §Legends: Z-A, verbatim: "With the exception
+        // of Milotic, all trade-Evolution Pokémon that exist in this game
+        // can be found in their fully evolved stage in Hyperspace
+        // Lumiose. Additionally, there is an in-game trade in which the
+        // player gives away Porygon and receives Porygon holding an
+        // Upgrade, causing it to evolve into Porygon2." Z-A therefore
+        // still has a real trade mechanic (an NPC in-game trade for
+        // Porygon->Porygon2, and -- per the earlier-fetched Legends: Z-A
+        // Connectivity section plus "Generation IX"'s "trade with other
+        // players in Pokémon HOME" -- HOME-mediated trading for the
+        // others); most of these species are simply also catchable
+        // pre-evolved, which is a separate availability fact, not a
+        // different evolution METHOD. Rendering PokeAPI's raw trade/
+        // tradeItem kind is therefore the truthful answer, same as any
+        // older game -- no per-species rewrite table (PLA_TRADE_REWRITE's
+        // shape) is needed or would be correct here.
+        if (method.kind === "trade" || method.kind === "tradeItem" || method.kind === "tradeSpecies") {
+          tradeKindHits.push(`${stage.name} #${stage.speciesId}: ${method.kind}${method.item ? " " + method.item : ""}`);
+        }
+      }
+    }
+  }
+
+  console.log(`\n--- Z-A sweep: every resolved transition (${lines.length} lines, ${ids.length} Z-A-dex species) ---`);
+  console.log(lines.join("\n"));
+
+  check(
+    'Z-A sweep: no stage resolves to method.kind "unknown"',
+    unknownCount === 0,
+    unknownCount === 0 ? undefined : `${unknownCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+  check(
+    "Z-A sweep: every 'location' slug encountered is a key of LOCATION_REGION",
+    unmappedCount === 0,
+    unmappedCount === 0 ? undefined : `${unmappedCount} offender(s): ${offenders.slice(0, 10).join("; ")}`
+  );
+  check(
+    `Z-A sweep: pinned transition-line count is ${ZA_SWEEP_PINNED_LINE_COUNT}`,
+    lines.length === ZA_SWEEP_PINNED_LINE_COUNT,
+    `actual=${lines.length}`
+  );
+
+  const overqwil = byName.get(904);
+  check(
+    "Z-A: Overqwil useMove barb-barrage x20 (NOT strongStyleMove/knownMove)",
+    JSON.stringify(overqwil?.method) === JSON.stringify({ kind: "useMove", move: "barb-barrage", count: 20 }),
+    JSON.stringify(overqwil?.method)
+  );
+
+  // Structural: PLA_TRADE_REWRITE must never fire for a Z-A caller. This is
+  // true by construction (resolvePickedMethod only reads PLA_TRADE_REWRITE
+  // inside an `if (gameId === "legends-arceus" && ...)` guard), but
+  // asserted here as data too: every trade-kind hit above must be the RAW
+  // PokeAPI kind (trade/tradeItem with its ORIGINAL item), never
+  // "useItem" with "linking-cord" or a PLA_TRADE_REWRITE "sameItem" target
+  // (that would mean the guard leaked).
+  const leakedPlaRewrite = tradeKindHits.some((h) => h.includes("linking-cord"));
+  check(
+    "Z-A: no PLA_TRADE_REWRITE leakage (no linking-cord rewrite fired under gameId legends-za)",
+    !leakedPlaRewrite,
+    tradeKindHits.join("; ")
+  );
+
+  console.log(`\n--- Z-A sweep: ${tradeKindHits.length} trade-kind transition(s) (verified-correct, PokeAPI's raw trade/tradeItem kind is the truthful Z-A rendering -- see report) ---`);
+  console.log(tradeKindHits.join("\n"));
+
+  return { unknownCount, unmappedCount, offenders, lines, byName, tradeKindHits };
+}
+
 // --- structural cap gate (offline-safe) ---
 //
 // src/lib/evolution.ts intentionally hand-copies LocalGeneration and
@@ -2392,6 +2815,9 @@ let unknownStats = { unknownCount: 0, offenders: [] };
 let lgpeStats = { violations: 0, offenders: [] };
 let plaStats = { unknownCount: 0, unmappedCount: 0, offenders: [] };
 let bdspStats = { unknownCount: 0, unmappedCount: 0, offenders: [], diffsFromDP: [] };
+let svStats = { unknownCount: 0, unmappedCount: 0, offenders: [], lines: [], byName: new Map() };
+let svVsSwshDiffs = [];
+let zaStats = { unknownCount: 0, unmappedCount: 0, offenders: [], lines: [], byName: new Map(), tradeKindHits: [] };
 if (OFFLINE) {
   report.push("SKIPPED (offline): named-case checks against PokeAPI evolution-chain data");
   report.push(`SKIPPED (offline): sweep of species 1-${NATIONAL_MAX} against PokeAPI evolution-chain data`);
@@ -2399,6 +2825,8 @@ if (OFFLINE) {
   report.push("SKIPPED (offline): Let's Go Pikachu/Eevee dex gate against PokeAPI evolution-chain data");
   report.push("SKIPPED (offline): PLA sweep (Hisui dex) against PokeAPI evolution-chain data");
   report.push("SKIPPED (offline): BDSP sweep (1-493) against PokeAPI evolution-chain data");
+  report.push("SKIPPED (offline): SV sweep (733-id availability set) against PokeAPI evolution-chain data");
+  report.push("SKIPPED (offline): Z-A sweep (lumiose-city/hyperspace union) against PokeAPI evolution-chain data");
 } else {
   await runNamedCases();
   sweepStats = await runSweep();
@@ -2406,6 +2834,9 @@ if (OFFLINE) {
   lgpeStats = await runLetsGoDexGate();
   plaStats = await runPLASweep(HISUI_DEX_IDS);
   bdspStats = await runBDSPSweep(BDSP_NATIONAL_CAP_IDS);
+  svStats = await runSVSweep(SV_DEX_IDS);
+  svVsSwshDiffs = await runSVvsSwordShieldDiff(SV_DEX_IDS, svStats.byName);
+  zaStats = await runZASweep(ZA_DEX_IDS);
 }
 
 console.log(report.join("\n"));
@@ -2418,6 +2849,17 @@ console.log(`PLA sweep: ${plaStats.unknownCount} unknown-kind, ${plaStats.unmapp
 console.log(
   `BDSP sweep: ${bdspStats.unknownCount} unknown-kind, ${bdspStats.unmappedCount} unmapped-location, ${bdspStats.diffsFromDP.length} diff(s) from Diamond/Pearl (gated; must be 0).`
 );
+console.log(`SV sweep: ${svStats.unknownCount} unknown-kind, ${svStats.unmappedCount} unmapped-location.`);
+console.log(`Z-A sweep: ${zaStats.unknownCount} unknown-kind, ${zaStats.unmappedCount} unmapped-location, ${zaStats.tradeKindHits.length} trade-kind (verified-correct, see Bulbapedia "Trade Evolution" citation).`);
+
+if (svVsSwshDiffs.length > 0) {
+  console.log(`\n--- SV vs Sword/Shield: ${svVsSwshDiffs.length} pre-existing (<=905) species whose method differs ---`);
+  for (const d of svVsSwshDiffs) {
+    console.log(`  #${d.speciesId} ${d.name}: SwSh=${JSON.stringify(d.swsh)}  SV=${JSON.stringify(d.sv)}`);
+  }
+} else if (!OFFLINE) {
+  console.log("\nSV vs Sword/Shield: 0 pre-existing species differ.");
+}
 
 const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
 const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;

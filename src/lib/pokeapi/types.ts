@@ -110,6 +110,19 @@ export interface EvolutionDetail {
   // (used_move barb-barrage, min_move_count 20).
   used_move: { name: string } | null;
   min_move_count: number | null;
+  // Gen IX (Scarlet/Violet) triggers -- added M15-A4. Palafin(964)'s
+  // level-up detail (min_level 38) also carries needs_multiplayer: true
+  // (Bulbapedia "Palafin (Pokémon)": "while in a Union Circle group" --
+  // live-confirmed against the cached evolution-chain data, evo-504.json).
+  needs_multiplayer: boolean | null;
+  // M15-A4 fix round (surfaced by the SV sweep, not the original brief):
+  // Pawmo(922)->Pawmot(923), Bramblin(946)->Brambleghast(947) and
+  // Rellor(953)->Rabsca(954) each carry a level-up detail with min_level
+  // null but min_steps: 1000 -- Bulbapedia (each species' own page):
+  // "evolves ... when leveled up while outside of its Poké Ball after the
+  // player walks 1000 steps using the Let's Go! feature." Live-confirmed
+  // against evo-484.json/evo-495.json/evo-499.json.
+  min_steps: number | null;
 }
 
 export interface ChainLink {
