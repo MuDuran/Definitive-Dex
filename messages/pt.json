@@ -46,7 +46,7 @@
       "6": "X e Y, Omega Ruby e Alpha Sapphire — explore Kalos.",
       "7": "Sun, Moon, Ultra Sun e Ultra Moon em Alola, além de Let's Go Pikachu e Let's Go Eevee em Kanto.",
       "8": "Sword e Shield em Galar, Brilliant Diamond e Shining Pearl em Sinnoh, e Legends: Arceus em Hisui — incluindo a Ilha da Armadura e a Tundra da Coroa.",
-      "9": "Scarlet e Violet em Paldea, incluindo The Teal Mask e The Indigo Disk."
+      "9": "Scarlet e Violet em Paldea, incluindo The Teal Mask e The Indigo Disk, além de Legends: Z-A na Cidade de Lumiose."
     },
     "explore": "Explorar"
   },
@@ -86,7 +86,8 @@
     "shining-pearl": "Pokémon Shining Pearl",
     "legends-arceus": "Pokémon Legends: Arceus",
     "scarlet": "Pokémon Scarlet",
-    "violet": "Pokémon Violet"
+    "violet": "Pokémon Violet",
+    "legends-za": "Pokémon Legends: Z-A"
   },
   "nav": {
     "label": "Seções",
@@ -192,7 +193,15 @@
     "move": "Movimento",
     "level": "Nível",
     "dexNumberIn": "{number} · Pokédex de {dex}",
-    "dexMemberships": "Participação nas Pokédex regionais"
+    "dexMemberships": "Participação nas Pokédex regionais",
+    "duration": "Duração",
+    "cooldown": "Recarga",
+    "windUp": "Preparação",
+    "exec": "Execução",
+    "rangeMin": "Alcance (Mín.)",
+    "rangeMax": "Alcance (Máx.)",
+    "rangeEff": "Alcance (Eficaz)",
+    "plusLevel": "Nível Plus"
   },
   "tms": {
     "title": "TM e HM",
@@ -207,9 +216,12 @@
       "type": "Tipo",
       "power": "Poder",
       "accuracy": "Precisão",
-      "pp": "PP"
+      "pp": "PP",
+      "cooldown": "Recarga",
+      "windUp": "Preparação"
     },
-    "hmNote": "HMs ensinam golpes de campo (como Surf ou Cut) necessários para explorar — ao contrário das TMs, elas não podem ser apagadas depois de ensinadas."
+    "hmNote": "HMs ensinam golpes de campo (como Surf ou Cut) necessários para explorar — ao contrário das TMs, elas não podem ser apagadas depois de ensinadas.",
+    "dlcMegaDimension": "Mega Dimension"
   },
   "learnMethods": {
     "level-up": "Por nível",
@@ -219,7 +231,10 @@
     "tutor": "Tutor de movimentos",
     "tutorPla": "Loja de movimentos",
     "egg": "Movimentos de ovo",
-    "atLevel": "Nv. {level}"
+    "atLevel": "Nv. {level}",
+    "onEvolution": "Na evolução",
+    "reminder": "Lembrete",
+    "versionNote": "Desde a v{version}"
   },
   "damageClass": {
     "physical": "Físico",
@@ -279,6 +294,7 @@
   },
   "genPage": {
     "movesDesc": "Veja todos os {count} golpes da Geração {gen}, com poder, precisão e PP como funcionavam em {game}.",
+    "movesDescRealTime": "Veja todos os {count} golpes da Geração {gen}, com poder, duração, recarga, preparação e alcance como funcionam em {game}.",
     "typeChartDesc": "Veja todos os confrontos de tipo da Geração {gen} — o que é superefetivo, o que resiste e o que é imune."
   },
   "movesPage": {
@@ -376,7 +392,10 @@
     "hisuiDex": "Algumas espécies da Pokédex de Hisui aparecem aqui em sua forma Hisuiana; esta lista mostra os dados da forma base (veja a página de cada espécie para detalhes).",
     "galarForm": "Em Sword/Shield esta espécie aparece em sua forma Galariana; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base.",
     "alolaForm": "Em Sun/Moon/Ultra Sun/Ultra Moon esta espécie aparece em sua forma Alolana; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base.",
-    "regionalForm": "Em {game} esta espécie também aparece em {count, plural, one {sua forma {forms}} other {suas formas {forms}}}; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base."
+    "regionalForm": "Em {game} esta espécie também aparece em {count, plural, one {sua forma {forms}} other {suas formas {forms}}}; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base.",
+    "zaMoves": "Os golpes de Legends: Z-A não têm precisão nem PP; poder, duração, recarga, quadros de preparação e execução, e alcance são os valores próprios de Z-A. As variantes Plus e Rogue não são exibidas.",
+    "zaLearnsetBaseForm": "Em {game} esta espécie também aparece em sua forma alternativa; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base.",
+    "zaMegas": "A Mega Evolução ainda não foi implementada."
   },
   "regionalFormNames": {
     "alola": "Alolana",

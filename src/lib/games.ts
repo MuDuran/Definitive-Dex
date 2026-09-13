@@ -46,7 +46,8 @@ export type GameId =
   | "shining-pearl"
   | "legends-arceus"
   | "scarlet"
-  | "violet";
+  | "violet"
+  | "legends-za";
 
 // M15-A1: "paldea" added here, alongside `home.region.paldea` in both
 // messages/en.json and messages/pt.json in the same commit -- the same
@@ -178,7 +179,7 @@ export interface Game {
    * listed). Rendered by MoveTable.tsx and the gen moves subpage. Omitted
    * means no banner.
    */
-  moveCaveat?: "plaStyles";
+  moveCaveat?: "plaStyles" | "zaMoves";
   /** Version groups that can contribute evolution details for this game. */
   evolutionVersionGroups?: string[];
   /**
@@ -350,6 +351,26 @@ export const PLA_CAPS: GameCapabilities = {
 // documents a different generation's own facts).
 export const PALDEA_CAPS: GameCapabilities = {
   hasAbilities: true,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: false
+};
+
+// Legends: Z-A (M15-B4). Per Bulbapedia "Pokémon Legends: Z-A" ->
+// "Pokémon mechanics" (verbatim): "Abilities, breeding, and Eggs are not
+// featured in this game." -- hasAbilities: false. Same page's
+// "Features" section (verbatim): "Unlike in Pokémon Legends: Arceus,
+// held items, including Berries, are present in the game." --
+// hasHeldItems: true (the one capability flip relative to PLA_CAPS).
+// hasTms: true -- Z-A ships a 160-TM roster (src/data/tms/legends-za.json,
+// M15-B2) confirmed against Bulbapedia's "List of TMs in Pokémon
+// Legends: Z-A". hasHms/hasTrs: false -- HMs were removed starting
+// Generation VII (see ALOLA_CAPS) and TRs are the Sword/Shield-only
+// mechanic (see PLA_CAPS/BDSP_CAPS); neither page mentions either
+// mechanic for Z-A.
+export const ZA_CAPS: GameCapabilities = {
+  hasAbilities: false,
   hasTms: true,
   hasHeldItems: true,
   hasHms: false,
@@ -843,6 +864,37 @@ export const GAMES: Game[] = [
     versionGroupId: 25,
     versionGroupName: "scarlet-violet",
     flavorVersions: ["violet"]
+  },
+  // Legends: Z-A (M15-B4). No sprite key is registered in
+  // src/lib/sprites.ts for this game -- PokeAPI ships no Z-A sprite
+  // bucket at all (M15-B0 spike), so this game falls back to the
+  // `default.json` bucket like every other keyless game (see
+  // sprites.ts's own comment). Flavor: PokeAPI has NO "legends-za"
+  // flavor_text_entries anywhere (M15-B0 spike, confirmed on Chikorita
+  // #152) -- flavorVersions still lists it (truthful: it IS this game's
+  // own version name) so that the existing "any English entry" fallback
+  // (src/lib/gen-data.ts) fires for every species, same mechanism
+  // Scarlet/Violet relies on for its pre-Gen-IX species (see PALDEA_CAPS'
+  // comment above). moveSchema "real-time" means moveRoster/moveOverrides
+  // are intentionally omitted -- Z-A's move data is its own dataset
+  // (src/data/moves/legends-za.json), not a filter/patch over GenMove.
+  {
+    id: "legends-za",
+    gen: 9,
+    region: "kalos",
+    pokedexes: ["lumiose-city", "hyperspace"],
+    capabilities: ZA_CAPS,
+    availability: { kind: "dex-union" },
+    closedDex: true,
+    moveSchema: "real-time",
+    // Reuses the existing moveCaveat banner plumbing (moves subpage +
+    // MoveTable already render `caveats.${game.moveCaveat}` verbatim) --
+    // see messages/*.json's `caveats.zaMoves` for the exact text.
+    moveCaveat: "zaMoves",
+    evolutionVersionGroups: ["legends-za", "mega-dimension"],
+    versionGroupId: 30,
+    versionGroupName: "legends-za",
+    flavorVersions: ["legends-za"]
   }
 ];
 

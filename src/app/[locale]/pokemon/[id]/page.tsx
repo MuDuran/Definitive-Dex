@@ -14,7 +14,7 @@ import { existsInGame } from "@/lib/availability";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
-import { regionalFormCaveatFor } from "@/lib/forms";
+import { regionalFormCaveatFor, zaLearnsetBaseFormCaveatApplies } from "@/lib/forms";
 
 // Pokémon detail page. Handles id validation, game-context resolution and
 // the "doesn't exist in this game" fork; renders the generation-accurate
@@ -135,6 +135,14 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   // e.g. Growlithe exists in Sword/Shield's own Galar dex too, but as its
   // ordinary Kantonian form there, not Hisuian.
   const formCaveat = regionalFormCaveatFor(game.id, nationalId);
+  // M15-B4 (B3 finding (c)): a non-regional alternate-form species (see
+  // ZA_ALT_FORM_LEARNSET_SPECIES_IDS's own comment) whose Z-A learnset
+  // isn't captured by the shipped base-form-only dataset. Never fires
+  // together with formCaveat (zaLearnsetBaseFormCaveatApplies already
+  // excludes species formCaveat covers, since that banner's own text
+  // already says "moves shown are the base form's" -- showing both would
+  // be a double banner making the same claim twice).
+  const zaLearnsetCaveat = zaLearnsetBaseFormCaveatApplies(game.id, nationalId);
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-14">
@@ -225,6 +233,24 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
                 count: formCaveat.forms.length
               })
             : tCaveats(formCaveat.key)}
+        </div>
+      )}
+
+      {zaLearnsetCaveat && (
+        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+          {tCaveats("zaLearnsetBaseForm", { game: tGames(game.id) })}
+        </div>
+      )}
+
+      {/* M15-B4: a single Z-A-wide line, not gated to Mega-capable
+          species -- Z-A adds 26 new Mega Evolutions (M16 scope) plus the
+          existing ones; a single truthful "Mega Evolution is not modeled
+          yet" line for every legends-za page is simpler and no less
+          truthful than trying to detect which of the 364 Z-A species can
+          Mega Evolve without a seeded Mega-eligibility dataset (M16). */}
+      {game.id === "legends-za" && (
+        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+          {tCaveats("zaMegas")}
         </div>
       )}
 

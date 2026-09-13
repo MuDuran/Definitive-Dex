@@ -167,10 +167,33 @@ const PLA_SWEEP_PINNED_LINE_COUNT = 241;
 // style as PLA_SWEEP_PINNED_LINE_COUNT (one printed line per stage across
 // every unique evolution chain reachable from the dex, deduplicated by
 // chain id). Derived live 2026-09-13: SV -- 733 available species, 380
-// unique chains, 730 lines. Z-A -- 364 dex species, 180 unique chains,
-// 363 lines.
+// unique chains, 730 lines.
+//
+// M15-B4 correction (review F1): the Z-A sweep's `gen` argument used to be
+// the M15-A4 staging literal `8` (legends-za wasn't registered yet, so
+// there was no real gen to read); now it reads ZA_REGISTRY_GEN (9, off the
+// real GAMES entry). Live re-derivation with gen=9 produces 364 lines for
+// legends-za's 364 dex species (a clean 1:1 -- every species resolves
+// exactly one line, 0 "unknown", 0 unmapped-location), not the 363 this
+// task's brief assumed (which was carrying the stale gen=8 staging value
+// forward). The extra line is Crabrawler(739) -> Crabominable(740)
+// (Hyperspace #087/#088): PokeAPI's evolution_details for this pair
+// include an Ice Stone detail tagged to the scarlet-violet version group,
+// which gen=8's cap excluded (Crabrawler/Crabominable are Gen VII
+// species) but gen=9 correctly includes -- Bulbapedia "Crabrawler
+// (Pokémon)" Evolution data (re-fetched 2026-09-13, quoted verbatim):
+// "In {{game4|SMUSUM}}, Crabrawler evolves into Crabominable when leveled
+// up at Mount Lanakila. In {{g|Scarlet and Violet}}, Crabrawler evolves
+// when exposed to an Ice Stone." -- rendering as "In Sun, Moon, Ultra Sun
+// and Ultra Moon... In Scarlet and Violet, Crabrawler evolves when
+// exposed to an Ice Stone.", with the evolution box itself tagging the
+// Ice Stone method "{{gameIcon|Sc}}{{gameIcon|V}} onwards" (Scarlet/
+// Violet onwards, i.e. Gen IX+ -- Z-A's own version group, gen 9,
+// qualifies). Switching to the correct registry gen (9) resolves this
+// stage like every other Gen-IX-onwards-gated detail. 364, not 363, is
+// the truthful pin.
 const SV_SWEEP_PINNED_LINE_COUNT = 730;
-const ZA_SWEEP_PINNED_LINE_COUNT = 363;
+const ZA_SWEEP_PINNED_LINE_COUNT = 364;
 
 // --- self-re-exec with --experimental-strip-types if this Node build needs it ---
 
@@ -211,6 +234,12 @@ const SV_REGISTRY_GAME = EVOLUTION_VERIFY_GAMES.find((g) => g.id === "scarlet");
 // it; the actual PASS/FAIL assertions for this constant are emitted later
 // once `check` is initialized (grep "SV_REGISTRY_GAME" further down).
 const SV_REGISTRY_GEN = SV_REGISTRY_GAME?.gen ?? 9;
+// M15-B4: legends-za is now registered -- same pattern as SV_REGISTRY_GAME/
+// SV_REGISTRY_GEN above (read off the real GAMES array, not a hand-copied
+// literal); the Z-A sweep previously staged this as a literal `8` ahead of
+// registration (M15-A4).
+const ZA_REGISTRY_GAME = EVOLUTION_VERIFY_GAMES.find((g) => g.id === "legends-za");
+const ZA_REGISTRY_GEN = ZA_REGISTRY_GAME?.gen ?? 9;
 
 // --- caching fetch ---
 
@@ -1735,6 +1764,24 @@ async function runNamedCases() {
       pla == null,
       JSON.stringify(pla)
     );
+
+    // M15-B4: unlike PLA, Feebas(349)/Milotic(350) ARE members of Z-A's
+    // dex union (lumiose-city ∪ hyperspace) -- Bulbapedia's Legends: Z-A
+    // "Trade Evolution" note ("With the exception of Milotic, all
+    // trade-Evolution Pokémon...") implies Milotic itself IS reachable in
+    // Z-A via its ordinary beauty/prism-scale methods, not via trade.
+    const za = findStage(
+      filterChainForGen(chain, ZA_REGISTRY_GEN, ["legends-za", "mega-dimension"], "kalos", "legends-za", ZA_DEX_IDS),
+      350
+    );
+    check(
+      "Milotic: Legends: Z-A -- beauty OR tradeItem prism-scale (Feebas/Milotic ARE Z-A dex members, unlike PLA)",
+      za?.method?.kind === "beauty" &&
+        za.alternatives?.length === 1 &&
+        za.alternatives[0].kind === "tradeItem" &&
+        za.alternatives[0].item === "prism-scale",
+      JSON.stringify(za)
+    );
   }
 }
 
@@ -2411,7 +2458,7 @@ async function runZASweep(zaDexIds) {
       continue;
     }
 
-    const stages = filterChainForGen(chain, 8, ["legends-za", "mega-dimension"], "kalos", "legends-za", zaDexIds);
+    const stages = filterChainForGen(chain, ZA_REGISTRY_GEN, ["legends-za", "mega-dimension"], "kalos", "legends-za", zaDexIds);
     for (const stage of flat(stages)) {
       byName.set(stage.speciesId, stage);
       const methods = methodsForStage(stage);
@@ -2612,6 +2659,16 @@ function runStructuralCapGate() {
     "Structural: games.ts's \"scarlet\" entry has gen === 9 (SV sweep reads this, not a literal)",
     SV_REGISTRY_GAME?.gen === 9,
     `got gen=${SV_REGISTRY_GAME?.gen}`
+  );
+
+  // M15-B4: same registry-read assertion for legends-za (mutation target:
+  // flipping "legends-za"'s gen from 9 to 8 in games.ts must fail this
+  // exact check).
+  check("games.ts has a \"legends-za\" GAMES entry (needed for the Z-A sweep's gen)", !!ZA_REGISTRY_GAME);
+  check(
+    "Structural: games.ts's \"legends-za\" entry has gen === 9 (Z-A sweep reads this, not a literal)",
+    ZA_REGISTRY_GAME?.gen === 9,
+    `got gen=${ZA_REGISTRY_GAME?.gen}`
   );
 
   // games.ts: GENERATIONS = [...] literal.

@@ -498,13 +498,12 @@ const SCARLET_VIOLET_CONFIG = {
 }
 
 // ---------------------------------------------------------------------
-// M15-B1: Legends: Z-A dex-union double over ["lumiose-city",
-// "hyperspace"] -- staged ahead of any Z-A game being registered in
-// GAMES, same synthetic-double pattern M14-a used for PLA and M15-A1
-// used for SV before their own registration milestones. dexUnion()
-// unions ALL pokedexes on `game.pokedexes` (src/lib/availability.ts),
-// so a two-entry pokedexes array is enough -- no change to
-// src/lib/availability.ts itself.
+// M15-B4: legends-za is now a registered GAMES entry -- replaces the
+// synthetic double this section used to construct (M15-B1, staged ahead
+// of registration, same pattern M14-a used for PLA and M15-A1 used for
+// SV) with the real registry entry. dexUnion() unions ALL pokedexes on
+// `game.pokedexes` (src/lib/availability.ts), so no change to that file
+// is needed here either.
 //
 // Overlap count: the two seeded dexes share 0 species (verify-dex.mjs
 // asserts this directly against the seeded data), so the union size is
@@ -516,21 +515,8 @@ const SCARLET_VIOLET_CONFIG = {
 // wrong; the check below asserts the verified fact instead.
 // ---------------------------------------------------------------------
 {
-  const zaDouble = {
-    id: "legends-za-test-double",
-    gen: 9,
-    region: "kalos",
-    pokedexes: ["lumiose-city", "hyperspace"],
-    // 26 is the-teal-mask; legends-za's real PokeAPI version-group id is
-    // 30 (31 is mega-dimension, the DLC) -- coordinator review fix.
-    versionGroupId: 30,
-    versionGroupName: "legends-za",
-    flavorVersions: [],
-    // Z-A capabilities per the plan's ZA_CAPS shape. B4 replaces this
-    // whole synthetic double with the real GAMES registry entry.
-    capabilities: { hasAbilities: false, hasTms: true, hasHeldItems: true, hasHms: false, hasTrs: false },
-    availability: { kind: "dex-union" }
-  };
+  const zaDouble = GAMES.find((g) => g.id === "legends-za");
+  check('GAMES has a "legends-za" entry (needed for this section)', !!zaDouble);
   check("dex-union(lumiose-city+hyperspace): Chikorita (#152) is in", existsInGame(152, zaDouble));
   check("dex-union(lumiose-city+hyperspace): Mankey (#56) is in", existsInGame(56, zaDouble));
   check("dex-union(lumiose-city+hyperspace): Zeraora (#807) is in", existsInGame(807, zaDouble));

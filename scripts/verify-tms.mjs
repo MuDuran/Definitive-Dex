@@ -557,7 +557,12 @@ if (usum7) {
 // M15-A5: "scarlet-violet" is now registered (scarlet/violet games in
 // games.ts) -- removed from this allowlist. "legends-za" stays pending
 // until M15-B4 registers Legends: Z-A as a game.
-const PENDING_VERSION_GROUPS = new Set(["legends-za"]);
+// M15-B4: legends-za is now a registered game (src/lib/games.ts) -- its
+// TM file is no longer pending, so it's removed from this allowlist.
+// mega-dimension stays permanently empty (folded into legends-za's own
+// roster, never a separate game -- see tms.ts's own comment) and is not
+// listed here since it has no data file of its own to be "pending".
+const PENDING_VERSION_GROUPS = new Set([]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(

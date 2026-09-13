@@ -1076,6 +1076,69 @@ function toOurAccuracy(accuracy) {
   return accuracy === "always" ? null : accuracy;
 }
 
+// M15-B4: registry-level checks for legends-za's real-time move
+// resolution -- the offline checks above validate the raw JSON dataset;
+// this validates src/lib/moves.ts/games.ts's actual runtime behavior for
+// the now-registered game. Fully offline (imports TS modules directly,
+// no network).
+async function validateZaGameRegistration() {
+  const localReport = [];
+  let localFailures = 0;
+  const check = (label, ok, detail = "") => {
+    localReport.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+    if (!ok) localFailures++;
+    return ok;
+  };
+
+  const { GAMES } = await import(new URL("../src/lib/games.ts", import.meta.url).href);
+  const { zaMovesForGame, moveForGame, movesForGame } = await import(new URL("../src/lib/moves.ts", import.meta.url).href);
+
+  const za = GAMES.find((g) => g.id === "legends-za");
+  check('GAMES has a "legends-za" entry', !!za);
+  check('legends-za: moveSchema === "real-time"', za?.moveSchema === "real-time", `got ${za?.moveSchema}`);
+
+  const zaMoves = za ? zaMovesForGame(za) : [];
+  check("zaMovesForGame(legends-za) returns exactly 340 moves", zaMoves.length === 340, `got ${zaMoves.length}`);
+
+  // Decision (documented, mutation-tested both directions below):
+  // moveForGame/movesForGame return null/[] (not throw) for a real-time
+  // game -- see src/lib/moves.ts's own comment on both functions for the
+  // rationale (a shared, not-yet-updated call site degrades to "no data"
+  // instead of crashing the page).
+  check(
+    'moveForGame("tackle", legends-za) returns null (real-time games have no GenMove data)',
+    za ? moveForGame("tackle", za) === null : false
+  );
+  check(
+    "movesForGame(legends-za) returns [] (real-time games have no GenMove roster)",
+    za ? movesForGame(za).length === 0 : false
+  );
+
+  // Mutation test (both directions, in-memory -- no file is edited): a
+  // clone with moveSchema stripped must fall back to ordinary gen9
+  // GenMove resolution (proving the guard is the reason, not some other
+  // gen-9-specific special case), and a clone of an ordinary turn-based
+  // game with moveSchema forced to "real-time" must itself return
+  // null/[] (proving the guard reads `game.moveSchema`, not `game.id`).
+  if (za) {
+    const zaAsTurnBased = { ...za, moveSchema: undefined };
+    check(
+      "mutation: legends-za clone with moveSchema stripped resolves ordinary gen9 GenMove data for tackle (not null)",
+      moveForGame("tackle", zaAsTurnBased) !== null
+    );
+    const scarlet = GAMES.find((g) => g.id === "scarlet");
+    if (check('GAMES has a "scarlet" entry (needed for the reverse mutation test)', !!scarlet)) {
+      const scarletAsRealTime = { ...scarlet, moveSchema: "real-time" };
+      check(
+        "mutation: scarlet clone with moveSchema forced to real-time returns null/[] from moveForGame/movesForGame",
+        moveForGame("tackle", scarletAsRealTime) === null && movesForGame(scarletAsRealTime).length === 0
+      );
+    }
+  }
+
+  return { report: localReport, failures: localFailures };
+}
+
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
 async function main() {
@@ -1799,6 +1862,10 @@ async function main() {
   console.log("\nLegends: Z-A live independent re-parse cross-check (M15-B2 review F2):");
   console.log(zaLiveValidation.report.join("\n"));
 
+  const zaRegistrationValidation = await validateZaGameRegistration();
+  console.log("\nLegends: Z-A game-registration + real-time move resolution checks (M15-B4):");
+  console.log(zaRegistrationValidation.report.join("\n"));
+
   const perMoveChecksRun = unchangedPass + changedChecked + disputes.length + warnings;
   const checksRun =
     hard.length +
@@ -1807,7 +1874,8 @@ async function main() {
     rosterValidation.report.length +
     m14bValidation.report.length +
     zaValidation.report.length +
-    zaLiveValidation.report.length;
+    zaLiveValidation.report.length +
+    zaRegistrationValidation.report.length;
   const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
   console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
   if (OFFLINE && checksRun === 0) {
@@ -1815,7 +1883,13 @@ async function main() {
   }
 
   const totalFailures =
-    failures.length + hardFail + rosterValidation.failures + m14bValidation.failures + zaValidation.failures + zaLiveValidation.failures;
+    failures.length +
+    hardFail +
+    rosterValidation.failures +
+    m14bValidation.failures +
+    zaValidation.failures +
+    zaLiveValidation.failures +
+    zaRegistrationValidation.failures;
   if (totalFailures === 0) {
     console.log(`\nALL CHECKS PASSED${warnings ? ` (${warnings} WARN(S))` : ""}`);
     process.exit(0);

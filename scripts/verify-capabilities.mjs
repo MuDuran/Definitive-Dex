@@ -336,6 +336,35 @@ for (const [field, expected] of Object.entries(EXPECTED_PALDEA_CAPS)) {
   check(`PALDEA_CAPS.${field} === ${expected}`, paldeaCapsFields[field] === expected, `got ${paldeaCapsFields[field]}`);
 }
 
+// M15-B4: ZA_CAPS (Legends: Z-A) -- same parse pattern as PLA_CAPS/
+// PALDEA_CAPS above. Per Bulbapedia's "Pokémon Legends: Z-A" page:
+// "Abilities, breeding, and Eggs are not featured in this game." and
+// "Unlike in Pokémon Legends: Arceus, held items, including Berries,
+// are present in the game." -- the one capability flip relative to
+// PLA_CAPS. hasTms: true (160-TM roster, M15-B2); hasHms/hasTrs: false
+// (same rationale as every Gen VII+/Sword-Shield-only mechanic above).
+const zaCapsDeclMatch = /const ZA_CAPS: GameCapabilities = (\{)/.exec(gamesSource);
+check("ZA_CAPS declaration found in src/lib/games.ts", !!zaCapsDeclMatch);
+
+let zaCapsFields = {};
+if (zaCapsDeclMatch) {
+  const openIdx = zaCapsDeclMatch.index + zaCapsDeclMatch[0].length - 1;
+  const closeIdx = findMatchingBracket(gamesSource, openIdx, "{", "}");
+  zaCapsFields = parseBooleanFields(gamesSource.slice(openIdx, closeIdx + 1));
+}
+
+const EXPECTED_ZA_CAPS = {
+  hasAbilities: false,
+  hasTms: true,
+  hasHeldItems: true,
+  hasHms: false,
+  hasTrs: false
+};
+
+for (const [field, expected] of Object.entries(EXPECTED_ZA_CAPS)) {
+  check(`ZA_CAPS.${field} === ${expected}`, zaCapsFields[field] === expected, `got ${zaCapsFields[field]}`);
+}
+
 // ---------------------------------------------------------------------
 // Parse ALOLA_CAPS (M12): Sun/Moon/Ultra Sun/Ultra Moon share DEFAULT_CAPS
 // on everything except hasHms -- HMs were removed from the series
@@ -468,7 +497,7 @@ if (gamesArrayDeclMatch) {
     const versionGroupName = extractString(text, "versionGroupName");
 
     const capMatch =
-      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|GALAR_CAPS|BDSP_CAPS|PLA_CAPS|PALDEA_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
+      /\bcapabilities:\s*(DEFAULT_CAPS|LETS_GO_CAPS|ALOLA_CAPS|GALAR_CAPS|BDSP_CAPS|PLA_CAPS|PALDEA_CAPS|ZA_CAPS|NO_ABILITIES_NO_HELD_ITEMS_CAPS|NO_ABILITIES_CAPS|\{)/.exec(
         text
       );
     let capabilities;
@@ -495,6 +524,9 @@ if (gamesArrayDeclMatch) {
       } else if (capMatch[1] === "PALDEA_CAPS") {
         capabilitiesRaw = "PALDEA_CAPS";
         capabilities = paldeaCapsFields;
+      } else if (capMatch[1] === "ZA_CAPS") {
+        capabilitiesRaw = "ZA_CAPS";
+        capabilities = zaCapsFields;
       } else if (capMatch[1] === "NO_ABILITIES_NO_HELD_ITEMS_CAPS") {
         capabilitiesRaw = "NO_ABILITIES_NO_HELD_ITEMS_CAPS";
         capabilities = noAbilitiesNoHeldItemsCapsFields;
@@ -572,7 +604,8 @@ const HARD_GAMES = [
   { id: "shining-pearl", versionGroupName: "brilliant-diamond-shining-pearl", gen: 8 },
   { id: "legends-arceus", versionGroupName: "legends-arceus", gen: 8 },
   { id: "scarlet", versionGroupName: "scarlet-violet", gen: 9 },
-  { id: "violet", versionGroupName: "scarlet-violet", gen: 9 }
+  { id: "violet", versionGroupName: "scarlet-violet", gen: 9 },
+  { id: "legends-za", versionGroupName: "legends-za", gen: 9 }
 ];
 
 const parsedById = new Map(parsedGames.map((g) => [g.id, g]));
@@ -613,7 +646,8 @@ const EXPECTED_NON_DEFAULT_CAPS = [
   { id: "shining-pearl", raw: "BDSP_CAPS" },
   { id: "legends-arceus", raw: "PLA_CAPS" },
   { id: "scarlet", raw: "PALDEA_CAPS" },
-  { id: "violet", raw: "PALDEA_CAPS" }
+  { id: "violet", raw: "PALDEA_CAPS" },
+  { id: "legends-za", raw: "ZA_CAPS" }
 ];
 const nonDefaultById = new Map(EXPECTED_NON_DEFAULT_CAPS.map((e) => [e.id, e.raw]));
 
@@ -722,7 +756,12 @@ const EXPECTED_NO_ABILITIES = [
   // M14-e: Legends: Arceus (PLA_CAPS) -- Bulbapedia "Pokémon Legends:
   // Arceus" Features: "Abilities, held items, breeding, Eggs, and
   // Pokérus have been removed."
-  "legends-arceus"
+  "legends-arceus",
+  // M15-B4: Legends: Z-A (ZA_CAPS) -- Bulbapedia "Pokémon Legends: Z-A"
+  // Pokémon mechanics: "Abilities, breeding, and Eggs are not featured
+  // in this game." (unlike PLA, held items ARE present -- see
+  // EXPECTED_NO_HELD_ITEMS below, which does NOT include legends-za).
+  "legends-za"
 ];
 // HMs were removed from the series entirely starting Generation VII
 // (Ride Pokémon replace them) -- ALL SIX Gen VII games have zero HMs,
@@ -743,7 +782,9 @@ const EXPECTED_NO_HMS = [
   "legends-arceus",
   // Scarlet/Violet (M15-A5) also have no HMs -- see PALDEA_CAPS's comment.
   "scarlet",
-  "violet"
+  "violet",
+  // Legends: Z-A (M15-B4) also has no HMs -- see ZA_CAPS's comment.
+  "legends-za"
 ];
 // Fix round 2 (M12 Task d, review item 2): held items debut in
 // Generation II (Bulbapedia), so Red/Blue/Yellow (Generation I) join
@@ -999,7 +1040,8 @@ if (caveatTableMatch) {
     "ultra-sun": ["alola"],
     "ultra-moon": ["alola"],
     scarlet: ["paldea", "hisui", "galar", "alola"],
-    violet: ["paldea", "hisui", "galar", "alola"]
+    violet: ["paldea", "hisui", "galar", "alola"],
+    "legends-za": ["hisui", "galar", "alola"]
   };
   check(
     "REGIONAL_FORM_CAVEAT_GAMES has exactly the expected {gameId: FormSet[]} entries",
@@ -1039,8 +1081,8 @@ if (caveatTableMatch) {
     ? genericCaveatMatch[1].split(",").map((s) => s.trim().replace(/^"|"$/g, "")).filter(Boolean)
     : [];
   check(
-    'GENERIC_CAVEAT_GAMES is exactly ["scarlet", "violet"]',
-    JSON.stringify([...genericCaveatGames].sort()) === JSON.stringify(["scarlet", "violet"]),
+    'GENERIC_CAVEAT_GAMES is exactly ["legends-za", "scarlet", "violet"]',
+    JSON.stringify([...genericCaveatGames].sort()) === JSON.stringify(["legends-za", "scarlet", "violet"]),
     `got ${JSON.stringify(genericCaveatGames)}`
   );
 

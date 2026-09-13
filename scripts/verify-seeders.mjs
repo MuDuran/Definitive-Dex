@@ -165,17 +165,11 @@ const EXPECTED_ORPHANS = [
   // (0 tagged entries found in a live scan of all 919 cached Gen I-IX
   // moves, 2026-09-12); stays here even once populated, since it is
   // always a gate-time input, never a runtime import.
-  "history/gen9-past-values.json",
-  // M15-B3: src/data/learnsets/legends-za.json (per-species Pokémon
-  // Legends: Z-A level-up/TM learnsets, seeded by
-  // scripts/seed-za-learnsets.mjs from Bulbapedia). No game is
-  // registered for Legends: Z-A yet and nothing under src/lib/ or
-  // src/app/ imports this file yet -- it is consumed by MoveTable in a
-  // later milestone (M15-B4). Remove this entry once that importer
-  // lands; verify-learnsets.mjs (scripts/verify-learnsets.mjs, run from
-  // verify-all.mjs) is this file's own structural/content gate in the
-  // meantime.
-  "learnsets/legends-za.json"
+  "history/gen9-past-values.json"
+  // M15-B3/B4: "learnsets/legends-za.json" REMOVED from this allowlist --
+  // src/lib/learnsets.ts now imports it directly (consumed by MoveTable's
+  // real-time branch, M15-B4), so it is no longer an orphan.
+  // verify-learnsets.mjs remains its own structural/content gate.
   // M12 flip (2026-09-08): the Gen VII dex/gen/moves/tms/type-chart/
   // sprites files that were staged ahead of the flip (M12-a/b/c) are now
   // all imported at runtime by src/lib/dex.ts, gen-data.ts, moves.ts,

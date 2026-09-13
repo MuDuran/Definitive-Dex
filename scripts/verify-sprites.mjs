@@ -794,6 +794,25 @@ for (const [gameId, key] of Object.entries(GAME_SPRITE_KEY)) {
   }
 }
 
+// -- Legends: Z-A (M15-B4): deliberately no GAME_SPRITE_KEY entry -- and
+// no dedicated sprite key/file either (PokeAPI has no "legends-za" sprite
+// generation bucket at all, M15-B0 spike). Same shape as the LGPE check
+// above.
+{
+  const hasZaKey = "legends-za" in GAME_SPRITE_KEY;
+  if (hasZaKey) {
+    fail("legends-za: unexpectedly has a GAME_SPRITE_KEY entry (should fall through to default.json)");
+  } else {
+    pass("legends-za: no GAME_SPRITE_KEY entry (falls through to default.json), as expected");
+  }
+  const hasZaSpriteFile = existsSync(join(DATA_DIR, "legends-za.json"));
+  if (hasZaSpriteFile) {
+    fail("src/data/sprites/legends-za.json unexpectedly exists");
+  } else {
+    pass("no src/data/sprites/legends-za.json file, as expected");
+  }
+}
+
 // -- ultra-sun-ultra-moon's sparse coverage (1-807) must fall back to
 // default.json for a species outside that range (e.g. Meltan #808) --
 // this is the exact "renders blank instead of falling back" bug class

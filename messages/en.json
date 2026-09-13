@@ -46,7 +46,7 @@
       "6": "X & Y, Omega Ruby & Alpha Sapphire — explore Kalos.",
       "7": "Sun, Moon, Ultra Sun & Ultra Moon in Alola, plus Let's Go Pikachu & Let's Go Eevee in Kanto.",
       "8": "Sword & Shield in Galar, Brilliant Diamond & Shining Pearl in Sinnoh, and Legends: Arceus in Hisui — including the Isle of Armor and Crown Tundra.",
-      "9": "Scarlet & Violet in Paldea, including The Teal Mask and The Indigo Disk."
+      "9": "Scarlet & Violet in Paldea, including The Teal Mask and The Indigo Disk, plus Legends: Z-A in Lumiose City."
     },
     "explore": "Explore"
   },
@@ -86,7 +86,8 @@
     "shining-pearl": "Pokémon Shining Pearl",
     "legends-arceus": "Pokémon Legends: Arceus",
     "scarlet": "Pokémon Scarlet",
-    "violet": "Pokémon Violet"
+    "violet": "Pokémon Violet",
+    "legends-za": "Pokémon Legends: Z-A"
   },
   "nav": {
     "label": "Sections",
@@ -192,7 +193,15 @@
     "move": "Move",
     "level": "Level",
     "dexNumberIn": "{number} · {dex} Pokédex"
-    ,"dexMemberships": "Regional Pokédex memberships"
+    ,"dexMemberships": "Regional Pokédex memberships",
+    "duration": "Duration",
+    "cooldown": "Cooldown",
+    "windUp": "Wind-up",
+    "exec": "Exec.",
+    "rangeMin": "Range (Min)",
+    "rangeMax": "Range (Max)",
+    "rangeEff": "Range (Eff.)",
+    "plusLevel": "Plus level"
   },
   "tms": {
     "title": "TMs & HMs",
@@ -207,9 +216,12 @@
       "type": "Type",
       "power": "Power",
       "accuracy": "Accuracy",
-      "pp": "PP"
+      "pp": "PP",
+      "cooldown": "Cooldown",
+      "windUp": "Wind-up"
     },
-    "hmNote": "HMs teach field moves (like Surf or Cut) needed to explore — unlike TMs, they can't be deleted once taught."
+    "hmNote": "HMs teach field moves (like Surf or Cut) needed to explore — unlike TMs, they can't be deleted once taught.",
+    "dlcMegaDimension": "Mega Dimension"
   },
   "learnMethods": {
     "level-up": "By level",
@@ -219,7 +231,10 @@
     "tutor": "Move tutor",
     "tutorPla": "Move shop",
     "egg": "Egg moves",
-    "atLevel": "Lv. {level}"
+    "atLevel": "Lv. {level}",
+    "onEvolution": "On evolution",
+    "reminder": "Reminder",
+    "versionNote": "Since v{version}"
   },
   "damageClass": {
     "physical": "Physical",
@@ -279,6 +294,7 @@
   },
   "genPage": {
     "movesDesc": "Browse all {count} moves of Generation {gen}, with power, accuracy and PP as they worked in {game}.",
+    "movesDescRealTime": "Browse all {count} moves of Generation {gen}, with power, duration, cooldown, wind-up and range as they work in {game}.",
     "typeChartDesc": "See every type matchup for Generation {gen} — what's super effective, what resists, and what's immune."
   },
   "movesPage": {
@@ -376,7 +392,10 @@
     "hisuiDex": "Some species in the Hisui Pokédex appear here as their Hisuian form; this list shows base-form data (see each entry's page for details).",
     "galarForm": "In Sword/Shield this species appears as its Galarian form; the types, stats, abilities, sprite, evolution and moves shown are the base form's.",
     "alolaForm": "In Sun/Moon/Ultra Sun/Ultra Moon this species appears as its Alolan form; the types, stats, abilities, sprite, evolution and moves shown are the base form's.",
-    "regionalForm": "In {game} this species also appears as its {count, plural, one {{forms} form} other {{forms} forms}}; the types, stats, abilities, sprite, evolution and moves shown are the base form''s."
+    "regionalForm": "In {game} this species also appears as its {count, plural, one {{forms} form} other {{forms} forms}}; the types, stats, abilities, sprite, evolution and moves shown are the base form''s.",
+    "zaMoves": "Legends: Z-A moves have no accuracy or PP; power, duration, cooldown, wind-up and execution frames, and range are Z-A's own values. Plus and Rogue variants are not shown.",
+    "zaLearnsetBaseForm": "In {game} this species also appears as its alternate form; the types, stats, abilities, sprite, evolution and moves shown are the base form's.",
+    "zaMegas": "Mega Evolution is not modeled yet."
   },
   "regionalFormNames": {
     "alola": "Alolan",

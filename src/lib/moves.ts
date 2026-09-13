@@ -207,7 +207,16 @@ export function moveForGen(name: string, gen: Generation): GenMove | null {
 // drop if excluded by moveRoster (if any). Every existing game (none of
 // which set moveRoster/moveOverrides except Sword/Shield's moveRoster)
 // resolves byte-identically to the pre-M14-0 behavior.
+// M15-B4: a "real-time" game (currently only legends-za) has no GenMove
+// data of its own at all -- its moves live in ZaMove's shape (see below)
+// -- so this returns null rather than silently resolving that game's
+// generation's ordinary GenMove data (which would be wrong: Z-A's actual
+// values for a same-named move can differ, e.g. Growth's type). Chosen
+// over throwing so a shared call site that hasn't been updated to branch
+// on moveSchema degrades to "no data" instead of crashing the page;
+// callers that need Z-A's own data must use zaMoveForGame instead.
 export function moveForGame(name: string, game: Game): GenMove | null {
+  if (game.moveSchema === "real-time") return null;
   const move = moveForGen(name, game.gen);
   if (!move) return null;
   const resolved = applyOverride(move, game);
@@ -222,7 +231,10 @@ export function movesForGen(gen: Generation): GenMove[] {
   return MOVES_ARRAY_BY_GEN[gen].slice();
 }
 
+// Same real-time guard as moveForGame above: returns [] rather than a
+// real-time game's generation's GenMove roster.
 export function movesForGame(game: Game): GenMove[] {
+  if (game.moveSchema === "real-time") return [];
   const moves = movesForGen(game.gen).map((move) => applyOverride(move, game));
   return game.moveRoster ? moves.filter((move) => isInRoster(move, game)) : moves;
 }
@@ -281,16 +293,18 @@ interface ZaMoveFile {
 const ZA_MOVES = legendsZaMoves as ZaMoveFile;
 const ZA_MOVES_BY_NAME = new Map<string, ZaMove>(ZA_MOVES.moves.map((m) => [m.name, m]));
 
-// Both gated on `game.moveSchema === "real-time"` (currently true only
-// for a staged, not-yet-registered `legends-za` Game -- see the
-// `moveSchema` doc comment in src/lib/games.ts) so a turn-based game can
-// never be accidentally routed through Z-A's data: every one of this
-// project's 34 registered games has `moveSchema` omitted (i.e.
-// "turn-based"), so these two functions are unreachable dead code paths
-// for every currently-registered game, and movesForGame/moveForGame
-// above are completely untouched by this addition -- proven by the
-// byte-identity differential in this task's verification pass rather
-// than merely asserted here.
+// Both gated on `game.moveSchema === "real-time"` (see the `moveSchema`
+// doc comment in src/lib/games.ts) so a turn-based game can never be
+// accidentally routed through Z-A's data. M15-B4 registers `legends-za`
+// (the only real-time game among the project's 37) with this schema --
+// zaMovesForGame/zaMoveForGame are its live data path, read directly by
+// MoveCatalog, TmList and MoveTable's Z-A branches instead of
+// movesForGame/moveForGame (which now return `[]`/`null` for a
+// real-time game -- see their own comments above -- rather than being
+// unreachable). Every other registered game still has `moveSchema`
+// omitted (i.e. "turn-based") and is untouched by this addition, proven
+// by the byte-identity differential in this task's verification pass
+// rather than merely asserted here.
 // M15-B2 review nit: deep-copies each move (not just `.slice()`'s
 // shallow array copy) -- movesForGame/moveForGame above return GenMove
 // objects that are entirely flat (no nested objects to alias), but

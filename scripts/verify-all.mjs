@@ -48,6 +48,20 @@ const GATE_NODE_ARGS = {
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  // M15-B4: both gates now dynamically import a src/lib/*.ts module that
+  // itself uses "@/..." aliased imports (moves.ts -> "@/lib/games.ts" +
+  // "@/data/moves/*.json"; learnsets.ts -> "@/data/learnsets/legends-za.json"),
+  // same reason dex-routing/availability need this pair of flags above.
+  "moves": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  "learnsets": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
   ]
 };
 

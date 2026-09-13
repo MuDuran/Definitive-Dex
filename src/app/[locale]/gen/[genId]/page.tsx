@@ -4,7 +4,7 @@ import { Link } from "@/i18n/routing";
 import { DexGrid } from "@/components/DexGrid";
 import { DexTabs } from "@/components/DexTabs";
 import { TmList } from "@/components/gen/TmList";
-import { movesForGame } from "@/lib/moves";
+import { movesForGame, zaMovesForGame } from "@/lib/moves";
 import { typesForGen } from "@/lib/type-chart";
 import { GENERATIONS, resolveGame, gameQuery, type Generation } from "@/lib/games";
 import { POKEDEX_REGION_KEY, resolveDex } from "@/lib/dex";
@@ -28,13 +28,14 @@ export default async function GenPage(
 
   const t = await getTranslations();
 
-  const moveCount = movesForGame(activeGame).length;
+  const moveCount =
+    activeGame.moveSchema === "real-time" ? zaMovesForGame(activeGame).length : movesForGame(activeGame).length;
   const typeCount = typesForGen(gen).length;
 
   const sections = [
     {
       title: t("nav.moves"),
-      body: t("genPage.movesDesc", {
+      body: t(activeGame.moveSchema === "real-time" ? "genPage.movesDescRealTime" : "genPage.movesDesc", {
         count: moveCount,
         gen,
         game: t(`games.${activeGame.id}`)

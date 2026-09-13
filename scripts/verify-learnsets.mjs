@@ -475,6 +475,65 @@ async function main() {
     }
   }
 
+  // --- M15-B4: MoveTable's own data path (src/lib/learnsets.ts) exposes
+  // every species in the dex union -- this is the module MoveTable's
+  // real-time branch actually reads (not this file's raw JSON parse
+  // above), so a bug in that module's Map-building (e.g. an id typo)
+  // would slip past every check above but still leave MoveTable
+  // rendering an empty table for some species. Offline (imports the TS
+  // module directly).
+  {
+    const lumioseDex = JSON.parse(readFileSync(join(ROOT, "src", "data", "dex", "lumiose-city.json"), "utf8"));
+    const hyperspaceDex = JSON.parse(readFileSync(join(ROOT, "src", "data", "dex", "hyperspace.json"), "utf8"));
+    const dexUnionIds = new Set([...lumioseDex, ...hyperspaceDex].map((e) => e.id));
+
+    const { ZA_LEARNSET_SPECIES_IDS, zaLearnsetForSpecies } = await import(
+      new URL("../src/lib/learnsets.ts", import.meta.url).href
+    );
+    const { GAMES } = await import(new URL("../src/lib/games.ts", import.meta.url).href);
+    const za = GAMES.find((g) => g.id === "legends-za");
+    check('GAMES has a "legends-za" entry (needed for the moveSchema gate below)', !!za);
+
+    check(
+      "src/lib/learnsets.ts: ZA_LEARNSET_SPECIES_IDS size === dex union size (364)",
+      ZA_LEARNSET_SPECIES_IDS.size === dexUnionIds.size,
+      `learnsets.ts=${ZA_LEARNSET_SPECIES_IDS.size} dex-union=${dexUnionIds.size}`
+    );
+    const missingFromLib = [...dexUnionIds].filter((id) => !ZA_LEARNSET_SPECIES_IDS.has(id));
+    check(
+      "src/lib/learnsets.ts: every dex-union species id is covered",
+      missingFromLib.length === 0,
+      `missing: ${missingFromLib.slice(0, 20).join(", ")}`
+    );
+    const extraInLib = [...ZA_LEARNSET_SPECIES_IDS].filter((id) => !dexUnionIds.has(id));
+    check(
+      "src/lib/learnsets.ts: no species id beyond the dex union",
+      extraInLib.length === 0,
+      `extra: ${extraInLib.slice(0, 20).join(", ")}`
+    );
+    check(
+      "src/lib/learnsets.ts: zaLearnsetForSpecies(152, legends-za) (Chikorita) returns a real entry",
+      zaLearnsetForSpecies(152, za)?.name === "chikorita"
+    );
+    check(
+      "src/lib/learnsets.ts: zaLearnsetForSpecies(906, legends-za) (Sprigatito, not a Z-A species) returns null",
+      zaLearnsetForSpecies(906, za) === null
+    );
+    // Mutation test (review N5): zaLearnsetForSpecies is gated on
+    // `game.moveSchema === "real-time"`, same as zaMovesForGame/
+    // zaMoveForGame -- a turn-based game (or a legends-za clone with the
+    // schema stripped) must get null even for a real Z-A species id.
+    const scarlet = GAMES.find((g) => g.id === "scarlet");
+    check(
+      "src/lib/learnsets.ts: zaLearnsetForSpecies(152, scarlet) returns null (turn-based game)",
+      !!scarlet && zaLearnsetForSpecies(152, scarlet) === null
+    );
+    check(
+      "mutation: legends-za clone with moveSchema stripped -> zaLearnsetForSpecies(152, ...) returns null",
+      zaLearnsetForSpecies(152, { ...za, moveSchema: undefined }) === null
+    );
+  }
+
   // --- Summary ---
   console.log(report.join("\n"));
   const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;

@@ -91,7 +91,12 @@ const FORM_SET_ORDER: FormSet[] = ["paldea", "hisui", "galar", "alola"];
 // wrongly resolve to the "alolaForm" key, which is hardcoded to say "In
 // Sun/Moon/Ultra Sun/Ultra Moon" -- caught during this review round's
 // own browser acceptance pass on /pokemon/103?game=scarlet).
-const GENERIC_CAVEAT_GAMES = new Set<GameId>(["scarlet", "violet"]);
+// M15-B4: legends-za joins scarlet/violet here for the same reason --
+// its Lumiose/Hyperspace dexes carry Alolan, Galarian AND Hisuian forms
+// under the same slots (B3 finding), so a bare `matched.length === 1`
+// check would misfire (e.g. Hisuian-only Qwilfish (211) would otherwise
+// wrongly resolve to "hisuiForm", hardcoded to say "In Legends: Arceus").
+const GENERIC_CAVEAT_GAMES = new Set<GameId>(["scarlet", "violet", "legends-za"]);
 
 // M14-e1 review nit (a), generalized M15-A5: which form set(s) a game's
 // detail page must check for the regional-form caveat. A single-element
@@ -124,7 +129,21 @@ export const REGIONAL_FORM_CAVEAT_GAMES: Partial<Record<GameId, FormSet[]>> = {
   "ultra-sun": ["alola"],
   "ultra-moon": ["alola"],
   scarlet: FORM_SET_ORDER,
-  violet: FORM_SET_ORDER
+  violet: FORM_SET_ORDER,
+  // M15-B4 -- computed as (lumiose-city union hyperspace species ids)
+  // intersected with each form set (B3's "Z-A's Lumiose/Hyperspace lists
+  // carry Alolan/Galarian/Hisuian forms under the same slots" finding).
+  // Resulting counts -- alola 4 (Raichu 26, Meowth 52, Persian 53,
+  // Marowak 105); galar 8 (Meowth 52, Slowpoke 79, Slowbro 80, Farfetchd
+  // 83, Mr. Mime 122, Slowking 199, Yamask/Runerigus 562, Stunfisk 618);
+  // hisui 4 (Qwilfish 211, Sliggoo 705, Goodra 706, Avalugg 713) -- 15
+  // distinct species union (Meowth is the only species in two sets). No
+  // paldea overlap (Z-A's dex has 0 of the 2 Paldean-form species), so
+  // paldea is omitted here, same as every non-Scarlet/Violet game (see
+  // SINGLE_FORM_KEY's "no paldeaForm entry" comment -- paldea is never a
+  // candidate set outside Scarlet/Violet). legends-za is also in
+  // GENERIC_CAVEAT_GAMES above, for the same reason scarlet/violet are.
+  "legends-za": ["hisui", "galar", "alola"]
 };
 
 // Discriminated union (M15-A5 review round nit): `forms` only exists on
@@ -207,4 +226,29 @@ const LEARNSET_VARIETY_OVERRIDES: Partial<Record<number, string>> = {
 export function learnsetVarietyForGame(nationalId: number, gameId: GameId): string | null {
   if (gameId !== "legends-arceus") return null;
   return HISUI_FORM_VARIETY_BY_ID.get(nationalId) ?? LEARNSET_VARIETY_OVERRIDES[nationalId] ?? null;
+}
+
+// M15-B4 (B3 finding (c)): species with a NON-regional alternate form
+// under Legends: Z-A whose Z-A learnset materially differs from the
+// shipped base-form learnset (src/data/learnsets/legends-za.json is
+// base-form-only, per that file's own `source` note) but that are NOT
+// covered by REGIONAL_FORM_CAVEAT_GAMES above (they aren't Alolan/
+// Galarian/Hisuian regional forms -- they're gender/forme differences):
+// Meowstic (678, female form), Indeedee (876, female form), Toxtricity
+// (849, Low Key form), Hoopa (720, Unbound form), Floette (670, Eternal
+// Flower form). All five confirmed present in the Z-A dex (lumiose-city
+// ∪ hyperspace). Kept separate from HISUI_FORM_SPECIES_IDS/etc. since
+// none of them render a "regionalForm"/"hisuiForm" banner -- they need
+// their own truthful `caveats.zaLearnsetBaseForm` text instead.
+export const ZA_ALT_FORM_LEARNSET_SPECIES_IDS: ReadonlySet<number> = new Set([670, 678, 720, 849, 876]);
+
+// True when a species needs Z-A's `caveats.zaLearnsetBaseForm` banner --
+// i.e. it has a non-regional alternate Z-A form (the set above) AND
+// regionalFormCaveatFor doesn't ALREADY cover it (that caveat's own text
+// already says "moves shown are the base form's", so showing both would
+// be a double banner saying the same thing twice -- see M15-B4's report).
+export function zaLearnsetBaseFormCaveatApplies(gameId: GameId, nationalId: number): boolean {
+  if (gameId !== "legends-za") return false;
+  if (regionalFormCaveatFor(gameId, nationalId)) return false;
+  return ZA_ALT_FORM_LEARNSET_SPECIES_IDS.has(nationalId);
 }
