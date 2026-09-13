@@ -101,6 +101,24 @@ function loadMoves(gen) {
   return JSON.parse(readFileSync(join(MOVES_DIR, `gen${gen}.json`), "utf8"));
 }
 
+// M15-A3 review (F1): Generation IX's curated src/data/moves/gen9.json is
+// owned by a concurrently-running task (M15-A2), not this one -- it has
+// since landed in the working tree, so this now PREFERS loadMoves(9),
+// same as every other generation, to validate names against the curated
+// roster rather than PokeAPI's raw global move list. If that file is
+// ever absent again (e.g. a fresh checkout mid-migration), this returns
+// null rather than throwing -- the call site below turns that into a
+// SKIPPED line instead of a crash, so `verify:offline`/`verify:all`
+// never hard-fail on a missing file this gate doesn't own. This must
+// NOT fall back to the PokeAPI /move cache: that fallback used to run
+// ungated by --offline and threw on a cold cache, crashing this gate on
+// any machine without a pre-warmed cache (fixed here).
+function loadGen9MoveNames() {
+  const path = join(MOVES_DIR, "gen9.json");
+  if (!existsSync(path)) return null;
+  return new Set(JSON.parse(readFileSync(path, "utf8")).map((m) => m.name));
+}
+
 // Mirrors seed-tms.mjs's TARGET_GROUPS {tm,hm,tr} shape.
 //
 // NOTE: this table is intentionally duplicated from seed-tms.mjs's
@@ -142,7 +160,18 @@ const FILES = [
   // former Diamond/Pearl HMs are TM93-TM100 instead). Bulbapedia-sourced
   // (PokeAPI's /machine has no usable BDSP records -- see
   // scripts/seed-tms.mjs's header comment).
-  { key: "brilliant-diamond-shining-pearl", gen: 8, counts: { tm: 100, hm: 0, tr: 0 } }
+  { key: "brilliant-diamond-shining-pearl", gen: 8, counts: { tm: 100, hm: 0, tr: 0 } },
+  // M15-A3: Scarlet/Violet, post-Indigo-Disk. 229 TMs, 0 HMs, 0 TRs --
+  // Bulbapedia "TM" -> "HMs by generation" documents Generation IX as
+  // having no HM mechanic (Ride Pokemon replace them, same as Gen VII+)
+  // and PokeAPI's three source version groups (scarlet-violet,
+  // the-teal-mask, the-indigo-disk) carry zero "tr##"-shaped item names
+  // between them. gen:9 here is a LABEL for this table's own per-file
+  // move-resolution lookup below, resolved against src/data/moves/gen9.json
+  // (M15-A2's file, now present) via loadGen9MoveNames() -- see that
+  // function's header comment for the SKIPPED fallback if it's ever
+  // absent again.
+  { key: "scarlet-violet", gen: 9, counts: { tm: 229, hm: 0, tr: 0 } }
 ];
 
 let failures = 0;
@@ -170,7 +199,12 @@ for (const { key, gen, counts, numberStart = 1 } of FILES) {
   }
   const data = loaded;
   dataByKey.set(key, data);
-  if (!movesByGen.has(gen)) movesByGen.set(gen, new Set(loadMoves(gen).map((m) => m.name)));
+  if (!movesByGen.has(gen)) {
+    // gen 9's curated move file is owned by a concurrent task (M15-A2);
+    // null here means it's absent -- see loadGen9MoveNames's header
+    // comment and the SKIPPED handling at the move-check call site below.
+    movesByGen.set(gen, gen === 9 ? loadGen9MoveNames() : new Set(loadMoves(gen).map((m) => m.name)));
+  }
 
   const { tm: tmCount, hm: hmCount, tr: trCount } = counts;
   const tms = data.filter((e) => e.kind === "tm");
@@ -247,10 +281,17 @@ for (const { key, gen, counts, numberStart = 1 } of FILES) {
   const machineLabels = new Set(data.map((e) => e.machine));
   check(`${key} no duplicate machine labels`, machineLabels.size === data.length);
 
-  // Move existence against the matching gen's move list.
+  // Move existence against the matching gen's move list. gen 9's file
+  // (owned by a concurrent task) may be absent -- SKIP rather than
+  // crash or silently pass in that case (F1 fix).
   const moveNames = movesByGen.get(gen);
-  const missingMoves = data.filter((e) => !moveNames.has(e.move)).map((e) => `${e.machine}:${e.move}`);
-  check(`${key} every move resolves in gen${gen} moves`, missingMoves.length === 0, missingMoves.join(", "));
+  if (moveNames === null) {
+    report.push(`SKIPPED (src/data/moves/gen${gen}.json not found): ${key} every move resolves in gen${gen} moves`);
+    skipped++;
+  } else {
+    const missingMoves = data.filter((e) => !moveNames.has(e.move)).map((e) => `${e.machine}:${e.move}`);
+    check(`${key} every move resolves in gen${gen} moves`, missingMoves.length === 0, missingMoves.join(", "));
+  }
 }
 
 // ---------------------------------------------------------------------
@@ -474,7 +515,11 @@ if (usum7) {
 // (versionGroupName "brilliant-diamond-shining-pearl"), so its TM file is
 // no longer "pending" -- back to empty, as it was before M14-c staged the
 // file ahead of registration.
-const PENDING_VERSION_GROUPS = new Set();
+// M15-A3: scarlet-violet's TM file lands ahead of its GAMES registration
+// (Scarlet/Violet aren't registered as games yet -- see this task's
+// brief, "staged, no game registered"). Same staging pattern M9c/M14-c
+// used. Remove once Scarlet/Violet are registered in games.ts.
+const PENDING_VERSION_GROUPS = new Set(["scarlet-violet"]);
 
 const gamesSource = readFileSync(GAMES_TS_PATH, "utf8");
 const versionGroupNames = new Set(
@@ -749,7 +794,18 @@ const HARD = [
   { file: "brilliant-diamond-shining-pearl", machine: "tm97", move: "defog" },
   { file: "brilliant-diamond-shining-pearl", machine: "tm98", move: "rock-smash" },
   { file: "brilliant-diamond-shining-pearl", machine: "tm99", move: "waterfall" },
-  { file: "brilliant-diamond-shining-pearl", machine: "tm100", move: "rock-climb" }
+  { file: "brilliant-diamond-shining-pearl", machine: "tm100", move: "rock-climb" },
+
+  // Scarlet/Violet, post-Indigo-Disk (M15-A3): union of PokeAPI's
+  // scarlet-violet/the-teal-mask/the-indigo-disk version groups (see
+  // scripts/seed-tms.mjs's seedScarletViolet() header comment). Every
+  // value below cross-checked live against Bulbapedia "List of TMs in
+  // Pokémon Scarlet and Violet" ({{Tmlist/loc9|...}} rows) and
+  // pokemondb.net/scarlet-violet/tms, both agreeing on all three spot
+  // checks (and, per the live diff check below, on all 229 slots).
+  { file: "scarlet-violet", machine: "tm01", move: "take-down" },
+  { file: "scarlet-violet", machine: "tm171", move: "tera-blast" },
+  { file: "scarlet-violet", machine: "tm229", move: "upper-hand" }
 ];
 
 console.log("Hard assertions:");
@@ -890,6 +946,106 @@ if (OFFLINE) {
       false,
       err.message
     );
+  }
+}
+
+// ---------------------------------------------------------------------
+// 5c. Scarlet/Violet (M15-A3) three-source diff: the PokeAPI-derived
+//    union (seeded above) checked against two independent sources --
+//    Bulbapedia's dedicated "List of TMs in Pokémon Scarlet and Violet"
+//    list page (229 {{Tmlist/loc9|NNN|Move|...}} rows) and
+//    pokemondb.net/scarlet-violet/tms (229-row HTML table) -- on all 229
+//    slots. Any mismatch is adjudicated by Bulbapedia (project source
+//    hierarchy) and reported either way. Skippable with --offline like
+//    every other live-HTTP check in this file.
+// ---------------------------------------------------------------------
+
+function slugifyBulbapediaMoveName(name) {
+  return name
+    .toLowerCase()
+    .replace(/['’.]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+if (OFFLINE) {
+  report.push('SKIPPED (offline): Bulbapedia "List of TMs in Pokémon Scarlet and Violet" third-source diff');
+  report.push("SKIPPED (offline): pokemondb scarlet-violet/tms second-source diff");
+  skipped += 2;
+} else {
+  const sv = dataByKey.get("scarlet-violet");
+
+  try {
+    const data = await fetchJsonCached(
+      "https://bulbapedia.bulbagarden.net/w/api.php?" +
+        new URLSearchParams({
+          action: "parse",
+          page: "List of TMs in Pokémon Scarlet and Violet",
+          prop: "wikitext",
+          format: "json"
+        }).toString(),
+      "bulbapedia-list-of-tms-scarlet-violet"
+    );
+    if (data.error) {
+      check('Bulbapedia "List of TMs in Pokémon Scarlet and Violet" page parses', false, JSON.stringify(data.error));
+    } else {
+      const wikitext = data.parse.wikitext["*"];
+      const rowRe = /\{\{Tmlist\/loc9\|(\d+)\|([^|]+)\|/g;
+      const rows = [...wikitext.matchAll(rowRe)].map((m) => ({ number: Number(m[1]), name: m[2].trim() }));
+      check(
+        'Bulbapedia "List of TMs in Pokémon Scarlet and Violet" has exactly 229 {{Tmlist/loc9|...}} rows',
+        rows.length === 229,
+        `got ${rows.length}`
+      );
+      const mismatches = [];
+      if (sv) {
+        for (const row of rows) {
+          const expectedMove = slugifyBulbapediaMoveName(row.name);
+          const entry = sv.find((e) => e.kind === "tm" && e.number === row.number);
+          if (!entry || entry.move !== expectedMove) {
+            mismatches.push(`TM${row.number}: shipped=${entry?.move ?? "MISSING"} bulbapedia="${row.name}"->${expectedMove}`);
+          }
+        }
+      }
+      check(
+        'scarlet-violet.json agrees with Bulbapedia\'s "List of TMs in Pokémon Scarlet and Violet" on all 229 slots (Bulbapedia adjudicates any disagreement)',
+        mismatches.length === 0,
+        mismatches.join("; ")
+      );
+    }
+  } catch (err) {
+    check('Bulbapedia "List of TMs in Pokémon Scarlet and Violet" fetch succeeds', false, err.message);
+  }
+
+  try {
+    const res = await fetch("https://pokemondb.net/scarlet-violet/tms", {
+      headers: { "User-Agent": "PokedexProject/1.0 (definitive-dex verify gate)" }
+    });
+    if (!res.ok) {
+      check("pokemondb scarlet-violet/tms responds HTTP 200", false, `got HTTP ${res.status}`);
+    } else {
+      const html = await res.text();
+      const rowRe = /<td class="cell-num">(\d+)<\/td>\s*<td class="cell-name"><a class="ent-name" href="\/move\/([a-z0-9-]+)"/g;
+      const rows = [...html.matchAll(rowRe)].map((m) => ({ number: Number(m[1]), move: m[2] }));
+      check("pokemondb scarlet-violet/tms table has exactly 229 rows", rows.length === 229, `got ${rows.length}`);
+
+      const mismatches = [];
+      if (sv) {
+        for (const row of rows) {
+          const entry = sv.find((e) => e.kind === "tm" && e.number === row.number);
+          if (!entry || entry.move !== row.move) {
+            mismatches.push(`TM${row.number}: shipped=${entry?.move ?? "MISSING"} pokemondb=${row.move}`);
+          }
+        }
+      }
+      check(
+        "pokemondb scarlet-violet/tms agrees with scarlet-violet.json on all 229 slots (Bulbapedia adjudicates any disagreement)",
+        mismatches.length === 0,
+        mismatches.join("; ")
+      );
+    }
+  } catch (err) {
+    check("pokemondb scarlet-violet/tms fetch succeeds", false, err.message);
   }
 }
 

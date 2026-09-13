@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchPokemondbAll, pickBaseForm } from "./lib/pokemondb.mjs";
-import { GEN_MAX_SPECIES, TARGET_GENS } from "./lib/gen-config.mjs";
+import { GEN_MAX_SPECIES, STAGED_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
@@ -33,6 +33,12 @@ const gen5 = JSON.parse(readFileSync(join(dataDir, "gen5.json"), "utf8"));
 const gen6 = JSON.parse(readFileSync(join(dataDir, "gen6.json"), "utf8"));
 const gen7 = JSON.parse(readFileSync(join(dataDir, "gen7.json"), "utf8"));
 const gen8 = JSON.parse(readFileSync(join(dataDir, "gen8.json"), "utf8"));
+// gen9 (M15-A2): staged ahead of the M15-A5 flip, same STAGED_GENS lane
+// as moves/type-chart. Guarded by existsSync rather than assumed present
+// so this gate degrades gracefully if ever run before seed:gen has
+// produced it.
+const gen9Path = join(dataDir, "gen9.json");
+const gen9 = existsSync(gen9Path) ? JSON.parse(readFileSync(gen9Path, "utf8")) : null;
 
 ensureCacheDir(CACHE_DIR);
 
@@ -492,6 +498,13 @@ if (OFFLINE) {
     apiById.set(id, await fetchPokemon(id));
   });
 
+  // Gen IX range (906-1025, M15-A2), same reasoning as the earlier
+  // extensions -- bound is GEN_MAX_SPECIES[8].
+  const gen9ExtraIds = gen9 ? gen9.filter((p) => p.id > GEN_MAX_SPECIES[8]).map((p) => p.id) : [];
+  await pool(gen9ExtraIds, 8, async (id) => {
+    apiById.set(id, await fetchPokemon(id));
+  });
+
   // -- Check 1: agreement / whitelist ------------------------------------
   let agreementCount = 0;
   const actualDiffs = [];
@@ -779,7 +792,10 @@ if (OFFLINE) {
   // there, only a wider maxId here. Extended again to GEN_MAX_SPECIES[6]
   // (721) in M11 Task b for the new Gen VI Kalos range, and to
   // GEN_MAX_SPECIES[7] (809) in M12 Stage for the new Gen VII Alola range.
-  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: GEN_MAX_SPECIES[7] });
+  // M15-A2: widened to GEN_MAX_SPECIES[9] (1025) so the Gen IX range
+  // (906-1025) gets the same pokemondb third-source cross-check as every
+  // prior generation ("as the other gens do", per the M15-A2 task spec).
+  const pokemondbById = await fetchPokemondbAll({ minId: 1, maxId: gen9 ? GEN_MAX_SPECIES[9] : GEN_MAX_SPECIES[7] });
 
   let threeSourceAgreementCount = 0;
   for (const p of gen3) {
@@ -1172,6 +1188,82 @@ if (OFFLINE) {
     }
   }
 
+  // -- Check 3rd-source (Gen IX range, 906-1025, M15-A2): pokemondb -------
+  // gen9.json's 906-1025 range is seeded directly from Showdown's HEAD
+  // layer == PokeAPI's current stats (no historical rollback needed,
+  // there's no later generation to roll back FROM) -- so this is a
+  // 3-way agreement check (seeded == pokeapi-current == pokemondb),
+  // same shape as every earlier generation's "as the other gens do"
+  // cross-check, not a whitelisted-diff pass (nothing in this range is
+  // expected to differ from current).
+  if (gen9) {
+    const gen9Range = gen9.filter((p) => p.id > GEN_MAX_SPECIES[8]);
+    let threeSourceAgreementCountGen9 = 0;
+    let noRowCountGen9 = 0;
+    for (const p of gen9Range) {
+      const rows = pokemondbById.get(p.id);
+      let pdb = null;
+      if (rows) {
+        try {
+          pdb = pickBaseForm(rows);
+        } catch {
+          // Species with genuinely divergent-stat forms and no single
+          // "base" row pokemondb.mjs can resolve (e.g. Oinkologne
+          // male/female have different base stats and neither carries a
+          // recognized base-form label) -- reported as a count, not a
+          // hard failure, same treatment as "no row found" below.
+          pdb = null;
+        }
+      }
+      if (!pdb) {
+        // Paradox/Loyal Three/etc. names can differ enough from
+        // pokemondb's slug/label conventions that pickBaseForm can't
+        // resolve a row -- reported as a count, not a hard failure,
+        // since PokeAPI (source #1, already seeded) remains the
+        // authoritative agreement check below.
+        noRowCountGen9++;
+        continue;
+      }
+      const api = apiById.get(p.id);
+      const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+      const changed = [];
+      for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+        if (p.stats[seedKey] !== pdb.stats[seedKey]) {
+          changed.push(`${seedKey}: seeded=${p.stats[seedKey]} pokeapi=${apiStats[apiKey]} pokemondb=${pdb.stats[seedKey]}`);
+        }
+      }
+      if (changed.length === 0) {
+        threeSourceAgreementCountGen9++;
+      } else {
+        fail(
+          `pokemondb-3src-gen9 #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} disagrees with pokemondb (seeded/pokeapi agree with each other): ${changed.join(", ")}`
+        );
+      }
+    }
+    pass(
+      `gen9 three-source agreement: ${threeSourceAgreementCountGen9}/${gen9Range.length - noRowCountGen9} pokemondb-matched species (906-1025) have seeded gen9 == PokeAPI current == pokemondb stats (${noRowCountGen9} had no resolvable pokemondb row)`
+    );
+
+    // Independent Gen IX agreement check against PokeAPI current alone
+    // (source #1), covering every id in 906-1025 including the ones
+    // pokemondb above couldn't resolve a row for.
+    let apiAgreementCountGen9 = 0;
+    for (const p of gen9Range) {
+      const api = apiById.get(p.id);
+      const apiStats = Object.fromEntries(api.stats.map((s) => [s.stat.name, s.base_stat]));
+      const changed = [];
+      for (const [seedKey, apiKey] of Object.entries(STAT_API_KEY)) {
+        if (p.stats[seedKey] !== apiStats[apiKey]) changed.push(`${seedKey}: ${p.stats[seedKey]}->${apiStats[apiKey]}`);
+      }
+      if (changed.length === 0) {
+        apiAgreementCountGen9++;
+      } else {
+        fail(`gen9-api #${String(p.id).padStart(3, "0")} ${p.name.padEnd(12)} seeded gen9 disagrees with PokeAPI current: ${changed.join(", ")}`);
+      }
+    }
+    pass(`gen9 PokeAPI agreement: ${apiAgreementCountGen9}/${gen9Range.length} species (906-1025) have seeded gen9 == PokeAPI current stats`);
+  }
+
   // -- Check 3rd-source: types (all 386 base forms) ------------------------
   // Gen IV types/dex work is out of scope for this task (M9b covers only
   // stats + abilities) -- intentionally NOT extended to 387-493 here.
@@ -1232,12 +1324,15 @@ if (gen4ShapeFailures === 0) pass(`gen4-shape: all ${gen4.length} entries have e
 // Was two hand-written gen4-count/gen5-count blocks; generalized to a
 // loop over TARGET_GENS so a future gen (6+) gets this check for free
 // instead of needing a new hand-written block.
-const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6, 7: gen7, 8: gen8 };
-// TARGET_GENS (gen-config.mjs) drives this loop directly.
-// as of the M12 flip, so this widens automatically the next time a
-// generation is added there, with no new hand-written block needed here.
-for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
+const genArraysByGen = { 3: gen3, 4: gen4, 5: gen5, 6: gen6, 7: gen7, 8: gen8, 9: gen9 };
+// STAGED_GENS (M15-A2: TARGET_GENS + 9) drives this loop -- gen9 is
+// staged ahead of the M15-A5 flip, same lane as moves/type-chart.
+for (const gen of STAGED_GENS.filter((g) => g >= 3)) {
   const arr = genArraysByGen[gen];
+  if (!arr) {
+    fail(`gen${gen}-count: gen${gen}.json not found (run npm run seed:gen)`);
+    continue;
+  }
   if (arr.length === GEN_MAX_SPECIES[gen]) {
     pass(`gen${gen}-count: gen${gen}.json has exactly ${GEN_MAX_SPECIES[gen]} species (1-${GEN_MAX_SPECIES[gen]})`);
   } else {
@@ -1352,6 +1447,57 @@ if (gen8ShapeFailures === 0) pass(`gen8-shape: all ${gen8.length} entries have e
 // -- Check 3i: gen6 == gen7 stats for ids 1-721, EXCEPT the 25-species
 // Gen VII stat-increase wave (EXPECTED_GEN6_GEN7_STAT_DIFFS above) -------
 assertStatDiffs(6, 7, EXPECTED_GEN6_GEN7_STAT_DIFFS);
+
+// -- Check 3j: gen9 shape check + exact species count (M15-A2) ----------
+if (gen9) {
+  let gen9ShapeFailures = 0;
+  for (const p of gen9) {
+    const keys = Object.keys(p.stats).sort();
+    const expectedKeys = [...GEN4_KEYS].sort();
+    if (JSON.stringify(keys) !== JSON.stringify(expectedKeys)) {
+      fail(`gen9-shape #${String(p.id).padStart(3, "0")} ${p.name} has stat keys [${keys.join(",")}], expected [${expectedKeys.join(",")}]`);
+      gen9ShapeFailures++;
+    }
+  }
+  if (gen9ShapeFailures === 0) pass(`gen9-shape: all ${gen9.length} entries have exactly {hp,atk,def,spa,spd,spe}`);
+}
+
+// -- Check 3k: gen8 == gen9 stats for ids 1-905, EXCEPT exactly
+// {Cresselia (488), Zacian (888), Zamazenta (889)} -- Bulbapedia
+// category "Pokemon whose base stats changed in Generation IX" (checked
+// live 2026-09-12; fetched via WebFetch, verbatim: "Each of these
+// Pokemon had one to two base stats decreased by exactly 10 points")
+// lists exactly these three species and no others. Per-species
+// before/after, cross-checked directly against the pinned Showdown
+// commit's data/mods/gen8/pokedex.ts (Gen VIII/pre-Gen-IX values) and
+// data/pokedex.ts (current/Gen IX head values):
+//   - Cresselia (488): def 120->110, spd 130->120 (two stats, -10 each)
+//     https://bulbapedia.bulbagarden.net/wiki/Cresselia_(Pok%C3%A9mon)
+//   - Zacian (888, Hero form -- the species-level default this project
+//     seeds, not the battle-only Crowned form): atk 130->120 (-10)
+//     https://bulbapedia.bulbagarden.net/wiki/Zacian_(Pok%C3%A9mon)
+//   - Zamazenta (889, Hero form): atk 130->120 (-10)
+//     https://bulbapedia.bulbagarden.net/wiki/Zamazenta_(Pok%C3%A9mon)
+// Every other id 1-905 must be byte-equal between gen8.json and
+// gen9.json (assertStatDiffs enforces this: "differs <=> in whitelist").
+const EXPECTED_DIFF_GEN9 = new Set([488, 888, 889]);
+if (gen9) {
+  assertStatDiffs(8, 9, EXPECTED_DIFF_GEN9);
+
+  const GEN9_STAT_EXPECTATIONS = [
+    { id: 488, name: "cresselia", stat: "def", gen8: 120, gen9: 110 },
+    { id: 488, name: "cresselia", stat: "spd", gen8: 130, gen9: 120 },
+    { id: 888, name: "zacian", stat: "atk", gen8: 130, gen9: 120 },
+    { id: 889, name: "zamazenta", stat: "atk", gen8: 130, gen9: 120 }
+  ];
+  for (const e of GEN9_STAT_EXPECTATIONS) {
+    const p8 = gen8.find((x) => x.id === e.id);
+    const p9 = gen9.find((x) => x.id === e.id);
+    const ok = p8?.name === e.name && p9?.name === e.name && p8.stats[e.stat] === e.gen8 && p9.stats[e.stat] === e.gen9;
+    const line = `gen9-expect #${String(e.id).padStart(3, "0")} ${e.name.padEnd(10)} ${e.stat}: gen8=${p8?.stats[e.stat]} (want ${e.gen8}) gen9=${p9?.stats[e.stat]} (want ${e.gen9})`;
+    if (ok) { pass(line); } else { fail(line); }
+  }
+}
 
 const GEN1_SPC_ASSERTIONS = [
   { id: 65, name: "alakazam", spc: 135 },

@@ -17,6 +17,7 @@ import xy from "@/data/sprites/x-y.json";
 import omegarubyAlphasapphire from "@/data/sprites/omegaruby-alphasapphire.json";
 import ultraSunUltraMoon from "@/data/sprites/ultra-sun-ultra-moon.json";
 import brilliantDiamondShiningPearl from "@/data/sprites/brilliant-diamond-shining-pearl.json";
+import scarletViolet from "@/data/sprites/scarlet-violet.json";
 
 // Per-game sprite resolution for Generations I-III.
 //
@@ -71,7 +72,8 @@ export type SpriteKey =
   | "x-y"
   | "omegaruby-alphasapphire"
   | "ultra-sun-ultra-moon"
-  | "brilliant-diamond-shining-pearl";
+  | "brilliant-diamond-shining-pearl"
+  | "scarlet-violet";
 
 const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   "red-blue": redBlue as Record<string, string>,
@@ -94,7 +96,19 @@ const SPRITE_DATA: Record<SpriteKey, Record<string, string>> = {
   // availability boundary) -- see scripts/seed-sprites.mjs's KEYS entry
   // for this key and the GAME_SPRITE_KEY comment below for why no game
   // resolves to it yet.
-  "brilliant-diamond-shining-pearl": brilliantDiamondShiningPearl as Record<string, string>
+  "brilliant-diamond-shining-pearl": brilliantDiamondShiningPearl as Record<string, string>,
+  // Scarlet/Violet (M15-A3): real Gen IX art, SPARSE -- only 733 of the
+  // 1025 base national ids (GEN_MAX_SPECIES[9]) have art under this key,
+  // exactly matching src/data/species/scarlet-violet-availability.json's
+  // availableSpeciesIds (species genuinely absent from Scarlet/Violet
+  // have no entry here) -- see scripts/seed-sprites.mjs's KEYS entry and
+  // verify-sprites.mjs's cross-check for this key. No GAME_SPRITE_KEY
+  // entry maps to it yet (Scarlet/Violet aren't registered as games; a
+  // future milestone, per this task's brief "A5", maps scarlet/violet,
+  // and legends-za has no sprite bucket of its own at all -- see
+  // GAME_SPRITE_KEY's comment below), same staging pattern
+  // brilliant-diamond-shining-pearl used before M14-e's registration.
+  "scarlet-violet": scarletViolet as Record<string, string>
 };
 
 const DEFAULT_SPRITES: Record<string, string> = defaultSprites as Record<string, string>;
@@ -155,6 +169,18 @@ const GAME_SPRITE_KEY: Partial<Record<GameId, SpriteKey>> = {
   // brilliant-diamond-shining-pearl (see below), there is no real bucket
   // to wire up, so legends-arceus will fall through to default.json
   // permanently, not just until a future task gets to it.
+  //
+  // Sprite key "scarlet-violet" (src/data/sprites/scarlet-violet.json)
+  // is seeded and staged as of this milestone, but deliberately has NO
+  // entries in this map yet -- Scarlet and Violet aren't registered as
+  // games in src/lib/games.ts (no GameId exists for either to be a key
+  // here). A future milestone should map both Scarlet's and Violet's
+  // GameIds to this sprite key once those games are registered, the same
+  // way M14-e added the brilliant-diamond/shining-pearl pair above.
+  // Separately, the Legends Z-A game has no sprite bucket of its own at
+  // all (unlike this milestone's scarlet-violet key, which at least has
+  // a real, seeded bucket already) -- verify live before wiring any
+  // entry for it into this map.
 };
 
 // Same-generation sprite keys, each list ordered starting from the key
@@ -183,7 +209,14 @@ const GENERATION_KEYS: SpriteKey[][] = [
   // back through, same shape as black-white/ultra-sun-ultra-moon above.
   // Legends: Arceus has no key at all (see GAME_SPRITE_KEY's comment), so
   // there's no group for it here either.
-  ["brilliant-diamond-shining-pearl"]
+  ["brilliant-diamond-shining-pearl"],
+  // Scarlet/Violet (M15-A3): only one sprite key exists so far (shared by
+  // both paired games once a future milestone's GAME_SPRITE_KEY entries
+  // exist) -- a single-element list with no siblings to fall back
+  // through, same shape as every other single-key generation group
+  // above. legends-za has no key of its own (see GAME_SPRITE_KEY's
+  // comment below), so there's no group for it here either.
+  ["scarlet-violet"]
 ];
 
 const SIBLING_KEYS: Record<SpriteKey, SpriteKey[]> = Object.fromEntries(

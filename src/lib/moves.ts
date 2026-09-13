@@ -6,14 +6,29 @@ import gen5 from "@/data/moves/gen5.json";
 import gen6 from "@/data/moves/gen6.json";
 import gen7 from "@/data/moves/gen7.json";
 import gen8 from "@/data/moves/gen8.json";
+import gen9 from "@/data/moves/gen9.json";
 import swordShieldRoster from "@/data/moves/rosters/sword-shield.json";
 import bdspRoster from "@/data/moves/rosters/brilliant-diamond-shining-pearl.json";
 import legendsArceusRoster from "@/data/moves/rosters/legends-arceus.json";
 import letsGoRoster from "@/data/moves/rosters/lets-go-pikachu-lets-go-eevee.json";
+// M15-A2 staging lane: scarlet-violet's roster is real, seeded data
+// (scripts/seed-move-rosters.mjs) referenced here ahead of the M15-A5
+// game-registration flip, same "wired into ROSTER_FILES with no game
+// pointing `moveRoster` at it yet" shape gen9.json's StagedGeneration
+// Records use above -- no game currently sets `moveRoster:
+// "scarlet-violet"` (GAMES stays untouched this milestone), so this
+// entry is inert at runtime until M15-A/M15-B registers Scarlet/Violet.
+import scarletVioletRoster from "@/data/moves/rosters/scarlet-violet.json";
 import legendsArceusOverrides from "@/data/moves/overrides/legends-arceus.json";
 import letsGoOverrides from "@/data/moves/overrides/lets-go-pikachu-lets-go-eevee.json";
 import { GAMES } from "@/lib/games.ts";
 import type { Game, Generation, VersionGroupName } from "@/lib/games";
+
+// M15-A2 staging lane (see src/lib/gen-data.ts's identical comment):
+// gen9.json is real, seeded move data, but GENERATIONS/TARGET_GENS stay
+// [1..8] until the M15-A5 flip. StagedGeneration lets the Records below
+// carry a real key 9 without widening the public Generation type.
+export type StagedGeneration = Generation | 9;
 
 // Generation-accurate move resolution for Generations I-III.
 //
@@ -44,9 +59,12 @@ const gen5ByName = new Map<string, GenMove>((gen5 as GenMove[]).map((m) => [m.na
 const gen6ByName = new Map<string, GenMove>((gen6 as GenMove[]).map((m) => [m.name, m]));
 const gen7ByName = new Map<string, GenMove>((gen7 as GenMove[]).map((m) => [m.name, m]));
 const gen8ByName = new Map<string, GenMove>((gen8 as GenMove[]).map((m) => [m.name, m]));
+const gen9ByName = new Map<string, GenMove>((gen9 as GenMove[]).map((m) => [m.name, m]));
 
-// Keyed by Generation, same exhaustiveness guarantee as gen-data.ts.
-const MOVES_BY_NAME_BY_GEN: Record<Generation, Map<string, GenMove>> = {
+// Keyed by StagedGeneration, same exhaustiveness guarantee as
+// gen-data.ts (widened for the M15-A2 staging lane; see the
+// StagedGeneration comment above).
+const MOVES_BY_NAME_BY_GEN: Record<StagedGeneration, Map<string, GenMove>> = {
   1: gen1ByName,
   2: gen2ByName,
   3: gen3ByName,
@@ -54,10 +72,11 @@ const MOVES_BY_NAME_BY_GEN: Record<Generation, Map<string, GenMove>> = {
   5: gen5ByName,
   6: gen6ByName,
   7: gen7ByName,
-  8: gen8ByName
+  8: gen8ByName,
+  9: gen9ByName
 };
 
-const MOVES_ARRAY_BY_GEN: Record<Generation, GenMove[]> = {
+const MOVES_ARRAY_BY_GEN: Record<StagedGeneration, GenMove[]> = {
   1: gen1 as GenMove[],
   2: gen2 as GenMove[],
   3: gen3 as GenMove[],
@@ -65,7 +84,8 @@ const MOVES_ARRAY_BY_GEN: Record<Generation, GenMove[]> = {
   5: gen5 as GenMove[],
   6: gen6 as GenMove[],
   7: gen7 as GenMove[],
-  8: gen8 as GenMove[]
+  8: gen8 as GenMove[],
+  9: gen9 as GenMove[]
 };
 
 // --- Per-version-group move roster/override layer (M14-0) ---------------
@@ -108,7 +128,8 @@ const ROSTER_FILES: Partial<Record<VersionGroupName, MoveRosterFile>> = {
   "sword-shield": swordShieldRoster as MoveRosterFile,
   "brilliant-diamond-shining-pearl": bdspRoster as MoveRosterFile,
   "legends-arceus": legendsArceusRoster as MoveRosterFile,
-  "lets-go-pikachu-lets-go-eevee": letsGoRoster as MoveRosterFile
+  "lets-go-pikachu-lets-go-eevee": letsGoRoster as MoveRosterFile,
+  "scarlet-violet": scarletVioletRoster as MoveRosterFile
 };
 
 // M14-b adds the legends-arceus and lets-go-pikachu-lets-go-eevee

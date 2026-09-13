@@ -17,6 +17,7 @@ import ultraSunUltraMoon from "@/data/tms/ultra-sun-ultra-moon.json";
 import letsGoPikachuLetsGoEevee from "@/data/tms/lets-go-pikachu-lets-go-eevee.json";
 import swordShield from "@/data/tms/sword-shield.json";
 import brilliantDiamondShiningPearl from "@/data/tms/brilliant-diamond-shining-pearl.json";
+import scarletViolet from "@/data/tms/scarlet-violet.json";
 import { GAMES } from "@/lib/games.ts";
 import type { GameId, VersionGroupName } from "@/lib/games";
 
@@ -79,15 +80,23 @@ const FILES_BY_VERSION_GROUP: Record<VersionGroupName, TmEntry[]> = {
   // capabilities.hasTms: false, so the totality assertion below never
   // fires for it.
   "legends-arceus": [],
-  // M15-0: placeholders for the five Gen IX version groups (types only,
-  // src/lib/games.ts). Real rosters land at M15-A3 (scarlet-violet, 229
-  // TMs, the-teal-mask/the-indigo-disk DLC re-records reconciled into
-  // that same roster) and M15-B2 (legends-za 107 + mega-dimension 53 =
-  // 160). No GAMES entry references any of these five keys yet, so the
-  // totality assertion below never fires for them -- same staging
-  // pattern as the brilliant-diamond-shining-pearl/legends-arceus
-  // placeholders above before M14-e registered those games.
-  "scarlet-violet": [],
+  // M15-A3: Scarlet/Violet's real 229-TM roster (post-Indigo-Disk union
+  // of PokeAPI's scarlet-violet/the-teal-mask/the-indigo-disk version
+  // groups -- see scripts/seed-tms.mjs's seedScarletViolet() header
+  // comment). No GAMES entry references this key yet (Scarlet/Violet
+  // aren't registered as games -- staged ahead of registration, same
+  // pattern as brilliant-diamond-shining-pearl before M14-e), so the
+  // totality assertion below never fires for it.
+  "scarlet-violet": scarletViolet as TmEntry[],
+  // M15-0: placeholders for the remaining Gen IX version groups (types
+  // only, src/lib/games.ts). "the-teal-mask" / "the-indigo-disk" are
+  // NOT separate output files -- their TM data is folded into
+  // scarlet-violet's roster above (they're DLC re-record version groups,
+  // not separate games); left as empty placeholders since nothing
+  // resolves through these two SpriteKey-style entries directly.
+  // legends-za / mega-dimension roster lands at M15-B2 (107 + 53 = 160).
+  // No GAMES entry references any of these four keys yet, so the
+  // totality assertion below never fires for them.
   "the-teal-mask": [],
   "the-indigo-disk": [],
   "legends-za": [],

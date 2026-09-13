@@ -37,7 +37,11 @@ const BASE = "https://pokeapi.co/api/v2";
 // the staged default coverage to Gen VII's 809 species and adds the
 // generation-vii/ultra-sun-ultra-moon key; runtime sprite mappings remain
 // unchanged until activation.
-const TOTAL = GEN_MAX_SPECIES[8];
+// M15-A3: widened to GEN_MAX_SPECIES[9] (1025) now that the
+// scarlet-violet sprite key is seeded below (generation-ix). See
+// verify-sprites.mjs's matching DEFAULT_COVERAGE bound -- keep the two
+// in lockstep, same trap as every earlier TOTAL bump documented above.
+const TOTAL = GEN_MAX_SPECIES[9];
 const POOL_SIZE = 8;
 
 // Sprite key -> [generation bucket, expected id coverage].
@@ -161,7 +165,22 @@ const KEYS = {
   // (truecolor+alpha, real RGBA) with no tRNS chunk -- uniform, unlike
   // x-y/omegaruby-alphasapphire's per-species mix -- see
   // verify-sprites.mjs's EXPECTED_COLOR_TYPE entry for this key.
-  "brilliant-diamond-shining-pearl": { gen: "generation-viii", maxId: GEN_MAX_SPECIES[4] }
+  "brilliant-diamond-shining-pearl": { gen: "generation-viii", maxId: GEN_MAX_SPECIES[4] },
+  // Scarlet/Violet (M15-A3): verified live against /pokemon/906 that
+  // PokeAPI's sprites.versions["generation-ix"]["scarlet-violet"] IS
+  // populated (front_default; front_female also present but unused, same
+  // as every other key here). SPARSE: verified live/full-range that only
+  // 733 of the 1025 base national ids have a non-null front_default under
+  // this key -- the missing 292 are species absent from Scarlet/Violet
+  // (cross-checked against src/data/species/scarlet-violet-availability.json;
+  // see docs/HANDOFF.md M15-A3 entry / this task's session report for the
+  // exact set comparison). Marked `sparse: true`, same escape hatch
+  // firered-leafgreen/ultra-sun-ultra-moon use. Byte-level PNG inspection
+  // of an 8-id sample spanning the full present range (ids 1, 157, 289,
+  // 447, 625, 763, 920, 1025) found uniform 256x256, 8-bit, colorType 6
+  // (truecolor+alpha, real RGBA), no tRNS chunk -- see
+  // verify-sprites.mjs's EXPECTED_COLOR_TYPE entry for this key.
+  "scarlet-violet": { gen: "generation-ix", maxId: GEN_MAX_SPECIES[9], sparse: true }
 };
 
 mkdirSync(OUT, { recursive: true });

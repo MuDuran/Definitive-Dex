@@ -6,6 +6,7 @@ import gen5Chart from "@/data/type-chart/gen5.json";
 import gen6Chart from "@/data/type-chart/gen6.json";
 import gen7Chart from "@/data/type-chart/gen7.json";
 import gen8Chart from "@/data/type-chart/gen8.json";
+import gen9Chart from "@/data/type-chart/gen9.json";
 import type { Generation } from "@/lib/games";
 
 // Per-generation type-effectiveness chart for Generations I-III.
@@ -41,9 +42,18 @@ import type { Generation } from "@/lib/games";
 // GENERATIONS source of truth.
 export type TypeChartGen = Generation;
 
+// M15-A2 staging lane (see src/lib/gen-data.ts's/moves.ts's identical
+// comment): gen9.json is real, seeded type-chart data (deep-equal to
+// gen8.json -- Gen IX made no type-effectiveness changes), but
+// GENERATIONS/TARGET_GENS stay [1..8] until the M15-A5 flip.
+// StagedTypeChartGen lets the Records below carry a real key 9 without
+// widening TypeChartGen (still aliased to Generation) or the public
+// typesForGen/effectiveness signatures -- no caller can pass gen 9 today.
+type StagedTypeChartGen = TypeChartGen | 9;
+
 type SparseChart = Record<string, Record<string, number>>;
 
-const CHART_BY_GEN: Record<TypeChartGen, SparseChart> = {
+const CHART_BY_GEN: Record<StagedTypeChartGen, SparseChart> = {
   1: gen1Chart as SparseChart,
   2: gen2Chart as SparseChart,
   3: gen3Chart as SparseChart,
@@ -51,10 +61,11 @@ const CHART_BY_GEN: Record<TypeChartGen, SparseChart> = {
   5: gen5Chart as SparseChart,
   6: gen6Chart as SparseChart,
   7: gen7Chart as SparseChart,
-  8: gen8Chart as SparseChart
+  8: gen8Chart as SparseChart,
+  9: gen9Chart as SparseChart
 };
 
-const ROSTER_BY_GEN: Record<TypeChartGen, string[]> = {
+const ROSTER_BY_GEN: Record<StagedTypeChartGen, string[]> = {
   1: Object.keys(CHART_BY_GEN[1]).sort(),
   2: Object.keys(CHART_BY_GEN[2]).sort(),
   3: Object.keys(CHART_BY_GEN[3]).sort(),
@@ -62,7 +73,8 @@ const ROSTER_BY_GEN: Record<TypeChartGen, string[]> = {
   5: Object.keys(CHART_BY_GEN[5]).sort(),
   6: Object.keys(CHART_BY_GEN[6]).sort(),
   7: Object.keys(CHART_BY_GEN[7]).sort(),
-  8: Object.keys(CHART_BY_GEN[8]).sort()
+  8: Object.keys(CHART_BY_GEN[8]).sort(),
+  9: Object.keys(CHART_BY_GEN[9]).sort()
 };
 
 // Returns the sorted type roster for a generation (15 types for Gen 1,

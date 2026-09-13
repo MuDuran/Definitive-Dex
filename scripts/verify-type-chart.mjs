@@ -46,10 +46,11 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TARGET_GENS } from "./lib/gen-config.mjs";
+import { STAGED_GENS } from "./lib/gen-config.mjs";
 
-// TARGET_GENS drives every structural/invariant loop below, including the
-// Gen VIII Sword/Shield chart (which intentionally matches Gen VII).
+// STAGED_GENS (TARGET_GENS + 9, M15-A2) drives every structural/invariant
+// loop below, including the Gen VIII Sword/Shield chart (which
+// intentionally matches Gen VII) and the staged Gen IX chart.
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CHART_DIR = join(__dirname, "..", "src", "data", "type-chart");
@@ -108,6 +109,11 @@ const EXPECTED_ROSTER = {
 EXPECTED_ROSTER[7] = EXPECTED_ROSTER[6];
 // Gen VIII keeps the same 18-type effectiveness chart as Gen VI/VII.
 EXPECTED_ROSTER[8] = EXPECTED_ROSTER[7];
+// Gen IX (M15-A2): no Gen IX type-chart revision (Bulbapedia's "Type"
+// page carries no Gen IX section/prose changing any cell); "stellar"
+// (PokeAPI type 19, Terastal-only, 0 Pokemon) is unconditionally excluded
+// -- same 18-type roster as Gen VI-VIII.
+EXPECTED_ROSTER[9] = EXPECTED_ROSTER[8];
 
 // Known Bulbapedia-cited (gen, attacker, defender) cells where gen N's
 // chart differs from gen N-1's, used by the generic "differs exactly on
@@ -194,7 +200,7 @@ function assertChartDiffs(gen, prevChart, chart, diffs) {
 
 const chartByGen = new Map();
 
-for (const gen of TARGET_GENS) {
+for (const gen of STAGED_GENS) {
   const loaded = tryLoadChart(gen);
   if (loaded && loaded.__error) {
     check(`gen${gen} loads as valid JSON`, false, loaded.__error);
@@ -265,7 +271,7 @@ if (chartByGen.get(4) && chartByGen.get(5)) {
 // to the same plain deep-equal used for gens 2-5 above. TARGET_GENS (not
 // TARGET_GENS) drives this so gen7 -- staged ahead of the flip -- is
 // covered too.
-for (const gen of TARGET_GENS.filter((g) => g > 5)) {
+for (const gen of STAGED_GENS.filter((g) => g > 5)) {
   const prevChart = chartByGen.get(gen - 1);
   const chart = chartByGen.get(gen);
   if (!prevChart || !chart) continue;
@@ -548,7 +554,7 @@ failures += hardFail;
 // Curse's flip silently didn't happen. This is the "Curse -> Ghost falls
 // out of past_values automatically at gen 5" correction from
 // docs/HANDOFF.md's M9d session record: verified here, not hand-flipped.
-for (const gen of TARGET_GENS) {
+for (const gen of STAGED_GENS) {
   const chart = chartByGen.get(gen);
   if (!chart) continue;
   const rosterSet = new Set(Object.keys(chart));

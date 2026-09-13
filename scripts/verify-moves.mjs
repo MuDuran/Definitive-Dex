@@ -26,25 +26,21 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, TARGET_GENS } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, STAGED_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
 
 // Gens this gate cross-checks: every key in GEN_MAX_MOVE_ID (data can
 // lead TARGET_GENS/GENERATIONS -- see gen-config.mjs's staging-rule
 // comments), not TARGET_GENS itself.
 //
-// M15-0 EXCEPTION: gen 9 is excluded here for the same reason
-// scripts/seed-moves.mjs's SEED_GENS excludes it (see that file's
-// comment) -- GEN_MAX_MOVE_ID[9] was added as hardening/widening
-// groundwork only, with no moves/gen9.json seeded yet (that's M15-A2).
-// Without this exclusion, `npm run verify:moves` (and verify:all) throws
-// ENOENT trying to read a file that doesn't exist yet -- confirmed
-// empirically the moment GEN_MAX_MOVE_ID gained its "9" key. Filtered
-// against TARGET_GENS rather than a hardcoded `!== 9` so this self-heals
-// at the M15-A flip with no edit needed here.
+// M15-A2: gen 9's moves/gen9.json now exists (staged data, ahead of the
+// M15-A5 runtime flip) -- filtered against STAGED_GENS so this gate
+// cross-checks it against the Showdown HEAD layer (see the snapshots[9]
+// comment below) the same way gens 1-8 are cross-checked against their
+// own mod layer.
 const CHECK_GENS = Object.keys(GEN_MAX_MOVE_ID)
   .map(Number)
-  .filter((g) => TARGET_GENS.includes(g));
+  .filter((g) => STAGED_GENS.includes(g));
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const MOVES_DIR = join(__dirname, "..", "src", "data", "moves");
@@ -79,7 +75,8 @@ const ROSTER_VG_GEN = {
   "sword-shield": 8,
   "brilliant-diamond-shining-pearl": 8,
   "legends-arceus": 8,
-  "lets-go-pikachu-lets-go-eevee": 7
+  "lets-go-pikachu-lets-go-eevee": 7,
+  "scarlet-violet": 9
 };
 
 function sortedUniqueInts(arr) {
@@ -202,6 +199,152 @@ function validateM14bPinnedCountsAndValues() {
     lgpe?.usableMoveIds.length === 226,
     `got ${lgpe?.usableMoveIds.length}`
   );
+
+  // Scarlet/Violet (M15-A2): pinned count, Showdown HEAD data/moves.ts
+  // isNonstandard-based derivation (see seed-move-rosters.mjs's
+  // seedScarletViolet() header comment for the exact rule and the
+  // observed tag census). 685 usable / 215 excluded of 919 (the
+  // remaining 19 ids -- 623-657 odd + 719 -- have no `num:` entry at all
+  // in the pinned Showdown snapshot and are absent from BOTH arrays,
+  // same pre-existing gap sword-shield.json's identical derivation has
+  // always had; not new to this roster).
+  const sv = existsSync(rosterPath("scarlet-violet")) ? readJson(rosterPath("scarlet-violet")) : null;
+  const gen9 = existsSync(join(MOVES_DIR, "gen9.json")) ? readJson(join(MOVES_DIR, "gen9.json")) : null;
+  const gen9ByName = gen9 ? new Map(gen9.map((m) => [m.name, m])) : null;
+  check(
+    "Scarlet/Violet roster is pinned to 685 usable / 215 excluded (Showdown HEAD isNonstandard derivation)",
+    sv?.usableMoveIds.length === 685 && sv?.excludedMoveIds.length === 215,
+    `got usable=${sv?.usableMoveIds.length} excluded=${sv?.excludedMoveIds.length}`
+  );
+  if (sv && gen9ByName) {
+    // ROSTER SEMANTIC (M15-A2 review F2): "usable" in this roster (and in
+    // seed-move-rosters.mjs's seedScarletViolet()) means "selectable in
+    // battle by a Pokemon a player can actually obtain in Scarlet/
+    // Violet" -- NOT "present in the game's move-data table". A move can
+    // be fully coded, have real power/accuracy/PP, and even be callable
+    // by Metronome, while still being excluded here because no legally
+    // obtainable Pokemon can be taught it directly. Bulbapedia's
+    // "Category:Moves usable in Pokemon Scarlet and Violet" is broader
+    // than this roster for exactly that reason -- of its members, 7 are
+    // excluded here (cut, hold-hands, hold-back, burn-up, corrosive-gas,
+    // blazing-torque, combat-torque), each because Showdown's pinned
+    // data/moves.ts tags it isNonstandard:"Unobtainable" (verified live
+    // 2026-09-13) even though it is not "Past"/game-data-removed.
+    //
+    // 12-move Bulbapedia spot-check (7 excluded via the Unobtainable
+    // rule above + 5 usable), extending M14-b's BDSP methodology --
+    // each move's own Bulbapedia page "can't be used"/"can only be used
+    // through Metronome" note (or its absence + a live learnset row) is
+    // the citation, checked live 2026-09-12/2026-09-13.
+    const SV_SPOT_CHECK = [
+      {
+        name: "cut",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Cut_(move)",
+        note: '"Cut is usable in Scarlet and Violet but cannot be selected in a battle as no available Pokemon can learn it. However, it can be called by Metronome." (Generation IX section) -- in Bulbapedia\'s "Moves usable in Pokemon Scarlet and Violet" category, but excluded here (Unobtainable): no player-obtainable Pokemon can select it.'
+      },
+      {
+        name: "hold-hands",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Hold_Hands_(move)",
+        note: '"Generation IX / Hold Hands cannot be selected in a battle." -- in the Bulbapedia usable-in-SV category, but excluded here (Showdown isNonstandard:"Unobtainable"): no player-obtainable Pokemon can select it.'
+      },
+      {
+        name: "hold-back",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Hold_Back_(move)",
+        note: 'Bulbapedia documents no Scarlet/Violet learnset row for any species; Showdown\'s pinned data/moves.ts tags it isNonstandard:"Unobtainable" -- excluded here under the same "no player-obtainable Pokemon can select it" rule as Cut.'
+      },
+      {
+        name: "burn-up",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Burn_Up_(move)",
+        note: '"As no available Pokemon can learn Burn Up, it can only be used through Metronome." -- excluded here (Unobtainable), same shape as Cut.'
+      },
+      {
+        name: "corrosive-gas",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Corrosive_Gas_(move)",
+        note: '"As no available Pokemon can learn Corrosive Gas in Scarlet and Violet, it can only be used through Metronome." -- excluded here (Unobtainable), same shape as Cut.'
+      },
+      {
+        name: "blazing-torque",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Blazing_Torque_(move)",
+        note: 'Paldean Tauros (Blaze Breed) signature move; Showdown\'s pinned data/moves.ts tags it isNonstandard:"Unobtainable" (the well-known Paldean Tauros tutor-move restriction) -- excluded here under the same rule as Cut, even though the move has real power/accuracy/PP data.'
+      },
+      {
+        name: "combat-torque",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Combat_Torque_(move)",
+        note: 'Paldean Tauros (Combat Breed) signature move; Showdown\'s pinned data/moves.ts tags it isNonstandard:"Unobtainable", same Paldean Tauros tutor-move restriction as Blazing Torque -- excluded here under the same rule as Cut.'
+      },
+      {
+        name: "bide",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Bide_(move)",
+        note: '"This move can\'t be used. It\'s recommended that this move is forgotten." (Gen VIII onward, incl. SV)'
+      },
+      {
+        name: "flash",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Flash_(move)",
+        note: '"This move can\'t be used..." (Gen VIII onward, incl. SV)'
+      },
+      {
+        name: "rage",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Rage_(move)",
+        note: '"This move can\'t be used..." (Gen VIII onward, incl. SV)'
+      },
+      {
+        name: "rolling-kick",
+        expectUsable: false,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Rolling_Kick_(move)",
+        note: '"This move can\'t be used..." (Gen VIII onward, incl. SV)'
+      },
+      {
+        name: "pound",
+        expectUsable: true,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Pound_(move)",
+        note: "learnset table shows multiple species learning it by level-up in SV"
+      },
+      {
+        name: "tackle",
+        expectUsable: true,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Tackle_(move)",
+        note: "learnset table shows multiple species learning it by level-up in SV"
+      },
+      {
+        name: "morning-sun",
+        expectUsable: true,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Morning_Sun_(move)",
+        note: "learnset table shows multiple species learning it by level-up in SV"
+      },
+      {
+        name: "snore",
+        expectUsable: true,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Snore_(move)",
+        note: "learnset table shows multiple species learning it by level-up in SV"
+      },
+      {
+        name: "tera-blast",
+        expectUsable: true,
+        source: "https://bulbapedia.bulbagarden.net/wiki/Tera_Blast_(move)",
+        note: "Gen IX signature move, available as TM171 in SV"
+      }
+    ];
+    for (const c of SV_SPOT_CHECK) {
+      const move = gen9ByName.get(c.name);
+      const isUsable = move ? sv.usableMoveIds.includes(move.id) : undefined;
+      const ok = move !== undefined && isUsable === c.expectUsable;
+      check(
+        `Scarlet/Violet spot-check: ${c.name} ${c.expectUsable ? "usable" : "NOT usable"} (${c.note}) -- ${c.source}`,
+        ok,
+        `move=${move?.id} roster-usable=${isUsable}`
+      );
+    }
+  }
 
   // Named-value cases, PLA (Bulbapedia: List of moves in Pokémon
   // Legends: Arceus, https://bulbapedia.bulbagarden.net/wiki/List_of_moves_in_Pok%C3%A9mon_Legends:_Arceus).
@@ -670,6 +813,77 @@ async function main() {
     }
   }
 
+  // M15-A2: enumerate every move whose past_values carries a
+  // "scarlet-violet"-tagged entry -- these are PRE-EXISTING moves whose
+  // value genuinely changed AT Generation IX (VG_GEN maps scarlet-violet
+  // to 9, so resolveField's "gen > g" rule makes the tagged value apply
+  // to every gen <= 8 and the move's current/head value apply to gen 9).
+  // Live scan 2026-09-12: 919 cached moves, exactly 1 scarlet-violet-
+  // tagged entry -- Mist Ball (#296). Bulbapedia (mist-ball page, checked
+  // 2026-09-12): "Furthermore, Mist Ball's base power was increased to
+  // 95" as of Generation IX (from 70 in Gens III-VIII) -- matches
+  // PokeAPI's past_values entry (power 70 before the scarlet-violet
+  // boundary) and our seeded gen8=70/gen9=95 exactly. Any future find
+  // here needs the same citation treatment before this list can grow.
+  {
+    const SV_ADJUDICATED = new Map([
+      [
+        "mist-ball",
+        {
+          id: 296,
+          field: "power",
+          before: 70,
+          after: 95,
+          source: "https://bulbapedia.bulbagarden.net/wiki/Mist_Ball_(move)",
+          quote: "Furthermore, Mist Ball's base power was increased to 95."
+        }
+      ]
+    ]);
+    const moveCacheFiles = existsSync(CACHE_DIR) ? readdirSync(CACHE_DIR).filter((f) => /^move-\d+\.json$/.test(f)) : [];
+    const svTagged = [];
+    for (const file of moveCacheFiles) {
+      let move;
+      try {
+        move = JSON.parse(readFileSync(join(CACHE_DIR, file), "utf8"));
+      } catch {
+        continue;
+      }
+      for (const pv of move.past_values ?? []) {
+        if (pv.version_group?.name === "scarlet-violet") svTagged.push(move.name);
+      }
+    }
+    const unadjudicatedSv = svTagged.filter((name) => !SV_ADJUDICATED.has(name));
+    if (unadjudicatedSv.length === 0) {
+      report.push(
+        `PASS scarlet-violet past_values audit: ${svTagged.length} pre-existing move(s) tagged (${svTagged.join(", ") || "none"}), all cited`
+      );
+    } else {
+      report.push(
+        `FAIL scarlet-violet past_values audit: unadjudicated move(s) with no Bulbapedia citation: ${unadjudicatedSv.join(", ")}`
+      );
+      failures.push("scarlet-violet past_values audit");
+    }
+
+    // Named, citation-backed hard assertion for the one enumerated move.
+    const gen8Moves = JSON.parse(readFileSync(join(MOVES_DIR, "gen8.json"), "utf8"));
+    const gen9MovesFile = join(MOVES_DIR, "gen9.json");
+    if (existsSync(gen9MovesFile)) {
+      const gen9Moves = JSON.parse(readFileSync(gen9MovesFile, "utf8"));
+      for (const [name, adj] of SV_ADJUDICATED) {
+        const before = gen8Moves.find((m) => m.name === name);
+        const after = gen9Moves.find((m) => m.name === name);
+        const ok = before?.[adj.field] === adj.before && after?.[adj.field] === adj.after;
+        const label = `${name} ${adj.field}: gen8=${before?.[adj.field]} (want ${adj.before}) gen9=${after?.[adj.field]} (want ${adj.after}) -- ${adj.source}`;
+        if (ok) {
+          report.push(`PASS scarlet-violet-cited ${label}`);
+        } else {
+          report.push(`FAIL scarlet-violet-cited ${label}`);
+          failures.push(`scarlet-violet-cited ${name}`);
+        }
+      }
+    }
+  }
+
   if (OFFLINE) {
     console.log("SKIPPED (offline): fetching Pokemon Showdown data/moves.ts + mods/*/moves.ts");
     report.push("SKIPPED (offline): per-move cross-check against Pokemon Showdown data (gens 1-3)");
@@ -728,6 +942,13 @@ async function main() {
     }
 
     const snapshots = {};
+    // M15-A2: gen 9 is the Showdown HEAD layer (no mods/gen9/moves.ts
+    // exists upstream, same fact seed-gen-data.mjs already established
+    // for pokedex.ts -- see that script's snapshots.gen9 comment). The
+    // resolved map is exactly `currentEntries`'s state before any CHAIN
+    // mod is applied, so it's captured here, before the loop below runs
+    // any `applyMod` call.
+    snapshots[9] = cloneSnapshot();
     for (const genName of CHAIN) {
       applyMod(genName);
       if (genName === "gen8") snapshots[8] = cloneSnapshot();

@@ -4,7 +4,16 @@
     {
       "name": "rest",
       "field": "pp",
-      "gens": [1, 2, 3, 4, 5, 6, 7, 8],
+      "gens": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Rest_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- PP was 10 in every generation before IX. PokeAPI has no past_values entry for this move (the Gen 9 nerf to 5 isn't recorded), so its current value of 5 was leaking backward into Gens I-IV. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage (same 'prior to Generation IX' fact, one gen further each time)."
@@ -12,7 +21,16 @@
     {
       "name": "soft-boiled",
       "field": "pp",
-      "gens": [1, 2, 3, 4, 5, 6, 7, 8],
+      "gens": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Soft-Boiled_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- same Gen 9 PP nerf pattern as Rest; PokeAPI's past_values omits it and backfills 5 across all generations. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -20,7 +38,15 @@
     {
       "name": "milk-drink",
       "field": "pp",
-      "gens": [2, 3, 4, 5, 6, 7, 8],
+      "gens": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Milk_Drink_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}}. Milk Drink debuts in Generation II, so gens 2-4 apply. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -28,7 +54,14 @@
     {
       "name": "slack-off",
       "field": "pp",
-      "gens": [3, 4, 5, 6, 7, 8],
+      "gens": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Slack_Off_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}}. Slack Off debuts in Generation III, so gens 3-4 apply. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -36,7 +69,9 @@
     {
       "name": "struggle",
       "field": "pp",
-      "gens": [1],
+      "gens": [
+        1
+      ],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Struggle_(move)",
       "reason": "Infobox: basepp={{tt|1|10 in Generation I}} -- Struggle had 10 PP only in Gen I, dropping to 1 PP from Gen II onward (already correct in our seeded Gen II/III data)."
@@ -44,7 +79,11 @@
     {
       "name": "struggle",
       "field": "accuracy",
-      "gens": [1, 2, 3],
+      "gens": [
+        1,
+        2,
+        3
+      ],
       "value": 100,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Struggle_(move)",
       "reason": "Infobox: accuracy={{tt|—|100% in Generations I-III}} -- Struggle had a real 100% accuracy stat through Gen III and only became an unconditional always-hit move (displayed as —) starting Gen IV."
@@ -52,7 +91,10 @@
     {
       "name": "mimic",
       "field": "accuracy",
-      "gens": [1, 2],
+      "gens": [
+        1,
+        2
+      ],
       "value": 100,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Mimic_(move)",
       "reason": "Infobox: accuracy={{tt|—|100 in Generations I-II}} -- Mimic had a real 100 accuracy stat in Gens I-II; it became always-hit (—, matches our existing Gen III value of null) starting Gen III."
@@ -60,7 +102,10 @@
     {
       "name": "bide",
       "field": "accuracy",
-      "gens": [2, 3],
+      "gens": [
+        2,
+        3
+      ],
       "value": 100,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Bide_(move)",
       "reason": "Infobox: accuracy={{tt|—|100 in Generation II-III}} -- Bide had a real 100 accuracy stat in Gens II-III (Gen I's value is already correctly null/always-hit in our data and needed no change)."
@@ -68,7 +113,10 @@
     {
       "name": "mind-reader",
       "field": "accuracy",
-      "gens": [2, 3],
+      "gens": [
+        2,
+        3
+      ],
       "value": 100,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Mind_Reader_(move)",
       "reason": "Infobox: accuracy={{tt|—|100 in Generations II-III}} -- Mind Reader had a real 100 accuracy stat in Gens II-III (it debuts in Gen II)."
@@ -76,7 +124,11 @@
     {
       "name": "mind-reader",
       "field": "pp",
-      "gens": [2, 3, 4],
+      "gens": [
+        2,
+        3,
+        4
+      ],
       "value": 5,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Mind_Reader_(move)",
       "reason": "Infobox: basepp=5 with no historical tooltip -- Mind Reader has always had 5 PP. Our seeded value of 40 came from a spurious PokeAPI past_values entry tied to the black-white version group, which also leaks into Gen IV; Bulbapedia and Showdown agree it is wrong. NOTE: this move's separate accuracy override (below) deliberately stays at gens [2, 3] -- its Bulbapedia tooltip reads '100 in Generations II-III' and terminates at Gen III, unlike this pp fact."
@@ -84,7 +136,10 @@
     {
       "name": "nightmare",
       "field": "accuracy",
-      "gens": [2, 3],
+      "gens": [
+        2,
+        3
+      ],
       "value": null,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Nightmare_(move)",
       "reason": "Infobox: accuracy={{tt|100|— in Generations II and III}} -- Nightmare was an unconditional always-hit move (—) in Gens II-III and only gained a real 100 accuracy stat later. Our PokeAPI-seeded value of 100 for Gens II-III was backwards."
@@ -92,7 +147,10 @@
     {
       "name": "foresight",
       "field": "accuracy",
-      "gens": [2, 3],
+      "gens": [
+        2,
+        3
+      ],
       "value": 100,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Foresight_(move)",
       "reason": "Infobox: accuracy={{tt|—|100% in Generations II-III}} -- Foresight had a real 100 accuracy stat in Gens II-III (it debuts in Gen II)."
@@ -100,7 +158,10 @@
     {
       "name": "lock-on",
       "field": "accuracy",
-      "gens": [2, 3],
+      "gens": [
+        2,
+        3
+      ],
       "value": 100,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Lock-On_(move)",
       "reason": "Infobox: accuracy={{tt|—|100 in Generations II-III}} -- Lock-On had a real 100 accuracy stat in Gens II-III (it debuts in Gen II)."
@@ -108,7 +169,9 @@
     {
       "name": "pain-split",
       "field": "accuracy",
-      "gens": [2],
+      "gens": [
+        2
+      ],
       "value": 100,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Pain_Split_(move)",
       "reason": "Infobox: accuracy={{tt|—|100 in Generation II}} -- Pain Split (debuts Gen II) had a real 100 accuracy stat only in Gen II; by Gen III it was already always-hit (—, matching our existing Gen III value of null, which needed no change)."
@@ -116,7 +179,9 @@
     {
       "name": "odor-sleuth",
       "field": "accuracy",
-      "gens": [3],
+      "gens": [
+        3
+      ],
       "value": 100,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Odor_Sleuth_(move)",
       "reason": "Infobox: accuracy={{tt|—|100% in Generation III}} -- Odor Sleuth (debuts Gen III) had a real 100 accuracy stat in Gen III."
@@ -124,7 +189,9 @@
     {
       "name": "memento",
       "field": "accuracy",
-      "gens": [3],
+      "gens": [
+        3
+      ],
       "value": null,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Memento_(move)",
       "reason": "Infobox: accuracy={{tt|100|— in Generation III}} -- Memento (debuts Gen III) was an unconditional always-hit move (—) in Gen III and only gained a real 100 accuracy stat later. Our PokeAPI-seeded value of 100 was backwards."
@@ -132,7 +199,14 @@
     {
       "name": "luster-purge",
       "field": "power",
-      "gens": [3, 4, 5, 6, 7, 8],
+      "gens": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "value": 70,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Luster_Purge_(move)",
       "reason": "Infobox: power={{tt|95|70 prior to Generation IX}} -- Luster Purge (debuts Gen III) had base power 70 until the Gen IX buff to 95. PokeAPI has no past_values entry for this move, so the current (post-buff) value of 95 was leaking backward. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage (same fact, one gen further each time). (Sibling move Mist Ball carries the identical tooltip and was already seeded correctly at 70 via its own past_values entry -- no override needed there.)"
@@ -140,7 +214,12 @@
     {
       "name": "hidden-power",
       "field": "power",
-      "gens": [2, 3, 4, 5],
+      "gens": [
+        2,
+        3,
+        4,
+        5
+      ],
       "value": null,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Hidden_Power_(move)",
       "reason": "Infobox: power={{tt|60|Varies in Generations II-V}} -- Hidden Power's base power (31-70) was computed per-Pokemon from its IVs in Gens II-V (extended to gen5 in M10 Task b per the HANDOFF.md correction: the override spans gens 2-5, not 2-4); there is no single correct number to store. We store null (no fixed base power) rather than PokeAPI's misleading sentinel of 1 or Showdown's hardcoded 70 (its damage-calc convenience default). See docs/DATA-SOURCES.md and the ADJUDICATED whitelist note in verify-moves.mjs."
@@ -148,7 +227,13 @@
     {
       "name": "recover",
       "field": "pp",
-      "gens": [4, 5, 6, 7, 8],
+      "gens": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Recover_(move)",
       "reason": "Infobox: basepp={{tt|5|20 in Generations I-III; 10 in Generations IV-VIII}} -- PP was 20 in Gens I-III, 10 in Gens IV-VIII, and only nerfed to 5 in Generation IX. PokeAPI's past_values only records the Gen III-to-IV boundary (old value 20, at the diamond-pearl version group); it has no entry for the later Gen VIII-to-IX nerf, so the current (post-Gen-IX) value of 5 was leaking backward into Gen IV, the same 'PokeAPI backfills recent nerfs' pattern as Rest/Soft-Boiled/Milk Drink/Slack Off (see docs/DATA-SOURCES.md). Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -156,7 +241,13 @@
     {
       "name": "roost",
       "field": "pp",
-      "gens": [4, 5, 6, 7, 8],
+      "gens": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Roost_(move)",
       "reason": "Infobox: basepp={{tt|5|10 prior to Generation IX}} -- Roost (debuts Gen IV) had 10 PP until the Gen IX nerf to 5. PokeAPI has no past_values entry at all for this move, so the current (post-nerf) value of 5 was leaking backward across its entire history -- same pattern as Rest/Soft-Boiled/Milk Drink/Slack Off/Recover. Extended to gen 6 in M11 Task b, gen 7 in M12 Stage."
@@ -164,7 +255,10 @@
     {
       "name": "shore-up",
       "field": "pp",
-      "gens": [7, 8],
+      "gens": [
+        7,
+        8
+      ],
       "value": 10,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Shore_Up_(move)",
       "reason": "Shore Up debuts in Generation VII with 10 PP ('Generation VII: Shore Up has 10 PP'), only nerfed to 5 PP in Generation IX -- same 'PokeAPI backfills the Gen IX nerf, no past_values entry recorded' pattern as Rest/Recover/Roost/Soft-Boiled/Milk Drink/Slack Off above. Found live while implementing M12 Stage's Gen VII moves cross-check (2026-09-08)."
@@ -172,7 +266,9 @@
     {
       "name": "me-first",
       "field": "power",
-      "gens": [4],
+      "gens": [
+        4
+      ],
       "value": null,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Me_First_(move)",
       "reason": "Infobox: power=— with no historical tooltip -- Me First (debuts Gen IV) has never had a fixed base power; its damage is 1.5x the power of the move it copies. PokeAPI's past_values records a black-white (Gen V) boundary with old power=0, a representation sentinel (like its misleading '1' for Hidden Power), not a real historical value -- our raw past_values resolution was taking that sentinel literally and seeding power=0 for gen4. Showdown's own gen4-snapshot resolution independently agrees on null."
@@ -180,7 +276,9 @@
     {
       "name": "punishment",
       "field": "power",
-      "gens": [4],
+      "gens": [
+        4
+      ],
       "value": null,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Punishment_(move)",
       "reason": "Infobox: power=— with no historical tooltip -- Punishment (debuts Gen IV) has never had a fixed base power; its damage scales with the target's positive stat stage changes (60 base + 20 per boosted stage). PokeAPI's past_values records a black-white (Gen V) boundary with old power=60, a nominal/representative sentinel (the formula's base term), not a real fixed historical base power -- our raw past_values resolution was taking that sentinel literally and seeding power=60 for gen4. Showdown's own gen4-snapshot resolution independently agrees on null."
@@ -188,7 +286,9 @@
     {
       "name": "water-shuriken",
       "field": "damageClass",
-      "gens": [6],
+      "gens": [
+        6
+      ],
       "value": "physical",
       "source": "https://bulbapedia.bulbagarden.net/wiki/Water_Shuriken_(move)",
       "reason": "Move category (https://bulbapedia.bulbagarden.net/wiki/Move_category) trivia section, checked live 2026-09-08: 'Water Shuriken [was] changed from physical to special in Generation VII' -- one of only two moves (with Bite) to ever change category outside of Generation IV and Pokemon Legends: Arceus. Water Shuriken debuts in Gen VI as Physical; PokeAPI's move payload has no past_values entry recording this (damage_class has never appeared in any past_values entry we've observed -- see seed-moves.mjs's resolveDamageClassForGen comment), so its CURRENT (post-Gen-VII) value of Special was leaking backward into gen6. Showdown's gen6 mod independently agrees (category: Physical)."
@@ -196,7 +296,9 @@
     {
       "name": "absorb",
       "field": "power",
-      "gens": [7],
+      "gens": [
+        7
+      ],
       "value": 20,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Absorb_(move)",
       "reason": "M12 Stage 2: Bulbapedia, checked live 2026-09-08: Absorb is power 20 / accuracy 100 / PP 25 in Sun/Moon and Ultra Sun/Ultra Moon; 'In Pokemon: Let's Go, Pikachu! and Let's Go, Eevee!, Absorb's power was changed from 20 to 40, while its PP was reduced to 15' -- a Let's Go-only spike (Sword/Shield onward reverts to 20/25, matching PokeAPI's top-level current value). Root cause: seed-moves.mjs's VG_GEN table maps sun-moon, ultra-sun-ultra-moon AND lets-go-pikachu-lets-go-eevee all to gen 7 (this project seeds one moves/gen7.json per generation, not per version group), so PokeAPI's past_values boundary tagged at the lets-go-pikachu-lets-go-eevee version group -- which correctly marks where the LGPE-only spike starts -- gets misread by the gen-level resolver as \"the value in effect for generation 7 as a whole\", pulling in the Sword/Shield-tagged reversion entry (power 40/pp 15) as gen7's resolved value instead of the mainline Sun/Moon/USUM value. This override forces gen7's moves/gen7.json back to the mainline value; the Let's Go-specific numbers are a per-game caveat for LGPE (not modeled by this override, and not a UI concern for this milestone -- see M12's final report)."
@@ -204,7 +306,9 @@
     {
       "name": "absorb",
       "field": "pp",
-      "gens": [7],
+      "gens": [
+        7
+      ],
       "value": 25,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Absorb_(move)",
       "reason": "M12 Stage 2: see the \"absorb\"/power override above for the full root-cause explanation -- same past_values misread, same fix, PP field."
@@ -212,7 +316,9 @@
     {
       "name": "mega-drain",
       "field": "power",
-      "gens": [7],
+      "gens": [
+        7
+      ],
       "value": 40,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Mega_Drain_(move)",
       "reason": "M12 Stage 2: Bulbapedia, checked live 2026-09-08: Mega Drain is power 40 / accuracy 100 / PP 15 in Sun/Moon and Ultra Sun/Ultra Moon; 'In Pokemon: Let's Go, Pikachu! and Let's Go, Eevee!, Mega Drain's power was changed from 40 to 75, while its PP was reduced back to 10' (Sword/Shield onward reverts to 40/15, matching PokeAPI's current value) -- same VG_GEN-collapses-LGPE-into-gen7 root cause as Absorb above."
@@ -220,7 +326,9 @@
     {
       "name": "mega-drain",
       "field": "pp",
-      "gens": [7],
+      "gens": [
+        7
+      ],
       "value": 15,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Mega_Drain_(move)",
       "reason": "M12 Stage 2: see the \"mega-drain\"/power override above for the full root-cause explanation -- same past_values misread, same fix, PP field."
@@ -228,7 +336,9 @@
     {
       "name": "solar-beam",
       "field": "power",
-      "gens": [7],
+      "gens": [
+        7
+      ],
       "value": 120,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Solar_Beam_(move)",
       "reason": "M12 Stage 2: Bulbapedia, checked live 2026-09-08: Solar Beam is power 120 (accuracy 100, PP 10 -- both unaffected) in Sun/Moon and Ultra Sun/Ultra Moon; 'In Pokemon: Let's Go, Pikachu! and Let's Go, Eevee!, Solar Beam's power was increased from 120 to 200' (Sword/Shield onward reverts to 120, matching PokeAPI's current value) -- same VG_GEN-collapses-LGPE-into-gen7 root cause as Absorb above; only the power field is affected for this move."
@@ -236,7 +346,9 @@
     {
       "name": "sky-attack",
       "field": "power",
-      "gens": [7],
+      "gens": [
+        7
+      ],
       "value": 140,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Sky_Attack_(move)",
       "reason": "M12 Stage 2: Bulbapedia, checked live 2026-09-08: Sky Attack is power 140 (accuracy 90, PP 5 -- both unaffected) in Sun/Moon and Ultra Sun/Ultra Moon; 'In Pokemon: Let's Go, Pikachu! and Let's Go, Eevee! only, Sky Attack's base power was increased to 200' (Sword/Shield onward reverts to 140, matching PokeAPI's current value) -- same VG_GEN-collapses-LGPE-into-gen7 root cause as Absorb above; only the power field is affected for this move."
@@ -244,7 +356,9 @@
     {
       "name": "grassy-glide",
       "field": "power",
-      "gens": [8],
+      "gens": [
+        8
+      ],
       "value": 70,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Grassy_Glide_(move)",
       "reason": "Sword/Shield introduced Grassy Glide at 70 base power. PokeAPI's current value of 55 reflects the Generation IX nerf, while the pinned Showdown gen8 snapshot confirms 70 for the Sword/Shield era."
@@ -252,7 +366,9 @@
     {
       "name": "wicked-blow",
       "field": "power",
-      "gens": [8],
+      "gens": [
+        8
+      ],
       "value": 80,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Wicked_Blow_(move)",
       "reason": "Wicked Blow was 80 base power in Sword/Shield. PokeAPI's current value of 75 reflects the Generation IX nerf, while the pinned Showdown gen8 snapshot confirms 80 for the Sword/Shield era."
@@ -260,10 +376,242 @@
     {
       "name": "glacial-lance",
       "field": "power",
-      "gens": [8],
+      "gens": [
+        8
+      ],
       "value": 130,
       "source": "https://bulbapedia.bulbagarden.net/wiki/Glacial_Lance_(move)",
       "reason": "Glacial Lance was 130 base power in Sword/Shield. PokeAPI's current value of 120 reflects the Generation IX nerf, while the pinned Showdown gen8 snapshot confirms 130 for the Sword/Shield era."
+    },
+    {
+      "name": "power-shift",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Power_Shift_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Power Shift is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "victory-dance",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Victory_Dance_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Victory Dance is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "shelter",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Shelter_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Shelter is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "lunar-blessing",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Lunar_Blessing_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Lunar Blessing is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "silk-trap",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Silk_Trap_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Silk Trap is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "spicy-extract",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Spicy_Extract_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Spicy Extract is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "revival-blessing",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Revival_Blessing_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Revival Blessing is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "doodle",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Doodle_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Doodle is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "fillet-away",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Fillet_Away_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Fillet Away is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "shed-tail",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Shed_Tail_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Shed Tail is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "chilly-reception",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Chilly_Reception_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Chilly Reception is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "tidy-up",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Tidy_Up_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Tidy Up is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "snowscape",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Snowscape_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Snowscape is a status move with no fixed base power. PokeAPI's raw current representation stores 0 for this field (a status-move sentinel, same pattern as the M15-0-era power-shift/victory-dance/shelter/lunar-blessing/take-heart Gen VIII adjudications), which our seed pipeline was carrying through unchanged since 0 is not null/undefined and survives the `power ?? null` fallback. Forced to null for Gen IX (Scarlet/Violet, where this move is genuinely usable, unlike the gen8 generic-snapshot PLA-only cases) to match both Bulbapedia and Pokemon Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data), which independently stores this as null."
+    },
+    {
+      "name": "ruination",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Ruination_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Ruination has no fixed base power; its damage is computed by a formula at battle time (Ruination/Comeuppance/Hard Press all use target-HP or damage-taken-based variable power, the same 'no single correct number' shape as Hidden Power/Metal Burst-style moves). PokeAPI's raw value (1 for ruination/comeuppance) is a nominal placeholder, not a real base power. Forced to null to match Bulbapedia and Pokemon Showdown's head data/moves.ts (both agree on null; there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data)."
+    },
+    {
+      "name": "comeuppance",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Comeuppance_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Comeuppance has no fixed base power; its damage is computed by a formula at battle time (Ruination/Comeuppance/Hard Press all use target-HP or damage-taken-based variable power, the same 'no single correct number' shape as Hidden Power/Metal Burst-style moves). PokeAPI's raw value (1 for ruination/comeuppance) is a nominal placeholder, not a real base power. Forced to null to match Bulbapedia and Pokemon Showdown's head data/moves.ts (both agree on null; there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data)."
+    },
+    {
+      "name": "hard-press",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Hard_Press_(move)",
+      "reason": "Infobox: power=— (no historical tooltip) -- Hard Press has no fixed base power; its damage is computed by a formula at battle time (Ruination/Comeuppance/Hard Press all use target-HP or damage-taken-based variable power, the same 'no single correct number' shape as Hidden Power/Metal Burst-style moves). PokeAPI's raw value (1 for ruination/comeuppance) is a nominal placeholder, not a real base power. Forced to null to match Bulbapedia and Pokemon Showdown's head data/moves.ts (both agree on null; there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data)."
+    },
+    {
+      "name": "burning-bulwark",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Burning_Bulwark_(move)",
+      "reason": "Infobox: power=— -- Burning Bulwark is a status move with no fixed base power. Same PokeAPI status-move-sentinel (0, not null) pattern as the other Gen IX status moves above. Forced to null to match Bulbapedia and Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data)."
+    },
+    {
+      "name": "burning-bulwark",
+      "field": "accuracy",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Burning_Bulwark_(move)",
+      "reason": "Infobox: accuracy=— -- Burning Bulwark is a status move that never misses (no accuracy stat of its own). PokeAPI's raw value (0) is a sentinel, not a real accuracy stat. Forced to null to match Bulbapedia and Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data)."
+    },
+    {
+      "name": "dragon-cheer",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Dragon_Cheer_(move)",
+      "reason": "Infobox: power=— -- Dragon Cheer is a status move with no fixed base power. Same PokeAPI status-move-sentinel (0, not null) pattern as the other Gen IX status moves above. Forced to null to match Bulbapedia and Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data)."
+    },
+    {
+      "name": "dragon-cheer",
+      "field": "accuracy",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Dragon_Cheer_(move)",
+      "reason": "Infobox: accuracy=— -- Dragon Cheer is a status move that never misses (no accuracy stat of its own). PokeAPI's raw value (0) is a sentinel, not a real accuracy stat. Forced to null to match Bulbapedia and Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data)."
+    },
+    {
+      "name": "tachyon-cutter",
+      "field": "accuracy",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Tachyon_Cutter_(move)",
+      "reason": "Infobox: accuracy=— -- Tachyon Cutter is an unconditional always-hit move (no accuracy stat of its own), the same shape as Aerial Ace/Shock Wave/Swift. PokeAPI's raw value (0) is a sentinel, not a real accuracy stat. Forced to null to match Bulbapedia and Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data). (Its power of 50 is correct as seeded -- Bulbapedia's infobox confirms power=50, no override needed for that field.)"
+    },
+    {
+      "name": "take-heart",
+      "field": "power",
+      "gens": [
+        9
+      ],
+      "value": null,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Take_Heart_(move)",
+      "reason": "Infobox: power=— -- Take Heart is a status move with no fixed base power. PokeAPI's raw value (0) is the same status-move sentinel as the other Gen IX status moves above. Forced to null for Gen IX to match Bulbapedia and Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data). NOTE: gen8's existing 'power-shift'-family ADJUDICATED_SKIP entry in verify-moves.mjs (gens:[8]) intentionally left gen8's PLA-only generic snapshot at power=0 rather than fixing it -- that decision is untouched here; this is a separate, gen9-only override."
+    },
+    {
+      "name": "take-heart",
+      "field": "pp",
+      "gens": [
+        9
+      ],
+      "value": 15,
+      "source": "https://bulbapedia.bulbagarden.net/wiki/Take_Heart_(move)",
+      "reason": "Infobox: basepp={{tt|15|10 in P:LA}} -- Take Heart's mainline (Scarlet/Violet-and-later, i.e. Gen IX) PP is 15; the Legends: Arceus-specific PP is 10 (a documented per-game exception, same tooltip shape as Rest/Soft-Boiled's Gen IX PP nerf elsewhere in this file, just inverted -- here the OLDER game (PLA, Gen VIII) has the lower number and the current/mainline Gen IX number is higher). PokeAPI's raw current value (10) reflects the PLA number, not the SV mainline number that Gen IX callers need; Showdown's head data/moves.ts (there is no separate mods/gen9 overlay -- gen 9 IS Showdown's current/head data) independently agrees on 15. Forced to 15 for gen 9. The existing gen8 ADJUDICATED_SKIP entry for take-heart/pp (verify-moves.mjs, gens:[8]) is unaffected -- gen8's generic snapshot legitimately reflects PLA's own 10 PP, this override is gen9-only."
     }
   ]
 }

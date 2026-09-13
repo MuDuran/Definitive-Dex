@@ -41,7 +41,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, TARGET_GENS } from "./lib/gen-config.mjs";
+import { GEN_MAX_MOVE_ID, GEN_MOVE_RANGE, STAGED_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -355,23 +355,16 @@ async function verifyMoveCap(gen) {
 // seeded and verified here before games.ts's GENERATIONS widens to
 // include it.
 //
-// M15-0 EXCEPTION: gen 9's GEN_MAX_MOVE_ID key was added purely as
-// hardening/widening groundwork (live-verified caps, no data yet --
-// M15-A2 does the actual move-data seeding). Every prior addition to
-// GEN_MAX_MOVE_ID happened in the SAME commit that seeded that
-// generation's moves/genN.json, so this loop never previously needed to
-// distinguish "key exists" from "ready to seed". Gen 9 breaks that
-// invariant for the first time, so it is filtered against TARGET_GENS
-// here -- without this, `npm run seed:moves` would write
-// src/data/moves/gen9.json today purely because the constant now has a
-// "9" key, which would be a forbidden data change for this milestone
-// (M15-0 is explicitly "no data files, no runtime change"). Filtering
-// against TARGET_GENS (review nit F-nits) rather than a hardcoded
-// `!== 9` self-heals at the M15-A flip: once TARGET_GENS widens to
-// include 9, this line needs no edit at all.
+// M15-A2: gen 9's move data (851-919) is now REAL, staged data --
+// filtered against STAGED_GENS (TARGET_GENS + 9) rather than TARGET_GENS
+// alone, so `npm run seed:moves` writes src/data/moves/gen9.json today
+// (ahead of the M15-A5 runtime flip, same staging-lane pattern M11/M12
+// used for gen 7/8). Self-heals at the flip: once TARGET_GENS itself
+// widens to include 9, STAGED_GENS === TARGET_GENS and this filter is a
+// no-op.
 const SEED_GENS = Object.keys(GEN_MAX_MOVE_ID)
   .map(Number)
-  .filter((g) => TARGET_GENS.includes(g));
+  .filter((g) => STAGED_GENS.includes(g));
 
 async function main() {
   // Only gens with a configured live-cap range get the live PokeAPI

@@ -285,16 +285,21 @@ export const SHOWDOWN_CHAIN = ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3", "
 // deleting their own staging-only knobs.
 export const TARGET_GENS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-// M15-0 review (F3): a STAGED_GENS = [...TARGET_GENS, 9] export was added
-// here mirroring the M11/M12 staging-knob precedent, but nothing in this
-// milestone actually reads it -- the callers that need to see gen 9 ahead
-// of the flip (seed-moves.mjs's SEED_GENS/verify-moves.mjs's CHECK_GENS)
-// already derive their gen list from GEN_MAX_MOVE_ID directly and
-// explicitly EXCLUDE 9 (see those files' comments), which is the opposite
-// of what a "staged, included" knob would do for them. Deleted rather
-// than left as a real, wired knob whose comment named a consumer that
-// doesn't exist; M15-A2 re-introduces STAGED_GENS (or repoints
-// SEED_GENS/CHECK_GENS at it) together with the real gen 9 data seeding
+// M15-A2: STAGED_GENS re-introduced with REAL consumers this time (the gap
+// M15-0 review (F3) flagged above is now closed). This is the M11/M12
+// staging-knob shape again: a superset of TARGET_GENS used by
+// seeders/verifiers that must produce/check gen 9 data ahead of the
+// runtime flip (GENERATIONS/TARGET_GENS stay [1..8] until M15-A5).
+// Consumers switched from `TARGET_GENS.includes(g)`/`g <= 8` exclusion to
+// `STAGED_GENS.includes(g)` in this milestone: seed-gen-data.mjs's dex
+// cross-validation loop (gen 9 against paldea/kitakami/blueberry only --
+// lumiose-city/hyperspace don't exist yet, M15-B1), seed-moves.mjs's
+// SEED_GENS, verify-moves.mjs's CHECK_GENS, seed-type-chart.mjs's write
+// loop, verify-type-chart.mjs's structural/invariant loops,
+// verify-stats.mjs's gen-count loop, verify-abilities.mjs's debut-audit
+// loop. Deleted again at the M15-A5 flip, same as M10/M11/M12's own
+// staging knobs.
+export const STAGED_GENS = [...TARGET_GENS, 9];
 // it's meant to gate.
 
 // Regional dex JSON files (src/data/dex/*.json) that provide national-id

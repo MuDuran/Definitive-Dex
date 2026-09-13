@@ -28,7 +28,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, TARGET_GENS, GEN_DEX_REGIONS } from "./lib/gen-config.mjs";
+import { SHOWDOWN_SHA, SHOWDOWN_CHAIN, GEN_MAX_SPECIES, STAGED_GENS, GEN_DEX_REGIONS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult, fetchTextCached } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -302,18 +302,29 @@ async function main() {
     return data.name;
   }
 
-  // TARGET_GENS remains the runtime activation switch; TARGET_GENS also
-  // includes Gen VII so its stats/abilities are built and checked before
-  // runtime activation.
-  for (const gen of TARGET_GENS.filter((g) => g >= 3)) {
+  // STAGED_GENS (M15-A2: TARGET_GENS + 9) drives this loop -- data is
+  // allowed to lead TARGET_GENS/GENERATIONS (see gen-config.mjs's
+  // staging-rule comments), so gen 9's species names get cross-validated
+  // against paldea/kitakami/blueberry (already seeded, M15-A1) ahead of
+  // the M15-A5 runtime flip, the same way gen 7's did ahead of M12's.
+  for (const gen of STAGED_GENS.filter((g) => g >= 3)) {
     // Bounds always read GEN_MAX_SPECIES, never NATIONAL_MAX: NATIONAL_MAX
     // means "the project's national-id ceiling", not "this generation's
     // own species range" (see the NATIONAL_MAX overload note above).
     const lo = gen === 3 ? 1 : GEN_MAX_SPECIES[gen - 1] + 1;
     const hi = GEN_MAX_SPECIES[gen];
 
+    // GEN_DEX_REGIONS[9] lists all five Gen IX region dexes (SV's three
+    // plus Z-A's lumiose-city/hyperspace), but the latter two don't exist
+    // yet -- Z-A dex seeding is M15-B1, out of this task's scope. Only
+    // read region files that actually exist on disk; the PokeAPI fallback
+    // below covers the rest (in practice: nothing, since paldea +
+    // kitakami + blueberry already union-cover all of 906-1025, confirmed
+    // by the "missing" check below reporting 0 for gen 9).
     for (const region of GEN_DEX_REGIONS[gen]) {
-      const list = JSON.parse(readFileSync(join(DEX_DIR, `${region}.json`), "utf8"));
+      const regionPath = join(DEX_DIR, `${region}.json`);
+      if (!existsSync(regionPath)) continue;
+      const list = JSON.parse(readFileSync(regionPath, "utf8"));
       for (const p of list) {
         if (p.id < lo || p.id > hi) continue; // outside this gen's own range
         if (!idToApiName.has(p.id)) idToApiName.set(p.id, p.name);
@@ -615,8 +626,28 @@ async function main() {
     if (hidden) allAbilityNames.add(hidden);
   }
 
+  // Gen IX (M15-A2) raw ability lists, resolved from snapshots.gen9 (the
+  // Showdown HEAD layer, captured before any CHAIN mod is applied -- see
+  // the snapshots.gen9 comment above). Covers the complete 1-1025
+  // national range: unlike gen7/gen8's staged-then-flipped shape, gen9's
+  // abilities are the CURRENT Showdown state for every species, since
+  // there is no later generation's mod to roll back from.
+  const rawAbilitiesAllGen9 = new Map();
+  for (let id = 1; id <= GEN_MAX_SPECIES[9]; id++) {
+    const entry = snapshots.gen9.get(id);
+    if (!entry?.baseStats) throw new Error(`gen9 chain: missing baseStats for id ${id}`);
+    const abilitiesObj = entry.abilities ?? {};
+    const regular = ["0", "1"]
+      .filter((slot) => abilitiesObj[slot] !== undefined)
+      .map((slot) => toHyphenatedLower(abilitiesObj[slot]));
+    const hidden = abilitiesObj["H"] !== undefined ? toHyphenatedLower(abilitiesObj["H"]) : undefined;
+    rawAbilitiesAllGen9.set(id, { regular, hidden });
+    for (const a of regular) allAbilityNames.add(a);
+    if (hidden) allAbilityNames.add(hidden);
+  }
+
   console.log(
-    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3-gen8 range) from PokeAPI ...`
+    `Fetching debut generation for ${allAbilityNames.size} unique ability names (gen3-gen9 range) from PokeAPI ...`
   );
   const abilityGenByName = new Map();
   const abilityFetchErrors = [];
@@ -663,7 +694,12 @@ async function main() {
     5: new Map(),
     6: new Map(),
     7: new Map(),
-    8: new Map()
+    8: new Map(),
+    // gen9 (M15-A2): 0 checked candidates as of this writing -- no
+    // species resolved with zero regular abilities after the debut-gen
+    // filter across the full 1-1025 range (the filter is a structural
+    // no-op for gen 9 anyway, since no ability has a debut gen > 9).
+    9: new Map()
   };
 
   // One build function drives gen1/2/3/4/5's output arrays. Each gen
@@ -860,11 +896,27 @@ async function main() {
   const gen2Out = buildGen(2, { snapshot: snapshots.gen2, hasAbilities: false, statShape: "six" });
   const gen1Out = buildGen(1, { snapshot: snapshots.gen1, hasAbilities: false, statShape: "five-spc" });
 
+  // Gen IX (M15-A2): STAGED_GENS-gated, not TARGET_GENS -- writes
+  // gen9.json ahead of the M15-A5 runtime flip (same staging-lane pattern
+  // gen7/gen8 used ahead of M12/M13).
+  const gen9Out = STAGED_GENS.includes(9)
+    ? buildGen(9, {
+        snapshot: snapshots.gen9,
+        hasAbilities: true,
+        hiddenAllowed: true,
+        rawAbilities: rawAbilitiesAllGen9,
+        abilityFixes: ABILITY_FIXES[9],
+        abilityOverrides: abilityOverridesFor(9),
+        statShape: "six"
+      })
+    : null;
+
   const gen4HiddenCount = gen4Out.hiddenCount;
   const gen5HiddenCount = gen5Out.hiddenCount;
   const gen6HiddenCount = gen6Out.hiddenCount;
   const gen7HiddenCount = gen7Out.hiddenCount;
   const gen8HiddenCount = gen8Out.hiddenCount;
+  const gen9HiddenCount = gen9Out?.hiddenCount;
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeOut(join(OUT_DIR, "gen1.json"), JSON.stringify(gen1Out), DRY_RUN);
@@ -882,6 +934,12 @@ async function main() {
   writeOut(join(OUT_DIR, "gen6.json"), JSON.stringify(gen6Out), DRY_RUN);
   writeOut(join(OUT_DIR, "gen7.json"), JSON.stringify(gen7Out), DRY_RUN);
   writeOut(join(OUT_DIR, "gen8.json"), JSON.stringify(gen8Out), DRY_RUN);
+  // gen9.json (M15-A2) -- staged ahead of the M15-A5 flip, read by no
+  // runtime consumer yet (src/lib/gen-data.ts's Record gains a 9 key
+  // behind the StagedGeneration alias in this same task, but
+  // statsForGen/abilitiesForGen's own parameter type stays Generation
+  // until the flip).
+  if (gen9Out) writeOut(join(OUT_DIR, "gen9.json"), JSON.stringify(gen9Out), DRY_RUN);
 
   // --- Summary ---
   function countDiffs(a, b, ids) {
@@ -918,6 +976,7 @@ async function main() {
   console.log(`  gen6.json: ${gen6Out.length} species`);
   console.log(`  gen7.json: ${gen7Out.length} species`);
   console.log(`  gen8.json: ${gen8Out.length} species`);
+  if (gen9Out) console.log(`  gen9.json: ${gen9Out.length} species (staged -- STAGED_GENS, not yet in TARGET_GENS)`);
   console.log(`  gen5 ability slots isHidden:true: ${gen5HiddenCount}`);
   console.log(`  gen5 ability-overrides.json applied: ${abilityOverridesGen5.size} species`);
   console.log(`  gen6 ability slots isHidden:true: ${gen6HiddenCount}`);
@@ -926,6 +985,10 @@ async function main() {
   console.log(`  gen7 ability-overrides.json applied: ${abilityOverridesGen7.size} species`);
   console.log(`  gen8 ability slots isHidden:true: ${gen8HiddenCount}`);
   console.log(`  gen8 ability-overrides.json applied: ${abilityOverridesFor(8).size} species`);
+  if (gen9Out) {
+    console.log(`  gen9 ability slots isHidden:true: ${gen9HiddenCount}`);
+    console.log(`  gen9 ability-overrides.json applied: ${abilityOverridesFor(9).size} species`);
+  }
   console.log(
     `  species (of 386) whose gen3 base stats differ from current API stats: ${diffFromCurrent}`
   );

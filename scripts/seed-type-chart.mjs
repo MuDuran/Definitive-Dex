@@ -36,7 +36,7 @@
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { TARGET_GENS } from "./lib/gen-config.mjs";
+import { STAGED_GENS } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, DryRunNetworkNeeded, writeOut, handleSeedResult } from "./lib/cache.mjs";
 
 const DRY_RUN = isDryRun();
@@ -71,7 +71,7 @@ const GENERATION_NUMBER = {
 // The charts[4]!==charts[5] deep-equal throw below is deliberately NOT
 // extended to gen 6 (gen 6's chart genuinely differs from gen 5's: Fairy
 // plus the Steel resist changes).
-const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17, 6: 18, 7: 18, 8: 18 };
+const EXPECTED_ROSTER_SIZE = { 1: 15, 2: 17, 3: 17, 4: 17, 5: 17, 6: 18, 7: 18, 8: 18, 9: 18 };
 
 // Curated overrides: {gen: {attacker: {defender: multiplier}}}. Use this
 // only if PokeAPI's past_damage_relations reconstruction is ever found to
@@ -207,6 +207,9 @@ function buildChartForGen(types, g) {
 
 // Write a gen{N}.json for every staged generation. TARGET_GENS remains the
 // runtime activation switch and is intentionally not widened here.
+// M15-A2: the write loop now iterates STAGED_GENS (TARGET_GENS + 9) so
+// gen9.json is seeded ahead of the M15-A5 flip, same staging-lane
+// pattern as seed-moves.mjs's SEED_GENS.
 
 async function main() {
   const ids = await fetchAllTypeIds();
@@ -217,7 +220,7 @@ async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
 
   const charts = {};
-  for (const g of TARGET_GENS) {
+  for (const g of STAGED_GENS) {
     const chart = buildChartForGen(types, g);
     charts[g] = chart;
     writeOut(join(OUT_DIR, `gen${g}.json`), JSON.stringify(chart), DRY_RUN);
@@ -282,6 +285,27 @@ async function main() {
     }
     if (diffs.length === 0) {
       throw new Error("gen6: expected at least the Steel resistance changes vs gen5, found 0 diffs");
+    }
+  }
+
+  // Gen IX (M15-A2): Bulbapedia's `Type` page carries no Gen IX type-chart
+  // revision (the only new type, `stellar`, is a battle-only Terastal
+  // mechanic with 0 real Pokemon and is unconditionally excluded via
+  // PSEUDO_TYPES above) -- gen9.json must deep-equal gen8.json exactly,
+  // both roster (18 types) and every multiplier cell. Seeded
+  // independently from PokeAPI's past_damage_relations above (not
+  // copied), so this is a real cross-check.
+  if (charts[9] && JSON.stringify(charts[8]) !== JSON.stringify(charts[9])) {
+    throw new Error("gen8 and gen9 charts differ but must be identical (no Gen IX type-chart revision; stellar excluded)");
+  }
+  if (charts[9]) {
+    console.log("gen8 === gen9: OK (independently seeded, deep-equal confirmed)");
+    console.log(`gen9 roster size: ${Object.keys(charts[9]).length} (expect 18, stellar excluded)`);
+    if (Object.keys(charts[9]).length !== 18) {
+      throw new Error(`gen9 roster size expected 18, got ${Object.keys(charts[9]).length}`);
+    }
+    if ("stellar" in charts[9]) {
+      throw new Error("gen9 chart must not contain stellar as an attacker key");
     }
   }
 

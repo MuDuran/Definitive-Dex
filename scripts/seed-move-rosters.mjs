@@ -156,6 +156,68 @@ async function seedSwordShield() {
   };
 }
 
+// --- scarlet-violet (M15-A2) ------------------------------------------
+//
+// Unlike sword-shield/BDSP, there is no separate mods/gen9/moves.ts
+// overlay to layer: Showdown's base data/moves.ts IS the current/latest
+// generation's data (gen 9 today), so this roster reads that single file
+// directly. ROSTER SEMANTIC (M15-A2 review F2): "usable" here means
+// "selectable in battle by a Pokemon a player can actually obtain in
+// Scarlet/Violet" -- NOT "present in the game's move-data table". A move
+// can be fully coded (real power/accuracy/PP, even callable by
+// Metronome) while still being excluded because no legally obtainable
+// Pokemon can be taught it (Showdown's own isNonstandard:"Unobtainable"
+// tag, e.g. Cut, Hold Hands, Hold Back, Burn Up, Corrosive Gas, and the
+// two Paldean-Tauros-locked Torque moves used in this milestone's roster
+// -- see verify-moves.mjs's SV_SPOT_CHECK for the per-move citations).
+//
+// isNonstandard census, re-run against the pinned SHOWDOWN_SHA snapshot
+// with this file's own parseEntries()/field() (2026-09-13), SCOPED TO
+// num 1..919 (GEN_MAX_MOVE_ID[9] -- the actual range this roster and
+// gen9.json cover; a file-wide, unscoped count also picks up CAP moves,
+// Nihil Light, and higher-numbered Past entries that are irrelevant
+// here): "Past" (206), "LGPE" (13), "Unobtainable" (12). (A file-wide
+// count, for reference, additionally has "CAP" 3, "Future" 1 -- Nihil
+// Light, num 920, already excluded independently by the id<=919 cutoff
+// below -- and "Past" rises to 239 once ids above 919 are included.) A
+// move is usable in Scarlet/Violet (Gen IX) iff (a) its num is within
+// 1..919 (GEN_MAX_MOVE_ID[9]) and (b) isNonstandard is absent (undefined)
+// on its base moves.ts entry -- null/absent means "usable in the current
+// game", matching the same convention seedSwordShield()/seedBdsp() apply
+// to their own overlay layers above.
+async function seedScarletViolet() {
+  const baseText = await fetchText(`${RAW_BASE}/moves.ts`, "showdown-moves");
+  const base = parseEntries(baseText);
+  const usableMoveIds = [];
+  const removed = [];
+
+  for (const [, body] of base) {
+    const num = Number(field(body, "num"));
+    if (!Number.isInteger(num) || num < 1 || num > GEN_MAX_MOVE_ID[9]) continue;
+    if (/\bplaceholderFor\s*:/.test(body)) continue;
+    const status = field(body, "isNonstandard");
+    if (status === undefined) usableMoveIds.push(num);
+    else removed.push(num);
+  }
+
+  usableMoveIds.sort((a, b) => a - b);
+  removed.sort((a, b) => a - b);
+  const expectedMax = GEN_MAX_MOVE_ID[9];
+  if (usableMoveIds.length === 0 || usableMoveIds.some((id) => id > expectedMax)) {
+    throw new Error("Scarlet/Violet availability table was empty or exceeded the Gen IX move cap");
+  }
+
+  return {
+    file: "scarlet-violet.json",
+    data: {
+      source: `Pokemon Showdown ${SHOWDOWN_SHA}`,
+      maxMoveId: expectedMax,
+      usableMoveIds,
+      excludedMoveIds: removed
+    }
+  };
+}
+
 // --- brilliant-diamond-shining-pearl ---------------------------------
 
 async function seedBdsp() {
@@ -408,6 +470,7 @@ async function main() {
   const pla = await seedLegendsArceus(gen8ById);
   results.push(pla);
   results.push(await seedLetsGo(gen7ById));
+  results.push(await seedScarletViolet());
 
   for (const { file, data } of results) {
     const outPath = join(ROSTERS_DIR, file);

@@ -448,6 +448,111 @@ async function seedBrilliantDiamondShiningPearl() {
   return entries;
 }
 
+// ---------------------------------------------------------------------
+// M15-A3 (Scarlet/Violet, post-Indigo-Disk): unlike every prior version
+// group above, PokeAPI's /machine data for Scarlet/Violet is split
+// across THREE version groups -- "scarlet-violet" (the base game,
+// re-fetched from a live PokeAPI that has already absorbed both DLC
+// waves: 229 records, TM01-TM229, live-verified 2026-09-12), plus two
+// DLC "re-record" version groups that duplicate a subset of those same
+// {item, move} triples under their own version_group name:
+// "the-teal-mask" (35 records, TM67-TM69 and TM132/TM170/TM172-TM201)
+// and "the-indigo-disk" (133 records, scattered TM02-TM229). There is
+// no single-version-group shortcut the way every earlier generation had
+// -- the roster is built as a union over all three, keyed by TM slot,
+// asserting each slot's move agrees across every version group that
+// carries a record for it (if PokeAPI itself disagreed across the three,
+// Bulbapedia would adjudicate and the disagreement would be recorded
+// here -- live-verified 2026-09-12 that this never happens: the three
+// groups agree on all 229 overlapping slots, so no adjudication was
+// needed).
+//
+// Cross-checked against two independent second/third sources during
+// seeding, both matching PokeAPI's union on all 229 slots with zero
+// mismatches (see scripts/verify-tms.mjs's live diff checks, which
+// re-run this comparison on every `npm run verify:tms` / `verify:all`
+// rather than trusting a one-time seed-time check):
+//   - Bulbapedia "List of TMs in Pokémon Scarlet and Violet"
+//     ({{Tmlist/loc9|NNN|Move|Type|...}} rows, fetched via the MediaWiki
+//     API, 229 rows, TM001 Take Down .. TM229 Upper Hand, TM171 Tera
+//     Blast). This page's Location column carries per-row
+//     {{sup/9|TM}}/{{sup/9|ID}}/{{sup/9|S}}/{{sup/9|V}} footnote tags --
+//     M15-A3 review (F2) corrected an earlier draft of this comment that
+//     claimed these were plain location-provenance markers unrelated to
+//     DLC: Bulbapedia's own Template:Sup/9 (fetched live) expands TM ->
+//     "[[The Teal Mask]]" and ID -> "[[The Indigo Disk]]", i.e. these ARE
+//     DLC-location markers. Live-verified 2026-09-13: the page's 133
+//     ID-tagged rows are SET-IDENTICAL to PokeAPI's 133 the-indigo-disk
+//     slots, and PokeAPI's 35 the-teal-mask slots are a strict subset of
+//     the page's 140 TM-tagged rows (every teal-mask slot is TM-tagged,
+//     but 105 additional slots are ALSO TM-tagged despite not being
+//     among PokeAPI's 35 -- i.e. this tag marks "obtainable in [DLC]",
+//     not "debuted in [DLC]", so it can't be read as a simple new/carried-
+//     over split on its own). Deriving a clean per-slot debut-DLC
+//     classification from this is plausible (both this page and PokeAPI's
+//     three-version-group split carry the raw material) but was not done
+//     here -- deliberately DEFERRED, not "no source states it": a future
+//     milestone can add a `dlc`/obtainability field once that derivation
+//     is worked out and cross-checked, rather than rushing it into this
+//     one. This roster does NOT carry a `dlc` field today.
+//   - pokemondb.net/scarlet-violet/tms (229-row HTML table, same
+//     TM001/TM171/TM229 spot-checks).
+//
+// The move-name-to-slug crosswalk needs no normalization step here
+// (unlike BDSP's Bulbapedia-move-name-to-slug path): PokeAPI's own
+// /machine records already carry the PokeAPI move slug directly.
+const SV_VERSION_GROUPS = ["scarlet-violet", "the-teal-mask", "the-indigo-disk"];
+const SV_EXPECTED_COUNT = 229;
+
+function seedScarletViolet(machines) {
+  const bySlot = new Map();
+  for (const machine of machines) {
+    const vg = machine.version_group.name;
+    if (!SV_VERSION_GROUPS.includes(vg)) continue;
+    const item = machine.item.name;
+    if (!bySlot.has(item)) bySlot.set(item, new Map());
+    bySlot.get(item).set(vg, machine.move.name);
+  }
+
+  const disagreements = [];
+  const entries = [];
+  for (const [item, byVgMove] of bySlot) {
+    const moves = new Set(byVgMove.values());
+    if (moves.size > 1) {
+      disagreements.push({ item, byVgMove: Object.fromEntries(byVgMove) });
+      continue;
+    }
+    const { kind, number } = parseItem(item);
+    if (kind !== "tm") {
+      throw new Error(`scarlet-violet: unexpected non-TM machine "${item}" among the three version groups`);
+    }
+    entries.push({ machine: item, number, kind, move: [...moves][0] });
+  }
+
+  if (disagreements.length > 0) {
+    // Per the project's source hierarchy, Bulbapedia would adjudicate a
+    // genuine PokeAPI-internal disagreement -- none exists as of
+    // 2026-09-12 (see header comment), so this throws loudly rather than
+    // silently picking a side; a future PokeAPI data change reintroducing
+    // a split here needs a human to re-derive the Bulbapedia-adjudicated
+    // value and record it, the same way the FRLG HM08 / TM94 / BDSP cases
+    // above were each individually curated.
+    throw new Error(
+      `scarlet-violet: ${disagreements.length} TM slot(s) disagree across scarlet-violet/the-teal-mask/the-indigo-disk -- Bulbapedia must adjudicate before seeding: ${JSON.stringify(disagreements)}`
+    );
+  }
+
+  entries.sort((a, b) => a.number - b.number);
+  if (entries.length !== SV_EXPECTED_COUNT) {
+    throw new Error(`scarlet-violet: expected ${SV_EXPECTED_COUNT} TMs (union of all three version groups), built ${entries.length}`);
+  }
+  const numbers = new Set(entries.map((e) => e.number));
+  for (let n = 1; n <= SV_EXPECTED_COUNT; n++) {
+    if (!numbers.has(n)) throw new Error(`scarlet-violet: missing TM${n} from the union`);
+  }
+  return entries;
+}
+
 async function main() {
   const ids = await fetchAllMachineIds();
   console.log(`Fetching ${ids.length} machines from PokeAPI (cache: ${CACHE_DIR}) ...`);
@@ -516,6 +621,12 @@ async function main() {
   }
   writeOut(join(OUT_DIR, "brilliant-diamond-shining-pearl.json"), JSON.stringify(bdspEntries), DRY_RUN);
   console.log(`brilliant-diamond-shining-pearl.json: ${bdspTmCount} TMs, ${bdspHmCount} HMs, ${bdspTrCount} TRs`);
+
+  // Scarlet/Violet (M15-A3): PokeAPI-sourced, unioned across three
+  // version groups -- see seedScarletViolet()'s header comment.
+  const svEntries = seedScarletViolet(machines);
+  writeOut(join(OUT_DIR, "scarlet-violet.json"), JSON.stringify(svEntries), DRY_RUN);
+  console.log(`scarlet-violet.json: ${svEntries.length} TMs, 0 HMs, 0 TRs (union of scarlet-violet/the-teal-mask/the-indigo-disk)`);
 
   console.log("\nSeed complete.");
 }

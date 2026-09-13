@@ -118,6 +118,30 @@ const KEYS = {
     min: 1,
     max: GEN_MAX_SPECIES[4],
     exact: true
+  },
+  // Scarlet/Violet (M15-A3): verified live against /pokemon/906 that
+  // PokeAPI's sprites.versions["generation-ix"]["scarlet-violet"] IS
+  // populated. SPARSE (`exact: false`), same precedent as
+  // firered-leafgreen above -- M15-A3 review (F3) corrected an earlier
+  // draft of this comment that also cited ultra-sun-ultra-moon here,
+  // which is actually `exact: true` (its sparseness is handled by
+  // capping `max` at 807, not by this table's `exact` flag) and is not a
+  // real precedent for this shape. Unlike firered-leafgreen (which
+  // covers a contiguous low range plus a couple of stragglers), this
+  // key's 733 present ids are scattered across the full 1-1025 range:
+  // they are EXACTLY the ids in
+  // src/data/species/scarlet-violet-availability.json's
+  // `availableSpeciesIds` (equivalently: exactly NOT in that file's
+  // `sourceUnavailableIds`, 292 ids) -- confirmed by set comparison
+  // during seeding (0 ids differ in either direction). `exactCount`
+  // pins the precise cardinality (not just "a non-empty subset") so a
+  // future re-seed silently losing/gaining entries still fails loudly.
+  "scarlet-violet": {
+    pathSeg: "generation-ix/scarlet-violet",
+    min: 1,
+    max: GEN_MAX_SPECIES[9],
+    exact: false,
+    exactCount: 733
   }
 };
 
@@ -160,7 +184,7 @@ const USUM_KEY = "ultra-sun-ultra-moon";
 
 // -- Per-key checks -------------------------------------------------------
 
-for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
+for (const [key, { pathSeg, min, max, exact, exactCount }] of Object.entries(KEYS)) {
   const map = data[key];
   const ids = Object.keys(map).map(Number);
 
@@ -178,6 +202,13 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
       pass(`${key}: sparse coverage, ${ids.length} entries, all within ${min}-${max}`);
     } else {
       fail(`${key}: expected a non-empty subset of ${min}-${max}, got ${ids.length} entries`);
+    }
+    if (exactCount !== undefined) {
+      if (ids.length === exactCount) {
+        pass(`${key}: sparse coverage count pinned at exactly ${exactCount}`);
+      } else {
+        fail(`${key}: expected exactly ${exactCount} sparse entries, got ${ids.length}`);
+      }
     }
   }
 
@@ -202,6 +233,37 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
   }
 }
 
+// -- scarlet-violet sparse set vs species-availability data (M15-A3) --------
+// Truth cross-check, not a requirement: the 733 present / 292 missing ids
+// in this sprite key should equal the 733/292 split
+// src/data/species/scarlet-violet-availability.json separately derived
+// (from pokemondb's SV "unobtainable" list) via a wholly independent path
+// (species availability curation, not sprite seeding). Confirmed by set
+// comparison during seeding: 0 ids differ in either direction.
+{
+  const availabilityPath = join(__dirname, "..", "src", "data", "species", "scarlet-violet-availability.json");
+  if (!existsSync(availabilityPath)) {
+    fail("scarlet-violet cross-check: src/data/species/scarlet-violet-availability.json not found");
+  } else {
+    const availability = JSON.parse(readFileSync(availabilityPath, "utf8"));
+    const presentIds = new Set(Object.keys(data["scarlet-violet"] ?? {}).map(Number));
+    const availableSet = new Set(availability.availableSpeciesIds ?? []);
+    const unavailableSet = new Set(availability.sourceUnavailableIds ?? []);
+    const onlyInSprites = [...presentIds].filter((id) => !availableSet.has(id));
+    const onlyInAvailability = [...availableSet].filter((id) => !presentIds.has(id));
+    const unavailableButPresent = [...unavailableSet].filter((id) => presentIds.has(id));
+    if (onlyInSprites.length === 0 && onlyInAvailability.length === 0 && unavailableButPresent.length === 0) {
+      pass(
+        `scarlet-violet sprite coverage (${presentIds.size} ids) exactly equals scarlet-violet-availability.json's availableSpeciesIds (${availableSet.size} ids), and no sourceUnavailableIds id has a sprite`
+      );
+    } else {
+      fail(
+        `scarlet-violet sprite coverage disagrees with scarlet-violet-availability.json: onlyInSprites=${JSON.stringify(onlyInSprites)}, onlyInAvailability=${JSON.stringify(onlyInAvailability)}, unavailableButPresent=${JSON.stringify(unavailableButPresent)}`
+      );
+    }
+  }
+}
+
 // -- default.json -----------------------------------------------------------
 //
 // Bound is GEN_MAX_SPECIES[7] (809) as of M12 Stage 1's sprite fix, which
@@ -219,13 +281,12 @@ for (const [key, { pathSeg, min, max, exact }] of Object.entries(KEYS)) {
 // seed-sprites.mjs's TOTAL constant stay in lockstep by construction the
 // next time NATIONAL_MAX leads a not-yet-seeded generation.
 
-// M15-0: left at GEN_MAX_SPECIES[8] (905) deliberately -- widening
-// default.json's asserted coverage to GEN_MAX_SPECIES[9] (1025) requires
-// default.json to actually BE re-seeded over 906-1025 first (seed-sprites.mjs
-// would need to run for real against live PokeAPI sprite data), which is
-// M15-A3's job, not this milestone's ("no data files, no runtime change").
+// M15-A3: widened to GEN_MAX_SPECIES[9] (1025) now that default.json has
+// actually been re-seeded over 906-1025 for real (a live `npm run
+// seed:sprites` run, not just this bound moving) -- see seed-sprites.mjs's
+// TOTAL constant, kept in lockstep with this bound by construction.
 {
-  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[8];
+  const DEFAULT_COVERAGE_MAX = GEN_MAX_SPECIES[9];
   const ids = Object.keys(defaultData).map(Number);
   const sorted = [...ids].sort((a, b) => a - b);
   const ok =
@@ -288,6 +349,20 @@ SAMPLE.push(
   [USUM_KEY, 721], // Volcanion (last Gen VI species)
   [USUM_KEY, 722], // Rowlet (first Gen VII species)
   [USUM_KEY, 807] // Zeraora (last species this key covers)
+);
+
+// Scarlet/Violet (M15-A3): 8 samples spread across the full sparse
+// present range (same ids the byte-level encoding pin below uses).
+const SV_KEY = "scarlet-violet";
+SAMPLE.push(
+  [SV_KEY, 1],
+  [SV_KEY, 157],
+  [SV_KEY, 289],
+  [SV_KEY, 447],
+  [SV_KEY, 625],
+  [SV_KEY, 763],
+  [SV_KEY, 920],
+  [SV_KEY, 1025]
 );
 
 if (OFFLINE) {
@@ -471,6 +546,22 @@ TRANSPARENCY_SAMPLE.push(
   [BDSP_KEY, 493] // Arceus (last id this key covers)
 );
 
+// Scarlet/Violet (M15-A3): byte-level colorType checked live on 8 ids
+// spanning the full present (sparse) range -- every one uniformly
+// colorType 6 (RGBA, 256x256), no tRNS chunk. No front_transparent
+// variant exists for this key (checked the raw JSON shape directly,
+// same as every post-Gen-II key).
+TRANSPARENCY_SAMPLE.push(
+  [SV_KEY, 1],
+  [SV_KEY, 157],
+  [SV_KEY, 289],
+  [SV_KEY, 447],
+  [SV_KEY, 625],
+  [SV_KEY, 763],
+  [SV_KEY, 920],
+  [SV_KEY, 1025]
+);
+
 function readUInt32BE(buf, off) {
   return (buf[off] << 24) | (buf[off + 1] << 16) | (buf[off + 2] << 8) | buf[off + 3];
 }
@@ -500,7 +591,12 @@ const EXPECTED_COLOR_TYPE = {
   // above) -- same mechanism as diamond-pearl/heartgold-soulsilver/
   // ultra-sun-ultra-moon, not the per-species mix x-y/
   // omegaruby-alphasapphire use.
-  "brilliant-diamond-shining-pearl": 6
+  "brilliant-diamond-shining-pearl": 6,
+  // scarlet-violet (M15-A3): uniformly colorType 6 (RGBA), verified live
+  // on 8 sampled raw sprite URLs spanning the full present range (see
+  // the TRANSPARENCY_SAMPLE comment above) -- same mechanism as
+  // diamond-pearl/heartgold-soulsilver/ultra-sun-ultra-moon/BDSP.
+  "scarlet-violet": 6
 };
 
 // Generation VI keys (x-y, omegaruby-alphasapphire), added M11 Task c:

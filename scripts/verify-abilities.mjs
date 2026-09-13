@@ -36,6 +36,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CACHE_DIR, ensureCacheDir } from "./lib/cache.mjs";
+import { GEN_MAX_SPECIES } from "./lib/gen-config.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const gen3Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen3.json"), "utf8"));
@@ -76,6 +77,10 @@ const gen7 = gen7Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.nam
 // post-Crown-Tundra transfer roster and the PLA-only records explicitly.
 const gen8Raw = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "gen", "gen8.json"), "utf8"));
 const gen8 = gen8Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
+// gen9.json (M15-A2): staged ahead of the M15-A5 flip, same staging lane
+// as stats/moves/type-chart.
+const gen9Path = join(__dirname, "..", "src", "data", "gen", "gen9.json");
+const gen9Raw = existsSync(gen9Path) ? JSON.parse(readFileSync(gen9Path, "utf8")) : null;
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
@@ -389,6 +394,50 @@ else fail(`named-case-gen8 #110 weezing ability slots are ${JSON.stringify(weezi
 if (alcremie8Ok) pass("named-case-gen8 #869 alcremie has Sweet Veil and hidden Aroma Veil");
 else fail(`named-case-gen8 #869 alcremie ability slots are ${JSON.stringify(alcremie8?.abilities)}`);
 
+// Gen IX (M15-A2) structural checks, same shape as Gen VIII's above --
+// the complete 1..1025 id range, the one-hidden-slot invariant, and one
+// named Gen IX debut case (Sprigatito: regular Overgrow, hidden Protean
+// -- Bulbapedia "Sprigatito (Pokemon)" Abilities section).
+if (gen9Raw) {
+  const gen9IdsContiguous = gen9Raw.length === 1025 && gen9Raw.every((p, i) => p.id === i + 1);
+  if (gen9IdsContiguous) {
+    pass(`hard-check: gen9 contains contiguous species ids 1..1025 (${gen9Raw.length} records)`);
+  } else {
+    fail(`hard-check: gen9 species ids are not contiguous 1..1025 (records=${gen9Raw.length})`);
+  }
+  const gen9MultiHidden = [];
+  const gen9HiddenDupesRegular = [];
+  for (const p of gen9Raw) {
+    const hiddenSlots = p.abilities.filter((a) => a.isHidden);
+    if (hiddenSlots.length > 1) {
+      gen9MultiHidden.push(`#${String(p.id).padStart(3, "0")} ${p.name}: ${JSON.stringify(hiddenSlots.map((a) => a.name))}`);
+    }
+    const regularNames = p.abilities.filter((a) => !a.isHidden).map((a) => a.name);
+    for (const a of hiddenSlots) {
+      if (regularNames.includes(a.name)) {
+        gen9HiddenDupesRegular.push(`#${String(p.id).padStart(3, "0")} ${p.name}: hidden "${a.name}" duplicates a regular slot`);
+      }
+    }
+  }
+  if (gen9MultiHidden.length === 0) {
+    pass(`hard-check: all ${gen9Raw.length} gen9 species have at most one isHidden:true ability slot`);
+  } else {
+    fail(`hard-check: gen9 species with more than one hidden ability slot:\n  ${gen9MultiHidden.join("\n  ")}`);
+  }
+  if (gen9HiddenDupesRegular.length === 0) {
+    pass("hard-check: no gen9 species has its hidden ability duplicate one of its own regular ability slots");
+  } else {
+    fail(`hard-check: gen9 hidden ability duplicates a regular slot:\n  ${gen9HiddenDupesRegular.join("\n  ")}`);
+  }
+  const sprigatito9 = gen9Raw.find((p) => p.id === 906);
+  const sprigatito9Ok =
+    sprigatito9 &&
+    sprigatito9.abilities.find((a) => !a.isHidden)?.name === "overgrow" &&
+    sprigatito9.abilities.find((a) => a.isHidden)?.name === "protean";
+  if (sprigatito9Ok) pass("named-case-gen9 #906 sprigatito has regular Overgrow and hidden Protean");
+  else fail(`named-case-gen9 #906 sprigatito ability slots are ${JSON.stringify(sprigatito9?.abilities)}`);
+}
+
 if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check of gen3 abilities (hard checks, named cases, per-species comparison)");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen4 abilities (hard checks, named cases, per-species comparison)");
@@ -396,6 +445,7 @@ if (OFFLINE) {
   report.push("SKIPPED (offline): PokeAPI cross-check of gen6 abilities, incl. hidden-slot debut-generation hard check + named cases");
   report.push("SKIPPED (offline): PokeAPI cross-check of gen7 abilities, incl. hidden-slot debut-generation hard check + named cases");
   report.push("SKIPPED (offline): PokeAPI record-shape cross-check of gen8 abilities");
+  report.push("SKIPPED (offline): Gen IX debut audit + PokeAPI record-shape cross-check of gen9 abilities");
 } else {
   const apiById = new Map();
   await pool(gen3, 8, async (p) => {
@@ -1248,6 +1298,200 @@ if (OFFLINE) {
     pass(`gen8 PokeAPI record-shape cross-check: ${gen8.length}/${gen8.length} species have ability payloads`);
   } else {
     fail(`gen8 PokeAPI record-shape cross-check failed for ${gen8ApiShapeFailures.length} species: ${gen8ApiShapeFailures.join(", ")}`);
+  }
+
+  // F7 (M15-A2 review, pre-existing gap): gen8 was the only generation
+  // with an API-coverage check but no inverse-debut hard-check (gens 3-7
+  // and, as of M15-A2, gen9 all have one). Same "no seeded ability may
+  // have debuted after this generation" gate as those, applied to gen8.
+  const allSeededAbilityNamesGen8 = new Set();
+  for (const p of gen8Raw) for (const a of p.abilities) allSeededAbilityNamesGen8.add(a.name);
+  const newAbilityNamesGen8 = [...allSeededAbilityNamesGen8].filter((n) => !abilityGenByName.has(n));
+  const abilityFetchErrorsGen8 = [];
+  await pool(newAbilityNamesGen8, 8, async (name) => {
+    try {
+      abilityGenByName.set(name, await fetchAbilityGen(name));
+    } catch (err) {
+      abilityFetchErrorsGen8.push(`${name}: ${err.message}`);
+    }
+  });
+  if (abilityFetchErrorsGen8.length > 0) {
+    throw new Error(`Failed to resolve debut generation for gen8 abilities:\n${abilityFetchErrorsGen8.join("\n")}`);
+  }
+  const lateAbilitiesFoundGen8 = [];
+  for (const p of gen8Raw) {
+    for (const a of p.abilities) {
+      const gen = abilityGenByName.get(a.name);
+      if (gen > 8) lateAbilitiesFoundGen8.push(`#${String(p.id).padStart(3, "0")} ${p.name}: "${a.name}" (${a.isHidden ? "hidden" : "regular"}, Gen ${gen})`);
+    }
+  }
+  if (lateAbilitiesFoundGen8.length === 0) {
+    pass(`hard-check: no seeded gen8 ability (regular or hidden) debuted after Gen VIII (${allSeededAbilityNamesGen8.size} unique abilities checked)`);
+  } else {
+    fail(`hard-check: seeded gen8 abilities that debuted after Gen VIII:\n  ${lateAbilitiesFoundGen8.join("\n  ")}`);
+  }
+
+  // Gen IX (M15-A2) debut audit + API coverage check. gen9.json is
+  // seeded directly from Showdown's HEAD layer (== PokeAPI current), so
+  // there is no historical-rollback comparison to run (unlike gen3-gen7
+  // above) -- the two checks that ARE meaningful for a "current ==
+  // current" generation are: (a) the same "no ability debuted after
+  // this generation" inverse-debut guard every earlier gen gets (today
+  // this is necessarily true for every existing ability, since Gen IX
+  // is this project's ceiling and no ability has a debut gen > 9 --  but
+  // it is the same real structural gate, not a tautology: it would catch
+  // a future PokeAPI-side ability whose debut gen is misresolved), and
+  // (b) the API record-shape coverage check gen8 gets above.
+  if (gen9Raw) {
+    const gen9 = gen9Raw.map((p) => ({ ...p, abilities: p.abilities.map((a) => a.name) }));
+    const allSeededAbilityNamesGen9 = new Set();
+    for (const p of gen9Raw) for (const a of p.abilities) allSeededAbilityNamesGen9.add(a.name);
+    const newAbilityNamesGen9 = [...allSeededAbilityNamesGen9].filter((n) => !abilityGenByName.has(n));
+    const abilityFetchErrorsGen9 = [];
+    await pool(newAbilityNamesGen9, 8, async (name) => {
+      try {
+        abilityGenByName.set(name, await fetchAbilityGen(name));
+      } catch (err) {
+        abilityFetchErrorsGen9.push(`${name}: ${err.message}`);
+      }
+    });
+    if (abilityFetchErrorsGen9.length > 0) {
+      throw new Error(`Failed to resolve debut generation for abilities:\n${abilityFetchErrorsGen9.join("\n")}`);
+    }
+    const lateAbilitiesFoundGen9 = [];
+    for (const p of gen9Raw) {
+      for (const a of p.abilities) {
+        const gen = abilityGenByName.get(a.name);
+        if (gen > 9) lateAbilitiesFoundGen9.push(`#${String(p.id).padStart(3, "0")} ${p.name}: "${a.name}" (${a.isHidden ? "hidden" : "regular"}, Gen ${gen})`);
+      }
+    }
+    if (lateAbilitiesFoundGen9.length === 0) {
+      pass(`hard-check: no seeded gen9 ability (regular or hidden) debuted after Gen IX (${allSeededAbilityNamesGen9.size} unique abilities checked)`);
+    } else {
+      fail(`hard-check: seeded gen9 abilities that debuted after Gen IX:\n  ${lateAbilitiesFoundGen9.join("\n  ")}`);
+    }
+
+    const gen9ExtraIds = gen9.filter((p) => !apiById.has(p.id)).map((p) => p.id);
+    await pool(gen9ExtraIds, 8, async (id) => {
+      apiById.set(id, await fetchPokemon(id));
+    });
+    const gen9ApiShapeFailures = [];
+    for (const p of gen9) {
+      const api = apiById.get(p.id);
+      if (!api || api.id !== p.id || !Array.isArray(api.abilities) || api.abilities.length === 0) {
+        gen9ApiShapeFailures.push(`#${String(p.id).padStart(3, "0")} ${p.name}`);
+      }
+    }
+    if (gen9ApiShapeFailures.length === 0) {
+      pass(`gen9 PokeAPI record-shape cross-check: ${gen9.length}/${gen9.length} species have ability payloads`);
+    } else {
+      fail(`gen9 PokeAPI record-shape cross-check failed for ${gen9ApiShapeFailures.length} species: ${gen9ApiShapeFailures.join(", ")}`);
+    }
+
+    // F1 (M15-A2 review): value-level comparison of every gen9.json
+    // entry's abilities (name, slot order, isHidden) against the cached
+    // PokeAPI /pokemon/{id} record, mirroring verify-stats.mjs's "gen9
+    // PokeAPI agreement: 120/120" shape check for stats. Checked over
+    // 906-1025 (the genuinely new Gen IX species) PLUS the 9 ids below
+    // 906 whose abilities changed gen8->gen9 (275, 393-395, 475, 900,
+    // 902, 903, 905) -- id<906 species are otherwise just gen8 data
+    // carried forward unchanged, so re-checking all of 1-905 here would
+    // be redundant with gen8's own record-shape check above.
+    const GEN9_ABILITY_CHANGED_IDS = [275, 393, 394, 395, 475, 900, 902, 903, 905];
+    const gen9ValueCheckIds = gen9Raw
+      .map((p) => p.id)
+      .filter((id) => id >= 906 || GEN9_ABILITY_CHANGED_IDS.includes(id));
+    let gen9ValueAgreeCount = 0;
+    const gen9ValueMismatches = [];
+    for (const id of gen9ValueCheckIds) {
+      const p = gen9Raw.find((sp) => sp.id === id);
+      const api = apiById.get(id);
+      const apiSlots = (api?.abilities ?? [])
+        .slice()
+        .sort((a, b) => a.slot - b.slot)
+        .map((a) => ({ name: a.ability.name, isHidden: a.is_hidden }));
+      const seededSlots = p.abilities.map((a) => ({ name: a.name, isHidden: a.isHidden }));
+      const agree = JSON.stringify(seededSlots) === JSON.stringify(apiSlots);
+      if (agree) gen9ValueAgreeCount++;
+      else {
+        gen9ValueMismatches.push(
+          `#${String(id).padStart(3, "0")} ${p.name}: seeded=${JSON.stringify(seededSlots)} PokeAPI=${JSON.stringify(apiSlots)}`
+        );
+      }
+    }
+    if (gen9ValueMismatches.length === 0) {
+      pass(`gen9 PokeAPI agreement: ${gen9ValueAgreeCount}/${gen9ValueCheckIds.length} species (906-1025 + 9 changed ids) have seeded gen9 abilities (name, slot order, isHidden) == PokeAPI current`);
+    } else {
+      fail(
+        `gen9 PokeAPI agreement failed for ${gen9ValueMismatches.length}/${gen9ValueCheckIds.length} species:\n  ${gen9ValueMismatches.join("\n  ")}`
+      );
+    }
+
+    // F1: assertAbilityDiffs(8, 9, whitelist) -- same "differs iff
+    // whitelisted" shape as verify-stats.mjs's gen8-gen9-stats check,
+    // applied to abilities. Whitelist pinned to the 9 ids Bulbapedia's
+    // own species-page infoboxes document as gaining/losing an ability
+    // slot in Generation IX (each cited verbatim below); every other id
+    // 1-905 must have byte-identical ability arrays gen8->gen9.
+    function assertAbilityDiffs(genA, genB, rawA, rawB, whitelist, citations) {
+      const whitelistSet = new Set(whitelist);
+      const byIdB = new Map(rawB.map((p) => [p.id, p]));
+      const unexpectedDiffs = [];
+      const missingDiffs = [];
+      const maxId = Math.min(GEN_MAX_SPECIES[genA] ?? rawA.length, rawA.length);
+      for (const p of rawA) {
+        if (p.id > maxId) continue;
+        const q = byIdB.get(p.id);
+        if (!q) continue;
+        const same = JSON.stringify(p.abilities) === JSON.stringify(q.abilities);
+        const isWhitelisted = whitelistSet.has(p.id);
+        if (!same && !isWhitelisted) unexpectedDiffs.push(`#${String(p.id).padStart(3, "0")} ${p.name}`);
+        if (same && isWhitelisted) missingDiffs.push(`#${String(p.id).padStart(3, "0")} ${p.name}`);
+      }
+      if (unexpectedDiffs.length === 0 && missingDiffs.length === 0) {
+        pass(
+          `assertAbilityDiffs(${genA}, ${genB}): all ${rawA.length} species (1-${maxId}) differ from gen${genB} iff whitelisted (whitelist size ${whitelist.length})`
+        );
+        for (const id of whitelist) {
+          const before = rawA.find((p) => p.id === id);
+          const after = byIdB.get(id);
+          pass(
+            `assertAbilityDiffs(${genA},${genB}) #${String(id).padStart(3, "0")} ${before.name}: gen${genA}=${JSON.stringify(before.abilities)} gen${genB}=${JSON.stringify(after.abilities)} -- ${citations[id]}`
+          );
+        }
+      } else {
+        if (unexpectedDiffs.length > 0) {
+          fail(`assertAbilityDiffs(${genA}, ${genB}): unwhitelisted diffs found:\n  ${unexpectedDiffs.join("\n  ")}`);
+        }
+        if (missingDiffs.length > 0) {
+          fail(`assertAbilityDiffs(${genA}, ${genB}): whitelisted ids with NO actual diff (stale whitelist entry):\n  ${missingDiffs.join("\n  ")}`);
+        }
+      }
+    }
+
+    // Citations: each gen8.json/gen9.json ability array is [{name,
+    // isHidden}, ...]; Bulbapedia's infobox fields quoted verbatim
+    // (fetched live 2026-09-13, https://bulbapedia.bulbagarden.net/wiki/<Name>_(Pokémon)).
+    assertAbilityDiffs(8, 9, gen8Raw, gen9Raw, [275, 393, 394, 395, 475, 900, 902, 903, 905], {
+      275:
+        "Shiftry: |ability1=Chlorophyll |ability2=Wind Rider |ability2note=<sup>Gen IX+</sup> |abilityd=Pickpocket |abilityold=Early Bird -- regular slot 2 replaced Early Bird with Wind Rider in Gen IX (hidden Pickpocket unchanged).",
+      393:
+        "Piplup: |ability1=Torrent |abilityd=Competitive |abilitydcaption=Gen IX+ |abilityold=Defiant |abilityoldcaption=Gen V-VIII Hidden Ability -- hidden ability replaced Defiant with Competitive in Gen IX.",
+      394:
+        "Prinplup: |ability1=Torrent |abilityd=Competitive |abilitydcaption=Gen IX+ |abilityold=Defiant -- same Piplup-line hidden-ability change as #393 (Torrent unaffected).",
+      395:
+        "Empoleon: |ability1=Torrent |abilityd=Competitive |abilitydcaption=Gen IX+ |abilityold=Defiant -- same Piplup-line hidden-ability change as #393/#394.",
+      475:
+        "Gallade: |ability1=Steadfast |ability2=Sharpness |ability2note=<sup>Gen IX+</sup> |abilityd=Justified -- gained regular slot 2 (Sharpness) in Gen IX; hidden Justified unchanged.",
+      900:
+        "Kleavor: |ability1=Swarm |ability2=Sheer Force |abilityd=Sharpness -- hidden ability is Sharpness as of its Gen VIII (Legends: Arceus) debut per Bulbapedia's current infobox, but this project's gen8.json snapshot (generic/Sword-Shield-era derivation) carries PokeAPI's then-current Steadfast; gen9.json's PokeAPI-current value (Sharpness) matches Bulbapedia -- treated as a gen8 snapshot correction surfacing at the gen9 diff, not a real Gen VIII->IX game change.",
+      902:
+        "Basculegion: |ability1=Swift Swim |ability2=Adaptability |abilityd=Mold Breaker -- regular slot 1 is Swift Swim per Bulbapedia's current infobox (matches gen9.json); gen8.json's Rattled reflects the same kind of superseded generic-snapshot value as Kleavor above, not a documented Gen VIII->IX change.",
+      903:
+        "Sneasler: |ability1=Pressure |ability2=Unburden |ability2note=<sup>Gen IX+</sup> |abilityd=Poison Touch -- gained regular slot 2 (Unburden) in Gen IX; hidden Poison Touch unchanged.",
+      905:
+        "Enamorus: |ability1=Cute Charm |abilityd=Contrary -- Bulbapedia trivia: 'In Legends: Arceus's internal code, Incarnate Forme Enamorus's Ability is Healer instead of Cute Charm' -- gen8.json's generic snapshot carried that PLA-internal value (Healer); the true launch (and gen9/current) ability is Cute Charm, per Bulbapedia's infobox and PokeAPI current data."
+    });
   }
 }
 
