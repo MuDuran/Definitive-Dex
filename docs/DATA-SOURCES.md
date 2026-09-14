@@ -1772,3 +1772,724 @@ the English proper noun rather than inventing a translation —
 confirmed live (no Portuguese "In other languages" entry of any kind for
 Hisuian form; only a generic European `|pt=` line, not `|pt_br=`, for
 the Partner Pokémon page).
+
+## M16b — Alternate and battle-only formes with distinct data
+
+Data landed at `f394eea` (M16b-A/B); the resolver/runtime layer landed at
+`a60401d` (M16b-C, after four Opus review rounds) — see `docs/HANDOFF.md`'s
+M16b session record for the full incident history. Every dataset below
+extends the M16 forms layer (`src/data/forms/registry.json`,
+`gen{3..9}.json`) rather than replacing it; row/field counts are
+re-verified live against the committed files as of `a60401d`.
+
+### Registry additions (270 rows total, +75 over M16's 195)
+
+`src/data/forms/registry.json` — **270 rows**: regional 58, partner 2,
+**alternate 77** (55 non-battle-only + 22 `battleOnly: true`), mega 97,
+primal 2, gigantamax 34. `battleOnly: true` now appears on **23** rows
+total (the 22 new `kind: "alternate"` battle-only rows plus the
+pre-existing M16 regional row `darmanitan-galar-zen`) — any "battle forms"
+query must key on `battleOnly`, never on `kind`.
+
+**Classification rule (adjudicated, M16b-0 spike + Opus review).** Every
+PokeAPI non-default variety not already in the registry is `alternate` if
+its (types, stats, ability-slot-triples) differ from the species default
+**or** PokeAPI's `pokemon-form.is_battle_only` is true with a distinct
+sprite (the mechanical rule in the plan's G1 undercounted battle-only
+formes with identical data — Mimikyu Busted, Cramorant Gulping/Gorging,
+Morpeko Hangry — until this clause was added); `battleOnly: true` marks the
+in-battle-transformation subset. Corrected population: **alternate 53
+non-battle + 22 battleOnly = 75 new rows**, cosmetic **35** (up from the
+spike's naive 27 — Minior's 6 non-red core colours and Zygarde's 2
+ability-variant duplicates fold in here), on top of 131 total PokeAPI
+non-registry-non-default varieties (326 non-default varieties − 195 already
+in the M16 registry).
+
+**Minior collapse (Bulbapedia "Minior (Pokémon)" revid 4621989):**
+
+> `It is normally in its '''Meteor Form''', but when its [[HP]] is below half, its core becomes exposed.`
+
+The seven Core-colour rows carry identical stats/types/abilities and are
+modeled as **one** `minior-red` `battleOnly` row (`cosmeticVariants`: the
+other six colour slugs), not seven. **Direction trap:** PokeAPI's default
+variety is Meteor Form, but Showdown's plain `minior` key at the pinned SHA
+holds the *Core* stats (`otherFormes: ["Minior-Meteor"]`) — Minior is the
+sole reversal among all 22 battle-only pairs checked (Wishiwashi, Aegislash,
+Darmanitan, Palafin, Eiscue, Morpeko, Castform ×3, Cramorant ×2, etc. all
+agree with PokeAPI's direction). `forms-battleonly-direction-2026-09-14.json`
+pins the direction for all 23 `battleOnly` rows, not just the stat values,
+specifically to catch a Minior-shaped reversal.
+
+**Zygarde:** `zygarde-10` merges what PokeAPI records as two
+ability-variant rows (`zygarde-10`/`zygarde-10-power-construct`, identical
+stats/types, differing only Aura Break vs. Power Construct) into one
+registry row listing both non-hidden abilities; `zygarde-50-power-construct`
+(ability-only difference from the species default) is dropped as the base
+species, not a forme.
+
+**Gimmighoul Roaming** is `alternate`, not cosmetic as the plan's G1
+originally assumed — it differs on both stats and ability:
+
+```
+roaming   45/30/25/75/45/80   ability: run-away
+chest     45/30/70/75/70/10   ability: rattled
+```
+
+**`greninja-battle-bond` / `rockruff-own-tempo`** are `alternate` with
+`visuallyIdentical: true` (same sprite as the base; the difference is the
+ability only) — Bulbapedia treats both as distinct internal forms
+("Greninja (Pokémon)" revid 4628688; "Rockruff (Pokémon)" revid 4619727),
+so they are modeled rows, but the UI must not render a duplicate sprite
+tile for them.
+
+**Six new optional registry fields** (M16's registry had none of them):
+
+- `formId` (1 row) — `cherrim-sunshine` (`10038`). Species 421 has exactly
+  one PokeAPI *variety*; Sunshine Form is a `pokemon-form`, addressed by
+  its own form id, not a second variety — `/pokemon/cherrim-sunshine` does
+  not exist.
+- `baseForm` (2 rows, M16b-C) — `floette-mega` → `"floette-eternal"`.
+  Bulbapedia ("Floette (Pokémon)" revid 4624206, verbatim): *"Floette has
+  five [[#Form data|forms]], each named for the color of its flower:
+  '''Red Flower''', '''Yellow Flower''', '''Orange Flower''', '''Blue
+  Flower''', and '''White Flower'''. A particular Floette also has a
+  unique sixth form named '''Eternal Flower''', which first appeared in
+  {{g|X and Y}} but was not legitimately obtainable until {{g|Legends:
+  Z-A}}. Unlike regular Floette, it is not known to evolve into or from
+  any other Pokémon, but can [[Mega Evolution|Mega Evolve]] into '''Mega
+  Floette''' using the [[Floettite]]. Mega Floette was introduced in
+  Pokémon Legends: Z-A."* Mega Floette attaches only to Eternal Flower Floette,
+  never the five colour Floette; `meowstic-female-mega` →
+  `"meowstic-female"` (added at M16b-C alongside the resolver fix that
+  reads this field — see "Reviewer-forced corrections" in
+  `docs/HANDOFF.md`; Bulbapedia documents `meowsticfmega`/`meowsticmmega`
+  as gender-specific Mega Meowstic formes, so each must attach to its own
+  gender's base form, not the species generically). Both rows and the
+  rule that consumes them are cross-checked against a dedicated fixture,
+  `scripts/fixtures/forms-baseform-2026-09-14.json`.
+- `cosmeticVariants` (1 row) — `minior-red` lists its six sibling colour
+  Cores (see above).
+- `dataIdentical` (4 rows: `mimikyu-busted`, `cramorant-gorging`,
+  `cramorant-gulping`, `morpeko-hangry`) and `dataIdenticalExcept` (1 row:
+  `cherrim-sunshine` → `["legends-arceus"]`) mark battle-only rows with no
+  types/stats/abilities delta from their base, scoped per-game where the
+  identity doesn't hold everywhere — see the Legends: Arceus override
+  below.
+- `visuallyIdentical` (2 rows) — `greninja-battle-bond`,
+  `rockruff-own-tempo`: modeled rows whose sprite is the base form's, so
+  the UI must not render a duplicate tile for them (see above).
+
+**Ability-derivation rules (adjudicated):**
+
+- **Hidden Abilities do not exist before Generation V** — `buildGenFiles`
+  now strips any `H`-slot ability for `gen < 5`, closing a defect where
+  `gen4.json`'s Wormadam cloaks (species 413) carried Overcoat as a Gen IV
+  hidden ability; `gen3.json`/`gen4.json` are gated to assert zero
+  `isHidden: true` rows anywhere, not just on the pre-M16b population.
+- **A `battleOnly` forme's gen-9 abilities are forced to the Showdown chain
+  value, never PokeAPI's current (species-mirroring) list**, via
+  `FORCE_SHOWDOWN_ABILITIES_ALL_GENS` — closing a defect where
+  `darmanitan-zen`/`darmanitan-galar-zen` briefly carried Standard Mode's
+  Sheer Force/Gorilla Tactics alongside Zen Mode at gen 9. 21 of the 23
+  `battleOnly` rows already agreed with the Showdown chain before this
+  fix; 2 (both Darmanitan Zen rows) needed it.
+- **Showdown's slot `S` (its special/event ability slot) is allow-listed,
+  not blanket-merged.** `SLOT_S_ALLOWLIST`/`VF_SLOT_S_ALLOWLIST` (seeder
+  and gate, independently declared) admits it only for `zygarde-10`
+  (Bulbapedia: "Aura Break or Power Construct" is a genuine two-non-hidden-
+  ability presentation). `basculin-blue-striped` was found leaking an
+  undeclared slot-`S` "Reckless" into `gen5.json` — Bulbapedia ("Basculin
+  (Pokémon)" revid 4626363, verbatim): *"Blue-Striped Basculin initially
+  had access to another set of Abilities in {{game|Black and White|s}},
+  which is the same as Red-Striped Basculin's (having Reckless instead of
+  Rock Head). However, a Blue-Striped Basculin available in an [[in-game
+  trade]] in Pokémon White has the Ability Rock Head."* and *"Starting
+  with {{B2W2}}, Blue-Striped Basculin's first Ability was changed to Rock
+  Head."* — Reckless was Black/White-only and *replaced* Rock Head, not an
+  extra fourth ability; it is dropped from `gen5.json`, which now reads
+  Rock Head / Adaptability / Mold Breaker(H) only, matching PokeAPI's
+  `past_abilities` for generation-v.
+- **Mega/Primal ability rule** (M16, restated): Bulbapedia's `abilitym`
+  infobox field wins where present. Unchanged this milestone.
+
+**Labels (63 new M16b keys: 57 cited, 6 confirmed-absent).**
+`labels.json` grows from M16's 17 keys to **80** real keys (83 including
+the file's three provenance-comment entries, two of them added this
+milestone). Of the 63 new M16b keys, **57** carry a
+live-fetched Bulbapedia `pt`/`pt_br` citation; **6** are honest English
+fallbacks, each with its own live-verified absence proof rather than a
+stretched or wrongly-scoped citation: `femaleForm`/`ownTempoForm` (M16b-A
+— no per-form language table exists at all on the relevant species pages)
+and `tenPercentForme`/`completeForme`/`coreForm`/`unbound` (the latter
+four reclassified during the M16b-C review rounds from a citation that
+looked valid but wasn't species-agnostic — e.g. `tenPercentForme`'s only
+attested Bulbapedia string is *"Zygarde Forma 10%"*, with the species name
+baked in, and no bare "Forma 10%" exists anywhere on the page; `coreForm`
+similarly had only a colour-specific `"Núcleo Vermelho"` on record, not a
+Core-Form-in-general term). Three `zaVariant` entries (`smallSize`,
+`largeSize`, `superSize`) carry the Legends: Z-A Pumpkaboo/Gourgeist
+rename — `superSize.zaVariant` reads **"Jumbo Variety"**, not "Super
+Variety" (Bulbapedia "Pumpkaboo (Pokémon)" revid 4611261).
+
+**Independent re-derivation (both review rounds).** A from-scratch parser
+of the pinned Showdown SHA (`bb179fbf8449e3c31632bd56f671ffb4404fa6e7`)
+plus live PokeAPI, applying every rule above, found **0 diffs across all
+270 registry rows × up to 7 generations (658 row-generations)** after the
+fixes landed. `verify-forms.mjs`'s own offline banner now reads
+"independent full Showdown chain re-derivation (gen3-9 types/stats/
+abilities)" — gens 3–5 (46 rows: gen3 6 + gen4 16 + gen5 24, all newly
+created this milestone) are content-gated for the first time, not merely
+coverage-checked as in the first implementation pass.
+
+### Per-generation form data (6 / 16 / 24 / 84 / 120 / 172 / 236 rows, cumulative)
+
+`gen3.json` **6**, `gen4.json` **16**, `gen5.json` **24**, `gen6.json`
+**84**, `gen7.json` **120**, `gen8.json` **172**, `gen9.json` **236** rows
+(each cumulative, `introducedGen <= gen`, row counts confirmed live from
+each file's own array length 2026-09-14). Gen 3–5 are the generations
+M16b-A newly seeds (Deoxys and Castform debut in Gen III); gen 6–9 extend
+M16's existing per-gen files with the 75 new registry rows.
+
+**Cherrim / Legends: Arceus (the one game-scoped stat override outside
+Legends: Z-A).** `src/data/forms/overrides/legends-arceus.json` — same
+shape as `overrides/legends-za.json` — carries Cherrim Sunshine's PLA-only
+stat block, Bulbapedia "Cherrim (Pokémon)" revid **4619731**, verbatim:
+
+> `In [[Pokémon Legends: Arceus]] only, Sunshine Form has different base stats from Overcast Form (to account for the lack of {{a|Flower Gift}} due to the game not featuring {{Abilities}}). In all other games, Overcast Form and Sunshine Form have the same base stats.`
+
+followed immediately (same wikitext block, no splicing) by the shipped
+`statBlockQuote`, verbatim as stored (newline-separated, matching the
+wikitext's own formatting):
+
+```
+{{BaseStats
+|type=Grass
+|HP=70
+|Attack=90
+|Defense=70
+|SpAtk=87
+|SpDef=117
+|Speed=85}}
+```
+
+— **70/90/70/87/117/85** in Legends: Arceus vs. **70/60/70/87/78/85** in
+every other game (`gen4.json`…`gen9.json` all carry the latter — the
+override is a game-scoped layer on top of the per-gen data, not a
+generation-layer change). `registry.json`'s `cherrim-sunshine` row was
+corrected from a blanket `dataIdentical: true` (which would have told
+M16b-C's UI Sunshine Form is always identical to Overcast, false under
+Legends: Arceus) to `dataIdenticalExcept: ["legends-arceus"]`.
+
+**Rotom's Gen IV typing.** Bulbapedia "Rotom (Pokémon)" revid **4628727**,
+verbatim: *"In [[Generation IV]], Rotom had {{t|Ghost}} as its secondary
+[[type]] regardless of its form."* — all five appliances are
+Electric/Ghost at gen4, diverging to Electric/Fire/Water/Ice/Flying/Grass
+from gen5 on (stats 50/65/107/105/107/86 unchanged across every
+generation).
+
+### Legends: Z-A alternate-form learnsets (26 form blocks, up from 16)
+
+`src/data/learnsets/legends-za.json` — `species` array unchanged (364
+entries); `forms` array **16 → 26** (+5 non-regional alt-forms:
+`meowstic-female`, `indeedee-female`, `toxtricity-low-key`,
+`hoopa-unbound`, `floette-eternal`; +5 Rotom appliances: `rotom-heat`,
+`rotom-wash`, `rotom-frost`, `rotom-fan`, `rotom-mow`), closing the 5 Z-A
+alt-form learnset gaps M16 left open and retiring
+`caveats.zaLearnsetBaseForm` for all but the cases the field never covered
+in the first place.
+
+**Live M16 defect fixed: base Rotom's Z-A learnset.**
+`{{learnlist/levelZA}}` rows carry a form-restriction tag at **field 8**
+(`{{tt|*|Heat Rotom}}`, etc.) that M16's seeder discarded, so base Rotom's
+shipped Z-A page showed all five appliance-exclusive moves at level 1.
+Bulbapedia "Rotom (Pokémon)" revid 4628727, the five restricted rows,
+verbatim:
+
+```
+{{learnlist/levelZA|1|10|Overheat|Fire|Special|130|10|{{tt|*|Heat Rotom}}|''}}
+{{learnlist/levelZA|1|10|Hydro Pump|Water|Special|110|12|{{tt|*|Wash Rotom}}|''}}
+{{learnlist/levelZA|1|10|Blizzard|Ice|Special|110|12|{{tt|*|Frost Rotom}}|''}}
+{{learnlist/levelZA|1|10|Air Slash|Flying|Special|75|7|{{tt|*|Fan Rotom}}|''}}
+{{learnlist/levelZA|1|10|Leaf Storm|Grass|Special|130|10|{{tt|*|Mow Rotom}}|''}}
+```
+
+Base Rotom's levelUp **19 → 14** rows, TM **30 → 27** rows (3 restricted
+TM rows: TM050 Overheat / TM096 Hydro Pump / TM105 Blizzard), each
+appliance form built as base + its own restricted row(s). Field 9 (a
+`'''`/`''` quote wrapper) marks STAB-for-this-form-only, distinct from
+field 8's form-restriction tag — the two are easy to conflate and only
+field 8 gates which appliance a row belongs to. A second page anomaly is
+handled directly: Rotom's Z-A **TM** section is mis-headed with the
+`levelh` (level-up) template rather than `tmZA`'s own header, a Bulbapedia
+authoring error the seeder's "recovered block" path detects and logs
+rather than silently dropping the 27 TM rows.
+
+**Content-gated, not count-only.** All 26 form blocks — the 16 M16
+regional forms, the 5 new alt-forms, and the 5 Rotom appliances — are
+compared move-by-move and TM-by-TM against a live re-parse
+(`verify-learnsets.mjs`); an earlier pass compared row *counts* only,
+which let a same-length move substitution ship silently (closed for all 26
+blocks, including the Rotom appliances, which use a structurally different
+derivation path — field-8 filtering plus the mis-headed-TM-block recovery
+— and needed their own explicit sequence check).
+
+**Shared-block indices confirmed from the page structure itself**, not
+merely asserted: Toxtricity, Hoopa and Floette each have 2 level-up
+headers but only 1 TM header (Low Key/Unbound/Eternal share their
+counterpart's TM list); Meowstic and Indeedee have 2 of each. Every
+index-1 choice is backed by the section heading immediately above the
+block (e.g. Toxtricity `level[1]` ← "Low Key Form").
+
+### Dex-list forms (24 dexes, 390 modeled rows, up from 200)
+
+`src/data/forms/dex-forms.json` — **390** modeled (non-`"base"`) rows
+across all **24** Pokédexes (up from M16's 200 across 12 form-bearing
+dexes), independently re-parsed and pinned per dex in
+`verify-form-availability.mjs`'s `PINNED_COUNTS`, which now covers all 24
+dexes rather than the 12 that carried rows before M16b.
+
+**Two parser defects found and fixed, both affecting Generation III:**
+
+1. **Deoxys and Castform's Gen III `hoenn` dex rows were silently
+   dropped.** Bulbapedia's *List of Pokémon by Hoenn Pokédex number in
+   Generation III* (revid 4582017) carries these forme rows with a
+   `form=` code and **no `<small>` label** (`{{MSP/3|386|Deoxys}} /
+   |form=A / |form=D / |form=S`, and 351 `|form=S/R/H`). The parser only
+   read labels from `<small>` tags, so all four Deoxys and all four Castform
+   rows resolved to `label:"base"`, collapsed to a single `base` row, and
+   were silently absent from both the modeled set **and** the `unmodeled`
+   disclosure. Fixed by keying 386 off its `formCode` (A/D/S) and 351 off
+   its `formCode` (S/R/H) whenever no `<small>` label exists; `hoenn` now
+   carries **6** modeled rows (`base`/Deoxys-Attack/-Defense/-Speed,
+   `base`/Castform-Sunny/-Rainy/-Snowy), added to `PINNED_COUNTS`.
+2. **Unown's 25 letter-form rows in `original-johto`** carry the same
+   `form=`-code-no-`<small>`-label shape and are correctly classified
+   `cosmetic` once the formCode-aware branch exists.
+
+**Floette's species-default row was misclassified `cosmetic`, leaving no
+`base` row at all.** `slugFor`'s Floette branch matched Eternal Flower
+explicitly, then fell through to `{class: "cosmetic"}` for every other
+label including the unqualified "Red Flower" default row — unlike every
+sibling species, which keeps its default as `base`. Consequence: three
+dexes (`kalos-central`, `updated-alola`, `lumiose-city`) shipped
+`670 → rows: ["floette-eternal"], primary: "floette-eternal"` — Floette's
+X/Y and Ultra Sun/Ultra Moon pages would have defaulted to, and offered
+only, Eternal Flower Floette, contradicting this same milestone's own
+exclusion of Eternal Flower from those games (see the exceptions table
+below). Fixed by mapping the unqualified/"Red Flower" row to `"base"`
+before the cosmetic fallback; all three dexes now carry
+`rows: ["base", "floette-eternal"], primary: "base"`.
+
+**`unmodeled` backlog, reclassified.** 421 cosmetic / 46 cap / 76 excluded
+rows (up from M16's smaller unmodeled population, growing with the Unown
+and Floette reclassifications above plus the newly-parsed pre-Gen-VIII
+dexes). `cap` = species 25 (Pikachu) only; `excluded` = 493 Arceus / 649
+Genesect / 773 Silvally / 890 Eternatus only (per-decision exclusions, not
+data gaps).
+
+### Availability exceptions (51 rows, 33 `verifiedNoExceptionNeeded` entries)
+
+`src/data/forms/form-availability-exceptions.json` — its own `_schema`
+states the rule this file exists to patch:
+
+> This file patches PER-GAME facts on top of registry.json's
+> introducedVersionGroup + a plain "introduced at or before this version
+> group, within the same generation-ordering" rule. It exists because that
+> plain rule is not sufficient in three ways: (1) a form can be excluded
+> from an earlier game in the SAME Pokedex/generation as a later game that
+> has it (Rotom appliances: Diamond/Pearl share Platinum's dex but do NOT
+> have them); (2) a remake can carry a feature its own remade games lacked
+> (BDSP has Rotom appliances and Giratina Origin; Diamond/Pearl did not);
+> (3) one species has a different DEFAULT form per game within one
+> generation (Deoxys, Generation III).
+
+**Row kinds:** `excludeGames`, `includeGames`, `perGameDefault` (with
+`defaults{gameId→slug|"base"}` and `onlyFormInGame`),
+`introducedVersionGroupOverride` (with `correctedVersionGroup`) — plus a
+`dlc` tag (below) and a `verifiedNoExceptionNeeded[]` array recording
+species that were checked and found to need no row. `includeGames`
+overrides both the plain version-group rule and any `excludeGames` row for
+the same slug — the only way BDSP's pokédex (which is plain
+`original-sinnoh`, carrying none of these forms as dex rows) can still
+grant Rotom appliances, Giratina Origin and Shaymin Sky, and the only way
+Giratina Origin reaches Scarlet/Violet.
+
+**Deoxys, Generation III (`fx-001`) — the headline `perGameDefault` row.**
+Bulbapedia "Deoxys (Pokémon)" revid **4621536**, one contiguous block, no
+splicing:
+
+> `In [[Generation III]], Deoxys's forms are game-specific, such that it will always be in one particular form while in the player's possession (although it will always be in Normal Forme in the {{pkmn2|wild}}). Its form can only be changed by [[Trade|trading]] it to a different game.`
+
+`defaults`: Ruby/Sapphire → Normal (`base`), FireRed → Attack, LeafGreen →
+Defense, Emerald → Speed, each also the game's `onlyFormInGame` (no
+switcher in Gen III — the form is fixed per cartridge). The nuance the
+plan's G3 missed: a **wild** Deoxys is Normal Forme in every Gen III game;
+the per-game default applies only once it is in the player's possession.
+
+**BDSP source conflict, adjudicated.** Serebii's BDSP "Form Change" page
+lists only Rotom/Deoxys/Shaymin (Giratina absent); Bulbapedia says
+Giratina Origin **is** obtainable in BDSP and wins per the G9 hierarchy —
+"Giratina (Pokémon)" revid 4610915: *"From Platinum to {{pkmn|Brilliant
+Diamond and Shining Pearl}}, it transforms into its Origin Forme while
+holding a [[Griseous Orb]]."*, corroborated by "Griseous Orb" revid
+4596946's own BDSP acquisition row (`| [[Ramanas Park]] (after defeating
+{{form|Giratina|Origin Forme}} Giratina)`). Serebii's Form Change page is
+simply incomplete — it enumerates location/mechanic-triggered form
+changes, not item-hold ones. Dialga/Palkia Origin remain genuinely
+**absent** from BDSP (no acquisition row for either Orb in that game).
+
+**Shaymin Sky in BDSP** — upgraded from an inferred call to a direct
+citation: Bulbapedia "Gracidea" revid **4558089**, Locations table's
+`{{gameabbrev8|BDSP}}` row: `| [[Floaroma Town]] (show a {{p|Shaymin}})`,
+plus the item's own effect text: *"When used from the [[Bag]] on a Land
+Forme {{p|Shaymin}}, the Gracidea changes it into Sky Forme."*
+
+**Gender-forme exceptions** (Meowstic, Indeedee, Basculegion, Oinkologne
+females) each cite the strongest available source per species: Indeedee's
+own `===Forms===` section (revid 4629781, verbatim: *"Male and female
+Indeedee [[Gender#Indeedee|differ by moves]] they learn and their stat
+spreads. Male Indeedee can have {{a|Inner Focus}} as an ability, while
+female Indeedee can have {{a|Own Tempo}}."*); Oinkologne's Trivia section
+(revid 4628385: *"Oinkologne is the only Pokémon to have a [[signature
+Ability]] for only one of its genders."* plus a second trivia line,
+verbatim: *"Furthermore, it is the only Pokémon with gender differences to
+learn the same moves at different levels."*);
+Basculegion, which has neither a Forms section nor usable Trivia lines,
+is documented with `sourceNote: "No form-data section exists on this page
+to quote"` rather than a weak or misleading citation — the project's
+`sourceNote` field exists precisely so a row can honestly say "no quote
+available" instead of stretching one. (An earlier draft let a citation
+string start with `"("` as an informal way of flagging a non-quote; that
+silently bypassed the byte-verbatim gate for any future row and was
+replaced by the dedicated `sourceNote` field, gated to never coexist with
+a `source.quote`.)
+
+**Basculin (Blue-Striped) exclusion asymmetry, disclosed not fixed.**
+`fx-024`/`fx-025` exclude `basculin-blue-striped` from `ultra-sun`, but
+`"base"` (Red-Striped) is not itself a registry slug, so it cannot be
+excluded from `ultra-moon` the same way — Red-Striped Basculin will show
+as available in Ultra Moon even though the asymmetry Bulbapedia documents
+runs the other direction. Recorded as a known gap (no
+`baseFormExcludeGames` mechanism exists yet). The equivalent Legends:
+Arceus case **is** correctly handled: `fx-038` cites Basculin's own PLA
+availability row (revid 4626363, line 241 — verified in context, not a
+splice) stating only White-Striped locations, followed by its own shipped
+quote, verbatim: `Unobtainable <small>('''Red/Blue-Striped Forms''')</small>}}`,
+and the M16b-C resolver rule (below)
+withholds the implicit `"base"` for exactly this species/game pair, since
+`"base"` is reasoned about by dex/pokédex evidence rather than an
+exceptions row — `/pokemon/550?game=legends-arceus` renders White-Striped
+only, with no Standard Form link.
+
+**26 additional rows, `fx-027`…`fx-052` (M16b-C), from an explicit audit
+of every (alternate/battle-only slug × BDSP/Legends: Arceus/Sword-Shield/
+Scarlet-Violet/Legends: Z-A) pair — 81 pairs audited, gated to "zero
+uncovered (form, game) pairs across the 6 curated-availability game
+families".** Selected facts, each independently byte-verified against the
+pinned revid: Wormadam cloaks' Sinnoh-dex-driven `includeGames` for
+Brilliant Diamond/Shining Pearl/Legends: Arceus (`fx-027`, revid
+**4611530**) — the one row whose `includeGames` branch is genuinely
+load-bearing, unlike the earlier Rotom/Giratina rows, which turned out to
+be redundant with plain cross-generation reachability (see the resolver
+rule below); Cherrim Sunshine obtainable in Sword/Shield via Max Raid
+Battles (`fx-029`, revid 4619731 — the Max Raid detail licenses Cherrim's
+*presence*, not the form specifically, since Overcast/Sunshine is an
+intrinsic weather-driven mechanic in every game with Abilities); Rotom
+appliances via Ginkgo Guild NPC Ginter in Legends: Arceus (`fx-030`…
+`fx-034`, revid 4628727, shipped quote verbatim: *"In {{g|Legends:
+Arceus}}, an appliance may sometimes be sold by [[Ginter]] of the
+[[Ginkgo Guild]]"* — the full wikitext sentence continues ("; after being
+purchased, it is placed in the player's quarters in Jubilife Village.")
+but the shipped, gate-verified quote itself stops at "Ginkgo Guild",
+corroborated by the same page's line 1125 naming PLA as the one Gen VIII
+exception where an appliance-less Rotom stays Electric/Ghost);
+Pumpkaboo/Gourgeist sizes under Legends: Z-A (`fx-042`/`fx-043`, revid
+4611261, shipped quote verbatim: *"'''[[Jaune District]]:''' [[Wild Zone
+15]] <small>('''Medium/Small Varieties'''{{Sup/t|D}}, '''Large/Jumbo
+Varieties'''{{Sup/t|N}})</small>}}"* plus a
+Mega Dimension "All Sizes" entry); Oricorio's four styles under
+Scarlet/Violet (`fx-048`/`fx-049`, revid 4611200, naming Pom-Pom/Baile/
+Pa'u/Sensu each their own SV location, with Baile as the species default).
+Sourced from 13 Bulbapedia pages spanning Wormadam (4611530), Cherrim
+(4619731), Rotom (4628727), Giratina (4610915), Shaymin (4611333) +
+Gracidea (4558089), Basculin (4626363), Tornadus (4620820), Pumpkaboo
+(4611261), Zygarde (4628672), Oricorio (4611200), Rockruff (4619727),
+Cramorant (4611718) — 25 of 25 quotes independently byte-verified.
+
+**Toxel's evolution level (13/12 nature split — see form-evolutions below)
+and DLC tagging** are cross-referenced from this same file; `fx-016`/
+`fx-017` (Tornadus Therian excluded from black/white) were merged into one
+row with a `sources[]` array once found to cite the same fact twice.
+
+**DLC tag — a UI badge, never a gate on availability.** `dlc` values
+`the-isle-of-armor | the-crown-tundra | the-teal-mask | the-indigo-disk |
+mega-dimension`, same vocabulary `mega-availability.json` already uses.
+Tagged today: `urshifu-rapid-strike` (+ its Gigantamax rows, `rows[]`),
+`calyrex-ice`/`calyrex-shadow`, `ogerpon-*-mask` (all four),
+`terapagos-terastal`/`-stellar` (the latter four via
+`verifiedNoExceptionNeeded[]`, each with `alsoAppliesTo` siblings),
+`basculin-white-striped` under scarlet/violet (`rows[]`, `fx-025`). **The
+tag must never gate availability** — Sword/Shield and Scarlet/Violet ship
+this project's post-DLC curated move/species rosters
+(`sword-shield-post-crown-tundra`, `scarlet-violet-post-indigo-disk`), so
+a DLC-tagged form must render **available** under those game ids, with the
+tag only driving a "requires The Teal Mask"-style UI badge.
+
+**M16b-A/B shipped the tags; M16b-C is what wires them to the page.**
+`registry.ts`'s exceptions index originally built `EXCEPTIONS_BY_SLUG`
+from `rows[]` only, so `dlcTagForForm()` could never resolve a tag stored
+in `verifiedNoExceptionNeeded[]` (4 of the 5 tagged families) or read an
+`alsoAppliesTo` sibling, and `BattleFormsSection` hardcoded its badge
+condition to the single literal `"mega-dimension"` — so even the one
+`rows[]`-stored tag (`basculin-white-striped`) rendered no badge. Fixed by
+indexing both arrays and generalizing the badge to any tag, gated by
+`game.evolutionVersionGroups` containing that DLC's own version group
+(e.g. `basculin-white-striped` renders "· The Teal Mask" under
+scarlet/violet, and correctly renders **no** badge under legends-arceus,
+where the Teal Mask VG doesn't apply) via `forms.dlcBadge.*` in both
+locales. Gated by `R2-4` (the DLC oracle: `dlcTagForForm` returns the
+expected id for all 11 known DLC-gated slugs, including the
+`alsoAppliesTo` siblings) plus the pre-existing verify-form-availability
+DLC-membership oracle (every `dlc`-tagged slug's only Gen VIII/IX
+pokédex membership is that DLC's own dex — the 26 mega/primal-only
+DLC-tagged slugs are correctly `SKIP`ped here, since Mega/Primal rows are
+never dex-forms members).
+
+**Serebii cross-check, corrected scope (G9).** Serebii has **one dex per
+generation**, never per game — `pokedex-swsh` covers Sword, Shield, BDSP
+*and* Legends: Arceus; `pokedex-sv` covers Scarlet, Violet *and* Legends:
+Z-A; there is no dex section at all for Emerald, FireRed/LeafGreen,
+Platinum, HGSS, Black 2/White 2, ORAS, USUM, Let's Go, or any pairing more
+specific than its six generation buckets (I–VI use `NNN.shtml` numeric
+URLs; VII–IX use `/<slug>/`). Alternate formes have no URL of their own —
+they live on the base species page under an "Alternate Forms" or "Gender
+Differences" heading. **Confirmed pattern table:**
+
+| Generation | Section | URL form |
+|---|---|---|
+| I | `pokedex` | `NNN.shtml` |
+| II | `pokedex-gs` | `NNN.shtml` |
+| III (RS/E/FRLG) | `pokedex-rs` | `NNN.shtml` |
+| IV (DP/Pt/HGSS) | `pokedex-dp` | `NNN.shtml` |
+| V (BW/B2W2) | `pokedex-bw` | `NNN.shtml` |
+| VI (XY/ORAS) | `pokedex-xy` | `NNN.shtml` |
+| VII (SM/USUM/LGPE) | `pokedex-sm` | `NNN.shtml` |
+| VIII (SwSh/BDSP/PLA) | `pokedex-swsh` | `/<slug>/` |
+| IX (SV/Legends: Z-A) | `pokedex-sv` | `/<slug>/` |
+
+Serebii is therefore used as a **generation-level data cross-check**
+(types/stats/abilities/movesets) and a **game-section** (not dex) source
+for per-game location claims outside the dex proper (e.g. its
+`/legendsz-a/`, `/legendsarceus/`, `/brilliantdiamondshiningpearl/`
+sections) — it cannot independently corroborate a per-game
+forme-availability row for the eleven games with no dex section of their
+own. Every Bulbapedia forme-data fact this milestone checked against
+Serebii's per-generation dex agreed except the BDSP Giratina Origin case
+above (adjudicated to Bulbapedia).
+
+**Quote hygiene.** `form-availability-exceptions.json` carried **57** cited
+quotes at M16b-B (`f394eea`) and carries **114** today; `form-evolutions.json`
+carries **132**. All 246 are gated byte-verbatim (`content.includes`) against
+the frozen `scripts/fixtures/bulba-pages-2026-09-14/` set on every run, with a
+live `?revids=` spot re-fetch on top (10 form-evolution rows + 3 exceptions
+rows per run) — closing the M16b-0 spike's own systemic defect (5 of 19 spike
+quotes failed a byte-comparison; every M16b quote now ships through a
+`content.includes(quote)` gate rather than a hand-copied, de-formatted
+transcription).
+
+### Form evolutions (124 rows, 31 `inferred`)
+
+`src/data/forms/form-evolutions.json` — **124** rows (`rowCount` field
+matches `rows.length`), up from M16's 99; 25 new rows (`fe-096`…`fe-120`),
+0 removed, 0 changed. `inferredRows`: **31**, unchanged in count from M16
+(the new rows are all directly cited, not extended past their citations).
+
+**Toxel → Toxtricity, the corrected nature split.** Bulbapedia "Toxel
+(Pokémon)" revid **4628720**, shipped `fe-109`/`fe-110` quote, verbatim:
+*"It [[Evolution|evolves]] into {{p|Toxtricity}} starting at [[level]]
+30."* and, from "Toxtricity (Pokémon)" revid **4628721**, verbatim:
+
+> `*Toxel will evolve into Amped Form Toxtricity if its Nature is Hardy, Brave, Adamant, Naughty, Docile, Impish, Lax, Hasty, Jolly, Naive, Rash, Sassy, or Quirky.`
+> `*Toxel will evolve into Low Key Form Toxtricity if its Nature is Lonely, Bold, Relaxed, Timid, Serious, Modest, Mild, Quiet, Bashful, Calm, Gentle, or Careful.`
+
+**The split is 13/12 of Pokémon's 25 natures, not a symmetric 12/12/24** —
+an error the M16b-0 spike repeated from the original plan brief. `fe-109`
+(Amped, 13 natures)/`fe-110` (Low Key, 12 natures) both carry
+`"level": 30` (missing from an earlier pass, since fixed) and the two
+lists are gated to be disjoint and to union to exactly the 25 canonical
+nature names, each cross-checked against the cited quote.
+
+**Toxel/Toxtricity and Gimmighoul/Gholdengo's `legends-za` coverage.**
+Both pairs are members of the Legends: Z-A `hyperspace` dex
+(`src/data/dex/hyperspace.json`), and their nature/coin evolutions need no
+trading — `fe-109`/`fe-110` and `fe-120` all cite a Bulbapedia
+Mega-Dimension availability-table entry (Hyperspace Lumiose). `fe-120`'s
+own note discloses the inference honestly: the Z-A citation names *Chest*
+Form only; extending it to Roaming Form rests on the species page's
+universal-mechanic statement plus `dex-forms.json`'s own
+`hyperspace/999 → [base, gimmighoul-roaming]` row, "not a direct per-game
+confirmation".
+
+**Z-A trade evolutions — Pumpkaboo → Gourgeist remains a documented gap,
+not silently inferred.** Same shape as M16's Slowpoke→Slowking/
+Scyther→Scizor Z-A trade gap: Bulbapedia's "Trade" article never mentions
+Legends: Z-A, so whether ordinary trading works there at all is
+undetermined. `COVERAGE_EXEMPTIONS` holds this pair to the same disclosure
+standard as the pre-existing Scyther/Scizor Z-A exemption.
+
+**Rockruff/Lycanroc, form-aware for the first time.** Bulbapedia
+"Rockruff (Pokémon)" revid **4619727** distinguishes a **version-locked,
+time-independent** Gen VII rule from a **time-of-day** rule from Gen VIII
+on:
+
+> `In [[Generation VII]], Rockruff only evolves into Midday Form Lycanroc in {{pkmn|Sun and Moon|Pokémon Sun}} and {{pkmn|Ultra Sun and Ultra Moon|Ultra Sun}}, and Midnight Form Lycanroc in {{pkmn|Sun and Moon|Pokémon Moon}} and {{pkmn|Ultra Sun and Ultra Moon|Ultra Moon}}.`
+
+`fe-100`/`fe-101` (Sun/Ultra Sun → Midday, Moon/Ultra Moon → Midnight) are
+correctly a bare `{kind:"level",level:25}` with the version lock carried
+in `games`, not a `levelDay`/`levelNight` split — Gen VII genuinely has no
+time-of-day dependency for this pair, only a version lock. `fe-102`
+(`levelDay`)/`fe-103` (`levelNight`), Sword/Shield/Scarlet/Violet, and
+`fe-104` (`levelDusk`, Own Tempo Rockruff → Dusk Lycanroc,
+Ultra Sun/Ultra Moon/Sword/Shield/Scarlet/Violet) model the real
+time-of-day mechanic Gen VIII+ introduces. The per-game dusk windows
+genuinely differ (USUM 5:00–5:59 PM in-game clock, Sword/Shield 7:00–7:59
+PM real time, Scarlet/Violet 3 minutes of a 72-minute cycle) and are
+deliberately not modeled at that granularity — the evolution method stays
+"level up at dusk", not a per-game clock window.
+
+**New `EvoMethod` kinds required a runtime addition, not just a data
+row.** `fe-104` (`kind: "levelDusk"`) and `fe-109`/`fe-110`
+(`kind: "nature"`) reference method kinds that did not exist in
+`src/lib/evolution.ts`'s `EvoMethod` union when the rows first landed —
+because `EvolutionChainView.tsx`'s form-overlay path casts through
+`as unknown as EvoMethod`, this was **not** a compile error but a runtime
+`Unhandled EvoMethod kind` throw the moment a Toxel or Own-Tempo-Rockruff
+page rendered its Evolution section under an affected game. Closed by
+adding both kinds (`levelDusk: {level}`, `nature: {level, natures[]}`) to
+the real `EvoMethod` union, a `case` for each in `methodLabel`, and
+`evolutionMethods.levelDusk`/`.nature` to **both** `messages/en.json` and
+`messages/pt.json`; the gate's kind-membership check was rewritten to
+derive its expected-kinds set directly from `evolution.ts` (parsed as
+text) rather than a hand-maintained list that could silently drift ahead
+of the runtime again.
+
+**Kubfu → Urshifu, form-aware for the first time.** `fe-117`/`fe-118` add
+`useItem` (Scroll of Darkness/Scroll of Waters) rows alongside the
+existing tower-trigger species-level method — PokeAPI's `evolution_details`
+for chain 470 carries both `tower-of-darkness`/`tower-of-waters` triggers
+and `use-item` triggers naming the scrolls; the scroll-based route was
+previously unmodeled at all (its trigger kind fell to `unknown` and was
+pruned from the species-level chain before M16b).
+
+**Basculegion gender rows render identically today.** `fe-113`
+(male)/`fe-114` (female) differ only by a `gender` field on a shared
+`recoilDamage` method (`min_damage_taken: 294`, PokeAPI-confirmed);
+`methodLabel`'s `recoilDamage` case renders only `{damage}`, with no
+gender-aware wording yet — a disclosed UI gap, not a data error.
+
+### Adjudication rules summary (this milestone)
+
+- **Classification scope**: PokeAPI (types, stats, ability-slot triples)
+  difference from the species default, **or** `is_battle_only` with a
+  distinct sprite — see "Registry additions" above.
+- **Battle-only direction**: pin which form is the outside-battle default
+  per pair, not just its stats — Minior is the one reversal among 23 pairs
+  checked — see "Registry additions" above.
+- **Hidden Abilities**: none before Gen V, enforced on the newly-seeded
+  gen3/gen4 files exactly as M16 already enforced it on the species-level
+  data — see "Registry additions" above.
+- **Forced-Showdown-abilities rule**: a `battleOnly` row's gen-9 abilities
+  come from the Showdown chain, never PokeAPI's current (species-mirroring)
+  list — see "Registry additions" above.
+- **Slot `S` (Showdown's special/event ability slot)**: allow-listed per
+  slug (`zygarde-10` only today), never blanket-merged — see "Registry
+  additions" above.
+- **PLA/Z-A game-scoped stat overrides**: `overrides/legends-arceus.json`
+  and `overrides/legends-za.json` both patch specific slugs' stats for one
+  game only, cited verbatim, layered on top of (not instead of) the
+  per-generation data — see "Per-generation form data" above.
+- **Dex-list parsing**: both wikitext syntaxes, on every page, **and** a
+  `formCode`-keyed fallback when no `<small>` label exists (Hoenn Gen III,
+  Unown) — see "Dex-list forms" above.
+- **The resolver rule — final, post-four-review-rounds shape (M16b-C)**:
+
+  > `available(slug, game) = speciesInGame(speciesId, game) ∧ (`
+  > `   includeGames(slug, game)                               // wins outright, vetoes nothing above it`
+  > `   ∨ ( ¬excludeGames(slug, game) ∧ (`
+  > `         dexFormsRow(slug, game)                          // Pass 1: a revid-pinned dex row is its own citation`
+  > `         ∨ vgReachable(introducedVersionGroup, game) ) ) )`
+
+  `verifiedNoExceptionNeeded` is **not** a free-standing disjunct here — it
+  is consumed *inside* `vgReachable` itself: for a cross-generation form
+  under a curated-availability game (BDSP/Let's Go/PLA/Sword-Shield/
+  Scarlet-Violet/Legends: Z-A) it is the *only* way the plain reachability
+  floor applies; a mainline game inherits every earlier generation
+  unconditionally regardless of `verifiedNoExceptionNeeded`. So a
+  dex-forms.json row and plain mainline reachability are each independent,
+  affirmative sources of evidence that suffice on their own;
+  `includeGames` wins outright over everything, including a same-slug
+  `excludeGames` row; and `excludeGames` vetoes only the dex-row/
+  reachability path, never an `includeGames` row for the same slug
+  (`src/lib/forms/registry.ts:425`'s `formExceptionGate`: `includeGames`
+  is checked and returned first, `excludeGames` second, `vgReachable`
+  last). **The first-shipped draft of this rule derived availability
+  from `introducedVersionGroup`/exceptions only** — dex-forms.json
+  supplied row order and `primary` alone, never availability itself — on
+  the reasoning that Deoxys in FireRed/LeafGreen, Shaymin Sky in Platinum
+  and Hoopa Unbound in Omega Ruby/Alpha Sapphire are National-dex-only in
+  their introducing games with no dex row anywhere. **That reasoning was
+  right for those three species but wrong as a general rule**: it silently
+  refused every regional form whose *only* evidence is a dex-forms.json
+  row and which the fx-027…fx-052 curated-game audit never covered (30+
+  regional slugs across Sword/Shield/Scarlet/Violet/Legends: Z-A/Legends:
+  Arceus, including all 16 Legends: Z-A regional forms with a captured
+  learnset block). **A dex-forms.json row is now treated as a per-game
+  citation in its own right** — see `docs/HANDOFF.md`'s "reviewer-forced
+  corrections" (R2-1) for the full incident and the Pass-1/Pass-2
+  distinction that resolved it. `vgReachable` itself is unchanged: **set
+  membership** against `games.ts`'s `evolutionVersionGroups` (falling back
+  to a within-generation ordering), never a raw version-group-id
+  comparison — PokeAPI's own ids are not chronological within a generation
+  (`firered-leafgreen` is id 21, `black-white` is id 11, despite Gen III
+  predating Gen V), and a naive id-ordered rule would also make DLC formes
+  like Ogerpon's masks (`the-teal-mask`) or Terapagos (`the-indigo-disk`)
+  unreachable in base Scarlet/Violet.
+
+  **`"base"` is reasoned about by a separate, parallel mechanism**, since
+  it is not itself a registry row: it is offered whenever *any* dex
+  listing the species doesn't deliberately exclude it, where "listing the
+  species" includes both an explicit dex-forms.json row **and** plain
+  pokédex-species-list membership with no dex-forms row at all (a species
+  whose only regional form gets a dex-forms row in one dex of a game is
+  often still a plain member, in its base form, of that same game's
+  *other* dexes — e.g. Scarlet/Violet's `blueberry` pokédex). The
+  first-shipped version of this rule (in reaction to a spurious-`"base"`
+  defect — Red-Striped Basculin wrongly rendering under Legends: Arceus,
+  where Bulbapedia documents it `Unobtainable`) computed "does evidence
+  exist" from dex-forms.json rows alone, which **over-corrected** and
+  withheld `"base"` from 30 (species, game) pairs where plain pokédex
+  membership was the only, and sufficient, evidence. Closed with a
+  dedicated invariant gate (`R3-1`, `docs/HANDOFF.md`) asserting
+  `formsForGame(s, g)` always contains `primaryFormForGame(s, g)` and
+  `resolveForm(s, g, null).available` is true, for every species with a
+  non-empty form list.
+- **DLC tag**: a UI-badge disclosure field, gated (`R2-4`) but never a
+  gate on availability itself — see "Availability exceptions" above.
+- **Serebii cross-check**: generation-level dex only (no per-game dex for
+  eleven of the games in scope), game-section pages for location claims —
+  see "Availability exceptions" above.
+- **Quote byte-verbatim gate**: every cited quote is re-verified against
+  its pinned revid via `content.includes(quote)`, both offline against the
+  frozen `bulba-pages-2026-09-14/` fixture set and via a live `?revids=`
+  spot re-fetch — closing the M16b-0 spike's own citation defects.
+
+### Fixtures (all dated 2026-09-14)
+
+| Fixture | Contents |
+|---|---|
+| `scripts/fixtures/bulba-pages-2026-09-14/` | 56 frozen Bulbapedia page fetches (title + revid + wikitext), the byte-verbatim source of truth for every M16b quote |
+| `scripts/fixtures/forms-battleonly-direction-2026-09-14.json` | 23 `battleOnly` rows' direction (which forme is the outside-battle default), one Bulbapedia quote + `oneStat` pin per row |
+| `scripts/fixtures/form-availability-exceptions-2026-09-14.json` | Draft/staging companion to `form-availability-exceptions.json`, same schema |
+| `scripts/fixtures/form-evolution-sources-2026-09-14.json` | Draft/staging companion to the 25 new `form-evolutions.json` rows |
+| `scripts/fixtures/legends-za-learnsets-2026-09-14.json`, `legends-za-form-learnsets-2026-09-14.json` | Raw + per-form Legends: Z-A learnset re-parses backing the 26-block content gate (the 16 M16 regional forms plus the 10 new blocks) |
+| `scripts/fixtures/forms-baseform-2026-09-14.json` (M16b-C) | Backs the `baseForm` field on `floette-mega`/`meowstic-female-mega` and the resolver rule that skips a Mega row whose `baseForm` doesn't match the active form |

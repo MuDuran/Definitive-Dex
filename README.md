@@ -24,19 +24,26 @@ Live at **<https://definitive-dex.vercel.app>**.
 - **Gen IX** — Scarlet, Violet, Legends: Z-A
 
 **Forms** — regional (Alolan/Galarian/Hisuian/Paldean), Partner (Let's Go
-Pikachu/Eevee) and the two dex-list alternate forms (Basculin
-White-Striped, Ursaluna Bloodmoon), plus battle forms — Mega Evolution
-and Primal Reversion render their own types, stats, abilities, sprite
-and moves; Gigantamax is listed per game as a badge, since the mechanic
-changes none of them — switchable via a per-species form picker
-(`?form=<slug>`), gated per game by two new QA gates — `verify:forms`
-and `verify:form-availability` — covering the registry, per-generation
-data, dex-list membership, Mega/Gigantamax availability and form-aware
-evolutions, and bringing `verify:all` to 16 gates. The remaining
-alternate formes (Rotom, Wormadam, Deoxys, Giratina, Kyurem, Zygarde,
-Toxtricity, Alcremie, Urshifu and others with no distinct battle-form
-data — see `docs/HANDOFF.md`) are proposed as **M16b**, followed by
-version exclusives (**M17**) and a UI revamp.
+Pikachu/Eevee), 77 alternate formes (55 switchable outside battle + 22
+battle-only transformations, e.g. Rotom's five appliances, Deoxys's four
+Formes, Giratina/Dialga/Palkia Origin, Kyurem's fusions, Zygarde, Rockruff/
+Lycanroc, Toxtricity, Pumpkaboo/Gourgeist, Ogerpon's masks, Minior, Castform,
+Aegislash, and more — see `docs/HANDOFF.md`'s M16b session record for the
+full list), plus battle forms — Mega Evolution and Primal Reversion render
+their own types, stats, abilities, sprite and moves, each correctly gated to
+its own base form (Mega Floette only offers from Eternal Flower Floette,
+Mega Meowstic from the matching gender); Gigantamax is listed per game as a
+badge, since the mechanic changes none of them; DLC-gated formes (Urshifu
+Rapid Strike, Calyrex's Riders, Ogerpon's masks, Terapagos, White-Striped
+Basculin) carry a "requires The Teal Mask"-style badge, shown only where the
+active game's own DLC applies — switchable via a per-species form picker
+(`?form=<slug>`), gated per game by `verify:forms` and
+`verify:form-availability`, covering the registry (270 rows), per-generation
+data (gens 3–9), dex-list membership (390 modeled rows across all 24
+Pokédexes), 51 curated per-game availability exceptions, Mega/Gigantamax
+availability and form-aware evolutions (124 rows), keeping `verify:all` at
+16 gates. A few residual gaps stay documented rather than modeled — see
+Known limitations below.
 
 ## Stack
 
@@ -104,8 +111,8 @@ milestone — superseded by `seed:forms`/`seed:dex-forms`.
 | `verify:dex-routing` | Game/dex resolution helpers (`resolveGame`, `resolveDex`, `gameQuery`) |
 | `verify:availability` | Per-game species/move roster resolvers (national cap, closed dex, curated sets) |
 | `verify:seeders` | Every seeder still runs and produces no orphaned/stale output |
-| `verify:forms` | Form registry (195 rows) and per-generation form data, cross-checked against live PokeAPI/Showdown and a Bulbapedia regional-form fixture (new in M16) |
-| `verify:form-availability` | Per-dex form membership, Mega/Primal/Gigantamax availability and the curated form-evolutions table, each independently re-parsed from frozen Bulbapedia fixtures (new in M16) |
+| `verify:forms` | Form registry (270 rows: 58 regional / 2 partner / 77 alternate, 22 of them battle-only / 97 mega / 2 primal / 34 gigantamax) and per-generation form data (gens 3–9), independently re-derived against live PokeAPI/Showdown, Legends: Arceus/Z-A game-scoped overrides and Bulbapedia fixtures (new in M16, extended M16b) |
+| `verify:form-availability` | Per-dex form membership (390 modeled rows across all 24 Pokédexes), per-game availability exceptions, Mega/Primal/Gigantamax availability and the curated form-evolutions table (124 rows), each independently re-parsed from frozen Bulbapedia fixtures (new in M16, extended M16b) |
 
 `verify:all` runs all 16 in order and prints a PASS/FAIL/SKIP summary;
 `verify:offline` forwards `--offline` so network-dependent checks are
@@ -113,23 +120,36 @@ skipped rather than failed.
 
 ## Known limitations
 
-- **Alternate formes with no distinct battle-form data are still
-  species-level (M16b, proposed, not yet scheduled).** Regional
-  (Alolan/Galarian/Hisuian/Paldean), Partner and battle forms (Mega
-  Evolution/Primal Reversion/Gigantamax) render fully as of M16, but
-  every other alternate forme — Rotom, Wormadam, Deoxys, Giratina,
-  Shaymin, Kyurem, Meloetta, Genesect, Vivillon, Floette, Aegislash,
-  Zygarde, Oricorio, Lycanroc, Wishiwashi, Minior, Necrozma, Toxtricity's
-  Low Key Form, Alcremie, Eiscue, Zacian/Zamazenta's Crowned formes,
-  Urshifu, the Therian formes, Palafin, Squawkabilly, Gimmighoul,
-  Ogerpon, Terapagos, Morpeko's Full Belly/Hangry Mode and others — still
-  renders its species-level base data. See `docs/HANDOFF.md`'s M16b
-  backlog for the full list, sourced from
-  `src/data/forms/dex-forms.json`'s own `unmodeled` field.
-- **Legends: Z-A's 5 non-regional alternate-form species keep a
-  base-form-only learnset** (Female Meowstic, Female Indeedee, Low Key
-  Toxtricity, Hoopa Unbound, Eternal Flower Floette) — disclosed via
-  `caveats.zaLearnsetBaseForm`.
+- **Alternate and battle-only formes with distinct data now render fully
+  (M16b).** Rotom, Wormadam, Deoxys, Giratina, Shaymin, Kyurem, Zygarde,
+  Rockruff/Lycanroc, Toxtricity, Meowstic/Indeedee/Basculegion/Oinkologne's
+  gender formes, Pumpkaboo/Gourgeist, Ogerpon's masks, Castform,
+  Aegislash, Minior, Wishiwashi, Mimikyu, Cramorant, Eiscue, Morpeko,
+  Zacian/Zamazenta's Crowned formes, Urshifu, the Therian formes, Palafin,
+  Squawkabilly, Gimmighoul, Terapagos, Necrozma's fusions, Calyrex and
+  others each have their own per-game types/stats/abilities/sprite/moves.
+  What's left: cosmetic-by-decision exclusions (Arceus/Silvally/Genesect
+  type formes, Eternatus's Eternamax, Gigantamax/G-Max moves — no data
+  changes, same treatment as Terastal), Pumpkaboo/Gourgeist's Legends: Z-A
+  trade-evolution availability (undetermined whether ordinary trading
+  works in that game at all), the Basculin Red/Blue-Striped Ultra
+  Sun–Ultra Moon exclusion asymmetry, and a handful of small UI/i18n/data
+  gaps: nature names render as English proper nouns in both locales by
+  design (a `natures.<slug>` i18n key is required and gated, not merely
+  disclosed); Basculegion's male/female evolution rows render identically;
+  two Gigantamax entries still list on Urshifu's base page; and ~15
+  `blueberry`-pokédex dex-forms rows omit an explicit `"base"` entry for
+  species whose Kantonian form the dex genuinely carries (the resolver's
+  plain-pokédex-membership fallback already covers for this correctly —
+  it's a data-hygiene note, not a live bug).
+  See `docs/HANDOFF.md`'s M16b session record for the full list
+  of residual gaps and the M17 notes.
+- **Legends: Z-A's alternate-form learnsets are now fully split per
+  form** (M16b closed all 5 species the base-form-only caveat used to
+  cover — Female Meowstic, Female Indeedee, Low Key Toxtricity, Hoopa
+  Unbound, Eternal Flower Floette — plus Rotom's five appliances, which
+  had a live, undisclosed M16 data bug: base Rotom's Z-A page previously
+  showed all five appliance-exclusive moves at level 1).
 - **Legends: Arceus Agile/Strong Style power and accuracy are not shown** —
   only Standard Style values.
 - **Legends: Arceus move-shop (tutor) coverage is limited to what PokeAPI
