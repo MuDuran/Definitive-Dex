@@ -23,9 +23,20 @@ Live at **<https://definitive-dex.vercel.app>**.
 - **Gen VIII** — Sword, Shield, Brilliant Diamond, Shining Pearl, Legends: Arceus
 - **Gen IX** — Scarlet, Violet, Legends: Z-A
 
-Per-form data (regional and alternate forms rendered at their own
-type/stat/sprite/move level) is the next milestone, followed by version
-exclusives (M17) and a UI revamp.
+**Forms** — regional (Alolan/Galarian/Hisuian/Paldean), Partner (Let's Go
+Pikachu/Eevee) and the two dex-list alternate forms (Basculin
+White-Striped, Ursaluna Bloodmoon), plus battle forms — Mega Evolution
+and Primal Reversion render their own types, stats, abilities, sprite
+and moves; Gigantamax is listed per game as a badge, since the mechanic
+changes none of them — switchable via a per-species form picker
+(`?form=<slug>`), gated per game by two new QA gates — `verify:forms`
+and `verify:form-availability` — covering the registry, per-generation
+data, dex-list membership, Mega/Gigantamax availability and form-aware
+evolutions, and bringing `verify:all` to 16 gates. The remaining
+alternate formes (Rotom, Wormadam, Deoxys, Giratina, Kyurem, Zygarde,
+Toxtricity, Alcremie, Urshifu and others with no distinct battle-form
+data — see `docs/HANDOFF.md`) are proposed as **M16b**, followed by
+version exclusives (**M17**) and a UI revamp.
 
 ## Stack
 
@@ -58,7 +69,7 @@ citation trail.
 
 ```bash
 npm run dev             # development server
-npm run verify:all      # all 14 QA gates — run before every commit
+npm run verify:all      # all 16 QA gates — run before every commit
 npm run verify:offline  # same gates, network-dependent checks skipped
 npm run lint
 npx tsc --noEmit
@@ -68,10 +79,14 @@ npm run build
 Reseeders (only when refreshing upstream data):
 `seed:dex`, `seed:gen`, `seed:moves`, `seed:move-rosters`,
 `seed:move-overrides`, `seed:species-availability`, `seed:tms`,
-`seed:type-chart`, `seed:sprites`, `seed:form-species`, `seed:za-moves`,
-`seed:za-learnsets`.
+`seed:type-chart`, `seed:sprites`, `seed:za-moves`, `seed:za-learnsets`,
+`seed:forms` (M16 form registry + per-gen data), `seed:dex-forms` (M16
+per-dex form membership), `seed:mega-availability` (M16 Mega/Primal
+stone availability + Gigantamax). `seed:form-species` (the M14/M15
+per-region form-species caveat fixtures) was **removed** this
+milestone — superseded by `seed:forms`/`seed:dex-forms`.
 
-## The 14 QA gates
+## The 16 QA gates
 
 | Gate | Purpose |
 |---|---|
@@ -89,21 +104,32 @@ Reseeders (only when refreshing upstream data):
 | `verify:dex-routing` | Game/dex resolution helpers (`resolveGame`, `resolveDex`, `gameQuery`) |
 | `verify:availability` | Per-game species/move roster resolvers (national cap, closed dex, curated sets) |
 | `verify:seeders` | Every seeder still runs and produces no orphaned/stale output |
+| `verify:forms` | Form registry (195 rows) and per-generation form data, cross-checked against live PokeAPI/Showdown and a Bulbapedia regional-form fixture (new in M16) |
+| `verify:form-availability` | Per-dex form membership, Mega/Primal/Gigantamax availability and the curated form-evolutions table, each independently re-parsed from frozen Bulbapedia fixtures (new in M16) |
 
-`verify:all` runs all 14 in order and prints a PASS/FAIL/SKIP summary;
+`verify:all` runs all 16 in order and prints a PASS/FAIL/SKIP summary;
 `verify:offline` forwards `--offline` so network-dependent checks are
 skipped rather than failed.
 
 ## Known limitations
 
-- **Regional and alternate forms are species-level until M16.** Hisuian,
-  Galarian, Alolan and Paldean forms (e.g. Hisuian Growlithe, Galarian
-  Farfetch'd, Paldean Wooper) render the base form's types/stats/abilities/
-  sprite; affected species carry an on-page caveat banner naming the gap.
-  Legends: Z-A's own dexes carry this same gap for its 15 regional-form and
-  5 alternate-form species — their Bulbapedia-seeded learnsets are the
-  base-form block only (e.g. Alolan Marowak's real Z-A learnset is 17
-  level-up / 48 TM moves; the base Marowak block shown is 14/39).
+- **Alternate formes with no distinct battle-form data are still
+  species-level (M16b, proposed, not yet scheduled).** Regional
+  (Alolan/Galarian/Hisuian/Paldean), Partner and battle forms (Mega
+  Evolution/Primal Reversion/Gigantamax) render fully as of M16, but
+  every other alternate forme — Rotom, Wormadam, Deoxys, Giratina,
+  Shaymin, Kyurem, Meloetta, Genesect, Vivillon, Floette, Aegislash,
+  Zygarde, Oricorio, Lycanroc, Wishiwashi, Minior, Necrozma, Toxtricity's
+  Low Key Form, Alcremie, Eiscue, Zacian/Zamazenta's Crowned formes,
+  Urshifu, the Therian formes, Palafin, Squawkabilly, Gimmighoul,
+  Ogerpon, Terapagos, Morpeko's Full Belly/Hangry Mode and others — still
+  renders its species-level base data. See `docs/HANDOFF.md`'s M16b
+  backlog for the full list, sourced from
+  `src/data/forms/dex-forms.json`'s own `unmodeled` field.
+- **Legends: Z-A's 5 non-regional alternate-form species keep a
+  base-form-only learnset** (Female Meowstic, Female Indeedee, Low Key
+  Toxtricity, Hoopa Unbound, Eternal Flower Floette) — disclosed via
+  `caveats.zaLearnsetBaseForm`.
 - **Legends: Arceus Agile/Strong Style power and accuracy are not shown** —
   only Standard Style values.
 - **Legends: Arceus move-shop (tutor) coverage is limited to what PokeAPI
@@ -114,12 +140,9 @@ skipped rather than failed.
   method each species already had.
 - **Legends: Arceus sprites are the default (national) art** — PokeAPI has
   no dedicated Legends: Arceus sprite bucket. Legends: Z-A has none either
-  and falls through the same way.
-- **Galar-form species have no learnset redirect.** 19 species (Meowth,
-  Slowpoke, Farfetch'd, Corsola, Darmanitan, and others whose Galarian
-  form is reachable in Sword/Shield) render their Kantonian/Unovan base
-  form's types, stats, abilities, sprite **and moves** — unlike Legends:
-  Arceus's Hisuian forms, there is no move-table redirect for Galar today.
+  and falls through the same way; the same is true of every non-base form
+  outside the four games with real PokeAPI form-art buckets (X/Y,
+  Omega Ruby/Alpha Sapphire, Ultra Sun/Ultra Moon, Scarlet/Violet).
 - **PokeAPI's Scarlet/Violet Pokédex text exists only for the 120 Gen IX
   native species (#906–1025).** Every earlier-generation species shown
   under Scarlet or Violet falls back to another game's flavor-text entry,
@@ -130,8 +153,23 @@ skipped rather than failed.
   PP exist in that game, and the move catalog, TM list and move table show
   Z-A's own power, duration, cooldown, wind-up/execution frames and range
   instead. Plus (+1000) and Rogue (+2000) move variants are not shown, only
-  the 340 Standard-row moves. Mega Evolution is a shipped Z-A mechanic but is
-  not modeled by this project yet (species pages show base stats only).
+  the 340 Standard-row moves.
+- **Gigantamax is a badge and list only** — no type/stat/ability change
+  (true to how the mechanic actually works) and no G-Max Move data.
+- **Some Mega Stones are event/Mystery-Gift-only** (Legends: Z-A's
+  Diancite, Mewtwonite X, Mewtwonite Y are flagged `mysteryGift: true` in
+  the data) **without a distinct UI treatment** — they render the same
+  as an ordinarily-purchasable stone.
+- **`form-evolutions.json` discloses 31 of its 99 rows as `inferred`** —
+  extended to a game (usually Let's Go Pikachu/Eevee or Legends: Z-A)
+  whose own Bulbapedia page doesn't explicitly name that game, on the
+  reasoning that an unbranched, undisputed mechanic with no documented
+  game-specific override should carry over unchanged. Whether ordinary
+  trade evolution works at all in Legends: Z-A is explicitly left
+  undetermined rather than guessed at — no trade-kind row is extended to
+  that game.
+- **`registry.json`'s `zaDebut` field (base-game vs. Mega Dimension DLC
+  debut) is seeded but not yet read by any resolver or UI component.**
 - **TM labels are stored and displayed as two-digit `TM01`..`TM229`**,
   matching PokeAPI's own machine slugs exactly — Scarlet/Violet's in-game
   UI displays them as three-digit `TM001` and up, which this project does
