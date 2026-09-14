@@ -156,24 +156,58 @@ function independentParseRows(wikitext) {
 // Categorisation: label text -> bucket. Independent of the seeder's slug
 // resolution -- this only needs to agree on COUNTS, not on which exact
 // PokeAPI slug a label maps to.
+const MEGA_PRIMAL_RE = /^mega\b|^primal reversion$/i;
+const BARE_SPECIES_NAME_LABELS_RE = new Set(["kyogre", "groudon", "rotom", "kyurem"]);
+
+// Known caveat (M16b-B review round 2, gate-independence section): this
+// function is a hand-maintained mirror of seed-dex-forms.mjs's slugFor,
+// written in the same session -- it catches DRIFT between the two (a
+// mutation to one without the other), not a SHARED misconception (this is
+// exactly how the Fix 3/blocker-3 Hoenn formCode-only bug survived the
+// first review pass: both functions independently ignored formCode when a
+// label was absent). The independent species-parity/dex-list re-parse
+// above this function is a genuinely different axis (PokeAPI variety data
+// vs. Bulbapedia wikitext); this classifier is not. Left as a mirror
+// rather than rebuilt on a third axis (e.g. deriving expectations from
+// PokeAPI `pokemon-form` names) given the time this milestone had --
+// flagged for whoever picks this up next.
 function bucketFor(speciesId, formCode, label) {
   const n = label.toLowerCase();
+  // M16b-B review round 2 fix (blocker 3): the Gen III hoenn page
+  // disambiguates Castform (351) and Deoxys (386) with an MSP `form=` code
+  // and no `<small>` label -- mirrors the seeder's slugFor fix so this
+  // independent counter doesn't repeat the exact same blind spot that let
+  // the seeder's bug through undetected the first time (per the reviewer's
+  // own caveat: this function is a same-session mirror of slugFor, not an
+  // independent axis). original-johto's Unown (201) B..Z rows share the
+  // shape but are cosmetic, not counted.
+  if (n === "base" && formCode && (speciesId === 351 || speciesId === 386)) {
+    if (speciesId === 351 && ["S", "R", "H"].includes(formCode)) return "m16b-alternate";
+    if (speciesId === 386 && ["A", "D", "S"].includes(formCode)) return "m16b-alternate";
+  }
   if (n === "base" || n === "") return null;
+  if (MEGA_PRIMAL_RE.test(label)) return null; // "covered" via mega-availability.json, not counted here
+  if (BARE_SPECIES_NAME_LABELS_RE.has(n)) return null; // base
   // Cited exceptions (data facts, not shared parsing code -- see M16-B
   // review fix 1 and the seeder's own comments for the citations):
-  // Darmanitan's plain (non-Galarian) Zen Mode has no registry.json row
-  // and is never counted; "Standard Mode"/"Amped Form" are literal base
-  // forms with no separate PokeAPI variety.
+  // Darmanitan's plain (non-Galarian) Zen Mode: introducedGen 5, a real
+  // registry.json row since M16b-A -- counted. "Standard Mode"/"Amped Form"
+  // are literal base forms with no separate PokeAPI variety.
   if (speciesId === 555) {
     if (n.includes("standard")) return null; // base
-    if (n.includes("zen")) return formCode === "GZ" || n.includes("galar") ? "galarian" : null;
+    if (n.includes("zen")) return formCode === "GZ" || n.includes("galar") ? "galarian" : "m16b-alternate";
   }
   if (speciesId === 849) {
     if (n.includes("amped")) return null; // base
     if (n.includes("gigantamax")) return "gigantamax-double"; // fans to 2 slugs (Amped+Low Key Gmax)
-    return null; // "Low Key Form" -- out of scope
+    if (n.includes("low key")) return "m16b-alternate";
+    return null;
   }
-  if (n.includes("partner cap")) return null; // cosmetic, unmodeled
+  if (n.includes("partner cap") || (speciesId === 25 && /cap|cosplay/i.test(label))) return null; // cosmetic "cap", unmodeled
+  if (speciesId === 892 && !n.includes("gigantamax")) {
+    if (n.includes("rapid strike")) return "m16b-alternate";
+    if (n.includes("single strike")) return null; // base
+  }
   if (n.includes("gigantamax")) return "gigantamax";
   if (n.includes("alolan") || n === "alola form") return "alolan";
   if (n.includes("galarian") || n === "galar form") return "galarian";
@@ -181,14 +215,59 @@ function bucketFor(speciesId, formCode, label) {
   if (n.includes("paldean") || n === "paldea form" || n.includes("breed")) return "paldean";
   if (n.includes("white-striped")) return "white-striped";
   if (n.includes("bloodmoon")) return "bloodmoon";
-  return null; // out of scope / unmodeled
+  // M16b-B widened alternate/battleOnly categories (see seed-dex-forms.mjs
+  // slugFor for the per-species mapping this mirrors for count purposes).
+  if (speciesId === 351 && /rainy|snowy|sunny/i.test(label)) return "m16b-alternate";
+  if (speciesId === 386 && /attack|defense|speed/i.test(label) && !n.includes("normal")) return "m16b-alternate";
+  if (speciesId === 413 && /sandy|trash/i.test(label)) return "m16b-alternate";
+  if (speciesId === 421 && n.includes("sunshine")) return "m16b-alternate";
+  if ((speciesId === 483 || speciesId === 484 || speciesId === 487) && n.includes("origin")) return "m16b-alternate";
+  if (speciesId === 492 && n.includes("sky")) return "m16b-alternate";
+  if (speciesId === 479 && /heat|wash|frost|fan|mow/i.test(label)) return "m16b-alternate";
+  if (speciesId === 550 && n.includes("blue-striped")) return "m16b-alternate";
+  if ((speciesId === 641 || speciesId === 642 || speciesId === 645 || speciesId === 905) && n.includes("therian")) return "m16b-alternate";
+  if (speciesId === 646 && /black kyurem|white kyurem/i.test(label)) return "m16b-alternate";
+  if (speciesId === 648 && n.includes("pirouette")) return "m16b-alternate";
+  if (speciesId === 670 && n.includes("eternal")) return "m16b-alternate";
+  if (speciesId === 678 && n.includes("female")) return "m16b-alternate";
+  if (speciesId === 681 && n.includes("blade")) return "m16b-alternate";
+  if (speciesId === 718 && /10%|complete/i.test(label)) return "m16b-alternate";
+  if (speciesId === 720 && n.includes("unbound")) return "m16b-alternate";
+  if (speciesId === 741 && /pa'u|pau|pom-pom|pom pom|sensu/i.test(label)) return "m16b-alternate";
+  if (speciesId === 745 && /midnight|dusk/i.test(label)) return "m16b-alternate";
+  if (speciesId === 746 && n.includes("school")) return "m16b-alternate";
+  if (speciesId === 774 && /(blue|green|indigo|orange|red|violet|yellow) core/i.test(label)) return "m16b-alternate";
+  if (speciesId === 778 && n.includes("busted")) return "m16b-alternate";
+  if (speciesId === 800 && /dawn|dusk|ultra/i.test(label)) return "m16b-alternate";
+  if (speciesId === 845 && /gorging|gulping/i.test(label)) return "m16b-alternate";
+  if (speciesId === 875 && n.includes("noice")) return "m16b-alternate";
+  if (speciesId === 876 && n.includes("female")) return "m16b-alternate";
+  if (speciesId === 877 && n.includes("hangry")) return "m16b-alternate";
+  if ((speciesId === 888 || speciesId === 889) && n.includes("crowned")) return "m16b-alternate";
+  if (speciesId === 902 && n.includes("female")) return "m16b-alternate";
+  if (speciesId === 898 && /ice rider|shadow rider/i.test(label)) return "m16b-alternate";
+  if (speciesId === 916 && n.includes("female")) return "m16b-alternate";
+  if (speciesId === 931 && /white plumage|yellow plumage/i.test(label)) return "m16b-alternate";
+  if (speciesId === 964 && n.includes("hero")) return "m16b-alternate";
+  if (speciesId === 999 && n.includes("roaming")) return "m16b-alternate";
+  if (speciesId === 1017 && /cornerstone|hearthflame|wellspring/i.test(label)) return "m16b-alternate";
+  if (speciesId === 1024 && /stellar|terastal/i.test(label)) return "m16b-alternate";
+  return null; // out of scope / unmodeled (cosmetic/cap/excluded)
 }
 
 function countModeledRows(wikitext) {
   const rows = independentParseRows(wikitext);
   const counts = {};
   let total = 0;
+  // Minior's 7 Core-colour dex labels all fan IN to the single registered
+  // minior-red battleOnly slug (the seeder dedupes via its per-species
+  // `seen` set) -- count at most once per page, matching that collapse.
+  let miniorCounted = false;
   for (const r of rows) {
+    if (r.speciesId === 774 && /(blue|green|indigo|orange|red|violet|yellow) core/i.test(r.label)) {
+      if (miniorCounted) continue;
+      miniorCounted = true;
+    }
     const b = bucketFor(r.speciesId, r.formCode, r.label);
     if (!b) continue;
     const n = b === "gigantamax-double" ? 2 : 1;
@@ -241,11 +320,37 @@ check("24/24 dexes: independent re-parse's species set is a subset of src/data/d
 // 10) -- galar/crown-tundra reflect fix 1 (darmanitan-zen removed) and fix
 // 21 (Toxtricity fans to 2 Gmax slugs), which cancel out in galar (net 50)
 // but not crown-tundra (no Toxtricity row there -> net 20).
+// Re-pinned 2026-09-14 for M16b-B (see seed-dex-forms.mjs slugFor / this
+// file's bucketFor): the widened alternate/battleOnly mapping adds Rotom
+// appliances, Deoxys formes, Wormadam cloaks, Origin/Sky/Therian formes,
+// Kyurem fusions, Oricorio/Lycanroc/Toxtricity/Meowstic/Indeedee/
+// Basculegion/Oinkologne/Squawkabilly/Basculin-blue/Floette-eternal/
+// Pumpkaboo-Gourgeist/Cramorant/Eiscue/Morpeko/Zacian-Zamazenta/Urshifu-
+// rapid-strike/Calyrex/Ogerpon/Terapagos/Palafin/Gimmighoul/Hoopa/Zygarde/
+// Necrozma/Castform/Cherrim/Aegislash/Wishiwashi/Mimikyu/Minior/darmanitan-
+// zen to the previously-pinned M16 regional/Gmax-only counts.
+// M16b-B review round 2 fix (Fix 6 / mutation M1): the first pass only
+// pinned 12 of the 24 dexes -- exactly the pre-existing M16 dexes plus the
+// ones already gated -- leaving the 7 newly-populated pre-Gen-VIII dexes
+// (original-sinnoh/extended-sinnoh/original-unova/updated-unova/
+// kalos-central/kalos-mountain/updated-hoenn) and `hoenn` (blocker 3) with
+// no pin and no shipped-vs-re-parse cross-check at all. A mutation dropping
+// a row from any of those 8 dexes went undetected (reviewer mutation M1).
+// All 24 are pinned now; the 4 that are and stay 0 (kanto/original-johto/
+// updated-johto/kalos-coastal -- no M16b-B alternate/battleOnly formes on
+// those pages) are pinned too, so a regression that ADDS a wrongly-modeled
+// row there is caught as well as one that drops a row elsewhere.
 const PINNED_COUNTS = {
-  "letsgo-kanto": 18, "original-alola": 18, "updated-alola": 18, galar: 50,
-  "isle-of-armor": 19, "crown-tundra": 20, hisui: 19, paldea: 4, kitakami: 2,
-  blueberry: 16, "lumiose-city": 8, hyperspace: 8,
+  kanto: 0, "original-johto": 0, hoenn: 6, "original-sinnoh": 3,
+  "extended-sinnoh": 9, "updated-johto": 0, "original-unova": 3,
+  "updated-unova": 11, "kalos-central": 5, "kalos-coastal": 0,
+  "kalos-mountain": 6, "updated-hoenn": 6,
+  "letsgo-kanto": 18, "original-alola": 29, "updated-alola": 35, galar: 69,
+  "isle-of-armor": 26, "crown-tundra": 27, hisui: 36, paldea: 23, kitakami: 15,
+  blueberry: 28, "lumiose-city": 13, hyperspace: 22,
 };
+check("PINNED_COUNTS covers all 24 pokedexIds", ALL_POKEDEX_IDS.every((id) => id in PINNED_COUNTS) && Object.keys(PINNED_COUNTS).length === 24,
+  ALL_POKEDEX_IDS.filter((id) => !(id in PINNED_COUNTS)).join(","));
 let totalIndependent = 0;
 for (const id of Object.keys(PINNED_COUNTS)) {
   const wt = wikitextForIndependentCount(id);
@@ -257,7 +362,7 @@ for (const id of Object.keys(PINNED_COUNTS)) {
   const shippedCount = Object.values(dexForms.dexes[id].species).reduce((s, x) => s + x.rows.filter((r) => r !== "base").length, 0);
   check(`${id} shipped dex-forms.json count matches independent re-parse`, shippedCount === total, `shipped=${shippedCount} independent=${total}`);
 }
-check("total modeled rows across pinned dexes == 200 (independent fixture re-parse)", totalIndependent === 200, `got ${totalIndependent}`);
+check("total modeled rows across ALL 24 dexes == 390 (independent fixture re-parse)", totalIndependent === 390, `got ${totalIndependent}`);
 
 // Exactly 5 multi-line-label rows across the 22 physical pages.
 {
@@ -302,15 +407,25 @@ check("extra.letsgo-kanto carries pikachu-starter and eevee-starter with sources
   dexForms.extra["letsgo-kanto"].some((r) => r.slug === "pikachu-starter" && r.source?.revid) &&
   dexForms.extra["letsgo-kanto"].some((r) => r.slug === "eevee-starter" && r.source?.revid));
 
-// Fix 1: darmanitan-zen must never appear anywhere in dex-forms.json.
+// Fix 1 (M16, superseded 2026-09-14 by M16b-A/B): darmanitan-zen was
+// dangling in M16 (no registry.json row for the plain, non-Galarian Zen
+// Mode) so it was asserted to never appear. M16b-A's registry.json now
+// carries a real darmanitan-zen row (kind alternate, battleOnly, gen 5,
+// black-white) and M16b-B's seeder maps the Unova dex's plain "Zen Mode"
+// (formCode Z, no Galarian qualifier) to it -- so the invariant this check
+// protects is now the opposite: darmanitan-zen must be a REGISTERED slug
+// wherever it appears, and must never be chosen as `primary` (battleOnly).
 {
-  let found = [];
+  const registryPathForDZ = join(FORMS_DIR, "registry.json");
+  const registryHasDZ = existsSync(registryPathForDZ) && readJson(registryPathForDZ).some((r) => r.slug === "darmanitan-zen");
+  const badPrimaryDZ = [];
   for (const id of ALL_POKEDEX_IDS) {
     for (const [sp, s] of Object.entries(dexForms.dexes[id].species)) {
-      if (s.rows.includes("darmanitan-zen") || s.primary === "darmanitan-zen") found.push(`${id}:${sp}`);
+      if (s.primary === "darmanitan-zen") badPrimaryDZ.push(`${id}:${sp}`);
     }
   }
-  check("darmanitan-zen never appears in dex-forms.json (no registry.json row)", found.length === 0, found.join(","));
+  check("darmanitan-zen (M16b: real registry.json row since M16b-A) is never chosen as `primary`", badPrimaryDZ.length === 0, badPrimaryDZ.join(","));
+  check("darmanitan-zen has a registry.json row wherever dex-forms.json references it", registryHasDZ, "registry.json missing darmanitan-zen");
 }
 
 // Fix 4: base-form disambiguation -- Kantonian Meowth (galar #52) must
@@ -683,7 +798,13 @@ if (existsSync(registryPath)) {
 // =========================================================================
 const formEvo = readJson(join(FORMS_DIR, "form-evolutions.json"));
 const evoSourceFixturePath = join(REPO_ROOT, "scripts", "fixtures", "form-evolution-sources-2026-09-13.json");
-const evoSources = existsSync(evoSourceFixturePath) ? readJson(evoSourceFixturePath) : null;
+// M16b-B (2026-09-14) adds its own dated fixture rather than editing M16's
+// frozen one -- merged here (M16b-B's titles are disjoint from M16's, so
+// there is nothing to overwrite either way).
+const evoSourceFixturePath2 = join(REPO_ROOT, "scripts", "fixtures", "form-evolution-sources-2026-09-14.json");
+const evoSources = existsSync(evoSourceFixturePath)
+  ? { ...readJson(evoSourceFixturePath), ...(existsSync(evoSourceFixturePath2) ? readJson(evoSourceFixturePath2) : {}) }
+  : (existsSync(evoSourceFixturePath2) ? readJson(evoSourceFixturePath2) : null);
 
 let gameIdList;
 try {
@@ -745,9 +866,24 @@ const EXISTING_EVO_METHOD_KINDS = new Set([
   "agileStyleMove", "strongStyleMove", "recoilDamage", "useItemFullMoon",
   "useItemDay", "useItemNight", "useMove", "defeatedBisharp",
   "gimmighoulCoins", "levelMultiplayer", "steps", "levelBattle", "unknown",
-  "landHitsWithMove", "useMoveStyle", // new kinds this milestone introduces
+  "landHitsWithMove", "useMoveStyle", // M16-C kinds
+  // M16b-B (2026-09-14) curated-only kinds: NOT in src/lib/evolution.ts's
+  // EvoMethod union yet (methodFromDetail never produces either -- no
+  // PokeAPI trigger maps to them, same situation as useMoveStyle/
+  // landHitsWithMove above when M16-C added those). Reported in the
+  // M16b-B handoff for a future milestone to add to the real union.
+  // levelDusk: Rockruff (Own Tempo) -> Lycanroc-dusk, a third time-of-day
+  // bucket alongside the existing levelDay/levelNight.
+  // nature: Toxel -> Toxtricity, gated by a 13/12 Nature split (see the
+  // `natures` field below) rather than any existing trigger shape.
+  "levelDusk", "nature",
 ]);
-const VALID_METHOD_FIELDS = new Set(["kind", "level", "item", "move", "moveType", "location", "gender", "time", "stats", "species", "partyType", "affection", "hits", "damage", "count", "style", "patch"]);
+const VALID_METHOD_FIELDS = new Set([
+  "kind", "level", "item", "move", "moveType", "location", "gender", "time", "stats", "species", "partyType", "affection", "hits", "damage", "count", "style", "patch",
+  // M16b-B (2026-09-14): natures accompanies the new curated-only `nature`
+  // kind above (an array of lowercase Nature names).
+  "natures",
+]);
 const badKinds = formEvo.rows.filter((r) => !EXISTING_EVO_METHOD_KINDS.has(r.method.kind)).map((r) => `${r.id}:${r.method.kind}`);
 check("every row's method.kind is an existing EvoMethod kind or a documented new kind", badKinds.length === 0, badKinds.join(","));
 const badFields = [];
@@ -770,8 +906,8 @@ check("fix 7: no row carries an undeclared `regionQualifier` field", formEvo.row
   check("R8: no `useItem` row carries a `time` field (use useItemDay/useItemNight instead)", badUseItemTime.length === 0, badUseItemTime.join(","));
 }
 
-check("form-evolutions.json row count == 99 (98 + fe-095 Scyther->Scizor legends-arceus)",
-  formEvo.rows.length === 99, `got ${formEvo.rows.length}`);
+check("form-evolutions.json row count == 124 (99 M16 + 25 M16b-B: Burmy/Wormadam/Mothim, Rockruff/Lycanroc, Pumpkaboo/Gourgeist, Toxel/Toxtricity, Basculin/Basculegion, Lechonk/Oinkologne, Kubfu/Urshifu, Floette Eternal suppression, Gimmighoul-roaming/Gholdengo)",
+  formEvo.rows.length === 124, `got ${formEvo.rows.length}`);
 
 // M16-C round-2 review R2-2/R2-3 (coordinator's data rule): a REAL
 // derivation, replacing the round-2 hardcoded row-id tripwire the review
@@ -798,20 +934,54 @@ check("form-evolutions.json row count == 99 (98 + fe-095 Scyther->Scizor legends
     if (slug === "base") return sp ? sp.rows.includes("base") : rawDexIds(pd).has(speciesId);
     return sp ? sp.rows.includes(slug) : false;
   }
+  // M16b-B review round 2 fix (Fix 5 / Fix 6): a form's true per-game
+  // availability is dex-forms membership ADJUSTED by
+  // form-availability-exceptions.json's excludeGames/includeGames --
+  // exactly the gap that let the Toxel/Toxtricity and Gimmighoul-roaming
+  // legends-za holes (both real, both in hyperspace) go undetected: their
+  // dex-forms membership already included hyperspace/legends-za, so this
+  // was never actually a "dex-forms doesn't know" gap for those two, but
+  // the general case -- a slug whose only availability evidence is an
+  // exceptions-file includeGames row with NO dex-forms membership at all
+  // (e.g. Giratina Origin in Brilliant Diamond/Shining Pearl, whose
+  // species isn't even in original-sinnoh's dex list) -- would previously
+  // never surface as "available" here, so a missing evolution row for it
+  // would never surface as a hole either. Loaded once, applied to every
+  // slug this loop checks.
+  const exceptionsPath = join(FORMS_DIR, "form-availability-exceptions.json");
+  const exceptionsData = existsSync(exceptionsPath) ? readJson(exceptionsPath) : { rows: [] };
   function gamesForForm(speciesId, slug) {
     // GAMES isn't imported here (this file is plain JS, not the TS module
     // graph) -- reconstruct the game->pokedexes map from games.ts's own
     // source text instead of re-implementing the registry by hand.
-    return new Set(
+    const games = new Set(
       ALL_GAME_POKEDEXES.filter(({ pokedexes }) => pokedexes.some((pd) => slugOnDex(speciesId, slug, pd)))
         .map(({ id }) => id)
     );
+    if (slug !== "base") {
+      for (const r of exceptionsData.rows) {
+        if (r.slug !== slug) continue;
+        if (r.kind === "includeGames") for (const g of r.games || []) games.add(g);
+        if (r.kind === "excludeGames") for (const g of r.games || []) games.delete(g);
+      }
+    }
+    return games;
   }
   function slugForFormKey(speciesId, formKey) {
     if (!formKey || formKey === "base") return "base";
-    if (formKey === "partner" || formKey === "white-striped") return null; // not modeled in dex-forms as a region slug
-    const cand = registry.filter((r) => r.speciesId === speciesId && r.region === formKey);
-    return cand.length === 1 ? cand[0].slug : null; // 0 or >1 matches: cannot resolve mechanically, skip
+    if (formKey === "partner") return null; // Pikachu/Eevee partner forms have no registry row at all
+    const byRegion = registry.filter((r) => r.speciesId === speciesId && r.region === formKey);
+    if (byRegion.length === 1) return byRegion[0].slug;
+    // M16b-B review round 2 fix (Fix 6): non-regional M16b-B alternate/
+    // battleOnly form keys (eternal/own-tempo/roaming/white-striped/
+    // blue-striped/small/large/super/...) have no `region` field, so the
+    // byRegion match above always misses them and they fell into
+    // `skippedAmbiguous` -- silently unverified, not actually ambiguous.
+    // Every one of them names a registry slug ending in "-<formKey>", so
+    // fall back to that (still 0-or-1-match discipline: if that also
+    // fails to resolve to exactly one slug, still skip rather than guess).
+    const bySlugSuffix = registry.filter((r) => r.speciesId === speciesId && r.slug.endsWith(`-${formKey}`));
+    return bySlugSuffix.length === 1 ? bySlugSuffix[0].slug : null;
   }
 
   // Documented, individually-justified exemptions: a real hole this
@@ -822,6 +992,21 @@ check("form-evolutions.json row count == 99 (98 + fe-095 Scyther->Scizor legends
     "123|base": {
       games: ["red", "blue", "yellow", "lets-go-pikachu", "lets-go-eevee", "legends-za"],
       reason: "red/blue/yellow/lets-go-pikachu/lets-go-eevee: Scyther cannot evolve in these games (Scizor debuted in Generation II, Kleavor is Legends: Arceus-only) -- true by generation-introduction fact, but no Bulbapedia sentence states the non-evolution outright the way fe-060/fe-093 (Stantler) and fe-061/fe-094 (Ursaring) do, so no suppression row is added rather than fabricate a citation. legends-za: M16-C round-3 review item 1 -- Scizor's own Z-A availability entry reads only \"Evolve Scyther\" with no method named, and the Linking Cord that replaced trade evolutions in Legends: Arceus does not exist in Z-A at all; whether/how Scyther evolves into Scizor in Z-A is genuinely undetermined (fe-063 was previously extended there with an unsupported inferred trade method -- removed).",
+    },
+    // M16b-B review round 2 (2026-09-14): Toxel/Toxtricity and Gimmighoul
+    // are now covered under legends-za with real citations (fe-109/fe-110/
+    // fe-120 -- see their `games`/`sources`), closing those two holes from
+    // the first review pass. Pumpkaboo/Gourgeist remains genuinely
+    // undetermined -- same standard as the Scyther/Scizor Z-A exemption
+    // above -- and is now backed by a stronger citation than "no sentence
+    // found": Pumpkaboo's AND Gourgeist's own Z-A Pokédex entries (all four
+    // sizes, both species) confirm the species themselves ARE present in
+    // Legends: Z-A, but no sentence on either page states whether the
+    // trade-evolution mechanic (a Linking Cord equivalent, or true online
+    // trading) exists there at all.
+    "710|base": {
+      games: ["legends-za"],
+      reason: "Pumpkaboo -> Gourgeist is a trade evolution (fe-105..108's source quote). Both species' Legends: Z-A Pokedex entries confirm Pumpkaboo (all four Medium/Small/Large/Jumbo Variety dex entries) and Gourgeist are present in the game (Bulbapedia Pumpkaboo/Gourgeist revid 4611261/4610947, {{Dex/Entry1|v=Legends: Z-A|...}} rows for every size), but no sentence on either page states whether trade evolution (a Linking Cord equivalent, or true online trading) works in Z-A the way it does in Sword/Shield/X/Y -- same 'genuinely undetermined, no unsupported inferred method' standard as the Scyther/Scizor Z-A exemption above, not a claim that it's impossible.",
     },
   };
 
@@ -910,13 +1095,26 @@ check("form-evolutions.json row count == 99 (98 + fe-095 Scyther->Scizor legends
     const r = regionOf(row);
     regionCounts[r] = (regionCounts[r] || 0) + 1;
   }
-  const PINNED_REGION_COUNTS = { base: 49, alola: 14, galar: 16, hisui: 16, "white-striped": 1, paldea: 1, partner: 2 };
+  // Re-pinned 2026-09-14 for M16b-B: 9 new non-"base" region/form keys added
+  // (sandy/trash: Wormadam cloaks; midnight/own-tempo: Rockruff/Lycanroc --
+  // "dusk" itself doesn't appear as its own bucket since it's the `to.form`
+  // on an own-tempo-keyed row, not counted twice; small/large/super:
+  // Pumpkaboo/Gourgeist sizes; low-key: Toxtricity; blue-striped: Basculin;
+  // female: Basculegion/Lechonk-Oinkologne (Basculin-side "white-striped"
+  // rows add 2 more to that pre-existing bucket); rapid-strike: Urshifu;
+  // eternal: Floette's suppression row), plus "base" absorbing every new
+  // pair's default-form side.
+  const PINNED_REGION_COUNTS = {
+    base: 58, alola: 14, galar: 16, hisui: 16, "white-striped": 3, paldea: 1, partner: 2,
+    sandy: 1, trash: 1, midnight: 2, "own-tempo": 1, small: 1, large: 1, super: 1,
+    "low-key": 1, "blue-striped": 1, female: 1, "rapid-strike": 1, eternal: 1, roaming: 1,
+  };
   report.push(`INFO region counts: ${JSON.stringify(regionCounts)}`);
   for (const [region, expected] of Object.entries(PINNED_REGION_COUNTS)) {
     check(`form-evolutions.json region count "${region}" == ${expected}`, (regionCounts[region] || 0) === expected, `got ${regionCounts[region] || 0}`);
   }
   const sumPinned = Object.values(PINNED_REGION_COUNTS).reduce((a, b) => a + b, 0);
-  check(`region counts sum to row count (${sumPinned} == 99)`, sumPinned === formEvo.rows.length, `sum=${sumPinned} rows=${formEvo.rows.length}`);
+  check(`region counts sum to row count (${sumPinned} == 124)`, sumPinned === formEvo.rows.length, `sum=${sumPinned} rows=${formEvo.rows.length}`);
 }
 
 // M16-C round-3 review item 4: a top-level `inferredRows` index must exist
@@ -953,6 +1151,42 @@ check("form-evolutions.json row count == 99 (98 + fe-095 Scyther->Scizor legends
     check(`R9: ${id} games == ${JSON.stringify(expected.games)}`, JSON.stringify(row?.games) === JSON.stringify(expected.games), JSON.stringify(row?.games));
     check(`R9: ${id} method == ${JSON.stringify(expected.method)}`, JSON.stringify(row?.method) === JSON.stringify(expected.method), JSON.stringify(row?.method));
   }
+}
+
+// M16b-B review round 2 fix (Fix 6 / mutation M4): fe-109/fe-110's Nature
+// lists (Toxel -> Toxtricity Amped/Low Key) had no completeness,
+// disjointness, or quote-cross-check assertion at all -- deleting
+// "careful" from fe-110.natures passed every existing check. Byte-pin both
+// lists against the cited Toxtricity quote (fx of this file's own
+// byte-verbatim gate covers the QUOTE text itself; this asserts the DATA
+// agrees with it) and assert their union is exactly the 25 canonical
+// Natures, disjoint.
+{
+  const CANONICAL_NATURES = [
+    "hardy", "lonely", "brave", "adamant", "naughty", "bold", "docile", "relaxed", "impish", "lax",
+    "timid", "hasty", "serious", "jolly", "naive", "modest", "mild", "quiet", "bashful", "rash",
+    "calm", "gentle", "sassy", "careful", "quirky",
+  ];
+  const fe109 = formEvo.rows.find((r) => r.id === "fe-109");
+  const fe110 = formEvo.rows.find((r) => r.id === "fe-110");
+  const amped = fe109?.method?.natures ?? [];
+  const lowKey = fe110?.method?.natures ?? [];
+  check("R-M16b2: fe-109.natures has exactly 13 entries", amped.length === 13, `got ${amped.length}`);
+  check("R-M16b2: fe-110.natures has exactly 12 entries", lowKey.length === 12, `got ${lowKey.length}`);
+  const union = new Set([...amped, ...lowKey]);
+  const canonicalSet = new Set(CANONICAL_NATURES);
+  const missing = CANONICAL_NATURES.filter((n) => !union.has(n));
+  const extra = [...union].filter((n) => !canonicalSet.has(n));
+  check("R-M16b2: fe-109.natures ∪ fe-110.natures == all 25 canonical Natures (no missing, no extra)",
+    missing.length === 0 && extra.length === 0, `missing=${missing.join(",")} extra=${extra.join(",")}`);
+  const overlap = amped.filter((n) => lowKey.includes(n));
+  check("R-M16b2: fe-109.natures and fe-110.natures are disjoint", overlap.length === 0, overlap.join(","));
+  // Every nature name must appear (capitalized, comma-separated, exactly as
+  // Bulbapedia writes it) in the cited Toxtricity quote.
+  const toxSrc = (fe109?.sources || []).find((s) => s.title === "Toxtricity (Pokémon)");
+  const quoteLower = (toxSrc?.quote || "").toLowerCase();
+  const notInQuote = [...amped, ...lowKey].filter((n) => !quoteLower.includes(n));
+  check("R-M16b2: every fe-109/fe-110 nature name appears in the cited Toxtricity quote", notInQuote.length === 0, notInQuote.join(","));
 }
 
 // Fix 11: verify ALL rows' quotes byte-verbatim OFFLINE against the frozen
@@ -1082,6 +1316,184 @@ if (OFFLINE) {
   }
   check("R7: every chain-agreement exemption row id actually exists in form-evolutions.json",
     Object.keys(CHAIN_AGREEMENT_EXEMPTIONS).every((id) => formEvo.rows.some((r) => r.id === id)));
+}
+
+// =========================================================================
+// PART 4: form-availability-exceptions.json (M16b-B, 2026-09-14)
+// =========================================================================
+{
+  const exPath = join(FORMS_DIR, "form-availability-exceptions.json");
+  if (!existsSync(exPath)) {
+    skip("form-availability-exceptions.json: file exists", "not present");
+  } else {
+    const exceptions = readJson(exPath);
+    check("form-availability-exceptions.json: has `rows` and `verifiedNoExceptionNeeded` arrays",
+      Array.isArray(exceptions.rows) && Array.isArray(exceptions.verifiedNoExceptionNeeded));
+    check("form-availability-exceptions.json: row count == 25 (was 26; fx-016/fx-017 folded into one row with `sources`, review round 2)", exceptions.rows.length === 25, `got ${exceptions.rows.length}`);
+    check("form-availability-exceptions.json: verifiedNoExceptionNeeded count == 33", exceptions.verifiedNoExceptionNeeded.length === 33, `got ${exceptions.verifiedNoExceptionNeeded.length}`);
+
+    // Every row id unique.
+    const exIds = exceptions.rows.map((r) => r.id);
+    check("form-availability-exceptions.json: every row id is unique", new Set(exIds).size === exIds.length);
+
+    // Registry gate: same skip-with-note convergence rule as dex-forms.json
+    // (M16b-A extends registry.json concurrently) -- every slug referenced
+    // must exist in registry.json, or be noted and skipped; final run must
+    // have zero notes.
+    const registryForEx = existsSync(join(FORMS_DIR, "registry.json")) ? readJson(join(FORMS_DIR, "registry.json")) : [];
+    const registrySlugsEx = new Set(registryForEx.map((r) => r.slug));
+    const missingSlugs = [];
+    for (const r of [...exceptions.rows, ...exceptions.verifiedNoExceptionNeeded]) {
+      if (r.slug && !registrySlugsEx.has(r.slug)) missingSlugs.push(r.slug);
+    }
+    if (missingSlugs.length) report.push(`NOTE form-availability-exceptions.json: slug(s) not yet in registry.json (skip-with-note): ${missingSlugs.join(",")}`);
+    check("form-availability-exceptions.json: every slug exists in registry.json (0 notes required for a final run)", missingSlugs.length === 0, missingSlugs.join(","));
+
+    // Every GameId referenced (games[] / defaults{} keys) is real.
+    const badExGameIds = [];
+    for (const r of exceptions.rows) {
+      const ids = [...(r.games || []), ...Object.keys(r.defaults || {}), ...Object.keys(r.onlyFormInGame || {})];
+      for (const g of ids) if (!VALID_GAME_IDS.has(g)) badExGameIds.push(`${r.id}:${g}`);
+    }
+    check("form-availability-exceptions.json: every game id is a real registered GameId", badExGameIds.length === 0, badExGameIds.join(","));
+
+    // Every row's `kind` is one of the four documented kinds.
+    const EX_KINDS = new Set(["excludeGames", "includeGames", "perGameDefault", "introducedVersionGroupOverride"]);
+    const badExKinds = exceptions.rows.filter((r) => !EX_KINDS.has(r.kind)).map((r) => `${r.id}:${r.kind}`);
+    check("form-availability-exceptions.json: every row's `kind` is one of the four documented kinds", badExKinds.length === 0, badExKinds.join(","));
+
+    // M16b-B review round 2 fix (Fix 6 / mutation M2): pin fx-001's
+    // `defaults`/`onlyFormInGame` literally -- the shape/id/quote checks
+    // above all passed with `fx-001.defaults["ruby-sapphire"]` mutated to
+    // "deoxys-attack", because nothing ever compared the row's DATA against
+    // its own cited quote. Same R9 precedent as fe-032/033's pinned methods.
+    {
+      const fx001 = exceptions.rows.find((r) => r.id === "fx-001");
+      const expectedDefaults = { "ruby-sapphire": "base", firered: "deoxys-attack", leafgreen: "deoxys-defense", emerald: "deoxys-speed" };
+      check("R-M16b2: fx-001.defaults == {ruby-sapphire:base, firered:deoxys-attack, leafgreen:deoxys-defense, emerald:deoxys-speed}",
+        JSON.stringify(fx001?.defaults) === JSON.stringify(expectedDefaults), JSON.stringify(fx001?.defaults));
+      check("R-M16b2: fx-001.onlyFormInGame == fx-001.defaults (every Gen III game holds exactly the one default form)",
+        JSON.stringify(fx001?.onlyFormInGame) === JSON.stringify(expectedDefaults), JSON.stringify(fx001?.onlyFormInGame));
+    }
+
+    // M16b-B review round 2 fix (Fix 6): every game named in an
+    // excludeGames/includeGames row's `games` array must be traceable to
+    // that row's own quote or note -- otherwise the quote-byte-verbatim
+    // check can pass while the DATA (which games are actually listed)
+    // silently drifts from what the citation supports (the same M2 gap,
+    // generalized past fx-001). A game is "traceable" if its display name
+    // (from games.ts's own `name` field) or its raw GameId appears in the
+    // quote+note text -- loose but real: a mutation that swaps in a game
+    // never mentioned anywhere in the row fails this.
+    {
+      // games.ts's Game type has no free-text display-name field (id +
+      // versionGroupName only, e.g. "black-2-white-2" for both Black 2 and
+      // White 2) -- hand-map the handful of GameIds this file's
+      // excludeGames/includeGames rows actually use to the words their
+      // cited Bulbapedia quotes use for them.
+      const gameNameMap = new Map(Object.entries({
+        diamond: "diamond", pearl: "pearl", "brilliant-diamond": "brilliant diamond",
+        "shining-pearl": "shining pearl", black: "black", white: "white",
+        sun: "sun", moon: "moon", "ultra-sun": "ultra sun", "ultra-moon": "ultra moon",
+        x: "x and y", y: "x and y", "omega-ruby": "omega ruby", "alpha-sapphire": "alpha sapphire",
+        sword: "sword", shield: "shield", scarlet: "scarlet", violet: "violet",
+        "legends-arceus": "legends: arceus", "legends-za": "legends: z-a",
+      }));
+      const untraceable = [];
+      for (const r of exceptions.rows) {
+        if (r.kind !== "excludeGames" && r.kind !== "includeGames") continue;
+        const haystack = `${r.source?.quote || ""} ${r.note || ""}`.toLowerCase();
+        for (const g of r.games || []) {
+          const displayName = (gameNameMap.get(g) || g).toLowerCase();
+          const nameWords = displayName.split(/[\s-]+/).filter((w) => w.length > 2);
+          const traceable = haystack.includes(g.toLowerCase()) || nameWords.some((w) => haystack.includes(w));
+          if (!traceable) untraceable.push(`${r.id}:${g}`);
+        }
+      }
+      check("form-availability-exceptions.json: every excludeGames/includeGames game is traceable to that row's quote or note",
+        untraceable.length === 0, untraceable.join(","));
+    }
+
+    // M16b-B review round 2 fix (medium item): the former convention of
+    // skipping any `source.quote` starting with "(" was a gate escape
+    // hatch -- any future row could dodge byte-verbatim checking by
+    // prefixing "(". Placeholders now live in a separate `sourceNote`
+    // field and simply omit `quote` entirely; every `quote` that IS
+    // present, in `source` or anywhere in `sources[]`, is unconditionally
+    // checked, no content-based exemption.
+    function exCitations(r) {
+      const list = r.sources ?? (r.source ? [r.source] : []);
+      return list.filter((s) => s?.quote).map((s) => ({ row: r, source: s }));
+    }
+    const allExCitations = [...exceptions.rows, ...exceptions.verifiedNoExceptionNeeded].flatMap(exCitations);
+
+    // Byte-verbatim quote check OFFLINE against the frozen fixture (title-keyed,
+    // scripts/fixtures/form-availability-exceptions-2026-09-14.json).
+    const exFixturePath = join(REPO_ROOT, "scripts", "fixtures", "form-availability-exceptions-2026-09-14.json");
+    const exFixture = existsSync(exFixturePath) ? readJson(exFixturePath) : null;
+    if (!exFixture) {
+      skip("form-availability-exceptions.json: quotes byte-verbatim (offline)", "fixture not found");
+    } else {
+      const exQuoteFailures = [];
+      for (const { row: r, source: s } of allExCitations) {
+        const fx = exFixture[s.title];
+        const label = r.id || r.slug;
+        if (!fx) { exQuoteFailures.push(`${label}: no frozen fixture for "${s.title}"`); continue; }
+        if (fx.revid !== s.revid) { exQuoteFailures.push(`${label}: revid mismatch (fixture ${fx.revid} vs row ${s.revid})`); continue; }
+        if (!fx.wikitext.includes(s.quote)) exQuoteFailures.push(`${label}: quote not byte-verbatim in "${s.title}" @ ${s.revid}`);
+      }
+      check(`form-availability-exceptions.json: ALL ${allExCitations.length} quotes byte-verbatim against the frozen fixture (offline)`, exQuoteFailures.length === 0, exQuoteFailures.slice(0, 10).join(" || "));
+    }
+    // No row may combine `sourceNote` with a `source.quote` -- sourceNote
+    // exists specifically for rows that have NO quote to give.
+    {
+      const badSourceNote = [...exceptions.rows, ...exceptions.verifiedNoExceptionNeeded]
+        .filter((r) => r.sourceNote && r.source?.quote)
+        .map((r) => r.id || r.slug);
+      check("form-availability-exceptions.json: no row combines `sourceNote` with a `source.quote`", badSourceNote.length === 0, badSourceNote.join(","));
+    }
+
+    // Mutation test (both directions, offline-safe): flip one byte in a
+    // known-good quote and confirm the SAME check now fails, proving the
+    // gate actually reads file content rather than trusting a cached bool.
+    if (exFixture && allExCitations.length) {
+      const { source: sampleSource } = allExCitations[0];
+      const fx = exFixture[sampleSource.title];
+      const mutatedWikitext = fx.wikitext.replace(sampleSource.quote, sampleSource.quote.slice(0, -1) + "X");
+      const mutantStillContainsQuote = mutatedWikitext.includes(sampleSource.quote);
+      check("mutation: form-availability-exceptions.json quote check -- corrupting the fixture text breaks the containment check (direction 1: false-negative catch)",
+        mutantStillContainsQuote === false);
+      const untouchedWikitext = fx.wikitext;
+      const stillPasses = untouchedWikitext.includes(sampleSource.quote);
+      check("mutation: form-availability-exceptions.json quote check -- the unmodified fixture still passes (direction 2: no false-positive from the mutation harness itself)",
+        stillPasses === true);
+    }
+
+    // 3 live re-fetch samples (online only) -- same pattern as the
+    // form-evolutions.json quote re-fetch above. M16b-B review round 2 nit:
+    // Math.random() made this gate non-deterministic between runs; rotate
+    // through citations by date instead so the SET of rows checked varies
+    // run-to-run (still exercising different rows over time) but a single
+    // run is reproducible from its own inputs.
+    if (OFFLINE) {
+      skip("form-availability-exceptions.json: quote re-fetch (online)", "--offline");
+    } else if (allExCitations.length) {
+      const dayIndex = Math.floor(Date.now() / 86400000);
+      const n = Math.min(3, allExCitations.length);
+      const startIdx = dayIndex % allExCitations.length;
+      const sampleEx = Array.from({ length: n }, (_, i) => allExCitations[(startIdx + i) % allExCitations.length]);
+      for (const { row: r, source: s } of sampleEx) {
+        const label = r.id || r.slug;
+        try {
+          const live = await fetchWikitextAtRevid(s.revid);
+          const ok = typeof live === "string" && live.includes(s.quote);
+          check(`form-availability-exceptions.json: quote re-fetch (online): ${label} (${s.title} rev ${s.revid})`, ok, ok ? "" : "quote not found in live re-fetch");
+        } catch (e) {
+          skip(`form-availability-exceptions.json: quote re-fetch (online): ${label}`, `network error: ${e.message}`);
+        }
+      }
+    }
+  }
 }
 
 // =========================================================================

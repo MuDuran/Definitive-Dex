@@ -1,0 +1,164 @@
+{
+  "_purpose": "M16b-A battle-only direction fixture. For each battle-only forme registry row, pins the correct outside-battle-default -> in-battle-transformation direction (and, for stat-differing pairs, the exact base stats) against Bulbapedia, verbatim, so verify-forms.mjs can catch a reversed pair (the Minior trap: Pokemon Showdown's plain `minior` key holds the exposed-Core stats while `miniormeteor` is flagged battleOnly -- the OPPOSITE of which form is actually the outside-of-battle default). Fetched live 2026-09-14 via the Bulbapedia MediaWiki API (action=query, prop=revisions|info, rvslots=main) with User-Agent 'DefinitiveDex/M16b (contact: s0ckzz@gmail.com)'. Every quote field is copied byte-for-byte from the fetched wikitext (wikitext markup left intact, exactly as recorded in registry entries elsewhere in this repo, e.g. forms-za-debut-2026-09-13.json's citation style).",
+  "rows": {
+    "castform-sunny": {
+      "title": "Castform (Pokémon)", "revid": 4610698,
+      "quote": "In [[harsh sunlight]], Forecast changes Castform into its Sunny Form, which is {{type|Fire}}.",
+      "direction": "castform (Normal, default outside battle) -> castform-sunny (battle-only, Fire)",
+      "statsIdentical": true
+    },
+    "castform-rainy": {
+      "title": "Castform (Pokémon)", "revid": 4610698,
+      "quote": "In [[rain]], Forecast changes Castform into its Rainy Form, which is {{type|Water}}.",
+      "direction": "castform (Normal, default outside battle) -> castform-rainy (battle-only, Water)",
+      "statsIdentical": true
+    },
+    "castform-snowy": {
+      "title": "Castform (Pokémon)", "revid": 4610698,
+      "quote": "In {{weather|hail}} or {{weather|snow}}, Forecast changes Castform into its Snowy Form, which is {{type|Ice}}.",
+      "direction": "castform (Normal, default outside battle) -> castform-snowy (battle-only, Ice)",
+      "statsIdentical": true
+    },
+    "cherrim-sunshine": {
+      "title": "Cherrim (Pokémon)", "revid": 4619731,
+      "quote": "In [[Harsh sunlight|sunny weather]], Cherrim [[#Form data|changes appearance]] from its '''Overcast Form''' into its '''Sunshine Form'''.",
+      "direction": "cherrim (Overcast, default outside battle) -> cherrim-sunshine (battle-only)",
+      "statsIdentical": true,
+      "statsIdenticalExcept": ["legends-arceus"],
+      "note": "cherrim-sunshine has no separate PokeAPI pokemon-species variety (unlike Castform) -- it exists only as a pokemon-form resource on pokemon id 421, confirmed live: GET /pokemon-form/cherrim-sunshine returns is_battle_only=true, version_group=diamond-pearl, form_name='sunshine'. Showdown's pinned pokedex.ts confirms the same shape (cherrimsunshine: { battleOnly: \"Cherrim\", baseStats identical to cherrim }). Added to the registry as a manual extra row outside the species.varieties walk for this reason -- see seed-forms.mjs comment at buildHiddenFormBattleOnlyRows. EXCEPTION (post-review item 3, matching the registry's own `dataIdenticalExcept: [\"legends-arceus\"]`): stats are NOT identical in Pokémon Legends: Arceus. Bulbapedia \"Cherrim (Pokémon)\" revid 4619731, verbatim: \"In [[Pokémon Legends: Arceus]] only, Sunshine Form has different base stats from Overcast Form (to account for the lack of {{a|Flower Gift}} due to the game not featuring {{Abilities}}). In all other games, Overcast Form and Sunshine Form have the same base stats.\" -- PLA Sunshine Form is 70/90/70/87/117/85 (HP/Atk/Def/SpA/SpD/Spe) vs Overcast's 70/60/70/87/78/85 everywhere else. The PLA-only stat block is cited again, with its own {{BaseStats}} quote, in src/data/forms/overrides/legends-arceus.json -- this note and that file must stay in agreement."
+    },
+    "darmanitan-zen": {
+      "title": "Darmanitan (Pokémon)", "revid": 4610781,
+      "quote": "If Darmanitan's [[Ability]] is {{a|Zen Mode}} and its [[HP]] drops to half or below, it [[#Form data|changes]] from its '''Standard Mode''' into its dual-[[type]] {{2t|Fire|Psychic}} '''Zen Mode'''.",
+      "statCompareQuote": "{{Compare|name=Darmanitan|forme=Zen Mode|size=96|type=Fire|type2=Psychic|image=555Darmanitan-Zen|ab=Zen Mode|HP=105|Attack=30|Defense=105|SpAtk=140|SpDef=105|Speed=55}}",
+      "direction": "darmanitan (Standard Mode, Fire, default outside battle) -> darmanitan-zen (battle-only, Fire/Psychic)",
+      "oneStat": { "field": "hp", "value": 105 }
+    },
+    "darmanitan-galar-zen": {
+      "title": "Darmanitan (Pokémon)", "revid": 4610781,
+      "quote": "Both [[Unova]]n and {{rf|Galarian}} Darmanitan can change from their normal state, called Standard Mode, into Zen Mode.",
+      "statCompareQuote": "{{Compare|name=Darmanitan|forme=Galarian Form/Zen Mode|size=96|type=Ice|type2=Fire|image=0555Darmanitan-Galar-Zen|ab=Zen Mode|HP=105|Attack=160|Defense=55|SpAtk=30|SpDef=55|Speed=135}}",
+      "direction": "darmanitan-galar-standard (Galarian Standard Mode, Ice, default outside battle) -> darmanitan-galar-zen (battle-only, Ice/Fire)",
+      "oneStat": { "field": "attack", "value": 160 },
+      "note": "M16b-A review nit (item 8): this is a pre-existing M16 regional row (kind: \"regional\", not \"alternate\"), the 23rd battleOnly:true row overall -- added here so this fixture's coverage claim (every battle-only pair) actually holds; verify-forms.mjs's battle-only direction coverage gate checks EVERY battleOnly:true row regardless of kind, not just kind:\"alternate\"."
+    },
+    "meloetta-pirouette": {
+      "title": "Meloetta (Pokémon)", "revid": 4622791,
+      "quote": "Meloetta changes forms when it uses the move {{m|Relic Song}} during a {{pkmn|battle}} and reverts to Aria Forme when [[Recall|switched out]] or when the battle ends.",
+      "statCompareQuote": "{{Compare|name=Meloetta|forme=Pirouette Forme|type=Normal|type2=Fighting|image=648Meloetta-Pirouette|ab=Serene Grace|how=Use {{mcolor|Relic Song|000}}|HP=100|Attack=128|Defense=90|SpAtk=77|SpDef=77|Speed=128}}",
+      "direction": "meloetta (Aria Forme, Normal/Psychic, default outside battle) -> meloetta-pirouette (battle-only, Normal/Fighting)",
+      "oneStat": { "field": "hp", "value": 100 }
+    },
+    "wishiwashi-school": {
+      "title": "Wishiwashi (Pokémon)", "revid": 4611522,
+      "quote": "When it enters a {{pkmn|battle}} or ends a turn with its [[HP]] above 25%, it changes from its '''Solo Form''' to its '''School Form'''. It will revert back to its Solo Form if its HP is below 25%.",
+      "statCompareQuote": "{{Compare|name=Wishiwashi|forme=School Form|type=Water|image=746Wishiwashi-School|ab=Schooling|HP=45|Attack=140|Defense=130|SpAtk=140|SpDef=135|Speed=30}}",
+      "direction": "wishiwashi (Solo Form, Water, default outside battle) -> wishiwashi-school (battle-only, Water)",
+      "oneStat": { "field": "attack", "value": 140 }
+    },
+    "minior-red": {
+      "title": "Minior (Pokémon)", "revid": 4621989,
+      "quote": "It is normally in its '''Meteor Form''', but when its [[HP]] is below half, its core becomes exposed. It will revert back to its Meteor Form if its HP is restored above 50%.",
+      "statCompareQuote_meteor": "{{Compare|name=Minior|forme=Meteor Form|type=Rock|type2=Flying|ndex=774|ab=Shields Down|HP=60|Attack=60|Defense=100|SpAtk=60|SpDef=100|Speed=60}}",
+      "statCompareQuote_core": "{{Compare|name=Minior|forme=Red Core|type=Rock|type2=Flying|image=774Minior-Core|ab=Shields Down|HP=60|Attack=100|Defense=60|SpAtk=100|SpDef=60|Speed=120}}",
+      "direction": "minior-red-meteor (Meteor Form, species default, outside battle) -> minior-red (battle-only, exposed Core)",
+      "oneStat": { "field": "attack", "value": 100 },
+      "showdownTrapNote": "CONFIRMED live at the pinned SHA: Pokemon Showdown's plain `minior` key (no color/meteor suffix) carries the CORE stats (baseForme: \"Red\", baseStats atk100/spa100/spe120/def60/spd60, matching Bulbapedia's Red Core row above byte-for-byte) and is Showdown's default/base entry for the species, while `miniormeteor` carries the DEFENSIVE stats (atk60/spa60/spe60/def100/spd100, matching Bulbapedia's Meteor Form row) and is flagged `battleOnly: \"Minior\"`. This is the OPPOSITE of what a naive 'battleOnly key = the alternate form' reading would suggest, and the opposite of PokeAPI's own species.varieties default flag (minior-red-meteor IS is_default there). Bulbapedia's prose (the quote above) settles it: Meteor Form is what wild/non-battle Minior actually is, matching the PokeAPI default -- so the registry row seeded here uses showdownId 'minior' (the Core stats) for the NEW battleOnly row 'minior-red', not 'miniorred' or 'miniormeteor'. The 6 other core colors (orange/yellow/green/blue/indigo/violet) are Showdown-confirmed `isCosmeticForme: true` entries under `cosmeticFormes` on the plain `minior` key -- cosmetic recolors of minior-red's Core data, not separate registry rows."
+    },
+    "mimikyu-busted": {
+      "title": "Mimikyu (Pokémon)", "revid": 4627571,
+      "quote": "Mimikyu [[#Form data|changes]] from its '''Disguised Form''' into its '''Busted Form''' when it is hit by an [[move]].",
+      "direction": "mimikyu-disguised (default outside battle) -> mimikyu-busted (battle-only)",
+      "statsIdentical": true,
+      "note": "dataIdentical: true -- confirmed live (PokeAPI types/stats/abilities triple-compare, and Showdown's mimikyubusted entry carries the SAME baseStats/abilities as mimikyu, only battleOnly:'Mimikyu'). Modeled per the M16b-A brief explicitly (real in-battle forme, shown without a stat block)."
+    },
+    "cramorant-gulping": {
+      "title": "Cramorant (Pokémon)", "revid": 4611718,
+      "quote": "When Cramorant uses {{m|Surf}} or {{m|Dive}} when its HP is above 50%, it turns into its '''Gulping Form''', with an {{p|Arrokuda}} in its mouth.",
+      "direction": "cramorant (default outside battle) -> cramorant-gulping (battle-only)",
+      "statsIdentical": true
+    },
+    "cramorant-gorging": {
+      "title": "Cramorant (Pokémon)", "revid": 4611718,
+      "quote": "When Cramorant uses Surf or Dive when its HP is at 50% or below, it turns into its '''Gorging Form''', with a {{p|Pikachu}} in its mouth.",
+      "direction": "cramorant (default outside battle) -> cramorant-gorging (battle-only)",
+      "statsIdentical": true
+    },
+    "eiscue-noice": {
+      "title": "Eiscue (Pokémon)", "revid": 4611755,
+      "quote": "Eiscue has two [[#Form data|forms]], '''Ice Face''' and '''Noice Face''', which it can switch between with its {{a|Ice Face}} [[Ability]].",
+      "statCompareQuote": "{{Compare|name=Eiscue|forme=Noice Face|type=Ice|image=0875Eiscue-Noice|ab=Ice Face|how=Hit by a<br>{{color2|000|physical move}}|HP=75|Attack=80|Defense=70|SpAtk=65|SpDef=50|Speed=130}}",
+      "direction": "eiscue (Ice Face, default outside battle) -> eiscue-noice (battle-only, hit by a physical move)",
+      "oneStat": { "field": "speed", "value": 130 }
+    },
+    "morpeko-hangry": {
+      "title": "Morpeko (Pokémon)", "revid": 4628725,
+      "quote": "At the end of each turn, Morpeko changes into its '''Hangry Mode''' and Aura Wheel becomes {{type|Dark}}.",
+      "direction": "morpeko (Full Belly Mode, default outside battle) -> morpeko-hangry (battle-only)",
+      "statsIdentical": true
+    },
+    "zacian-crowned": {
+      "title": "Zacian (Pokémon)", "revid": 4616439,
+      "quote": "Its original form, '''Hero of Many Battles''', will then become the dual-type {{2t|Fairy|Steel}} '''Crowned Sword'''.",
+      "statCompareQuote": "{{Compare|name=Zacian|forme=Crowned Sword|type=Fairy|type2=Steel|ndex=888|ab=Intrepid Sword|how=In {{color2|000|Pokémon battle|battle}} if {{color2|000|held item|holding}}<br>the {{color2|000|Rusted Sword}}|HP=92|Attack=150|Defense=115|SpAtk=80|SpDef=115|Speed=148}}",
+      "direction": "zacian-hero (Hero of Many Battles, Fairy, default outside battle) -> zacian-crowned (battle-only when holding Rusted Sword, Fairy/Steel)",
+      "oneStat": { "field": "attack", "value": 150 }
+    },
+    "zamazenta-crowned": {
+      "title": "Zamazenta (Pokémon)", "revid": 4621687,
+      "quote": "Its original form, '''Hero of Many Battles''', will then become the dual-type {{2t|Fighting|Steel}} '''Crowned Shield'''.",
+      "statCompareQuote": "{{Compare|name=Zamazenta|forme=Crowned Shield|type=Fighting|type2=Steel|ndex=889|ab=Dauntless Shield|how=In {{color2|000|Pokémon battle|battle}} if {{color2|000|held item|holding}}<br>the {{color2|000|Rusted Shield}}|HP=92|Attack=120|Defense=140|SpAtk=80|SpDef=140|Speed=128}}",
+      "direction": "zamazenta-hero (Hero of Many Battles, Fighting, default outside battle) -> zamazenta-crowned (battle-only when holding Rusted Shield, Fighting/Steel)",
+      "oneStat": { "field": "defense", "value": 140 }
+    },
+    "palafin-hero": {
+      "title": "Palafin (Pokémon)", "revid": 4611206,
+      "quote": "Palafin [[#Form data|transforms]] into its '''Hero Form''' when it is [[Recall|switched out]] from battle.",
+      "statCompareQuote": "{{Compare|name=Palafin|forme=Hero Form|how=Switch out|image=964Palafin-Hero|type=Water|ndex=|ab=Zero to Hero|HP=100|Attack=160|Defense=97|SpAtk=106|SpDef=87|Speed=100}}",
+      "direction": "palafin-zero (Zero Form, default outside battle) -> palafin-hero (battle-only, switch-triggered)",
+      "oneStat": { "field": "attack", "value": 160 }
+    },
+    "terapagos-terastal": {
+      "title": "Terapagos (Pokémon)", "revid": 4623663,
+      "quote": "At the start of a {{pkmn|battle}}, it changes from its Normal Form into its Terastal Form through its {{a|Tera Shift}} [[Ability]], and transforms into its Stellar Form upon {{Tera}}stallizing.",
+      "statBlockQuote": "{{Stats\n|type=normal\n|HP=95\n|Attack=95\n|Defense=110\n|SpAtk=105\n|SpDef=110\n|Speed=85\n}}",
+      "direction": "terapagos (Normal Form, default outside battle) -> terapagos-terastal (battle-only, start of battle via Tera Shift)",
+      "oneStat": { "field": "hp", "value": 95 }
+    },
+    "terapagos-stellar": {
+      "title": "Terapagos (Pokémon)", "revid": 4623663,
+      "quote": "Terapagos is the only {{OBP|Pokémon|species}} whose [[base stat]] total changes upon {{Tera}}stallizing.",
+      "statBlockQuote": "{{Stats\n|type=normal\n|HP=160\n|Attack=105\n|Defense=110\n|SpAtk=130\n|SpDef=110\n|Speed=85\n}}",
+      "direction": "terapagos-terastal (battle-only, start of battle) -> terapagos-stellar (battle-only, Terastallized)",
+      "oneStat": { "field": "hp", "value": 160 }
+    },
+    "zygarde-complete": {
+      "title": "Zygarde (Pokémon)", "revid": 4628672,
+      "quote": "If its [[Ability]] is {{a|Power Construct}} and its [[HP]] drops below half, then Zygarde in either form will change into its Complete Forme.",
+      "statCompareQuote": "{{Compare|name=Zygarde|forme=Complete Forme|type=Dragon|type2=Ground|image=718Zygarde-Complete|ab=Power Construct|HP=216|Attack=100|Defense=121|SpAtk=91|SpDef=95|Speed=85}}",
+      "direction": "zygarde-50 (50% Forme, default outside battle) -> zygarde-complete (battle-only, HP<50% with Power Construct)",
+      "oneStat": { "field": "hp", "value": 216 }
+    },
+    "greninja-ash": {
+      "title": "Greninja (Pokémon)", "revid": 4628688,
+      "quote": "Battle Bond activates upon defeating an opponent; in [[Generation VII]], it allows Greninja to change into a special form known as '''Ash-Greninja'''.",
+      "statCompareQuote": "{{Compare|name=Greninja|forme=Ash-Greninja|type=Water|type2=Dark|image=658Greninja-Ash|ab=Battle Bond|HP=72|Attack=145|Defense=67|SpAtk=153|SpDef=71|Speed=132}}",
+      "direction": "greninja (default outside battle) -> greninja-ash (battle-only, Battle Bond after a KO, Gen VII only)",
+      "oneStat": { "field": "special-attack", "value": 153 }
+    },
+    "necrozma-ultra": {
+      "title": "Necrozma (Pokémon)", "revid": 4616408,
+      "quote": "'''Ultra Necrozma''' ([[List of Japanese Pokémon names|Japanese]]: '''ウルトラネクロズマ''' ''Ultra Necrozma''), a dual-type {{2t|Psychic|Dragon}} form achieved when either of Necrozma's aforementioned forms holds the [[Ultranecrozium Z]] and uses [[Ultra Burst]].",
+      "statCompareQuote": "{{Compare|name=Necrozma|forme=Ultra Necrozma|how={{color2|000|Ultranecrozium Z}}|type=Psychic|type2=Dragon|image=800Necrozma-Ultra|ab=Neuroforce|HP=97|Attack=167|Defense=97|SpAtk=167|SpDef=97|Speed=129}}",
+      "direction": "necrozma-dusk / necrozma-dawn (default outside battle for their own varieties, already in the registry) -> necrozma-ultra (battle-only, Ultra Burst with Ultranecrozium Z)",
+      "oneStat": { "field": "attack", "value": 167 }
+    },
+    "aegislash-blade": {
+      "title": "Aegislash (Pokémon)", "revid": 4616419,
+      "quote": "It changes from its '''Shield Forme''' into its '''Blade Forme''' when using a damaging move, changing back when using {{m|King's Shield}} or when [[recall|switched out]].",
+      "statCompareQuote": "{{Compare|name=Aegislash|forme=Blade Forme|type=Steel|type2=Ghost|image=681Aegislash-Blade|ab=Stance Change|how=Use a damaging {{color2|000|move}}|HP=60|Attack={{tt|140|150 prior to Generation VIII}}|Defense=50|SpAtk={{tt|140|150 prior to Generation VIII}}|SpDef=50|Speed=60}}",
+      "direction": "aegislash (Shield Forme, default outside battle) -> aegislash-blade (battle-only, after a damaging move)",
+      "oneStat": { "field": "attack", "value": 140, "note": "150 prior to Generation VIII per the {{tt}} template; this repo's gen6/gen7 data files must carry 150, not the current-gen 140 -- see the chain-walk ability/stat rule comment in seed-forms.mjs." }
+    }
+  }
+}

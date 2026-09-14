@@ -874,7 +874,9 @@ try {
 {
   const byKind = {};
   for (const row of registry) byKind[row.kind] = (byKind[row.kind] ?? 0) + 1;
-  const EXPECTED_KIND_COUNTS = { regional: 58, partner: 2, alternate: 2, mega: 97, primal: 2, gigantamax: 34 };
+  // M16b-A: alternate 2 (M16) + 75 new (74 alternate/battleOnly rows + 1
+  // cherrim-sunshine formId row) = 77.
+  const EXPECTED_KIND_COUNTS = { regional: 58, partner: 2, alternate: 77, mega: 97, primal: 2, gigantamax: 34 };
   const expectedTotal = Object.values(EXPECTED_KIND_COUNTS).reduce((a, b) => a + b, 0);
   let kindMismatches = 0;
   const details = [];
@@ -897,8 +899,21 @@ try {
   }
 }
 
-const formVarieties = registry.map((row) => [row.slug, row.pokemonId]);
-const formSlugSet = new Set(formVarieties.map(([slug]) => slug));
+// M16b-A: a `formId` row (cherrim-sunshine) is excluded from the sprite
+// variety walk by seed-sprites.mjs (see its loadFormVarietiesFromRegistry
+// comment) -- it shares its pokemonId with Cherrim's own species entry, and
+// has no distinct PokeAPI pokemon of its own to fetch by that id. Matched
+// here so this gate's expected-slug set agrees with what the seeder actually
+// produced, instead of expecting a slug that was never in scope.
+const formVarieties = registry.filter((row) => !row.formId).map((row) => [row.slug, row.pokemonId]);
+// Post-review fix (item 8, nit 6): formId rows (cherrim-sunshine) DO now get
+// a sprite, fetched from the pokemon-FORM resource's own `sprites` field
+// (not the pokemon-keyed pass above) -- included in the expected-slug set
+// so default.json's coverage check expects it, with its own filename rule
+// below (its sprite is NOT filed under its pokemonId, unlike every other
+// row -- see checkFilenameMatchesSlug's formId branch).
+const formIdVarieties = registry.filter((row) => row.formId).map((row) => [row.slug, row.formId]);
+const formSlugSet = new Set([...formVarieties.map(([slug]) => slug), ...formIdVarieties.map(([slug]) => slug)]);
 {
   const uniqueSlugs = new Set(formVarieties.map(([slug]) => slug));
   if (uniqueSlugs.size === formVarieties.length) {
@@ -920,9 +935,39 @@ const formDefaultMissing = ["zygarde-mega"];
   }
 }
 
+// M16b-A: every form-sprite bucket key seed-sprites.mjs now writes (widened
+// from the M16-A2 x-y/omegaruby-alphasapphire/ultra-sun-ultra-moon/
+// scarlet-violet set to also cover the Gen III-V formes the M16b-A registry
+// rows added -- see seed-sprites.mjs's FORM_KEYS comment for the live
+// verification this was based on).
+const FORM_BUCKET_KEYS = [
+  "ruby-sapphire", "emerald", "firered-leafgreen",
+  "diamond-pearl", "platinum", "heartgold-soulsilver",
+  "black-white",
+  "x-y", "omegaruby-alphasapphire",
+  "ultra-sun-ultra-moon",
+  "brilliant-diamond-shining-pearl",
+  "scarlet-violet"
+];
+// Pinned per-key coverage (of 269 non-formId registry-derived varieties),
+// verified live 2026-09-14 -- see this task's own independent
+// check-all-buckets scan, and seed-sprites.mjs's own "Form sprite coverage"
+// console output, both of which reproduced these exact counts.
+const EXPECTED_FORM_BUCKET_COVERAGE = {
+  "ruby-sapphire": 3, emerald: 4, "firered-leafgreen": 5,
+  "diamond-pearl": 8, platinum: 15, "heartgold-soulsilver": 15,
+  "black-white": 268,
+  "x-y": 62, "omegaruby-alphasapphire": 83,
+  "ultra-sun-ultra-moon": 116,
+  // +1 for cherrim-sunshine (item 8, nit 6): its own pokemon-form resource
+  // carries a brilliant-diamond-shining-pearl sprite (verified live).
+  "brilliant-diamond-shining-pearl": 16,
+  "scarlet-violet": 93
+};
+
 const FORMS_DIR = join(DATA_DIR, "forms");
 const formData = {};
-for (const key of ["x-y", "omegaruby-alphasapphire", "ultra-sun-ultra-moon", "scarlet-violet", "default"]) {
+for (const key of [...FORM_BUCKET_KEYS, "default"]) {
   try {
     formData[key] = JSON.parse(readFileSync(join(FORMS_DIR, `${key}.json`), "utf8"));
   } catch (err) {
@@ -960,14 +1005,21 @@ for (const key of ["x-y", "omegaruby-alphasapphire", "ultra-sun-ultra-moon", "sc
 // even though it's a perfectly valid, live, same-host sprite for some
 // OTHER slug.
 const pokemonIdBySlug = new Map(formVarieties.map(([slug, id]) => [slug, id]));
+// Post-review fix (item 8, nit 6): a formId row's sprite is NOT filed under
+// its pokemonId (cherrim-sunshine shares pokemonId 421 with base Cherrim,
+// whose OWN sprite is also 421.png -- the pokemonId rule would happily
+// accept base Cherrim's sprite as "correct" for cherrim-sunshine, exactly
+// the swap-attack blind spot this whole check exists to close). Pinned
+// instead to the pokemon-FORM resource's own authoritative filename,
+// verified live 2026-09-14 against GET /pokemon-form/cherrim-sunshine.
+const EXPECTED_FORM_ID_FILENAME = { "cherrim-sunshine": "421-sunshine.png" };
 function checkFilenameMatchesSlug(bucketKey, map) {
   let mismatches = 0;
   const details = [];
   for (const [slug, url] of Object.entries(map)) {
     if (!url) continue; // already reported as a bad/empty URL elsewhere
-    const expectedId = pokemonIdBySlug.get(slug);
-    if (expectedId === undefined) continue; // already reported as an unknown slug elsewhere
-    const expectedFilename = `${expectedId}.png`;
+    const expectedFilename = EXPECTED_FORM_ID_FILENAME[slug] ?? (pokemonIdBySlug.has(slug) ? `${pokemonIdBySlug.get(slug)}.png` : undefined);
+    if (expectedFilename === undefined) continue; // already reported as an unknown slug elsewhere
     const actualFilename = url.split("/").pop();
     if (actualFilename !== expectedFilename) {
       mismatches++;
@@ -982,8 +1034,9 @@ function checkFilenameMatchesSlug(bucketKey, map) {
 }
 checkFilenameMatchesSlug("default", formData.default);
 
-// Bucket keys must be a subset of the registry's own slugs.
-for (const key of ["x-y", "omegaruby-alphasapphire", "ultra-sun-ultra-moon", "scarlet-violet"]) {
+// Bucket keys must be a subset of the registry's own slugs, and each
+// bucket's total coverage count is pinned (M16b-A).
+for (const key of FORM_BUCKET_KEYS) {
   const slugs = Object.keys(formData[key]);
   const bad = slugs.filter((s) => !formSlugSet.has(s));
   if (bad.length === 0) {
@@ -998,6 +1051,12 @@ for (const key of ["x-y", "omegaruby-alphasapphire", "ultra-sun-ultra-moon", "sc
     fail(`forms/${key}.json: ${badUrls.length} bad/empty URL(s)`);
   }
   checkFilenameMatchesSlug(key, formData[key]);
+  const expectedCoverage = EXPECTED_FORM_BUCKET_COVERAGE[key];
+  if (slugs.length === expectedCoverage) {
+    pass(`forms/${key}.json: coverage pinned at ${expectedCoverage} (of 269 registry-derived varieties)`);
+  } else {
+    fail(`forms/${key}.json: coverage mismatch -- expected ${expectedCoverage}, got ${slugs.length}`);
+  }
 }
 
 // Live HTTP sample: 12 random (slug, bucket) URLs re-checked against
@@ -1009,7 +1068,7 @@ if (OFFLINE) {
   report.push("SKIPPED (offline): forms live HTTP sample (12 sprite URLs)");
 } else {
   const sample = [];
-  for (const key of ["x-y", "omegaruby-alphasapphire", "ultra-sun-ultra-moon", "scarlet-violet", "default"]) {
+  for (const key of [...FORM_BUCKET_KEYS, "default"]) {
     const entries = Object.entries(formData[key]);
     for (let i = 0; i < entries.length && sample.length < 12; i += 15) {
       sample.push([key, entries[i][0], entries[i][1]]);

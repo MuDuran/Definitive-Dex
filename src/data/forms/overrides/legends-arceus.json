@@ -1,0 +1,25 @@
+{
+  "source": {
+    "note": "Legends: Arceus (PLA) has no mod file in the pinned Pokemon Showdown SHA at all (Showdown does not model PLA's battle system) -- this override is asserted directly from Bulbapedia, the same pattern overrides/legends-za.json already uses for its own `species` entries (Medicham/Meditite)."
+  },
+  "rows": [
+    {
+      "slug": "cherrim-sunshine",
+      "speciesId": 421,
+      "stats": {
+        "hp": 70,
+        "atk": 90,
+        "def": 70,
+        "spa": 87,
+        "spd": 117,
+        "spe": 85
+      },
+      "source": {
+        "title": "Cherrim (Pokémon)",
+        "revid": 4619731,
+        "quote": "In [[Pokémon Legends: Arceus]] only, Sunshine Form has different base stats from Overcast Form (to account for the lack of {{a|Flower Gift}} due to the game not featuring {{Abilities}}). In all other games, Overcast Form and Sunshine Form have the same base stats.",
+        "statBlockQuote": "{{BaseStats\n|type=Grass\n|HP=70\n|Attack=90\n|Defense=70\n|SpAtk=87\n|SpDef=117\n|Speed=85}}"
+      }
+    }
+  ]
+}

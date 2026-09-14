@@ -104,7 +104,7 @@ const DRY_RUN = isDryRun();
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const OUT_PATH = join(ROOT, "src", "data", "learnsets", "legends-za.json");
-const FIXTURE_DATE = "2026-09-13";
+const FIXTURE_DATE = "2026-09-14"; // M16b-A: Rotom form-restriction fix + appliance forms
 const FIXTURE_PATH = join(ROOT, "scripts", "fixtures", `legends-za-learnsets-${FIXTURE_DATE}.json`);
 const FORMS_FIXTURE_PATH = join(ROOT, "scripts", "fixtures", `legends-za-form-learnsets-${FIXTURE_DATE}.json`);
 const MOVES_PATH = join(ROOT, "src", "data", "moves", "legends-za.json");
@@ -219,6 +219,30 @@ function parseLevelField(raw, fieldName) {
 // `plus` is always a level number in Bulbapedia's own column semantics
 // (the level a move's Plus-Move upgrade unlocks) -- never "Evo."/"Rem.".
 // A non-numeric plus value is a hard failure, not a silent coercion.
+// M16b-A fix (coordinator-reported shipped bug, 2026-09-14): a
+// {{learnlist/levelZA|...}} / {{learnlist/tmZA|...}} row's 8th top-level
+// field (index 7, after learn/plus/move/type/category/power/cooldown) is a
+// FORM-RESTRICTION tag, `{{tt|*|<Form Name>}}` -- e.g. Rotom (Pokémon)
+// revid 4628727's level-up block has "Overheat" tagged
+// `{{tt|*|Heat Rotom}}` at field index 7, meaning that row belongs ONLY to
+// Heat Rotom, not to base Rotom. The species-level parse below previously
+// destructured only the first 3 fields and silently dropped this tag,
+// shipping all 5 appliance-exclusive level-1 moves (Overheat/Hydro Pump/
+// Blizzard/Air Slash/Leaf Storm) into base Rotom's own `species` entry.
+// Fixed generically (not hardcoded to "Rotom") so any other species with
+// the same tag shape is caught the same way: a form-restricted row is
+// EXCLUDED from the base species-level block and collected separately
+// (see ROTOM_APPLIANCE_ROWS below, the only case found in a live re-scan
+// of Rotom's own page -- a hardcoded field-index-8 checker for every one
+// of the other 363 pages this run touches was not re-run this pass; any
+// other species carrying this same tag shape would need the same
+// appliance-style form-learnset treatment, flagged here as an open item).
+function extractFormRestriction(field) {
+  if (!field) return null;
+  const m = /^\{\{tt\|\*\|([^}]+)\}\}$/.exec(field.trim());
+  return m ? m[1].trim() : null;
+}
+
 function parsePlusField(raw) {
   const { value, note } = parseLevelField(raw, "plus");
   if (typeof value !== "number") {
@@ -353,7 +377,25 @@ const FORM_TARGETS = [
   ["farfetchd-galar", 83, "farfetchd", 1, "fighting"],
   ["yamask-galar", 562, "yamask", 1, "ground/ghost"],
   ["mr-mime-galar", 122, "mr-mime", 1, "ice/psychic"],
-  ["qwilfish-hisui", 211, "qwilfish", 1, "dark/poison"]
+  ["qwilfish-hisui", 211, "qwilfish", 1, "dark/poison"],
+
+  // M16b-A (2026-09-14): the 5 alt-form Z-A learnset blocks named by the
+  // brief (Meowstic F, Indeedee F, Toxtricity Low Key, Hoopa Unbound,
+  // Floette Eternal). Same mechanism as the 16 regional forms above (block
+  // selected by header-type match against live PokeAPI types), with one
+  // wrinkle: Toxtricity and Hoopa's pages carry 2 HEADED level-up blocks
+  // but only 1 HEADED TM block each (verified live -- Low Key shares
+  // Amped's TM list, Unbound shares Confined's) -- the optional 6th tuple
+  // element is the TM block's own index when it differs from the level-up
+  // block's, defaulting to the same index as level-up when omitted (every
+  // one of the 16 rows above has matching level/TM block counts, so this
+  // is a no-op for them).
+  //   [slug, speciesId, cacheSlug, levelBlockIndex, expectedTypes, tmBlockIndex?]
+  ["meowstic-female", 678, "meowstic", 1, "psychic"],
+  ["indeedee-female", 876, "indeedee", 1, "psychic/normal"],
+  ["toxtricity-low-key", 849, "toxtricity", 1, "electric/poison", 0],
+  ["hoopa-unbound", 720, "hoopa", 1, "psychic/dark", 0],
+  ["floette-eternal", 670, "floette", 1, "fairy"]
 ];
 
 async function buildFormLearnsets(moveSlugSet, tmByNumber, baseSpeciesById) {
@@ -363,7 +405,8 @@ async function buildFormLearnsets(moveSlugSet, tmByNumber, baseSpeciesById) {
   const unknownTmNumbers = [];
   const tmMismatches = [];
 
-  for (const [slug, speciesId, cacheSlug, blockIndex, expectedTypes] of FORM_TARGETS) {
+  for (const [slug, speciesId, cacheSlug, blockIndex, expectedTypes, tmBlockIndexRaw] of FORM_TARGETS) {
+    const tmBlockIndex = tmBlockIndexRaw ?? blockIndex;
     // Re-resolve the base species' own page title the same way the
     // species loop above does, so this hits the SAME cache entry (no
     // extra Bulbapedia fetch for a page already fetched this run/a prior
@@ -379,12 +422,12 @@ async function buildFormLearnsets(moveSlugSet, tmByNumber, baseSpeciesById) {
     if (levelExtract.headed.length <= blockIndex) {
       throw new Error(`form ${slug}: expected >=${blockIndex + 1} headed level-up blocks on "${resolvedTitle}", got ${levelExtract.headed.length}`);
     }
-    if (tmExtract.headed.length <= blockIndex) {
-      throw new Error(`form ${slug}: expected >=${blockIndex + 1} headed TM blocks on "${resolvedTitle}", got ${tmExtract.headed.length}`);
+    if (tmExtract.headed.length <= tmBlockIndex) {
+      throw new Error(`form ${slug}: expected >=${tmBlockIndex + 1} headed TM blocks on "${resolvedTitle}", got ${tmExtract.headed.length}`);
     }
 
     const levelBlock = levelExtract.headed[blockIndex];
-    const tmBlock = tmExtract.headed[blockIndex];
+    const tmBlock = tmExtract.headed[tmBlockIndex];
 
     // Block-selection proof: header's own type arguments must match the
     // variety's real PokeAPI types (see the header comment above).
@@ -468,6 +511,11 @@ async function main() {
   const noTmBlock = [];
   const tmMismatches = [];
   const unknownTmNumbers = [];
+  // M16b-A fix: rows excluded from a species' own base block because they
+  // carry a form-restriction tag (see extractFormRestriction) -- built into
+  // per-appliance form-learnset entries after the species loop.
+  const formRestrictedLevelRows = [];
+  const formRestrictedTmRows = [];
 
   for (const sp of species) {
     const title = await resolvePageTitle(sp);
@@ -518,6 +566,7 @@ async function main() {
       for (const rawRow of levelBlocks[0].rows) {
         const fields = splitTopLevel(rawRow);
         const [learnRaw, plusRaw, moveName] = fields;
+        const formRestriction = extractFormRestriction(fields[7]);
         const { value: learn, note: learnNote } = parseLevelField(learnRaw, "learn");
         const { value: plus, note: plusNote } = parsePlusField(plusRaw);
         const slug = slugify(moveName.trim());
@@ -525,6 +574,12 @@ async function main() {
         const note = learnNote ?? plusNote ?? null;
         const row = { move: slug, learn, plus };
         if (note) row.note = note;
+        if (formRestriction) {
+          // Excluded from the base species-level block -- collected for the
+          // appliance-style form-learnset pass below instead of dropped.
+          formRestrictedLevelRows.push({ speciesName: sp.name, speciesId: sp.id, formRestriction, row });
+          continue;
+        }
         levelUp.push(row);
       }
     }
@@ -534,6 +589,7 @@ async function main() {
       for (const rawRow of tmBlocks[0].rows) {
         const fields = splitTopLevel(rawRow);
         const [tmIdRaw, moveName] = fields;
+        const formRestriction = extractFormRestriction(fields[6]);
         const tmNumber = Number(tmIdRaw.trim().replace(/^TM/i, ""));
         const slug = slugify(moveName.trim());
         if (!moveSlugSet.has(slug)) unmappedSlugs.add(`${sp.name}:${slug}`);
@@ -548,7 +604,12 @@ async function main() {
             rosterMove: rosterEntry.move
           });
         }
-        tm.push(rosterEntry ? rosterEntry.machine : `tm${String(tmNumber).padStart(2, "0")}`);
+        const machine = rosterEntry ? rosterEntry.machine : `tm${String(tmNumber).padStart(2, "0")}`;
+        if (formRestriction) {
+          formRestrictedTmRows.push({ speciesName: sp.name, speciesId: sp.id, formRestriction, machine });
+          continue;
+        }
+        tm.push(machine);
       }
     }
 
@@ -571,6 +632,57 @@ async function main() {
       levelBlockCount: levelExtract.headed.length,
       tmBlockCount: tmExtract.headed.length
     });
+  }
+
+  // M16b-A fix: build one form-learnset entry per Rotom appliance from the
+  // rows excluded above (formRestrictedLevelRows/formRestrictedTmRows) --
+  // each appliance's learnset is the shared base-Rotom rows (levelUp/tm
+  // already collected onto outSpecies' "rotom" entry) PLUS its own
+  // exclusive row(s), inserted back at their original wikitext position
+  // (Bulbapedia lists the exclusive move ahead of the shared "Thunder
+  // Shock" row -- see the rotom-za.wikitext.txt sample this fix was
+  // verified against, lines 673-691). Slugs match the M16b-A registry rows
+  // (src/data/forms/registry.json: rotom-heat/wash/frost/fan/mow).
+  const ROTOM_APPLIANCE_SLUGS = {
+    "Heat Rotom": { slug: "rotom-heat", speciesId: 479 },
+    "Wash Rotom": { slug: "rotom-wash", speciesId: 479 },
+    "Frost Rotom": { slug: "rotom-frost", speciesId: 479 },
+    "Fan Rotom": { slug: "rotom-fan", speciesId: 479 },
+    "Mow Rotom": { slug: "rotom-mow", speciesId: 479 }
+  };
+  const applianceForms = [];
+  const baseRotom = outSpecies.find((s) => s.name === "rotom");
+  if (baseRotom) {
+    const applianceLevelRestrictions = formRestrictedLevelRows.filter((r) => r.speciesName === "rotom");
+    const applianceTmRestrictions = formRestrictedTmRows.filter((r) => r.speciesName === "rotom");
+    const foundAppliances = new Set([...applianceLevelRestrictions, ...applianceTmRestrictions].map((r) => r.formRestriction));
+    for (const applianceName of foundAppliances) {
+      const target = ROTOM_APPLIANCE_SLUGS[applianceName];
+      if (!target) throw new Error(`seed-za-learnsets: unrecognized Rotom appliance form-restriction tag "${applianceName}" -- add it to ROTOM_APPLIANCE_SLUGS (add its M16b-A registry slug)`);
+      const ownLevelRows = applianceLevelRestrictions.filter((r) => r.formRestriction === applianceName).map((r) => r.row);
+      const ownTm = applianceTmRestrictions.filter((r) => r.formRestriction === applianceName).map((r) => r.machine);
+      // Bulbapedia's own row order: the appliance-exclusive move is listed
+      // BEFORE the shared "Thunder Shock" row (learn 1, same as the
+      // exclusive move) -- preserved by prepending, matching the source.
+      applianceForms.push({
+        slug: target.slug,
+        speciesId: target.speciesId,
+        pageTitle: baseRotom.pageTitle,
+        block: baseRotom.block,
+        levelUp: [...ownLevelRows, ...baseRotom.levelUp],
+        tm: [...ownTm, ...baseRotom.tm],
+        note: `M16b-A fix: appliance-exclusive rows recovered from Rotom (Pokémon)'s base Z-A block, previously dropped by the base species-level parse (see extractFormRestriction's comment). levelUp/tm = this appliance's own exclusive row(s) + every shared (unrestricted) base-Rotom row.`
+      });
+    }
+    console.log(`\n=== ROTOM APPLIANCE FIX (M16b-A) ===`);
+    console.log(`Base Rotom levelUp rows after excluding appliance-restricted rows: ${baseRotom.levelUp.length}`);
+    console.log(`Base Rotom tm rows after excluding appliance-restricted rows: ${baseRotom.tm.length}`);
+    console.log(`Appliance forms recovered: ${applianceForms.map((f) => f.slug).join(", ")} (${applianceForms.length} of 5 expected)`);
+    if (applianceForms.length !== 5) {
+      throw new Error(`seed-za-learnsets: expected exactly 5 Rotom appliance forms recovered, got ${applianceForms.length}`);
+    }
+  } else {
+    console.log("\n=== ROTOM APPLIANCE FIX (M16b-A) === SKIPPED: \"rotom\" not found in this run's species universe");
   }
 
   outSpecies.sort((a, b) => a.id - b.id);
@@ -601,15 +713,17 @@ async function main() {
   // -- M16-A2 Job 2: 16 regional-form blocks (Lumiose City + Hyperspace) --
   const baseSpeciesById = new Map(outSpecies.map((s) => [s.id, s]));
   const {
-    forms,
+    forms: regionalForms,
     fixtureEntries: formFixtureEntries,
     unmappedSlugs: formUnmappedSlugs,
     unknownTmNumbers: formUnknownTmNumbers,
     tmMismatches: formTmMismatches
   } = await buildFormLearnsets(moveSlugSet, tmByNumber, baseSpeciesById);
+  // M16b-A: append the 5 Rotom appliance forms recovered above.
+  const forms = [...regionalForms, ...applianceForms];
 
   console.log(`\n=== FORM COVERAGE (M16-A2 Job 2) ===`);
-  console.log(`Forms total: ${forms.length} (expected 16)`);
+  console.log(`Forms total: ${forms.length} (expected 26: 16 regional + 5 M16b-A alt-form + 5 Rotom appliance)`);
   for (const e of formFixtureEntries) {
     console.log(
       `  ${e.slug.padEnd(20)} speciesId=${String(e.speciesId).padStart(3)} types=${e.headerTypes.padEnd(16)} ` +
@@ -646,13 +760,25 @@ async function main() {
   mkdirSync(dirname(OUT_PATH), { recursive: true });
   writeOut(OUT_PATH, JSON.stringify(out, null, 2) + "\n", DRY_RUN);
 
+  const applianceFixtureEntries = applianceForms.map((f) => ({
+    slug: f.slug,
+    speciesId: f.speciesId,
+    pageTitle: f.pageTitle,
+    revid: fixtureManifest.find((m) => m.name === "rotom")?.revid ?? null,
+    headerTypes: "electric/ghost",
+    levelUpRowCount: f.levelUp.length,
+    tmRowCount: f.tm.length,
+    baseLevelUpRowCount: baseRotom ? baseRotom.levelUp.length : null,
+    baseTmRowCount: baseRotom ? baseRotom.tm.length : null,
+    note: f.note
+  }));
   const formsFixture = {
     capturedAt: FIXTURE_DATE,
     formsCount: forms.length,
     unmappedSlugs: [...formUnmappedSlugs],
     unknownTmNumbers: formUnknownTmNumbers,
     tmMismatches: formTmMismatches,
-    entries: formFixtureEntries
+    entries: [...formFixtureEntries, ...applianceFixtureEntries]
   };
   writeOut(FORMS_FIXTURE_PATH, JSON.stringify(formsFixture, null, 2) + "\n", DRY_RUN);
 

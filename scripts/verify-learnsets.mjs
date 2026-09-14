@@ -103,10 +103,17 @@ const PINNED = {
   speciesCount: 364,
   speciesWithLevelUp: 364,
   speciesWithTm: 364,
-  totalLevelUpRows: 4944,
+  // M16b-A fix (2026-09-14): totalLevelUpRows -5 / totalTmRows -3 vs the
+  // pre-fix pins (4944/11159) -- Rotom's base species-level block
+  // previously included 5 level-up + 3 TM rows that are actually
+  // appliance-exclusive (form-restricted, `{{tt|*|<Appliance> Rotom}}`),
+  // now correctly excluded and recovered as their own form entries
+  // instead (rotom-heat/wash/frost/fan/mow in `forms`; see
+  // seed-za-learnsets.mjs's extractFormRestriction).
+  totalLevelUpRows: 4939,
   totalEvoTag: 96,
   totalRemTag: 125,
-  totalTmRows: 11159,
+  totalTmRows: 11156,
   // Rotom (#479): its ZA TM section has 30 real {{learnlist/tmZA|...}}
   // rows, but the line immediately above that run is a MISCOPIED header
   // -- {{learnlist/levelh/ZA|Rotom|Electric|Ghost|4}} (the level-up
@@ -115,11 +122,14 @@ const PINNED = {
   // error, the only such orphan block found across all 364 pages. Both
   // this gate's and the seeder's row-template-first extractors recover
   // it by row rather than dropping it; pinned here so the specific
-  // machine set is asserted, not just a count.
+  // machine set is asserted, not just a count. 27 of the original 30
+  // (tm50 Overheat/Heat Rotom, tm96 Hydro Pump/Wash Rotom, tm105
+  // Blizzard/Frost Rotom removed -- M16b-A form-restriction fix, now
+  // recovered onto their respective appliance form entries instead).
   rotomTm: [
     "tm08", "tm16", "tm17", "tm27", "tm31", "tm32", "tm35", "tm39", "tm44", "tm47",
-    "tm50", "tm57", "tm66", "tm67", "tm71", "tm74", "tm83", "tm85", "tm90", "tm91",
-    "tm95", "tm96", "tm101", "tm105", "tm106", "tm109", "tm119", "tm126", "tm127", "tm130"
+    "tm57", "tm66", "tm67", "tm71", "tm74", "tm83", "tm85", "tm90", "tm91",
+    "tm95", "tm101", "tm106", "tm109", "tm119", "tm126", "tm127", "tm130"
   ]
 };
 
@@ -164,6 +174,70 @@ function loadUnionSpecies() {
     if (!byId.has(e.id)) byId.set(e.id, e);
   }
   return byId;
+}
+
+// Post-review fix (item 5): an independent top-level-pipe field splitter
+// and move-slugifier, own implementation (not imported from
+// seed-za-learnsets.mjs), so the "forms" live re-parse checks below can
+// compare actual (move, learn) / TM-number SEQUENCES instead of just row
+// COUNTS -- a renamed move with the row count unchanged previously passed
+// silently (found by mutation).
+function vfSplitTopLevel(inner) {
+  const fields = [];
+  let depth = 0, cur = "";
+  for (const ch of inner) {
+    if (ch === "{") depth++;
+    else if (ch === "}") depth--;
+    if (ch === "|" && depth === 0) { fields.push(cur); cur = ""; }
+    else cur += ch;
+  }
+  fields.push(cur);
+  return fields;
+}
+function vfSlugifyMove(name) {
+  return name.trim().toLowerCase().replace(/['’.]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+// Parses a raw {{learnlist/levelZA|...}} row's inner text into { move, learn }
+// (learn: a number, or the literal tag string "Evo."/"Rem." when the field
+// is a {{tt|...}} template instead of a number -- same two non-numeric
+// values the seeder's own parseLevelField recognizes, re-derived here
+// independently rather than imported).
+function vfParseLevelRow(rawRow) {
+  const fields = vfSplitTopLevel(rawRow);
+  const [learnRaw, , moveName] = fields;
+  const trimmed = learnRaw.trim();
+  const numMatch = /^(\d+)/.exec(trimmed);
+  const learn = numMatch ? Number(numMatch[1]) : (/Evo\./.test(trimmed) ? "Evo." : /Rem\./.test(trimmed) ? "Rem." : trimmed);
+  return { move: vfSlugifyMove(moveName.trim()), learn };
+}
+// Parses a raw {{learnlist/tmZA|...}} row's inner text into its TM number.
+function vfParseTmRow(rawRow) {
+  const fields = vfSplitTopLevel(rawRow);
+  return Number(fields[0].trim().replace(/^TM/i, ""));
+}
+function vfSequenceMismatch(liveRows, committedMoveList, kind) {
+  // kind: "level" -> committedMoveList is [{move, learn}], compare both
+  // fields per position. kind: "tm" -> committedMoveList is [machineString
+  // e.g. "tm050"], compare the TM NUMBER per position (committed data
+  // stores the resolved machine id, not the raw page number, so numbers
+  // are extracted from both sides for a fair compare).
+  if (liveRows.length !== committedMoveList.length) return `length ${liveRows.length} vs ${committedMoveList.length}`;
+  for (let i = 0; i < liveRows.length; i++) {
+    if (kind === "level") {
+      const live = vfParseLevelRow(liveRows[i]);
+      const committed = committedMoveList[i];
+      if (live.move !== committed.move || String(live.learn) !== String(committed.learn)) {
+        return `position ${i}: live=${JSON.stringify(live)} committed=${JSON.stringify(committed)}`;
+      }
+    } else {
+      const liveTmNumber = vfParseTmRow(liveRows[i]);
+      const committedTmNumber = Number(String(committedMoveList[i]).replace(/^tm/i, ""));
+      if (liveTmNumber !== committedTmNumber) {
+        return `position ${i}: live TM${liveTmNumber} vs committed ${committedMoveList[i]}`;
+      }
+    }
+  }
+  return null;
 }
 
 // --- offset-based whole-text template scan (F6: a genuinely different
@@ -417,7 +491,7 @@ async function main() {
     check("Rotom present in dataset", !!rotom);
     if (rotom) {
       check(
-        "Rotom's TM list (recovered block) === pinned 30-machine set exactly",
+        "Rotom's TM list (recovered block) === pinned 27-machine set exactly",
         JSON.stringify(rotom.tm) === JSON.stringify(PINNED.rotomTm),
         `got ${JSON.stringify(rotom.tm)}`
       );
@@ -447,6 +521,10 @@ async function main() {
     for (let i = 0; i < 8; i++) sample.push(learnsets.species[i * stride]);
 
     for (const sp of sample) {
+      // M16b-A: Rotom's raw row count no longer equals its committed
+      // levelUp/tm length (5/3 rows are form-restricted and excluded) --
+      // handled by its own dedicated independent check below instead.
+      if (sp.name === "rotom") continue;
       const url =
         "https://bulbapedia.bulbagarden.net/w/api.php?" +
         new URLSearchParams({ action: "parse", page: sp.pageTitle, prop: "wikitext", format: "json" }).toString();
@@ -472,6 +550,86 @@ async function main() {
         liveTmCount === sp.tm.length,
         `live=${liveTmCount} dataset=${sp.tm.length}`
       );
+    }
+
+    // M16b-A: independent re-derivation of the Rotom form-restriction fix.
+    // Own fetch (own cache key), own regex-based restriction-tag count (NOT
+    // seed-za-learnsets.mjs's splitTopLevel/extractFormRestriction) -- a raw
+    // row is "form-restricted" here if its inner text contains a top-level
+    // {{tt|*|...}} tag, counted textually rather than via field-splitting to
+    // keep this check genuinely independent of the seeder's own parser.
+    const rotomSpecies = learnsets.species.find((s) => s.name === "rotom");
+    if (rotomSpecies) {
+      const url =
+        "https://bulbapedia.bulbagarden.net/w/api.php?" +
+        new URLSearchParams({ action: "parse", page: rotomSpecies.pageTitle, prop: "wikitext", format: "json" }).toString();
+      const data = await fetchJsonCached(url, "verify-za-learnset-rotom-appliance-fix");
+      if (data.error) {
+        check(`Rotom appliance fix: live re-fetch "${rotomSpecies.pageTitle}"`, false, JSON.stringify(data.error));
+      } else {
+        const wikitext = data.parse.wikitext["*"];
+        const levelExtract = extractBlocksByOffset(wikitext, "learnlist/levelh/ZA", "learnlist/levelZA");
+        const tmExtract = extractBlocksByOffset(wikitext, "learnlist/tmh/ZA", "learnlist/tmZA");
+        const levelBlocks = levelExtract.headed.length > 0 ? levelExtract.headed : levelExtract.recovered.slice(0, 1);
+        const tmBlocks = tmExtract.headed.length > 0 ? tmExtract.headed : tmExtract.recovered.slice(0, 1);
+        const RESTRICTION_RE = /\{\{tt\|\*\|[^}]+\}\}/;
+        const rawLevelRows = levelBlocks.length > 0 ? levelBlocks[0].rows : [];
+        const rawTmRows = tmBlocks.length > 0 ? tmBlocks[0].rows : [];
+        const restrictedLevelCount = rawLevelRows.filter((r) => RESTRICTION_RE.test(r)).length;
+        const restrictedTmCount = rawTmRows.filter((r) => RESTRICTION_RE.test(r)).length;
+        check(
+          "Rotom appliance fix: independent re-derivation finds exactly 5 form-restricted level-up rows",
+          restrictedLevelCount === 5,
+          `got ${restrictedLevelCount}`
+        );
+        check(
+          "Rotom appliance fix: independent re-derivation finds exactly 3 form-restricted TM rows",
+          restrictedTmCount === 3,
+          `got ${restrictedTmCount}`
+        );
+        check(
+          "Rotom appliance fix: committed species.rotom levelUp/tm = raw rows minus form-restricted rows",
+          rotomSpecies.levelUp.length === rawLevelRows.length - restrictedLevelCount &&
+            rotomSpecies.tm.length === rawTmRows.length - restrictedTmCount,
+          `levelUp: committed=${rotomSpecies.levelUp.length} raw=${rawLevelRows.length} restricted=${restrictedLevelCount}; tm: committed=${rotomSpecies.tm.length} raw=${rawTmRows.length} restricted=${restrictedTmCount}`
+        );
+        const forms = learnsets.forms ?? [];
+        const ROTOM_APPLIANCE_NAME_BY_SLUG = { "rotom-heat": "Heat Rotom", "rotom-wash": "Wash Rotom", "rotom-frost": "Frost Rotom", "rotom-fan": "Fan Rotom", "rotom-mow": "Mow Rotom" };
+        // Closer (2026-09-14): compare actual (move, learn) / TM-number
+        // SEQUENCES, not just lengths -- the composition check already
+        // computes the expected row set (own restricted row(s) + every
+        // shared base-Rotom row, in that order, matching the seeder's
+        // `[...ownLevelRows, ...baseRotom.levelUp]` construction); a
+        // renamed move at a fixed position previously passed silently
+        // (same escape class as mutation M7 on the alt-form blocks).
+        let applianceBad = 0;
+        const applianceDetails = [];
+        for (const [slug, name] of Object.entries(ROTOM_APPLIANCE_NAME_BY_SLUG)) {
+          const f = forms.find((x) => x.slug === slug);
+          if (!f) { applianceBad++; applianceDetails.push(`${slug}: missing from forms array`); continue; }
+          const ownLevelRawRows = rawLevelRows.filter((r) => r.includes(`{{tt|*|${name}}}`));
+          const ownTmRawRows = rawTmRows.filter((r) => r.includes(`{{tt|*|${name}}}`));
+          const expectedLevel = [...ownLevelRawRows.map(vfParseLevelRow), ...rotomSpecies.levelUp.map((r) => ({ move: r.move, learn: r.learn }))];
+          const expectedTmNumbers = [...ownTmRawRows.map(vfParseTmRow), ...rotomSpecies.tm.map((m) => Number(String(m).replace(/^tm/i, "")))];
+          const actualLevel = f.levelUp.map((r) => ({ move: r.move, learn: r.learn }));
+          const actualTmNumbers = f.tm.map((m) => Number(String(m).replace(/^tm/i, "")));
+          if (JSON.stringify(actualLevel) !== JSON.stringify(expectedLevel)) {
+            applianceBad++;
+            applianceDetails.push(`${slug}: levelUp sequence mismatch -- actual=${JSON.stringify(actualLevel)} expected=${JSON.stringify(expectedLevel)}`);
+          }
+          if (JSON.stringify(actualTmNumbers) !== JSON.stringify(expectedTmNumbers)) {
+            applianceBad++;
+            applianceDetails.push(`${slug}: tm sequence mismatch -- actual=${JSON.stringify(actualTmNumbers)} expected=${JSON.stringify(expectedTmNumbers)}`);
+          }
+        }
+        check(
+          "Rotom appliance fix: each of the 5 appliance forms' (move, learn) and TM-number sequences = its own restricted row(s) + every shared base-Rotom row, in order",
+          applianceBad === 0,
+          applianceDetails.join("; ")
+        );
+      }
+    } else {
+      report.push("SKIPPED: Rotom appliance fix independent re-derivation -- \"rotom\" not found in species array");
     }
   }
 
@@ -500,8 +658,20 @@ async function main() {
     "mr-mime-galar": 122,
     "qwilfish-hisui": 211
   };
+  // M16b-A: 5 Rotom appliance forms recovered from a form-restriction tag
+  // bug fix (base Rotom's own Z-A block, NOT region-suffixed slugs -- see
+  // seed-za-learnsets.mjs's ROTOM_APPLIANCE_SLUGS/extractFormRestriction).
+  const EXPECTED_APPLIANCE_SLUGS = {
+    "rotom-heat": 479, "rotom-wash": 479, "rotom-frost": 479, "rotom-fan": 479, "rotom-mow": 479
+  };
+  // M16b-A: the 5 alt-form Z-A learnset blocks named by the brief (not
+  // region-suffixed -- gender/nature/style/mask-style forms, not regional
+  // ones -- so kept in their own expected-set like the appliance forms).
+  const EXPECTED_ALTFORM_SLUGS = {
+    "meowstic-female": 678, "indeedee-female": 876, "toxtricity-low-key": 849, "hoopa-unbound": 720, "floette-eternal": 670
+  };
   const forms = learnsets.forms ?? [];
-  check("forms count === 16", forms.length === 16, `got ${forms.length}`);
+  check("forms count === 26", forms.length === 26, `got ${forms.length} (expected 16 regional + 5 M16b-A alt-form + 5 Rotom appliance)`);
 
   // slug <-> speciesId consistency, and slug's region segment matches a
   // real regional-form slug shape (alola/galar/hisui).
@@ -525,12 +695,22 @@ async function main() {
         details.push(`${slug}: slug has no recognized region suffix`);
       }
     }
-    const extraSlugs = forms.filter((f) => !(f.slug in EXPECTED_FORM_SLUGS));
+    for (const [slug, expectedId] of Object.entries(EXPECTED_APPLIANCE_SLUGS)) {
+      const f = forms.find((x) => x.slug === slug);
+      if (!f) { slugIdMismatches++; details.push(`${slug}: missing from forms array`); continue; }
+      if (f.speciesId !== expectedId) { slugIdMismatches++; details.push(`${slug}: speciesId=${f.speciesId}, expected ${expectedId}`); }
+    }
+    for (const [slug, expectedId] of Object.entries(EXPECTED_ALTFORM_SLUGS)) {
+      const f = forms.find((x) => x.slug === slug);
+      if (!f) { slugIdMismatches++; details.push(`${slug}: missing from forms array`); continue; }
+      if (f.speciesId !== expectedId) { slugIdMismatches++; details.push(`${slug}: speciesId=${f.speciesId}, expected ${expectedId}`); }
+    }
+    const extraSlugs = forms.filter((f) => !(f.slug in EXPECTED_FORM_SLUGS) && !(f.slug in EXPECTED_APPLIANCE_SLUGS) && !(f.slug in EXPECTED_ALTFORM_SLUGS));
     for (const f of extraSlugs) {
       slugIdMismatches++;
-      details.push(`${f.slug}: present in forms array but not in EXPECTED_FORM_SLUGS`);
+      details.push(`${f.slug}: present in forms array but not in any EXPECTED_* set`);
     }
-    check("forms: slug <-> speciesId consistent, every slug region-suffixed, no extras", slugIdMismatches === 0, details.slice(0, 20).join("; "));
+    check("forms: slug <-> speciesId consistent, every regional slug region-suffixed, appliance slugs present, no extras", slugIdMismatches === 0, details.slice(0, 20).join("; "));
   }
 
   // Every form's block must differ from its base species' block -- these
@@ -626,7 +806,7 @@ async function main() {
   }
   check(`forms fixture exists (discovered: ${formsFixturePath ?? "none found"})`, formsFixture !== null);
   if (formsFixture) {
-    check("forms fixture: formsCount === 16", formsFixture.formsCount === 16, `got ${formsFixture.formsCount}`);
+    check("forms fixture: formsCount === 26", formsFixture.formsCount === 26, `got ${formsFixture.formsCount}`);
     check("forms fixture: unmappedSlugs empty", (formsFixture.unmappedSlugs ?? []).length === 0);
     check("forms fixture: unknownTmNumbers empty", (formsFixture.unknownTmNumbers ?? []).length === 0);
     check("forms fixture: tmMismatches empty", (formsFixture.tmMismatches ?? []).length === 0);
@@ -668,7 +848,7 @@ async function main() {
   // whole-text-offset scanner, not the seeder's line-array walker) to
   // independently re-derive each form's row counts and header types. ---
   if (OFFLINE) {
-    report.push("SKIPPED (offline): forms independent online re-parse (16 species pages, distinct cache key)");
+    report.push("SKIPPED (offline): forms independent online re-parse (16 regional + 5 M16b-A alt-form species pages, distinct cache key)");
   } else {
     const FORM_PAGE_TITLES = {
       26: "Raichu (Pokémon)",
@@ -752,19 +932,77 @@ async function main() {
           check(`forms live re-parse "${fslug}": has headed block[${blockIndex}]`, false, `levelBlocks=${levelExtract.headed.length} tmBlocks=${tmExtract.headed.length}`);
           continue;
         }
-        const liveLevelCount = levelExtract.headed[blockIndex].rows.length;
-        const liveTmCount = tmExtract.headed[blockIndex].rows.length;
+        // Post-review fix (item 5): compare the actual (move, learn) / TM
+        // sequences, not just row counts -- a renamed move at a fixed
+        // position previously passed silently (found by mutation M7).
+        const liveLevelRows = levelExtract.headed[blockIndex].rows;
+        const liveTmRows = tmExtract.headed[blockIndex].rows;
+        const levelMismatch = vfSequenceMismatch(liveLevelRows, gen.levelUp, "level");
         check(
-          `forms live re-parse "${fslug}": levelUp row count matches dataset`,
-          liveLevelCount === gen.levelUp.length,
-          `live=${liveLevelCount} dataset=${gen.levelUp.length}`
+          `forms live re-parse "${fslug}": levelUp (move, learn) sequence matches dataset`,
+          levelMismatch === null,
+          levelMismatch ?? `${liveLevelRows.length} rows verified`
         );
+        const tmMismatch = vfSequenceMismatch(liveTmRows, gen.tm, "tm");
         check(
-          `forms live re-parse "${fslug}": tm row count matches dataset`,
-          liveTmCount === gen.tm.length,
-          `live=${liveTmCount} dataset=${gen.tm.length}`
+          `forms live re-parse "${fslug}": tm sequence matches dataset`,
+          tmMismatch === null,
+          tmMismatch ?? `${liveTmRows.length} rows verified`
         );
       }
+    }
+
+    // M16b-A: independent re-derivation for the 5 alt-form Z-A learnset
+    // blocks (Meowstic F, Indeedee F, Toxtricity Low Key, Hoopa Unbound,
+    // Floette Eternal), own fetch (distinct cache key), own block-index
+    // knowledge -- Toxtricity/Hoopa's pages carry only 1 headed TM block
+    // (shared with Amped/Confined) despite 2 headed level-up blocks, so
+    // ALTFORM_TM_BLOCK_INDEX overrides per-species where it differs from
+    // the level-up block index.
+    const ALTFORM_PAGE_TITLES = {
+      670: "Floette (Pokémon)", 678: "Meowstic (Pokémon)", 720: "Hoopa (Pokémon)", 849: "Toxtricity (Pokémon)", 876: "Indeedee (Pokémon)"
+    };
+    const ALTFORM_CACHE_SLUGS = { 670: "floette", 678: "meowstic", 720: "hoopa", 849: "toxtricity", 876: "indeedee" };
+    const ALTFORM_LEVEL_BLOCK_INDEX = { "floette-eternal": 1, "meowstic-female": 1, "hoopa-unbound": 1, "toxtricity-low-key": 1, "indeedee-female": 1 };
+    const ALTFORM_TM_BLOCK_INDEX = { "floette-eternal": 1, "meowstic-female": 1, "hoopa-unbound": 0, "toxtricity-low-key": 0, "indeedee-female": 1 };
+    for (const [slug, speciesId] of Object.entries(EXPECTED_ALTFORM_SLUGS)) {
+      const cacheSlug = ALTFORM_CACHE_SLUGS[speciesId];
+      const pageTitle = ALTFORM_PAGE_TITLES[speciesId];
+      const url =
+        "https://bulbapedia.bulbagarden.net/w/api.php?" +
+        new URLSearchParams({ action: "parse", page: pageTitle, prop: "wikitext", format: "json" }).toString();
+      const data = await fetchJsonCached(url, `verify-za-altform-learnset-${cacheSlug}`);
+      if (data.error) {
+        check(`altform live re-fetch "${pageTitle}"`, false, JSON.stringify(data.error));
+        continue;
+      }
+      const wikitext = data.parse.wikitext["*"];
+      const levelExtract = extractBlocksByOffset(wikitext, "learnlist/levelh/ZA", "learnlist/levelZA");
+      const tmExtract = extractBlocksByOffset(wikitext, "learnlist/tmh/ZA", "learnlist/tmZA");
+      const levelBlockIndex = ALTFORM_LEVEL_BLOCK_INDEX[slug];
+      const tmBlockIndex = ALTFORM_TM_BLOCK_INDEX[slug];
+      const gen = forms.find((f) => f.slug === slug);
+      if (!gen) { check(`altform live re-parse "${slug}": present in dataset`, false); continue; }
+      if (levelExtract.headed.length <= levelBlockIndex || tmExtract.headed.length <= tmBlockIndex) {
+        check(`altform live re-parse "${slug}": has headed blocks`, false, `levelBlocks=${levelExtract.headed.length} (need >${levelBlockIndex}) tmBlocks=${tmExtract.headed.length} (need >${tmBlockIndex})`);
+        continue;
+      }
+      // Post-review fix (item 5): sequence, not count, comparison (see the
+      // matching comment on the regional-forms loop above).
+      const liveLevelRows = levelExtract.headed[levelBlockIndex].rows;
+      const liveTmRows = tmExtract.headed[tmBlockIndex].rows;
+      const levelMismatch = vfSequenceMismatch(liveLevelRows, gen.levelUp, "level");
+      check(
+        `altform live re-parse "${slug}": levelUp (move, learn) sequence matches dataset`,
+        levelMismatch === null,
+        levelMismatch ?? `${liveLevelRows.length} rows verified`
+      );
+      const tmMismatch = vfSequenceMismatch(liveTmRows, gen.tm, "tm");
+      check(
+        `altform live re-parse "${slug}": tm sequence matches dataset`,
+        tmMismatch === null,
+        tmMismatch ?? `${liveTmRows.length} rows verified`
+      );
     }
   }
 

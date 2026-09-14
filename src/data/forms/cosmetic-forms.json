@@ -1,0 +1,414 @@
+{
+  "_purpose": "M16b-A: PokeAPI varieties with data (types/stats/abilities) identical to their species default -- or, for the two rows without a separate variety noted below, identical across the forms they carry on one variety. Documented for audit, never rendered as a distinct forme.",
+  "generatedAt": "2026-09-14",
+  "rows": [
+    {
+      "slug": "pikachu-rock-star",
+      "speciesId": 25,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric",
+        "abilities": [
+          "static",
+          "lightning-rod"
+        ],
+        "stats": "attack=55,defense=40,hp=35,special-attack=50,special-defense=50,speed=90"
+      }
+    },
+    {
+      "slug": "pikachu-belle",
+      "speciesId": 25,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric",
+        "abilities": [
+          "static",
+          "lightning-rod"
+        ],
+        "stats": "attack=55,defense=40,hp=35,special-attack=50,special-defense=50,speed=90"
+      }
+    },
+    {
+      "slug": "pikachu-pop-star",
+      "speciesId": 25,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric",
+        "abilities": [
+          "static",
+          "lightning-rod"
+        ],
+        "stats": "attack=55,defense=40,hp=35,special-attack=50,special-defense=50,speed=90"
+      }
+    },
+    {
+      "slug": "pikachu-phd",
+      "speciesId": 25,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric",
+        "abilities": [
+          "static",
+          "lightning-rod"
+        ],
+        "stats": "attack=55,defense=40,hp=35,special-attack=50,special-defense=50,speed=90"
+      }
+    },
+    {
+      "slug": "pikachu-libre",
+      "speciesId": 25,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric",
+        "abilities": [
+          "static",
+          "lightning-rod"
+        ],
+        "stats": "attack=55,defense=40,hp=35,special-attack=50,special-defense=50,speed=90"
+      }
+    },
+    {
+      "slug": "keldeo-resolute",
+      "speciesId": 647,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "water/fighting",
+        "abilities": [
+          "justified"
+        ],
+        "stats": "attack=72,defense=90,hp=91,special-attack=129,special-defense=90,speed=108"
+      }
+    },
+    {
+      "slug": "zygarde-10-power-construct",
+      "speciesId": 718,
+      "reason": "ability-variant-duplicate-of-zygarde-10-merged-row",
+      "proof": {
+        "types": "dragon/ground",
+        "note": "identical types/stats to its counterpart; differs only in which of Aura Break / Power Construct is listed -- Showdown's own zygarde10 entry already merges both abilities into ONE row (see FORCE_SHOWDOWN_ABILITIES_ALL_GENS)"
+      }
+    },
+    {
+      "slug": "zygarde-50-power-construct",
+      "speciesId": 718,
+      "reason": "ability-variant-duplicate-of-base-species-zygarde-50",
+      "proof": {
+        "types": "dragon/ground",
+        "note": "identical types/stats to its counterpart; differs only in which of Aura Break / Power Construct is listed -- Showdown's own zygarde10 entry already merges both abilities into ONE row (see FORCE_SHOWDOWN_ABILITIES_ALL_GENS)"
+      }
+    },
+    {
+      "slug": "minior-orange-meteor",
+      "speciesId": 774,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "rock/flying",
+        "abilities": [
+          "shields-down"
+        ],
+        "stats": "attack=60,defense=100,hp=60,special-attack=60,special-defense=100,speed=60"
+      }
+    },
+    {
+      "slug": "minior-yellow-meteor",
+      "speciesId": 774,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "rock/flying",
+        "abilities": [
+          "shields-down"
+        ],
+        "stats": "attack=60,defense=100,hp=60,special-attack=60,special-defense=100,speed=60"
+      }
+    },
+    {
+      "slug": "minior-green-meteor",
+      "speciesId": 774,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "rock/flying",
+        "abilities": [
+          "shields-down"
+        ],
+        "stats": "attack=60,defense=100,hp=60,special-attack=60,special-defense=100,speed=60"
+      }
+    },
+    {
+      "slug": "minior-blue-meteor",
+      "speciesId": 774,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "rock/flying",
+        "abilities": [
+          "shields-down"
+        ],
+        "stats": "attack=60,defense=100,hp=60,special-attack=60,special-defense=100,speed=60"
+      }
+    },
+    {
+      "slug": "minior-indigo-meteor",
+      "speciesId": 774,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "rock/flying",
+        "abilities": [
+          "shields-down"
+        ],
+        "stats": "attack=60,defense=100,hp=60,special-attack=60,special-defense=100,speed=60"
+      }
+    },
+    {
+      "slug": "minior-violet-meteor",
+      "speciesId": 774,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "rock/flying",
+        "abilities": [
+          "shields-down"
+        ],
+        "stats": "attack=60,defense=100,hp=60,special-attack=60,special-defense=100,speed=60"
+      }
+    },
+    {
+      "slug": "minior-orange",
+      "speciesId": 774,
+      "reason": "minior-core-colour-duplicate-of-minior-red",
+      "proof": {
+        "types": "rock/flying",
+        "note": "identical to minior-red (the Core representative); Showdown confirms isCosmeticForme:true"
+      }
+    },
+    {
+      "slug": "minior-yellow",
+      "speciesId": 774,
+      "reason": "minior-core-colour-duplicate-of-minior-red",
+      "proof": {
+        "types": "rock/flying",
+        "note": "identical to minior-red (the Core representative); Showdown confirms isCosmeticForme:true"
+      }
+    },
+    {
+      "slug": "minior-green",
+      "speciesId": 774,
+      "reason": "minior-core-colour-duplicate-of-minior-red",
+      "proof": {
+        "types": "rock/flying",
+        "note": "identical to minior-red (the Core representative); Showdown confirms isCosmeticForme:true"
+      }
+    },
+    {
+      "slug": "minior-blue",
+      "speciesId": 774,
+      "reason": "minior-core-colour-duplicate-of-minior-red",
+      "proof": {
+        "types": "rock/flying",
+        "note": "identical to minior-red (the Core representative); Showdown confirms isCosmeticForme:true"
+      }
+    },
+    {
+      "slug": "minior-indigo",
+      "speciesId": 774,
+      "reason": "minior-core-colour-duplicate-of-minior-red",
+      "proof": {
+        "types": "rock/flying",
+        "note": "identical to minior-red (the Core representative); Showdown confirms isCosmeticForme:true"
+      }
+    },
+    {
+      "slug": "minior-violet",
+      "speciesId": 774,
+      "reason": "minior-core-colour-duplicate-of-minior-red",
+      "proof": {
+        "types": "rock/flying",
+        "note": "identical to minior-red (the Core representative); Showdown confirms isCosmeticForme:true"
+      }
+    },
+    {
+      "slug": "magearna-original",
+      "speciesId": 801,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "steel/fairy",
+        "abilities": [
+          "soul-heart"
+        ],
+        "stats": "attack=95,defense=115,hp=80,special-attack=130,special-defense=115,speed=65"
+      }
+    },
+    {
+      "slug": "zarude-dada",
+      "speciesId": 893,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "dark/grass",
+        "abilities": [
+          "leaf-guard"
+        ],
+        "stats": "attack=120,defense=105,hp=105,special-attack=70,special-defense=95,speed=105"
+      }
+    },
+    {
+      "slug": "maushold-family-of-three",
+      "speciesId": 925,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "normal",
+        "abilities": [
+          "friend-guard",
+          "cheek-pouch",
+          "technician"
+        ],
+        "stats": "attack=75,defense=70,hp=74,special-attack=65,special-defense=75,speed=111"
+      }
+    },
+    {
+      "slug": "squawkabilly-blue-plumage",
+      "speciesId": 931,
+      "reason": "squawkabilly-blue-plumage-identical-to-green-default",
+      "proof": {
+        "types": "normal/flying",
+        "abilities": [
+          "intimidate",
+          "hustle",
+          "guts"
+        ]
+      }
+    },
+    {
+      "slug": "tatsugiri-droopy",
+      "speciesId": 978,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "dragon/water",
+        "abilities": [
+          "commander",
+          "storm-drain"
+        ],
+        "stats": "attack=50,defense=60,hp=68,special-attack=120,special-defense=95,speed=82"
+      }
+    },
+    {
+      "slug": "tatsugiri-stretchy",
+      "speciesId": 978,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "dragon/water",
+        "abilities": [
+          "commander",
+          "storm-drain"
+        ],
+        "stats": "attack=50,defense=60,hp=68,special-attack=120,special-defense=95,speed=82"
+      }
+    },
+    {
+      "slug": "dudunsparce-three-segment",
+      "speciesId": 982,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "normal",
+        "abilities": [
+          "serene-grace",
+          "run-away",
+          "rattled"
+        ],
+        "stats": "attack=100,defense=80,hp=125,special-attack=85,special-defense=75,speed=55"
+      }
+    },
+    {
+      "slug": "koraidon-limited-build",
+      "speciesId": 1007,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "fighting/dragon",
+        "abilities": [
+          "orichalcum-pulse"
+        ],
+        "stats": "attack=135,defense=115,hp=100,special-attack=85,special-defense=100,speed=135"
+      }
+    },
+    {
+      "slug": "koraidon-sprinting-build",
+      "speciesId": 1007,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "fighting/dragon",
+        "abilities": [
+          "orichalcum-pulse"
+        ],
+        "stats": "attack=135,defense=115,hp=100,special-attack=85,special-defense=100,speed=135"
+      }
+    },
+    {
+      "slug": "koraidon-swimming-build",
+      "speciesId": 1007,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "fighting/dragon",
+        "abilities": [
+          "orichalcum-pulse"
+        ],
+        "stats": "attack=135,defense=115,hp=100,special-attack=85,special-defense=100,speed=135"
+      }
+    },
+    {
+      "slug": "koraidon-gliding-build",
+      "speciesId": 1007,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "fighting/dragon",
+        "abilities": [
+          "orichalcum-pulse"
+        ],
+        "stats": "attack=135,defense=115,hp=100,special-attack=85,special-defense=100,speed=135"
+      }
+    },
+    {
+      "slug": "miraidon-low-power-mode",
+      "speciesId": 1008,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric/dragon",
+        "abilities": [
+          "hadron-engine"
+        ],
+        "stats": "attack=85,defense=100,hp=100,special-attack=135,special-defense=115,speed=135"
+      }
+    },
+    {
+      "slug": "miraidon-drive-mode",
+      "speciesId": 1008,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric/dragon",
+        "abilities": [
+          "hadron-engine"
+        ],
+        "stats": "attack=85,defense=100,hp=100,special-attack=135,special-defense=115,speed=135"
+      }
+    },
+    {
+      "slug": "miraidon-aquatic-mode",
+      "speciesId": 1008,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric/dragon",
+        "abilities": [
+          "hadron-engine"
+        ],
+        "stats": "attack=85,defense=100,hp=100,special-attack=135,special-defense=115,speed=135"
+      }
+    },
+    {
+      "slug": "miraidon-glide-mode",
+      "speciesId": 1008,
+      "reason": "data-identical-to-species-default",
+      "proof": {
+        "types": "electric/dragon",
+        "abilities": [
+          "hadron-engine"
+        ],
+        "stats": "attack=85,defense=100,hp=100,special-attack=135,special-defense=115,speed=135"
+      }
+    }
+  ]
+}

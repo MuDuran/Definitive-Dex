@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "castform-rainy",
+    "types": [
+      "water"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 70,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "abilities": [
+      {
+        "name": "forecast",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "castform-snowy",
+    "types": [
+      "ice"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 70,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "abilities": [
+      {
+        "name": "forecast",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "castform-sunny",
+    "types": [
+      "fire"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 70,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "abilities": [
+      {
+        "name": "forecast",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "deoxys-attack",
+    "types": [
+      "psychic"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 180,
+      "def": 20,
+      "spa": 180,
+      "spd": 20,
+      "spe": 150
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "deoxys-defense",
+    "types": [
+      "psychic"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 70,
+      "def": 160,
+      "spa": 70,
+      "spd": 160,
+      "spe": 90
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "deoxys-speed",
+    "types": [
+      "psychic"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 95,
+      "def": 90,
+      "spa": 95,
+      "spd": 90,
+      "spe": 180
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "isHidden": false
+      }
+    ]
+  }
+]

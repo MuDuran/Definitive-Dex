@@ -165,7 +165,44 @@ const EXPECTED_ORPHANS = [
   // (0 tagged entries found in a live scan of all 919 cached Gen I-IX
   // moves, 2026-09-12); stays here even once populated, since it is
   // always a gate-time input, never a runtime import.
-  "history/gen9-past-values.json"
+  "history/gen9-past-values.json",
+  // M16b-A staged data (2026-09-14): the new gens 3/4/5 forms tables and the
+  // cosmetic-forms.json documentation file are seeded but not yet imported
+  // by src/lib/forms.ts (M16b-C will wire them, the same flip M16-A's own
+  // gen6-9/registry/labels/etc. files went through -- see the removed block
+  // below). gen6/7/8/9.json stay OUT of this list (already wired at M16-C
+  // and still imported today; the M16b-A rows just add more entries to the
+  // same already-imported files, so they are not new orphans).
+  "forms/gen3.json",
+  "forms/gen4.json",
+  "forms/gen5.json",
+  "forms/cosmetic-forms.json",
+  // M16b-A follow-up (2026-09-14): 8 new form-sprite buckets (the Gen
+  // III-V keys added to seed-sprites.mjs's FORM_KEYS) -- staged the same
+  // way as the gen3/4/5/cosmetic-forms.json files above; src/lib/sprites.ts
+  // only imports the 4 pre-existing form-sprite buckets (x-y/
+  // omegaruby-alphasapphire/ultra-sun-ultra-moon/scarlet-violet) today.
+  "sprites/forms/ruby-sapphire.json",
+  "sprites/forms/emerald.json",
+  "sprites/forms/firered-leafgreen.json",
+  "sprites/forms/diamond-pearl.json",
+  "sprites/forms/platinum.json",
+  "sprites/forms/heartgold-soulsilver.json",
+  "sprites/forms/black-white.json",
+  "sprites/forms/brilliant-diamond-shining-pearl.json",
+  // Post-review addition (item 3, 2026-09-14): the new Legends: Arceus
+  // Bulbapedia-only override for cherrim-sunshine, same staged-until-M16b-C
+  // pattern as forms/overrides/legends-za.json's own peers above.
+  "forms/overrides/legends-arceus.json",
+  // M16b-B staged data (2026-09-14): the new G2 per-game availability
+  // exceptions layer is seeded but not yet imported by src/lib/forms/*.ts
+  // -- M16b-C will wire it (the runtime resolver that combines
+  // registry.json's introducedVersionGroup with this file's excludeGames/
+  // includeGames/perGameDefault/introducedVersionGroupOverride rows is
+  // explicitly out of scope for M16b-B per the brief: "MUST NOT touch...
+  // src/lib/**"). Same staged-until-the-next-milestone's-flip pattern as
+  // the M16b-A entries above.
+  "forms/form-availability-exceptions.json"
   // M16-A/A2/B staged data (forms/registry.json, forms/gen{6,7,8,9}.json,
   // forms/overrides/legends-za.json, forms/labels.json,
   // forms/dex-forms.json, forms/mega-availability.json,

@@ -76,6 +76,61 @@ async function showdownAbilityNameToSlug(name) {
 // carry a `displayName` (the PokeAPI `names.en` proper noun, used verbatim
 // in both locales per the labels.json editorial rule -- these are names
 // like "Mega Charizard X", not translatable form-kind vocabulary).
+// M16b-A label keys for the new "alternate" rows (both plain alternate and
+// battleOnly:true rows use kind "alternate" -- see the header comment above
+// buildExtraAlternateBattleOnlyRows). Every key here has a matching entry in
+// src/data/forms/labels.json with EN + pt-BR strings and a Bulbapedia
+// citation (or "english-fallback" where the cited page carries no |pt_br=
+// line -- same project rule as the M16 labels). Keys are shared across
+// species where the underlying game term is generic and identical in both
+// languages (e.g. "originForme" for Dialga/Palkia/Giratina; "therianForme"
+// for the four Therian formes), matching the existing "alolanForm" /
+// "regionalFormGeneric" precedent for regional rows.
+const M16B_ALTERNATE_LABEL_KEYS = {
+  "deoxys-attack": "attackForme", "deoxys-defense": "defenseForme", "deoxys-speed": "speedForme",
+  "wormadam-sandy": "sandyCloak", "wormadam-trash": "trashCloak",
+  "rotom-heat": "heatRotom", "rotom-wash": "washRotom", "rotom-frost": "frostRotom", "rotom-fan": "fanRotom", "rotom-mow": "mowRotom",
+  "dialga-origin": "originForme", "palkia-origin": "originForme", "giratina-origin": "originForme",
+  "shaymin-sky": "skyForme",
+  "basculin-blue-striped": "blueStripedForm",
+  "greninja-battle-bond": "battleBond",
+  "floette-eternal": "eternalFlower",
+  "meowstic-female": "femaleForm", "indeedee-female": "femaleForm", "basculegion-female": "femaleForm", "oinkologne-female": "femaleForm",
+  "pumpkaboo-small": "smallSize", "pumpkaboo-large": "largeSize", "pumpkaboo-super": "superSize",
+  "gourgeist-small": "smallSize", "gourgeist-large": "largeSize", "gourgeist-super": "superSize",
+  "zygarde-10": "tenPercentForme",
+  "hoopa-unbound": "unbound",
+  "oricorio-pom-pom": "pomPomStyle", "oricorio-pau": "pauStyle", "oricorio-sensu": "sensuStyle",
+  "rockruff-own-tempo": "ownTempoForm",
+  "lycanroc-midnight": "midnightForm", "lycanroc-dusk": "duskForm",
+  "necrozma-dusk": "duskManeForm", "necrozma-dawn": "dawnWingsForm",
+  "toxtricity-low-key": "lowKeyStyle",
+  "urshifu-rapid-strike": "rapidStrikeStyle",
+  "calyrex-ice": "iceRider", "calyrex-shadow": "shadowRider",
+  "enamorus-therian": "therianForme", "tornadus-therian": "therianForme", "thundurus-therian": "therianForme", "landorus-therian": "therianForme",
+  "kyurem-black": "blackKyurem", "kyurem-white": "whiteKyurem",
+  "squawkabilly-yellow-plumage": "yellowPlumage", "squawkabilly-white-plumage": "whitePlumage",
+  "gimmighoul-roaming": "roamingForm",
+  "ogerpon-wellspring-mask": "wellspringMask", "ogerpon-hearthflame-mask": "hearthflameMask", "ogerpon-cornerstone-mask": "cornerstoneMask",
+  // battleOnly:true rows (still kind "alternate")
+  "castform-sunny": "sunnyForm", "castform-rainy": "rainyForm", "castform-snowy": "snowyForm",
+  "darmanitan-zen": "zenMode",
+  "meloetta-pirouette": "pirouetteForme",
+  "wishiwashi-school": "schoolForm",
+  "minior-red": "coreForm",
+  "mimikyu-busted": "bustedForm",
+  "cramorant-gulping": "gulpingForm", "cramorant-gorging": "gorgingForm",
+  "eiscue-noice": "noiceFace",
+  "morpeko-hangry": "hangryMode",
+  "zacian-crowned": "crownedSword", "zamazenta-crowned": "crownedShield",
+  "palafin-hero": "heroForm",
+  "terapagos-terastal": "terastalForm", "terapagos-stellar": "stellarForm",
+  "zygarde-complete": "completeForme",
+  "greninja-ash": "ashGreninja",
+  "necrozma-ultra": "ultraNecrozma",
+  "aegislash-blade": "bladeForme"
+};
+
 function labelKeyFor(kind, slug, region, showdownId) {
   if (kind === "regional") {
     if (slug === "darmanitan-galar-zen") return "zenMode";
@@ -88,7 +143,12 @@ function labelKeyFor(kind, slug, region, showdownId) {
     if (region === "paldea") return "paldeanForm"; // wooper-paldea
   }
   if (kind === "partner") return slug === "pikachu-starter" ? "partnerPikachu" : "partnerEevee";
-  if (kind === "alternate") return slug === "basculin-white-striped" ? "whiteStripedForm" : "bloodmoon";
+  if (kind === "alternate") {
+    if (slug === "basculin-white-striped") return "whiteStripedForm";
+    if (slug === "ursaluna-bloodmoon") return "bloodmoon";
+    if (M16B_ALTERNATE_LABEL_KEYS[slug]) return M16B_ALTERNATE_LABEL_KEYS[slug];
+    throw new Error(`seed-forms: no M16b-A label.key mapping for alternate slug "${slug}" -- add one to M16B_ALTERNATE_LABEL_KEYS`);
+  }
   if (kind === "mega") return showdownId.endsWith("megaz") ? "megaEvolutionZ" : "megaEvolution";
   if (kind === "primal") return "primalReversion";
   if (kind === "gigantamax") return "gigantamax";
@@ -193,17 +253,35 @@ async function buildFormeChain() {
   if (!currentText) throw new Error("failed to fetch data/pokedex.ts");
   const currentEntries = parseEntries(currentText);
 
-  const CHAIN = SHOWDOWN_CHAIN.filter((g) => ["gen8", "gen7", "gen6"].includes(g));
+  // M16b-A: widened from ["gen8","gen7","gen6"] to also walk gen5/gen4/gen3
+  // -- the new battle-only/alternate rows include Gen III formes (Deoxys,
+  // Castform) and Gen IV/V formes (Rotom, Wormadam, origin formes, Shaymin
+  // Sky, Kyurem fusions, Therians, Darmanitan Zen, Meloetta, Zygarde 10%,
+  // Basculin Blue-Striped), which need gen3/4/5 snapshots the same way the
+  // M16 regional/mega formes needed gen6-8. mods/gen3/pokedex.ts 404s at the
+  // pinned SHA (confirmed live) -- fetchText's tolerate404 makes that an
+  // empty mod (no overrides), so the gen3 snapshot correctly falls back to
+  // whatever gen4 already resolved to.
+  const CHAIN = SHOWDOWN_CHAIN.filter((g) => ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3"].includes(g));
   const modEntries = {};
   for (const gen of CHAIN) {
     const text = await fetchText(`${RAW_BASE}/mods/${gen}/pokedex.ts`, `showdown-mods-${gen}-pokedex`);
     modEntries[gen] = text ? parseEntries(text) : new Map();
   }
 
-  // Seed "gen9" (current) snapshot: every entry with a baseSpecies field.
+  // Seed "gen9" (current) snapshot: every entry with a baseSpecies field,
+  // PLUS the two M16b-A "pseudo-forme" base-species keys below -- these are
+  // BASE species pokedex entries (no baseSpecies field of their own) that
+  // two new registry rows still need chain data from: "minior" (the plain
+  // key holds the Core stats the collapsed minior-red battleOnly row uses --
+  // see the Minior trap note on SHOWDOWN_ID_FIXUPS) and "rockruff" (the base
+  // entry that folds Own Tempo into its own ability list, for the
+  // rockruff-own-tempo row's TYPES/STATS only -- its abilities are pinned to
+  // PokeAPI separately, see ROCKRUFF_OWN_TEMPO_FORCE_POKEAPI_ABILITIES).
+  const PSEUDO_FORME_KEYS = new Set(["minior", "rockruff"]);
   const snapshots = { gen9: new Map() };
   for (const [key, body] of currentEntries) {
-    if (extractField(body, "baseSpecies") === undefined) continue;
+    if (extractField(body, "baseSpecies") === undefined && !PSEUDO_FORME_KEYS.has(key)) continue;
     snapshots.gen9.set(key, {
       types: extractTypes(body),
       baseStats: extractBaseStats(body),
@@ -241,6 +319,9 @@ async function buildFormeChain() {
     8: Object.fromEntries(snapshots.gen8),
     7: Object.fromEntries(snapshots.gen7),
     6: Object.fromEntries(snapshots.gen6),
+    5: Object.fromEntries(snapshots.gen5 ?? snapshots.gen6),
+    4: Object.fromEntries(snapshots.gen4 ?? snapshots.gen5 ?? snapshots.gen6),
+    3: Object.fromEntries(snapshots.gen3 ?? snapshots.gen4 ?? snapshots.gen5 ?? snapshots.gen6),
     // exposed for the mega/primal/gigantamax registry builder below
     _currentEntries: currentEntries
   };
@@ -270,7 +351,38 @@ const SHOWDOWN_ID_FIXUPS = {
   "darmanitan-galar-standard": "darmanitangalar",
   "tauros-paldea-combat-breed": "taurospaldeacombat",
   "tauros-paldea-blaze-breed": "taurospaldeablaze",
-  "tauros-paldea-aqua-breed": "taurospaldeaaqua"
+  "tauros-paldea-aqua-breed": "taurospaldeaaqua",
+
+  // M16b-A fixups -- verified live against the pinned-SHA pokedex.ts (every
+  // key below was grepped out of the fetched text, not guessed):
+  "necrozma-dusk": "necrozmaduskmane",
+  "necrozma-dawn": "necrozmadawnwings",
+  "ogerpon-wellspring-mask": "ogerponwellspring",
+  "ogerpon-hearthflame-mask": "ogerponhearthflame",
+  "ogerpon-cornerstone-mask": "ogerponcornerstone",
+  "greninja-battle-bond": "greninjabond",
+  "meowstic-female": "meowsticf",
+  "indeedee-female": "indeedeef",
+  "basculegion-female": "basculegionf",
+  "oinkologne-female": "oinkolognef",
+  "squawkabilly-yellow-plumage": "squawkabillyyellow",
+  "squawkabilly-white-plumage": "squawkabillywhite",
+  // Minior trap (see forms-battleonly-direction-2026-09-14.json): Showdown's
+  // PLAIN "minior" key (baseForme "Red") holds the exposed-Core stats and is
+  // this species' Showdown-canonical/default entry; "miniormeteor" is the
+  // one flagged battleOnly there. Bulbapedia settles the real direction the
+  // other way (Meteor = outside-battle default, matching PokeAPI's own
+  // species.varieties is_default flag on minior-red-meteor) -- so the NEW
+  // row here is battleOnly:true using PokeAPI slug "minior-red" (the "Red"
+  // Core representative) mapped to Showdown's plain "minior" key.
+  "minior-red": "minior",
+  // rockruff-own-tempo: Own Tempo has no separate Showdown forme entry --
+  // it is ability slot "S" on the BASE "rockruff" pokedex key (types/stats
+  // identical across all of Rockruff's ability variants, so sourcing
+  // types/stats from the base entry is correct; see the ability override at
+  // ROCKRUFF_OWN_TEMPO_FORCE_POKEAPI_ABILITIES for why the ability list
+  // itself does NOT come from this same chain lookup).
+  "rockruff-own-tempo": "rockruff"
 };
 function showdownIdFor(slug) {
   return SHOWDOWN_ID_FIXUPS[slug] || slug.replace(/-/g, "");
@@ -342,6 +454,275 @@ async function buildRegionalPartnerAlternate() {
 }
 
 // ---------------------------------------------------------------------------
+// M16b-A -- every remaining non-registry PokeAPI variety (species 1-1025)
+// whose current types, stats or abilities (as (slot,name,isHidden) triples)
+// differ from its species default, classified programmatically per plan
+// pokedex-m16b-alternate-formes.md G1, reconciled against the M16b-0 Opus
+// fact review (scratchpad m16b-0/REVIEW.md, 2026-09-14 -- see the counts
+// table in that review's section 1.2). Kind is ALWAYS "alternate"; battleOnly
+// is a boolean flag on top of it (never a separate `kind` value), matching
+// the M16b-A brief.
+//
+// Final reconciled counts: 53 alternate + 21 battleOnly = 74 new rows
+// (down from the raw classification pass's 82 = 62 alternate + 20
+// battleOnly, after 3 documented judgment corrections the review required):
+//   - Minior: the 7 "Core" colour PokeAPI varieties are the SAME data
+//     (Showdown itself flags 6 of them `isCosmeticForme: true` off a single
+//     `minior` entry) -- collapsed to ONE battleOnly row (minior-red) + 6
+//     cosmetic dupes, not 7 separate alternate rows. (alternate -7,
+//     battleOnly +1, cosmetic +6)
+//   - Zygarde: zygarde-10 and zygarde-10-power-construct are the SAME stats,
+//     differing only in ability slot (Aura Break vs Power Construct) --
+//     Showdown's own pinned `zygarde10` entry already merges both abilities
+//     into one entry (`abilities: {0:"Aura Break", S:"Power Construct"}`),
+//     so this repo ships ONE row, not two. zygarde-50-power-construct is an
+//     ability-only duplicate of the BASE species (not a distinct forme) and
+//     is dropped entirely. (alternate -2, cosmetic +2)
+//   - Cherrim Sunshine: DROPPED. It has no PokeAPI variety at all (species
+//     421 has exactly one) -- Bulbapedia "Cherrim (Pokémon)" revid 4619731
+//     confirms its stats differ from Overcast ONLY in Pokémon Legends:
+//     Arceus (neither PokeAPI nor the pinned Showdown SHA model this; in
+//     every other game the two forms share identical base stats, matching
+//     what PokeAPI reports). A hand-curated PLA-only override was judged out
+//     of scope for this pass per the review's offered alternative; disclosed
+//     here rather than silently omitted.
+//
+// Two rows are real, distinct, in-battle-triggered PokeAPI varieties with NO
+// sprite/visual difference from their base form -- ability-only distinctions
+// Bulbapedia documents as separate "internal" forms (not a G1 data-diff on
+// types/stats, only ability) -- flagged `visuallyIdentical: true` so M16b-C's
+// grid does not render two identical sprites:
+//   - greninja-battle-bond (Bulbapedia "Greninja (Pokémon)" revid 4628688:
+//     "Greninja with the Ability Battle Bond are treated internally as a
+//     distinct form.")
+//   - rockruff-own-tempo (Bulbapedia "Rockruff (Pokémon)" revid 4619727:
+//     "...Rockruff with the Ability Own Tempo... [is] internally considered
+//     to be a distinct form.")
+// ---------------------------------------------------------------------------
+const M16B_EXCLUDE_TOTEM_CAP_COSPLAY_ETERNAMAX = (slug) =>
+  slug.includes("totem") || slug.includes("-cap") || slug === "pikachu-cosplay" || slug === "eternatus-eternamax";
+
+// Minior: collapse the 7 Core-colour varieties to one battleOnly row.
+const MINIOR_CORE_NONREPRESENTATIVE_COLOURS = ["minior-orange", "minior-yellow", "minior-green", "minior-blue", "minior-indigo", "minior-violet"];
+const MINIOR_CORE_REPRESENTATIVE = "minior-red";
+
+// Zygarde: ship one merged 10% Forme row; drop the ability-variant duplicates.
+const ZYGARDE_DROP_DUPLICATE_VARIETIES = ["zygarde-10-power-construct", "zygarde-50-power-construct"];
+
+// Squawkabilly: Blue Plumage is byte-identical to the Green default (Guts);
+// Yellow/White carry hidden Sheer Force. (REVIEW.md 1.3)
+const SQUAWKABILLY_COSMETIC_VARIETIES = ["squawkabilly-blue-plumage"];
+
+// Cherrim has no PokeAPI variety at all -- nothing to exclude from the walk,
+// documented above for context only.
+
+const VISUALLY_IDENTICAL_ALTERNATE_SLUGS = new Set(["greninja-battle-bond", "rockruff-own-tempo"]);
+
+// rockruff-own-tempo has NO separate Showdown forme entry -- Own Tempo is
+// folded into the BASE "rockruff" pokedex key as a 4th ability slot
+// (`abilities: {0:"Keen Eye",1:"Vital Spirit",H:"Steadfast",S:"Own Tempo"}`,
+// confirmed live at the pinned SHA). Types/stats for this row therefore come
+// from the "rockruff" chain snapshot like any other row, but the ABILITY
+// list cannot come from a generic per-showdownId lookup (that would also
+// pull in the other 3 abilities) -- it is pinned directly to PokeAPI's
+// current ability list for every applicable gen (Own Tempo Rockruff has no
+// documented historical ability change, unlike the Hisui-forme hidden
+// ability retcons the M16 chain-walk rule exists to guard against; there is
+// also no separate Showdown key to source a per-gen history from).
+const ROCKRUFF_OWN_TEMPO_FORCE_POKEAPI_ABILITIES = "rockruff-own-tempo";
+
+// zygarde-10: Showdown's pinned `zygarde10` entry already merges BOTH
+// abilities (Aura Break + Power Construct) at every gen it exists (verified
+// live) -- this row always sources abilities from the Showdown chain, never
+// PokeAPI's per-variety current list (which only carries one of the two).
+// Post-review fix (item 2): darmanitan-zen and darmanitan-galar-zen's gen9
+// row previously fell through to the "gen===9 && PokeAPI current abilities
+// non-empty" shortcut, and PokeAPI's per-variety ability list for BOTH
+// Zen Mode varieties mirrors the SPECIES list (Sheer Force / Zen Mode(H)
+// for Unovan, Gorilla Tactics / Zen Mode(H) for Galarian) instead of the
+// forme's own single ability -- a Darmanitan in Zen Mode necessarily has
+// the Zen Mode ability; Sheer Force/Gorilla Tactics belong to Standard
+// Mode. Confirmed both wrong independently: Bulbapedia "Darmanitan
+// (Pokémon)" revid 4610781 gives every Zen Mode row `ab=Zen Mode` only,
+// and Showdown's pinned-SHA `darmanitanzen`/`darmanitangalarzen` entries
+// both read `abilities: {0: "Zen Mode"}` at gen 8 AND gen 9 (no gen9 mod
+// override exists for either, so the current/master entry already IS the
+// gen9 value) -- forcing the Showdown chain at every gen (never the
+// PokeAPI-current shortcut) is correct for both rows, not just one.
+const FORCE_SHOWDOWN_ABILITIES_ALL_GENS = new Set(["zygarde-10", "darmanitan-zen", "darmanitan-galar-zen"]);
+
+// Post-review fix (item 7): Showdown's slot "S" (its own special/event-only
+// ability slot) must never be silently promoted into a real 3rd/4th
+// ability -- see the SLOT_S_ALLOWLIST comment at its point of use in
+// buildGenFiles for the full citation trail. zygarde-10 is the one row
+// that legitimately carries two non-hidden abilities this way (Bulbapedia
+// presents "Aura Break or Power Construct" as two real abilities, not a
+// hidden pair); rockruff-own-tempo needs no entry here because it never
+// reaches the branch that reads slot letters at all (forcePokeapiAbilities
+// takes it first).
+const SLOT_S_ALLOWLIST = ["zygarde-10"];
+
+// Coordinator ruling (post-review message, supersedes the earlier "drop
+// Cherrim" call in this file's header comment): model cherrim-sunshine as a
+// battleOnly + dataIdentical row using a NEW optional registry field,
+// `formId` -- the PokeAPI pokemon-FORM id (10038), carried alongside the
+// ordinary `pokemonId` (421, Cherrim's own, since cherrim-sunshine has no
+// separate pokemon variety -- confirmed live: species 421 has exactly one
+// PokeAPI variety, and GET /pokemon-form/cherrim-sunshine points its
+// `pokemon` link back at /pokemon/421/). types/stats/abilities are sourced
+// normally through the Showdown chain via showdownId "cherrimsunshine",
+// which DOES exist as its own forme entry there (`battleOnly: "Cherrim"`,
+// identical baseStats/abilities to the base `cherrim` entry at the pinned
+// SHA) -- so buildGenFiles needs no special-case for this row beyond
+// resolving `pokemon(row.slug)` correctly (see the dedicated fetch below;
+// row.slug stays "cherrim-sunshine" for display/label purposes, but genfile
+// building must fetch pokemon/421, not a nonexistent pokemon/cherrim-sunshine).
+// Post-review fix (item 3): the blanket `dataIdentical: true` above was
+// WRONG for one shipped game. Bulbapedia "Cherrim (Pokémon)" revid
+// 4619731, verbatim: "In [[Pokémon Legends: Arceus]] only, Sunshine Form
+// has different base stats from Overcast Form (to account for the lack of
+// {{a|Flower Gift}} due to the game not featuring {{Abilities}}). In all
+// other games, Overcast Form and Sunshine Form have the same base stats."
+// -- followed by {{BaseStats|type=Grass|HP=70|Attack=90|Defense=70|SpAtk=87|
+// SpDef=117|Speed=85}} (vs 70/60/70/87/78/85 everywhere else, including
+// this row's own gen4-9 chain data, which is correct for every OTHER
+// game). `dataIdentical` is therefore scoped with a new optional field,
+// `dataIdenticalExcept` (a list of game ids where the claim does NOT
+// hold), and the PLA-only stat block itself lives in a new
+// src/data/forms/overrides/legends-arceus.json (same shape/precedent as
+// the existing overrides/legends-za.json Bulbapedia-only `species`
+// entries), never touching gen4-9.json (those remain correct for every
+// non-PLA game).
+async function buildCherrimSunshineRow() {
+  const form = await pokemonForm("cherrim-sunshine");
+  const gen = await versionGroupGen(form.version_group.name);
+  return {
+    slug: "cherrim-sunshine",
+    pokemonId: 421,
+    formId: form.id,
+    speciesId: 421,
+    kind: "alternate",
+    battleOnly: true,
+    dataIdenticalExcept: ["legends-arceus"],
+    showdownId: "cherrimsunshine",
+    introducedGen: gen,
+    introducedVersionGroup: form.version_group.name,
+    label: { key: "sunshineForm" }
+  };
+}
+
+// Legends: Arceus override for cherrim-sunshine (item 3) -- Bulbapedia-only,
+// no Showdown source exists (the pinned SHA has no Legends: Arceus mod at
+// all, matching legends-za.json's own `species` pattern for the same
+// "PokeAPI/Showdown are both silent, Bulbapedia is the only source"
+// situation).
+async function buildLegendsArceusOverrides() {
+  return {
+    source: {
+      note: "Legends: Arceus (PLA) has no mod file in the pinned Pokemon Showdown SHA at all (Showdown does not model PLA's battle system) -- this override is asserted directly from Bulbapedia, the same pattern overrides/legends-za.json already uses for its own `species` entries (Medicham/Meditite)."
+    },
+    rows: [
+      {
+        slug: "cherrim-sunshine",
+        speciesId: 421,
+        stats: { hp: 70, atk: 90, def: 70, spa: 87, spd: 117, spe: 85 },
+        source: {
+          title: "Cherrim (Pokémon)",
+          revid: 4619731,
+          quote: "In [[Pokémon Legends: Arceus]] only, Sunshine Form has different base stats from Overcast Form (to account for the lack of {{a|Flower Gift}} due to the game not featuring {{Abilities}}). In all other games, Overcast Form and Sunshine Form have the same base stats.",
+          statBlockQuote: "{{BaseStats\n|type=Grass\n|HP=70\n|Attack=90\n|Defense=70\n|SpAtk=87\n|SpDef=117\n|Speed=85}}"
+        }
+      }
+    ]
+  };
+}
+
+async function buildExtraAlternateBattleOnlyRows(alreadyRegisteredSlugs) {
+  const rows = [];
+  const cosmeticRows = []; // documented, not registered -- returned for cosmetic-forms.json
+  const excludedCounts = { totem: 0, capCosplay: 0, eternamax: 0 };
+
+  for (let speciesId = 1; speciesId <= 1025; speciesId++) {
+    const sp = await speciesData(speciesId);
+    if (sp.varieties.length <= 1) continue;
+    const defaultVariety = sp.varieties.find((v) => v.is_default);
+    const defaultPk = await pokemon(defaultVariety.pokemon.name);
+    const defaultTypes = defaultPk.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name).join("/");
+    const defaultAbilities = defaultPk.abilities.map((a) => `${a.slot}:${a.ability.name}:${a.is_hidden}`).sort().join("|");
+    const defaultStats = defaultPk.stats.map((s) => `${s.stat.name}=${s.base_stat}`).sort().join(",");
+
+    for (const v of sp.varieties) {
+      if (v.is_default) continue;
+      const slug = v.pokemon.name;
+      if (alreadyRegisteredSlugs.has(slug)) continue; // already a registry row (regional/partner/alternate/mega/etc.)
+      if (ZYGARDE_DROP_DUPLICATE_VARIETIES.includes(slug)) {
+        // Ability-variant duplicates of an already-shipped row (zygarde-10)
+        // or the base species (zygarde-50-power-construct) -- documented as
+        // cosmetic per the review's ruling (cosmetic +2), not silently
+        // dropped.
+        cosmeticRows.push({
+          slug, speciesId,
+          reason: slug === "zygarde-10-power-construct"
+            ? "ability-variant-duplicate-of-zygarde-10-merged-row"
+            : "ability-variant-duplicate-of-base-species-zygarde-50",
+          proof: { types: defaultTypes, note: "identical types/stats to its counterpart; differs only in which of Aura Break / Power Construct is listed -- Showdown's own zygarde10 entry already merges both abilities into ONE row (see FORCE_SHOWDOWN_ABILITIES_ALL_GENS)" }
+        });
+        continue;
+      }
+      if (M16B_EXCLUDE_TOTEM_CAP_COSPLAY_ETERNAMAX(slug)) {
+        if (slug.includes("totem")) excludedCounts.totem++;
+        else if (slug === "eternatus-eternamax") excludedCounts.eternamax++;
+        else excludedCounts.capCosplay++;
+        continue;
+      }
+      if (MINIOR_CORE_NONREPRESENTATIVE_COLOURS.includes(slug)) {
+        cosmeticRows.push({ slug, speciesId, reason: "minior-core-colour-duplicate-of-minior-red", proof: { types: defaultTypes, note: "identical to minior-red (the Core representative); Showdown confirms isCosmeticForme:true" } });
+        continue;
+      }
+
+      const pk = await pokemon(slug);
+      const types = pk.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name).join("/");
+      const abilities = pk.abilities.map((a) => `${a.slot}:${a.ability.name}:${a.is_hidden}`).sort().join("|");
+      const stats = pk.stats.map((s) => `${s.stat.name}=${s.base_stat}`).sort().join(",");
+      const dataIdentical = types === defaultTypes && abilities === defaultAbilities && stats === defaultStats;
+
+      if (SQUAWKABILLY_COSMETIC_VARIETIES.includes(slug)) {
+        cosmeticRows.push({ slug, speciesId, reason: "squawkabilly-blue-plumage-identical-to-green-default", proof: { types, abilities: pk.abilities.map((a) => a.ability.name) } });
+        continue;
+      }
+
+      const formEntry = pk.forms[0];
+      const form = await pokemonForm(formEntry.name);
+      const isMiniorRepresentative = slug === MINIOR_CORE_REPRESENTATIVE;
+      const battleOnly = isMiniorRepresentative ? true : Boolean(form.is_battle_only);
+
+      if (!battleOnly && dataIdentical) {
+        cosmeticRows.push({ slug, speciesId, reason: "data-identical-to-species-default", proof: { types, abilities: pk.abilities.map((a) => a.ability.name), stats } });
+        continue;
+      }
+
+      const row = await rowFromSlug(slug, {
+        speciesId,
+        kind: "alternate",
+        battleOnly,
+        showdownId: isMiniorRepresentative ? "minior" : undefined
+      });
+      if (dataIdentical) row.dataIdentical = true; // battle-only + identical data (Mimikyu/Cramorant/Morpeko/Minior-adjacent)
+      if (VISUALLY_IDENTICAL_ALTERNATE_SLUGS.has(slug)) row.visuallyIdentical = true;
+      // Post-review nit (item 8): minior-red stands for all seven Core
+      // colours -- without an explicit link, M16b-C has no way to know the
+      // other six exist and render "Core Form" as though Red were the only
+      // colour. `cosmeticVariants` names the cosmetic-forms.json slugs that
+      // are colour-identical to this row.
+      if (isMiniorRepresentative) row.cosmeticVariants = [...MINIOR_CORE_NONREPRESENTATIVE_COLOURS];
+      rows.push(row);
+    }
+  }
+
+  return { rows, cosmeticRows, excludedCounts };
+}
+
+// ---------------------------------------------------------------------------
 // Mega / Primal / Gigantamax registry rows, mapped from the SAME pinned-SHA
 // Showdown pokedex.ts this file already fetched for the forme chain.
 // ---------------------------------------------------------------------------
@@ -381,6 +762,19 @@ const SLUG_FIXUPS_BY_KEY = {
   meowsticfmega: "meowstic-female-mega"
 };
 
+// M16b-A (coordinator ruling): Mega Floette can only be Mega Evolved from
+// Eternal Flower Floette (the Gen VI event-exclusive variety), never from
+// the four regular colour varieties -- a NEW optional registry field,
+// `baseForm`, records which non-default variety a battle-form row's base
+// actually is, when it is not simply "the species default". Bulbapedia
+// "Floette (Pokémon)" documents Eternal Flower Floette as the sole Mega
+// Evolution-capable Floette; PokeAPI's floette-mega variety itself carries
+// no species/base-variety link at all (a flat `pokemon` entity), so this is
+// asserted directly rather than derived.
+const BASE_FORM_OVERRIDES = {
+  "floette-mega": "floette-eternal"
+};
+
 async function buildBattleForms(currentEntries) {
   const mega = [], primal = [], gigantamax = [];
   for (const [key, body] of currentEntries) {
@@ -412,6 +806,7 @@ async function buildBattleForms(currentEntries) {
         kind: isMega ? "mega" : isPrimal ? "primal" : "gigantamax",
         showdownId: key
       });
+      if (BASE_FORM_OVERRIDES[slug]) row.baseForm = BASE_FORM_OVERRIDES[slug];
       if (isMega) mega.push(row);
       else if (isPrimal) primal.push(row);
       else gigantamax.push(row);
@@ -503,32 +898,91 @@ function currentAbilitiesFor(pk) {
 
 async function buildGenFiles(registry, chain) {
   const nonGmax = registry.filter((r) => r.kind !== "gigantamax");
-  const output = { 6: [], 7: [], 8: [], 9: [] };
+  const output = { 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [] };
   for (const row of nonGmax) {
-    const pk = await pokemon(row.slug);
+    // A row with `formId` (cherrim-sunshine) has no /pokemon/{slug} endpoint
+    // of its own -- fetch its pokemonId's real pokemon entity instead.
+    const pk = row.formId ? await pokemon(String(row.pokemonId)) : await pokemon(row.slug);
     const pokeapiCurrentAbilities = currentAbilitiesFor(pk);
     const pokeapiCurrentTypes = pk.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
 
-    for (const gen of [6, 7, 8, 9]) {
+    // M16b-A: two documented per-row overrides to the general ability rule
+    // above (see the comment above ROCKRUFF_OWN_TEMPO_FORCE_POKEAPI_ABILITIES
+    // and buildExtraAlternateBattleOnlyRows for why):
+    //   - rockruff-own-tempo: Showdown folds Own Tempo into the BASE
+    //     "rockruff" key alongside 3 other abilities that do NOT belong to
+    //     this row -- a generic per-showdownId lookup would wrongly pull in
+    //     all four, so this row ALWAYS uses PokeAPI's current (single)
+    //     ability list instead of the chain snapshot's `abilities` field.
+    //   - zygarde-10: Showdown's pinned `zygarde10` entry already merges
+    //     BOTH abilities (Aura Break + Power Construct) into one entry at
+    //     every gen it exists (verified live) -- this row ALWAYS uses the
+    //     Showdown chain (never the gen9-PokeAPI-current shortcut), since
+    //     PokeAPI's own per-variety ability list only carries one of the two.
+    const forcePokeapiAbilities = row.slug === ROCKRUFF_OWN_TEMPO_FORCE_POKEAPI_ABILITIES;
+    const forceShowdownAbilities = FORCE_SHOWDOWN_ABILITIES_ALL_GENS.has(row.slug);
+
+    for (const gen of [3, 4, 5, 6, 7, 8, 9]) {
       if (row.introducedGen > gen) continue;
       const snap = chain[gen][row.showdownId];
       if (!snap) {
         console.warn(`  [seed-forms] WARNING: no gen${gen} chain snapshot for ${row.slug} (showdownId ${row.showdownId})`);
         continue;
       }
-      let abilitiesBySlot; // slot -> Showdown display name OR (gen9 pokeapi path) already-a-slug
+      let abilitiesBySlot; // slot -> Showdown display name OR (pokeapi path) already-a-slug
       let abilitiesArePokeapiSlugs;
-      if (gen === 9 && Object.keys(pokeapiCurrentAbilities).length > 0) {
+      if (forcePokeapiAbilities) {
+        abilitiesBySlot = pokeapiCurrentAbilities;
+        abilitiesArePokeapiSlugs = true;
+      } else if (forceShowdownAbilities) {
+        abilitiesBySlot = snap.abilities || {};
+        abilitiesArePokeapiSlugs = false;
+      } else if (gen === 9 && Object.keys(pokeapiCurrentAbilities).length > 0) {
         abilitiesBySlot = pokeapiCurrentAbilities;
         abilitiesArePokeapiSlugs = true;
       } else {
-        // Showdown-sourced (gens 6-8 always; gen 9 fallback when PokeAPI is
+        // Showdown-sourced (gens 3-8 always; gen 9 fallback when PokeAPI is
         // empty) -- display names, must be converted to PokeAPI slugs below.
         abilitiesBySlot = snap.abilities || {};
         abilitiesArePokeapiSlugs = false;
       }
       const abilities = [];
       for (const [slot, name] of Object.entries(abilitiesBySlot)) {
+        // Post-review fix (item 1): Hidden Abilities do not exist before
+        // Generation V -- Showdown's pokedex mods keep the "H" slot at
+        // every gen because Showdown enforces HA legality in its formats
+        // layer, not its pokedex, but this project's own gen<5 data (see
+        // seed-gen-data.mjs) never carries one. Without this, gen3/gen4
+        // wrongly gave Wormadam Sandy/Trash a second (Gen V Dream World)
+        // ability, "Overcoat", four gens before it could exist.
+        if (gen < 5 && slot === "H") continue;
+        // Post-review fix (item 7): Showdown's slot "S" is its own
+        // special/event-only slot, not a real 3rd/4th ability -- promoting
+        // it silently would be exactly as wrong as the un-gated Hidden
+        // Ability leak above. Two rows genuinely need it (documented,
+        // named exceptions): zygarde-10 (Bulbapedia presents "Aura Break or
+        // Power Construct" as two real non-hidden abilities on ONE row,
+        // already handled by forceShowdownAbilities reaching this same
+        // branch) and rockruff-own-tempo (handled entirely via
+        // forcePokeapiAbilities above, never reaches this branch). Every
+        // OTHER slot-"S" is dropped -- discovered live on
+        // basculin-blue-striped's gen5 Showdown entry (S: "Reckless"):
+        // Bulbapedia "Basculin (Pokémon)" revid 4626363, verbatim: "Blue-
+        // Striped Basculin initially had access to another set of
+        // Abilities in Black and White, ... (having Reckless instead of
+        // Rock Head). ... Starting with B2W2, Blue-Striped Basculin's
+        // first Ability was changed to Rock Head." Reckless REPLACED Rock
+        // Head in Black/White and was retired at B2W2 -- it never
+        // coexisted with Rock Head as a real 4th ability the way this
+        // project's single gen5.json bucket (which covers Generation V as
+        // a whole, Black/White + Black 2/White 2, matching every other
+        // gen bucket's one-file-per-generation granularity) would imply if
+        // slot S were kept. gen5.json therefore carries the POST-B2W2
+        // (rock-head/adaptability/mold-breaker(H)) state, consistent with
+        // how this project's Showdown-chain-derived gen buckets already
+        // represent "current knowledge as of the pinned commit" rather
+        // than a version-group-by-version-group history within one gen.
+        if (slot === "S" && !SLOT_S_ALLOWLIST.includes(row.slug)) continue;
         const slugName = abilitiesArePokeapiSlugs ? name : await showdownAbilityNameToSlug(name);
         abilities.push({ name: slugName, isHidden: slot === "H" });
       }
@@ -560,7 +1014,19 @@ async function main() {
 
   const regional = regionalPartnerAlternate.filter((r) => r.kind === "regional");
   const partner = regionalPartnerAlternate.filter((r) => r.kind === "partner");
-  const alternate = regionalPartnerAlternate.filter((r) => r.kind === "alternate");
+  const alternateBase = regionalPartnerAlternate.filter((r) => r.kind === "alternate");
+
+  console.log("Building M16b-A extra alternate/battleOnly registry rows ...");
+  const alreadyRegisteredSlugs = new Set([
+    ...regional.map((r) => r.slug), ...partner.map((r) => r.slug), ...alternateBase.map((r) => r.slug),
+    ...battleForms.mega.map((r) => r.slug), ...battleForms.primal.map((r) => r.slug), ...battleForms.gigantamax.map((r) => r.slug)
+  ]);
+  const extra = await buildExtraAlternateBattleOnlyRows(alreadyRegisteredSlugs);
+  const cherrimSunshine = await buildCherrimSunshineRow();
+  const alternate = [...alternateBase, ...extra.rows, cherrimSunshine];
+  const extraBattleOnlyCount = extra.rows.filter((r) => r.battleOnly).length;
+  console.log(`M16b-A extra rows: ${extra.rows.length} (battleOnly ${extraBattleOnlyCount}, alternate-not-battle ${extra.rows.length - extraBattleOnlyCount}); ` +
+    `cosmetic (documented only) ${extra.cosmeticRows.length}; excluded totem ${extra.excludedCounts.totem}, cap/cosplay ${extra.excludedCounts.capCosplay}, eternamax ${extra.excludedCounts.eternamax}`);
 
   const KIND_ORDER = { regional: 0, partner: 1, alternate: 2, mega: 3, primal: 4, gigantamax: 5 };
   const registry = [...regional, ...partner, ...alternate, ...battleForms.mega, ...battleForms.primal, ...battleForms.gigantamax]
@@ -570,18 +1036,30 @@ async function main() {
     `(regional ${regional.length}, partner ${partner.length}, alternate ${alternate.length}, ` +
     `mega ${battleForms.mega.length}, primal ${battleForms.primal.length}, gigantamax ${battleForms.gigantamax.length})`);
 
-  console.log("Building per-gen data files ...");
+  console.log("Building per-gen data files (gens 3-9) ...");
   const genFiles = await buildGenFiles(registry, chain);
 
   console.log("Building Legends: Z-A overrides ...");
   const zaOverrides = await buildZAOverrides();
 
+  console.log("Building Legends: Arceus overrides ...");
+  const arceusOverrides = await buildLegendsArceusOverrides();
+
+  console.log("Building cosmetic-forms.json (documented, not rendered) ...");
+  const cosmeticForms = {
+    _purpose: "M16b-A: PokeAPI varieties with data (types/stats/abilities) identical to their species default -- or, for the two rows without a separate variety noted below, identical across the forms they carry on one variety. Documented for audit, never rendered as a distinct forme.",
+    generatedAt: "2026-09-14",
+    rows: extra.cosmeticRows
+  };
+
   writeOut(join(OUT_DIR, "registry.json"), JSON.stringify(registry, null, 2) + "\n", DRY_RUN);
-  for (const gen of [6, 7, 8, 9]) {
+  for (const gen of [3, 4, 5, 6, 7, 8, 9]) {
     writeOut(join(OUT_DIR, `gen${gen}.json`), JSON.stringify(genFiles[gen], null, 2) + "\n", DRY_RUN);
     console.log(`gen${gen}.json: ${genFiles[gen].length} rows`);
   }
   writeOut(join(OUT_DIR, "overrides", "legends-za.json"), JSON.stringify(zaOverrides, null, 2) + "\n", DRY_RUN);
+  writeOut(join(OUT_DIR, "overrides", "legends-arceus.json"), JSON.stringify(arceusOverrides, null, 2) + "\n", DRY_RUN);
+  writeOut(join(OUT_DIR, "cosmetic-forms.json"), JSON.stringify(cosmeticForms, null, 2) + "\n", DRY_RUN);
 
   console.log("Done.");
 }

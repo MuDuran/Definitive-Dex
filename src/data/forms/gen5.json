@@ -1,0 +1,513 @@
+[
+  {
+    "slug": "castform-rainy",
+    "types": [
+      "water"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 70,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "abilities": [
+      {
+        "name": "forecast",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "castform-snowy",
+    "types": [
+      "ice"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 70,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "abilities": [
+      {
+        "name": "forecast",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "castform-sunny",
+    "types": [
+      "fire"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 70,
+      "def": 70,
+      "spa": 70,
+      "spd": 70,
+      "spe": 70
+    },
+    "abilities": [
+      {
+        "name": "forecast",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "deoxys-attack",
+    "types": [
+      "psychic"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 180,
+      "def": 20,
+      "spa": 180,
+      "spd": 20,
+      "spe": 150
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "deoxys-defense",
+    "types": [
+      "psychic"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 70,
+      "def": 160,
+      "spa": 70,
+      "spd": 160,
+      "spe": 90
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "deoxys-speed",
+    "types": [
+      "psychic"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 95,
+      "def": 90,
+      "spa": 95,
+      "spd": 90,
+      "spe": 180
+    },
+    "abilities": [
+      {
+        "name": "pressure",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "wormadam-sandy",
+    "types": [
+      "bug",
+      "ground"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 79,
+      "def": 105,
+      "spa": 59,
+      "spd": 85,
+      "spe": 36
+    },
+    "abilities": [
+      {
+        "name": "anticipation",
+        "isHidden": false
+      },
+      {
+        "name": "overcoat",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "wormadam-trash",
+    "types": [
+      "bug",
+      "steel"
+    ],
+    "stats": {
+      "hp": 60,
+      "atk": 69,
+      "def": 95,
+      "spa": 69,
+      "spd": 95,
+      "spe": 36
+    },
+    "abilities": [
+      {
+        "name": "anticipation",
+        "isHidden": false
+      },
+      {
+        "name": "overcoat",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "cherrim-sunshine",
+    "types": [
+      "grass"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 60,
+      "def": 70,
+      "spa": 87,
+      "spd": 78,
+      "spe": 85
+    },
+    "abilities": [
+      {
+        "name": "flower-gift",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "rotom-fan",
+    "types": [
+      "electric",
+      "flying"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 107,
+      "spa": 105,
+      "spd": 107,
+      "spe": 86
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "rotom-frost",
+    "types": [
+      "electric",
+      "ice"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 107,
+      "spa": 105,
+      "spd": 107,
+      "spe": 86
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "rotom-heat",
+    "types": [
+      "electric",
+      "fire"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 107,
+      "spa": 105,
+      "spd": 107,
+      "spe": 86
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "rotom-mow",
+    "types": [
+      "electric",
+      "grass"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 107,
+      "spa": 105,
+      "spd": 107,
+      "spe": 86
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "rotom-wash",
+    "types": [
+      "electric",
+      "water"
+    ],
+    "stats": {
+      "hp": 50,
+      "atk": 65,
+      "def": 107,
+      "spa": 105,
+      "spd": 107,
+      "spe": 86
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "giratina-origin",
+    "types": [
+      "ghost",
+      "dragon"
+    ],
+    "stats": {
+      "hp": 150,
+      "atk": 120,
+      "def": 100,
+      "spa": 120,
+      "spd": 100,
+      "spe": 90
+    },
+    "abilities": [
+      {
+        "name": "levitate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "shaymin-sky",
+    "types": [
+      "grass",
+      "flying"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 103,
+      "def": 75,
+      "spa": 120,
+      "spd": 75,
+      "spe": 127
+    },
+    "abilities": [
+      {
+        "name": "serene-grace",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "basculin-blue-striped",
+    "types": [
+      "water"
+    ],
+    "stats": {
+      "hp": 70,
+      "atk": 92,
+      "def": 65,
+      "spa": 80,
+      "spd": 55,
+      "spe": 98
+    },
+    "abilities": [
+      {
+        "name": "rock-head",
+        "isHidden": false
+      },
+      {
+        "name": "adaptability",
+        "isHidden": false
+      },
+      {
+        "name": "mold-breaker",
+        "isHidden": true
+      }
+    ]
+  },
+  {
+    "slug": "darmanitan-zen",
+    "types": [
+      "fire",
+      "psychic"
+    ],
+    "stats": {
+      "hp": 105,
+      "atk": 30,
+      "def": 105,
+      "spa": 140,
+      "spd": 105,
+      "spe": 55
+    },
+    "abilities": [
+      {
+        "name": "zen-mode",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "tornadus-therian",
+    "types": [
+      "flying"
+    ],
+    "stats": {
+      "hp": 79,
+      "atk": 100,
+      "def": 80,
+      "spa": 110,
+      "spd": 90,
+      "spe": 121
+    },
+    "abilities": [
+      {
+        "name": "regenerator",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "thundurus-therian",
+    "types": [
+      "electric",
+      "flying"
+    ],
+    "stats": {
+      "hp": 79,
+      "atk": 105,
+      "def": 70,
+      "spa": 145,
+      "spd": 80,
+      "spe": 101
+    },
+    "abilities": [
+      {
+        "name": "volt-absorb",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "landorus-therian",
+    "types": [
+      "ground",
+      "flying"
+    ],
+    "stats": {
+      "hp": 89,
+      "atk": 145,
+      "def": 90,
+      "spa": 105,
+      "spd": 80,
+      "spe": 91
+    },
+    "abilities": [
+      {
+        "name": "intimidate",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "kyurem-black",
+    "types": [
+      "dragon",
+      "ice"
+    ],
+    "stats": {
+      "hp": 125,
+      "atk": 170,
+      "def": 100,
+      "spa": 120,
+      "spd": 90,
+      "spe": 95
+    },
+    "abilities": [
+      {
+        "name": "teravolt",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "kyurem-white",
+    "types": [
+      "dragon",
+      "ice"
+    ],
+    "stats": {
+      "hp": 125,
+      "atk": 120,
+      "def": 90,
+      "spa": 170,
+      "spd": 100,
+      "spe": 95
+    },
+    "abilities": [
+      {
+        "name": "turboblaze",
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "slug": "meloetta-pirouette",
+    "types": [
+      "normal",
+      "fighting"
+    ],
+    "stats": {
+      "hp": 100,
+      "atk": 128,
+      "def": 90,
+      "spa": 77,
+      "spd": 77,
+      "spe": 128
+    },
+    "abilities": [
+      {
+        "name": "serene-grace",
+        "isHidden": false
+      }
+    ]
+  }
+]

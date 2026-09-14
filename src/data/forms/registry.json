@@ -779,6 +779,242 @@
     }
   },
   {
+    "slug": "castform-rainy",
+    "pokemonId": 10014,
+    "speciesId": 351,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "castformrainy",
+    "introducedGen": 3,
+    "introducedVersionGroup": "ruby-sapphire",
+    "label": {
+      "key": "rainyForm"
+    }
+  },
+  {
+    "slug": "castform-snowy",
+    "pokemonId": 10015,
+    "speciesId": 351,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "castformsnowy",
+    "introducedGen": 3,
+    "introducedVersionGroup": "ruby-sapphire",
+    "label": {
+      "key": "snowyForm"
+    }
+  },
+  {
+    "slug": "castform-sunny",
+    "pokemonId": 10013,
+    "speciesId": 351,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "castformsunny",
+    "introducedGen": 3,
+    "introducedVersionGroup": "ruby-sapphire",
+    "label": {
+      "key": "sunnyForm"
+    }
+  },
+  {
+    "slug": "deoxys-attack",
+    "pokemonId": 10001,
+    "speciesId": 386,
+    "kind": "alternate",
+    "showdownId": "deoxysattack",
+    "introducedGen": 3,
+    "introducedVersionGroup": "firered-leafgreen",
+    "label": {
+      "key": "attackForme"
+    }
+  },
+  {
+    "slug": "deoxys-defense",
+    "pokemonId": 10002,
+    "speciesId": 386,
+    "kind": "alternate",
+    "showdownId": "deoxysdefense",
+    "introducedGen": 3,
+    "introducedVersionGroup": "firered-leafgreen",
+    "label": {
+      "key": "defenseForme"
+    }
+  },
+  {
+    "slug": "deoxys-speed",
+    "pokemonId": 10003,
+    "speciesId": 386,
+    "kind": "alternate",
+    "showdownId": "deoxysspeed",
+    "introducedGen": 3,
+    "introducedVersionGroup": "emerald",
+    "label": {
+      "key": "speedForme"
+    }
+  },
+  {
+    "slug": "wormadam-sandy",
+    "pokemonId": 10004,
+    "speciesId": 413,
+    "kind": "alternate",
+    "showdownId": "wormadamsandy",
+    "introducedGen": 4,
+    "introducedVersionGroup": "diamond-pearl",
+    "label": {
+      "key": "sandyCloak"
+    }
+  },
+  {
+    "slug": "wormadam-trash",
+    "pokemonId": 10005,
+    "speciesId": 413,
+    "kind": "alternate",
+    "showdownId": "wormadamtrash",
+    "introducedGen": 4,
+    "introducedVersionGroup": "diamond-pearl",
+    "label": {
+      "key": "trashCloak"
+    }
+  },
+  {
+    "slug": "cherrim-sunshine",
+    "pokemonId": 421,
+    "formId": 10038,
+    "speciesId": 421,
+    "kind": "alternate",
+    "battleOnly": true,
+    "dataIdenticalExcept": [
+      "legends-arceus"
+    ],
+    "showdownId": "cherrimsunshine",
+    "introducedGen": 4,
+    "introducedVersionGroup": "diamond-pearl",
+    "label": {
+      "key": "sunshineForm"
+    }
+  },
+  {
+    "slug": "rotom-fan",
+    "pokemonId": 10011,
+    "speciesId": 479,
+    "kind": "alternate",
+    "showdownId": "rotomfan",
+    "introducedGen": 4,
+    "introducedVersionGroup": "platinum",
+    "label": {
+      "key": "fanRotom"
+    }
+  },
+  {
+    "slug": "rotom-frost",
+    "pokemonId": 10010,
+    "speciesId": 479,
+    "kind": "alternate",
+    "showdownId": "rotomfrost",
+    "introducedGen": 4,
+    "introducedVersionGroup": "platinum",
+    "label": {
+      "key": "frostRotom"
+    }
+  },
+  {
+    "slug": "rotom-heat",
+    "pokemonId": 10008,
+    "speciesId": 479,
+    "kind": "alternate",
+    "showdownId": "rotomheat",
+    "introducedGen": 4,
+    "introducedVersionGroup": "platinum",
+    "label": {
+      "key": "heatRotom"
+    }
+  },
+  {
+    "slug": "rotom-mow",
+    "pokemonId": 10012,
+    "speciesId": 479,
+    "kind": "alternate",
+    "showdownId": "rotommow",
+    "introducedGen": 4,
+    "introducedVersionGroup": "platinum",
+    "label": {
+      "key": "mowRotom"
+    }
+  },
+  {
+    "slug": "rotom-wash",
+    "pokemonId": 10009,
+    "speciesId": 479,
+    "kind": "alternate",
+    "showdownId": "rotomwash",
+    "introducedGen": 4,
+    "introducedVersionGroup": "platinum",
+    "label": {
+      "key": "washRotom"
+    }
+  },
+  {
+    "slug": "dialga-origin",
+    "pokemonId": 10245,
+    "speciesId": 483,
+    "kind": "alternate",
+    "showdownId": "dialgaorigin",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "originForme"
+    }
+  },
+  {
+    "slug": "palkia-origin",
+    "pokemonId": 10246,
+    "speciesId": 484,
+    "kind": "alternate",
+    "showdownId": "palkiaorigin",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "originForme"
+    }
+  },
+  {
+    "slug": "giratina-origin",
+    "pokemonId": 10007,
+    "speciesId": 487,
+    "kind": "alternate",
+    "showdownId": "giratinaorigin",
+    "introducedGen": 4,
+    "introducedVersionGroup": "platinum",
+    "label": {
+      "key": "originForme"
+    }
+  },
+  {
+    "slug": "shaymin-sky",
+    "pokemonId": 10006,
+    "speciesId": 492,
+    "kind": "alternate",
+    "showdownId": "shayminsky",
+    "introducedGen": 4,
+    "introducedVersionGroup": "platinum",
+    "label": {
+      "key": "skyForme"
+    }
+  },
+  {
+    "slug": "basculin-blue-striped",
+    "pokemonId": 10016,
+    "speciesId": 550,
+    "kind": "alternate",
+    "showdownId": "basculinbluestriped",
+    "introducedGen": 5,
+    "introducedVersionGroup": "black-white",
+    "label": {
+      "key": "blueStripedForm"
+    }
+  },
+  {
     "slug": "basculin-white-striped",
     "pokemonId": 10247,
     "speciesId": 550,
@@ -791,6 +1027,563 @@
     }
   },
   {
+    "slug": "darmanitan-zen",
+    "pokemonId": 10017,
+    "speciesId": 555,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "darmanitanzen",
+    "introducedGen": 5,
+    "introducedVersionGroup": "black-white",
+    "label": {
+      "key": "zenMode"
+    }
+  },
+  {
+    "slug": "tornadus-therian",
+    "pokemonId": 10019,
+    "speciesId": 641,
+    "kind": "alternate",
+    "showdownId": "tornadustherian",
+    "introducedGen": 5,
+    "introducedVersionGroup": "black-2-white-2",
+    "label": {
+      "key": "therianForme"
+    }
+  },
+  {
+    "slug": "thundurus-therian",
+    "pokemonId": 10020,
+    "speciesId": 642,
+    "kind": "alternate",
+    "showdownId": "thundurustherian",
+    "introducedGen": 5,
+    "introducedVersionGroup": "black-2-white-2",
+    "label": {
+      "key": "therianForme"
+    }
+  },
+  {
+    "slug": "landorus-therian",
+    "pokemonId": 10021,
+    "speciesId": 645,
+    "kind": "alternate",
+    "showdownId": "landorustherian",
+    "introducedGen": 5,
+    "introducedVersionGroup": "black-2-white-2",
+    "label": {
+      "key": "therianForme"
+    }
+  },
+  {
+    "slug": "kyurem-black",
+    "pokemonId": 10022,
+    "speciesId": 646,
+    "kind": "alternate",
+    "showdownId": "kyuremblack",
+    "introducedGen": 5,
+    "introducedVersionGroup": "black-2-white-2",
+    "label": {
+      "key": "blackKyurem"
+    }
+  },
+  {
+    "slug": "kyurem-white",
+    "pokemonId": 10023,
+    "speciesId": 646,
+    "kind": "alternate",
+    "showdownId": "kyuremwhite",
+    "introducedGen": 5,
+    "introducedVersionGroup": "black-2-white-2",
+    "label": {
+      "key": "whiteKyurem"
+    }
+  },
+  {
+    "slug": "meloetta-pirouette",
+    "pokemonId": 10018,
+    "speciesId": 648,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "meloettapirouette",
+    "introducedGen": 5,
+    "introducedVersionGroup": "black-white",
+    "label": {
+      "key": "pirouetteForme"
+    }
+  },
+  {
+    "slug": "greninja-ash",
+    "pokemonId": 10117,
+    "speciesId": 658,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "greninjaash",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "ashGreninja"
+    }
+  },
+  {
+    "slug": "greninja-battle-bond",
+    "pokemonId": 10116,
+    "speciesId": 658,
+    "kind": "alternate",
+    "showdownId": "greninjabond",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "battleBond"
+    },
+    "visuallyIdentical": true
+  },
+  {
+    "slug": "floette-eternal",
+    "pokemonId": 10061,
+    "speciesId": 670,
+    "kind": "alternate",
+    "showdownId": "floetteeternal",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "eternalFlower"
+    }
+  },
+  {
+    "slug": "meowstic-female",
+    "pokemonId": 10025,
+    "speciesId": 678,
+    "kind": "alternate",
+    "showdownId": "meowsticf",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "femaleForm"
+    }
+  },
+  {
+    "slug": "aegislash-blade",
+    "pokemonId": 10026,
+    "speciesId": 681,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "aegislashblade",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "bladeForme"
+    }
+  },
+  {
+    "slug": "pumpkaboo-large",
+    "pokemonId": 10028,
+    "speciesId": 710,
+    "kind": "alternate",
+    "showdownId": "pumpkaboolarge",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "largeSize"
+    }
+  },
+  {
+    "slug": "pumpkaboo-small",
+    "pokemonId": 10027,
+    "speciesId": 710,
+    "kind": "alternate",
+    "showdownId": "pumpkaboosmall",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "smallSize"
+    }
+  },
+  {
+    "slug": "pumpkaboo-super",
+    "pokemonId": 10029,
+    "speciesId": 710,
+    "kind": "alternate",
+    "showdownId": "pumpkaboosuper",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "superSize"
+    }
+  },
+  {
+    "slug": "gourgeist-large",
+    "pokemonId": 10031,
+    "speciesId": 711,
+    "kind": "alternate",
+    "showdownId": "gourgeistlarge",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "largeSize"
+    }
+  },
+  {
+    "slug": "gourgeist-small",
+    "pokemonId": 10030,
+    "speciesId": 711,
+    "kind": "alternate",
+    "showdownId": "gourgeistsmall",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "smallSize"
+    }
+  },
+  {
+    "slug": "gourgeist-super",
+    "pokemonId": 10032,
+    "speciesId": 711,
+    "kind": "alternate",
+    "showdownId": "gourgeistsuper",
+    "introducedGen": 6,
+    "introducedVersionGroup": "x-y",
+    "label": {
+      "key": "superSize"
+    }
+  },
+  {
+    "slug": "zygarde-10",
+    "pokemonId": 10181,
+    "speciesId": 718,
+    "kind": "alternate",
+    "showdownId": "zygarde10",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "tenPercentForme"
+    }
+  },
+  {
+    "slug": "zygarde-complete",
+    "pokemonId": 10120,
+    "speciesId": 718,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "zygardecomplete",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "completeForme"
+    }
+  },
+  {
+    "slug": "hoopa-unbound",
+    "pokemonId": 10086,
+    "speciesId": 720,
+    "kind": "alternate",
+    "showdownId": "hoopaunbound",
+    "introducedGen": 6,
+    "introducedVersionGroup": "omega-ruby-alpha-sapphire",
+    "label": {
+      "key": "unbound"
+    }
+  },
+  {
+    "slug": "oricorio-pau",
+    "pokemonId": 10124,
+    "speciesId": 741,
+    "kind": "alternate",
+    "showdownId": "oricoriopau",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "pauStyle"
+    }
+  },
+  {
+    "slug": "oricorio-pom-pom",
+    "pokemonId": 10123,
+    "speciesId": 741,
+    "kind": "alternate",
+    "showdownId": "oricoriopompom",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "pomPomStyle"
+    }
+  },
+  {
+    "slug": "oricorio-sensu",
+    "pokemonId": 10125,
+    "speciesId": 741,
+    "kind": "alternate",
+    "showdownId": "oricoriosensu",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "sensuStyle"
+    }
+  },
+  {
+    "slug": "rockruff-own-tempo",
+    "pokemonId": 10151,
+    "speciesId": 744,
+    "kind": "alternate",
+    "showdownId": "rockruff",
+    "introducedGen": 7,
+    "introducedVersionGroup": "ultra-sun-ultra-moon",
+    "label": {
+      "key": "ownTempoForm"
+    },
+    "visuallyIdentical": true
+  },
+  {
+    "slug": "lycanroc-dusk",
+    "pokemonId": 10152,
+    "speciesId": 745,
+    "kind": "alternate",
+    "showdownId": "lycanrocdusk",
+    "introducedGen": 7,
+    "introducedVersionGroup": "ultra-sun-ultra-moon",
+    "label": {
+      "key": "duskForm"
+    }
+  },
+  {
+    "slug": "lycanroc-midnight",
+    "pokemonId": 10126,
+    "speciesId": 745,
+    "kind": "alternate",
+    "showdownId": "lycanrocmidnight",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "midnightForm"
+    }
+  },
+  {
+    "slug": "wishiwashi-school",
+    "pokemonId": 10127,
+    "speciesId": 746,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "wishiwashischool",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "schoolForm"
+    }
+  },
+  {
+    "slug": "minior-red",
+    "pokemonId": 10136,
+    "speciesId": 774,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "minior",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "coreForm"
+    },
+    "cosmeticVariants": [
+      "minior-orange",
+      "minior-yellow",
+      "minior-green",
+      "minior-blue",
+      "minior-indigo",
+      "minior-violet"
+    ]
+  },
+  {
+    "slug": "mimikyu-busted",
+    "pokemonId": 10143,
+    "speciesId": 778,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "mimikyubusted",
+    "introducedGen": 7,
+    "introducedVersionGroup": "sun-moon",
+    "label": {
+      "key": "bustedForm"
+    },
+    "dataIdentical": true
+  },
+  {
+    "slug": "necrozma-dawn",
+    "pokemonId": 10156,
+    "speciesId": 800,
+    "kind": "alternate",
+    "showdownId": "necrozmadawnwings",
+    "introducedGen": 7,
+    "introducedVersionGroup": "ultra-sun-ultra-moon",
+    "label": {
+      "key": "dawnWingsForm"
+    }
+  },
+  {
+    "slug": "necrozma-dusk",
+    "pokemonId": 10155,
+    "speciesId": 800,
+    "kind": "alternate",
+    "showdownId": "necrozmaduskmane",
+    "introducedGen": 7,
+    "introducedVersionGroup": "ultra-sun-ultra-moon",
+    "label": {
+      "key": "duskManeForm"
+    }
+  },
+  {
+    "slug": "necrozma-ultra",
+    "pokemonId": 10157,
+    "speciesId": 800,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "necrozmaultra",
+    "introducedGen": 7,
+    "introducedVersionGroup": "ultra-sun-ultra-moon",
+    "label": {
+      "key": "ultraNecrozma"
+    }
+  },
+  {
+    "slug": "cramorant-gorging",
+    "pokemonId": 10183,
+    "speciesId": 845,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "cramorantgorging",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gorgingForm"
+    },
+    "dataIdentical": true
+  },
+  {
+    "slug": "cramorant-gulping",
+    "pokemonId": 10182,
+    "speciesId": 845,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "cramorantgulping",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "gulpingForm"
+    },
+    "dataIdentical": true
+  },
+  {
+    "slug": "toxtricity-low-key",
+    "pokemonId": 10184,
+    "speciesId": 849,
+    "kind": "alternate",
+    "showdownId": "toxtricitylowkey",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "lowKeyStyle"
+    }
+  },
+  {
+    "slug": "eiscue-noice",
+    "pokemonId": 10185,
+    "speciesId": 875,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "eiscuenoice",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "noiceFace"
+    }
+  },
+  {
+    "slug": "indeedee-female",
+    "pokemonId": 10186,
+    "speciesId": 876,
+    "kind": "alternate",
+    "showdownId": "indeedeef",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "femaleForm"
+    }
+  },
+  {
+    "slug": "morpeko-hangry",
+    "pokemonId": 10187,
+    "speciesId": 877,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "morpekohangry",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "hangryMode"
+    },
+    "dataIdentical": true
+  },
+  {
+    "slug": "zacian-crowned",
+    "pokemonId": 10188,
+    "speciesId": 888,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "zaciancrowned",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "crownedSword"
+    }
+  },
+  {
+    "slug": "zamazenta-crowned",
+    "pokemonId": 10189,
+    "speciesId": 889,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "zamazentacrowned",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "crownedShield"
+    }
+  },
+  {
+    "slug": "urshifu-rapid-strike",
+    "pokemonId": 10191,
+    "speciesId": 892,
+    "kind": "alternate",
+    "showdownId": "urshifurapidstrike",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "rapidStrikeStyle"
+    }
+  },
+  {
+    "slug": "calyrex-ice",
+    "pokemonId": 10193,
+    "speciesId": 898,
+    "kind": "alternate",
+    "showdownId": "calyrexice",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "iceRider"
+    }
+  },
+  {
+    "slug": "calyrex-shadow",
+    "pokemonId": 10194,
+    "speciesId": 898,
+    "kind": "alternate",
+    "showdownId": "calyrexshadow",
+    "introducedGen": 8,
+    "introducedVersionGroup": "sword-shield",
+    "label": {
+      "key": "shadowRider"
+    }
+  },
+  {
     "slug": "ursaluna-bloodmoon",
     "pokemonId": 10272,
     "speciesId": 901,
@@ -800,6 +1593,153 @@
     "introducedVersionGroup": "the-teal-mask",
     "label": {
       "key": "bloodmoon"
+    }
+  },
+  {
+    "slug": "basculegion-female",
+    "pokemonId": 10248,
+    "speciesId": 902,
+    "kind": "alternate",
+    "showdownId": "basculegionf",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "femaleForm"
+    }
+  },
+  {
+    "slug": "enamorus-therian",
+    "pokemonId": 10249,
+    "speciesId": 905,
+    "kind": "alternate",
+    "showdownId": "enamorustherian",
+    "introducedGen": 8,
+    "introducedVersionGroup": "legends-arceus",
+    "label": {
+      "key": "therianForme"
+    }
+  },
+  {
+    "slug": "oinkologne-female",
+    "pokemonId": 10254,
+    "speciesId": 916,
+    "kind": "alternate",
+    "showdownId": "oinkolognef",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "femaleForm"
+    }
+  },
+  {
+    "slug": "squawkabilly-white-plumage",
+    "pokemonId": 10262,
+    "speciesId": 931,
+    "kind": "alternate",
+    "showdownId": "squawkabillywhite",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "whitePlumage"
+    }
+  },
+  {
+    "slug": "squawkabilly-yellow-plumage",
+    "pokemonId": 10261,
+    "speciesId": 931,
+    "kind": "alternate",
+    "showdownId": "squawkabillyyellow",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "yellowPlumage"
+    }
+  },
+  {
+    "slug": "palafin-hero",
+    "pokemonId": 10256,
+    "speciesId": 964,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "palafinhero",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "heroForm"
+    }
+  },
+  {
+    "slug": "gimmighoul-roaming",
+    "pokemonId": 10263,
+    "speciesId": 999,
+    "kind": "alternate",
+    "showdownId": "gimmighoulroaming",
+    "introducedGen": 9,
+    "introducedVersionGroup": "scarlet-violet",
+    "label": {
+      "key": "roamingForm"
+    }
+  },
+  {
+    "slug": "ogerpon-cornerstone-mask",
+    "pokemonId": 10275,
+    "speciesId": 1017,
+    "kind": "alternate",
+    "showdownId": "ogerponcornerstone",
+    "introducedGen": 9,
+    "introducedVersionGroup": "the-teal-mask",
+    "label": {
+      "key": "cornerstoneMask"
+    }
+  },
+  {
+    "slug": "ogerpon-hearthflame-mask",
+    "pokemonId": 10274,
+    "speciesId": 1017,
+    "kind": "alternate",
+    "showdownId": "ogerponhearthflame",
+    "introducedGen": 9,
+    "introducedVersionGroup": "the-teal-mask",
+    "label": {
+      "key": "hearthflameMask"
+    }
+  },
+  {
+    "slug": "ogerpon-wellspring-mask",
+    "pokemonId": 10273,
+    "speciesId": 1017,
+    "kind": "alternate",
+    "showdownId": "ogerponwellspring",
+    "introducedGen": 9,
+    "introducedVersionGroup": "the-teal-mask",
+    "label": {
+      "key": "wellspringMask"
+    }
+  },
+  {
+    "slug": "terapagos-stellar",
+    "pokemonId": 10277,
+    "speciesId": 1024,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "terapagosstellar",
+    "introducedGen": 9,
+    "introducedVersionGroup": "the-indigo-disk",
+    "label": {
+      "key": "stellarForm"
+    }
+  },
+  {
+    "slug": "terapagos-terastal",
+    "pokemonId": 10276,
+    "speciesId": 1024,
+    "kind": "alternate",
+    "battleOnly": true,
+    "showdownId": "terapagosterastal",
+    "introducedGen": 9,
+    "introducedVersionGroup": "the-indigo-disk",
+    "label": {
+      "key": "terastalForm"
     }
   },
   {
@@ -2092,7 +3032,8 @@
     "displayName": {
       "en": "Mega Floette",
       "source": "pokeapi-names-en"
-    }
+    },
+    "baseForm": "floette-eternal"
   },
   {
     "slug": "meowstic-female-mega",

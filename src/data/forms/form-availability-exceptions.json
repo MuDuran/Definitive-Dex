@@ -1,0 +1,776 @@
+{
+  "_schema": {
+    "description": "M16b-B G2 exceptions layer for alternate/battleOnly forms. This file patches PER-GAME facts on top of registry.json's introducedVersionGroup + a plain 'introduced at or before this version group, within the same generation-ordering' rule. It exists because that plain rule is not sufficient in three ways demonstrated by the rows below: (1) a form can be excluded from an earlier game in the SAME Pokedex/generation as a later game that has it (Rotom appliances: introducedVersionGroup is 'platinum', but 'diamond'/'pearl' share Platinum's generation and dex list yet do NOT have it); (2) a remake can carry a feature its own remade games lacked (Brilliant Diamond/Shining Pearl remake Diamond/Pearl, which lacked Rotom appliances and Giratina Origin, but BDSP itself has both); (3) one species has a different DEFAULT form per game within one generation (Deoxys, Generation III). Every row cites Bulbapedia (title + revid + a byte-verbatim wikitext substring) and, where a per-generation Pokedex page exists on Serebii, a cross-check URL + fetch date. `games` values are GameId strings from src/lib/games.ts; `slug` values are registry.json slugs. Rows are additive facts, not a replacement for registry.json's introducedVersionGroup -- a slug with no row here is fully governed by that field.",
+    "rowKinds": {
+      "excludeGames": "The form does NOT exist in these specific games, even though registry.json's introducedVersionGroup / generation-ordering would otherwise suggest it does (case 1 above).",
+      "includeGames": "The form DOES exist in these specific games, even though they are a remake/later release of an earlier game/version group that lacked it (case 2 above) -- an affirmative override, not just 'ordering allows it'.",
+      "perGameDefault": "For a species whose in-game DEFAULT/only-obtainable form differs per game within one generation (case 3 above, Deoxys only): `defaults` maps GameId -> slug (or 'base'), and `onlyFormInGame` when that game can only ever hold that one form (true for every Generation III Deoxys game).",
+      "introducedVersionGroupOverride": "registry.json's own introducedVersionGroup for this slug is technically correct as PokeAPI's `pokemon-form.version_group` (where the form DATA first appears) but does not equal where the form is actually, legitimately OBTAINABLE -- the corrected value given here (`correctedVersionGroup`) is the obtainability floor, not a claim that PokeAPI's field itself is factually wrong. M16b-B review round 2 reworded this entry: the original wording ('registry.json's ... is wrong per Bulbapedia/PokeAPI's actual version_group') contradicted fx-022's own note, which correctly says PokeAPI genuinely reports x-y and it is obtainability, not the field, that differs."
+    },
+    "optionalFields": {
+      "dlc": "Present on a row or verifiedNoExceptionNeeded entry when the form additionally requires purchasing/installing a DLC pack to obtain, using mega-availability.json's own vocabulary: \"the-isle-of-armor\" | \"the-crown-tundra\" | \"the-teal-mask\" | \"the-indigo-disk\" | \"mega-dimension\". This is a TAG, not a gate: the game ids the DLC belongs to (sword/shield for the first two, scarlet/violet for the middle two, legends-za for the last) must still report the form as AVAILABLE -- post-DLC is the modelled reality for those game ids (see games.ts's own curated-dataset naming, e.g. \"sword-shield-post-crown-tundra\"). The UI should render something like \"requires The Teal Mask\" rather than hiding the form. M16b-C resolver rule: reachability of a DLC's own version group (e.g. \"the-teal-mask\") must be by MEMBERSHIP in a game's version-group set (games.ts's `evolutionVersionGroups`, e.g. scarlet/violet -> [\"scarlet-violet\",\"the-teal-mask\",\"the-indigo-disk\"]), never a linear/ordered VG-index comparison -- a naive 'VG id <= game's VG id' ordering would make the-teal-mask/the-indigo-disk-gated formes UNAVAILABLE in Scarlet/Violet, which is wrong. A free, checkable oracle: a `dlc`-tagged slug's only Generation VIII/IX Pokedex membership in dex-forms.json should be that DLC's own pokedex (isle-of-armor/crown-tundra/kitakami/blueberry/hyperspace).",
+      "alsoAppliesTo": "On a verifiedNoExceptionNeeded entry, an array of sibling registry.json slugs the same note/source/dlc tag applies to identically (e.g. calyrex-ice's entry lists calyrex-shadow), instead of duplicating the whole entry.",
+      "sourceNote": "Free-text explanation for why `source` carries no `quote` (or a weaker one) -- used instead of a quote field starting with '(' (that convention was a gate escape hatch: any future row could dodge the byte-verbatim check by prefixing '('). When `sourceNote` is present, `source.quote` MUST be absent; the gate only skips the byte-verbatim check for rows with no `quote` field at all, never based on the quote text's own content."
+    },
+    "verifiedNoExceptionNeeded": "A short list of facts this milestone specifically checked and found registry.json's plain introducedVersionGroup already correct for -- recorded so the next milestone doesn't have to re-derive them, not because the schema requires it.",
+    "generatedAt": "2026-09-14",
+    "gate": "scripts/verify-form-availability.mjs validates: every `slug` exists in registry.json (skip-with-note while missing, per the M16b-A/B convergence rule already used by dex-forms.json), every game id in `games`/`defaults` keys exists in src/lib/games.ts's GameId union, every `source.quote` (or every entry in `sources[]`) is a byte-verbatim substring of the cached fixture wikitext in scripts/fixtures/bulba-pages-2026-09-14/<slug>.json (offline) with a live re-fetch sample (online), and every excludeGames/includeGames game is traceable to that row's quote or note text."
+  },
+  "rows": [
+    {
+      "id": "fx-001",
+      "slug": "deoxys-attack",
+      "kind": "perGameDefault",
+      "speciesId": 386,
+      "defaults": {
+        "ruby-sapphire": "base",
+        "firered": "deoxys-attack",
+        "leafgreen": "deoxys-defense",
+        "emerald": "deoxys-speed"
+      },
+      "onlyFormInGame": {
+        "ruby-sapphire": "base",
+        "firered": "deoxys-attack",
+        "leafgreen": "deoxys-defense",
+        "emerald": "deoxys-speed"
+      },
+      "note": "Generation III only: each game holds Deoxys in exactly one form, changeable only by trading to a different Gen III game. From Generation IV onward (Diamond/Pearl through Scarlet/Violet and Legends: Z-A), all four formes are available and switchable in every game that has Deoxys, via the meteorite mechanic described in the same source paragraph -- no per-game restriction applies from Gen IV on.",
+      "source": {
+        "title": "Deoxys (Pokémon)",
+        "revid": 4621536,
+        "quote": "In {{game|Ruby and Sapphire|s}}, {{g|Colosseum}}, and {{g|XD: Gale of Darkness}}, it will be in its Normal Forme. In {{game3|FireRed and LeafGreen|Pokémon FireRed|s}}, it will be in its Attack Forme. In {{game3|FireRed and LeafGreen|Pokémon LeafGreen|s}}, it will be in its Defense Forme. In {{game|Emerald}}, it will be in its Speed Forme."
+      },
+      "serebiiCrossCheck": {
+        "url": "https://www.serebii.net/pokedex-rs/386.shtml",
+        "fetchedAt": "2026-09-14",
+        "note": "Generation III Serebii dex pages are per-GAME (unlike Gen VI+ which are per-generation), matching Bulbapedia's per-game default split; Serebii's Ruby/Sapphire page lists only the Normal Forme sprite/data for #386, consistent with this row."
+      }
+    },
+    {
+      "id": "fx-002",
+      "slug": "rotom-heat",
+      "kind": "excludeGames",
+      "speciesId": 479,
+      "games": [
+        "diamond",
+        "pearl"
+      ],
+      "note": "Applies identically to rotom-wash, rotom-frost, rotom-fan, rotom-mow (same source paragraph, same mechanic for all five appliance forms). Diamond and Pearl are the only Generation IV games released before Platinum introduced these forms, so excludeGames names exactly Diamond and Pearl.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "Rotom has five alternate forms it can change between, in addition to its default form. To take on these alternate forms, Rotom possesses a different {{wp|home appliance|household appliance}}, and each has its own special [[move]]. These alternate forms were introduced in {{game|Platinum}}."
+      }
+    },
+    {
+      "id": "fx-003",
+      "slug": "rotom-wash",
+      "kind": "excludeGames",
+      "speciesId": 479,
+      "games": [
+        "diamond",
+        "pearl"
+      ],
+      "note": "See fx-002. Diamond and Pearl are the only Generation IV games released before Platinum introduced these forms, so excludeGames names exactly Diamond and Pearl.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "These alternate forms were introduced in {{game|Platinum}}."
+      }
+    },
+    {
+      "id": "fx-004",
+      "slug": "rotom-frost",
+      "kind": "excludeGames",
+      "speciesId": 479,
+      "games": [
+        "diamond",
+        "pearl"
+      ],
+      "note": "See fx-002. Diamond and Pearl are the only Generation IV games released before Platinum introduced these forms, so excludeGames names exactly Diamond and Pearl.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "These alternate forms were introduced in {{game|Platinum}}."
+      }
+    },
+    {
+      "id": "fx-005",
+      "slug": "rotom-fan",
+      "kind": "excludeGames",
+      "speciesId": 479,
+      "games": [
+        "diamond",
+        "pearl"
+      ],
+      "note": "See fx-002. Diamond and Pearl are the only Generation IV games released before Platinum introduced these forms, so excludeGames names exactly Diamond and Pearl.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "These alternate forms were introduced in {{game|Platinum}}."
+      }
+    },
+    {
+      "id": "fx-006",
+      "slug": "rotom-mow",
+      "kind": "excludeGames",
+      "speciesId": 479,
+      "games": [
+        "diamond",
+        "pearl"
+      ],
+      "note": "See fx-002. Diamond and Pearl are the only Generation IV games released before Platinum introduced these forms, so excludeGames names exactly Diamond and Pearl.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "These alternate forms were introduced in {{game|Platinum}}."
+      }
+    },
+    {
+      "id": "fx-007",
+      "slug": "rotom-heat",
+      "kind": "includeGames",
+      "speciesId": 479,
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl"
+      ],
+      "note": "BDSP remakes Diamond/Pearl (which lacked the appliance forms, fx-002) but itself carries them, via the same in-game location as Platinum. Applies identically to the other 4 appliance slugs. Species-presence caveat: src/data/dex/original-sinnoh.json (the D/P/BDSP-shared Pokedex list, out of scope for this milestone) does not currently list species 479 at all -- this row documents the FORM fact; the underlying species-presence gap in that dex file is a pre-existing, separate issue this milestone does not fix (dex data is not an owned file for M16b-B).",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "In Pokémon Platinum and {{g|Brilliant Diamond and Shining Pearl|Brilliant Diamond, and Shining Pearl}}, the appliances are located in [[Rotom's Room]] in the [[Team Galactic Eterna Building]], which can only be accessed by using the {{si|Secret Key}}."
+      }
+    },
+    {
+      "id": "fx-008",
+      "slug": "rotom-wash",
+      "kind": "includeGames",
+      "speciesId": 479,
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl"
+      ],
+      "note": "See fx-007.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "In Pokémon Platinum and {{g|Brilliant Diamond and Shining Pearl|Brilliant Diamond, and Shining Pearl}}, the appliances are located in [[Rotom's Room]] in the [[Team Galactic Eterna Building]], which can only be accessed by using the {{si|Secret Key}}."
+      }
+    },
+    {
+      "id": "fx-009",
+      "slug": "rotom-frost",
+      "kind": "includeGames",
+      "speciesId": 479,
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl"
+      ],
+      "note": "See fx-007.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "In Pokémon Platinum and {{g|Brilliant Diamond and Shining Pearl|Brilliant Diamond, and Shining Pearl}}, the appliances are located in [[Rotom's Room]] in the [[Team Galactic Eterna Building]], which can only be accessed by using the {{si|Secret Key}}."
+      }
+    },
+    {
+      "id": "fx-010",
+      "slug": "rotom-fan",
+      "kind": "includeGames",
+      "speciesId": 479,
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl"
+      ],
+      "note": "See fx-007.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "In Pokémon Platinum and {{g|Brilliant Diamond and Shining Pearl|Brilliant Diamond, and Shining Pearl}}, the appliances are located in [[Rotom's Room]] in the [[Team Galactic Eterna Building]], which can only be accessed by using the {{si|Secret Key}}."
+      }
+    },
+    {
+      "id": "fx-011",
+      "slug": "rotom-mow",
+      "kind": "includeGames",
+      "speciesId": 479,
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl"
+      ],
+      "note": "See fx-007.",
+      "source": {
+        "title": "Rotom (Pokémon)",
+        "revid": 4628727,
+        "quote": "In Pokémon Platinum and {{g|Brilliant Diamond and Shining Pearl|Brilliant Diamond, and Shining Pearl}}, the appliances are located in [[Rotom's Room]] in the [[Team Galactic Eterna Building]], which can only be accessed by using the {{si|Secret Key}}."
+      }
+    },
+    {
+      "id": "fx-012",
+      "slug": "giratina-origin",
+      "kind": "excludeGames",
+      "speciesId": 487,
+      "games": [
+        "diamond",
+        "pearl"
+      ],
+      "source": {
+        "title": "Giratina (Pokémon)",
+        "revid": 4610915,
+        "quote": "Giratina's Altered Forme debuted in {{game|Diamond and Pearl|s}}, while its Origin Forme was introduced in {{game|Platinum}}."
+      }
+    },
+    {
+      "id": "fx-013",
+      "slug": "giratina-origin",
+      "kind": "includeGames",
+      "speciesId": 487,
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet"
+      ],
+      "note": "Confirms the plan's open item ('Giratina Origin & Shaymin Sky not in Diamond/Pearl, present in Platinum+, BDSP') -- Giratina Origin IS in BDSP via the Griseous Orb, exactly as the M16b-0 review corrected. Also explicitly present in Scarlet/Violet (Griseous Core), a fact the plan did not ask for but the same source sentence states outright. legends-arceus is already registry.json's introducedVersionGroup baseline (Griseous Core), not an addition here.",
+      "source": {
+        "title": "Giratina (Pokémon)",
+        "revid": 4610915,
+        "quote": "From Platinum to {{pkmn|Brilliant Diamond and Shining Pearl}}, it transforms into its Origin Forme while holding a [[Griseous Orb]]. In Platinum, it also transforms into its Origin Forme while in the [[Distortion World]]. In {{g|Legends: Arceus}}, it changes between its forms when exposed to a [[Griseous Core]]. In {{g|Scarlet and Violet}}, Giratina transforms into its Origin Forme while holding a Griseous Core."
+      },
+      "serebiiCrossCheck": {
+        "url": "https://www.serebii.net/games/gengiratina.shtml",
+        "fetchedAt": "2026-09-14",
+        "note": "Serebii's Giratina forme-change page lists the Griseous Orb/Core mechanic per game generation, consistent with Bulbapedia's Platinum-through-BDSP/SV span; used as a cross-check only, Bulbapedia adjudicates per the plan's G9 source hierarchy."
+      }
+    },
+    {
+      "id": "fx-014",
+      "slug": "shaymin-sky",
+      "kind": "excludeGames",
+      "speciesId": 492,
+      "games": [
+        "diamond",
+        "pearl"
+      ],
+      "source": {
+        "title": "Shaymin (Pokémon)",
+        "revid": 4611333,
+        "quote": "Shaymin has two forms it can change between: Land Forme, introduced in {{game|Diamond and Pearl|s}}, and Sky Forme, introduced in {{game|Platinum}}."
+      }
+    },
+    {
+      "id": "fx-015",
+      "slug": "shaymin-sky",
+      "kind": "includeGames",
+      "speciesId": 492,
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl"
+      ],
+      "note": "M16b-B review round 2 upgrade: directly cited now, hedge dropped. Bulbapedia's Gracidea item page (revid 4558089) lists Brilliant Diamond/Shining Pearl in its own Locations table (Floaroma Town, show a Shaymin) and states the item's general effect (\"It allows Land Forme Shaymin to change into Sky Forme\") with no per-game carve-out -- combined with the Shaymin species page confirming Shaymin itself is catchable in BDSP (Flower Paradise, requires Oak's Letter), this is now a direct citation of the item being obtainable in BDSP and doing exactly what's needed, not an inference from two indirect facts.",
+      "sources": [
+        {
+          "title": "Shaymin (Pokémon)",
+          "revid": 4611333,
+          "quote": "{{Availability/Entry2/None|v=Brilliant Diamond|v2=Shining Pearl|area=[[Flower Paradise]] <small>(requires [[Oak's Letter]])</small> ([[List of in-game event Pokémon in Pokémon Brilliant Diamond and Shining Pearl#Shaymin|Only one]])}}"
+        },
+        {
+          "title": "Gracidea",
+          "revid": 4558089,
+          "quote": "| {{gameabbrev8|BDSP}}\n| [[Floaroma Town]] (show a {{p|Shaymin}})"
+        },
+        {
+          "title": "Gracidea",
+          "revid": 4558089,
+          "quote": "It allows [[List of Pokémon with form differences#Shaymin|Land Forme]] Shaymin to change into Sky Forme."
+        }
+      ]
+    },
+    {
+      "id": "fx-016",
+      "slug": "tornadus-therian",
+      "kind": "excludeGames",
+      "speciesId": 641,
+      "games": [
+        "black",
+        "white"
+      ],
+      "note": "M16b-B review round 2: folded the former fx-016/fx-017 pair (same fact, same slug, same games, two sentences on the same page) into one row with both citations in `sources`, per the review's observation that keeping them separate made '26 rows' really 25 distinct facts. Therian Forme cannot even be traded INTO Black/White (only exists from B2W2 on) -- so it is unavailable there, not merely 'not yet introduced by version-group ordering' (Black/White and Black-2/White-2 are the same generation in this codebase's ordering, so the plain rule needs this explicit exclusion). Applies identically to thundurus-therian/landorus-therian (each has its own row, fx-018/fx-019, quoting the parallel sentence on its own page).",
+      "sources": [
+        {
+          "title": "Tornadus (Pokémon)",
+          "revid": 4620820,
+          "quote": "Its Therian Forme was introduced in {{B2W2}}."
+        },
+        {
+          "title": "Tornadus (Pokémon)",
+          "revid": 4620820,
+          "quote": "In Pokémon Black 2 and White 2, Tornadus cannot be [[trade]]d while in Therian Forme. This prevents Therian Forme from being traded to {{game|Black and White|s}}, where it doesn't exist."
+        }
+      ]
+    },
+    {
+      "id": "fx-018",
+      "slug": "thundurus-therian",
+      "kind": "excludeGames",
+      "speciesId": 642,
+      "games": [
+        "black",
+        "white"
+      ],
+      "source": {
+        "title": "Thundurus (Pokémon)",
+        "revid": 4610476,
+        "quote": "In Pokémon Black 2 and White 2, Thundurus cannot be [[trade]]d while in Therian Forme. This prevents Therian Forme from being traded to {{game|Black and White|s}}, where it doesn't exist."
+      }
+    },
+    {
+      "id": "fx-019",
+      "slug": "landorus-therian",
+      "kind": "excludeGames",
+      "speciesId": 645,
+      "games": [
+        "black",
+        "white"
+      ],
+      "source": {
+        "title": "Landorus (Pokémon)",
+        "revid": 4610477,
+        "quote": "In Pokémon Black 2 and White 2, Landorus cannot be [[trade]]d while in Therian Forme. This prevents Therian Forme from being traded to {{game|Black and White|s}}, where it doesn't exist."
+      }
+    },
+    {
+      "id": "fx-020",
+      "slug": "kyurem-black",
+      "kind": "excludeGames",
+      "speciesId": 646,
+      "games": [
+        "black",
+        "white"
+      ],
+      "note": "Black Kyurem/White Kyurem are B2W2's game mascots and were introduced there via the DNA Splicers fusion mechanic; not present in Black/White. Applies identically to kyurem-white.",
+      "source": {
+        "title": "Kyurem (Pokémon)",
+        "revid": 4610478,
+        "quote": "Kyurem has two forms: White Kyurem and Black Kyurem. They are the [[game mascot]]s of {{B2W2}}, which they were introduced in."
+      }
+    },
+    {
+      "id": "fx-021",
+      "slug": "kyurem-white",
+      "kind": "excludeGames",
+      "speciesId": 646,
+      "games": [
+        "black",
+        "white"
+      ],
+      "note": "See fx-020.",
+      "source": {
+        "title": "Kyurem (Pokémon)",
+        "revid": 4610478,
+        "quote": "Kyurem has two forms: White Kyurem and Black Kyurem. They are the [[game mascot]]s of {{B2W2}}, which they were introduced in."
+      }
+    },
+    {
+      "id": "fx-022",
+      "slug": "floette-eternal",
+      "kind": "introducedVersionGroupOverride",
+      "speciesId": 670,
+      "correctedVersionGroup": "legends-za",
+      "note": "M16b-0 spike/review correction, re-verified directly here: registry.json's introducedVersionGroup ('x-y') reflects PokeAPI's pokemon-form.version_group, which records where the form DATA first appeared, not where it is legitimately obtainable. Bulbapedia is explicit that these differ for this one form.",
+      "source": {
+        "title": "Floette (Pokémon)",
+        "revid": 4624206,
+        "quote": "A particular Floette also has a unique sixth form named '''Eternal Flower''', which first appeared in {{g|X and Y}} but was not legitimately obtainable until {{g|Legends: Z-A}}."
+      }
+    },
+    {
+      "id": "fx-023",
+      "slug": "floette-eternal",
+      "kind": "excludeGames",
+      "speciesId": 670,
+      "games": [
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "note": "Companion row to fx-022's override: every game generation between the form's data debut (X/Y) and its actual release (Legends: Z-A) is explicitly excluded, since 'not legitimately obtainable until Legends: Z-A' means none of them ever offered a legitimate way to get it (AZ's own Floette in the X/Y story is a scripted NPC Pokémon, not a player-obtainable one). Named explicitly: Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun, Ultra Moon, Sword, Shield, Brilliant Diamond, Shining Pearl, Legends: Arceus, Scarlet, and Violet are every game generation released between X/Y (the form data debut) and Legends: Z-A (the actual release) inclusive of the games named in excludeGames.",
+      "source": {
+        "title": "Floette (Pokémon)",
+        "revid": 4624206,
+        "quote": "A particular Floette also has a unique sixth form named '''Eternal Flower''', which first appeared in {{g|X and Y}} but was not legitimately obtainable until {{g|Legends: Z-A}}."
+      }
+    },
+    {
+      "id": "fx-024",
+      "slug": "basculin-blue-striped",
+      "kind": "excludeGames",
+      "speciesId": 550,
+      "games": [
+        "ultra-sun"
+      ],
+      "note": "Registry.json's 'black-white' baseline is correct for Basculin's initial release (both Red- and Blue-Striped exist, at different rarity, in every Black/White-family game) -- but Ultra Sun and Ultra Moon split the two forms by GAME rather than rarity: Red-Striped only in Ultra Sun, Blue-Striped only in Ultra Moon. This row excludes ultra-sun for blue-striped; a companion exclusion for basculin's base/red-striped form (ultra-moon) cannot be expressed with the current schema, since every row here is keyed by a registry.json `slug` and 'base' is not one -- Red-Striped Basculin will incorrectly show as available in Ultra Moon until this is addressed. Proposed schema extension for M16b-C: a `baseFormExcludeGames` field on a row (or a `speciesId`-keyed sibling table) naming games where a species' DEFAULT form specifically is excluded despite the species itself being present -- this is the only case in the whole file where that gap matters (every other excludeGames row targets a non-default slug, where the mechanism already works).",
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "By contrast, in {{g|Ultra Sun and Ultra Moon}}, Red-Striped Basculin is exclusive to Ultra Sun and Blue-Striped Basculin is exclusive to Ultra Moon."
+      }
+    },
+    {
+      "id": "fx-025",
+      "slug": "basculin-white-striped",
+      "kind": "includeGames",
+      "speciesId": 550,
+      "games": [
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "dlc": "the-teal-mask",
+      "note": "`dlc` applies only to the scarlet/violet portion of `games` -- legends-arceus is base-game Legends: Arceus, not DLC-gated. Not a new fact (White-Striped/Hisuian Basculin was already modeled pre-M16b) but recorded here for completeness since the source sentence carries a DLC-gating caveat this milestone's brief calls out: White-Striped Form is available in Scarlet/Violet only via Kitakami (The Teal Mask DLC). Per the M16b-C DLC-tagging rule (tag, don't gate): scarlet/violet must still render this form AVAILABLE (post-DLC is the modelled reality per games.ts's own curated-dataset naming), labeled as requiring The Teal Mask. dex-forms.json already gives a free, checkable oracle for this: basculin-white-striped's only Generation IX Pokedex membership is `kitakami` (src/data/dex/kitakami.json), the DLC-specific dex -- a gate could assert every `dlc`-tagged row's slug appears only in its DLC's own pokedex.",
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "White-Striped Form is only available in [[Hisui]] ({{g|Legends: Arceus}}) and [[Kitakami]] ({{g|Scarlet and Violet}}: [[The Teal Mask]])."
+      }
+    },
+    {
+      "id": "fx-026",
+      "slug": "greninja-ash",
+      "kind": "excludeGames",
+      "speciesId": 658,
+      "games": [
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "note": "Not in the plan's batch list by name but found while researching Greninja Battle Bond -- a real, load-bearing per-game fact: Ash-Greninja was removed as a battle transformation in Generation IX. Battle Bond the ABILITY still exists on greninja-battle-bond in Gen IX (reworked to a stat boost instead), so this exclusion applies only to greninja-ash, not greninja-battle-bond. Generation IX game ids in this codebase are Scarlet, Violet, and Legends: Z-A -- excludeGames names exactly those three.",
+      "source": {
+        "title": "Greninja (Pokémon)",
+        "revid": 4628688,
+        "quote": "Battle Bond activates upon defeating an opponent; in [[Generation VII]], it allows Greninja to change into a special form known as '''Ash-Greninja'''. However, following the removal of Ash-Greninja in [[Generation IX]], Battle Bond was reworked to instead increase Greninja's [[stat]]s."
+      }
+    }
+  ],
+  "verifiedNoExceptionNeeded": [
+    {
+      "slug": "dialga-origin",
+      "note": "registry.json's introducedVersionGroup ('legends-arceus') is correct. Also explicitly available in Scarlet/Violet (same generation, later version group -- covered by the plain ordering rule, no override row needed). No Brilliant Diamond/Shining Pearl mention anywhere on the page -- unlike Giratina, Dialga's Origin Forme is NOT in BDSP.",
+      "source": {
+        "title": "Dialga (Pokémon)",
+        "revid": 4610795,
+        "quote": "The standard form of Dialga debuted in {{game|Diamond and Pearl|s}}, and its Origin Forme was introduced in {{g|Legends: Arceus}}, in which it changes between its standard form and Origin Forme when exposed to an [[Adamant Crystal]]. In {{g|Scarlet and Violet}}, Dialga transforms into its Origin Forme while holding an Adamant Crystal."
+      }
+    },
+    {
+      "slug": "palkia-origin",
+      "note": "Same situation as dialga-origin: legends-arceus baseline correct, Scarlet/Violet covered by ordering, no BDSP.",
+      "source": {
+        "title": "Palkia (Pokémon)",
+        "revid": 4629139,
+        "quote": "The standard form of Palkia debuted in {{2v2|Diamond|Pearl}}, and its Origin Forme was introduced in {{g|Legends: Arceus}}, in which it changes between its standard form and Origin Forme when exposed to a [[Lustrous Globe]]. In {{g|Scarlet and Violet}}, Palkia transforms into its Origin Forme while holding a Lustrous Globe."
+      }
+    },
+    {
+      "slug": "enamorus-therian",
+      "note": "Unlike Tornadus/Thundurus/Landorus, Enamorus debuted in Legends: Arceus with BOTH forms already interchangeable from the start (no B2W2-style retrofit, no exclusion sentence on its page) -- registry.json's 'legends-arceus' baseline already covers every game with Enamorus. No exception row needed.",
+      "source": {
+        "title": "Enamorus (Pokémon)",
+        "revid": 4618298,
+        "quote": "Enamorus has two interchangeable forms: Incarnate Forme and Therian Forme. By default, Enamorus is in its Incarnate Forme. When exposed to the [[Reveal Glass]], it changes into its Therian Forme; if exposed to the Reveal Glass again, it reverts to its Incarnate Forme."
+      }
+    },
+    {
+      "slug": "hoopa-unbound",
+      "note": "registry.json's 'omega-ruby-alpha-sapphire' baseline is correct and matches the plan's own note (Hoopa Unbound ORAS+, via the Prison Bottle).",
+      "source": {
+        "title": "Hoopa (Pokémon)",
+        "revid": 4620915,
+        "quote": "Hoopa Unbound was introduced in {{g|Omega Ruby and Alpha Sapphire}}."
+      }
+    },
+    {
+      "slug": "zygarde-10",
+      "note": "registry.json's 'sun-moon' baseline is correct (10% Forme and Complete Forme both introduced in Sun/Moon, the first game of Generation VII -- no earlier same-generation game exists that would need an exclusion). Applies identically to zygarde-complete.",
+      "source": {
+        "title": "Zygarde (Pokémon)",
+        "revid": 4628672,
+        "quote": "The 10% Forme and Complete Forme were introduced to the games in [[Pokémon Sun and Moon]]."
+      }
+    },
+    {
+      "slug": "necrozma-dusk",
+      "note": "registry.json's 'ultra-sun-ultra-moon' baseline is correct for all three Necrozma alternate slugs (necrozma-dusk/necrozma-dawn/necrozma-ultra) -- Ultra Sun/Ultra Moon is the first game of the pair, so no earlier same-generation exclusion applies. Confirms the plan's 'Necrozma fusions/Ultra USUM only' note.",
+      "source": {
+        "title": "Necrozma (Pokémon)",
+        "revid": 4616408,
+        "quote": "Necrozma has three forms: Dusk Mane Necrozma, Dawn Wings Necrozma, and Ultra Necrozma, all three of which were introduced in {{g|Ultra Sun and Ultra Moon}}."
+      }
+    },
+    {
+      "slug": "lycanroc-dusk",
+      "note": "registry.json's 'ultra-sun-ultra-moon' baseline (Dusk Form's true introduction) is correct. Additional fact worth recording: Own Tempo Rockruff / Dusk Form Lycanroc were initially event-exclusive in USUM but 'made accessible within normal gameplay starting in Generation VIII' (i.e. Sword/Shield onward) -- already covered by plain version-group ordering (SwSh is a later version group than USUM), so no override/exclusion row is needed, but the capture-METHOD change (event vs. wild) is worth flagging for whichever milestone documents per-game encounter methods.",
+      "source": {
+        "title": "Lycanroc (Pokémon)",
+        "revid": 4611086,
+        "quote": "After initially being {{pkmn2|event}}-exclusive, Own Tempo Rockruff and Dusk Form Lycanroc were later made accessible within normal gameplay starting in [[Generation VIII]]."
+      }
+    },
+    {
+      "slug": "oricorio-pau",
+      "note": "registry.json's 'sun-moon' baseline is correct for all three non-default Oricorio styles (oricorio-pau/oricorio-pom-pom/oricorio-sensu) -- single-generation introduction (Alola-native, Sun/Moon is the first Alola game), no cross-game restriction found on the species page. Applies identically to oricorio-pom-pom and oricorio-sensu.",
+      "source": {
+        "title": "Oricorio (Pokémon)",
+        "revid": 4611200,
+        "quote": "Oricorio has four interchangeable forms: Baile Style, Pom-Pom Style, Pa'u Style, and Sensu Style."
+      }
+    },
+    {
+      "slug": "squawkabilly-white-plumage",
+      "note": "registry.json's 'scarlet-violet' baseline is correct (Squawkabilly is Paldea-native). Cross-check: Bulbapedia states the ONLY functional difference between all four plumage colours is their Hidden Ability (Green/Blue = Guts, Yellow/White = Sheer Force) -- confirming this milestone's M16b-B batch-1 classification decision that Blue Plumage stays cosmetic (identical Guts ability + stats to the Green/default form) while White/Yellow are the real alternate slugs (distinct Sheer Force ability), matching registry.json's roster of exactly these two non-default slugs. Applies identically to squawkabilly-yellow-plumage.",
+      "source": {
+        "title": "Squawkabilly (Pokémon)",
+        "revid": 4620884,
+        "quote": "Squawkabilly has four different non-interchangeable forms, each with differently colored plumage. The only functional difference between the forms is their [[Hidden Ability|Hidden Abilities]], with the Green Plumage and Blue Plumage forms having {{a|Guts}} and the Yellow Plumage and White Plumage forms having {{a|Sheer Force}}."
+      }
+    },
+    {
+      "slug": "greninja-battle-bond",
+      "note": "registry.json's 'sun-moon' baseline (when Battle Bond was introduced as an ability/ability-linked form) is correct and, per fx-026, is NOT excluded from Generation IX games -- only the resulting Ash-Greninja TRANSFORMATION (greninja-ash) was removed there; the Battle Bond ability itself persists (reworked to a stat boost). No exclusion needed for greninja-battle-bond itself.",
+      "source": {
+        "title": "Greninja (Pokémon)",
+        "revid": 4628688,
+        "quote": "Battle Bond activates upon defeating an opponent; in [[Generation VII]], it allows Greninja to change into a special form known as '''Ash-Greninja'''. However, following the removal of Ash-Greninja in [[Generation IX]], Battle Bond was reworked to instead increase Greninja's [[stat]]s."
+      }
+    },
+    {
+      "slug": "urshifu-rapid-strike",
+      "dlc": "the-isle-of-armor",
+      "alsoAppliesTo": ["urshifu-single-strike-gmax", "urshifu-rapid-strike-gmax"],
+      "note": "registry.json's 'sword-shield' baseline is correct; both Scroll of Darkness (Single Strike) and Scroll of Waters (Rapid Strike) are freely choosable by the player in EITHER Sword or Shield (not version-exclusive). M16b-B review round 2 correction: the claim that this is 'available again in Scarlet/Violet' was WRONG -- species 891/892 are in no Scarlet/Violet Pokedex file in this repo (src/data/dex/{paldea,kitakami,blueberry}.json all lack them); Bulbapedia's 'In Generation IX' sentence describes the SAME evolution mechanic existing in that generation's games in general, not that Urshifu itself is catchable/obtainable in Scarlet/Violet specifically -- removed that assertion so a later milestone doesn't act on it (see also form-evolutions.json fe-117/fe-118's own note on this exact gap). Tagged `dlc` (not excluded) per the M16b-C DLC-tagging rule: Kubfu/Urshifu are Isle of Armor-exclusive content within the Sword/Shield game ids -- must render AVAILABLE under sword/shield (post-DLC is the modelled reality), just labeled as requiring the DLC. Applies identically to the two Urshifu Gigantamax slugs (same Isle-of-Armor-only Kubfu/Urshifu line).",
+      "source": {
+        "title": "Kubfu (Pokémon)",
+        "revid": 4611047,
+        "quote": "In [[Generation IX]], Kubfu evolves into Single Strike Style when exposed to the [[Scroll of Darkness]] or Rapid Strike Style when exposed to the [[Scroll of Waters]]."
+      }
+    },
+    {
+      "slug": "calyrex-ice",
+      "dlc": "the-crown-tundra",
+      "alsoAppliesTo": ["calyrex-shadow"],
+      "note": "registry.json's 'sword-shield' baseline is correct. Tagged `dlc` (not excluded): Ice Rider/Shadow Rider Calyrex are Crown Tundra-exclusive content within the Sword/Shield game ids, but must render AVAILABLE under sword/shield per the M16b-C DLC-tagging rule -- tag, don't gate. Applies identically to calyrex-shadow.",
+      "source": {
+        "title": "Calyrex (Pokémon)",
+        "revid": 4611751,
+        "quote": "Calyrex has two alternate forms, Ice Rider Calyrex and Shadow Rider Calyrex, which were introduced in [[The Crown Tundra]] expansion for {{g|Sword and Shield}}."
+      }
+    },
+    {
+      "slug": "ogerpon-cornerstone-mask",
+      "dlc": "the-teal-mask",
+      "alsoAppliesTo": ["ogerpon-hearthflame-mask", "ogerpon-wellspring-mask"],
+      "note": "registry.json's 'the-teal-mask' introducedVersionGroup (distinct from plain 'scarlet-violet') is correct and IS a real, separate PokeAPI version group for this DLC -- unlike Sword/Shield's Isle of Armor/Crown Tundra (which share their base game's version group in this dataset), Scarlet/Violet's DLC packs get their own version-group ids ('the-teal-mask', 'the-indigo-disk'). M16b-C resolver rule (documented here per the review): reachability must be by MEMBERSHIP in a game's version-group set (games.ts's `evolutionVersionGroups`, e.g. scarlet/violet: [\"scarlet-violet\",\"the-teal-mask\",\"the-indigo-disk\"]), never a linear/ordered VG-index comparison -- a naive 'VG id <= game's VG id' ordering would make these masks (and terapagos-*, the-indigo-disk) UNAVAILABLE in Scarlet/Violet, which is wrong; they must be AVAILABLE there, just tagged as requiring the DLC. Applies identically to ogerpon-hearthflame-mask and ogerpon-wellspring-mask.",
+      "source": {
+        "title": "Ogerpon (Pokémon)",
+        "revid": 4610541,
+        "quote": "Ogerpon can change into the [[Wellspring Mask]], [[Hearthflame Mask]], and [[Cornerstone Mask]] forms when holding the respective masks of the same names."
+      }
+    },
+    {
+      "slug": "terapagos-terastal",
+      "dlc": "the-indigo-disk",
+      "alsoAppliesTo": ["terapagos-stellar"],
+      "note": "registry.json's 'the-indigo-disk' introducedVersionGroup is correct, same DLC-version-group situation as the Ogerpon masks above (see that entry's resolver-rule note -- reachability by evolutionVersionGroups set membership, not VG ordering). Applies identically to terapagos-stellar.",
+      "sourceNote": "Spot-checked against registry.json's introducedVersionGroup only; no additional per-game restriction found on the species page, and no single sentence to cite for that absence.",
+      "source": {
+        "title": "Terapagos (Pokémon)",
+        "revid": 4623663
+      }
+    },
+    {
+      "slug": "zacian-crowned",
+      "alsoAppliesTo": ["zamazenta-crowned"],
+      "note": "registry.json's 'sword-shield' baseline is correct; the Rusted Sword is available in both Sword and Shield without DLC (Zacian is one of the two SwSh box legendaries), so no DLC-gating caveat applies here the way it does for Urshifu/Calyrex. Applies identically to zamazenta-crowned (Rusted Shield).",
+      "sourceNote": "Spot-checked against registry.json's introducedVersionGroup only; the Rusted Sword/Rusted Shield mechanic is part of base Sword/Shield, not DLC, but no single sentence states that absence outright.",
+      "source": {
+        "title": "Zacian (Pokémon)",
+        "revid": 4616439
+      }
+    },
+    {
+      "slug": "palafin-hero",
+      "note": "registry.json's 'scarlet-violet' baseline is correct; Hero Form is a base-game Paldea mechanic (Ability-triggered, not DLC-gated).",
+      "sourceNote": "Spot-checked against registry.json's introducedVersionGroup only; no per-game restriction found on the species page.",
+      "source": {
+        "title": "Palafin (Pokémon)",
+        "revid": 4611206
+      }
+    },
+    {
+      "slug": "castform-rainy",
+      "note": "Pure in-battle weather-triggered Ability mechanic (Forecast), universal wherever the species is present -- no per-game gating beyond generation introduction found for any of the nine 'simple' battle-only forms researched this batch: castform-rainy/-snowy/-sunny, aegislash-blade, meloetta-pirouette, wishiwashi-school, minior-red, mimikyu-busted, cramorant-gulping/-gorging, eiscue-noice, morpeko-hangry. Each source quote below is that species' own Form data opening sentence, confirming the mechanic is Ability-driven (not item/location/version-gated) and therefore governed entirely by registry.json's introducedVersionGroup with no override needed.",
+      "source": {
+        "title": "Castform (Pokémon)",
+        "revid": 4610698,
+        "quote": "Castform has four interchangeable forms, which it switches between based on the [[weather]] in {{pkmn|battle}}s and {{pkmn|Contest}}s, due to its [[Ability]] {{a|Forecast}}."
+      }
+    },
+    {
+      "slug": "aegislash-blade",
+      "note": "See castform-rainy.",
+      "source": {
+        "title": "Aegislash (Pokémon)",
+        "revid": 4616419,
+        "quote": "Aegislash, due to its [[Ability]] {{a|Stance Change}}, can change forms in {{pkmn|battle}} depending on the [[move]]s it uses."
+      }
+    },
+    {
+      "slug": "meloetta-pirouette",
+      "note": "See castform-rainy.",
+      "source": {
+        "title": "Meloetta (Pokémon)",
+        "revid": 4622791,
+        "quote": "Meloetta has two interchangeable forms: Aria Forme and Pirouette Forme."
+      }
+    },
+    {
+      "slug": "wishiwashi-school",
+      "note": "See castform-rainy.",
+      "source": {
+        "title": "Wishiwashi (Pokémon)",
+        "revid": 4611522,
+        "quote": "It can change between them using its {{a|Schooling}} [[Ability]] if it is at least [[level]] 20."
+      }
+    },
+    {
+      "slug": "minior-red",
+      "note": "See castform-rainy. All seven core colours collapse to this single battleOnly slug per the M16b-0 review's classification fix.",
+      "source": {
+        "title": "Minior (Pokémon)",
+        "revid": 4621989,
+        "quote": "It changes between Meteor Form and its exposed core form with its [[Ability]] {{a|Shields Down}}."
+      }
+    },
+    {
+      "slug": "mimikyu-busted",
+      "note": "See castform-rainy.",
+      "source": {
+        "title": "Mimikyu (Pokémon)",
+        "revid": 4627571,
+        "quote": "When it is hit by a damaging [[move]] (or hits itself in {{status|confusion}}), its [[Ability]] {{a|Disguise}} reduces the damage it t"
+      }
+    },
+    {
+      "slug": "cramorant-gulping",
+      "note": "See castform-rainy. Applies identically to cramorant-gorging.",
+      "source": {
+        "title": "Cramorant (Pokémon)",
+        "revid": 4611718,
+        "quote": "It will always be in its standard form outside of {{pkmn|battle}}, while its other two forms are activated in battle by its [[Ability]], {{a|Gulp Missile}}."
+      }
+    },
+    {
+      "slug": "eiscue-noice",
+      "note": "See castform-rainy.",
+      "source": {
+        "title": "Eiscue (Pokémon)",
+        "revid": 4611755,
+        "quote": "It switches between them with its [[Ability]] {{a|Ice Face}}."
+      }
+    },
+    {
+      "slug": "morpeko-hangry",
+      "note": "See castform-rainy.",
+      "source": {
+        "title": "Morpeko (Pokémon)",
+        "revid": 4628725,
+        "quote": "Morpeko has two forms that it switches between with its {{a|Hunger Switch}} [[Ability]]: Full Belly Mode and Hangry Mode."
+      }
+    },
+    {
+      "slug": "darmanitan-zen",
+      "note": "Plain (non-Galarian) Zen Mode is a pure in-battle Ability mechanic (Zen Mode Ability triggers at <=50% HP), same pattern as castform-rainy above. registry.json's 'black-white' (gen5, Unova-native) baseline is correct.",
+      "source": {
+        "title": "Darmanitan (Pokémon)",
+        "revid": 4610781,
+        "quote": "If Darmanitan has {{a|Zen Mode}} as its Ability, it changes from Standard Mode into Zen Mode when its {{stat|HP}} drops to or below half in {{pkmn|battle}}s. It will only be in Zen Mode while in battle."
+      }
+    },
+    {
+      "slug": "pumpkaboo-large",
+      "note": "registry.json's 'x-y' baseline is correct (Kalos-native, size fixed at encounter and carried through evolution/trade, no cross-game restriction found). Note for whichever milestone owns labels.json: Bulbapedia's current page uses 'Medium/Small/Large/Jumbo Variety' as of Legends: Z-A, but 'Average/Small/Large/Super Size' pre-Z-A -- a display-label concern, not an availability one, so not addressed by this file. Applies identically to gourgeist-large, pumpkaboo-small/-super and gourgeist-small/-super (not separately re-verified; same species-pair mechanic).",
+      "source": {
+        "title": "Pumpkaboo (Pokémon)",
+        "revid": 4611261,
+        "quote": "Pumpkaboo has four different forms, each named after their respective size: Medium Variety, Small Variety, Large Variety, and Jumbo Variety. Prior to [[Pokémon Legends: Z-A]], these were instead named Average Size, Small Size, Large Size, and Super Size, respectively."
+      }
+    },
+    {
+      "slug": "toxtricity-low-key",
+      "note": "registry.json's 'sword-shield' baseline is correct (Galar-native species, Low Key Form determined by Toxel's Nature at evolution -- see form-evolutions.json fe-rows for the cited nature list). No cross-game restriction found beyond generation introduction.",
+      "source": {
+        "title": "Toxtricity (Pokémon)",
+        "revid": 4628721,
+        "quote": "Toxtricity has two non-interchangeable forms: Amped Form and Low Key Form."
+      }
+    },
+    {
+      "slug": "meowstic-female",
+      "note": "registry.json's 'x-y' baseline is correct (Kalos-native, gender-locked form with its own Hidden Ability/learnset, no cross-game restriction found).",
+      "source": {
+        "title": "Meowstic (Pokémon)",
+        "revid": 4627578,
+        "quote": "Male Meowstic and Female Meowstic are two distinct forms with different [[Hidden Ability|Hidden Abilities]] and learnsets."
+      }
+    },
+    {
+      "slug": "indeedee-female",
+      "note": "M16b-B review round 2 correction: the earlier claim that the fetched page's Form-data heading 'did not match the same pattern' was factually wrong -- Indeedee's page has a plain ===Forms=== section (not 'Form data'), quoted below, byte-verbatim, proving distinct stats + abilities + moves. registry.json's 'sword-shield' baseline (Galar-native) is confirmed correct by this quote, not merely un-contradicted.",
+      "source": {
+        "title": "Indeedee (Pokémon)",
+        "revid": 4629781,
+        "quote": "Male and female Indeedee [[Gender#Indeedee|differ by moves]] they learn and their stat spreads. Male Indeedee can have {{a|Inner Focus}} as an ability, while female Indeedee can have {{a|Own Tempo}}."
+      }
+    },
+    {
+      "slug": "basculegion-female",
+      "note": "registry.json's 'legends-arceus' baseline is correct. Unlike Indeedee/Oinkologne, this species page genuinely has no Forms/stat-difference section (its Biology text is flavour only -- 'Male Basculegion are known for their powerful jumps, while female Basculegion can conjure and control terrifying illusions against its opponents' -- not a form-data citation); no per-game contradiction found. Left on PokeAPI stat evidence (M16-A's registry.json row) rather than a Bulbapedia quote, since none exists to cite.",
+      "sourceNote": "No form-data section exists on this page to quote; see note.",
+      "source": {
+        "title": "Basculegion (Pokémon)",
+        "revid": 4610628
+      }
+    },
+    {
+      "slug": "oinkologne-female",
+      "note": "M16b-B review round 2 correction: same wrong 'heading-mismatch' claim as Indeedee. Oinkologne's page has no Forms section, but its Trivia section gives two directly usable, byte-verbatim lines confirming the gender difference is real and load-bearing (a signature Ability for only one gender). registry.json's 'scarlet-violet' baseline is confirmed correct by this quote.",
+      "source": {
+        "title": "Oinkologne (Pokémon)",
+        "revid": 4628385,
+        "quote": "Oinkologne is the only Pokémon to have a [[signature Ability]] for only one of its genders."
+      }
+    },
+    {
+      "slug": "gimmighoul-roaming",
+      "note": "registry.json's 'scarlet-violet' baseline is correct (Paldea-native, Chest/Roaming are non-interchangeable, distinct encounter types).",
+      "source": {
+        "title": "Gimmighoul (Pokémon)",
+        "revid": 4627572,
+        "quote": "Gimmighoul has two non-interchangeable forms: Chest Form and Roaming Form. Both can be found in [[Paldea]]'s overworld, but only Chest Form can be {{pkmn|battle}}d and [[catching|caught]], while Roaming Form will flee upon being interacted with, leaving behind Gimmighoul Coins"
+      }
+    }
+  ]
+}

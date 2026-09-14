@@ -820,7 +820,7 @@
       "inferred": "Alolan Meowth/Persian are Hyperspace-dex species, trade-obtainable from Version 2.0.0+ onward (Meowth (Pokémon) revid 4626291: \"Meowth, Alolan Meowth, and Galarian Meowth are available in Scarlet and Violet and Legends: Z-A Version 2.0.0+.\"). No Z-A-specific evolution override exists; the universal friendship mechanic is inferred to carry over unchanged."
     }
   ],
-  "rowCount": 99,
+  "rowCount": 124,
   "rows": [
     {
       "id": "fe-000",
@@ -4405,6 +4405,856 @@
         "agrees": null,
         "note": "not independently re-checked this session"
       }
+    },
+    {
+      "id": "fe-096",
+      "games": [
+        "diamond",
+        "pearl",
+        "platinum",
+        "x",
+        "y",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 412
+      },
+      "to": {
+        "speciesId": 413,
+        "form": "base"
+      },
+      "method": {
+        "kind": "levelGender",
+        "level": 20,
+        "gender": "female"
+      },
+      "source": {
+        "title": "Burmy (Pokémon)",
+        "revid": 4610680,
+        "quote": "It [[Evolution|evolves]] into either {{p|Wormadam}} or {{p|Mothim}} starting at [[level]] 20 depending on its [[gender]]; female Burmy evolve into Wormadam, whereas male Burmy evolve into Mothim."
+      },
+      "note": "Female Burmy's cloak (plant) carries permanently into the Wormadam form it becomes.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-097",
+      "games": [
+        "diamond",
+        "pearl",
+        "platinum",
+        "x",
+        "y",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 412
+      },
+      "to": {
+        "speciesId": 413,
+        "form": "sandy"
+      },
+      "method": {
+        "kind": "levelGender",
+        "level": 20,
+        "gender": "female"
+      },
+      "source": {
+        "title": "Burmy (Pokémon)",
+        "revid": 4610680,
+        "quote": "It [[Evolution|evolves]] into either {{p|Wormadam}} or {{p|Mothim}} starting at [[level]] 20 depending on its [[gender]]; female Burmy evolve into Wormadam, whereas male Burmy evolve into Mothim."
+      },
+      "note": "Female Burmy's cloak (sandy) carries permanently into the Wormadam form it becomes.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-098",
+      "games": [
+        "diamond",
+        "pearl",
+        "platinum",
+        "x",
+        "y",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 412
+      },
+      "to": {
+        "speciesId": 413,
+        "form": "trash"
+      },
+      "method": {
+        "kind": "levelGender",
+        "level": 20,
+        "gender": "female"
+      },
+      "source": {
+        "title": "Burmy (Pokémon)",
+        "revid": 4610680,
+        "quote": "It [[Evolution|evolves]] into either {{p|Wormadam}} or {{p|Mothim}} starting at [[level]] 20 depending on its [[gender]]; female Burmy evolve into Wormadam, whereas male Burmy evolve into Mothim."
+      },
+      "note": "Female Burmy's cloak (trash) carries permanently into the Wormadam form it becomes.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-099",
+      "games": [
+        "diamond",
+        "pearl",
+        "platinum",
+        "x",
+        "y",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 412
+      },
+      "to": {
+        "speciesId": 414
+      },
+      "method": {
+        "kind": "levelGender",
+        "level": 20,
+        "gender": "male"
+      },
+      "source": {
+        "title": "Burmy (Pokémon)",
+        "revid": 4610680,
+        "quote": "It [[Evolution|evolves]] into either {{p|Wormadam}} or {{p|Mothim}} starting at [[level]] 20 depending on its [[gender]]; female Burmy evolve into Wormadam, whereas male Burmy evolve into Mothim."
+      },
+      "note": "Mothim has no forms; male Burmy's cloak is cosmetically irrelevant to it.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-100",
+      "games": [
+        "sun",
+        "ultra-sun"
+      ],
+      "from": {
+        "speciesId": 744
+      },
+      "to": {
+        "speciesId": 745,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 25
+      },
+      "source": {
+        "title": "Rockruff (Pokémon)",
+        "revid": 4619727,
+        "quote": "In [[Generation VII]], Rockruff only evolves into Midday Form Lycanroc in {{pkmn|Sun and Moon|Pokémon Sun}} and {{pkmn|Ultra Sun and Ultra Moon|Ultra Sun}}, and Midnight Form Lycanroc in {{pkmn|Sun and Moon|Pokémon Moon}} and {{pkmn|Ultra Sun and Ultra Moon|Ultra Moon}}."
+      },
+      "note": "Generation VII version-lock: in Sun and Ultra Sun, regular-ability Rockruff always evolves into Midday Form regardless of time of day.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-101",
+      "games": [
+        "moon",
+        "ultra-moon"
+      ],
+      "from": {
+        "speciesId": 744
+      },
+      "to": {
+        "speciesId": 745,
+        "form": "midnight"
+      },
+      "method": {
+        "kind": "level",
+        "level": 25
+      },
+      "source": {
+        "title": "Rockruff (Pokémon)",
+        "revid": 4619727,
+        "quote": "In [[Generation VII]], Rockruff only evolves into Midday Form Lycanroc in {{pkmn|Sun and Moon|Pokémon Sun}} and {{pkmn|Ultra Sun and Ultra Moon|Ultra Sun}}, and Midnight Form Lycanroc in {{pkmn|Sun and Moon|Pokémon Moon}} and {{pkmn|Ultra Sun and Ultra Moon|Ultra Moon}}."
+      },
+      "note": "Generation VII version-lock: in Moon and Ultra Moon, regular-ability Rockruff always evolves into Midnight Form regardless of time of day.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-102",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 744
+      },
+      "to": {
+        "speciesId": 745,
+        "form": "base"
+      },
+      "method": {
+        "kind": "levelDay",
+        "level": 25
+      },
+      "source": {
+        "title": "Rockruff (Pokémon)",
+        "revid": 4619727,
+        "quote": "Rockruff with the Abilities {{a|Keen Eye}}, {{a|Vital Spirit}}, or {{a|Steadfast}} evolve into Midday Form Lycanroc when leveled up during the day, and Midnight Form Lycanroc when leveled up at night."
+      },
+      "note": "From Generation VIII on, regular-ability Rockruff's Midday/Midnight outcome is determined by real time-of-day rather than game version.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-103",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 744
+      },
+      "to": {
+        "speciesId": 745,
+        "form": "midnight"
+      },
+      "method": {
+        "kind": "levelNight",
+        "level": 25
+      },
+      "source": {
+        "title": "Rockruff (Pokémon)",
+        "revid": 4619727,
+        "quote": "Rockruff with the Abilities {{a|Keen Eye}}, {{a|Vital Spirit}}, or {{a|Steadfast}} evolve into Midday Form Lycanroc when leveled up during the day, and Midnight Form Lycanroc when leveled up at night."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "note": "From Generation VIII on, regular-ability Rockruff's Midday/Midnight outcome is determined by real time-of-day rather than game version (see fe-102's parallel note for the Midday leg -- fe-100/fe-101 cover the earlier, version-locked Generation VII behavior instead of this one). Added 2026-09-14 review round 2: this row previously had no note at all."
+    },
+    {
+      "id": "fe-104",
+      "games": [
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 744,
+        "form": "own-tempo"
+      },
+      "to": {
+        "speciesId": 745,
+        "form": "dusk"
+      },
+      "method": {
+        "kind": "levelDusk",
+        "level": 25
+      },
+      "source": {
+        "title": "Rockruff (Pokémon)",
+        "revid": 4619727,
+        "quote": "Rockruff with the Ability {{a|Own Tempo}} is a separate form that can only evolve into Dusk Form Lycanroc. It evolves into this form when leveled up during the evening: from 5:00 to 5:59 PM in in-game time in Ultra Sun and Ultra Moon (equating to 5:00 to 5:59 PM in real-time in Ultra Sun and 5:00 to 5:59 AM in real-time in Ultra Moon), from 7:00 to 7:59 PM in real-time in {{pkmn|Sword and Shield}}, and for a period lasting 3 minutes out of the 72-minute day/night cycle in {{pkmn|Scarlet and Violet}}."
+      },
+      "note": "levelDusk is a CURATED-ONLY method kind not yet in src/lib/evolution.ts's EvoMethod union -- reported to M16b-C. Exact dusk time window differs per game (see quote) but is not modeled at this granularity, consistent with how levelDay/levelNight don't encode exact hours either.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-105",
+      "games": [
+        "x",
+        "y",
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 710
+      },
+      "to": {
+        "speciesId": 711,
+        "form": "base"
+      },
+      "method": {
+        "kind": "trade"
+      },
+      "source": {
+        "title": "Pumpkaboo (Pokémon)",
+        "revid": 4611261,
+        "quote": "It [[Evolution|evolves]] into {{p|Gourgeist}} when [[Trade Evolution|traded]]."
+      },
+      "note": "Size carries through trade evolution; this row covers Pumpkaboo's default/Medium size.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-106",
+      "games": [
+        "x",
+        "y",
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 710,
+        "form": "small"
+      },
+      "to": {
+        "speciesId": 711,
+        "form": "small"
+      },
+      "method": {
+        "kind": "trade"
+      },
+      "source": {
+        "title": "Pumpkaboo (Pokémon)",
+        "revid": 4611261,
+        "quote": "It [[Evolution|evolves]] into {{p|Gourgeist}} when [[Trade Evolution|traded]]."
+      },
+      "note": "Size carries through trade evolution (small).",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-107",
+      "games": [
+        "x",
+        "y",
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 710,
+        "form": "large"
+      },
+      "to": {
+        "speciesId": 711,
+        "form": "large"
+      },
+      "method": {
+        "kind": "trade"
+      },
+      "source": {
+        "title": "Pumpkaboo (Pokémon)",
+        "revid": 4611261,
+        "quote": "It [[Evolution|evolves]] into {{p|Gourgeist}} when [[Trade Evolution|traded]]."
+      },
+      "note": "Size carries through trade evolution (large).",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-108",
+      "games": [
+        "x",
+        "y",
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 710,
+        "form": "super"
+      },
+      "to": {
+        "speciesId": 711,
+        "form": "super"
+      },
+      "method": {
+        "kind": "trade"
+      },
+      "source": {
+        "title": "Pumpkaboo (Pokémon)",
+        "revid": 4611261,
+        "quote": "It [[Evolution|evolves]] into {{p|Gourgeist}} when [[Trade Evolution|traded]]."
+      },
+      "note": "Size carries through trade evolution (super).",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-109",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 848
+      },
+      "to": {
+        "speciesId": 849,
+        "form": "base"
+      },
+      "method": {
+        "kind": "nature",
+        "natures": [
+          "hardy",
+          "brave",
+          "adamant",
+          "naughty",
+          "docile",
+          "impish",
+          "lax",
+          "hasty",
+          "jolly",
+          "naive",
+          "rash",
+          "sassy",
+          "quirky"
+        ],
+        "level": 30
+      },
+      "note": "nature is a CURATED-ONLY method kind not yet in src/lib/evolution.ts's EvoMethod union -- reported to M16b-C. 13-nature split, unaffected by mints per the source sentence.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "sources": [
+        {
+          "title": "Toxtricity (Pokémon)",
+          "revid": 4628721,
+          "quote": "*Toxel will evolve into Amped Form Toxtricity if its Nature is Hardy, Brave, Adamant, Naughty, Docile, Impish, Lax, Hasty, Jolly, Naive, Rash, Sassy, or Quirky.\n*Toxel will evolve into Low Key Form Toxtricity if its Nature is Lonely, Bold, Relaxed, Timid, Serious, Modest, Mild, Quiet, Bashful, Calm, Gentle, or Careful."
+        },
+        {
+          "title": "Toxel (Pokémon)",
+          "revid": 4628720,
+          "quote": "It [[Evolution|evolves]] into {{p|Toxtricity}} starting at [[level]] 30."
+        },
+        {
+          "title": "Toxtricity (Pokémon)",
+          "revid": 4628721,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (4★ [[List of Electric-type hyperspace wild zones|Electric-type wild zones]]) <small>('''Both Forms''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fe-110",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 848
+      },
+      "to": {
+        "speciesId": 849,
+        "form": "low-key"
+      },
+      "method": {
+        "kind": "nature",
+        "natures": [
+          "lonely",
+          "bold",
+          "relaxed",
+          "timid",
+          "serious",
+          "modest",
+          "mild",
+          "quiet",
+          "bashful",
+          "calm",
+          "gentle",
+          "careful"
+        ],
+        "level": 30
+      },
+      "note": "12-nature split, unaffected by mints per the source sentence.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "sources": [
+        {
+          "title": "Toxtricity (Pokémon)",
+          "revid": 4628721,
+          "quote": "*Toxel will evolve into Amped Form Toxtricity if its Nature is Hardy, Brave, Adamant, Naughty, Docile, Impish, Lax, Hasty, Jolly, Naive, Rash, Sassy, or Quirky.\n*Toxel will evolve into Low Key Form Toxtricity if its Nature is Lonely, Bold, Relaxed, Timid, Serious, Modest, Mild, Quiet, Bashful, Calm, Gentle, or Careful."
+        },
+        {
+          "title": "Toxel (Pokémon)",
+          "revid": 4628720,
+          "quote": "It [[Evolution|evolves]] into {{p|Toxtricity}} starting at [[level]] 30."
+        },
+        {
+          "title": "Toxtricity (Pokémon)",
+          "revid": 4628721,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (4★ [[List of Electric-type hyperspace wild zones|Electric-type wild zones]]) <small>('''Both Forms''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fe-111",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 550,
+        "form": "base"
+      },
+      "to": null,
+      "method": {
+        "kind": "unknown"
+      },
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "Red- and Blue-Striped Basculin are not known to [[Evolution|evolve]] into or from any other Pokémon. White-Striped Basculin evolves into {{p|Basculegion}} when [[level]]ed up after losing at least 294 [[HP]] from [[Recoil|recoil damage]] without fainting."
+      },
+      "cannotEvolve": true,
+      "note": "Red-Striped (base) Basculin cannot evolve.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-112",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 550,
+        "form": "blue-striped"
+      },
+      "to": null,
+      "method": {
+        "kind": "unknown"
+      },
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "Red- and Blue-Striped Basculin are not known to [[Evolution|evolve]] into or from any other Pokémon. White-Striped Basculin evolves into {{p|Basculegion}} when [[level]]ed up after losing at least 294 [[HP]] from [[Recoil|recoil damage]] without fainting."
+      },
+      "cannotEvolve": true,
+      "note": "Blue-Striped Basculin cannot evolve.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-113",
+      "games": [
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 550,
+        "form": "white-striped"
+      },
+      "to": {
+        "speciesId": 902,
+        "form": "base"
+      },
+      "method": {
+        "kind": "recoilDamage",
+        "damage": 294,
+        "gender": "male"
+      },
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "Red- and Blue-Striped Basculin are not known to [[Evolution|evolve]] into or from any other Pokémon. White-Striped Basculin evolves into {{p|Basculegion}} when [[level]]ed up after losing at least 294 [[HP]] from [[Recoil|recoil damage]] without fainting."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-114",
+      "games": [
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 550,
+        "form": "white-striped"
+      },
+      "to": {
+        "speciesId": 902,
+        "form": "female"
+      },
+      "method": {
+        "kind": "recoilDamage",
+        "damage": 294,
+        "gender": "female"
+      },
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "Red- and Blue-Striped Basculin are not known to [[Evolution|evolve]] into or from any other Pokémon. White-Striped Basculin evolves into {{p|Basculegion}} when [[level]]ed up after losing at least 294 [[HP]] from [[Recoil|recoil damage]] without fainting."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-115",
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 915
+      },
+      "to": {
+        "speciesId": 916,
+        "form": "base"
+      },
+      "method": {
+        "kind": "levelGender",
+        "level": 18,
+        "gender": "male"
+      },
+      "source": {
+        "title": "Lechonk (Pokémon)",
+        "revid": 4628383,
+        "quote": "{{Bag/s|Rare Candy|SV}} + [[File:Male icon HOME.png|link=Gender|32px]]<br>{{color2|000|Level|Level 18}}<br><small>({{color2|000|Gender|male}})</small>"
+      },
+      "note": "Requires a Rare Candy per the source Evobox (min-level detail beyond levelGender's plain level+gender shape not separately modeled).",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-116",
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 915
+      },
+      "to": {
+        "speciesId": 916,
+        "form": "female"
+      },
+      "method": {
+        "kind": "levelGender",
+        "level": 18,
+        "gender": "female"
+      },
+      "source": {
+        "title": "Lechonk (Pokémon)",
+        "revid": 4628383,
+        "quote": "{{Bag/s|Rare Candy|SV}} + [[File:Female icon HOME.png|link=Gender|32px]]<br>{{color2|000|Level|Level 18}}<br><small>({{color2|000|Gender|female}})</small>"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-117",
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 891
+      },
+      "to": {
+        "speciesId": 892,
+        "form": "base"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "scroll-of-darkness"
+      },
+      "source": {
+        "title": "Kubfu (Pokémon)",
+        "revid": 4611047,
+        "quote": "Kubfu evolves into '''Single Strike Style''' Urshifu upon observing the scroll in the [[Tower of Darkness]] or when exposed to the [[Scroll of Darkness]]."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-118",
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 891
+      },
+      "to": {
+        "speciesId": 892,
+        "form": "rapid-strike"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "scroll-of-waters"
+      },
+      "source": {
+        "title": "Kubfu (Pokémon)",
+        "revid": 4611047,
+        "quote": "Kubfu evolves into '''Rapid Strike Style''' Urshifu upon observing the scroll in the [[Tower of Waters]] or when exposed to the [[Scroll of Waters]]."
+      },
+      "note": "Bulbapedia states this is also available in Generation IX (Scarlet/Violet), but src/data/dex/{paldea,kitakami,blueberry}.json do not list species 891/892 in any SV Pokedex -- a pre-existing dex-data gap outside this milestone's scope (dex data is not an owned file for M16b-B). No SV row added pending that gap's resolution, to avoid asserting availability the dex layer cannot back up.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-119",
+      "games": [
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 670,
+        "form": "eternal"
+      },
+      "to": null,
+      "method": {
+        "kind": "unknown"
+      },
+      "source": {
+        "title": "Floette (Pokémon)",
+        "revid": 4624206,
+        "quote": "Unlike Floette's other forms, Eternal Flower Floette cannot [[Evolution|evolve]] or [[Pokémon breeding|breed]], and can learn the moves {{m|Light of Ruin}} at [[level]] 50 and {{m|Hyper Beam}} via [[TM044]] in [[Pokémon Legends: Z-A]] only."
+      },
+      "cannotEvolve": true,
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-120",
+      "games": [
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "from": {
+        "speciesId": 999,
+        "form": "roaming"
+      },
+      "to": {
+        "speciesId": 1000
+      },
+      "method": {
+        "kind": "gimmighoulCoins"
+      },
+      "note": "The source sentence does not distinguish Chest Form from Roaming Form -- both evolve identically at 999 coins. Added to close the verify-capabilities.mjs completeness gap flagged for gimmighoul-roaming once it became a modeled alternate form in M16b-B. Confirmed present in Legends: Z-A (Mega Dimension/Hyperspace Lumiose availability table cites Chest Form explicitly by name for the acquisition method; Roaming Form is not named there, but the species page states the Chest/Roaming split is a universal capture-mechanic distinction (only Chest Form can be caught, Roaming Form flees) rather than a per-game one, and dex-forms.json already lists gimmighoul-roaming in the hyperspace dex -- so this row extends to legends-za on that basis, not a direct per-game confirmation of Roaming Form specifically evolving there.",
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "sources": [
+        {
+          "title": "Gimmighoul (Pokémon)",
+          "revid": 4627572,
+          "quote": "When Gimmighoul gathers 999 [[Gimmighoul Coin]]s, it evolves into {{p|Gholdengo}}."
+        },
+        {
+          "title": "Gimmighoul (Pokémon)",
+          "revid": 4627572,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (5★ [[List of Ghost-type hyperspace wild zones|Ghost-type wild zones]]) <small>(requires [[Mega Dimension#Special scans|special scan]])</small> <small>('''Chest Form''')</small>"
+        }
+      ]
     }
   ]
 }

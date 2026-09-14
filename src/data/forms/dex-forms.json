@@ -15,17 +15,86 @@
     "hoenn": {
       "title": "List of Pokémon by Hoenn Pokédex number in Generation III",
       "revid": 4582017,
-      "species": {}
+      "species": {
+        "351": {
+          "rows": [
+            "base",
+            "castform-sunny",
+            "castform-rainy",
+            "castform-snowy"
+          ],
+          "primary": "base"
+        },
+        "386": {
+          "rows": [
+            "base",
+            "deoxys-attack",
+            "deoxys-defense",
+            "deoxys-speed"
+          ],
+          "primary": "base"
+        }
+      }
     },
     "original-sinnoh": {
       "title": "List of Pokémon by Sinnoh Pokédex number",
       "revid": 4594295,
-      "species": {}
+      "species": {
+        "413": {
+          "rows": [
+            "base",
+            "wormadam-sandy",
+            "wormadam-trash"
+          ],
+          "primary": "base"
+        },
+        "421": {
+          "rows": [
+            "base",
+            "cherrim-sunshine"
+          ],
+          "primary": "base"
+        }
+      }
     },
     "extended-sinnoh": {
       "title": "List of Pokémon by Sinnoh Pokédex number",
       "revid": 4594295,
-      "species": {}
+      "species": {
+        "413": {
+          "rows": [
+            "base",
+            "wormadam-sandy",
+            "wormadam-trash"
+          ],
+          "primary": "base"
+        },
+        "421": {
+          "rows": [
+            "base",
+            "cherrim-sunshine"
+          ],
+          "primary": "base"
+        },
+        "479": {
+          "rows": [
+            "base",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+          ],
+          "primary": "base"
+        },
+        "487": {
+          "rows": [
+            "base",
+            "giratina-origin"
+          ],
+          "primary": "base"
+        }
+      }
     },
     "updated-johto": {
       "title": "List of Pokémon by Johto Pokédex number",
@@ -35,17 +104,129 @@
     "original-unova": {
       "title": "List of Pokémon by Unova Pokédex number in Pokémon Black and White",
       "revid": 4582117,
-      "species": {}
+      "species": {
+        "550": {
+          "rows": [
+            "base",
+            "basculin-blue-striped"
+          ],
+          "primary": "base"
+        },
+        "555": {
+          "rows": [
+            "base",
+            "darmanitan-zen"
+          ],
+          "primary": "base"
+        },
+        "648": {
+          "rows": [
+            "base",
+            "meloetta-pirouette"
+          ],
+          "primary": "base"
+        }
+      }
     },
     "updated-unova": {
       "title": "List of Pokémon by Unova Pokédex number in Pokémon Black 2 and White 2",
       "revid": 4582118,
-      "species": {}
+      "species": {
+        "351": {
+          "rows": [
+            "base",
+            "castform-sunny",
+            "castform-rainy",
+            "castform-snowy"
+          ],
+          "primary": "base"
+        },
+        "550": {
+          "rows": [
+            "base",
+            "basculin-blue-striped"
+          ],
+          "primary": "base"
+        },
+        "555": {
+          "rows": [
+            "base",
+            "darmanitan-zen"
+          ],
+          "primary": "base"
+        },
+        "641": {
+          "rows": [
+            "base",
+            "tornadus-therian"
+          ],
+          "primary": "base"
+        },
+        "642": {
+          "rows": [
+            "base",
+            "thundurus-therian"
+          ],
+          "primary": "base"
+        },
+        "645": {
+          "rows": [
+            "base",
+            "landorus-therian"
+          ],
+          "primary": "base"
+        },
+        "646": {
+          "rows": [
+            "base",
+            "kyurem-white",
+            "kyurem-black"
+          ],
+          "primary": "base"
+        },
+        "648": {
+          "rows": [
+            "base",
+            "meloetta-pirouette"
+          ],
+          "primary": "base"
+        }
+      }
     },
     "kalos-central": {
       "title": "List of Pokémon by Central Kalos Pokédex number",
       "revid": 4559480,
-      "species": {}
+      "species": {
+        "413": {
+          "rows": [
+            "base",
+            "wormadam-sandy",
+            "wormadam-trash"
+          ],
+          "primary": "base"
+        },
+        "670": {
+          "rows": [
+            "base",
+            "floette-eternal"
+          ],
+          "primary": "base"
+        },
+        "678": {
+          "rows": [
+            "base",
+            "meowstic-female"
+          ],
+          "primary": "base"
+        },
+        "681": {
+          "rows": [
+            "base",
+            "aegislash-blade"
+          ],
+          "primary": "base"
+        }
+      }
     },
     "kalos-coastal": {
       "title": "List of Pokémon by Coastal Kalos Pokédex number",
@@ -55,12 +236,50 @@
     "kalos-mountain": {
       "title": "List of Pokémon by Mountain Kalos Pokédex number",
       "revid": 4559484,
-      "species": {}
+      "species": {
+        "479": {
+          "rows": [
+            "base",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+          ],
+          "primary": "base"
+        },
+        "550": {
+          "rows": [
+            "base",
+            "basculin-blue-striped"
+          ],
+          "primary": "base"
+        }
+      }
     },
     "updated-hoenn": {
       "title": "List of Pokémon by Hoenn Pokédex number in Generation VI",
       "revid": 4582018,
-      "species": {}
+      "species": {
+        "351": {
+          "rows": [
+            "base",
+            "castform-sunny",
+            "castform-rainy",
+            "castform-snowy"
+          ],
+          "primary": "base"
+        },
+        "386": {
+          "rows": [
+            "base",
+            "deoxys-attack",
+            "deoxys-defense",
+            "deoxys-speed"
+          ],
+          "primary": "base"
+        }
+      }
     },
     "original-alola": {
       "title": "List of Pokémon by Alola Pokédex number in Pokémon Sun and Moon",
@@ -191,6 +410,53 @@
             "base"
           ],
           "primary": "marowak-alola"
+        },
+        "351": {
+          "rows": [
+            "base",
+            "castform-sunny",
+            "castform-rainy",
+            "castform-snowy"
+          ],
+          "primary": "base"
+        },
+        "718": {
+          "rows": [
+            "zygarde-10",
+            "base",
+            "zygarde-complete"
+          ],
+          "primary": "zygarde-10"
+        },
+        "741": {
+          "rows": [
+            "oricorio-pom-pom",
+            "oricorio-pau",
+            "base",
+            "oricorio-sensu"
+          ],
+          "primary": "oricorio-pom-pom"
+        },
+        "745": {
+          "rows": [
+            "base",
+            "lycanroc-midnight"
+          ],
+          "primary": "base"
+        },
+        "746": {
+          "rows": [
+            "base",
+            "wishiwashi-school"
+          ],
+          "primary": "base"
+        },
+        "774": {
+          "rows": [
+            "base",
+            "minior-red"
+          ],
+          "primary": "base"
         }
       }
     },
@@ -323,6 +589,77 @@
             "base"
           ],
           "primary": "marowak-alola"
+        },
+        "351": {
+          "rows": [
+            "base",
+            "castform-sunny",
+            "castform-rainy",
+            "castform-snowy"
+          ],
+          "primary": "base"
+        },
+        "550": {
+          "rows": [
+            "base",
+            "basculin-blue-striped"
+          ],
+          "primary": "base"
+        },
+        "670": {
+          "rows": [
+            "base",
+            "floette-eternal"
+          ],
+          "primary": "base"
+        },
+        "718": {
+          "rows": [
+            "zygarde-10",
+            "base",
+            "zygarde-complete"
+          ],
+          "primary": "zygarde-10"
+        },
+        "741": {
+          "rows": [
+            "oricorio-pom-pom",
+            "oricorio-pau",
+            "base",
+            "oricorio-sensu"
+          ],
+          "primary": "oricorio-pom-pom"
+        },
+        "745": {
+          "rows": [
+            "base",
+            "lycanroc-midnight",
+            "lycanroc-dusk"
+          ],
+          "primary": "base"
+        },
+        "746": {
+          "rows": [
+            "base",
+            "wishiwashi-school"
+          ],
+          "primary": "base"
+        },
+        "774": {
+          "rows": [
+            "base",
+            "minior-red"
+          ],
+          "primary": "base"
+        },
+        "800": {
+          "rows": [
+            "base",
+            "necrozma-dusk",
+            "necrozma-dawn",
+            "necrozma-ultra"
+          ],
+          "primary": "base"
         }
       }
     },
@@ -632,6 +969,31 @@
           ],
           "primary": "linoone-galar"
         },
+        "421": {
+          "rows": [
+            "base",
+            "cherrim-sunshine"
+          ],
+          "primary": "base"
+        },
+        "479": {
+          "rows": [
+            "base",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+          ],
+          "primary": "base"
+        },
+        "550": {
+          "rows": [
+            "base",
+            "basculin-blue-striped"
+          ],
+          "primary": "base"
+        },
         "554": {
           "rows": [
             "darumaka-galar",
@@ -643,7 +1005,8 @@
           "rows": [
             "darmanitan-galar-standard",
             "darmanitan-galar-zen",
-            "base"
+            "base",
+            "darmanitan-zen"
           ],
           "primary": "darmanitan-galar-standard"
         },
@@ -667,6 +1030,27 @@
             "base"
           ],
           "primary": "stunfisk-galar"
+        },
+        "678": {
+          "rows": [
+            "base",
+            "meowstic-female"
+          ],
+          "primary": "base"
+        },
+        "681": {
+          "rows": [
+            "base",
+            "aegislash-blade"
+          ],
+          "primary": "base"
+        },
+        "746": {
+          "rows": [
+            "base",
+            "wishiwashi-school"
+          ],
+          "primary": "base"
         },
         "812": {
           "rows": [
@@ -738,9 +1122,18 @@
           ],
           "primary": "base"
         },
+        "845": {
+          "rows": [
+            "base",
+            "cramorant-gulping",
+            "cramorant-gorging"
+          ],
+          "primary": "base"
+        },
         "849": {
           "rows": [
             "base",
+            "toxtricity-low-key",
             "toxtricity-amped-gmax",
             "toxtricity-low-key-gmax"
           ],
@@ -774,6 +1167,27 @@
           ],
           "primary": "base"
         },
+        "875": {
+          "rows": [
+            "base",
+            "eiscue-noice"
+          ],
+          "primary": "base"
+        },
+        "876": {
+          "rows": [
+            "base",
+            "indeedee-female"
+          ],
+          "primary": "base"
+        },
+        "877": {
+          "rows": [
+            "base",
+            "morpeko-hangry"
+          ],
+          "primary": "base"
+        },
         "879": {
           "rows": [
             "base",
@@ -785,6 +1199,20 @@
           "rows": [
             "base",
             "duraludon-gmax"
+          ],
+          "primary": "base"
+        },
+        "888": {
+          "rows": [
+            "base",
+            "zacian-crowned"
+          ],
+          "primary": "base"
+        },
+        "889": {
+          "rows": [
+            "base",
+            "zamazenta-crowned"
           ],
           "primary": "base"
         }
@@ -878,6 +1306,21 @@
           ],
           "primary": "slowking-galar"
         },
+        "745": {
+          "rows": [
+            "base",
+            "lycanroc-midnight",
+            "lycanroc-dusk"
+          ],
+          "primary": "base"
+        },
+        "746": {
+          "rows": [
+            "base",
+            "wishiwashi-school"
+          ],
+          "primary": "base"
+        },
         "826": {
           "rows": [
             "base",
@@ -913,9 +1356,25 @@
           ],
           "primary": "base"
         },
+        "845": {
+          "rows": [
+            "base",
+            "cramorant-gulping",
+            "cramorant-gorging"
+          ],
+          "primary": "base"
+        },
+        "877": {
+          "rows": [
+            "base",
+            "morpeko-hangry"
+          ],
+          "primary": "base"
+        },
         "892": {
           "rows": [
             "base",
+            "urshifu-rapid-strike",
             "urshifu-single-strike-gmax",
             "urshifu-rapid-strike-gmax"
           ],
@@ -1004,6 +1463,13 @@
           ],
           "primary": "linoone-galar"
         },
+        "550": {
+          "rows": [
+            "base",
+            "basculin-blue-striped"
+          ],
+          "primary": "base"
+        },
         "554": {
           "rows": [
             "darumaka-galar",
@@ -1015,7 +1481,8 @@
           "rows": [
             "darmanitan-galar-standard",
             "darmanitan-galar-zen",
-            "base"
+            "base",
+            "darmanitan-zen"
           ],
           "primary": "darmanitan-galar-standard"
         },
@@ -1054,10 +1521,39 @@
           ],
           "primary": "base"
         },
+        "875": {
+          "rows": [
+            "base",
+            "eiscue-noice"
+          ],
+          "primary": "base"
+        },
+        "876": {
+          "rows": [
+            "base",
+            "indeedee-female"
+          ],
+          "primary": "base"
+        },
+        "877": {
+          "rows": [
+            "base",
+            "morpeko-hangry"
+          ],
+          "primary": "base"
+        },
         "879": {
           "rows": [
             "base",
             "copperajah-gmax"
+          ],
+          "primary": "base"
+        },
+        "898": {
+          "rows": [
+            "base",
+            "calyrex-ice",
+            "calyrex-shadow"
           ],
           "primary": "base"
         }
@@ -1124,6 +1620,60 @@
           ],
           "primary": "sneasel-hisui"
         },
+        "413": {
+          "rows": [
+            "base",
+            "wormadam-sandy",
+            "wormadam-trash"
+          ],
+          "primary": "base"
+        },
+        "421": {
+          "rows": [
+            "base",
+            "cherrim-sunshine"
+          ],
+          "primary": "base"
+        },
+        "479": {
+          "rows": [
+            "base",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+          ],
+          "primary": "base"
+        },
+        "483": {
+          "rows": [
+            "base",
+            "dialga-origin"
+          ],
+          "primary": "base"
+        },
+        "484": {
+          "rows": [
+            "base",
+            "palkia-origin"
+          ],
+          "primary": "base"
+        },
+        "487": {
+          "rows": [
+            "base",
+            "giratina-origin"
+          ],
+          "primary": "base"
+        },
+        "492": {
+          "rows": [
+            "base",
+            "shaymin-sky"
+          ],
+          "primary": "base"
+        },
         "503": {
           "rows": [
             "samurott-hisui"
@@ -1160,6 +1710,27 @@
           ],
           "primary": "braviary-hisui"
         },
+        "641": {
+          "rows": [
+            "base",
+            "tornadus-therian"
+          ],
+          "primary": "base"
+        },
+        "642": {
+          "rows": [
+            "base",
+            "thundurus-therian"
+          ],
+          "primary": "base"
+        },
+        "645": {
+          "rows": [
+            "base",
+            "landorus-therian"
+          ],
+          "primary": "base"
+        },
         "705": {
           "rows": [
             "sliggoo-hisui"
@@ -1183,6 +1754,20 @@
             "decidueye-hisui"
           ],
           "primary": "decidueye-hisui"
+        },
+        "902": {
+          "rows": [
+            "base",
+            "basculegion-female"
+          ],
+          "primary": "base"
+        },
+        "905": {
+          "rows": [
+            "base",
+            "enamorus-therian"
+          ],
+          "primary": "base"
         }
       }
     },
@@ -1203,6 +1788,91 @@
             "wooper-paldea"
           ],
           "primary": "wooper-paldea"
+        },
+        "479": {
+          "rows": [
+            "base",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+          ],
+          "primary": "base"
+        },
+        "550": {
+          "rows": [
+            "base",
+            "basculin-blue-striped"
+          ],
+          "primary": "base"
+        },
+        "741": {
+          "rows": [
+            "base",
+            "oricorio-pom-pom",
+            "oricorio-pau",
+            "oricorio-sensu"
+          ],
+          "primary": "base"
+        },
+        "745": {
+          "rows": [
+            "base",
+            "lycanroc-midnight",
+            "lycanroc-dusk"
+          ],
+          "primary": "base"
+        },
+        "849": {
+          "rows": [
+            "base",
+            "toxtricity-low-key"
+          ],
+          "primary": "base"
+        },
+        "875": {
+          "rows": [
+            "base",
+            "eiscue-noice"
+          ],
+          "primary": "base"
+        },
+        "876": {
+          "rows": [
+            "base",
+            "indeedee-female"
+          ],
+          "primary": "base"
+        },
+        "916": {
+          "rows": [
+            "base",
+            "oinkologne-female"
+          ],
+          "primary": "base"
+        },
+        "931": {
+          "rows": [
+            "base",
+            "squawkabilly-yellow-plumage",
+            "squawkabilly-white-plumage"
+          ],
+          "primary": "base"
+        },
+        "964": {
+          "rows": [
+            "base",
+            "palafin-hero"
+          ],
+          "primary": "base"
+        },
+        "999": {
+          "rows": [
+            "base",
+            "gimmighoul-roaming"
+          ],
+          "primary": "base"
         }
       }
     },
@@ -1216,11 +1886,66 @@
           ],
           "primary": "basculin-white-striped"
         },
+        "741": {
+          "rows": [
+            "base",
+            "oricorio-pom-pom",
+            "oricorio-pau",
+            "oricorio-sensu"
+          ],
+          "primary": "base"
+        },
+        "745": {
+          "rows": [
+            "base",
+            "lycanroc-midnight",
+            "lycanroc-dusk"
+          ],
+          "primary": "base"
+        },
+        "845": {
+          "rows": [
+            "base",
+            "cramorant-gulping",
+            "cramorant-gorging"
+          ],
+          "primary": "base"
+        },
+        "876": {
+          "rows": [
+            "base",
+            "indeedee-female"
+          ],
+          "primary": "base"
+        },
+        "877": {
+          "rows": [
+            "base",
+            "morpeko-hangry"
+          ],
+          "primary": "base"
+        },
         "901": {
           "rows": [
             "ursaluna-bloodmoon"
           ],
           "primary": "ursaluna-bloodmoon"
+        },
+        "902": {
+          "rows": [
+            "base",
+            "basculegion-female"
+          ],
+          "primary": "base"
+        },
+        "1017": {
+          "rows": [
+            "base",
+            "ogerpon-wellspring-mask",
+            "ogerpon-hearthflame-mask",
+            "ogerpon-cornerstone-mask"
+          ],
+          "primary": "base"
         }
       }
     },
@@ -1324,6 +2049,48 @@
             "qwilfish-hisui"
           ],
           "primary": "qwilfish-hisui"
+        },
+        "479": {
+          "rows": [
+            "base",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+          ],
+          "primary": "base"
+        },
+        "678": {
+          "rows": [
+            "base",
+            "meowstic-female"
+          ],
+          "primary": "base"
+        },
+        "741": {
+          "rows": [
+            "base",
+            "oricorio-pom-pom",
+            "oricorio-pau",
+            "oricorio-sensu"
+          ],
+          "primary": "base"
+        },
+        "774": {
+          "rows": [
+            "base",
+            "minior-red"
+          ],
+          "primary": "base"
+        },
+        "1024": {
+          "rows": [
+            "base",
+            "terapagos-terastal",
+            "terapagos-stellar"
+          ],
+          "primary": "base"
         }
       }
     },
@@ -1366,6 +2133,27 @@
           ],
           "primary": "base"
         },
+        "670": {
+          "rows": [
+            "base",
+            "floette-eternal"
+          ],
+          "primary": "base"
+        },
+        "678": {
+          "rows": [
+            "base",
+            "meowstic-female"
+          ],
+          "primary": "base"
+        },
+        "681": {
+          "rows": [
+            "base",
+            "aegislash-blade"
+          ],
+          "primary": "base"
+        },
         "705": {
           "rows": [
             "base",
@@ -1386,6 +2174,14 @@
             "avalugg-hisui"
           ],
           "primary": "base"
+        },
+        "718": {
+          "rows": [
+            "zygarde-10",
+            "base",
+            "zygarde-complete"
+          ],
+          "primary": "zygarde-10"
         }
       }
     },
@@ -1436,10 +2232,78 @@
           ],
           "primary": "base"
         },
+        "479": {
+          "rows": [
+            "base",
+            "rotom-heat",
+            "rotom-wash",
+            "rotom-frost",
+            "rotom-fan",
+            "rotom-mow"
+          ],
+          "primary": "base"
+        },
         "562": {
           "rows": [
             "base",
             "yamask-galar"
+          ],
+          "primary": "base"
+        },
+        "648": {
+          "rows": [
+            "base",
+            "meloetta-pirouette"
+          ],
+          "primary": "base"
+        },
+        "720": {
+          "rows": [
+            "base",
+            "hoopa-unbound"
+          ],
+          "primary": "base"
+        },
+        "778": {
+          "rows": [
+            "base",
+            "mimikyu-busted"
+          ],
+          "primary": "base"
+        },
+        "849": {
+          "rows": [
+            "base",
+            "toxtricity-low-key"
+          ],
+          "primary": "base"
+        },
+        "876": {
+          "rows": [
+            "base",
+            "indeedee-female"
+          ],
+          "primary": "base"
+        },
+        "877": {
+          "rows": [
+            "base",
+            "morpeko-hangry"
+          ],
+          "primary": "base"
+        },
+        "931": {
+          "rows": [
+            "base",
+            "squawkabilly-yellow-plumage",
+            "squawkabilly-white-plumage"
+          ],
+          "primary": "base"
+        },
+        "999": {
+          "rows": [
+            "base",
+            "gimmighoul-roaming"
           ],
           "primary": "base"
         }
@@ -1447,4736 +2311,3300 @@
     }
   },
   "unmodeled": {
+    "original-johto": [
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "B",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "C",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "D",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "E",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "F",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "G",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "H",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "I",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "J",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "K",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "L",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "M",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "N",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "O",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "P",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "Q",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "R",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "S",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "T",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "U",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "V",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "W",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "X",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "Y",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 201,
+        "label": "base",
+        "formCode": "Z",
+        "class": "cosmetic"
+      }
+    ],
     "original-sinnoh": [
       {
         "speciesId": 412,
         "label": "Plant Cloak",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Sandy Cloak",
-        "formCode": "G"
+        "formCode": "G",
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Trash Cloak",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 413,
-        "label": "Plant Cloak",
-        "formCode": null
-      },
-      {
-        "speciesId": 413,
-        "label": "Sandy Cloak",
-        "formCode": "G"
-      },
-      {
-        "speciesId": 413,
-        "label": "Trash Cloak",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 421,
-        "label": "Overcast Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 421,
-        "label": "Sunshine Form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "B"
+        "formCode": "B",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "C"
+        "formCode": "C",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "D"
+        "formCode": "D",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "G"
+        "formCode": "G",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "H"
+        "formCode": "H",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "I"
+        "formCode": "I",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "J"
+        "formCode": "J",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "K"
+        "formCode": "K",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "L"
+        "formCode": "L",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "M"
+        "formCode": "M",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "N"
+        "formCode": "N",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "P"
+        "formCode": "P",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Q"
+        "formCode": "Q",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "R"
+        "formCode": "R",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "T"
+        "formCode": "T",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "U"
+        "formCode": "U",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "V"
+        "formCode": "V",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "X"
+        "formCode": "X",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Y"
+        "formCode": "Y",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Z"
+        "formCode": "Z",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "EX"
+        "formCode": "EX",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "QU"
+        "formCode": "QU",
+        "class": "cosmetic"
       }
     ],
     "extended-sinnoh": [
       {
         "speciesId": 412,
         "label": "Plant Cloak",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Sandy Cloak",
-        "formCode": "G"
+        "formCode": "G",
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Trash Cloak",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 413,
-        "label": "Plant Cloak",
-        "formCode": null
-      },
-      {
-        "speciesId": 413,
-        "label": "Sandy Cloak",
-        "formCode": "G"
-      },
-      {
-        "speciesId": 413,
-        "label": "Trash Cloak",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 421,
-        "label": "Overcast Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 421,
-        "label": "Sunshine Form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "B"
+        "formCode": "B",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "C"
+        "formCode": "C",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "D"
+        "formCode": "D",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "G"
+        "formCode": "G",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "H"
+        "formCode": "H",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "I"
+        "formCode": "I",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "J"
+        "formCode": "J",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "K"
+        "formCode": "K",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "L"
+        "formCode": "L",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "M"
+        "formCode": "M",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "N"
+        "formCode": "N",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "P"
+        "formCode": "P",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Q"
+        "formCode": "Q",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "R"
+        "formCode": "R",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "T"
+        "formCode": "T",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "U"
+        "formCode": "U",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "V"
+        "formCode": "V",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "X"
+        "formCode": "X",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Y"
+        "formCode": "Y",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Z"
+        "formCode": "Z",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "EX"
+        "formCode": "EX",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "QU"
-      },
-      {
-        "speciesId": 479,
-        "label": "Rotom",
-        "formCode": null
-      },
-      {
-        "speciesId": 479,
-        "label": "Heat Rotom",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 479,
-        "label": "Wash Rotom",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 479,
-        "label": "Frost Rotom",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 479,
-        "label": "Fan Rotom",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 479,
-        "label": "Mow Rotom",
-        "formCode": "L"
-      },
-      {
-        "speciesId": 487,
-        "label": "Altered Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 487,
-        "label": "Origin Forme",
-        "formCode": "O"
+        "formCode": "QU",
+        "class": "cosmetic"
       }
     ],
     "updated-johto": [
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "B"
+        "formCode": "B",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "C"
+        "formCode": "C",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "D"
+        "formCode": "D",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "G"
+        "formCode": "G",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "H"
+        "formCode": "H",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "I"
+        "formCode": "I",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "J"
+        "formCode": "J",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "K"
+        "formCode": "K",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "L"
+        "formCode": "L",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "M"
+        "formCode": "M",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "N"
+        "formCode": "N",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "P"
+        "formCode": "P",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Q"
+        "formCode": "Q",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "R"
+        "formCode": "R",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "T"
+        "formCode": "T",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "U"
+        "formCode": "U",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "V"
+        "formCode": "V",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "X"
+        "formCode": "X",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Y"
+        "formCode": "Y",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Z"
+        "formCode": "Z",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "EX"
+        "formCode": "EX",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "QU"
+        "formCode": "QU",
+        "class": "cosmetic"
       }
     ],
     "original-unova": [
       {
         "speciesId": 521,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 521,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 550,
-        "label": "Red-Striped Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 550,
-        "label": "Blue-Striped Form",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 555,
-        "label": "Zen Mode",
-        "formCode": "Z"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Spring Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Summer Form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Autumn Form",
-        "formCode": "A"
+        "formCode": "A",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Winter Form",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Spring Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Summer Form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Autumn Form",
-        "formCode": "A"
+        "formCode": "A",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Winter Form",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 592,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 592,
         "label": "Female",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 648,
-        "label": "Aria Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 648,
-        "label": "Pirouette Forme",
-        "formCode": "P"
+        "formCode": "F",
+        "class": "cosmetic"
       }
     ],
     "updated-unova": [
       {
         "speciesId": 521,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 521,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 555,
-        "label": "Zen Mode",
-        "formCode": "Z"
-      },
-      {
-        "speciesId": 550,
-        "label": "Red-Striped Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 550,
-        "label": "Blue-Striped Form",
-        "formCode": "B"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Spring Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Summer Form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Autumn Form",
-        "formCode": "A"
+        "formCode": "A",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Winter Form",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Spring Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Summer Form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Autumn Form",
-        "formCode": "A"
+        "formCode": "A",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Winter Form",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 351,
-        "label": "Normal",
-        "formCode": null
-      },
-      {
-        "speciesId": 351,
-        "label": "Sunny Form",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 351,
-        "label": "Rainy Form",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 351,
-        "label": "Snowy Form",
-        "formCode": "H"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 592,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 592,
         "label": "Female",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 641,
-        "label": "Incarnate Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 641,
-        "label": "Therian Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 642,
-        "label": "Incarnate Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 642,
-        "label": "Therian Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 645,
-        "label": "Incarnate Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 645,
-        "label": "Therian Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 646,
-        "label": "Kyurem",
-        "formCode": null
-      },
-      {
-        "speciesId": 646,
-        "label": "White Kyurem",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 646,
-        "label": "Black Kyurem",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 647,
-        "label": "Ordinary Form",
-        "formCode": null
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 647,
         "label": "Resolute Form",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 648,
-        "label": "Aria Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 648,
-        "label": "Pirouette Forme",
-        "formCode": "P"
+        "formCode": "R",
+        "class": "cosmetic"
       }
     ],
     "kalos-central": [
       {
         "speciesId": 666,
         "label": "Icy Snow Pattern",
-        "formCode": "Icy"
+        "formCode": "Icy",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Polar Pattern",
-        "formCode": "Pol"
+        "formCode": "Pol",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Tundra Pattern",
-        "formCode": "Tun"
+        "formCode": "Tun",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Continental Pattern",
-        "formCode": "Con"
+        "formCode": "Con",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Garden Pattern",
-        "formCode": "Gar"
+        "formCode": "Gar",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Elegant Pattern",
-        "formCode": "Ele"
+        "formCode": "Ele",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Meadow Pattern",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Modern Pattern",
-        "formCode": "Mod"
+        "formCode": "Mod",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Marine Pattern",
-        "formCode": "Mar"
+        "formCode": "Mar",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Archipelago Pattern",
-        "formCode": "Arc"
+        "formCode": "Arc",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "High Plains Pattern",
-        "formCode": "Hig"
+        "formCode": "Hig",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Sandstorm Pattern",
-        "formCode": "San"
+        "formCode": "San",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "River Pattern",
-        "formCode": "Riv"
+        "formCode": "Riv",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Monsoon Pattern",
-        "formCode": "Mon"
+        "formCode": "Mon",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Savanna Pattern",
-        "formCode": "Sav"
+        "formCode": "Sav",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Sun Pattern",
-        "formCode": "Sun"
+        "formCode": "Sun",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Ocean Pattern",
-        "formCode": "Oce"
+        "formCode": "Oce",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Jungle Pattern",
-        "formCode": "Jun"
+        "formCode": "Jun",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Fancy Pattern",
-        "formCode": "Fan"
+        "formCode": "Fan",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Poké Ball Pattern",
-        "formCode": "Pok"
+        "formCode": "Pok",
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Plant Cloak",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Sandy Cloak",
-        "formCode": "G"
+        "formCode": "G",
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Trash Cloak",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 413,
-        "label": "Plant Cloak",
-        "formCode": null
-      },
-      {
-        "speciesId": 413,
-        "label": "Sandy Cloak",
-        "formCode": "G"
-      },
-      {
-        "speciesId": 413,
-        "label": "Trash Cloak",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 130,
-        "label": "Mega Evolution",
-        "formCode": "M"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 448,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 282,
-        "label": "Mega Evolution",
-        "formCode": "M"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Red Flower",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Yellow Flower",
-        "formCode": "Y"
+        "formCode": "Y",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Orange Flower",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Blue Flower",
-        "formCode": "B"
+        "formCode": "B",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "White Flower",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 670,
+        "label": "Yellow Flower",
+        "formCode": "Y",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "Orange Flower",
+        "formCode": "O",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "Blue Flower",
+        "formCode": "B",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "White Flower",
+        "formCode": "W",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 671,
         "label": "Red Flower",
-        "formCode": null
-      },
-      {
-        "speciesId": 670,
-        "label": "Yellow Flower",
-        "formCode": "Y"
-      },
-      {
-        "speciesId": 670,
-        "label": "Orange Flower",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 670,
-        "label": "Blue Flower",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 670,
-        "label": "White Flower",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 670,
-        "label": "Eternal Flower",
-        "formCode": "E"
-      },
-      {
-        "speciesId": 671,
-        "label": "Red Flower",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Yellow Flower",
-        "formCode": "Y"
+        "formCode": "Y",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Orange Flower",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Blue Flower",
-        "formCode": "B"
+        "formCode": "B",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "White Flower",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 3,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 6,
-        "label": "Mega Evolution",
-        "formCode": "MX"
-      },
-      {
-        "speciesId": 6,
-        "label": "Mega Evolution",
-        "formCode": "MY"
-      },
-      {
-        "speciesId": 9,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 65,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 678,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 678,
-        "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 681,
-        "label": "Shield Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 681,
-        "label": "Blade Forme",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 308,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      }
-    ],
-    "kalos-coastal": [
-      {
-        "speciesId": 359,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 115,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 303,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 142,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 310,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 229,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 181,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 127,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 214,
-        "label": "Mega Evolution",
-        "formCode": "M"
+        "formCode": "W",
+        "class": "cosmetic"
       }
     ],
     "kalos-mountain": [
       {
-        "speciesId": 445,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 94,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 550,
-        "label": "Red-Striped Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 550,
-        "label": "Blue-Striped Form",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 479,
-        "label": "Rotom",
-        "formCode": null
-      },
-      {
-        "speciesId": 479,
-        "label": "Heat Rotom",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 479,
-        "label": "Wash Rotom",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 479,
-        "label": "Frost Rotom",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 479,
-        "label": "Fan Rotom",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 479,
-        "label": "Mow Rotom",
-        "formCode": "L"
-      },
-      {
-        "speciesId": 460,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 306,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 248,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 354,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 212,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
         "speciesId": 716,
         "label": "Neutral Mode",
-        "formCode": "N"
+        "formCode": "N",
+        "class": "cosmetic"
       },
       {
         "speciesId": 716,
         "label": "Active Mode",
-        "formCode": null
-      },
-      {
-        "speciesId": 150,
-        "label": "Mega Evolution",
-        "formCode": "MX"
-      },
-      {
-        "speciesId": 150,
-        "label": "Mega Evolution",
-        "formCode": "MY"
+        "formCode": null,
+        "class": "cosmetic"
       }
     ],
     "updated-hoenn": [
       {
-        "speciesId": 254,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 257,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 260,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 282,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 475,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 65,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 130,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 302,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 303,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 306,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 308,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 310,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 319,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 323,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 334,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 351,
-        "label": "Normal",
-        "formCode": null
-      },
-      {
-        "speciesId": 351,
-        "label": "Sunny Form",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 351,
-        "label": "Rainy Form",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 351,
-        "label": "Snowy Form",
-        "formCode": "H"
-      },
-      {
-        "speciesId": 354,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 359,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
         "speciesId": 25,
         "label": "Cosplay Pikachu",
-        "formCode": "Co"
-      },
-      {
-        "speciesId": 127,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 214,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 362,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 373,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 376,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 380,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 381,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 382,
-        "label": "Kyogre",
-        "formCode": null
-      },
-      {
-        "speciesId": 382,
-        "label": "Primal Reversion",
-        "formCode": "P"
-      },
-      {
-        "speciesId": 383,
-        "label": "Groudon",
-        "formCode": null
-      },
-      {
-        "speciesId": 383,
-        "label": "Primal Reversion",
-        "formCode": "P"
-      },
-      {
-        "speciesId": 384,
-        "label": "Mega Evolution",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 386,
-        "label": "Normal Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 386,
-        "label": "Attack Forme",
-        "formCode": "A"
-      },
-      {
-        "speciesId": 386,
-        "label": "Defense Forme",
-        "formCode": "D"
-      },
-      {
-        "speciesId": 386,
-        "label": "Speed Forme",
-        "formCode": "S"
+        "formCode": "Co",
+        "class": "cap"
       }
     ],
     "original-alola": [
       {
         "speciesId": 25,
         "label": "Original Cap",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Hoenn Cap",
-        "formCode": "H"
+        "formCode": "H",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Sinnoh Cap",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Unova Cap",
-        "formCode": "U"
+        "formCode": "U",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Kalos Cap",
-        "formCode": "K"
+        "formCode": "K",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Alola Cap",
-        "formCode": "A"
-      },
-      {
-        "speciesId": 80,
-        "label": "Mega Slowbro",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 65,
-        "label": "Mega Alakazam",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 94,
-        "label": "Mega Gengar",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 741,
-        "label": "Pom-Pom Style",
-        "formCode": "Po"
-      },
-      {
-        "speciesId": 741,
-        "label": "Pa'u Style",
-        "formCode": "Pa"
-      },
-      {
-        "speciesId": 741,
-        "label": "Baile Style",
-        "formCode": null
-      },
-      {
-        "speciesId": 741,
-        "label": "Sensu Style",
-        "formCode": "Se"
-      },
-      {
-        "speciesId": 130,
-        "label": "Mega Gyarados",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 302,
-        "label": "Mega Sableye",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 745,
-        "label": "Midday Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 745,
-        "label": "Midnight Form",
-        "formCode": "Mn"
-      },
-      {
-        "speciesId": 746,
-        "label": "Solo Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 746,
-        "label": "School Form",
-        "formCode": "Sc"
-      },
-      {
-        "speciesId": 373,
-        "label": "Mega Salamence",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 115,
-        "label": "Mega Kangaskhan",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 127,
-        "label": "Mega Pinsir",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 351,
-        "label": "Normal",
-        "formCode": null
-      },
-      {
-        "speciesId": 351,
-        "label": "Sunny Form",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 351,
-        "label": "Rainy Form",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 351,
-        "label": "Snowy Form",
-        "formCode": "H"
+        "formCode": "A",
+        "class": "cap"
       },
       {
         "speciesId": 773,
         "label": "Type: Normal",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fighting",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Flying",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Poison",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ground",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Rock",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Bug",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ghost",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Steel",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fire",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Water",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Grass",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Electric",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Psychic",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ice",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Dragon",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Dark",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fairy",
-        "formCode": null
-      },
-      {
-        "speciesId": 718,
-        "label": "10% Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 718,
-        "label": "50% Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 718,
-        "label": "Complete Forme",
-        "formCode": "C"
-      },
-      {
-        "speciesId": 774,
-        "label": "Meteor Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 774,
-        "label": "Red Core",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 774,
-        "label": "Orange Core",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 774,
-        "label": "Yellow Core",
-        "formCode": "Y"
-      },
-      {
-        "speciesId": 774,
-        "label": "Green Core",
-        "formCode": "G"
-      },
-      {
-        "speciesId": 774,
-        "label": "Blue Core",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 774,
-        "label": "Indigo Core",
-        "formCode": "I"
-      },
-      {
-        "speciesId": 774,
-        "label": "Violet Core",
-        "formCode": "V"
-      },
-      {
-        "speciesId": 376,
-        "label": "Mega Metagross",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 445,
-        "label": "Mega Garchomp",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 359,
-        "label": "Mega Absol",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 362,
-        "label": "Mega Glalie",
-        "formCode": "M"
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 422,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "West Sea",
-        "formCode": null
-      },
-      {
-        "speciesId": 319,
-        "label": "Mega Sharpedo",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 212,
-        "label": "Mega Scizor",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 448,
-        "label": "Mega Lucario",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 142,
-        "label": "Mega Aerodactyl",
-        "formCode": "M"
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 801,
         "label": "Original Color",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       }
     ],
     "updated-alola": [
       {
-        "speciesId": 428,
-        "label": "Mega Lopunny",
-        "formCode": "M"
-      },
-      {
         "speciesId": 676,
         "label": "Natural Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Heart Trim",
-        "formCode": "He"
+        "formCode": "He",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Star Trim",
-        "formCode": "St"
+        "formCode": "St",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Diamond Trim",
-        "formCode": "Di"
+        "formCode": "Di",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Debutante Trim",
-        "formCode": "De"
+        "formCode": "De",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Matron Trim",
-        "formCode": "Ma"
+        "formCode": "Ma",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Dandy Trim",
-        "formCode": "Da"
+        "formCode": "Da",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "La Reine Trim",
-        "formCode": "La"
+        "formCode": "La",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Kabuki Trim",
-        "formCode": "Ka"
+        "formCode": "Ka",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Pharaoh Trim",
-        "formCode": "Ph"
+        "formCode": "Ph",
+        "class": "cosmetic"
       },
       {
         "speciesId": 25,
         "label": "Original Cap",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Hoenn Cap",
-        "formCode": "H"
+        "formCode": "H",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Sinnoh Cap",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Unova Cap",
-        "formCode": "U"
+        "formCode": "U",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Kalos Cap",
-        "formCode": "K"
+        "formCode": "K",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Alola Cap",
-        "formCode": "A"
+        "formCode": "A",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Partner Cap",
-        "formCode": "P"
-      },
-      {
-        "speciesId": 80,
-        "label": "Mega Slowbro",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 65,
-        "label": "Mega Alakazam",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 94,
-        "label": "Mega Gengar",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 741,
-        "label": "Pom-Pom Style",
-        "formCode": "Po"
-      },
-      {
-        "speciesId": 741,
-        "label": "Pa'u Style",
-        "formCode": "Pa"
-      },
-      {
-        "speciesId": 741,
-        "label": "Baile Style",
-        "formCode": null
-      },
-      {
-        "speciesId": 741,
-        "label": "Sensu Style",
-        "formCode": "Se"
+        "formCode": "P",
+        "class": "cap"
       },
       {
         "speciesId": 669,
         "label": "Red Flower",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Yellow Flower",
-        "formCode": "Y"
+        "formCode": "Y",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Orange Flower",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Blue Flower",
-        "formCode": "B"
+        "formCode": "B",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "White Flower",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 670,
+        "label": "Yellow Flower",
+        "formCode": "Y",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "Orange Flower",
+        "formCode": "O",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "Blue Flower",
+        "formCode": "B",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "White Flower",
+        "formCode": "W",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 671,
         "label": "Red Flower",
-        "formCode": null
-      },
-      {
-        "speciesId": 670,
-        "label": "Yellow Flower",
-        "formCode": "Y"
-      },
-      {
-        "speciesId": 670,
-        "label": "Orange Flower",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 670,
-        "label": "Blue Flower",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 670,
-        "label": "White Flower",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 670,
-        "label": "Eternal Flower",
-        "formCode": "E"
-      },
-      {
-        "speciesId": 671,
-        "label": "Red Flower",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Yellow Flower",
-        "formCode": "Y"
+        "formCode": "Y",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Orange Flower",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Blue Flower",
-        "formCode": "B"
+        "formCode": "B",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "White Flower",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 130,
-        "label": "Mega Gyarados",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 302,
-        "label": "Mega Sableye",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 303,
-        "label": "Mega Mawile",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 745,
-        "label": "Midday Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 745,
-        "label": "Midnight Form",
-        "formCode": "Mn"
-      },
-      {
-        "speciesId": 745,
-        "label": "Dusk Form",
-        "formCode": "D"
-      },
-      {
-        "speciesId": 746,
-        "label": "Solo Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 746,
-        "label": "School Form",
-        "formCode": "Sc"
-      },
-      {
-        "speciesId": 373,
-        "label": "Mega Salamence",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 181,
-        "label": "Mega Ampharos",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 550,
-        "label": "Red-Striped Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 550,
-        "label": "Blue-Striped Form",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 115,
-        "label": "Mega Kangaskhan",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 127,
-        "label": "Mega Pinsir",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 351,
-        "label": "Normal",
-        "formCode": null
-      },
-      {
-        "speciesId": 351,
-        "label": "Sunny Form",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 351,
-        "label": "Rainy Form",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 351,
-        "label": "Snowy Form",
-        "formCode": "H"
-      },
-      {
-        "speciesId": 248,
-        "label": "Mega Tyranitar",
-        "formCode": "M"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 773,
         "label": "Type: Normal",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fighting",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Flying",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Poison",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ground",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Rock",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Bug",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ghost",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Steel",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fire",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Water",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Grass",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Electric",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Psychic",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ice",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Dragon",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Dark",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fairy",
-        "formCode": null
-      },
-      {
-        "speciesId": 718,
-        "label": "10% Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 718,
-        "label": "50% Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 718,
-        "label": "Complete Forme",
-        "formCode": "C"
-      },
-      {
-        "speciesId": 774,
-        "label": "Meteor Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 774,
-        "label": "Red Core",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 774,
-        "label": "Orange Core",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 774,
-        "label": "Yellow Core",
-        "formCode": "Y"
-      },
-      {
-        "speciesId": 774,
-        "label": "Green Core",
-        "formCode": "G"
-      },
-      {
-        "speciesId": 774,
-        "label": "Blue Core",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 774,
-        "label": "Indigo Core",
-        "formCode": "I"
-      },
-      {
-        "speciesId": 774,
-        "label": "Violet Core",
-        "formCode": "V"
-      },
-      {
-        "speciesId": 376,
-        "label": "Mega Metagross",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 229,
-        "label": "Mega Houndoom",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 310,
-        "label": "Mega Manectric",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 445,
-        "label": "Mega Garchomp",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 354,
-        "label": "Mega Banette",
-        "formCode": "M"
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 592,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 592,
         "label": "Female",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 359,
-        "label": "Mega Absol",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 362,
-        "label": "Mega Glalie",
-        "formCode": "M"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "West Sea",
-        "formCode": null
-      },
-      {
-        "speciesId": 319,
-        "label": "Mega Sharpedo",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 212,
-        "label": "Mega Scizor",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 214,
-        "label": "Mega Heracross",
-        "formCode": "M"
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 448,
-        "label": "Mega Lucario",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 142,
-        "label": "Mega Aerodactyl",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 800,
-        "label": "Dusk Mane",
-        "formCode": "DM"
-      },
-      {
-        "speciesId": 800,
-        "label": "Dawn Wings",
-        "formCode": "DW"
-      },
-      {
-        "speciesId": 800,
-        "label": "Ultra Necrozma",
-        "formCode": "U"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 801,
         "label": "Original Color",
-        "formCode": "O"
-      }
-    ],
-    "letsgo-kanto": [
-      {
-        "speciesId": 3,
-        "label": "Mega Venusaur",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 6,
-        "label": "Mega Charizard X",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 6,
-        "label": "Mega Charizard Y",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 9,
-        "label": "Mega Blastoise",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 15,
-        "label": "Mega Beedrill",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 18,
-        "label": "Mega Pidgeot",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 65,
-        "label": "Mega Alakazam",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 80,
-        "label": "Mega Slowbro",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 94,
-        "label": "Mega Gengar",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 115,
-        "label": "Mega Kangaskhan",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 127,
-        "label": "Mega Pinsir",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 130,
-        "label": "Mega Gyarados",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 142,
-        "label": "Mega Aerodactyl",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 150,
-        "label": "Mega Mewtwo X",
-        "formCode": "M"
-      },
-      {
-        "speciesId": 150,
-        "label": "Mega Mewtwo Y",
-        "formCode": "M"
+        "formCode": "O",
+        "class": "cosmetic"
       }
     ],
     "galar": [
       {
         "speciesId": 521,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 521,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 421,
-        "label": "Overcast Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 421,
-        "label": "Sunshine Form",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 550,
-        "label": "Red-Striped Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 550,
-        "label": "Blue-Striped Form",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 746,
-        "label": "Solo Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 746,
-        "label": "School Form",
-        "formCode": "Sc"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Vanilla Cream",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Ruby Cream",
-        "formCode": "RuC"
+        "formCode": "RuC",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Matcha Cream",
-        "formCode": "MaC"
+        "formCode": "MaC",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Mint Cream",
-        "formCode": "MiC"
+        "formCode": "MiC",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Lemon Cream",
-        "formCode": "LeC"
+        "formCode": "LeC",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Salted Cream",
-        "formCode": "SaC"
+        "formCode": "SaC",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Ruby Swirl",
-        "formCode": "RuS"
+        "formCode": "RuS",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Caramel Swirl",
-        "formCode": "CaS"
+        "formCode": "CaS",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Rainbow Swirl",
-        "formCode": "RaS"
+        "formCode": "RaS",
+        "class": "cosmetic"
       },
       {
         "speciesId": 25,
         "label": "Original Cap",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Hoenn Cap",
-        "formCode": "H"
+        "formCode": "H",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Sinnoh Cap",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Unova Cap",
-        "formCode": "U"
+        "formCode": "U",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Kalos Cap",
-        "formCode": "K"
+        "formCode": "K",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Alola Cap",
-        "formCode": "A"
+        "formCode": "A",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Partner Cap",
-        "formCode": "P"
+        "formCode": "P",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "World Cap",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 678,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 678,
-        "label": "Female",
-        "formCode": "F"
+        "formCode": "W",
+        "class": "cap"
       },
       {
         "speciesId": 422,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 592,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 592,
         "label": "Female",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 845,
-        "label": "Gulping Form",
-        "formCode": "Gu"
-      },
-      {
-        "speciesId": 845,
-        "label": "Gorging Form",
-        "formCode": "Go"
-      },
-      {
-        "speciesId": 849,
-        "label": "Low Key Form",
-        "formCode": "L"
-      },
-      {
-        "speciesId": 681,
-        "label": "Shield Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 681,
-        "label": "Blade Forme",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 876,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 876,
-        "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 877,
-        "label": "Full Belly Mode",
-        "formCode": null
-      },
-      {
-        "speciesId": 877,
-        "label": "Hangry Mode",
-        "formCode": "H"
-      },
-      {
-        "speciesId": 555,
-        "label": "Zen Mode",
-        "formCode": "Z"
-      },
-      {
-        "speciesId": 875,
-        "label": "Ice Face",
-        "formCode": null
-      },
-      {
-        "speciesId": 875,
-        "label": "Noice Face",
-        "formCode": "N"
-      },
-      {
-        "speciesId": 479,
-        "label": "Rotom",
-        "formCode": null
-      },
-      {
-        "speciesId": 479,
-        "label": "Heat Rotom",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 479,
-        "label": "Wash Rotom",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 479,
-        "label": "Frost Rotom",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 479,
-        "label": "Fan Rotom",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 479,
-        "label": "Mow Rotom",
-        "formCode": "L"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 773,
         "label": "Type: Normal",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fighting",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Flying",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Poison",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ground",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Rock",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Bug",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ghost",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Steel",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fire",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Water",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Grass",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Electric",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Psychic",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Ice",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Dragon",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Dark",
-        "formCode": null
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 773,
         "label": "Type: Fairy",
-        "formCode": null
-      },
-      {
-        "speciesId": 888,
-        "label": "Hero of Many Battles",
-        "formCode": null
-      },
-      {
-        "speciesId": 888,
-        "label": "Crowned Sword",
-        "formCode": "C"
-      },
-      {
-        "speciesId": 889,
-        "label": "Hero of Many Battles",
-        "formCode": null
-      },
-      {
-        "speciesId": 889,
-        "label": "Crowned Shield",
-        "formCode": "C"
+        "formCode": null,
+        "class": "excluded"
       },
       {
         "speciesId": 890,
         "label": "Eternamax",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "excluded"
       }
     ],
     "isle-of-armor": [
       {
         "speciesId": 25,
         "label": "Original Cap",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Hoenn Cap",
-        "formCode": "H"
+        "formCode": "H",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Sinnoh Cap",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Unova Cap",
-        "formCode": "U"
+        "formCode": "U",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Kalos Cap",
-        "formCode": "K"
+        "formCode": "K",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Alola Cap",
-        "formCode": "A"
+        "formCode": "A",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Partner Cap",
-        "formCode": "P"
+        "formCode": "P",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "World Cap",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 845,
-        "label": "Gulping Form",
-        "formCode": "Gu"
-      },
-      {
-        "speciesId": 845,
-        "label": "Gorging Form",
-        "formCode": "Go"
-      },
-      {
-        "speciesId": 892,
-        "label": "Single Strike Style",
-        "formCode": null
-      },
-      {
-        "speciesId": 892,
-        "label": "Rapid Strike Style",
-        "formCode": null
-      },
-      {
-        "speciesId": 877,
-        "label": "Full Belly Mode",
-        "formCode": null
-      },
-      {
-        "speciesId": 877,
-        "label": "Hangry Mode",
-        "formCode": "H"
-      },
-      {
-        "speciesId": 746,
-        "label": "Solo Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 746,
-        "label": "School Form",
-        "formCode": "Sc"
-      },
-      {
-        "speciesId": 745,
-        "label": "Midday Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 745,
-        "label": "Midnight Form",
-        "formCode": "Mn"
-      },
-      {
-        "speciesId": 745,
-        "label": "Dusk Form",
-        "formCode": "D"
+        "formCode": "W",
+        "class": "cap"
       },
       {
         "speciesId": 592,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 592,
         "label": "Female",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 593,
         "label": "Female",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 893,
         "label": "Dada",
-        "formCode": "D"
-      }
-    ],
-    "crown-tundra": [
-      {
-        "speciesId": 550,
-        "label": "Red-Striped Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 550,
-        "label": "Blue-Striped Form",
-        "formCode": "B"
-      },
-      {
-        "speciesId": 875,
-        "label": "Ice Face",
-        "formCode": null
-      },
-      {
-        "speciesId": 875,
-        "label": "Noice Face",
-        "formCode": "N"
-      },
-      {
-        "speciesId": 555,
-        "label": "Zen Mode",
-        "formCode": "Z"
-      },
-      {
-        "speciesId": 877,
-        "label": "Full Belly Mode",
-        "formCode": null
-      },
-      {
-        "speciesId": 877,
-        "label": "Hangry Mode",
-        "formCode": "H"
-      },
-      {
-        "speciesId": 876,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 876,
-        "label": "Female",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 898,
-        "label": "Ice Rider",
-        "formCode": "I"
-      },
-      {
-        "speciesId": 898,
-        "label": "Shadow Rider",
-        "formCode": "S"
+        "formCode": "D",
+        "class": "cosmetic"
       }
     ],
     "hisui": [
       {
         "speciesId": 412,
         "label": "Plant Cloak",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Sandy Cloak",
-        "formCode": "G"
+        "formCode": "G",
+        "class": "cosmetic"
       },
       {
         "speciesId": 412,
         "label": "Trash Cloak",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 413,
-        "label": "Plant Cloak",
-        "formCode": null
-      },
-      {
-        "speciesId": 413,
-        "label": "Sandy Cloak",
-        "formCode": "G"
-      },
-      {
-        "speciesId": 413,
-        "label": "Trash Cloak",
-        "formCode": "S"
-      },
-      {
-        "speciesId": 421,
-        "label": "Overcast Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 421,
-        "label": "Sunshine Form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "East Sea",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "B"
+        "formCode": "B",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "C"
+        "formCode": "C",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "D"
+        "formCode": "D",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "E"
+        "formCode": "E",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "F"
+        "formCode": "F",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "G"
+        "formCode": "G",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "H"
+        "formCode": "H",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "I"
+        "formCode": "I",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "J"
+        "formCode": "J",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "K"
+        "formCode": "K",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "L"
+        "formCode": "L",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "M"
+        "formCode": "M",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "N"
+        "formCode": "N",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "O"
+        "formCode": "O",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "P"
+        "formCode": "P",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Q"
+        "formCode": "Q",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "R"
+        "formCode": "R",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "S"
+        "formCode": "S",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "T"
+        "formCode": "T",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "U"
+        "formCode": "U",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "V"
+        "formCode": "V",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "W"
+        "formCode": "W",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "X"
+        "formCode": "X",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Y"
+        "formCode": "Y",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "Z"
+        "formCode": "Z",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "EX"
+        "formCode": "EX",
+        "class": "cosmetic"
       },
       {
         "speciesId": 201,
         "label": "One form",
-        "formCode": "QU"
-      },
-      {
-        "speciesId": 902,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 902,
-        "label": "Female",
-        "formCode": "_f"
-      },
-      {
-        "speciesId": 479,
-        "label": "Rotom",
-        "formCode": null
-      },
-      {
-        "speciesId": 479,
-        "label": "Heat Rotom",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 479,
-        "label": "Wash Rotom",
-        "formCode": "W"
-      },
-      {
-        "speciesId": 479,
-        "label": "Frost Rotom",
-        "formCode": "R"
-      },
-      {
-        "speciesId": 479,
-        "label": "Fan Rotom",
-        "formCode": "F"
-      },
-      {
-        "speciesId": 479,
-        "label": "Mow Rotom",
-        "formCode": "L"
-      },
-      {
-        "speciesId": 641,
-        "label": "Incarnate Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 641,
-        "label": "Therian Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 642,
-        "label": "Incarnate Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 642,
-        "label": "Therian Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 645,
-        "label": "Incarnate Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 645,
-        "label": "Therian Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 905,
-        "label": "Incarnate Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 905,
-        "label": "Therian Forme",
-        "formCode": "T"
-      },
-      {
-        "speciesId": 483,
-        "label": "Origin Forme",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 484,
-        "label": "Origin Forme",
-        "formCode": "O"
-      },
-      {
-        "speciesId": 487,
-        "label": "Altered Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 487,
-        "label": "Origin Forme",
-        "formCode": "O"
+        "formCode": "QU",
+        "class": "cosmetic"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": null
+        "formCode": "Fighting",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Fighting"
+        "formCode": "Flying",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Flying"
+        "formCode": "Poison",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Poison"
+        "formCode": "Ground",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Ground"
+        "formCode": "Rock",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Rock"
+        "formCode": "Bug",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Bug"
+        "formCode": "Ghost",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Ghost"
+        "formCode": "Steel",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Steel"
+        "formCode": "Fire",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Fire"
+        "formCode": "Water",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Water"
+        "formCode": "Grass",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Grass"
+        "formCode": "Electric",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Electric"
+        "formCode": "Psychic",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Psychic"
+        "formCode": "Ice",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Ice"
+        "formCode": "Dragon",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Dragon"
+        "formCode": "Dark",
+        "class": "excluded"
       },
       {
         "speciesId": 493,
         "label": "Arceus",
-        "formCode": "Dark"
-      },
-      {
-        "speciesId": 493,
-        "label": "Arceus",
-        "formCode": "Fairy"
-      },
-      {
-        "speciesId": 492,
-        "label": "Land Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 492,
-        "label": "Sky Forme",
-        "formCode": "S"
+        "formCode": "Fairy",
+        "class": "excluded"
       }
     ],
     "paldea": [
       {
-        "speciesId": 916,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 916,
-        "label": "Female",
-        "formCode": "-Female"
-      },
-      {
         "speciesId": 666,
         "label": "Icy Snow Pattern",
-        "formCode": "-Icy Snow"
+        "formCode": "-Icy Snow",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Polar Pattern",
-        "formCode": "-Polar"
+        "formCode": "-Polar",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Tundra Pattern",
-        "formCode": "-Tundra"
+        "formCode": "-Tundra",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Continental Pattern",
-        "formCode": "-Continental"
+        "formCode": "-Continental",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Garden Pattern",
-        "formCode": "-Garden"
+        "formCode": "-Garden",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Elegant Pattern",
-        "formCode": "-Elegant"
+        "formCode": "-Elegant",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Meadow Pattern",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Modern Pattern",
-        "formCode": "-Modern"
+        "formCode": "-Modern",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Marine Pattern",
-        "formCode": "-Marine"
+        "formCode": "-Marine",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Archipelago Pattern",
-        "formCode": "-Archipelago"
+        "formCode": "-Archipelago",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "High Plains Pattern",
-        "formCode": "-High Plains"
+        "formCode": "-High Plains",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Sandstorm Pattern",
-        "formCode": "-Sandstorm"
+        "formCode": "-Sandstorm",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "River Pattern",
-        "formCode": "-River"
+        "formCode": "-River",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Monsoon Pattern",
-        "formCode": "-Monsoon"
+        "formCode": "-Monsoon",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Savanna Pattern",
-        "formCode": "-Savanna"
+        "formCode": "-Savanna",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Sun Pattern",
-        "formCode": "-Sun"
+        "formCode": "-Sun",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Ocean Pattern",
-        "formCode": "-Ocean"
+        "formCode": "-Ocean",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Jungle Pattern",
-        "formCode": "-Jungle"
+        "formCode": "-Jungle",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Fancy Pattern",
-        "formCode": "-Fancy"
+        "formCode": "-Fancy",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Poké Ball Pattern",
-        "formCode": "-Poké Ball"
+        "formCode": "-Poké Ball",
+        "class": "cosmetic"
       },
       {
         "speciesId": 925,
         "label": "Family of Three",
-        "formCode": "-Three"
+        "formCode": "-Three",
+        "class": "cosmetic"
       },
       {
         "speciesId": 925,
         "label": "Family of Four",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 25,
         "label": "Original Cap",
-        "formCode": "-Original"
+        "formCode": "-Original",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Hoenn Cap",
-        "formCode": "-Hoenn"
+        "formCode": "-Hoenn",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Sinnoh Cap",
-        "formCode": "-Sinnoh"
+        "formCode": "-Sinnoh",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Unova Cap",
-        "formCode": "-Unova"
+        "formCode": "-Unova",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Kalos Cap",
-        "formCode": "-Kalos"
+        "formCode": "-Kalos",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Alola Cap",
-        "formCode": "-Alola"
+        "formCode": "-Alola",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Partner Cap",
-        "formCode": "-Partner"
+        "formCode": "-Partner",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "World Cap",
-        "formCode": "-World"
-      },
-      {
-        "speciesId": 745,
-        "label": "Midday Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 745,
-        "label": "Midnight Form",
-        "formCode": "-Midnight"
-      },
-      {
-        "speciesId": 745,
-        "label": "Dusk Form",
-        "formCode": "-Dusk"
-      },
-      {
-        "speciesId": 741,
-        "label": "Baile Style",
-        "formCode": null
-      },
-      {
-        "speciesId": 741,
-        "label": "Pom-Pom Style",
-        "formCode": "-Pom-Pom"
-      },
-      {
-        "speciesId": 741,
-        "label": "Pa'u Style",
-        "formCode": "-Pa'u"
-      },
-      {
-        "speciesId": 741,
-        "label": "Sensu Style",
-        "formCode": "-Sensu"
-      },
-      {
-        "speciesId": 931,
-        "label": "Green Plumage",
-        "formCode": null
+        "formCode": "-World",
+        "class": "cap"
       },
       {
         "speciesId": 931,
         "label": "Blue Plumage",
-        "formCode": "-Blue"
-      },
-      {
-        "speciesId": 931,
-        "label": "Yellow Plumage",
-        "formCode": "-Yellow"
-      },
-      {
-        "speciesId": 931,
-        "label": "White Plumage",
-        "formCode": "-White"
-      },
-      {
-        "speciesId": 550,
-        "label": "Red-Striped Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 550,
-        "label": "Blue-Striped Form",
-        "formCode": "-Blue"
+        "formCode": "-Blue",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Red Flower",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Yellow Flower",
-        "formCode": "-Yellow"
+        "formCode": "-Yellow",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Orange Flower",
-        "formCode": "-Orange"
+        "formCode": "-Orange",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Blue Flower",
-        "formCode": "-Blue"
+        "formCode": "-Blue",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "White Flower",
-        "formCode": "-White"
+        "formCode": "-White",
+        "class": "cosmetic"
       },
       {
         "speciesId": 670,
+        "label": "Yellow Flower",
+        "formCode": "-Yellow",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "Orange Flower",
+        "formCode": "-Orange",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "Blue Flower",
+        "formCode": "-Blue",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "White Flower",
+        "formCode": "-White",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 671,
         "label": "Red Flower",
-        "formCode": null
-      },
-      {
-        "speciesId": 670,
-        "label": "Yellow Flower",
-        "formCode": "-Yellow"
-      },
-      {
-        "speciesId": 670,
-        "label": "Orange Flower",
-        "formCode": "-Orange"
-      },
-      {
-        "speciesId": 670,
-        "label": "Blue Flower",
-        "formCode": "-Blue"
-      },
-      {
-        "speciesId": 670,
-        "label": "White Flower",
-        "formCode": "-White"
-      },
-      {
-        "speciesId": 671,
-        "label": "Red Flower",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Yellow Flower",
-        "formCode": "-Yellow"
+        "formCode": "-Yellow",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Orange Flower",
-        "formCode": "-Orange"
+        "formCode": "-Orange",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Blue Flower",
-        "formCode": "-Blue"
+        "formCode": "-Blue",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "White Flower",
-        "formCode": "-White"
+        "formCode": "-White",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Spring Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Summer Form",
-        "formCode": "-Summer"
+        "formCode": "-Summer",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Autumn Form",
-        "formCode": "-Autumn"
+        "formCode": "-Autumn",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Winter Form",
-        "formCode": "-Winter"
+        "formCode": "-Winter",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Spring Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Summer Form",
-        "formCode": "-Summer"
+        "formCode": "-Summer",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Autumn Form",
-        "formCode": "-Autumn"
+        "formCode": "-Autumn",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Winter Form",
-        "formCode": "-Winter"
-      },
-      {
-        "speciesId": 849,
-        "label": "Low Key Form",
-        "formCode": "-Low Key"
+        "formCode": "-Winter",
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Female",
-        "formCode": "-Female"
-      },
-      {
-        "speciesId": 876,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 876,
-        "label": "Female",
-        "formCode": "-Female"
-      },
-      {
-        "speciesId": 964,
-        "label": "Zero Form",
-        "formCode": "-Zero"
-      },
-      {
-        "speciesId": 964,
-        "label": "Hero Form",
-        "formCode": "-Hero"
-      },
-      {
-        "speciesId": 479,
-        "label": "Rotom",
-        "formCode": null
-      },
-      {
-        "speciesId": 479,
-        "label": "Heat Rotom",
-        "formCode": "-Heat"
-      },
-      {
-        "speciesId": 479,
-        "label": "Wash Rotom",
-        "formCode": "-Wash"
-      },
-      {
-        "speciesId": 479,
-        "label": "Frost Rotom",
-        "formCode": "-Frost"
-      },
-      {
-        "speciesId": 479,
-        "label": "Fan Rotom",
-        "formCode": "-Fan"
-      },
-      {
-        "speciesId": 479,
-        "label": "Mow Rotom",
-        "formCode": "-Mow"
-      },
-      {
-        "speciesId": 875,
-        "label": "Ice Face",
-        "formCode": null
-      },
-      {
-        "speciesId": 875,
-        "label": "Noice Face",
-        "formCode": "-Noice"
+        "formCode": "-Female",
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 422,
         "label": "East Sea",
-        "formCode": "-East"
+        "formCode": "-East",
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "West Sea",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 423,
         "label": "East Sea",
-        "formCode": "-East"
+        "formCode": "-East",
+        "class": "cosmetic"
       },
       {
         "speciesId": 978,
         "label": "Curly Form",
-        "formCode": "-Curly"
+        "formCode": "-Curly",
+        "class": "cosmetic"
       },
       {
         "speciesId": 978,
         "label": "Droopy Form",
-        "formCode": "-Droopy"
+        "formCode": "-Droopy",
+        "class": "cosmetic"
       },
       {
         "speciesId": 978,
         "label": "Stretchy Form",
-        "formCode": "-Stretchy"
-      },
-      {
-        "speciesId": 999,
-        "label": "Chest Form",
-        "formCode": "-Chest"
-      },
-      {
-        "speciesId": 999,
-        "label": "Roaming Form",
-        "formCode": "-Roaming"
+        "formCode": "-Stretchy",
+        "class": "cosmetic"
       },
       {
         "speciesId": 1007,
         "label": "Apex Build",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 1008,
         "label": "Ultimate Mode",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       }
     ],
     "kitakami": [
       {
         "speciesId": 25,
         "label": "Original Cap",
-        "formCode": "-Original"
+        "formCode": "-Original",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Hoenn Cap",
-        "formCode": "-Hoenn"
+        "formCode": "-Hoenn",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Sinnoh Cap",
-        "formCode": "-Sinnoh"
+        "formCode": "-Sinnoh",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Unova Cap",
-        "formCode": "-Unova"
+        "formCode": "-Unova",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Kalos Cap",
-        "formCode": "-Kalos"
+        "formCode": "-Kalos",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Alola Cap",
-        "formCode": "-Alola"
+        "formCode": "-Alola",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "Partner Cap",
-        "formCode": "-Partner"
+        "formCode": "-Partner",
+        "class": "cap"
       },
       {
         "speciesId": 25,
         "label": "World Cap",
-        "formCode": "-World"
-      },
-      {
-        "speciesId": 745,
-        "label": "Midday Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 745,
-        "label": "Midnight Form",
-        "formCode": "-Midnight"
-      },
-      {
-        "speciesId": 745,
-        "label": "Dusk Form",
-        "formCode": "-Dusk"
-      },
-      {
-        "speciesId": 877,
-        "label": "Full Belly Mode",
-        "formCode": null
-      },
-      {
-        "speciesId": 877,
-        "label": "Hangry Mode",
-        "formCode": "-Hangry"
+        "formCode": "-World",
+        "class": "cap"
       },
       {
         "speciesId": 925,
         "label": "Family of Three",
-        "formCode": "-Three"
+        "formCode": "-Three",
+        "class": "cosmetic"
       },
       {
         "speciesId": 925,
         "label": "Family of Four",
-        "formCode": null
-      },
-      {
-        "speciesId": 741,
-        "label": "Baile Style",
-        "formCode": null
-      },
-      {
-        "speciesId": 741,
-        "label": "Pom-Pom Style",
-        "formCode": "-Pom-Pom"
-      },
-      {
-        "speciesId": 741,
-        "label": "Pa'u Style",
-        "formCode": "-Pa'u"
-      },
-      {
-        "speciesId": 741,
-        "label": "Sensu Style",
-        "formCode": "-Sensu"
-      },
-      {
-        "speciesId": 845,
-        "label": "Gulping Form",
-        "formCode": "-Gulping"
-      },
-      {
-        "speciesId": 845,
-        "label": "Gorging Form",
-        "formCode": "-Gorging"
-      },
-      {
-        "speciesId": 876,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 876,
-        "label": "Female",
-        "formCode": "-Female"
-      },
-      {
-        "speciesId": 902,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 902,
-        "label": "Female",
-        "formCode": "-Female"
-      },
-      {
-        "speciesId": 1017,
-        "label": "Teal Mask",
-        "formCode": null
-      },
-      {
-        "speciesId": 1017,
-        "label": "Wellspring Mask",
-        "formCode": "-Wellspring Mask"
-      },
-      {
-        "speciesId": 1017,
-        "label": "Hearthflame Mask",
-        "formCode": "-Hearthflame Mask"
-      },
-      {
-        "speciesId": 1017,
-        "label": "Cornerstone Mask",
-        "formCode": "-Cornerstone Mask"
+        "formCode": null,
+        "class": "cosmetic"
       }
     ],
     "blueberry": [
       {
         "speciesId": 668,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Female",
-        "formCode": "-Female"
+        "formCode": "-Female",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Spring Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Summer Form",
-        "formCode": "-Summer"
+        "formCode": "-Summer",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Autumn Form",
-        "formCode": "-Autumn"
+        "formCode": "-Autumn",
+        "class": "cosmetic"
       },
       {
         "speciesId": 585,
         "label": "Winter Form",
-        "formCode": "-Winter"
+        "formCode": "-Winter",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Spring Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Summer Form",
-        "formCode": "-Summer"
+        "formCode": "-Summer",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Autumn Form",
-        "formCode": "-Autumn"
+        "formCode": "-Autumn",
+        "class": "cosmetic"
       },
       {
         "speciesId": 586,
         "label": "Winter Form",
-        "formCode": "-Winter"
-      },
-      {
-        "speciesId": 479,
-        "label": "Rotom",
-        "formCode": null
-      },
-      {
-        "speciesId": 479,
-        "label": "Heat Rotom",
-        "formCode": "-Heat"
-      },
-      {
-        "speciesId": 479,
-        "label": "Wash Rotom",
-        "formCode": "-Wash"
-      },
-      {
-        "speciesId": 479,
-        "label": "Frost Rotom",
-        "formCode": "-Frost"
-      },
-      {
-        "speciesId": 479,
-        "label": "Fan Rotom",
-        "formCode": "-Fan"
-      },
-      {
-        "speciesId": 479,
-        "label": "Mow Rotom",
-        "formCode": "-Mow"
+        "formCode": "-Winter",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Vanilla Cream",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Ruby Cream",
-        "formCode": "-Ruby Cream"
+        "formCode": "-Ruby Cream",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Matcha Cream",
-        "formCode": "-Matcha Cream"
+        "formCode": "-Matcha Cream",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Mint Cream",
-        "formCode": "-Mint Cream"
+        "formCode": "-Mint Cream",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Lemon Cream",
-        "formCode": "-Lemon Cream"
+        "formCode": "-Lemon Cream",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Salted Cream",
-        "formCode": "-Salted Cream"
+        "formCode": "-Salted Cream",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Ruby Swirl",
-        "formCode": "-Ruby Swirl"
+        "formCode": "-Ruby Swirl",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Caramel Swirl",
-        "formCode": "-Caramel Swirl"
+        "formCode": "-Caramel Swirl",
+        "class": "cosmetic"
       },
       {
         "speciesId": 869,
         "label": "Rainbow Swirl",
-        "formCode": "-Rainbow Swirl"
-      },
-      {
-        "speciesId": 741,
-        "label": "Baile Style",
-        "formCode": null
-      },
-      {
-        "speciesId": 741,
-        "label": "Pom-Pom Style",
-        "formCode": "-Pom-Pom"
-      },
-      {
-        "speciesId": 741,
-        "label": "Pa'u Style",
-        "formCode": "-Pa'u"
-      },
-      {
-        "speciesId": 741,
-        "label": "Sensu Style",
-        "formCode": "-Sensu"
-      },
-      {
-        "speciesId": 678,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 678,
-        "label": "Female",
-        "formCode": "-Female"
-      },
-      {
-        "speciesId": 774,
-        "label": "Meteor Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 774,
-        "label": "Red Core",
-        "formCode": "-Red"
-      },
-      {
-        "speciesId": 774,
-        "label": "Orange Core",
-        "formCode": "-Orange"
-      },
-      {
-        "speciesId": 774,
-        "label": "Yellow Core",
-        "formCode": "-Yellow"
-      },
-      {
-        "speciesId": 774,
-        "label": "Green Core",
-        "formCode": "-Green"
-      },
-      {
-        "speciesId": 774,
-        "label": "Blue Core",
-        "formCode": "-Blue"
-      },
-      {
-        "speciesId": 774,
-        "label": "Indigo Core",
-        "formCode": "-Indigo"
-      },
-      {
-        "speciesId": 774,
-        "label": "Violet Core",
-        "formCode": "-Violet"
-      },
-      {
-        "speciesId": 1024,
-        "label": "Normal Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 1024,
-        "label": "Terastal Form",
-        "formCode": "-Terastal"
-      },
-      {
-        "speciesId": 1024,
-        "label": "Stellar Form",
-        "formCode": "-Stellar"
+        "formCode": "-Rainbow Swirl",
+        "class": "cosmetic"
       }
     ],
     "lumiose-city": [
       {
         "speciesId": 666,
         "label": "Icy Snow Pattern",
-        "formCode": "-Icy Snow"
+        "formCode": "-Icy Snow",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Polar Pattern",
-        "formCode": "-Polar"
+        "formCode": "-Polar",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Tundra Pattern",
-        "formCode": "-Tundra"
+        "formCode": "-Tundra",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Continental Pattern",
-        "formCode": "-Continental"
+        "formCode": "-Continental",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Garden Pattern",
-        "formCode": "-Garden"
+        "formCode": "-Garden",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Elegant Pattern",
-        "formCode": "-Elegant"
+        "formCode": "-Elegant",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Meadow Pattern",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Modern Pattern",
-        "formCode": "-Modern"
+        "formCode": "-Modern",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Marine Pattern",
-        "formCode": "-Marine"
+        "formCode": "-Marine",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Archipelago Pattern",
-        "formCode": "-Archipelago"
+        "formCode": "-Archipelago",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "High Plains Pattern",
-        "formCode": "-High Plains"
+        "formCode": "-High Plains",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Sandstorm Pattern",
-        "formCode": "-Sandstorm"
+        "formCode": "-Sandstorm",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "River Pattern",
-        "formCode": "-River"
+        "formCode": "-River",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Monsoon Pattern",
-        "formCode": "-Monsoon"
+        "formCode": "-Monsoon",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Savanna Pattern",
-        "formCode": "-Savanna"
+        "formCode": "-Savanna",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Sun Pattern",
-        "formCode": "-Sun"
+        "formCode": "-Sun",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Ocean Pattern",
-        "formCode": "-Ocean"
+        "formCode": "-Ocean",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Jungle Pattern",
-        "formCode": "-Jungle"
+        "formCode": "-Jungle",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Fancy Pattern",
-        "formCode": "-Fancy"
+        "formCode": "-Fancy",
+        "class": "cosmetic"
       },
       {
         "speciesId": 666,
         "label": "Poké Ball Pattern",
-        "formCode": "-Poké Ball"
+        "formCode": "-Poké Ball",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Red Flower",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Yellow Flower",
-        "formCode": "-Yellow"
+        "formCode": "-Yellow",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Orange Flower",
-        "formCode": "-Orange"
+        "formCode": "-Orange",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "Blue Flower",
-        "formCode": "-Blue"
+        "formCode": "-Blue",
+        "class": "cosmetic"
       },
       {
         "speciesId": 669,
         "label": "White Flower",
-        "formCode": "-White"
+        "formCode": "-White",
+        "class": "cosmetic"
       },
       {
         "speciesId": 670,
+        "label": "Yellow Flower",
+        "formCode": "-Yellow",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "Orange Flower",
+        "formCode": "-Orange",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "Blue Flower",
+        "formCode": "-Blue",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 670,
+        "label": "White Flower",
+        "formCode": "-White",
+        "class": "cosmetic"
+      },
+      {
+        "speciesId": 671,
         "label": "Red Flower",
-        "formCode": null
-      },
-      {
-        "speciesId": 670,
-        "label": "Yellow Flower",
-        "formCode": "-Yellow"
-      },
-      {
-        "speciesId": 670,
-        "label": "Orange Flower",
-        "formCode": "-Orange"
-      },
-      {
-        "speciesId": 670,
-        "label": "Blue Flower",
-        "formCode": "-Blue"
-      },
-      {
-        "speciesId": 670,
-        "label": "White Flower",
-        "formCode": "-White"
-      },
-      {
-        "speciesId": 670,
-        "label": "Eternal Flower",
-        "formCode": "-Eternal"
-      },
-      {
-        "speciesId": 671,
-        "label": "Red Flower",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Yellow Flower",
-        "formCode": "-Yellow"
+        "formCode": "-Yellow",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Orange Flower",
-        "formCode": "-Orange"
+        "formCode": "-Orange",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "Blue Flower",
-        "formCode": "-Blue"
+        "formCode": "-Blue",
+        "class": "cosmetic"
       },
       {
         "speciesId": 671,
         "label": "White Flower",
-        "formCode": "-White"
-      },
-      {
-        "speciesId": 678,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 678,
-        "label": "Female",
-        "formCode": "-Female"
+        "formCode": "-White",
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Male",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 668,
         "label": "Female",
-        "formCode": "-Female"
-      },
-      {
-        "speciesId": 681,
-        "label": "Shield Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 681,
-        "label": "Blade Forme",
-        "formCode": "-Blade"
+        "formCode": "-Female",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Natural Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Heart Trim",
-        "formCode": "-Heart"
+        "formCode": "-Heart",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Star Trim",
-        "formCode": "-Star"
+        "formCode": "-Star",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Diamond Trim",
-        "formCode": "-Diamond"
+        "formCode": "-Diamond",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Debutante Trim",
-        "formCode": "-Debutante"
+        "formCode": "-Debutante",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Matron Trim",
-        "formCode": "-Matron"
+        "formCode": "-Matron",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Dandy Trim",
-        "formCode": "-Dandy"
+        "formCode": "-Dandy",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "La Reine Trim",
-        "formCode": "-La Reine"
+        "formCode": "-La Reine",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Kabuki Trim",
-        "formCode": "-Kabuki"
+        "formCode": "-Kabuki",
+        "class": "cosmetic"
       },
       {
         "speciesId": 676,
         "label": "Pharaoh Trim",
-        "formCode": "-Pharaoh"
-      },
-      {
-        "speciesId": 718,
-        "label": "10% Forme",
-        "formCode": "-10 Percent"
-      },
-      {
-        "speciesId": 718,
-        "label": "50% Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 718,
-        "label": "Complete Forme",
-        "formCode": "-Complete"
+        "formCode": "-Pharaoh",
+        "class": "cosmetic"
       }
     ],
     "hyperspace": [
       {
-        "speciesId": 479,
-        "label": "Rotom",
-        "formCode": null
-      },
-      {
-        "speciesId": 479,
-        "label": "Heat Rotom",
-        "formCode": "-Heat"
-      },
-      {
-        "speciesId": 479,
-        "label": "Wash Rotom",
-        "formCode": "-Wash"
-      },
-      {
-        "speciesId": 479,
-        "label": "Frost Rotom",
-        "formCode": "-Frost"
-      },
-      {
-        "speciesId": 479,
-        "label": "Fan Rotom",
-        "formCode": "-Fan"
-      },
-      {
-        "speciesId": 479,
-        "label": "Mow Rotom",
-        "formCode": "-Mow"
-      },
-      {
         "speciesId": 978,
         "label": "Curly Form",
-        "formCode": null
+        "formCode": null,
+        "class": "cosmetic"
       },
       {
         "speciesId": 978,
         "label": "Droopy Form",
-        "formCode": "-Droopy"
+        "formCode": "-Droopy",
+        "class": "cosmetic"
       },
       {
         "speciesId": 978,
         "label": "Stretchy Form",
-        "formCode": "-Stretchy"
-      },
-      {
-        "speciesId": 999,
-        "label": "Chest Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 999,
-        "label": "Roaming Form",
-        "formCode": "-Roaming"
-      },
-      {
-        "speciesId": 876,
-        "label": "Male",
-        "formCode": null
-      },
-      {
-        "speciesId": 876,
-        "label": "Female",
-        "formCode": "-Female"
-      },
-      {
-        "speciesId": 778,
-        "label": "Disguised Form",
-        "formCode": null
-      },
-      {
-        "speciesId": 778,
-        "label": "Busted Form",
-        "formCode": "-Busted"
-      },
-      {
-        "speciesId": 877,
-        "label": "Full Belly Mode",
-        "formCode": null
-      },
-      {
-        "speciesId": 877,
-        "label": "Hangry Mode",
-        "formCode": "-Hangry"
-      },
-      {
-        "speciesId": 931,
-        "label": "Green Plumage",
-        "formCode": null
+        "formCode": "-Stretchy",
+        "class": "cosmetic"
       },
       {
         "speciesId": 931,
         "label": "Blue Plumage",
-        "formCode": "-Blue"
-      },
-      {
-        "speciesId": 931,
-        "label": "Yellow Plumage",
-        "formCode": "-Yellow"
-      },
-      {
-        "speciesId": 931,
-        "label": "White Plumage",
-        "formCode": "-White"
-      },
-      {
-        "speciesId": 849,
-        "label": "Low Key Form",
-        "formCode": "-Low Key"
-      },
-      {
-        "speciesId": 647,
-        "label": "Ordinary Form",
-        "formCode": null
+        "formCode": "-Blue",
+        "class": "cosmetic"
       },
       {
         "speciesId": 647,
         "label": "Resolute Form",
-        "formCode": "-Resolute"
-      },
-      {
-        "speciesId": 648,
-        "label": "Aria Forme",
-        "formCode": null
-      },
-      {
-        "speciesId": 648,
-        "label": "Pirouette Forme",
-        "formCode": "-Pirouette"
+        "formCode": "-Resolute",
+        "class": "cosmetic"
       },
       {
         "speciesId": 649,
         "label": "Douse Drive",
-        "formCode": "-Douse"
+        "formCode": "-Douse",
+        "class": "excluded"
       },
       {
         "speciesId": 649,
         "label": "Shock Drive",
-        "formCode": "-Shock"
+        "formCode": "-Shock",
+        "class": "excluded"
       },
       {
         "speciesId": 649,
         "label": "Burn Drive",
-        "formCode": "-Burn"
+        "formCode": "-Burn",
+        "class": "excluded"
       },
       {
         "speciesId": 649,
         "label": "Chill Drive",
-        "formCode": "-Chill"
-      },
-      {
-        "speciesId": 720,
-        "label": "Hoopa Confined",
-        "formCode": null
-      },
-      {
-        "speciesId": 720,
-        "label": "Hoopa Unbound",
-        "formCode": "-Unbound"
-      },
-      {
-        "speciesId": 382,
-        "label": "Kyogre",
-        "formCode": null
-      },
-      {
-        "speciesId": 382,
-        "label": "Primal Reversion",
-        "formCode": "-Primal"
-      },
-      {
-        "speciesId": 383,
-        "label": "Groudon",
-        "formCode": null
-      },
-      {
-        "speciesId": 383,
-        "label": "Primal Reversion",
-        "formCode": "-Primal"
+        "formCode": "-Chill",
+        "class": "excluded"
       },
       {
         "speciesId": 801,
         "label": "Original Color",
-        "formCode": "-Original"
+        "formCode": "-Original",
+        "class": "cosmetic"
       }
     ]
   },

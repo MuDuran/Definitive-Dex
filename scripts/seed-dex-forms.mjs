@@ -203,37 +203,281 @@ const GMAX_BY_FORM_CODE = {
   // list only lists Toxtricity's Amped-form Gmax row -- see wikitext note below).
 };
 
-// Returns an ARRAY of slugs (a row can fan out to more than one PokeAPI
-// variety -- Toxtricity's single undifferentiated Gigantamax dex row covers
-// both its Amped and Low Key Gmax varieties), the literal string "base", or
-// null for unmodeled. Never returns "darmanitan-zen": M16-A's registry.json
-// registers only darmanitan-galar-standard/darmanitan-galar-zen (checked
-// live against registry.json 2026-09-13) -- the plain, non-Galarian Zen
-// Mode forme has no registry row, no per-gen data, no label and no sprite,
-// so it is UNMODELED everywhere, never just "modeled only where it
-// co-occurs with the Galarian split" (that theory shipped a dangling slug --
-// see M16-B review fix 1).
+// M16b-B widening (2026-09-14): as of M16b-A's concurrent registry.json,
+// darmanitan-zen (plain Unova Zen Mode, introducedGen 5) is now a real
+// alternate-kind row -- the M16 comment below describing it as always
+// dangling is stale and superseded.
+//
+// Returns one of:
+//   - the literal string "base"
+//   - an ARRAY of slugs (a row can fan out to more than one PokeAPI variety
+//     -- e.g. Toxtricity's single undifferentiated Gigantamax dex row)
+//   - the literal string "covered" -- Mega/Primal rows, already modeled via
+//     mega-availability.json; must NOT be written to dex-forms.json at all
+//     (neither as a slug row nor as an unmodeled row)
+//   - an unmodeled marker object { class: "cosmetic" | "cap" | "excluded" }
+//   - null, meaning "this label was not recognized" (a bug -- the run()
+//     loop logs any row that still falls through to null so it can be
+//     triaged instead of silently mis-tagged)
+const MEGA_PRIMAL_LABELS = /^mega\b|^primal reversion$/i;
+// Bare species-name dex rows: Bulbapedia's Kyogre/Groudon/Rotom/Kyurem pages
+// list the plain species name as the "default form" label text (rather than
+// leaving the label column blank) alongside their Primal/appliance/fusion
+// rows -- these always mean the species' base/default form.
+const BARE_SPECIES_NAME_LABELS = new Set(["kyogre", "groudon", "rotom", "kyurem"]);
+
+// M16b-B review fix (blocker 3, 2026-09-14): Bulbapedia's Generation III
+// Hoenn page (revid 4582017) disambiguates Castform's and Deoxys's forme
+// rows with an MSP `form=` code and NO `<small>...</small>` label at all
+// (unlike every other dex/species in the corpus, which always carries a
+// label when a formCode is present) -- buildTableRows' P1 label scan finds
+// nothing and defaults formLabel to "base", so slugFor's `label === "base"`
+// shortcut fired before formCode was ever consulted, and the whole species
+// silently collapsed to a single "base" row (dropped from BOTH `species`
+// and `unmodeled` -- no provenance disclosure at all, not just a mapping
+// gap). original-johto's 25 Unown letter rows (form=B..Z) have the exact
+// same label-less shape and hit the same bug, but Unown is cosmetic, not a
+// dropped modeled forme -- scanned live against all 24 fixtures, these are
+// the ONLY three species this shape affects (`form=` present, no `<small>`
+// label): 351, 386, 201. Handled here, ahead of the base shortcut, so nothing
+// else in the corpus (which always carries a label whenever formCode is set)
+// changes behavior.
 function slugFor(speciesId, label, formCode, varietiesBySpecies) {
+  if (label === "base" && formCode && (speciesId === 351 || speciesId === 386 || speciesId === 201)) {
+    const vs0 = varietiesBySpecies.get(speciesId) || [];
+    if (speciesId === 351) {
+      if (formCode === "S") { const v = vs0.find((v) => v.slug.includes("-sunny")); if (v) return [v.slug]; }
+      if (formCode === "R") { const v = vs0.find((v) => v.slug.includes("-rainy")); if (v) return [v.slug]; }
+      if (formCode === "H") { const v = vs0.find((v) => v.slug.includes("-snowy")); if (v) return [v.slug]; }
+    }
+    if (speciesId === 386) {
+      if (formCode === "A") { const v = vs0.find((v) => v.slug.includes("-attack")); if (v) return [v.slug]; }
+      if (formCode === "D") { const v = vs0.find((v) => v.slug.includes("-defense")); if (v) return [v.slug]; }
+      if (formCode === "S") { const v = vs0.find((v) => v.slug.includes("-speed")); if (v) return [v.slug]; }
+    }
+    if (speciesId === 201) return { class: "cosmetic" }; // Unown letter forms (identical data)
+  }
   if (label === "base" || label == null) return "base";
   const norm = label.toLowerCase();
   const vs = varietiesBySpecies.get(speciesId) || [];
   const has = (suffix) => vs.find((v) => v.slug.endsWith(suffix));
 
-  // Darmanitan: "Standard Mode" is the species' plain/default appearance
-  // (no separate PokeAPI variety exists for it, same situation as
-  // Toxtricity's "Amped Form" below) -> base. "Zen Mode" with form=GZ (or
-  // an explicit "Galarian" qualifier) is the registered Galarian Zen
-  // variety. Plain "Zen Mode" (form=Z, no Galarian qualifier) has NO
-  // registry row -- always unmodeled, regardless of which dex it's on.
+  if (MEGA_PRIMAL_LABELS.test(label)) return "covered";
+  if (BARE_SPECIES_NAME_LABELS.has(norm)) return "base";
+
+  // Darmanitan: "Standard Mode" -> base. "Zen Mode" with form=GZ (or an
+  // explicit "Galarian" qualifier) -> the Galarian Zen variety. Plain "Zen
+  // Mode" (form=Z, Unova dex, no Galarian qualifier) -> the (now-modeled)
+  // plain darmanitan-zen variety (introducedGen 5, black-white).
   if (speciesId === 555) {
     if (norm.includes("standard")) return "base";
     if (norm.includes("zen")) {
       if (formCode === "GZ" || norm.includes("galar")) {
         const v = vs.find((v) => v.slug.includes("galar-zen")); if (v) return [v.slug];
       }
-      return null; // unmodeled: plain, non-Galarian Zen Mode (no registry row)
+      const v = vs.find((v) => v.slug === "darmanitan-zen"); if (v) return [v.slug];
+      return null;
     }
   }
+  // Castform's three weather battle forms (registry: castform-rainy/-snowy/
+  // -sunny, all battleOnly). "Normal" (bare, RSE-era label) -> base.
+  if (speciesId === 351) {
+    if (norm === "normal") return "base";
+    if (norm.includes("rainy")) { const v = has("-rainy"); if (v) return [v.slug]; }
+    if (norm.includes("snowy")) { const v = has("-snowy"); if (v) return [v.slug]; }
+    if (norm.includes("sunny")) { const v = has("-sunny"); if (v) return [v.slug]; }
+  }
+  // Deoxys: Gen III per-game defaults are an availability-exceptions
+  // concern (form-availability-exceptions.json), not a mapping concern --
+  // every Deoxys forme dex row maps to its own slug or base here.
+  if (speciesId === 386) {
+    if (norm.includes("normal")) return "base";
+    if (norm.includes("attack")) { const v = has("-attack"); if (v) return [v.slug]; }
+    if (norm.includes("defense")) { const v = has("-defense"); if (v) return [v.slug]; }
+    if (norm.includes("speed")) { const v = has("-speed"); if (v) return [v.slug]; }
+  }
+  // Burmy (412) has NO PokeAPI varieties -- its cloak is a pure cosmetic
+  // display flag on the single species entry, unlike Wormadam (413) whose
+  // Sandy/Trash Cloak ARE separate varieties with different types/stats.
+  // Mapping Burmy's own cloak rows to Wormadam's slugs was the M16-0 spike
+  // bug this review flagged -- do not repeat it here.
+  if (speciesId === 412) return { class: "cosmetic" }; // Plant/Sandy/Trash Cloak (Burmy itself)
+  if (speciesId === 413) {
+    if (norm.includes("plant")) return "base";
+    if (norm.includes("sandy")) { const v = has("-sandy"); if (v) return [v.slug]; }
+    if (norm.includes("trash")) { const v = has("-trash"); if (v) return [v.slug]; }
+  }
+  // Cherrim: registry's cherrim-sunshine is a battle-only pokemon-form
+  // (formId, not a species variety), so it has NO entry in the varieties
+  // fixture (varietiesBySpecies.get(421) is empty) -- return the literal
+  // slug directly; the run() loop's registry gate still validates it exists.
+  if (speciesId === 421) {
+    if (norm.includes("overcast")) return "base";
+    if (norm.includes("sunshine")) return ["cherrim-sunshine"];
+  }
+  // Rotom appliances (base "Rotom" handled by BARE_SPECIES_NAME_LABELS above).
+  if (speciesId === 479) {
+    if (norm.includes("heat")) { const v = has("-heat"); if (v) return [v.slug]; }
+    if (norm.includes("wash")) { const v = has("-wash"); if (v) return [v.slug]; }
+    if (norm.includes("frost")) { const v = has("-frost"); if (v) return [v.slug]; }
+    if (norm.includes("fan")) { const v = has("-fan"); if (v) return [v.slug]; }
+    if (norm.includes("mow")) { const v = has("-mow"); if (v) return [v.slug]; }
+  }
+  // Shellos/Gastrodon: East/West Sea are cosmetic color variants (identical
+  // types/stats/abilities) -- G1 cosmetic list.
+  if (speciesId === 422 || speciesId === 423) return { class: "cosmetic" };
+  // Legendary beast/genie/dragon Origin/Sky/Therian pairs.
+  if (speciesId === 483) { if (norm.includes("origin")) { const v = has("-origin"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 484) { if (norm.includes("origin")) { const v = has("-origin"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 487) { if (norm.includes("altered")) return "base"; if (norm.includes("origin")) { const v = has("-origin"); if (v) return [v.slug]; } }
+  if (speciesId === 492) { if (norm.includes("land")) return "base"; if (norm.includes("sky")) { const v = has("-sky"); if (v) return [v.slug]; } }
+  // Arceus / Silvally / Genesect: held-item type/drive changes, G1-excluded
+  // (identical stats, only type differs via an item, out of scope like Terastal).
+  // Arceus: Bulbapedia labels every row (incl. the plain Normal-type default)
+  // with the bare text "Arceus", disambiguated only by formCode -- no
+  // formCode (or formCode "Normal") is the default; every type formCode is
+  // a held-Plate type change, G1-excluded (identical stats).
+  if (speciesId === 493) { if (!formCode || /^normal$/i.test(formCode)) return "base"; return { class: "excluded" }; }
+  if (speciesId === 773) return { class: "excluded" }; // Silvally "Type: X"
+  if (speciesId === 649) return { class: "excluded" }; // Genesect drives
+  // Gender-cosmetic pairs with no registry alternate row (identical data).
+  if (speciesId === 521 || speciesId === 592 || speciesId === 593 || speciesId === 668) return { class: "cosmetic" };
+  // Basculin: Blue-Striped is the new M16b-B alternate; White-Striped was
+  // already modeled pre-M16b (M16, generic "white-striped" branch below) --
+  // handle both explicitly here so this block doesn't shadow that one.
+  if (speciesId === 550) {
+    if (norm.includes("blue-striped")) { const v = vs.find((v) => v.slug.includes("blue-striped")); if (v) return [v.slug]; }
+    if (norm.includes("white-striped")) { const v = vs.find((v) => v.slug.includes("white-striped")); if (v) return [v.slug]; }
+    if (norm.includes("red-striped")) return "base";
+  }
+  if (speciesId === 585 || speciesId === 586) return { class: "cosmetic" }; // Deerling/Sawsbuck seasons
+  if (speciesId === 641 || speciesId === 642 || speciesId === 645 || speciesId === 905) {
+    if (norm.includes("incarnate")) return "base";
+    if (norm.includes("therian")) { const v = has("-therian"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 646) {
+    if (norm.includes("black")) { const v = has("-black"); if (v) return [v.slug]; }
+    if (norm.includes("white")) { const v = has("-white"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 647) { if (norm.includes("ordinary")) return "base"; if (norm.includes("resolute")) return { class: "cosmetic" }; }
+  if (speciesId === 648) { if (norm.includes("aria")) return "base"; if (norm.includes("pirouette")) { const v = has("-pirouette"); if (v) return [v.slug]; } }
+  if (speciesId === 666) return { class: "cosmetic" }; // Vivillon patterns
+  if (speciesId === 669 || speciesId === 671) return { class: "cosmetic" }; // Flabébé/Florges colors
+  if (speciesId === 670) {
+    // M16b-B review fix (blocker 2): Red Flower is the PokeAPI DEFAULT
+    // variety (same role as Basculin's Red-Striped/Squawkabilly's Green) --
+    // it must map to "base", not fall into the cosmetic catch-all below,
+    // or every Floette dex entry loses its base row entirely (Eternal
+    // Flower ends up the only, and therefore primary, row -- exactly
+    // backwards from fx-022/fx-023's "Eternal is never obtainable outside
+    // Legends: Z-A").
+    if (norm.includes("red")) return "base";
+    if (norm.includes("eternal")) { const v = has("-eternal"); if (v) return [v.slug]; }
+    return { class: "cosmetic" }; // Floette's other 3 colors (Blue/Orange/White/Yellow)
+  }
+  if (speciesId === 676) return { class: "cosmetic" }; // Furfrou trims
+  if (speciesId === 678) { if (norm.includes("female")) { const v = has("-female"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 681) { if (norm.includes("blade")) { const v = has("-blade"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 716) return { class: "cosmetic" }; // Xerneas modes
+  if (speciesId === 718) {
+    if (norm.includes("10%")) { const v = has("-10"); if (v) return [v.slug]; }
+    if (norm.includes("50%")) return "base";
+    if (norm.includes("complete")) { const v = has("-complete"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 720) { if (norm.includes("confined")) return "base"; if (norm.includes("unbound")) { const v = has("-unbound"); if (v) return [v.slug]; } }
+  if (speciesId === 741) {
+    if (norm.includes("baile")) return "base";
+    if (norm.includes("pa'u") || norm.includes("pau")) { const v = has("-pau"); if (v) return [v.slug]; }
+    if (norm.includes("pom-pom") || norm.includes("pom pom")) { const v = has("-pom-pom"); if (v) return [v.slug]; }
+    if (norm.includes("sensu")) { const v = has("-sensu"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 745) {
+    if (norm.includes("midday")) return "base";
+    if (norm.includes("midnight")) { const v = has("-midnight"); if (v) return [v.slug]; }
+    if (norm.includes("dusk")) { const v = has("-dusk"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 746) { if (norm.includes("school")) { const v = has("-school"); if (v) return [v.slug]; } return "base"; }
+  // Minior (774): Bulbapedia's Form-data section documents seven Core
+  // colours (Blue/Green/Indigo/Orange/Red/Violet/Yellow) as "otherwise
+  // identical" -- data-identical to each other -- so all seven collapse to
+  // the single registered minior-red battleOnly slug (M16b-0 review
+  // classification fix). Known limitation, disclosed here rather than
+  // silently: only the Red colour's label text survives into the shipped
+  // slug name, and the other six colours never appear in `unmodeled`
+  // either (a colour-collapse is not a dropped/cosmetic row -- it's 6
+  // labels correctly resolving to the SAME already-registered slug, deduped
+  // by run()'s per-species `seen` set same as every other multi-label ->
+  // one-slug case in this file, e.g. Toxtricity's Gmax fan-in).
+  if (speciesId === 774) {
+    if (norm.includes("meteor")) return "base";
+    if (/(blue|green|indigo|orange|red|violet|yellow) core/i.test(label)) { const v = vs.find((v) => v.slug === "minior-red"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 778) { if (norm.includes("busted")) { const v = has("-busted"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 800) {
+    if (norm.includes("dawn")) { const v = has("-dawn"); if (v) return [v.slug]; }
+    if (norm.includes("dusk")) { const v = has("-dusk"); if (v) return [v.slug]; }
+    if (norm.includes("ultra")) { const v = has("-ultra"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 801) return { class: "cosmetic" }; // Magearna Original Color
+  if (speciesId === 845) {
+    if (norm.includes("gorging")) { const v = has("-gorging"); if (v) return [v.slug]; }
+    if (norm.includes("gulping")) { const v = has("-gulping"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 849 && norm.includes("low key")) { const v = has("-low-key"); if (v) return [v.slug]; }
+  // Alcremie creams are cosmetic, but Galar's Gigantamax row for this
+  // species is real (alcremie-gmax, gigantamax kind) and must fall through
+  // to the generic "gigantamax" branch below, not get shadowed here.
+  if (speciesId === 869 && !norm.includes("gigantamax")) return { class: "cosmetic" };
+  // "noice face".includes("ice face") is true (substring collision) --
+  // check "noice" first.
+  if (speciesId === 875) { if (norm.includes("noice")) { const v = has("-noice"); if (v) return [v.slug]; } if (norm.includes("ice face")) return "base"; }
+  if (speciesId === 876) { if (norm.includes("female")) { const v = has("-female"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 877) { if (norm.includes("full belly")) return "base"; if (norm.includes("hangry")) { const v = has("-hangry"); if (v) return [v.slug]; } }
+  if (speciesId === 888) { if (norm.includes("crowned")) { const v = has("-crowned"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 889) { if (norm.includes("crowned")) { const v = has("-crowned"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 890) return { class: "excluded" }; // Eternatus Eternamax (unobtainable)
+  // Urshifu styles (NOT Gigantamax -- "Gigantamax / Rapid Strike Style" /
+  // "Gigantamax / Single Strike Style" multi-line labels are handled by the
+  // pre-existing GMAX_BY_FORM_CODE / norm.includes("gigantamax") branches
+  // further below; excluding "gigantamax" here keeps this from shadowing them).
+  if (speciesId === 892 && !norm.includes("gigantamax")) {
+    if (norm.includes("rapid strike")) { const v = has("-rapid-strike"); if (v) return [v.slug]; }
+    if (norm.includes("single strike")) return "base";
+  }
+  if (speciesId === 893) return { class: "cosmetic" }; // Zarude Dada
+  if (speciesId === 898) {
+    if (norm.includes("ice rider")) { const v = has("-ice"); if (v) return [v.slug]; }
+    if (norm.includes("shadow rider")) { const v = has("-shadow"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 902) { if (norm.includes("female")) { const v = has("-female"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 916) { if (norm.includes("female")) { const v = has("-female"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 925) return { class: "cosmetic" }; // Dudunsparce segment count
+  if (speciesId === 931) {
+    if (norm.includes("green")) return "base";
+    if (norm.includes("white")) { const v = has("-white-plumage"); if (v) return [v.slug]; }
+    if (norm.includes("yellow")) { const v = has("-yellow-plumage"); if (v) return [v.slug]; }
+    if (norm.includes("blue")) return { class: "cosmetic" }; // no registry alternate row for Blue
+  }
+  if (speciesId === 964) { if (norm.includes("hero")) { const v = has("-hero"); if (v) return [v.slug]; } return "base"; }
+  if (speciesId === 978) return { class: "cosmetic" }; // Tatsugiri
+  if (speciesId === 999) { if (norm.includes("chest")) return "base"; if (norm.includes("roaming")) { const v = has("-roaming"); if (v) return [v.slug]; } }
+  if (speciesId === 1007) return { class: "cosmetic" }; // Koraidon Apex Build
+  if (speciesId === 1008) return { class: "cosmetic" }; // Miraidon Ultimate Mode
+  if (speciesId === 1017) {
+    if (norm.includes("teal")) return "base";
+    if (norm.includes("cornerstone")) { const v = has("-cornerstone-mask"); if (v) return [v.slug]; }
+    if (norm.includes("hearthflame")) { const v = has("-hearthflame-mask"); if (v) return [v.slug]; }
+    if (norm.includes("wellspring")) { const v = has("-wellspring-mask"); if (v) return [v.slug]; }
+  }
+  if (speciesId === 1024) {
+    if (norm.includes("normal")) return "base";
+    if (norm.includes("stellar")) { const v = has("-stellar"); if (v) return [v.slug]; }
+    if (norm.includes("terastal")) { const v = has("-terastal"); if (v) return [v.slug]; }
+  }
+  // Unown: 28 letter forms (incl. "!" and "?"), cosmetic (identical data).
+  if (speciesId === 201) return { class: "cosmetic" };
+  // Pikachu caps + Cosplay Pikachu: cosmetic cap variants, class "cap".
+  if (speciesId === 25 && /cap|cosplay/i.test(label)) return { class: "cap" };
   // Urshifu Gigantamax split (P2 + P1 multi-line label "Gigantamax / Single
   // Strike Style" / "Gigantamax / Rapid Strike Style").
   if (speciesId === 892 && GMAX_BY_FORM_CODE[892][formCode]) return [GMAX_BY_FORM_CODE[892][formCode]];
@@ -278,9 +522,11 @@ function slugFor(speciesId, label, formCode, varietiesBySpecies) {
 
 function toRow(r, varietiesBySpecies) {
   const label = r.formLabel && r.formLabel !== "" ? r.formLabel : "base";
-  const isPartnerCap = /partner cap/i.test(label);
-  // slug is "base", an array of 1+ slugs (fan-out), or null (unmodeled).
-  const slug = isPartnerCap ? null : slugFor(r.speciesId, label, r.formCode, varietiesBySpecies);
+  // slug is "base", an array of 1+ slugs (fan-out), "covered" (Mega/Primal,
+  // skip entirely), an unmodeled classification object, or null (bug --
+  // unrecognized label, logged by run() for triage). Partner Cap routes
+  // through the generic Pikachu speciesId===25 "cap" branch in slugFor.
+  const slug = slugFor(r.speciesId, label, r.formCode, varietiesBySpecies);
   return { entryNumber: r.entryNumber, speciesId: r.speciesId, name: r.name, formLabel: label, formCode: r.formCode || null, slug };
 }
 
@@ -365,8 +611,22 @@ function run() {
           if (!seen.has("base")) { orderedRows.push("base"); seen.add("base"); }
           continue;
         }
+        // "covered": Mega/Primal rows, already modeled via
+        // mega-availability.json -- never written to dex-forms.json.
+        if (r.slug === "covered") continue;
+        // Unmodeled classification object (M16b-B widening): cosmetic/cap/
+        // excluded rows are disclosed in `unmodeled`, tagged with their class.
+        if (r.slug && typeof r.slug === "object" && !Array.isArray(r.slug)) {
+          unmodeledList.push({ speciesId, label: r.formLabel, formCode: r.formCode, class: r.slug.class });
+          continue;
+        }
         if (r.slug == null) {
-          unmodeledList.push({ speciesId, label: r.formLabel, formCode: r.formCode });
+          // Genuinely unrecognized label -- a mapping bug, not an
+          // intentional exclusion. Surfaced loudly instead of silently
+          // filed as unmodeled so it gets triaged (M16b-B G-final gate:
+          // `unmodeled` must contain ONLY classed rows).
+          console.error(`[UNRECOGNIZED LABEL] species=${speciesId} label=${JSON.stringify(r.formLabel)} formCode=${JSON.stringify(r.formCode)} dex=${pokedexId}`);
+          unmodeledList.push({ speciesId, label: r.formLabel, formCode: r.formCode, class: "unclassified" });
           continue;
         }
         // r.slug is an array of 1+ fanned-out slugs (e.g. Toxtricity's one
@@ -374,6 +634,16 @@ function run() {
         // toxtricity-low-key-gmax), each in the SAME page-order position.
         for (const s of r.slug) {
           if (seen.has(s)) continue;
+          // Registry gate: M16b-A extends registry.json concurrently. If a
+          // mapped slug isn't registered yet, skip it (do not add to rows,
+          // do not count as modeled, do not file as unmodeled either --
+          // it's neither cosmetic nor excluded, just not-yet-registered)
+          // and note it so both tracks can converge; the final run must
+          // have zero such notes.
+          if (!registryBySlug.has(s)) {
+            console.warn(`[SKIP: not yet in registry] slug=${s} species=${speciesId} dex=${pokedexId}`);
+            continue;
+          }
           seen.add(s);
           orderedRows.push(s);
           hasModeledSlug = true;

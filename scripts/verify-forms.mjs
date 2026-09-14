@@ -136,7 +136,10 @@ function vfNameToAbilitySlug(name) {
 // Load committed data
 // ---------------------------------------------------------------------------
 const registry = readJson(join(FORMS_DIR, "registry.json"));
-const genFiles = { 6: readJson(join(FORMS_DIR, "gen6.json")), 7: readJson(join(FORMS_DIR, "gen7.json")), 8: readJson(join(FORMS_DIR, "gen8.json")), 9: readJson(join(FORMS_DIR, "gen9.json")) };
+const genFiles = {
+  3: readJson(join(FORMS_DIR, "gen3.json")), 4: readJson(join(FORMS_DIR, "gen4.json")), 5: readJson(join(FORMS_DIR, "gen5.json")),
+  6: readJson(join(FORMS_DIR, "gen6.json")), 7: readJson(join(FORMS_DIR, "gen7.json")), 8: readJson(join(FORMS_DIR, "gen8.json")), 9: readJson(join(FORMS_DIR, "gen9.json"))
+};
 const zaOverrides = readJson(join(FORMS_DIR, "overrides", "legends-za.json"));
 const labels = readJson(join(FORMS_DIR, "labels.json"));
 const regionalFixture = readJson(join(__dirname, "fixtures", "regional-forms-2026-09-13.json"));
@@ -152,7 +155,9 @@ const zaDebutFixture = readJson(join(__dirname, "fixtures", "forms-za-debut-2026
 // meowstic-female-mega (forme "M-Mega"/"F-Mega" -- not named in the
 // coordinator's fix-round message, which expected 95; see report). Live
 // re-derivation below confirms 97, not 95.
-const EXPECTED_COUNTS = { regional: 58, partner: 2, alternate: 2, mega: 97, primal: 2, gigantamax: 34 };
+// M16b-A: alternate 2 (M16) + 75 new (74 from buildExtraAlternateBattleOnlyRows
+// [53 alternate-not-battle + 21 battleOnly] + 1 cherrim-sunshine) = 77.
+const EXPECTED_COUNTS = { regional: 58, partner: 2, alternate: 77, mega: 97, primal: 2, gigantamax: 34 };
 const byKind = {};
 for (const row of registry) byKind[row.kind] = (byKind[row.kind] || 0) + 1;
 for (const [kind, expected] of Object.entries(EXPECTED_COUNTS)) {
@@ -192,6 +197,55 @@ else fail("darmanitan-galar-zen battleOnly flag", zenRow ? "missing/false" : "ro
   if (bad === 0) ok("every regional row's speciesId is in scripts/fixtures/regional-forms-2026-09-13.json");
   else fail("regional speciesId cross-check", `${bad} row(s) not found in independent fixture`);
 }
+
+// M16b-A label.key expectations for the 75 new "alternate" rows (independent
+// of seed-forms.mjs's M16B_ALTERNATE_LABEL_KEYS -- written fresh here per
+// this file's own N2 rule, so a bug in either copy is still caught by
+// comparing against registry.json's actual persisted values).
+const M16B_LABEL_KEYS = {
+  "deoxys-attack": "attackForme", "deoxys-defense": "defenseForme", "deoxys-speed": "speedForme",
+  "wormadam-sandy": "sandyCloak", "wormadam-trash": "trashCloak",
+  "rotom-heat": "heatRotom", "rotom-wash": "washRotom", "rotom-frost": "frostRotom", "rotom-fan": "fanRotom", "rotom-mow": "mowRotom",
+  "dialga-origin": "originForme", "palkia-origin": "originForme", "giratina-origin": "originForme",
+  "shaymin-sky": "skyForme",
+  "basculin-blue-striped": "blueStripedForm",
+  "greninja-battle-bond": "battleBond",
+  "floette-eternal": "eternalFlower",
+  "meowstic-female": "femaleForm", "indeedee-female": "femaleForm", "basculegion-female": "femaleForm", "oinkologne-female": "femaleForm",
+  "pumpkaboo-small": "smallSize", "pumpkaboo-large": "largeSize", "pumpkaboo-super": "superSize",
+  "gourgeist-small": "smallSize", "gourgeist-large": "largeSize", "gourgeist-super": "superSize",
+  "zygarde-10": "tenPercentForme",
+  "hoopa-unbound": "unbound",
+  "oricorio-pom-pom": "pomPomStyle", "oricorio-pau": "pauStyle", "oricorio-sensu": "sensuStyle",
+  "rockruff-own-tempo": "ownTempoForm",
+  "lycanroc-midnight": "midnightForm", "lycanroc-dusk": "duskForm",
+  "necrozma-dusk": "duskManeForm", "necrozma-dawn": "dawnWingsForm",
+  "toxtricity-low-key": "lowKeyStyle",
+  "urshifu-rapid-strike": "rapidStrikeStyle",
+  "calyrex-ice": "iceRider", "calyrex-shadow": "shadowRider",
+  "enamorus-therian": "therianForme", "tornadus-therian": "therianForme", "thundurus-therian": "therianForme", "landorus-therian": "therianForme",
+  "kyurem-black": "blackKyurem", "kyurem-white": "whiteKyurem",
+  "squawkabilly-yellow-plumage": "yellowPlumage", "squawkabilly-white-plumage": "whitePlumage",
+  "gimmighoul-roaming": "roamingForm",
+  "ogerpon-wellspring-mask": "wellspringMask", "ogerpon-hearthflame-mask": "hearthflameMask", "ogerpon-cornerstone-mask": "cornerstoneMask",
+  "castform-sunny": "sunnyForm", "castform-rainy": "rainyForm", "castform-snowy": "snowyForm",
+  "darmanitan-zen": "zenMode",
+  "meloetta-pirouette": "pirouetteForme",
+  "wishiwashi-school": "schoolForm",
+  "minior-red": "coreForm",
+  "mimikyu-busted": "bustedForm",
+  "cramorant-gulping": "gulpingForm", "cramorant-gorging": "gorgingForm",
+  "eiscue-noice": "noiceFace",
+  "morpeko-hangry": "hangryMode",
+  "zacian-crowned": "crownedSword", "zamazenta-crowned": "crownedShield",
+  "palafin-hero": "heroForm",
+  "terapagos-terastal": "terastalForm", "terapagos-stellar": "stellarForm",
+  "zygarde-complete": "completeForme",
+  "greninja-ash": "ashGreninja",
+  "necrozma-ultra": "ultraNecrozma",
+  "aegislash-blade": "bladeForme",
+  "cherrim-sunshine": "sunshineForm"
+};
 
 // ===========================================================================
 // 3. Registry schema: label.{key} only (no en/pt), displayName shape for
@@ -246,7 +300,12 @@ else fail("darmanitan-galar-zen battleOnly flag", zenRow ? "missing/false" : "ro
       if (row.region === "paldea") return "paldeanForm";
     }
     if (row.kind === "partner") return row.slug === "pikachu-starter" ? "partnerPikachu" : "partnerEevee";
-    if (row.kind === "alternate") return row.slug === "basculin-white-striped" ? "whiteStripedForm" : "bloodmoon";
+    if (row.kind === "alternate") {
+      if (row.slug === "basculin-white-striped") return "whiteStripedForm";
+      if (row.slug === "ursaluna-bloodmoon") return "bloodmoon";
+      if (M16B_LABEL_KEYS[row.slug]) return M16B_LABEL_KEYS[row.slug];
+      return null;
+    }
     if (row.kind === "mega") return row.showdownId.endsWith("megaz") ? "megaEvolutionZ" : "megaEvolution";
     if (row.kind === "primal") return "primalReversion";
     if (row.kind === "gigantamax") return "gigantamax";
@@ -308,6 +367,19 @@ if (OFFLINE) {
 } else {
   let bad = 0, badDisplay = 0;
   for (const row of registry) {
+    // M16b-A: a `formId` row (cherrim-sunshine) has no /pokemon/{slug}
+    // endpoint of its own -- it is a pokemon-FORM on an existing pokemon
+    // (pokemonId). Resolve it via /pokemon-form/{slug} + confirm that form
+    // points back at the row's own pokemonId, instead of /pokemon/{slug}.
+    if (row.formId) {
+      let form;
+      try { form = await fetchJsonCached(`${API}/pokemon-form/${row.slug}`, `verify-forms-pokemon-form-${row.slug}`); } catch (e) { bad++; console.log(`    ${row.slug}: fetch failed (${e.message})`); continue; }
+      const linkedPokemonId = Number(form.pokemon.url.match(/\/(\d+)\/?$/)[1]);
+      if (form.id !== row.formId || linkedPokemonId !== row.pokemonId || !form.is_battle_only) {
+        bad++; console.log(`    ${row.slug}: formId=${form.id} (expected ${row.formId}), linkedPokemonId=${linkedPokemonId} (expected ${row.pokemonId}), is_battle_only=${form.is_battle_only}`);
+      }
+      continue;
+    }
     let pk;
     try { pk = await vfPokemon(row.slug); } catch (e) { bad++; console.log(`    ${row.slug}: fetch failed (${e.message})`); continue; }
     const speciesId = Number(pk.species.url.match(/\/(\d+)\/?$/)[1]);
@@ -420,7 +492,26 @@ if (OFFLINE) {
 } else {
   let typeBad = 0, statBad = 0, abilityBad = 0;
   const STAT_NAME_TO_KEY = { hp: "hp", attack: "atk", defense: "def", "special-attack": "spa", "special-defense": "spd", speed: "spe" };
+  // M16b-A rows that diverge from a straight "current PokeAPI == gen9.json"
+  // equality by design, each cited above at its definition:
+  //   - cherrim-sunshine has no /pokemon/{slug} of its own (formId row).
+  //   - zygarde-10's registry row MERGES two PokeAPI varieties' abilities
+  //     (Aura Break + Power Construct) into one row, sourced from Showdown's
+  //     already-merged `zygarde10` entry -- the live PokeAPI pokemon for
+  //     THIS specific variety slug only ever shows one of the two.
+  //   - darmanitan-zen / darmanitan-galar-zen (post-review fix, item 2):
+  //     PokeAPI's per-variety ability list for both Zen Mode varieties
+  //     mirrors the SPECIES' ability list (Sheer Force/Gorilla Tactics +
+  //     Zen Mode as hidden) instead of the forme's own single real ability
+  //     -- Bulbapedia and the pinned Showdown chain both agree the ability
+  //     is Zen Mode alone (see FORCE_SHOWDOWN_ABILITIES_ALL_GENS in
+  //     seed-forms.mjs for the full citation), so these rows correctly
+  //     diverge from "current PokeAPI" by design, same shape as zygarde-10.
+  const registryBySlug = new Map(registry.map((r) => [r.slug, r]));
+  const GEN9_ABILITY_MERGE_ALLOWLIST = new Set(["zygarde-10", "darmanitan-zen", "darmanitan-galar-zen"]);
   for (const row of genFiles[9]) {
+    const regRow = registryBySlug.get(row.slug);
+    if (regRow?.formId) continue; // cherrim-sunshine: covered by the formId live-resolution check instead
     const pk = await vfPokemon(row.slug);
     const currentTypes = pk.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name);
     if (JSON.stringify(currentTypes) !== JSON.stringify(row.types)) { typeBad++; console.log(`    type mismatch: ${row.slug} committed=${JSON.stringify(row.types)} pokeapi=${JSON.stringify(currentTypes)}`); }
@@ -432,7 +523,9 @@ if (OFFLINE) {
 
     const pokeapiAbilities = vfCurrentAbilities(pk);
     const normalize = (list) => [...list].map((a) => `${a.name}${a.isHidden ? "(H)" : ""}`).sort();
-    if (pokeapiAbilities.length > 0) {
+    if (GEN9_ABILITY_MERGE_ALLOWLIST.has(row.slug)) {
+      // no-op: documented ability merge, see comment above.
+    } else if (pokeapiAbilities.length > 0) {
       if (JSON.stringify(normalize(pokeapiAbilities)) !== JSON.stringify(normalize(row.abilities))) { abilityBad++; console.log(`    ability mismatch: ${row.slug} committed=${JSON.stringify(row.abilities)} pokeapi=${JSON.stringify(pokeapiAbilities)}`); }
     } else if (!noCitationSlugs.has(row.slug)) {
       abilityBad++; console.log(`    ability rule violation: ${row.slug} has empty PokeAPI abilities but is not documented in forms-ability-pins-2026-09-13.json`);
@@ -487,19 +580,30 @@ if (OFFLINE) {
 //     incidental.
 // ===========================================================================
 if (OFFLINE) {
-  console.log("SKIPPED (offline): independent full Showdown chain re-derivation (gen6-9 types/stats/abilities)");
+  console.log("SKIPPED (offline): independent full Showdown chain re-derivation (gen3-9 types/stats/abilities)");
 } else {
   const currentText = await vfShowdownPokedex();
   const currentEntries = vfParseEntries(currentText);
   const modTexts = {};
-  for (const gen of ["gen8", "gen7", "gen6"]) modTexts[gen] = await vfShowdownMod(gen);
+  // Post-review fix (item 4): widened from gen8/7/6 to also walk gen5/4/3 --
+  // gens 3-5 were the data M16b-A newly created and had NO independent
+  // content gate at all (only a coverage-count check), proven by mutation
+  // (a wrong type in gen4.json and a wrong stat in gen5.json both passed
+  // every prior check). mods/gen3 404s at the pinned SHA (vfShowdownMod's
+  // tolerate404 handles it -- same as the seeder's own chain walk).
+  for (const gen of ["gen8", "gen7", "gen6", "gen5", "gen4", "gen3"]) modTexts[gen] = await vfShowdownMod(gen);
 
+  // M16b-A: minior-red and rockruff-own-tempo source types/stats from BASE
+  // species pokedex entries ("minior", "rockruff" -- no baseSpecies field of
+  // their own), not forme entries -- see seed-forms.mjs's matching
+  // PSEUDO_FORME_KEYS. The independent re-derivation must include them too.
+  const vfPseudoFormeKeys = new Set(["minior", "rockruff"]);
   const snapshots = { 9: new Map() };
   for (const [key, body] of currentEntries) {
-    if (vfField(body, "baseSpecies") === undefined) continue;
+    if (vfField(body, "baseSpecies") === undefined && !vfPseudoFormeKeys.has(key)) continue;
     snapshots[9].set(key, { types: vfTypes(body), baseStats: vfBaseStats(body), abilities: vfAbilities(body) });
   }
-  const genOrder = [8, 7, 6];
+  const genOrder = [8, 7, 6, 5, 4, 3];
   let prev = 9;
   for (const gen of genOrder) {
     const snap = new Map();
@@ -521,10 +625,31 @@ if (OFFLINE) {
     return slug;
   }
 
+  // Post-review fix (item 4): the independent gate must apply the SAME
+  // domain-correctness rules the seeder does (seed-forms.mjs's
+  // buildGenFiles), not a naive "chain says X" comparison -- otherwise it
+  // would just re-encode the seeder's own bugs as the "independently
+  // verified" expectation. Two documented rules, both re-derived here from
+  // scratch (own reasoning, not imported):
+  //   - Hidden Abilities do not exist before Generation V (item 1).
+  //   - Showdown's slot "S" is not a real ability unless explicitly named
+  //     here (item 7) -- zygarde-10 is the one legitimate case.
+  const VF_FORCE_SHOWDOWN_GEN9 = new Set(["zygarde-10", "darmanitan-zen", "darmanitan-galar-zen"]);
+  const VF_SLOT_S_ALLOWLIST = new Set(["zygarde-10"]);
+  function vfNormalizeAbilities(rawAbilitiesBySlot, gen, slug) {
+    const out = [];
+    for (const [slot, name] of Object.entries(rawAbilitiesBySlot || {})) {
+      if (gen < 5 && slot === "H") continue;
+      if (slot === "S" && !VF_SLOT_S_ALLOWLIST.has(slug)) continue;
+      out.push({ name: toSlug(name), isHidden: slot === "H" });
+    }
+    return out;
+  }
+
   const nonGmax = registry.filter((r) => r.kind !== "gigantamax");
   let typeBad = 0, statBad = 0, abilityBad = 0, missingSnap = 0;
   for (const row of nonGmax) {
-    for (const gen of [6, 7, 8, 9]) {
+    for (const gen of [3, 4, 5, 6, 7, 8, 9]) {
       if (row.introducedGen > gen) continue;
       const snap = snapshots[gen].get(row.showdownId);
       const committed = genFiles[gen].find((r) => r.slug === row.slug);
@@ -533,9 +658,18 @@ if (OFFLINE) {
       if (gen !== 9 && JSON.stringify(independentTypes) !== JSON.stringify(committed.types)) { typeBad++; console.log(`    independent type mismatch: ${row.slug} gen${gen} committed=${JSON.stringify(committed.types)} rederived=${JSON.stringify(independentTypes)}`); }
       const independentStats = snap.baseStats;
       if (JSON.stringify(independentStats) !== JSON.stringify(committed.stats)) { statBad++; console.log(`    independent stat mismatch: ${row.slug} gen${gen} committed=${JSON.stringify(committed.stats)} rederived=${JSON.stringify(independentStats)}`); }
-      if (gen !== 9) {
-        // gen 6-8 abilities are ALWAYS Showdown-chain-sourced (never PokeAPI-current).
-        const independentAbilities = Object.entries(snap.abilities || {}).map(([slot, name]) => ({ name: toSlug(name), isHidden: slot === "H" }));
+      const checkAbilitiesThisGen = gen !== 9 || VF_FORCE_SHOWDOWN_GEN9.has(row.slug);
+      if (checkAbilitiesThisGen && row.slug !== "rockruff-own-tempo") {
+        // gen 3-8 abilities are ALWAYS Showdown-chain-sourced (never
+        // PokeAPI-current); gen 9 is ALSO chain-sourced for the 3 rows in
+        // VF_FORCE_SHOWDOWN_GEN9 -- EXCEPT rockruff-own-tempo, which is
+        // pinned to PokeAPI's own (single) ability at every gen because
+        // Showdown folds Own Tempo into the base "rockruff" entry's
+        // 4-ability list (see ROCKRUFF_OWN_TEMPO_FORCE_POKEAPI_ABILITIES in
+        // seed-forms.mjs) -- comparing against the full base-entry ability
+        // list here would be an apples-to-oranges mismatch by design, not a
+        // real defect.
+        const independentAbilities = vfNormalizeAbilities(snap.abilities, gen, row.slug);
         const normalize = (list) => [...list].map((a) => `${a.name}${a.isHidden ? "(H)" : ""}`).sort();
         if (JSON.stringify(normalize(independentAbilities)) !== JSON.stringify(normalize(committed.abilities))) { abilityBad++; console.log(`    independent ability mismatch: ${row.slug} gen${gen} committed=${JSON.stringify(committed.abilities)} rederived=${JSON.stringify(independentAbilities)}`); }
       }
@@ -543,11 +677,11 @@ if (OFFLINE) {
   }
   if (missingSnap === 0) ok("independent chain re-derivation found a snapshot for every (row, gen) pair");
   else fail("independent chain re-derivation coverage", `${missingSnap} missing`);
-  if (typeBad === 0) ok("independent chain re-derivation: gen6-8 types match the committed gen files exactly");
+  if (typeBad === 0) ok("independent chain re-derivation: gen3-8 types match the committed gen files exactly");
   else fail("independent chain re-derivation: types", `${typeBad} mismatch(es)`);
-  if (statBad === 0) ok(`independent chain re-derivation: gen6-9 stats match the committed gen files exactly (${nonGmax.length} rows x up to 4 gens)`);
+  if (statBad === 0) ok(`independent chain re-derivation: gen3-9 stats match the committed gen files exactly (${nonGmax.length} rows x up to 7 gens)`);
   else fail("independent chain re-derivation: stats", `${statBad} mismatch(es)`);
-  if (abilityBad === 0) ok("independent chain re-derivation: gen6-8 abilities match the committed gen files exactly (Showdown-chain-sourced, never PokeAPI-current)");
+  if (abilityBad === 0) ok("independent chain re-derivation: gen3-8 (+ 3 forced-gen9 rows) abilities match the committed gen files exactly (Showdown-chain-sourced, never PokeAPI-current), with gen<5 Hidden Abilities and undeclared slot-S promotions correctly excluded");
   else fail("independent chain re-derivation: abilities", `${abilityBad} mismatch(es)`);
 
   // Explicit past_abilities pin: the 5 Hisui formes whose hidden ability
@@ -715,6 +849,303 @@ if (OFFLINE) {
   const flatText = JSON.stringify(labels);
   if (!flatText.includes("Forma de Hisui")) ok('no label pt string equals "Forma de Hisui" anywhere in labels.json');
   else fail("labels.json Hisui invented-translation guard", 'found the string "Forma de Hisui"');
+}
+
+// ===========================================================================
+// 14. M16b-A gates: gen3-5 coverage, per-kind counts (battleOnly/cosmetic),
+//     baseForm (floette-mega), battle-only direction fixture cross-check +
+//     byte-verbatim re-fetch, cosmetic-forms.json live equality re-check,
+//     and M16b-A label key coverage/content.
+// ===========================================================================
+{
+  for (const gen of [3, 4, 5]) {
+    const expectedCount = registry.filter((r) => r.kind !== "gigantamax" && r.introducedGen <= gen).length;
+    if (genFiles[gen].length === expectedCount) ok(`gen${gen}.json coverage === registry rows with introducedGen <= ${gen} (${expectedCount})`);
+    else fail(`gen${gen}.json coverage`, `expected ${expectedCount}, got ${genFiles[gen].length}`);
+  }
+
+  const alternateKindRows = registry.filter((r) => r.kind === "alternate");
+  const battleOnlyRows = alternateKindRows.filter((r) => r.battleOnly);
+  const nonBattleAlternateRows = alternateKindRows.filter((r) => !r.battleOnly);
+  // 2 pre-M16b (basculin-white-striped, ursaluna-bloodmoon) + 53 new
+  // non-battle + 21 new battleOnly + 1 cherrim-sunshine (battleOnly) = 77.
+  if (nonBattleAlternateRows.length === 55) ok(`alternate (non-battle) count === 55 (2 pre-M16b + 53 new)`);
+  else fail("alternate (non-battle) count", `expected 55, got ${nonBattleAlternateRows.length}`);
+  if (battleOnlyRows.length === 22) ok(`alternate battleOnly:true count === 22 (21 new + cherrim-sunshine)`);
+  else fail("alternate battleOnly count", `expected 22, got ${battleOnlyRows.length}`);
+
+  const cosmeticForms = JSON.parse(readFileSync(join(FORMS_DIR, "cosmetic-forms.json"), "utf8"));
+  if (cosmeticForms.rows.length === 35) ok(`cosmetic-forms.json has exactly 35 documented rows (27 original + 6 Minior colours + 2 Zygarde ability variants)`);
+  else fail("cosmetic-forms.json row count", `expected 35, got ${cosmeticForms.rows.length}`);
+
+  const floetteMega = registry.find((r) => r.slug === "floette-mega");
+  if (floetteMega?.baseForm === "floette-eternal" && registry.some((r) => r.slug === "floette-eternal")) {
+    ok("floette-mega.baseForm === \"floette-eternal\", and floette-eternal is itself a registry row");
+  } else {
+    fail("floette-mega baseForm", `baseForm=${floetteMega?.baseForm}, floette-eternal present=${registry.some((r) => r.slug === "floette-eternal")}`);
+  }
+  const otherBaseForm = registry.filter((r) => r.slug !== "floette-mega" && r.baseForm).length;
+  if (otherBaseForm === 0) ok("no other registry row carries baseForm (floette-mega is the sole documented case)");
+  else fail("unexpected baseForm usage", `${otherBaseForm} other row(s) carry baseForm`);
+
+  // Post-review fix (item 3): cherrim-sunshine's data-equality claim must be
+  // scoped away from Legends: Arceus, where its stats genuinely differ, and
+  // the PLA-only stat block must exist in its own cited override file.
+  const cherrimRow = registry.find((r) => r.slug === "cherrim-sunshine");
+  if (cherrimRow?.dataIdentical === undefined && Array.isArray(cherrimRow?.dataIdenticalExcept) && cherrimRow.dataIdenticalExcept.includes("legends-arceus")) {
+    ok('cherrim-sunshine carries dataIdenticalExcept: ["legends-arceus"], not a blanket dataIdentical: true');
+  } else {
+    fail("cherrim-sunshine dataIdentical scoping", `dataIdentical=${cherrimRow?.dataIdentical}, dataIdenticalExcept=${JSON.stringify(cherrimRow?.dataIdenticalExcept)}`);
+  }
+  let arceusOverrides;
+  try {
+    arceusOverrides = JSON.parse(readFileSync(join(FORMS_DIR, "overrides", "legends-arceus.json"), "utf8"));
+  } catch (e) {
+    fail("overrides/legends-arceus.json", `could not load -- ${e.message}`);
+    arceusOverrides = { rows: [] };
+  }
+  const cherrimArceus = arceusOverrides.rows?.find((r) => r.slug === "cherrim-sunshine");
+  const EXPECTED_PLA_CHERRIM_STATS = { hp: 70, atk: 90, def: 70, spa: 87, spd: 117, spe: 85 };
+  if (cherrimArceus && JSON.stringify(cherrimArceus.stats) === JSON.stringify(EXPECTED_PLA_CHERRIM_STATS)) {
+    ok("overrides/legends-arceus.json carries cherrim-sunshine's PLA-only stats (70/90/70/87/117/85)");
+  } else {
+    fail("overrides/legends-arceus.json cherrim-sunshine stats", `got ${JSON.stringify(cherrimArceus?.stats)}`);
+  }
+
+  // Post-review nit (item 8): the fixture's coverage claim is "every battle
+  // pair", not "every kind:alternate battle pair" -- darmanitan-galar-zen
+  // (kind: "regional", an M16 row) is also battleOnly:true and belongs
+  // here too. Checked registry-wide, not just within alternateKindRows.
+  const allBattleOnlyRows = registry.filter((r) => r.battleOnly);
+  if (allBattleOnlyRows.length === 23) ok(`registry-wide battleOnly:true count === 23 (22 alternate + darmanitan-galar-zen)`);
+  else fail("registry-wide battleOnly count", `expected 23, got ${allBattleOnlyRows.length}`);
+
+  const directionFixturePath = join(__dirname, "fixtures", "forms-battleonly-direction-2026-09-14.json");
+  const directionFixture = JSON.parse(readFileSync(directionFixturePath, "utf8"));
+  let missingDirectionEntry = 0;
+  for (const row of allBattleOnlyRows) {
+    if (!directionFixture.rows[row.slug]) { missingDirectionEntry++; console.log(`    no battle-only direction fixture entry for ${row.slug}`); }
+  }
+  if (missingDirectionEntry === 0) ok(`every battleOnly:true row registry-wide (${allBattleOnlyRows.length}) has a forms-battleonly-direction-2026-09-14.json entry`);
+  else fail("battle-only direction fixture coverage", `${missingDirectionEntry} missing`);
+
+  // Minior-specific direction assertion: the registry row must use the
+  // Showdown key that holds the EXPOSED CORE stats ("minior", per the trap),
+  // not "miniorred"/"miniormeteor" -- and its stats must match the Core
+  // numbers (atk=100, not atk=60) at gen9.
+  const miniorRow = registry.find((r) => r.slug === "minior-red");
+  const miniorGen9 = genFiles[9].find((r) => r.slug === "minior-red");
+  if (miniorRow?.showdownId === "minior" && miniorGen9?.stats?.atk === 100 && miniorGen9?.stats?.def === 60) {
+    ok("minior-red uses the Showdown \"minior\" key (Core stats, atk=100/def=60) per the direction fixture's showdownTrapNote");
+  } else {
+    fail("Minior direction", `showdownId=${miniorRow?.showdownId}, gen9 atk=${miniorGen9?.stats?.atk}, def=${miniorGen9?.stats?.def}`);
+  }
+
+  if (OFFLINE) {
+    console.log("SKIPPED (offline): battle-only direction fixture byte-verbatim re-fetch, and cosmetic-forms.json live equality re-check");
+  } else {
+    // Byte-verbatim re-fetch: every fixture row's `quote` (and, where
+    // present, `statCompareQuote`/`statBlockQuote`) must be an EXACT
+    // substring of a FRESH fetch of the cited Bulbapedia revision's
+    // wikitext -- this is the gate the M16b-0 review demanded after finding
+    // the spike's quotes were de-formatted, not verbatim.
+    const wikitextCacheByTitle = new Map();
+    let quoteBad = 0;
+    for (const [slug, entry] of Object.entries(directionFixture.rows)) {
+      if (!wikitextCacheByTitle.has(entry.title)) wikitextCacheByTitle.set(entry.title, await vfBulbapediaWikitext(entry.title));
+      const fetched = wikitextCacheByTitle.get(entry.title);
+      if (!fetched) { quoteBad++; console.log(`    ${slug}: could not fetch "${entry.title}"`); continue; }
+      const quoteFields = ["quote", "statCompareQuote", "statCompareQuote_meteor", "statCompareQuote_core", "statBlockQuote"];
+      for (const field of quoteFields) {
+        const q = entry[field];
+        if (typeof q !== "string") continue;
+        if (!fetched.wikitext.includes(q)) { quoteBad++; console.log(`    ${slug}.${field} is NOT a byte-verbatim substring of the freshly fetched "${entry.title}" (revid ${fetched.revid}, fixture cites ${entry.revid})`); }
+      }
+      if (fetched.revid !== entry.revid) console.log(`    note: ${slug} fixture revid ${entry.revid} != current live revid ${fetched.revid} (page has been edited since; quote substring check above still applies to CURRENT text)`);
+    }
+    if (quoteBad === 0) ok(`every forms-battleonly-direction-2026-09-14.json quote is a byte-verbatim substring of a fresh Bulbapedia fetch (${Object.keys(directionFixture.rows).length} rows)`);
+    else fail("battle-only direction fixture byte-verbatim check", `${quoteBad} bad quote(s)`);
+
+    // Post-review fix (item 3): overrides/legends-arceus.json's citation
+    // must also be byte-verbatim against a fresh fetch, same rule as above.
+    if (cherrimArceus?.source) {
+      const title = cherrimArceus.source.title;
+      if (!wikitextCacheByTitle.has(title)) wikitextCacheByTitle.set(title, await vfBulbapediaWikitext(title));
+      const fetched = wikitextCacheByTitle.get(title);
+      let arceusQuoteBad = 0;
+      if (!fetched) { arceusQuoteBad++; console.log(`    legends-arceus.json cherrim-sunshine: could not fetch "${title}"`); }
+      else {
+        for (const field of ["quote", "statBlockQuote"]) {
+          const q = cherrimArceus.source[field];
+          if (typeof q !== "string") continue;
+          if (!fetched.wikitext.includes(q)) { arceusQuoteBad++; console.log(`    legends-arceus.json cherrim-sunshine.source.${field} is NOT byte-verbatim against a fresh fetch of "${title}" (revid ${fetched.revid})`); }
+        }
+      }
+      if (arceusQuoteBad === 0) ok("overrides/legends-arceus.json's cherrim-sunshine citation (quote + statBlockQuote) is byte-verbatim against a fresh fetch");
+      else fail("overrides/legends-arceus.json byte-verbatim check", `${arceusQuoteBad} bad quote(s)`);
+    } else {
+      fail("overrides/legends-arceus.json cherrim-sunshine citation", "missing source object");
+    }
+
+    // Cosmetic-forms.json equality re-check for 10 random rows: re-fetch
+    // live and confirm types/stats/abilities really do match what the proof
+    // claims (the "documented, not rendered" claim must hold up live, not
+    // just at seed time).
+    // Post-review fix (item 6): checking a random 10-of-35 sample missed a
+    // corrupted proof about 71% of the time (proven by mutation) and made
+    // the gate non-deterministic run to run. All 35 rows are cached PokeAPI
+    // lookups (no measurable time cost) -- check every one, deterministically.
+    const sample = cosmeticForms.rows;
+    // Post-review fix (item 6, continued): every row's `reason` now maps to
+    // an EXPLICIT comparison target -- either "the species default variety"
+    // (26 rows, incl. squawkabilly-blue-plumage and the zygarde-50 ability
+    // duplicate, both of which really are compared against their species
+    // default) or a named SIBLING slug (the 6 Minior colours vs
+    // "minior-red", and zygarde-10-power-construct vs "zygarde-10") --
+    // instead of silently skipping the 8 rows that were never a species-
+    // default comparison at all. Every one of the 35 rows now gets a real
+    // live assertion, not just a fetch.
+    const REASON_SIBLING_TARGET = {
+      "minior-core-colour-duplicate-of-minior-red": "minior-red",
+      "ability-variant-duplicate-of-zygarde-10-merged-row": "zygarde-10"
+    };
+    let cosmeticBad = 0;
+    const cmp = (p) => ({
+      types: p.types.sort((a, b) => a.slot - b.slot).map((t) => t.type.name).join("/"),
+      abilities: p.abilities.map((a) => `${a.slot}:${a.ability.name}:${a.is_hidden}`).sort().join("|"),
+      stats: p.stats.map((s) => `${s.stat.name}=${s.base_stat}`).sort().join(",")
+    });
+    for (const row of sample) {
+      let pk;
+      try { pk = await vfPokemon(row.slug); } catch (e) { cosmeticBad++; console.log(`    cosmetic re-check: ${row.slug} fetch failed (${e.message})`); continue; }
+      let targetPk, targetLabel;
+      const siblingSlug = REASON_SIBLING_TARGET[row.reason];
+      if (siblingSlug) {
+        targetPk = await vfPokemon(siblingSlug);
+        targetLabel = siblingSlug;
+      } else {
+        const sp = await fetchJsonCached(`${API}/pokemon-species/${row.speciesId}`, `verify-forms-species-${row.speciesId}`);
+        const defaultVarietyName = sp.varieties.find((v) => v.is_default)?.pokemon.name;
+        targetPk = await vfPokemon(defaultVarietyName);
+        targetLabel = `${defaultVarietyName} (species default)`;
+      }
+      const a = cmp(pk), b = cmp(targetPk);
+      // The two "ability-variant-duplicate" rows are, by definition, NOT
+      // ability-identical to their target (that is the whole reason they
+      // are duplicates rather than the same row) -- their claim is
+      // types+stats equality only; asserting ability equality for them
+      // would be asserting something the proof itself never claimed.
+      const isAbilityVariantDuplicate = row.reason.startsWith("ability-variant-duplicate-of-");
+      const mismatch = isAbilityVariantDuplicate
+        ? (a.types !== b.types || a.stats !== b.stats)
+        : (a.types !== b.types || a.abilities !== b.abilities || a.stats !== b.stats);
+      if (mismatch) {
+        cosmeticBad++; console.log(`    cosmetic re-check FAILED live: ${row.slug} no longer data-identical (${isAbilityVariantDuplicate ? "types+stats" : "types+abilities+stats"}) to ${targetLabel} (types ${a.types} vs ${b.types}, abilities ${a.abilities} vs ${b.abilities}, stats ${a.stats} vs ${b.stats})`);
+      }
+      // Post-review fix (item 6, mutation M3): the check above re-derives
+      // equality independently and never reads the row's own `proof`
+      // field, so a corrupted `proof` (while live equality still genuinely
+      // holds) previously passed silently. Assert the STORED proof matches
+      // what was just fetched live, closing that gap.
+      if (row.proof?.types !== undefined && row.proof.types !== a.types) {
+        cosmeticBad++; console.log(`    cosmetic proof FIELD mismatch: ${row.slug}.proof.types="${row.proof.types}" but live types="${a.types}"`);
+      }
+      if (row.proof?.stats !== undefined && row.proof.stats !== a.stats) {
+        cosmeticBad++; console.log(`    cosmetic proof FIELD mismatch: ${row.slug}.proof.stats="${row.proof.stats}" but live stats="${a.stats}"`);
+      }
+      if (Array.isArray(row.proof?.abilities)) {
+        const liveAbilityNames = pk.abilities.map((ab) => ab.ability.name).sort();
+        const proofAbilityNames = [...row.proof.abilities].sort();
+        if (JSON.stringify(liveAbilityNames) !== JSON.stringify(proofAbilityNames)) {
+          cosmeticBad++; console.log(`    cosmetic proof FIELD mismatch: ${row.slug}.proof.abilities=${JSON.stringify(proofAbilityNames)} but live abilities=${JSON.stringify(liveAbilityNames)}`);
+        }
+      }
+    }
+    if (cosmeticBad === 0) ok(`cosmetic-forms.json equality proof re-checked live for all ${sample.length} rows (26 vs species default, 6 minior colours vs minior-red, 1 zygarde-10-power-construct vs zygarde-10, 1 zygarde-50-power-construct vs species default)`);
+    else fail("cosmetic-forms.json live re-check", `${cosmeticBad} bad`);
+  }
+
+  // M16b-A label keys: every key referenced by a new registry row must exist
+  // with en+pt+source, and (matching the section-13 content guard) a
+  // "english-fallback"/"english-fallback-unverified" source implies pt===en.
+  const m16bLabelKeysUsed = [...new Set(registry.filter((r) => M16B_LABEL_KEYS[r.slug]).map((r) => r.label.key))];
+  const m16bMissing = m16bLabelKeysUsed.filter((k) => !(k in labels));
+  const m16bBadShape = m16bLabelKeysUsed.filter((k) => labels[k] && (!labels[k].en || !labels[k].pt || !labels[k].source));
+  if (m16bMissing.length === 0 && m16bBadShape.length === 0) ok(`all ${m16bLabelKeysUsed.length} M16b-A label keys used by the registry exist in labels.json with en+pt+source`);
+  else fail("M16b-A label keys", `missing=${JSON.stringify(m16bMissing)} badShape=${JSON.stringify(m16bBadShape)}`);
+
+  let m16bContentBad = 0;
+  for (const key of m16bLabelKeysUsed) {
+    const entry = labels[key];
+    if (!entry) continue;
+    if (entry.source === "english-fallback" || entry.source === "english-fallback-unverified") {
+      if (entry.pt !== entry.en) { m16bContentBad++; console.log(`    ${key}: fallback source but pt !== en`); }
+      continue;
+    }
+    if (typeof entry.source?.quote !== "string" || !entry.source.quote.includes(entry.pt)) { m16bContentBad++; console.log(`    ${key}: pt "${entry.pt}" is not a substring of its own cited quote`); }
+  }
+  if (m16bContentBad === 0) ok("every M16b-A label's pt string is either its english-fallback en value, or a verbatim substring of its own cited quote");
+  else fail("M16b-A labels content guard", `${m16bContentBad} violation(s)`);
+
+  const unverifiedFallbackCount = m16bLabelKeysUsed.filter((k) => labels[k]?.source === "english-fallback-unverified").length;
+  console.log(`    (disclosure, not a failure) ${unverifiedFallbackCount} of ${m16bLabelKeysUsed.length} M16b-A label keys are english-fallback-unverified -- pending a dedicated per-species Bulbapedia pt_br pass, reported as an open item)`);
+
+  if (OFFLINE) {
+    console.log("SKIPPED (offline): M16b-A label citation byte-verbatim re-fetch, and femaleForm/ownTempoForm confirmed-absence re-check");
+  } else {
+    // Byte-verbatim re-fetch: every M16b-A label's cited quote (including a
+    // `zaVariant`'s own quote, where present) must be an EXACT substring of
+    // a FRESH fetch of the cited page -- same rule/gate shape as the
+    // battle-only direction fixture check above.
+    const labelWikitextCache = new Map();
+    let labelQuoteBad = 0;
+    for (const key of m16bLabelKeysUsed) {
+      const entry = labels[key];
+      if (!entry || typeof entry.source !== "object") continue;
+      for (const [field, src] of [["source", entry.source], ["zaVariant.source", entry.zaVariant?.source]]) {
+        if (!src) continue;
+        if (!labelWikitextCache.has(src.title)) labelWikitextCache.set(src.title, await vfBulbapediaWikitext(src.title));
+        const fetched = labelWikitextCache.get(src.title);
+        if (!fetched) { labelQuoteBad++; console.log(`    ${key}.${field}: could not fetch "${src.title}"`); continue; }
+        if (!fetched.wikitext.includes(src.quote)) {
+          labelQuoteBad++;
+          console.log(`    ${key}.${field} is NOT a byte-verbatim substring of a fresh fetch of "${src.title}" (revid ${fetched.revid}, cited ${src.revid})`);
+        }
+      }
+    }
+    if (labelQuoteBad === 0) ok(`every M16b-A label citation (incl. zaVariant) is a byte-verbatim substring of a fresh Bulbapedia fetch`);
+    else fail("M16b-A label citation byte-verbatim check", `${labelQuoteBad} bad quote(s)`);
+
+    // Confirmed-absence re-check: femaleForm/ownTempoForm's "english-fallback"
+    // claim (no pt_br/pt line at all) must still hold live, not just at
+    // citation time -- re-fetch each cited page and assert no |pt_br= or
+    // |pt= line exists for the relevant form-name context.
+    const ABSENCE_PAGES = {
+      femaleForm: ["Meowstic (Pokémon)", "Indeedee (Pokémon)", "Basculegion (Pokémon)", "Oinkologne (Pokémon)"],
+      ownTempoForm: ["Rockruff (Pokémon)"]
+    };
+    let absenceBad = 0;
+    for (const [key, titles] of Object.entries(ABSENCE_PAGES)) {
+      if (labels[key]?.source !== "english-fallback") continue;
+      for (const title of titles) {
+        if (!labelWikitextCache.has(title)) labelWikitextCache.set(title, await vfBulbapediaWikitext(title));
+        const fetched = labelWikitextCache.get(title);
+        if (!fetched) { absenceBad++; console.log(`    ${key}: could not fetch "${title}" to re-verify absence`); continue; }
+        if (key === "ownTempoForm") {
+          // Exactly ONE |pt_br= line is expected: the species' own name
+          // (identical to English) -- a SECOND occurrence would mean a
+          // form-specific translation now exists and should be cited
+          // instead of english-fallback.
+          const occurrences = (fetched.wikitext.match(/\|pt(_br)?=/g) || []).length;
+          if (occurrences !== 1) {
+            absenceBad++; console.log(`    ${key}: "${title}" now has ${occurrences} |pt=/|pt_br= line(s) (expected exactly 1, the species name) -- re-check and cite the new one instead of english-fallback`);
+          }
+        }
+      }
+    }
+    if (absenceBad === 0) ok(`femaleForm/ownTempoForm's confirmed-absent pt_br claim re-checked live`);
+    else fail("M16b-A confirmed-absence re-check", `${absenceBad} bad`);
+  }
 }
 
 // ===========================================================================

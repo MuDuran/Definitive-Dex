@@ -1,6 +1,6 @@
 {
   "source": "Bulbapedia, per-species pages (\"<Name> (Pokémon)\"), Level-up/TM ZA blocks. Species universe is BASE-FORM-ONLY (the lumiose-city.json/hyperspace.json dex union has no separate regional/gender/rotation-form dex slots): where a page documents more than one Z-A learnset table (Alolan/Galarian/Hisuian forms, Female Meowstic/Indeedee, Low Key Toxtricity, Hoopa Unbound, Eternal Flower Floette, etc.), only the FIRST (base-form) table is captured here -- confirmed per species to match the dex entry's own types. Alternate-form learnsets measured to differ materially (not just a single signature move) and are NOT in this dataset for `species`; a `forms` array (M16-A2 Job 2) now additionally captures the 16 regional-form Z-A learnsets that appear as their own rows in Z-A's Lumiose City / Hyperspace dex lists (raichu-alola, slowpoke-galar, slowbro-galar, slowking-galar, stunfisk-galar, sliggoo-hisui, goodra-hisui, avalugg-hisui, meowth-alola, persian-alola, marowak-alola, meowth-galar, farfetchd-galar, yamask-galar, mr-mime-galar, qwilfish-hisui) -- sourced from the SAME species pages as `species` (the alternate-form HEADED block, selected by matching the block header's own type arguments against PokeAPI's real variety types; see seed-za-learnsets.mjs's FORM_TARGETS comment). Every OTHER alternate-form learnset this project doesn't yet model (Female Meowstic/Indeedee, Low Key Toxtricity, Hoopa Unbound, Eternal Flower Floette, Rotom's TM-header anomaly notwithstanding) remains out of scope, left for a later form-level dataset.",
-  "capturedAt": "2026-09-13",
+  "capturedAt": "2026-09-14",
   "species": [
     {
       "id": 1,
@@ -19233,31 +19233,6 @@
       "block": "Rotom|Electric|Ghost|4",
       "levelUp": [
         {
-          "move": "overheat",
-          "learn": 1,
-          "plus": 10
-        },
-        {
-          "move": "hydro-pump",
-          "learn": 1,
-          "plus": 10
-        },
-        {
-          "move": "blizzard",
-          "learn": 1,
-          "plus": 10
-        },
-        {
-          "move": "air-slash",
-          "learn": 1,
-          "plus": 10
-        },
-        {
-          "move": "leaf-storm",
-          "learn": 1,
-          "plus": 10
-        },
-        {
           "move": "thunder-shock",
           "learn": 1,
           "plus": 10
@@ -19339,7 +19314,6 @@
         "tm39",
         "tm44",
         "tm47",
-        "tm50",
         "tm57",
         "tm66",
         "tm67",
@@ -19350,9 +19324,7 @@
         "tm90",
         "tm91",
         "tm95",
-        "tm96",
         "tm101",
-        "tm105",
         "tm106",
         "tm109",
         "tm119",
@@ -41258,6 +41230,238 @@
       ]
     },
     {
+      "slug": "floette-eternal",
+      "speciesId": 670,
+      "pageTitle": "Floette (Pokémon)",
+      "block": "Floette|Fairy|Fairy|6",
+      "levelUp": [
+        {
+          "move": "moonblast",
+          "learn": "Rem.",
+          "plus": 22
+        },
+        {
+          "move": "vine-whip",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "fairy-wind",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "safeguard",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "razor-leaf",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "draining-kiss",
+          "learn": 18,
+          "plus": 21
+        },
+        {
+          "move": "wish",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "magical-leaf",
+          "learn": 22,
+          "plus": 25
+        },
+        {
+          "move": "charm",
+          "learn": 26,
+          "plus": 29
+        },
+        {
+          "move": "synthesis",
+          "learn": 33,
+          "plus": 36
+        },
+        {
+          "move": "energy-ball",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "light-of-ruin",
+          "learn": 50,
+          "plus": 53
+        },
+        {
+          "move": "solar-beam",
+          "learn": 54,
+          "plus": 57
+        }
+      ],
+      "tm": [
+        "tm06",
+        "tm16",
+        "tm17",
+        "tm26",
+        "tm27",
+        "tm32",
+        "tm35",
+        "tm42",
+        "tm44",
+        "tm51",
+        "tm63",
+        "tm64",
+        "tm85",
+        "tm92",
+        "tm99",
+        "tm109",
+        "tm110",
+        "tm115",
+        "tm117",
+        "tm119",
+        "tm128",
+        "tm151",
+        "tm152"
+      ]
+    },
+    {
+      "slug": "meowstic-female",
+      "speciesId": 678,
+      "pageTitle": "Meowstic (Pokémon)",
+      "block": "Meowstic|Psychic|Psychic|6",
+      "levelUp": [
+        {
+          "move": "teleport",
+          "learn": "Rem.",
+          "plus": 10,
+          "note": "Version 2.0.0 onwards"
+        },
+        {
+          "move": "moonblast",
+          "learn": "Rem.",
+          "plus": 10,
+          "note": "Version 2.0.0 onwards"
+        },
+        {
+          "move": "tackle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "leer",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "magical-leaf",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "disarming-voice",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confusion",
+          "learn": 9,
+          "plus": 12
+        },
+        {
+          "move": "fake-tears",
+          "learn": 13,
+          "plus": 16
+        },
+        {
+          "move": "swift",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "psybeam",
+          "learn": 21,
+          "plus": 24
+        },
+        {
+          "move": "dark-pulse",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "light-screen",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "reflect",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "psyshock",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "shadow-ball",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "psychic",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "future-sight",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm03",
+        "tm06",
+        "tm08",
+        "tm16",
+        "tm17",
+        "tm20",
+        "tm26",
+        "tm27",
+        "tm28",
+        "tm31",
+        "tm35",
+        "tm41",
+        "tm44",
+        "tm51",
+        "tm52",
+        "tm55",
+        "tm59",
+        "tm60",
+        "tm63",
+        "tm67",
+        "tm74",
+        "tm83",
+        "tm85",
+        "tm90",
+        "tm103",
+        "tm109",
+        "tm115",
+        "tm116",
+        "tm119",
+        "tm130",
+        "tm141",
+        "tm147"
+      ]
+    },
+    {
       "slug": "sliggoo-hisui",
       "speciesId": 705,
       "pageTitle": "Sliggoo (Pokémon)",
@@ -41641,6 +41845,906 @@
         "tm155",
         "tm156"
       ]
+    },
+    {
+      "slug": "hoopa-unbound",
+      "speciesId": 720,
+      "pageTitle": "Hoopa (Pokémon)",
+      "block": "Hoopa|Psychic|Dark|6",
+      "levelUp": [
+        {
+          "move": "confusion",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "light-screen",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "psybeam",
+          "learn": 19,
+          "plus": 22
+        },
+        {
+          "move": "knock-off",
+          "learn": 22,
+          "plus": 25
+        },
+        {
+          "move": "phantom-force",
+          "learn": 35,
+          "plus": 38
+        },
+        {
+          "move": "zen-headbutt",
+          "learn": 38,
+          "plus": 41
+        },
+        {
+          "move": "shadow-ball",
+          "learn": 42,
+          "plus": 45
+        },
+        {
+          "move": "nasty-plot",
+          "learn": 45,
+          "plus": 48
+        },
+        {
+          "move": "psychic",
+          "learn": 52,
+          "plus": 55
+        },
+        {
+          "move": "hyperspace-fury",
+          "learn": 60,
+          "plus": 63
+        }
+      ],
+      "tm": [
+        "tm03",
+        "tm06",
+        "tm08",
+        "tm10",
+        "tm16",
+        "tm17",
+        "tm23",
+        "tm24",
+        "tm26",
+        "tm27",
+        "tm29",
+        "tm31",
+        "tm35",
+        "tm36",
+        "tm44",
+        "tm45",
+        "tm55",
+        "tm59",
+        "tm60",
+        "tm63",
+        "tm67",
+        "tm74",
+        "tm83",
+        "tm85",
+        "tm90",
+        "tm95",
+        "tm97",
+        "tm100",
+        "tm102",
+        "tm109",
+        "tm117",
+        "tm118",
+        "tm119",
+        "tm124",
+        "tm127",
+        "tm130",
+        "tm131"
+      ]
+    },
+    {
+      "slug": "toxtricity-low-key",
+      "speciesId": 849,
+      "pageTitle": "Toxtricity (Pokémon)",
+      "block": "Toxtricity|Electric|Poison|8",
+      "levelUp": [
+        {
+          "move": "spark",
+          "learn": "Evo.",
+          "plus": 33
+        },
+        {
+          "move": "sludge-wave",
+          "learn": "Evo.",
+          "plus": 33
+        },
+        {
+          "move": "thunder-shock",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "metal-sound",
+          "learn": "Rem.",
+          "plus": 10
+        },
+        {
+          "move": "leer",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "growl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "nuzzle",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "charge",
+          "learn": 4,
+          "plus": 7
+        },
+        {
+          "move": "snarl",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "acid-spray",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "taunt",
+          "learn": 16,
+          "plus": 19
+        },
+        {
+          "move": "screech",
+          "learn": 24,
+          "plus": 27
+        },
+        {
+          "move": "swagger",
+          "learn": 28,
+          "plus": 31
+        },
+        {
+          "move": "discharge",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "toxic",
+          "learn": 32,
+          "plus": 35
+        },
+        {
+          "move": "eerie-impulse",
+          "learn": 36,
+          "plus": 39
+        },
+        {
+          "move": "poison-jab",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "overdrive",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "boomburst",
+          "learn": 48,
+          "plus": 51
+        },
+        {
+          "move": "parabolic-charge",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm07",
+        "tm08",
+        "tm10",
+        "tm17",
+        "tm21",
+        "tm23",
+        "tm27",
+        "tm29",
+        "tm35",
+        "tm39",
+        "tm44",
+        "tm53",
+        "tm55",
+        "tm66",
+        "tm67",
+        "tm71",
+        "tm77",
+        "tm85",
+        "tm86",
+        "tm89",
+        "tm95",
+        "tm99",
+        "tm100",
+        "tm101",
+        "tm106",
+        "tm109",
+        "tm112",
+        "tm115",
+        "tm126",
+        "tm130",
+        "tm131",
+        "tm139"
+      ]
+    },
+    {
+      "slug": "indeedee-female",
+      "speciesId": 876,
+      "pageTitle": "Indeedee (Pokémon)",
+      "block": "Indeedee|Psychic|Normal|8",
+      "levelUp": [
+        {
+          "move": "growl",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "draining-kiss",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "disarming-voice",
+          "learn": 10,
+          "plus": 13
+        },
+        {
+          "move": "magical-leaf",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "psybeam",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "moonlight",
+          "learn": 22,
+          "plus": 25
+        },
+        {
+          "move": "tri-attack",
+          "learn": 28,
+          "plus": 31
+        },
+        {
+          "move": "psychic",
+          "learn": 35,
+          "plus": 38
+        },
+        {
+          "move": "wish",
+          "learn": 38,
+          "plus": 41
+        },
+        {
+          "move": "calm-mind",
+          "learn": 42,
+          "plus": 45
+        },
+        {
+          "move": "moonblast",
+          "learn": 52,
+          "plus": 55
+        }
+      ],
+      "tm": [
+        "tm03",
+        "tm06",
+        "tm16",
+        "tm17",
+        "tm20",
+        "tm26",
+        "tm27",
+        "tm31",
+        "tm32",
+        "tm33",
+        "tm35",
+        "tm51",
+        "tm59",
+        "tm60",
+        "tm63",
+        "tm71",
+        "tm74",
+        "tm85",
+        "tm92",
+        "tm97",
+        "tm99",
+        "tm109",
+        "tm110",
+        "tm111",
+        "tm127",
+        "tm131",
+        "tm141",
+        "tm147"
+      ]
+    },
+    {
+      "slug": "rotom-heat",
+      "speciesId": 479,
+      "pageTitle": "Rotom (Pokémon)",
+      "block": "Rotom|Electric|Ghost|4",
+      "levelUp": [
+        {
+          "move": "overheat",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "thunder-shock",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "double-team",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confuse-ray",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "charge",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "parabolic-charge",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "parting-shot",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "thunder-wave",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "psybeam",
+          "learn": 23,
+          "plus": 26
+        },
+        {
+          "move": "eerie-impulse",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "shadow-ball",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "taunt",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "substitute",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "light-screen",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "discharge",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm50",
+        "tm08",
+        "tm16",
+        "tm17",
+        "tm27",
+        "tm31",
+        "tm32",
+        "tm35",
+        "tm39",
+        "tm44",
+        "tm47",
+        "tm57",
+        "tm66",
+        "tm67",
+        "tm71",
+        "tm74",
+        "tm83",
+        "tm85",
+        "tm90",
+        "tm91",
+        "tm95",
+        "tm101",
+        "tm106",
+        "tm109",
+        "tm119",
+        "tm126",
+        "tm127",
+        "tm130"
+      ],
+      "note": "M16b-A fix: appliance-exclusive rows recovered from Rotom (Pokémon)'s base Z-A block, previously dropped by the base species-level parse (see extractFormRestriction's comment). levelUp/tm = this appliance's own exclusive row(s) + every shared (unrestricted) base-Rotom row."
+    },
+    {
+      "slug": "rotom-wash",
+      "speciesId": 479,
+      "pageTitle": "Rotom (Pokémon)",
+      "block": "Rotom|Electric|Ghost|4",
+      "levelUp": [
+        {
+          "move": "hydro-pump",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "thunder-shock",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "double-team",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confuse-ray",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "charge",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "parabolic-charge",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "parting-shot",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "thunder-wave",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "psybeam",
+          "learn": 23,
+          "plus": 26
+        },
+        {
+          "move": "eerie-impulse",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "shadow-ball",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "taunt",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "substitute",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "light-screen",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "discharge",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm96",
+        "tm08",
+        "tm16",
+        "tm17",
+        "tm27",
+        "tm31",
+        "tm32",
+        "tm35",
+        "tm39",
+        "tm44",
+        "tm47",
+        "tm57",
+        "tm66",
+        "tm67",
+        "tm71",
+        "tm74",
+        "tm83",
+        "tm85",
+        "tm90",
+        "tm91",
+        "tm95",
+        "tm101",
+        "tm106",
+        "tm109",
+        "tm119",
+        "tm126",
+        "tm127",
+        "tm130"
+      ],
+      "note": "M16b-A fix: appliance-exclusive rows recovered from Rotom (Pokémon)'s base Z-A block, previously dropped by the base species-level parse (see extractFormRestriction's comment). levelUp/tm = this appliance's own exclusive row(s) + every shared (unrestricted) base-Rotom row."
+    },
+    {
+      "slug": "rotom-frost",
+      "speciesId": 479,
+      "pageTitle": "Rotom (Pokémon)",
+      "block": "Rotom|Electric|Ghost|4",
+      "levelUp": [
+        {
+          "move": "blizzard",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "thunder-shock",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "double-team",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confuse-ray",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "charge",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "parabolic-charge",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "parting-shot",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "thunder-wave",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "psybeam",
+          "learn": 23,
+          "plus": 26
+        },
+        {
+          "move": "eerie-impulse",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "shadow-ball",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "taunt",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "substitute",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "light-screen",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "discharge",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm105",
+        "tm08",
+        "tm16",
+        "tm17",
+        "tm27",
+        "tm31",
+        "tm32",
+        "tm35",
+        "tm39",
+        "tm44",
+        "tm47",
+        "tm57",
+        "tm66",
+        "tm67",
+        "tm71",
+        "tm74",
+        "tm83",
+        "tm85",
+        "tm90",
+        "tm91",
+        "tm95",
+        "tm101",
+        "tm106",
+        "tm109",
+        "tm119",
+        "tm126",
+        "tm127",
+        "tm130"
+      ],
+      "note": "M16b-A fix: appliance-exclusive rows recovered from Rotom (Pokémon)'s base Z-A block, previously dropped by the base species-level parse (see extractFormRestriction's comment). levelUp/tm = this appliance's own exclusive row(s) + every shared (unrestricted) base-Rotom row."
+    },
+    {
+      "slug": "rotom-fan",
+      "speciesId": 479,
+      "pageTitle": "Rotom (Pokémon)",
+      "block": "Rotom|Electric|Ghost|4",
+      "levelUp": [
+        {
+          "move": "air-slash",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "thunder-shock",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "double-team",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confuse-ray",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "charge",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "parabolic-charge",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "parting-shot",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "thunder-wave",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "psybeam",
+          "learn": 23,
+          "plus": 26
+        },
+        {
+          "move": "eerie-impulse",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "shadow-ball",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "taunt",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "substitute",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "light-screen",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "discharge",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm08",
+        "tm16",
+        "tm17",
+        "tm27",
+        "tm31",
+        "tm32",
+        "tm35",
+        "tm39",
+        "tm44",
+        "tm47",
+        "tm57",
+        "tm66",
+        "tm67",
+        "tm71",
+        "tm74",
+        "tm83",
+        "tm85",
+        "tm90",
+        "tm91",
+        "tm95",
+        "tm101",
+        "tm106",
+        "tm109",
+        "tm119",
+        "tm126",
+        "tm127",
+        "tm130"
+      ],
+      "note": "M16b-A fix: appliance-exclusive rows recovered from Rotom (Pokémon)'s base Z-A block, previously dropped by the base species-level parse (see extractFormRestriction's comment). levelUp/tm = this appliance's own exclusive row(s) + every shared (unrestricted) base-Rotom row."
+    },
+    {
+      "slug": "rotom-mow",
+      "speciesId": 479,
+      "pageTitle": "Rotom (Pokémon)",
+      "block": "Rotom|Electric|Ghost|4",
+      "levelUp": [
+        {
+          "move": "leaf-storm",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "thunder-shock",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "double-team",
+          "learn": 1,
+          "plus": 10
+        },
+        {
+          "move": "confuse-ray",
+          "learn": 8,
+          "plus": 11
+        },
+        {
+          "move": "charge",
+          "learn": 12,
+          "plus": 15
+        },
+        {
+          "move": "parabolic-charge",
+          "learn": 15,
+          "plus": 18
+        },
+        {
+          "move": "parting-shot",
+          "learn": 17,
+          "plus": 20
+        },
+        {
+          "move": "thunder-wave",
+          "learn": 20,
+          "plus": 23
+        },
+        {
+          "move": "psybeam",
+          "learn": 23,
+          "plus": 26
+        },
+        {
+          "move": "eerie-impulse",
+          "learn": 25,
+          "plus": 28
+        },
+        {
+          "move": "shadow-ball",
+          "learn": 30,
+          "plus": 33
+        },
+        {
+          "move": "taunt",
+          "learn": 34,
+          "plus": 37
+        },
+        {
+          "move": "substitute",
+          "learn": 40,
+          "plus": 43
+        },
+        {
+          "move": "light-screen",
+          "learn": 44,
+          "plus": 47
+        },
+        {
+          "move": "discharge",
+          "learn": 50,
+          "plus": 53
+        }
+      ],
+      "tm": [
+        "tm08",
+        "tm16",
+        "tm17",
+        "tm27",
+        "tm31",
+        "tm32",
+        "tm35",
+        "tm39",
+        "tm44",
+        "tm47",
+        "tm57",
+        "tm66",
+        "tm67",
+        "tm71",
+        "tm74",
+        "tm83",
+        "tm85",
+        "tm90",
+        "tm91",
+        "tm95",
+        "tm101",
+        "tm106",
+        "tm109",
+        "tm119",
+        "tm126",
+        "tm127",
+        "tm130"
+      ],
+      "note": "M16b-A fix: appliance-exclusive rows recovered from Rotom (Pokémon)'s base Z-A block, previously dropped by the base species-level parse (see extractFormRestriction's comment). levelUp/tm = this appliance's own exclusive row(s) + every shared (unrestricted) base-Rotom row."
     }
   ]
 }

@@ -221,10 +221,33 @@ const KEYS = {
 // wrongly excluded), primal 2, gigantamax 34. This file does not hardcode
 // that count anywhere -- it is read from the registry every run, so a
 // future registry correction needs no matching edit here.
+// M16b-A (2026-09-14): widened to every existing species-level SpriteKey
+// verified live to carry ANY non-null form (variety) art at all, for the
+// Gen III-V formes the M16b-A registry rows added (Deoxys/Castform gen3,
+// Rotom/Wormadam/origin-formes gen4, Darmanitan-zen/Therians/Kyurem/
+// Basculin-blue-striped/etc. gen5) -- these formes existed years before x-y
+// (the previously-oldest form-sprite bucket here) and PokeAPI does carry
+// period-accurate art for them under sprites.versions[gen][key], confirmed
+// live per key below. red-blue/yellow/gold/silver/crystal (gen-i/gen-ii)
+// were checked too and correctly excluded: every M16b-A row's own
+// introducedGen is >= 3, so a gen-i/ii sprite bucket can never have art for
+// any of them (verified: zero non-null hits across a sample spanning every
+// new row). brilliant-diamond-shining-pearl (gen-viii, BDSP) is an existing
+// species-level SpriteKey not previously in FORM_KEYS at all -- also
+// confirmed live to carry non-null form art for the Gen IV-and-earlier new
+// rows (Deoxys/Castform/Wormadam), added here per the same rule.
 const FORM_KEYS = {
+  "ruby-sapphire": { gen: "generation-iii" },
+  emerald: { gen: "generation-iii" },
+  "firered-leafgreen": { gen: "generation-iii" },
+  "diamond-pearl": { gen: "generation-iv" },
+  platinum: { gen: "generation-iv" },
+  "heartgold-soulsilver": { gen: "generation-iv" },
+  "black-white": { gen: "generation-v" },
   "x-y": { gen: "generation-vi" },
   "omegaruby-alphasapphire": { gen: "generation-vi" },
   "ultra-sun-ultra-moon": { gen: "generation-vii" },
+  "brilliant-diamond-shining-pearl": { gen: "generation-viii" },
   "scarlet-violet": { gen: "generation-ix" }
 };
 
@@ -244,15 +267,54 @@ function loadFormVarietiesFromRegistry() {
   if (!Array.isArray(registry) || registry.length === 0) {
     throw new Error(`src/data/forms/registry.json is empty or not an array (got ${JSON.stringify(registry).slice(0, 80)})`);
   }
-  return registry.map((row) => {
-    if (!row.slug || typeof row.pokemonId !== "number") {
-      throw new Error(`registry row missing slug/pokemonId: ${JSON.stringify(row)}`);
-    }
-    return [row.slug, row.pokemonId];
-  });
+  return registry
+    // M16b-A: a `formId` row (cherrim-sunshine) shares its pokemonId with an
+    // EXISTING species entry (Cherrim, 421) rather than owning a distinct
+    // PokeAPI pokemon of its own -- fetchPokemon(421) resolves to name
+    // "cherrim", not the row's own slug, so the identity check below would
+    // always fail for it. Its own distinct artwork (if any) lives on the
+    // pokemon-FORM resource's own `sprites` field, a different endpoint this
+    // variety-keyed pass does not walk -- excluded here, documented as an
+    // open item (M16b-C/sprites follow-up) rather than silently mismapped.
+    .filter((row) => !row.formId)
+    .map((row) => {
+      if (!row.slug || typeof row.pokemonId !== "number") {
+        throw new Error(`registry row missing slug/pokemonId: ${JSON.stringify(row)}`);
+      }
+      return [row.slug, row.pokemonId];
+    });
 }
 
 export const FORM_VARIETIES = loadFormVarietiesFromRegistry();
+
+// Post-review fix (item 8, nit 6): a `formId` row (cherrim-sunshine) has no
+// PokeAPI *pokemon* variety of its own, but the pokemon-FORM resource
+// itself carries its OWN `sprites` object (same shape as a pokemon's:
+// `.sprites.front_default` + `.sprites.versions[gen][key].front_default`),
+// distinct from the pokemon it points at -- confirmed live 2026-09-14:
+// GET /pokemon-form/cherrim-sunshine returns
+// `sprites.front_default = ".../pokemon/421-sunshine.png"` (NOT
+// ".../421.png", the base Cherrim sprite, and NOT a guess at a
+// formId-as-filename pattern either -- this is the API's own authoritative
+// URL for this form). Fetched via a SEPARATE endpoint/cache-key namespace
+// from every other pass in this file (`pokemon-form-${slug}`, never
+// colliding with fetchPokemon's bare `${id}.json`).
+function loadFormIdVarietiesFromRegistry() {
+  const registry = JSON.parse(readFileSync(REGISTRY_PATH, "utf8"));
+  return registry.filter((row) => row.formId).map((row) => [row.slug, row.formId]);
+}
+export const FORM_ID_VARIETIES = loadFormIdVarietiesFromRegistry();
+
+async function fetchPokemonForm(slug) {
+  const file = join(CACHE_DIR, `pokemon-form-${slug}.json`);
+  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8"));
+  if (DRY_RUN) throw new DryRunNetworkNeeded(`${BASE}/pokemon-form/${slug}`);
+  const res = await fetch(`${BASE}/pokemon-form/${slug}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status} for pokemon-form/${slug}`);
+  const data = await res.json();
+  writeFileSync(file, JSON.stringify(data));
+  return data;
+}
 
 mkdirSync(OUT, { recursive: true });
 mkdirSync(join(OUT, "forms"), { recursive: true });
@@ -442,6 +504,31 @@ for (const [slug, id] of FORM_VARIETIES) {
 }
 console.log();
 
+// formId rows (item 8, nit 6): fetch each pokemon-form resource's OWN
+// sprites, same field shape as the pass above.
+let formIdDone = 0;
+for (const [slug, formId] of FORM_ID_VARIETIES) {
+  const f = await fetchPokemonForm(slug);
+  if (f.id !== formId) {
+    throw new Error(`FORM_ID_VARIETIES mismatch: expected pokemon-form id ${formId} for slug "${slug}", got ${f.id}`);
+  }
+  for (const [key, { gen }] of Object.entries(FORM_KEYS)) {
+    const url = f.sprites?.versions?.[gen]?.[key]?.front_default;
+    if (url) formOut[key][slug] = url;
+  }
+  const defaultUrl = f.sprites?.front_default;
+  if (defaultUrl) {
+    formDefault[slug] = defaultUrl;
+  } else if (!FORM_DEFAULT_MISSING.includes(slug)) {
+    throw new Error(
+      `forms default: formId row "${slug}" (pokemon-form id ${formId}) has a null sprites.front_default and is NOT in FORM_DEFAULT_MISSING.`
+    );
+  }
+  formIdDone++;
+  process.stdout.write(`  formId sprites: ${formIdDone}/${FORM_ID_VARIETIES.length}\r`);
+}
+if (FORM_ID_VARIETIES.length > 0) console.log();
+
 // Sanity: every FORM_DEFAULT_MISSING entry really is missing (an
 // allowlist that silently stops matching reality would hide a
 // regression rather than catch one).
@@ -453,14 +540,14 @@ for (const slug of FORM_DEFAULT_MISSING) {
   }
 }
 
-const expectedFormSlugs = new Set(FORM_VARIETIES.map(([slug]) => slug));
-if (expectedFormSlugs.size !== FORM_VARIETIES.length) {
-  throw new Error("FORM_VARIETIES has duplicate slugs");
+const expectedFormSlugs = new Set([...FORM_VARIETIES.map(([slug]) => slug), ...FORM_ID_VARIETIES.map(([slug]) => slug)]);
+if (expectedFormSlugs.size !== FORM_VARIETIES.length + FORM_ID_VARIETIES.length) {
+  throw new Error("FORM_VARIETIES/FORM_ID_VARIETIES has duplicate slugs");
 }
-if (Object.keys(formDefault).length !== FORM_VARIETIES.length - FORM_DEFAULT_MISSING.length) {
+if (Object.keys(formDefault).length !== FORM_VARIETIES.length + FORM_ID_VARIETIES.length - FORM_DEFAULT_MISSING.length) {
   throw new Error(
-    `forms/default.json: expected ${FORM_VARIETIES.length - FORM_DEFAULT_MISSING.length} entries ` +
-      `(${FORM_VARIETIES.length} varieties minus ${FORM_DEFAULT_MISSING.length} documented exception(s)), ` +
+    `forms/default.json: expected ${FORM_VARIETIES.length + FORM_ID_VARIETIES.length - FORM_DEFAULT_MISSING.length} entries ` +
+      `(${FORM_VARIETIES.length + FORM_ID_VARIETIES.length} varieties minus ${FORM_DEFAULT_MISSING.length} documented exception(s)), ` +
       `got ${Object.keys(formDefault).length}`
   );
 }
@@ -486,7 +573,7 @@ for (const key of Object.keys(FORM_KEYS)) {
 }
 writeOut(join(OUT, "forms", "default.json"), JSON.stringify(formDefault), DRY_RUN);
 
-console.log(`Form sprite coverage (of ${FORM_VARIETIES.length} registry-derived varieties):`);
+console.log(`Form sprite coverage (of ${FORM_VARIETIES.length + FORM_ID_VARIETIES.length} registry-derived varieties, ${FORM_ID_VARIETIES.length} via formId):`);
 for (const key of Object.keys(FORM_KEYS)) {
   console.log(`  forms/${key.padEnd(18)} ${Object.keys(formOut[key]).length}`);
 }
