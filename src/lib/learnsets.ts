@@ -10,11 +10,11 @@
 // Z-A learnsets under the SAME slot as the base form. M16-C captured the
 // 16 REGIONAL-form blocks separately (the file's own `forms` array,
 // keyed by slug -- see src/lib/forms.ts's zaFormLearnset, read by
-// MoveTable's ZaMoveTable). The 5 remaining non-regional alt-form
-// species (Meowstic/Indeedee/Toxtricity/Hoopa/Floette) still have no
-// captured form block at all -- see forms.ts's
-// ZA_ALT_FORM_LEARNSET_SPECIES_IDS / zaLearnsetBaseFormCaveatApplies for
-// the caveat that gap still requires.
+// MoveTable's ZaMoveTable). M16b-A added the remaining 5 non-regional
+// alt-form species' own blocks (Meowstic-F/Indeedee-F/Toxtricity-Low-
+// Key/Hoopa-Unbound/Floette-Eternal) to that same `forms` array (26
+// entries total) -- the `caveats.zaLearnsetBaseForm` banner that used to
+// cover that gap is retired as of M16b-C.
 import legendsZaLearnsets from "@/data/learnsets/legends-za.json";
 import type { Game } from "@/lib/games";
 

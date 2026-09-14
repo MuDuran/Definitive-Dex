@@ -21,8 +21,11 @@ import {
   formData,
   formSpriteForGame,
   formLabel,
+  formRegistryRow,
+  dlcTagForForm,
   speciesStatsOverrideForGame,
-  battleFormsForGame
+  battleFormsForGame,
+  battleOnlyFormsForGame
 } from "@/lib/forms";
 
 // Pokémon detail page. Handles id validation, game-context resolution and
@@ -83,6 +86,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const t = await getTranslations("detail");
   const tGames = await getTranslations("games");
   const tDex = await getTranslations("dex");
+  const tForms = await getTranslations("forms");
   // Carries the arriving ?dex= (or its resolved fallback) back to the
   // regional dex page, so following the back link from a
   // ?dex=kalos-coastal detail page returns to the Coastal tab rather
@@ -153,7 +157,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
         <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
           <p className="text-ink-muted">
             {t("formNotInGame", {
-              form: formLabel(activeFormSlug, locale as "en" | "pt"),
+              form: formLabel(activeFormSlug, locale as "en" | "pt", game.id),
               game: tGames(game.id)
             })}
           </p>
@@ -170,11 +174,12 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
 
   const types = activeFormData ? activeFormData.types : pokemonTypesForGen(nationalId, game.gen, entry.types);
   const sprite = isForm ? (formSpriteForGame(activeFormSlug, game) ?? spriteForGame(nationalId, game)) : spriteForGame(nationalId, game);
-  const activeFormLabel = isForm ? formLabel(activeFormSlug, locale as "en" | "pt") : "";
+  const activeFormLabel = isForm ? formLabel(activeFormSlug, locale as "en" | "pt", game.id) : "";
   const displayName = activeFormLabel ? t("nameWithForm", { name: capitalize(entry.name), form: activeFormLabel }) : capitalize(entry.name);
 
   const availableForms = formsForGame(nationalId, game);
   const battleForms = battleFormsForGame(nationalId, game, activeFormSlug);
+  const battleOnlyForms = battleOnlyFormsForGame(nationalId, game);
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-14">
@@ -226,6 +231,16 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
             {availableForms.map((slug) => {
               const active = slug === activeFormSlug;
               const href = `/pokemon/${nationalId}${gameQuery(game, dex)}${slug !== "base" ? `&form=${slug}` : ""}`;
+              // M16b-C review round 2 (F1): a switchable form can also
+              // carry a `dlc` tag (basculin-white-striped's the-teal-mask
+              // under scarlet/violet is the one real case today) -- the
+              // form switch has no other channel for this fact, so it's
+              // read directly per-chip via the same dlcTagForForm()
+              // parallel lookup BattleFormsSection uses for battle-only/
+              // mega rows, rather than changing formsForGame's return
+              // shape away from a plain string[] (every other caller,
+              // including scripts/verify-*.mjs, relies on that shape).
+              const dlc = slug !== "base" ? dlcTagForForm(slug, game) : undefined;
               return (
                 <Link
                   key={slug}
@@ -235,11 +250,23 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
                     ? "rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white"
                     : "rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-muted hover:border-line-strong"}
                 >
-                  {slug === "base" ? t("baseFormLabel") : formLabel(slug, locale as "en" | "pt")}
+                  {slug === "base" ? t("baseFormLabel") : formLabel(slug, locale as "en" | "pt", game.id)}
+                  {dlc && (
+                    <span className="ml-1 text-[9px] font-semibold uppercase opacity-80">
+                      · {tForms.has(`dlcBadge.${dlc}`) ? tForms(`dlcBadge.${dlc}` as never) : dlc}
+                    </span>
+                  )}
                 </Link>
               );
             })}
           </div>
+        )}
+        {/* M16b-C: a `visuallyIdentical` registry row (greninja-battle-
+            bond, rockruff-own-tempo) is a real, documented in-game fact
+            with nothing to SEE -- disclose that instead of letting the
+            switch imply a visual/stat difference that isn't there. */}
+        {isForm && formRegistryRow(activeFormSlug)?.visuallyIdentical && (
+          <p className="mt-2 text-center text-xs text-ink-faint">{t("visuallyIdenticalHint")}</p>
         )}
       </div>
 
@@ -304,7 +331,10 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
       <BattleFormsSection
         megas={battleForms.megas}
         gigantamax={battleForms.gigantamax}
+        battleOnly={battleOnlyForms}
         gameId={game.id}
+        hasAbilities={gameHasAbilities(game)}
+        locale={locale as "en" | "pt"}
       />
 
       <PokemonDetail nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />

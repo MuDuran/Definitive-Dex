@@ -537,6 +537,21 @@ export interface EvoMethod {
     // an explicit `style` field instead of two separate kind literals.
     | "useMoveStyle"
     | "landHitsWithMove"
+    // M16b-C: two more curated-row-only kinds, same rationale as
+    // useMoveStyle/landHitsWithMove above -- evolution.ts's own
+    // methodFromDetail never produces either (no PokeAPI trigger maps to
+    // them). EvolutionChainView's form-evolutions overlay constructs them
+    // straight from a form-evolutions.json row's own `method` field.
+    // levelDusk: Rockruff (Own Tempo) -> Lycanroc-Dusk (form-evolutions.json
+    // fe-104) -- levels up during a dusk time window whose exact real-time
+    // span differs per game (see the row's source quote), modeled at the
+    // same granularity as levelDay/levelNight (no exact-hour param).
+    // nature: Toxel -> Toxtricity (fe-109/fe-110) -- which of two nature
+    // sets the target's Nature falls into decides the destination form,
+    // `natures` carries the row's own nature-slug list, `level` behaves
+    // like the plain level kind's.
+    | "levelDusk"
+    | "nature"
     | "unknown";
   level?: number;
   item?: string;
@@ -558,6 +573,9 @@ export interface EvoMethod {
   // useMoveStyle only: which Legends: Arceus move style this transition
   // requires -- drives evolutionMethods.useMoveStyle's {style} param.
   style?: "agile" | "strong";
+  // "nature" only: the curated row's own list of nature slugs that route
+  // to this destination form (form-evolutions.json's `method.natures`).
+  natures?: string[];
   // M16-C (item 5): optional on ANY method -- a curated row's own
   // "this changed as of game patch X" qualifier (e.g. form-evolutions.json
   // fe-035's Overqwil-under-Scarlet/Violet row, patch "3.0.0"). Never

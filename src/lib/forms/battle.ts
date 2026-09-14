@@ -10,14 +10,20 @@
 // client bundles free of this data.
 import type { Game } from "../games.ts";
 import type { ModernStats, GenAbility } from "../gen-data.ts";
+import formsGen3 from "@/data/forms/gen3.json";
+import formsGen4 from "@/data/forms/gen4.json";
+import formsGen5 from "@/data/forms/gen5.json";
 import formsGen6 from "@/data/forms/gen6.json";
 import formsGen7 from "@/data/forms/gen7.json";
 import formsGen8 from "@/data/forms/gen8.json";
 import formsGen9 from "@/data/forms/gen9.json";
 import zaFormOverridesData from "@/data/forms/overrides/legends-za.json";
+import plaFormOverridesData from "@/data/forms/overrides/legends-arceus.json";
 import megaAvailabilityData from "@/data/forms/mega-availability.json";
 import gigantamaxData from "@/data/forms/gigantamax.json";
-import { formRegistryRow } from "./registry.ts";
+import { formRegistryRow, formRegistryRowsForSpecies, formExceptionGate, dlcTagForForm } from "./registry.ts";
+import type { FormRegistryRow } from "./registry.ts";
+import { existsInGame } from "../availability.ts";
 import type { Generation } from "../games.ts";
 
 interface FormGenEntry {
@@ -32,7 +38,19 @@ interface FormGenEntry {
 // partner/alternate), gen9 161 (+ Paldea/Hisui/Z-A-new Megas)), so a plain
 // per-gen map lookup is already gen-accurate with no extra introducedGen
 // arithmetic needed at read time.
+// M16b-C: widened from gens 6-9 to 3-9 -- gen3.json/gen4.json/gen5.json
+// (M16b-A) hold the SAME cumulative-per-generation shape (Deoxys/
+// Castform debut Gen III; Wormadam/Cherrim/Rotom/Giratina-Origin/
+// Shaymin-Sky Gen IV; Basculin-blue/Darmanitan-Zen/Therians/Kyurem-
+// fusions/Meloetta-Pirouette Gen V) as gen6-9.json already did -- without
+// this, formData(slug, game) returned null for every Gen III-V
+// alternate/battleOnly form (no entry for game.gen in 3|4|5), silently
+// falling the caller back to the BASE form's stats/types/abilities for
+// e.g. Deoxys-Attack under FireRed.
 const FORMS_GEN_DATA: Partial<Record<Generation, Map<string, FormGenEntry>>> = {
+  3: new Map((formsGen3 as FormGenEntry[]).map((e) => [e.slug, e])),
+  4: new Map((formsGen4 as FormGenEntry[]).map((e) => [e.slug, e])),
+  5: new Map((formsGen5 as FormGenEntry[]).map((e) => [e.slug, e])),
   6: new Map((formsGen6 as FormGenEntry[]).map((e) => [e.slug, e])),
   7: new Map((formsGen7 as FormGenEntry[]).map((e) => [e.slug, e])),
   8: new Map((formsGen8 as FormGenEntry[]).map((e) => [e.slug, e])),
@@ -47,6 +65,20 @@ interface ZaOverridesFile {
 const ZA_OVERRIDES = zaFormOverridesData as ZaOverridesFile;
 const ZA_MEGA_OVERRIDE_STATS_BY_SHOWDOWN_ID = new Map(ZA_OVERRIDES.rows.map((r) => [r.showdownId, r.stats]));
 const ZA_SPECIES_OVERRIDE_STATS_BY_ID = new Map(ZA_OVERRIDES.species.map((s) => [s.speciesId, s.stats]));
+
+// M16b-A/C: Legends: Arceus has no mod file in the pinned Showdown SHA at
+// all (Showdown doesn't model PLA's battle system) -- overrides/legends-
+// arceus.json asserts this one stat block directly from Bulbapedia
+// instead (same pattern as the Z-A `species` overrides above). Bulbapedia
+// "Cherrim (Pokémon)": Sunshine Form has DIFFERENT base stats from
+// Overcast Form only in Legends: Arceus (no Flower Gift there, since PLA
+// has no Abilities) -- registry.json's cherrim-sunshine row records this
+// as `dataIdenticalExcept: ["legends-arceus"]`.
+interface PlaOverridesFile {
+  rows: { slug: string; speciesId: number; stats: ModernStats }[];
+}
+const PLA_OVERRIDES = plaFormOverridesData as PlaOverridesFile;
+const PLA_FORM_OVERRIDE_STATS_BY_SLUG = new Map(PLA_OVERRIDES.rows.map((r) => [r.slug, r.stats]));
 
 interface MegaAvailabilityRow {
   slug: string;
@@ -103,6 +135,10 @@ export function formData(slug: string, game: Game): FormTypeData | null {
     if (overrideStats) stats = overrideStats;
     if (row.kind === "mega" || row.kind === "primal") abilities = [];
   }
+  if (game.id === "legends-arceus") {
+    const plaStats = PLA_FORM_OVERRIDE_STATS_BY_SLUG.get(slug);
+    if (plaStats) stats = plaStats;
+  }
   return { types: entry.types, stats, abilities };
 }
 
@@ -144,9 +180,23 @@ export interface BattleFormsForGame {
 export function battleFormsForGame(speciesId: number, game: Game, activeFormSlug: string = "base"): BattleFormsForGame {
   const rows = MEGA_AVAILABILITY.games[game.id] ?? [];
   const megas: BattleFormEntry[] = [];
+  // M16b-C review round 2 (F2/F6): battleFormsForGame was species-keyed
+  // only -- a mega row with no notion of WHICH form of the species it
+  // Mega Evolves from rendered on every form's page. registry.json's
+  // `baseForm` (set on floette-mega -> "floette-eternal") names the
+  // EXACT form a mega attaches to; absent, it means the species' plain
+  // base form (every other mega). Skip a row whose resolved requirement
+  // doesn't match the page's actual activeFormSlug -- this is what stops
+  // Mega Floette showing on ordinary Floette (F2) and, once registry.json
+  // gives meowstic-female-mega its own `baseForm: "meowstic-female"`,
+  // what stops the SAME "Mega Meowstic" row appearing on both the base
+  // (male) and female pages at once (F6) -- meowstic-male-mega (no
+  // baseForm) then shows only on base, meowstic-female-mega only on
+  // meowstic-female, never both together.
+  const matchesActiveForm = (reg: FormRegistryRow) => (reg.baseForm ?? "base") === activeFormSlug;
   for (const r of rows) {
     const reg = formRegistryRow(r.slug);
-    if (!reg || reg.speciesId !== speciesId) continue;
+    if (!reg || reg.speciesId !== speciesId || !matchesActiveForm(reg)) continue;
     megas.push({
       slug: r.slug,
       kind: reg.kind as "mega" | "primal",
@@ -161,7 +211,7 @@ export function battleFormsForGame(speciesId: number, game: Game, activeFormSlug
   const ray = MEGA_AVAILABILITY.rayquaza;
   if (ray?.games.includes(game.id) && !megas.some((m) => m.slug === ray.slug)) {
     const reg = formRegistryRow(ray.slug);
-    if (reg && reg.speciesId === speciesId) {
+    if (reg && reg.speciesId === speciesId && matchesActiveForm(reg)) {
       megas.push({
         slug: ray.slug,
         kind: "mega",
@@ -205,4 +255,81 @@ export function battleFormsForGame(speciesId: number, game: Game, activeFormSlug
     }
   }
   return { megas, gigantamax };
+}
+
+export interface BattleOnlyFormEntry {
+  slug: string;
+  labelKey: string;
+  data: FormTypeData | null;
+  /** True (mimikyu-busted, cramorant-gorging/gulping, morpeko-hangry)
+   * when `data` is intentionally not shown as its own stat block -- the
+   * UI should render a "same stats as base" line instead (registry.json's
+   * `dataIdentical`, see FormRegistryRow). */
+  dataIdentical: boolean;
+  /** Set (cherrim-sunshine only) when this form's data equals the base
+   * form's EXCEPT under the games listed here -- registry.json's
+   * `dataIdenticalExcept`; `data` above already carries the correct,
+   * per-game-overridden stat block regardless (see formData's
+   * legends-arceus branch), this is only for the UI's own "identical
+   * except in <game>" caption. */
+  dataIdenticalExcept?: string[];
+  /** Minior-red only -- the 6 other Core colour slugs sharing this row's
+   * exact data (registry.json's `cosmeticVariants`), for an "also
+   * appears as N colour variants" note. */
+  cosmeticVariants?: string[];
+  /** Present when this exact game only reaches this form through a DLC
+   * pack (form-availability-exceptions.json's `dlc` field) -- a tag, not
+   * a gate (M16b-C brief): the row is already included in the result
+   * when this is set. */
+  dlc?: string;
+}
+
+// M16b-A/C: the "battle-only forms" group -- every registry row whose
+// `battleOnly` flag is set (Castform's 3 weather forms, Cherrim
+// Sunshine, Darmanitan-Galar Zen Mode, Aegislash Blade, Zygarde
+// Complete, Wishiwashi School, Minior Core, Mimikyu Busted, Necrozma
+// Ultra, Cramorant's 2 gorge states, Eiscue Noice, Morpeko Hangry,
+// Zacian/Zamazenta Crowned, Palafin Hero, Terapagos Terastal/Stellar --
+// 23 rows total) for this species, gated by G2's full available() rule
+// (formExceptionGate, src/lib/forms/registry.ts) since these are NEVER
+// dex-forms.json rows (formsForGame explicitly skips every `battleOnly`
+// row -- see that function's own comment) and so have no other per-game
+// gate at all. Distinguishes e.g. Necrozma Ultra appearing under Ultra
+// Sun/Ultra Moon but NOT Sun/Moon (same generation, different version
+// group) the same way formExceptionGate's vgReachable already does for
+// switchable alternate forms.
+export function battleOnlyFormsForGame(speciesId: number, game: Game): BattleOnlyFormEntry[] {
+  // M16b-C review round 2 (coordinator correction): battleOnly rows are
+  // NEVER dex-forms.json rows (formsForGame explicitly skips them), so
+  // this is the only place their species-in-game check happens at all --
+  // must be the same existsInGame() the corrected formsForGame now uses,
+  // not an implicit assumption inherited from a dex-row loop.
+  if (!existsInGame(speciesId, game)) return [];
+  // M16b-C review round 2 (N5): sort by PokeAPI `pokemonId` ascending
+  // rather than trusting registry.json's own row order -- Terapagos's
+  // two rows are listed Stellar-then-Terastal there, but Terastal Form
+  // is the in-game FIRST state (Stellar only reached afterward via Tera
+  // Raid), and pokemonId ascending (terapagos-terastal 10276 <
+  // terapagos-stellar 10277) happens to match PokeAPI's own variety
+  // ordering (assigned roughly in in-game/reveal order) for every
+  // other multi-row battleOnly species too (Necrozma's dusk/dawn/ultra;
+  // Cramorant's gulping/gorging) -- a general fix, not a Terapagos-only
+  // special case.
+  const rows = formRegistryRowsForSpecies(speciesId)
+    .filter((r) => r.battleOnly)
+    .sort((a, b) => a.pokemonId - b.pokemonId);
+  const result: BattleOnlyFormEntry[] = [];
+  for (const row of rows) {
+    if (!formExceptionGate(row, game)) continue;
+    result.push({
+      slug: row.slug,
+      labelKey: row.label.key,
+      data: formData(row.slug, game),
+      dataIdentical: row.dataIdentical === true,
+      dataIdenticalExcept: row.dataIdenticalExcept,
+      cosmeticVariants: row.cosmeticVariants,
+      dlc: dlcTagForForm(row.slug, game)
+    });
+  }
+  return result;
 }

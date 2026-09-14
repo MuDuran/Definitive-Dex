@@ -205,7 +205,8 @@
     "formNotInGame": "{form} não existe em {game}.",
     "nameWithForm": "{name} · {form}",
     "baseFormLabel": "Forma Padrão",
-    "zaNoAbilities": "Legends: Z-A não possui Habilidades; os pontos extras de Ataque mostrados substituem a habilidade que esta forma teria (Bulbapedia)."
+    "zaNoAbilities": "Legends: Z-A não possui Habilidades; os pontos extras de Ataque mostrados substituem a habilidade que esta forma teria (Bulbapedia).",
+    "visuallyIdenticalHint": "Visual e mecanicamente idêntico à forma base — este é um fato de obtenção real e documentado"
   },
   "tms": {
     "title": "TM e HM",
@@ -293,7 +294,11 @@
     "landHitsWithMove": "Acerte {count} vezes com {move}",
     "styleAgile": "Ágil",
     "styleStrong": "Forte",
-    "patchNote": "Patch {patch}+"
+    "patchNote": "Patch {patch}+",
+    "recoilDamageGender": "Sofrer pelo menos {damage} de dano de recuo dos próprios golpes sem desmaiar ({gender})",
+    "levelDusk": "Nível {level}, crepúsculo",
+    "nature": "Nível {level}, Natureza: {natures}",
+    "natureListSeparator": ", "
   },
   "gender": {
     "male": "macho",
@@ -396,15 +401,52 @@
   },
   "caveats": {
     "plaStyles": "Os valores de movimentos exibidos são os números do Estilo Padrão de Legends: Arceus; o poder e a precisão dos Estilos Ágil e Forte não são exibidos. Movimentos de loja aparecem em \"Loja de movimentos\" apenas onde a PokeAPI os registra e podem estar incompletos.",
-    "zaMoves": "Os golpes de Legends: Z-A não têm precisão nem PP; poder, duração, recarga, quadros de preparação e execução, e alcance são os valores próprios de Z-A. As variantes Plus e Rogue não são exibidas.",
-    "zaLearnsetBaseForm": "Em {game} esta espécie também aparece em sua forma alternativa; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base."
+    "zaMoves": "Os golpes de Legends: Z-A não têm precisão nem PP; poder, duração, recarga, quadros de preparação e execução, e alcance são os valores próprios de Z-A. As variantes Plus e Rogue não são exibidas."
   },
   "forms": {
     "megaEvolutionTitle": "Mega Evolução",
     "gigantamaxTitle": "Gigantamax",
     "stoneLabel": "Requer segurar: {stone}",
-    "megaDimensionBadge": "Mega Dimension",
     "mysteryGiftBadge": "Presente Misterioso",
-    "dragonAscentNote": "Requer conhecer Dragon Ascent (sem Mega Stone)."
+    "dragonAscentNote": "Requer conhecer Dragon Ascent (sem Mega Stone).",
+    "battleOnlyFormsTitle": "Formas exclusivas de batalha",
+    "sameStatsAsBase": "Mesmos tipos, status e habilidades da forma base",
+    "dataIdenticalExceptNote": "Mesmos status da forma base, exceto em {games}",
+    "cosmeticVariantsNote": "Também aparece em {count} variantes de cor (apenas visual)",
+    "noAbilitiesInGame": "Este jogo não possui Habilidades",
+    "dlcBadge": {
+      "the-isle-of-armor": "The Isle of Armor",
+      "the-crown-tundra": "The Crown Tundra",
+      "the-teal-mask": "The Teal Mask",
+      "the-indigo-disk": "The Indigo Disk",
+      "mega-dimension": "Mega Dimension"
+    }
+  },
+  "natures": {
+    "hardy": "Hardy",
+    "lonely": "Lonely",
+    "brave": "Brave",
+    "adamant": "Adamant",
+    "naughty": "Naughty",
+    "bold": "Bold",
+    "docile": "Docile",
+    "relaxed": "Relaxed",
+    "impish": "Impish",
+    "lax": "Lax",
+    "timid": "Timid",
+    "hasty": "Hasty",
+    "serious": "Serious",
+    "jolly": "Jolly",
+    "naive": "Naive",
+    "modest": "Modest",
+    "mild": "Mild",
+    "quiet": "Quiet",
+    "bashful": "Bashful",
+    "rash": "Rash",
+    "calm": "Calm",
+    "gentle": "Gentle",
+    "sassy": "Sassy",
+    "careful": "Careful",
+    "quirky": "Quirky"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "_purpose": "Citations for every registry row that carries the optional `baseForm` field (seed-forms.mjs's BASE_FORM_OVERRIDES) -- i.e. a battle-form row whose real in-game base is NOT simply the species default. Fetched live via the Bulbapedia MediaWiki API (action=query, prop=revisions|info, rvslots=main) with User-Agent 'DefinitiveDex/M16b (contact: s0ckzz@gmail.com)'. Every `quote` is a byte-verbatim substring of the cited revision's wikitext.",
+  "rows": {
+    "floette-mega": {
+      "baseForm": "floette-eternal",
+      "title": "Floette (Pokémon)",
+      "revid": 4624206,
+      "quote": "AZ's Floette is the only one of its kind capable of Mega Evolving, possibly due to being unable to evolve as a result of being revived by his machine.",
+      "note": "Confirms Mega Evolution is EXCLUSIVE to Eternal Flower Floette (AZ's Floette) among the species' 6 varieties -- the 4 regular colour Floette (and, implicitly, the non-Eternal-Flower default) cannot Mega Evolve at all. baseForm is therefore set to the one variety that legitimately CAN: floette-eternal, not the species default."
+    },
+    "meowstic-female-mega": {
+      "baseForm": "meowstic-female",
+      "title": "Meowstic (Pokémon)",
+      "revid": 4627578,
+      "quote": "Despite not having any [[form]] differences, Mega Meowstic technically has two forms based on the gender of the Pokémon. These are displayed separately in the [[Pokémon HOME]] [[Pokédex (HOME)|Pokédex]].",
+      "secondQuote": "Meowstic can [[Mega Evolution|Mega Evolve]] into '''Mega Meowstic''' using the [[Meowsticite]]. Mega Meowstic was introduced in the [[Mega Dimension]] [[Downloadable content|DLC]] for {{g|Legends: Z-A}}.",
+      "note": "UNLIKE Floette, Meowstic's Mega Evolution is NOT gender-exclusive -- both male and female base Meowstic can Mega Evolve (`quote` confirms 'Meowstic can Mega Evolve', unqualified by gender; `secondQuote` gives the general rule). PokeAPI/Showdown nonetheless model it as two separate varieties (meowsticmmega/meowsticfmega) purely because the result LOOKS different per gender and Pokémon HOME's own Pokedex displays them as two separate forme entries (same `quote`). So meowstic-female-mega's baseForm is meowstic-female (the row it visually/mechanically continues), and meowstic-male-mega is left attached to the species DEFAULT form (meowstic-male, PokeAPI's is_default variety) -- carrying NO baseForm field at all, the same convention every other non-gender-split mega row already uses (baseForm is reserved for rows whose base is something OTHER than the species default; meowstic-male-mega's base IS the species default, so it needs no override)."
+    }
+  }
+}

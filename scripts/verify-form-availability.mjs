@@ -857,27 +857,38 @@ check("form-evolutions.json: EVERY games[] entry is a real registered GameId (no
   badGameIds.length === 0, badGameIds.slice(0, 15).join(","));
 
 // Fix 7: method payloads must use EvoMethod's real field names.
-const EXISTING_EVO_METHOD_KINDS = new Set([
-  "level", "useItem", "useItemGender", "trade", "tradeItem", "tradeSpecies",
-  "happiness", "happinessDay", "happinessNight", "beauty", "levelHoldingItem",
-  "knownMove", "knownMoveType", "location", "levelGender", "stats",
-  "partySpecies", "shed", "affection", "upsideDown", "rain", "partyType",
-  "spin", "criticalHits", "damageTaken", "levelDay", "levelNight",
-  "agileStyleMove", "strongStyleMove", "recoilDamage", "useItemFullMoon",
-  "useItemDay", "useItemNight", "useMove", "defeatedBisharp",
-  "gimmighoulCoins", "levelMultiplayer", "steps", "levelBattle", "unknown",
-  "landHitsWithMove", "useMoveStyle", // M16-C kinds
-  // M16b-B (2026-09-14) curated-only kinds: NOT in src/lib/evolution.ts's
-  // EvoMethod union yet (methodFromDetail never produces either -- no
-  // PokeAPI trigger maps to them, same situation as useMoveStyle/
-  // landHitsWithMove above when M16-C added those). Reported in the
-  // M16b-B handoff for a future milestone to add to the real union.
-  // levelDusk: Rockruff (Own Tempo) -> Lycanroc-dusk, a third time-of-day
-  // bucket alongside the existing levelDay/levelNight.
-  // nature: Toxel -> Toxtricity, gated by a 13/12 Nature split (see the
-  // `natures` field below) rather than any existing trigger shape.
-  "levelDusk", "nature",
-]);
+//
+// M16b-C: this used to be a hand-maintained copy of src/lib/evolution.ts's
+// EvoMethod["kind"] union (drifted at least once already -- M16b-B added
+// levelDusk/nature as curated-only kinds NOT yet in the real union, tracked
+// separately in a comment above). Now DERIVED from that file directly: a
+// real (if crude) parser reads the `kind: | "a" | "b" | ... ;` union block
+// out of evolution.ts's source text, so a kind added/renamed there without
+// a matching update here fails LOUDLY (either the parse itself breaks, or
+// the derived set silently diverges from what rows actually use -- caught
+// by the "every row's method.kind is an existing EvoMethod kind" check
+// below) instead of staying invisible like the old hardcoded copy did.
+function deriveEvoMethodKinds() {
+  const src = readFileSync(join(REPO_ROOT, "src", "lib", "evolution.ts"), "utf8");
+  const unionStart = src.indexOf("export interface EvoMethod {");
+  if (unionStart === -1) throw new Error("EXISTING_EVO_METHOD_KINDS: could not find `export interface EvoMethod {` in evolution.ts");
+  const kindStart = src.indexOf("kind:", unionStart);
+  if (kindStart === -1) throw new Error("EXISTING_EVO_METHOD_KINDS: could not find the `kind:` union field in evolution.ts");
+  // Line-by-line, comment-stripped scan rather than a naive indexOf(";")
+  // for the union's end: the union's own doc-comments (e.g. the M16b-C
+  // block above "levelDusk"/"nature") legitimately contain semicolons in
+  // prose, which a plain "find the next ;" would mistake for the type
+  // field's real terminator and silently truncate the parsed kind list.
+  const kinds = [];
+  for (const line of src.slice(kindStart).split("\n")) {
+    const code = line.split("//")[0];
+    for (const m of code.matchAll(/"([a-zA-Z]+)"/g)) kinds.push(m[1]);
+    if (/;\s*$/.test(code) && kinds.length > 0) break;
+  }
+  if (kinds.length < 30) throw new Error(`EXISTING_EVO_METHOD_KINDS: parsed suspiciously few kinds (${kinds.length}) -- parser likely broke`);
+  return new Set(kinds);
+}
+const EXISTING_EVO_METHOD_KINDS = deriveEvoMethodKinds();
 const VALID_METHOD_FIELDS = new Set([
   "kind", "level", "item", "move", "moveType", "location", "gender", "time", "stats", "species", "partyType", "affection", "hits", "damage", "count", "style", "patch",
   // M16b-B (2026-09-14): natures accompanies the new curated-only `nature`
@@ -886,6 +897,60 @@ const VALID_METHOD_FIELDS = new Set([
 ]);
 const badKinds = formEvo.rows.filter((r) => !EXISTING_EVO_METHOD_KINDS.has(r.method.kind)).map((r) => `${r.id}:${r.method.kind}`);
 check("every row's method.kind is an existing EvoMethod kind or a documented new kind", badKinds.length === 0, badKinds.join(","));
+
+// M16b-C: i18n coverage -- every real EvoMethod kind (the derived set
+// above) must resolve an "evolutionMethods.<kind>" message key in BOTH
+// locales, since EvolutionChainView.tsx's methodLabel switches on
+// `method.kind` and calls `t(method.kind, ...)` for every case (no
+// runtime fallback -- a missing key would render the raw key string to
+// players). "unknown" is exempt from nothing (it too must resolve).
+{
+  const en = readJson(join(REPO_ROOT, "messages", "en.json"));
+  const pt = readJson(join(REPO_ROOT, "messages", "pt.json"));
+  // "stats" is the one kind with no single "evolutionMethods.stats" key --
+  // methodLabel (EvolutionChainView.tsx) instead branches on
+  // `method.stats` into statsAtkGtDef/statsAtkLtDef/statsAtkEqDef, so its
+  // coverage is those three keys, not a literal "stats" key.
+  const REQUIRED_KEYS_BY_KIND = { stats: ["statsAtkGtDef", "statsAtkLtDef", "statsAtkEqDef"] };
+  const missingEn = [];
+  const missingPt = [];
+  for (const kind of EXISTING_EVO_METHOD_KINDS) {
+    const requiredKeys = REQUIRED_KEYS_BY_KIND[kind] ?? [kind];
+    for (const key of requiredKeys) {
+      if (!(key in (en.evolutionMethods ?? {}))) missingEn.push(key);
+      if (!(key in (pt.evolutionMethods ?? {}))) missingPt.push(key);
+    }
+  }
+  check("i18n coverage: every EvoMethod kind has an evolutionMethods.<kind> key in messages/en.json", missingEn.length === 0, missingEn.join(","));
+  check("i18n coverage: every EvoMethod kind has an evolutionMethods.<kind> key in messages/pt.json", missingPt.length === 0, missingPt.join(","));
+
+  // M16b-C review round 2 (F4): the kind-coverage check above says
+  // nothing about `natures.<slug>` -- EvolutionChainView.tsx's
+  // natureLabel() falls back to a prettified slug with NO signal
+  // anywhere when a nature key is missing (confirmed by the review's
+  // mutation 5: deleting messages/pt.json's natures.careful passed the
+  // full verify:all with 0 failures). Every nature slug appearing in
+  // ANY form-evolutions.json row's `method.natures` array must resolve
+  // an entry in BOTH locales' `natures` namespace.
+  {
+    const natureSlugs = new Set();
+    for (const r of formEvo.rows) {
+      for (const n of r.method.natures ?? []) natureSlugs.add(n);
+    }
+    const missingNaturesEn = [...natureSlugs].filter((n) => !(n in (en.natures ?? {})));
+    const missingNaturesPt = [...natureSlugs].filter((n) => !(n in (pt.natures ?? {})));
+    check(
+      `i18n coverage: every method.natures slug has a natures.<slug> key in messages/en.json (checked ${natureSlugs.size})`,
+      missingNaturesEn.length === 0,
+      missingNaturesEn.join(",")
+    );
+    check(
+      `i18n coverage: every method.natures slug has a natures.<slug> key in messages/pt.json (checked ${natureSlugs.size})`,
+      missingNaturesPt.length === 0,
+      missingNaturesPt.join(",")
+    );
+  }
+}
 const badFields = [];
 for (const r of formEvo.rows) {
   for (const f of Object.keys(r.method)) if (!VALID_METHOD_FIELDS.has(f)) badFields.push(`${r.id}:${f}`);
@@ -1007,6 +1072,22 @@ check("form-evolutions.json row count == 124 (99 M16 + 25 M16b-B: Burmy/Wormadam
     "710|base": {
       games: ["legends-za"],
       reason: "Pumpkaboo -> Gourgeist is a trade evolution (fe-105..108's source quote). Both species' Legends: Z-A Pokedex entries confirm Pumpkaboo (all four Medium/Small/Large/Jumbo Variety dex entries) and Gourgeist are present in the game (Bulbapedia Pumpkaboo/Gourgeist revid 4611261/4610947, {{Dex/Entry1|v=Legends: Z-A|...}} rows for every size), but no sentence on either page states whether trade evolution (a Linking Cord equivalent, or true online trading) works in Z-A the way it does in Sword/Shield/X/Y -- same 'genuinely undetermined, no unsupported inferred method' standard as the Scyther/Scizor Z-A exemption above, not a claim that it's impossible.",
+    },
+    // M16b-C follow-up (2026-09-14): pumpkaboo-small/pumpkaboo-super became
+    // available under legends-za via fx-042/fx-043 (both directly catchable
+    // in Hyperspace Lumiose, independent of any evolution) -- the same
+    // trade-mechanic uncertainty as 710|base above applies to THEIR
+    // evolution coverage too (does Pumpkaboo -> Gourgeist actually work in
+    // Z-A), so they get the identical exemption. Not a new fact, just the
+    // "710|base" reasoning extended to the two other sizes this session
+    // newly made reachable there.
+    "710|small": {
+      games: ["legends-za"],
+      reason: "See 710|base -- identical trade-evolution-in-Z-A uncertainty, now relevant because pumpkaboo-small itself became available under legends-za this session (fx-042).",
+    },
+    "710|super": {
+      games: ["legends-za"],
+      reason: "See 710|base -- identical trade-evolution-in-Z-A uncertainty, now relevant because pumpkaboo-super itself became available under legends-za this session (fx-043).",
     },
   };
 
@@ -1329,7 +1410,7 @@ if (OFFLINE) {
     const exceptions = readJson(exPath);
     check("form-availability-exceptions.json: has `rows` and `verifiedNoExceptionNeeded` arrays",
       Array.isArray(exceptions.rows) && Array.isArray(exceptions.verifiedNoExceptionNeeded));
-    check("form-availability-exceptions.json: row count == 25 (was 26; fx-016/fx-017 folded into one row with `sources`, review round 2)", exceptions.rows.length === 25, `got ${exceptions.rows.length}`);
+    check("form-availability-exceptions.json: row count == 51 (25 + 26 M16b-C curated-game follow-up rows: Wormadam/Cherrim/Rotom/Giratina/Shaymin/Basculin/Therians/Pumpkaboo/Gourgeist/Zygarde/Oricorio/Rockruff/Lycanroc/Cramorant under BDSP/PLA/SwSh/SV/Z-A)", exceptions.rows.length === 51, `got ${exceptions.rows.length}`);
     check("form-availability-exceptions.json: verifiedNoExceptionNeeded count == 33", exceptions.verifiedNoExceptionNeeded.length === 33, `got ${exceptions.verifiedNoExceptionNeeded.length}`);
 
     // Every row id unique.
@@ -1402,7 +1483,8 @@ if (OFFLINE) {
       const untraceable = [];
       for (const r of exceptions.rows) {
         if (r.kind !== "excludeGames" && r.kind !== "includeGames") continue;
-        const haystack = `${r.source?.quote || ""} ${r.note || ""}`.toLowerCase();
+        const quotesText = (r.sources ?? (r.source ? [r.source] : [])).map((s) => s?.quote || "").join(" ");
+        const haystack = `${quotesText} ${r.note || ""}`.toLowerCase();
         for (const g of r.games || []) {
           const displayName = (gameNameMap.get(g) || g).toLowerCase();
           const nameWords = displayName.split(/[\s-]+/).filter((w) => w.length > 2);
@@ -1494,6 +1576,165 @@ if (OFFLINE) {
       }
     }
   }
+}
+
+// =========================================================================
+// M16b-C: DLC oracle check (reviewer's N2).
+//
+// A slug tagged `dlc` (mega-availability.json's per-game rows/`rayquaza`
+// entry, or form-availability-exceptions.json's `dlc` field) is meant to
+// be obtainable ONLY through that DLC pack -- the free, checkable oracle
+// dex-forms.json already gives for this (per fx-025's own note on
+// basculin-white-striped) is: within Generation VIII/IX's Pokedexes, the
+// slug's dex-forms.json membership must be EXACTLY that DLC's own dex,
+// never any of that generation's other (base-game or other-DLC) dexes.
+// Mega/Primal slugs are never dex-forms rows at all (grids/dex-forms
+// never carry kind "mega"/"primal" -- see registry.ts's formsForGame),
+// so this only has teeth for a dlc-tagged ALTERNATE/battleOnly slug that
+// IS a dex-forms row; a slug with zero Gen VIII/IX dex-forms membership
+// (every mega/primal today) is not a violation, just not checkable this
+// way, and is skipped rather than failed.
+{
+  const DLC_DEX_BY_TAG = {
+    "the-isle-of-armor": "isle-of-armor",
+    "the-crown-tundra": "crown-tundra",
+    "the-teal-mask": "kitakami",
+    "the-indigo-disk": "blueberry",
+    "mega-dimension": "hyperspace"
+  };
+  const GEN89_POKEDEXES = ["galar", "isle-of-armor", "crown-tundra", "paldea", "kitakami", "blueberry", "lumiose-city", "hyperspace"];
+  const exceptionsForOracle = existsSync(join(FORMS_DIR, "form-availability-exceptions.json"))
+    ? readJson(join(FORMS_DIR, "form-availability-exceptions.json"))
+    : { rows: [], verifiedNoExceptionNeeded: [] };
+  const dlcTaggedSlugs = new Map(); // slug -> dlc tag
+  for (const r of exceptionsForOracle.rows ?? []) {
+    if (r.dlc && r.slug) dlcTaggedSlugs.set(r.slug, r.dlc);
+  }
+  // M16b-C review round 2 (F1): `verifiedNoExceptionNeeded` entries ALSO
+  // carry a `dlc` tag (Urshifu-rapid-strike/Calyrex-ice/Ogerpon-
+  // cornerstone-mask/Terapagos-terastal, plus each entry's own
+  // `alsoAppliesTo` siblings) -- the oracle previously read only `rows[]`,
+  // so these 11 tagged slugs were entirely unverified.
+  for (const r of exceptionsForOracle.verifiedNoExceptionNeeded ?? []) {
+    if (!r.dlc || !r.slug) continue;
+    dlcTaggedSlugs.set(r.slug, r.dlc);
+    for (const sibling of r.alsoAppliesTo ?? []) dlcTaggedSlugs.set(sibling, r.dlc);
+  }
+  for (const rows of Object.values(mega.games ?? {})) {
+    for (const r of rows) if (r.dlc && r.slug) dlcTaggedSlugs.set(r.slug, r.dlc);
+  }
+  if (mega.rayquaza?.dlc && mega.rayquaza?.slug) dlcTaggedSlugs.set(mega.rayquaza.slug, mega.rayquaza.dlc);
+
+  const oracleFailures = [];
+  const oracleSkipped = [];
+  for (const [slug, dlcTag] of dlcTaggedSlugs) {
+    const expectedDex = DLC_DEX_BY_TAG[dlcTag];
+    if (!expectedDex) {
+      oracleFailures.push(`${slug}: unrecognized dlc tag "${dlcTag}" (add it to DLC_DEX_BY_TAG)`);
+      continue;
+    }
+    const memberDexes = GEN89_POKEDEXES.filter((pd) => (dexForms.dexes[pd]?.species ?? {}) &&
+      Object.values(dexForms.dexes[pd]?.species ?? {}).some((sp) => sp.rows?.includes(slug)));
+    if (memberDexes.length === 0) {
+      oracleSkipped.push(`${slug} (dlc=${dlcTag}): no Gen VIII/IX dex-forms.json membership at all (mega/primal rows are never dex members -- not checkable this way)`);
+      continue;
+    }
+    if (memberDexes.length !== 1 || memberDexes[0] !== expectedDex) {
+      oracleFailures.push(`${slug} (dlc=${dlcTag}): expected dex-forms.json membership == {"${expectedDex}"} only, got {${memberDexes.join(",")}}`);
+    }
+  }
+  check("DLC oracle: every dlc-tagged slug's only Gen VIII/IX Pokedex membership is that DLC's own dex (dex-forms.json cross-check)",
+    oracleFailures.length === 0, oracleFailures.join(" | "));
+  if (oracleSkipped.length) skip("DLC oracle: some dlc-tagged slugs have no dex-forms.json membership to check", oracleSkipped.join(" | "));
+}
+
+// =========================================================================
+// PART 6: zero uncovered (form, game) pairs for curated-availability games
+// (M16b-C data follow-up, 2026-09-14). Mirrors registry.ts's vgReachable/
+// usesExplicitAvailability EXACTLY (own copy -- this file has no import of
+// registry.ts, same gate-independence rule PART 1-4 already follow): for
+// every alternate/battleOnly registry row, for every game with an explicit
+// evolutionVersionGroups array / curated availability / closedDex (BDSP,
+// Let's Go, Legends: Arceus, Sword/Shield, Scarlet/Violet, Legends: Z-A)
+// where the form's obtainable generation is EARLIER than the game's own
+// generation (the exact case that gets NO automatic floor under the new
+// rule) and the species exists in that game, the (slug, game) pair MUST be
+// covered by an includeGames row, an excludeGames row, or a
+// verifiedNoExceptionNeeded citation (incl. alsoAppliesTo siblings) -- or
+// it is a silent, undetected gap exactly like the original "Wormadam
+// absent under BDSP" finding this PART exists to close permanently.
+{
+  const VERSION_GROUP_GEN = {
+    "red-blue": 1, yellow: 1, "gold-silver": 2, crystal: 2,
+    "ruby-sapphire": 3, emerald: 3, "firered-leafgreen": 3, colosseum: 3, xd: 3,
+    "diamond-pearl": 4, platinum: 4, "heartgold-soulsilver": 4,
+    "black-white": 5, "black-2-white-2": 5,
+    "x-y": 6, "omega-ruby-alpha-sapphire": 6,
+    "sun-moon": 7, "ultra-sun-ultra-moon": 7, "lets-go-pikachu-lets-go-eevee": 7,
+    "sword-shield": 8, "the-isle-of-armor": 8, "the-crown-tundra": 8,
+    "brilliant-diamond-shining-pearl": 8, "legends-arceus": 8,
+    "scarlet-violet": 9, "the-teal-mask": 9, "the-indigo-disk": 9,
+    "legends-za": 9, "mega-dimension": 9,
+  };
+  // Curated games (usesExplicitAvailability in registry.ts): every GameId
+  // with closedDex, availability, or evolutionVersionGroups in games.ts,
+  // plus the Pokedex(es) that back its species-presence check.
+  const CURATED_GAMES = {
+    "lets-go-pikachu": { gen: 7, pokedexes: ["letsgo-kanto"] },
+    "lets-go-eevee": { gen: 7, pokedexes: ["letsgo-kanto"] },
+    sword: { gen: 8, pokedexes: ["galar", "isle-of-armor", "crown-tundra"] },
+    shield: { gen: 8, pokedexes: ["galar", "isle-of-armor", "crown-tundra"] },
+    "brilliant-diamond": { gen: 8, pokedexes: ["original-sinnoh"] },
+    "shining-pearl": { gen: 8, pokedexes: ["original-sinnoh"] },
+    "legends-arceus": { gen: 8, pokedexes: ["hisui"] },
+    scarlet: { gen: 9, pokedexes: ["paldea", "kitakami", "blueberry"] },
+    violet: { gen: 9, pokedexes: ["paldea", "kitakami", "blueberry"] },
+    "legends-za": { gen: 9, pokedexes: ["lumiose-city", "hyperspace"] },
+  };
+  const registryForAudit = existsSync(join(FORMS_DIR, "registry.json")) ? readJson(join(FORMS_DIR, "registry.json")) : [];
+  const exceptionsForAudit = existsSync(join(FORMS_DIR, "form-availability-exceptions.json")) ? readJson(join(FORMS_DIR, "form-availability-exceptions.json")) : { rows: [], verifiedNoExceptionNeeded: [] };
+  const exByslugForAudit = new Map();
+  for (const r of exceptionsForAudit.rows) {
+    if (!exByslugForAudit.has(r.slug)) exByslugForAudit.set(r.slug, []);
+    exByslugForAudit.get(r.slug).push(r);
+  }
+  const vnenSlugsForAudit = new Set();
+  for (const r of exceptionsForAudit.verifiedNoExceptionNeeded ?? []) {
+    vnenSlugsForAudit.add(r.slug);
+    for (const sib of r.alsoAppliesTo ?? []) vnenSlugsForAudit.add(sib);
+  }
+  function obtainableVGForAudit(row) {
+    const override = (exByslugForAudit.get(row.slug) || []).find((r) => r.kind === "introducedVersionGroupOverride");
+    return override?.correctedVersionGroup ?? row.introducedVersionGroup;
+  }
+  const dexRawCacheForAudit = {};
+  function speciesExistsInGameForAudit(speciesId, gameId) {
+    for (const pd of CURATED_GAMES[gameId].pokedexes) {
+      if (!(pd in dexRawCacheForAudit)) {
+        const p = join(REPO_ROOT, "src", "data", "dex", `${pd}.json`);
+        dexRawCacheForAudit[pd] = existsSync(p) ? new Set(readJson(p).map((e) => e.id)) : new Set();
+      }
+      if (dexRawCacheForAudit[pd].has(speciesId)) return true;
+    }
+    return false;
+  }
+  const uncoveredPairs = [];
+  for (const row of registryForAudit) {
+    if (row.kind !== "alternate") continue; // regional/mega/primal/gigantamax unaffected by this rule per the coordinator's brief (checked: none of those kinds use cross-generation vgReachable inheritance the way alternate/battleOnly slugs do -- regional forms are same-generation-introduced by construction, mega/primal/gigantamax availability is governed by mega-availability.json/gigantamax.json, not this file)
+    const formGen = VERSION_GROUP_GEN[obtainableVGForAudit(row)];
+    if (formGen == null) continue;
+    for (const gameId of Object.keys(CURATED_GAMES)) {
+      const game = CURATED_GAMES[gameId];
+      if (formGen >= game.gen) continue; // not the cross-generation case this rule targets
+      if (!speciesExistsInGameForAudit(row.speciesId, gameId)) continue;
+      const included = (exByslugForAudit.get(row.slug) || []).some((r) => r.kind === "includeGames" && r.games?.includes(gameId));
+      const excluded = (exByslugForAudit.get(row.slug) || []).some((r) => r.kind === "excludeGames" && r.games?.includes(gameId));
+      if (included || excluded || vnenSlugsForAudit.has(row.slug)) continue;
+      uncoveredPairs.push(`${row.slug}@${gameId}`);
+    }
+  }
+  check("zero uncovered (form, game) pairs across the 6 curated-availability game families (BDSP/Let's Go/PLA/SwSh/SV/Z-A) -- every cross-generation alternate/battleOnly slug is includeGames/excludeGames/VNEN-covered",
+    uncoveredPairs.length === 0, uncoveredPairs.join(", "));
 }
 
 // =========================================================================

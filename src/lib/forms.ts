@@ -25,8 +25,7 @@
 //                        gen6-9.json, the Z-A stat-override file
 //                        (formData, speciesStatsOverrideForGame,
 //                        battleFormsForGame)
-//   ./learnsets.ts    -- the Z-A per-form learnset file
-//                        (zaFormLearnset, zaLearnsetBaseFormCaveatApplies)
+//   ./learnsets.ts    -- the Z-A per-form learnset file (zaFormLearnset)
 //
 // EvolutionChainView now imports ONLY ./registry.ts + ./evolutions.ts
 // (never ./battle.ts or ./learnsets.ts); MoveTable imports ONLY

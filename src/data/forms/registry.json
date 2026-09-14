@@ -3050,7 +3050,8 @@
     "displayName": {
       "en": "Mega Meowstic",
       "source": "pokeapi-names-en"
-    }
+    },
+    "baseForm": "meowstic-female"
   },
   {
     "slug": "meowstic-male-mega",

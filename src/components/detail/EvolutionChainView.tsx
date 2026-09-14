@@ -109,13 +109,23 @@ function genderLabel(gender: "male" | "female" | undefined, tGender: ReturnType<
 
 // Translates an evolution method into its label. `t` is scoped to
 // "evolutionMethods" already.
+// M16b-C: nature slug -> display label, both locales English proper nouns
+// (no Bulbapedia-cited pt-BR term exists for nature names anywhere in
+// src/data/forms/labels.json, and these are official in-game proper
+// nouns, same treatment as Mega/Gigantamax displayName). Falls back to a
+// prettified slug for safety, same guard shape as itemLabel/locationLabel.
+function natureLabel(slug: string, tNatures: ReturnType<typeof useTranslations>): string {
+  return tNatures.has(slug) ? tNatures(slug) : prettify(slug);
+}
+
 function methodLabel(
   method: EvoMethod,
   t: ReturnType<typeof useTranslations>,
   tItems: ReturnType<typeof useTranslations>,
   tLocations: ReturnType<typeof useTranslations>,
   tGender: ReturnType<typeof useTranslations>,
-  tTypes: ReturnType<typeof useTranslations>
+  tTypes: ReturnType<typeof useTranslations>,
+  tNatures: ReturnType<typeof useTranslations>
 ): string {
   switch (method.kind) {
     case "spin":
@@ -209,7 +219,22 @@ function methodLabel(
         count: method.count ?? 0
       });
     case "recoilDamage":
-      return t("recoilDamage", { damage: method.damage ?? 0 });
+      // M16b-C: fe-113/fe-114 (Basculegion) render two DIFFERENT lines
+      // for the same White-Striped Basculin -> Basculegion recoil-damage
+      // requirement -- one per destination gender (fe-113 male ->
+      // Basculegion base, fe-114 female -> Basculegion female form) --
+      // so a `gender` on this method (only ever set by those two curated
+      // rows) must be rendered, not silently dropped.
+      return method.gender
+        ? t("recoilDamageGender", { damage: method.damage ?? 0, gender: genderLabel(method.gender, tGender) })
+        : t("recoilDamage", { damage: method.damage ?? 0 });
+    case "levelDusk":
+      return t("levelDusk", { level: method.level ?? 0 });
+    case "nature":
+      return t("nature", {
+        level: method.level ?? 0,
+        natures: (method.natures ?? []).map((n) => natureLabel(n, tNatures)).join(t("natureListSeparator"))
+      });
     case "useItemFullMoon":
       return t("useItemFullMoon", { item: method.item ? itemLabel(method.item, tItems) : "" });
     case "useItemDay":
@@ -437,7 +462,22 @@ function resolveAncestorForm(
       resolveRowFormSlug(childId, r.to.form) === childForm
   );
   if (candidates.length === 0) return null;
-  const chosen = candidates.find((r) => r.games.includes(game.id)) ?? candidates[0];
+  // M16b-C: Basculegion (902) has THREE rows resolving to the exact same
+  // (parent 550/white-striped, child 902/"base") pair -- fe-064 (a
+  // pre-M16b row with no `to.form` and no `method.gender`, predating the
+  // M16b-A gender split) alongside fe-113 (the M16b-B gender-specific
+  // "base"/male row). Both are valid-for-game candidates, so a plain
+  // `.find()` in file order picked fe-064 first and silently dropped
+  // fe-113's `gender: "male"` field -- the exact same class of bug the
+  // Toxtricity `allMatches` fix addressed for the OFF-PATH render, but
+  // this is the ANCHORED path (the page's own species), which must
+  // still resolve to exactly ONE method, not a joined list. Prefer a
+  // candidate whose method carries a `gender` field (strictly more
+  // specific/informative for the SAME transition) over one that
+  // doesn't, before falling back to plain file order.
+  const withGender = candidates.filter((r) => "gender" in r.method && r.method.gender != null);
+  const pool = withGender.length > 0 ? withGender : candidates;
+  const chosen = pool.find((r) => r.games.includes(game.id)) ?? pool[0];
   return { parentForm: parentFormOfRow(chosen.from, parentSpeciesId), method: chosen.method };
 }
 
@@ -572,7 +612,47 @@ function buildFormOverlay(
         continue;
       }
 
-      const matched = rowsForPair.find((r) => rowAppliesToForm(r.from, parentId, parentForm));
+      // M16b-C: Toxtricity (fe-109/fe-110) is the first NATURE-split
+      // pair -- both rows share the SAME `from` (no `from.form`, i.e.
+      // "base Toxel") but lead to DIFFERENT `to.form` values (base/Amped
+      // vs low-key), so more than one row can legitimately match the
+      // SAME parent form here, unlike every other form-gated pair this
+      // overlay was built for (one parent form -> one specific child
+      // form). The stage/columns model is keyed by species id ONLY (one
+      // card per species per column, see the render loop's `key={stage.
+      // speciesId}`), so rendering two full SEPARATE Toxtricity cards
+      // would need a deeper restructure this milestone doesn't attempt.
+      // Instead: render the FIRST match's form/sprite as the card (base/
+      // Amped, arbitrary but consistent with primaryFormForGame's own
+      // convention of preferring "base") and fold every OTHER matching
+      // row's method into `alternatives` -- the existing "X or Y" method
+      // line (see the render loop below, already built for the Kubfu ->
+      // Urshifu tower-choice case) so the OTHER destination's condition
+      // is still disclosed in full, not silently dropped like a plain
+      // `.find()` would have done.
+      // M16b-C: Basculegion (902) additionally has a pre-M16b row
+      // (fe-064, `to.form` absent, method has no `gender`) that resolves
+      // to the SAME child form ("base") as the newer, gender-specific
+      // fe-113 -- a genuine duplicate for that one child form, not a
+      // second real destination the way Toxtricity's nature split is.
+      // Group matches by their RESOLVED child form first: within a
+      // group that has any gender-bearing row, keep only those (drops
+      // fe-064 wherever fe-113/fe-114 already cover its exact child
+      // form); a group with no gender-bearing row is kept as-is. Groups
+      // for genuinely DIFFERENT child forms (Toxtricity) are untouched.
+      const rawMatches = rowsForPair.filter((r) => rowAppliesToForm(r.from, parentId, parentForm));
+      const matchesByChildForm = new Map<string, typeof rawMatches>();
+      for (const r of rawMatches) {
+        const cf = r.to ? resolveRowFormSlug(stage.speciesId, r.to.form) : "__no-to__";
+        const list = matchesByChildForm.get(cf);
+        if (list) list.push(r);
+        else matchesByChildForm.set(cf, [r]);
+      }
+      const allMatches = [...matchesByChildForm.values()].flatMap((group) => {
+        const withGender = group.filter((r) => "gender" in r.method && r.method.gender != null);
+        return withGender.length > 0 ? withGender : group;
+      });
+      const matched = allMatches[0];
       if (matched && matched.to) {
         // Fix A: the child's form comes ONLY from the row's own
         // `to.form` (a literal "base" is valid data; a MISSING
@@ -580,7 +660,13 @@ function buildFormOverlay(
         // own `!form` fallback) -- never a guessed `primaryFormForGame`.
         const childForm = resolveRowFormSlug(stage.speciesId, matched.to.form);
         effectiveForm.set(stage.speciesId, childForm);
-        kept.push({ ...stage, method: matched.method as unknown as EvoMethod, formSlug: childForm });
+        const alternatives = allMatches.slice(1).map((r) => r.method as unknown as EvoMethod);
+        kept.push({
+          ...stage,
+          method: matched.method as unknown as EvoMethod,
+          alternatives: alternatives.length > 0 ? alternatives : undefined,
+          formSlug: childForm
+        });
         continue;
       }
 
@@ -665,6 +751,7 @@ export function EvolutionChainView({
   const tLocations = useTranslations("locations");
   const tGender = useTranslations("gender");
   const tTypes = useTranslations("types");
+  const tNatures = useTranslations("natures");
   const locale = useLocale() as "en" | "pt";
 
   const speciesQuery = useSpecies(nationalId);
@@ -741,9 +828,22 @@ export function EvolutionChainView({
                     <div className="flex flex-col items-center gap-1 text-ink-muted">
                       <span aria-hidden>→</span>
                       <span className="max-w-24 text-center text-xs leading-tight text-ink-faint">
-                        {[stage.method, ...(stage.alternatives ?? [])]
-                          .map((method) => methodLabel(method, tMethod, tItems, tLocations, tGender, tTypes))
-                          .join(` ${tMethod("or")} `)}
+                        {/* M16b-C: dedupe before joining -- Burmy's 3
+                            cloaks (Plant/Sandy/Trash) all evolve via the
+                            textually IDENTICAL "Level 20 (female)"
+                            method (the cloak is decided by which Burmy
+                            you already have, not by anything the
+                            evolution method itself encodes), so the
+                            allMatches "or" list built for genuinely
+                            DIFFERENT conditions (Toxtricity's nature
+                            split) must not repeat the same label 3
+                            times when multiple matched rows happen to
+                            render identically. */}
+                        {[...new Set(
+                          [stage.method, ...(stage.alternatives ?? [])].map((method) =>
+                            methodLabel(method, tMethod, tItems, tLocations, tGender, tTypes, tNatures)
+                          )
+                        )].join(` ${tMethod("or")} `)}
                       </span>
                       {stage.method.patch && (
                         <span className="rounded-full bg-sunken px-1.5 py-0.5 text-[9px] font-semibold text-ink-faint">

@@ -463,6 +463,658 @@
         "revid": 4628688,
         "quote": "Battle Bond activates upon defeating an opponent; in [[Generation VII]], it allows Greninja to change into a special form known as '''Ash-Greninja'''. However, following the removal of Ash-Greninja in [[Generation IX]], Battle Bond was reworked to instead increase Greninja's [[stat]]s."
       }
+    },
+    {
+      "id": "fx-027",
+      "slug": "wormadam-sandy",
+      "speciesId": 413,
+      "kind": "includeGames",
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. BDSP: Wormadam obtainable by evolving female Burmy (cloak carries, general mechanic). Legends: Arceus: explicit Sandy Cloak encounter locations.",
+      "sources": [
+        {
+          "title": "Wormadam (Pokémon)",
+          "revid": 4611530,
+          "quote": "{{Availability/Entry2|v=Brilliant Diamond|v2=Shining Pearl|area=[[Evolution|Evolve]] {{p|Burmy}}<span style=\"color:#FF6060;\">♀</span>}}"
+        },
+        {
+          "title": "Wormadam (Pokémon)",
+          "revid": 4611530,
+          "quote": "near [[Golden Lowlands]], near [[Gapejaw Bog]]<sup>Shaking trees</sup> <small>('''Sandy Cloak''')</small>"
+        }
+      ]
+    },
+    {
+      "id": "fx-028",
+      "slug": "wormadam-trash",
+      "speciesId": 413,
+      "kind": "includeGames",
+      "games": [
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Same mechanic as wormadam-sandy. BDSP: evolve female Burmy. Legends: Arceus: explicit Trash Cloak encounter locations.",
+      "sources": [
+        {
+          "title": "Wormadam (Pokémon)",
+          "revid": 4611530,
+          "quote": "{{Availability/Entry2|v=Brilliant Diamond|v2=Shining Pearl|area=[[Evolution|Evolve]] {{p|Burmy}}<span style=\"color:#FF6060;\">♀</span>}}"
+        },
+        {
+          "title": "Wormadam (Pokémon)",
+          "revid": 4611530,
+          "quote": "[[Sand's Reach]], [[Tranquility Cove]], [[Castaway Shore]], [[Windbreak Stand]], [[Spring Path]], near [[Islespy Shore]], [[Veilstone Cape]], [[Lunker's Lair]], [[Seagrass Haven]], near [[Firespit Island]]<sup>Shaking trees</sup> <small>('''Trash Cloak''')</small>"
+        }
+      ]
+    },
+    {
+      "id": "fx-029",
+      "slug": "cherrim-sunshine",
+      "speciesId": 421,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Cherrim itself is present in all three (Max Raid in SwSh, evolve Cherubi in BDSP, wild in Legends: Arceus); Sunshine Form is a universal weather/Ability-triggered battle mechanic, and Legends: Arceus explicitly names its own mechanism for the same Sunshine Form.",
+      "sources": [
+        {
+          "title": "Cherrim (Pokémon)",
+          "revid": 4619731,
+          "quote": "In Pokémon Legends: Arceus, Cherrim changes to Sunshine Form in battle if the overworld weather is sunny or harsh sunlight and the in-game time is either morning, daytime, or evening"
+        },
+        {
+          "title": "Cherrim (Pokémon)",
+          "revid": 4619731,
+          "quote": "{{Availability/Entry2|v=Sword|v2=Shield|t=FFF|t2=FFF|area=[[Bridge Field/Dens|Bridge Field]], [[Dappled Grove/Dens|Dappled Grove]], [[Giant's Mirror/Dens|Giant's Mirror]], [[Stony Wilderness/Dens|Stony Wilderness]] ([[Max Raid Battle]])}}"
+        },
+        {
+          "title": "Cherrim (Pokémon)",
+          "revid": 4619731,
+          "quote": "{{Availability/Entry2|v=Brilliant Diamond|v2=Shining Pearl|area=[[Evolution|Evolve]] {{p|Cherubi}}}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-030",
+      "slug": "rotom-fan",
+      "speciesId": 479,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-arceus",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: named explicitly (\"Heat/Wash/Frost/Fan/Mow Rotom\") at Lake of Outrage/Hammerlocke Hills. Legends: Arceus: appliances sold by Ginter of the Ginkgo Guild (each also has its own Pokedex entry). Scarlet/Violet: this appliance has its own Pokedex entry. Legends: Z-A/Mega Dimension: \"(All Forms)\" at Hyperspace Lumiose (each appliance also has its own base-game Legends: Z-A Pokedex entry).",
+      "sources": [
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry2|v=Sword|v2=Shield|t=FFF|t2=FFF|area=[[Lake of Outrage]]<br>[[Hammerlocke Hills/Dens|Hammerlocke Hills]] ([[Max Raid Battle]]) <small>('''Heat/Wash/Frost/Fan/Mow Rotom''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "In {{g|Legends: Arceus}}, an appliance may sometimes be sold by [[Ginter]] of the [[Ginkgo Guild]]"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (5★ [[List of Electric-type hyperspace wild zones|Electric-type wild zones]]) <small>(requires [[Mega Dimension#Special scans|special scan]])</small> <small>('''All Forms''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Dex/Entry1|v=Scarlet|t=FFF|entry=This Rotom has entered an electric fan. It smirks with satisfaction over a prank well pulled after it blows away everything around it.}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-031",
+      "slug": "rotom-frost",
+      "speciesId": 479,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-arceus",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: named explicitly (\"Heat/Wash/Frost/Fan/Mow Rotom\") at Lake of Outrage/Hammerlocke Hills. Legends: Arceus: appliances sold by Ginter of the Ginkgo Guild (each also has its own Pokedex entry). Scarlet/Violet: this appliance has its own Pokedex entry. Legends: Z-A/Mega Dimension: \"(All Forms)\" at Hyperspace Lumiose (each appliance also has its own base-game Legends: Z-A Pokedex entry).",
+      "sources": [
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry2|v=Sword|v2=Shield|t=FFF|t2=FFF|area=[[Lake of Outrage]]<br>[[Hammerlocke Hills/Dens|Hammerlocke Hills]] ([[Max Raid Battle]]) <small>('''Heat/Wash/Frost/Fan/Mow Rotom''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "In {{g|Legends: Arceus}}, an appliance may sometimes be sold by [[Ginter]] of the [[Ginkgo Guild]]"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (5★ [[List of Electric-type hyperspace wild zones|Electric-type wild zones]]) <small>(requires [[Mega Dimension#Special scans|special scan]])</small> <small>('''All Forms''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Dex/Entry1|v=Scarlet|t=FFF|entry=This Rotom has entered a refrigerator. It leaps around gleefully after it uses cold air to freeze the area around it.}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-032",
+      "slug": "rotom-heat",
+      "speciesId": 479,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-arceus",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: named explicitly (\"Heat/Wash/Frost/Fan/Mow Rotom\") at Lake of Outrage/Hammerlocke Hills. Legends: Arceus: appliances sold by Ginter of the Ginkgo Guild (each also has its own Pokedex entry). Scarlet/Violet: this appliance has its own Pokedex entry. Legends: Z-A/Mega Dimension: \"(All Forms)\" at Hyperspace Lumiose (each appliance also has its own base-game Legends: Z-A Pokedex entry).",
+      "sources": [
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry2|v=Sword|v2=Shield|t=FFF|t2=FFF|area=[[Lake of Outrage]]<br>[[Hammerlocke Hills/Dens|Hammerlocke Hills]] ([[Max Raid Battle]]) <small>('''Heat/Wash/Frost/Fan/Mow Rotom''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "In {{g|Legends: Arceus}}, an appliance may sometimes be sold by [[Ginter]] of the [[Ginkgo Guild]]"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (5★ [[List of Electric-type hyperspace wild zones|Electric-type wild zones]]) <small>(requires [[Mega Dimension#Special scans|special scan]])</small> <small>('''All Forms''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Dex/Entry1|v=Scarlet|t=FFF|entry=If the convection microwave oven is not working properly, then the Rotom inhabiting it will become lethargic.}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-033",
+      "slug": "rotom-mow",
+      "speciesId": 479,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-arceus",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: named explicitly (\"Heat/Wash/Frost/Fan/Mow Rotom\") at Lake of Outrage/Hammerlocke Hills. Legends: Arceus: appliances sold by Ginter of the Ginkgo Guild (each also has its own Pokedex entry). Scarlet/Violet: this appliance has its own Pokedex entry. Legends: Z-A/Mega Dimension: \"(All Forms)\" at Hyperspace Lumiose (each appliance also has its own base-game Legends: Z-A Pokedex entry).",
+      "sources": [
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry2|v=Sword|v2=Shield|t=FFF|t2=FFF|area=[[Lake of Outrage]]<br>[[Hammerlocke Hills/Dens|Hammerlocke Hills]] ([[Max Raid Battle]]) <small>('''Heat/Wash/Frost/Fan/Mow Rotom''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "In {{g|Legends: Arceus}}, an appliance may sometimes be sold by [[Ginter]] of the [[Ginkgo Guild]]"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (5★ [[List of Electric-type hyperspace wild zones|Electric-type wild zones]]) <small>(requires [[Mega Dimension#Special scans|special scan]])</small> <small>('''All Forms''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Dex/Entry1|v=Scarlet|t=FFF|entry=The lawn mower is one of the household appliances that led to the development of the Rotom Dex.}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-034",
+      "slug": "rotom-wash",
+      "speciesId": 479,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-arceus",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: named explicitly (\"Heat/Wash/Frost/Fan/Mow Rotom\") at Lake of Outrage/Hammerlocke Hills. Legends: Arceus: appliances sold by Ginter of the Ginkgo Guild (each also has its own Pokedex entry). Scarlet/Violet: this appliance has its own Pokedex entry. Legends: Z-A/Mega Dimension: \"(All Forms)\" at Hyperspace Lumiose (each appliance also has its own base-game Legends: Z-A Pokedex entry).",
+      "sources": [
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry2|v=Sword|v2=Shield|t=FFF|t2=FFF|area=[[Lake of Outrage]]<br>[[Hammerlocke Hills/Dens|Hammerlocke Hills]] ([[Max Raid Battle]]) <small>('''Heat/Wash/Frost/Fan/Mow Rotom''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "In {{g|Legends: Arceus}}, an appliance may sometimes be sold by [[Ginter]] of the [[Ginkgo Guild]]"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (5★ [[List of Electric-type hyperspace wild zones|Electric-type wild zones]]) <small>(requires [[Mega Dimension#Special scans|special scan]])</small> <small>('''All Forms''')</small>}}"
+        },
+        {
+          "title": "Rotom (Pokémon)",
+          "revid": 4628727,
+          "quote": "{{Dex/Entry1|v=Scarlet|t=FFF|entry=This Rotom has entered a washing machine. It nods with satisfaction after it floods the surrounding area.}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-035",
+      "slug": "giratina-origin",
+      "speciesId": 487,
+      "kind": "includeGames",
+      "games": [
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Legends: Arceus: Turnback Cave encounter explicitly tagged (Origin Forme).",
+      "sources": [
+        {
+          "title": "Giratina (Pokémon)",
+          "revid": 4610915,
+          "quote": "{{Availability/Entry1|v=Legends: Arceus|t=FFF|area='''[[Cobalt Coastlands]]:''' [[Turnback Cave]] ([[List of in-game event Pokémon in Pokémon Legends: Arceus#Giratina|Only one]]) <small>('''Origin Forme''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-036",
+      "slug": "shaymin-sky",
+      "speciesId": 492,
+      "kind": "includeGames",
+      "games": [
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Legends: Arceus: the Sky Forme/Gracidea mechanic is explicitly described as functioning in Legends: Arceus specifically (its own reversion rule), and the Gracidea item page tags Legends: Arceus (\"LA\") as one of its Generation VIII key-item games.",
+      "sources": [
+        {
+          "title": "Shaymin (Pokémon)",
+          "revid": 4611333,
+          "quote": "In {{g|Legends: Arceus}}, Sky Forme Shaymin will also revert to Land Forme when exposed to a Gracidea again, and will not revert into its Land Forme at night unless it enters a {{pkmn|battle}} during the night."
+        },
+        {
+          "title": "Gracidea",
+          "revid": 4558089,
+          "quote": "{{ItemInfobox/BagRow|VIII|Key items|group={{gameabbrev8|BDSP}}{{gameabbrev8|LA}}}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-037",
+      "slug": "basculin-blue-striped",
+      "speciesId": 550,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Sword: explicit Trade (Blue-Striped Form). Scarlet/Violet: explicit (Red/Blue-Striped Forms) at multiple South/East Province areas.",
+      "sources": [
+        {
+          "title": "Basculin (Pokémon)",
+          "revid": 4626363,
+          "quote": "{{Availability/Entry1|v=Sword|t=FFF|area=[[Trade]] <small>('''Blue-Striped Form''')</small>"
+        },
+        {
+          "title": "Basculin (Pokémon)",
+          "revid": 4626363,
+          "quote": "{{Availability/Entry2|v=Scarlet|v2=Violet|t=FFF|t2=FFF|area=South Province: [[South Province (Area One)|Area One]], [[South Province (Area Two)|Area Two]], [[South Province (Area Three)|Area Three]], [[South Province (Area Four)|Area Four]], [[South Province (Area Five)|Area Five]], [[South Province (Area Six)|Area Six]] <small>('''Red/Blue-Striped Forms''')</small>"
+        }
+      ]
+    },
+    {
+      "id": "fx-038",
+      "slug": "basculin-blue-striped",
+      "speciesId": 550,
+      "kind": "excludeGames",
+      "games": [
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Legends: Arceus's own availability table explicitly marks Red/Blue-Striped Forms Unobtainable (only White-Striped Form is catchable there).",
+      "sources": [
+        {
+          "title": "Basculin (Pokémon)",
+          "revid": 4626363,
+          "quote": "Unobtainable <small>('''Red/Blue-Striped Forms''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-039",
+      "slug": "tornadus-therian",
+      "speciesId": 641,
+      "kind": "includeGames",
+      "games": [
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Legends: Arceus's own Pokedex carries a Therian Forme entry for this species (Dex/Form|Therian Forme).",
+      "sources": [
+        {
+          "title": "Tornadus (Pokémon)",
+          "revid": 4620820,
+          "quote": "{{Dex/Form|Therian Forme}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-040",
+      "slug": "thundurus-therian",
+      "speciesId": 642,
+      "kind": "includeGames",
+      "games": [
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Legends: Arceus's own Pokedex carries a Therian Forme entry for this species (Dex/Form|Therian Forme).",
+      "sources": [
+        {
+          "title": "Thundurus (Pokémon)",
+          "revid": 4610476,
+          "quote": "{{Dex/Form|Therian Forme}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-041",
+      "slug": "landorus-therian",
+      "speciesId": 645,
+      "kind": "includeGames",
+      "games": [
+        "legends-arceus"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Legends: Arceus's own Pokedex carries a Therian Forme entry (Landorus soars through the sky in this form...).",
+      "sources": [
+        {
+          "title": "Landorus (Pokémon)",
+          "revid": 4610477,
+          "quote": "{{Dex/Form|Therian Forme}}\n{{Dex/Entry1|v=Legends: Arceus|t=FFF|entry=Landorus soars through the sky in this form"
+        }
+      ]
+    },
+    {
+      "id": "fx-042",
+      "slug": "pumpkaboo-small",
+      "speciesId": 710,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: explicit (All Sizes) at Route 4/Giant's Mirror/Hammerlocke Hills. Legends: Z-A: explicit (Medium/Small Varieties, Large/Jumbo Varieties) at Jaune District, plus (All Sizes) in Mega Dimension/Hyperspace Lumiose.",
+      "sources": [
+        {
+          "title": "Pumpkaboo (Pokémon)",
+          "revid": 4611261,
+          "quote": "{{Availability/Entry2|v=Sword|v2=Shield|t=FFF|t2=FFF|area=[[Galar Route 4|Route 4]], [[Giant's Mirror]], [[Hammerlocke Hills]] <small>('''All Sizes''')</small>"
+        },
+        {
+          "title": "Pumpkaboo (Pokémon)",
+          "revid": 4611261,
+          "quote": "'''[[Jaune District]]:''' [[Wild Zone 15]] <small>('''Medium/Small Varieties'''{{Sup/t|D}}, '''Large/Jumbo Varieties'''{{Sup/t|N}})</small>}}"
+        },
+        {
+          "title": "Pumpkaboo (Pokémon)",
+          "revid": 4611261,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (1★ & 4★ [[List of Ghost-type hyperspace wild zones|Ghost-type wild zones]], 4★ [[List of Grass-type hyperspace wild zones|Grass-type wild zones]]) <small>('''All Sizes''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-043",
+      "slug": "pumpkaboo-super",
+      "speciesId": 710,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: explicit (All Sizes) at Route 4/Giant's Mirror/Hammerlocke Hills. Legends: Z-A: explicit (Medium/Small Varieties, Large/Jumbo Varieties) at Jaune District, plus (All Sizes) in Mega Dimension/Hyperspace Lumiose.",
+      "sources": [
+        {
+          "title": "Pumpkaboo (Pokémon)",
+          "revid": 4611261,
+          "quote": "{{Availability/Entry2|v=Sword|v2=Shield|t=FFF|t2=FFF|area=[[Galar Route 4|Route 4]], [[Giant's Mirror]], [[Hammerlocke Hills]] <small>('''All Sizes''')</small>"
+        },
+        {
+          "title": "Pumpkaboo (Pokémon)",
+          "revid": 4611261,
+          "quote": "'''[[Jaune District]]:''' [[Wild Zone 15]] <small>('''Medium/Small Varieties'''{{Sup/t|D}}, '''Large/Jumbo Varieties'''{{Sup/t|N}})</small>}}"
+        },
+        {
+          "title": "Pumpkaboo (Pokémon)",
+          "revid": 4611261,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (1★ & 4★ [[List of Ghost-type hyperspace wild zones|Ghost-type wild zones]], 4★ [[List of Grass-type hyperspace wild zones|Grass-type wild zones]]) <small>('''All Sizes''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-044",
+      "slug": "gourgeist-large",
+      "speciesId": 711,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: explicit (All Sizes) via evolving Pumpkaboo. Legends: Z-A/Mega Dimension: explicit (All Sizes) at Hyperspace Lumiose.",
+      "sources": [
+        {
+          "title": "Gourgeist (Pokémon)",
+          "revid": 4610947,
+          "quote": "[[Evolution|Evolve]] {{p|Pumpkaboo}} <small>('''All Sizes''')</small>}}"
+        },
+        {
+          "title": "Gourgeist (Pokémon)",
+          "revid": 4610947,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (4★ [[List of Ghost-type hyperspace wild zones|Ghost-type]] & [[List of Grass-type hyperspace wild zones|Grass-type wild zones]]) <small>('''All Sizes''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-045",
+      "slug": "gourgeist-small",
+      "speciesId": 711,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: explicit (All Sizes) via evolving Pumpkaboo. Legends: Z-A/Mega Dimension: explicit (All Sizes) at Hyperspace Lumiose.",
+      "sources": [
+        {
+          "title": "Gourgeist (Pokémon)",
+          "revid": 4610947,
+          "quote": "[[Evolution|Evolve]] {{p|Pumpkaboo}} <small>('''All Sizes''')</small>}}"
+        },
+        {
+          "title": "Gourgeist (Pokémon)",
+          "revid": 4610947,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (4★ [[List of Ghost-type hyperspace wild zones|Ghost-type]] & [[List of Grass-type hyperspace wild zones|Grass-type wild zones]]) <small>('''All Sizes''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-046",
+      "slug": "gourgeist-super",
+      "speciesId": 711,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh: explicit (All Sizes) via evolving Pumpkaboo. Legends: Z-A/Mega Dimension: explicit (All Sizes) at Hyperspace Lumiose.",
+      "sources": [
+        {
+          "title": "Gourgeist (Pokémon)",
+          "revid": 4610947,
+          "quote": "[[Evolution|Evolve]] {{p|Pumpkaboo}} <small>('''All Sizes''')</small>}}"
+        },
+        {
+          "title": "Gourgeist (Pokémon)",
+          "revid": 4610947,
+          "quote": "{{Availability/Entry1|v=Mega Dimension|area=[[Hyperspace Lumiose]] (4★ [[List of Ghost-type hyperspace wild zones|Ghost-type]] & [[List of Grass-type hyperspace wild zones|Grass-type wild zones]]) <small>('''All Sizes''')</small>}}"
+        }
+      ]
+    },
+    {
+      "id": "fx-047",
+      "slug": "zygarde-complete",
+      "speciesId": 718,
+      "kind": "includeGames",
+      "games": [
+        "legends-za"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Legends: Z-A's own Pokedex carries a Complete Forme entry.",
+      "sources": [
+        {
+          "title": "Zygarde (Pokémon)",
+          "revid": 4628672,
+          "quote": "{{Dex/Form|Complete Forme}}\n{{Dex/Entry1|v=Legends: Z-A|t=FFF|entry=Born when all of Zygarde's cells have been gathered together, it uses force to neutralize those who harm the ecosystem."
+        }
+      ]
+    },
+    {
+      "id": "fx-048",
+      "slug": "oricorio-pom-pom",
+      "speciesId": 741,
+      "kind": "includeGames",
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Scarlet/Violet's own availability table names all four styles explicitly, including this one.",
+      "sources": [
+        {
+          "title": "Oricorio (Pokémon)",
+          "revid": 4611200,
+          "quote": "{{Availability/Entry2|v=Scarlet|v2=Violet|t=FFF|t2=FFF|area=South Province: [[South Province (Area One)|Area One]] <small>('''Pom-Pom Style''')</small><br>East Province: [[East Province (Area One)|Area One]] <small>('''Baile Style''')</small><br> Use [[Pink Nectar]] <small>('''Pa'u Style''')</small><br>Use [[Purple Nectar]] <small>('''Sensu Style''')</small>"
+        }
+      ]
+    },
+    {
+      "id": "fx-049",
+      "slug": "oricorio-sensu",
+      "speciesId": 741,
+      "kind": "includeGames",
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Scarlet/Violet's own availability table names all four styles explicitly, including this one.",
+      "sources": [
+        {
+          "title": "Oricorio (Pokémon)",
+          "revid": 4611200,
+          "quote": "{{Availability/Entry2|v=Scarlet|v2=Violet|t=FFF|t2=FFF|area=South Province: [[South Province (Area One)|Area One]] <small>('''Pom-Pom Style''')</small><br>East Province: [[East Province (Area One)|Area One]] <small>('''Baile Style''')</small><br> Use [[Pink Nectar]] <small>('''Pa'u Style''')</small><br>Use [[Purple Nectar]] <small>('''Sensu Style''')</small>"
+        }
+      ]
+    },
+    {
+      "id": "fx-050",
+      "slug": "rockruff-own-tempo",
+      "speciesId": 744,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh (Isle of Armor/Crown Tundra Expansion Pass): explicit (Own Tempo Form) via Max Raid Battle. Scarlet/Violet: explicit (Own Tempo Form) via Tera raid.",
+      "sources": [
+        {
+          "title": "Rockruff (Pokémon)",
+          "revid": 4619727,
+          "quote": "[[Challenge Road/Dens|Challenge Road]] ([[Max Raid Battle]]) <small>('''Own Tempo Form''')</small>}}"
+        },
+        {
+          "title": "Rockruff (Pokémon)",
+          "revid": 4619727,
+          "quote": "West Province: [[West Province (Area One)|Area One]] ({{t|Psychic}} {{Tera}} [[Type]]) <small>('''Own Tempo Form"
+        }
+      ]
+    },
+    {
+      "id": "fx-051",
+      "slug": "lycanroc-midnight",
+      "speciesId": 745,
+      "kind": "includeGames",
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. SwSh (Expansion Pass): explicit (Midday/Midnight Forms). Scarlet/Violet: explicit (Midday/Midnight Forms) at multiple locations.",
+      "sources": [
+        {
+          "title": "Lycanroc (Pokémon)",
+          "revid": 4611086,
+          "quote": "[[Challenge Road]] ([[Wanderer]]) <small>('''Midday/Midnight Forms''')</small>"
+        },
+        {
+          "title": "Lycanroc (Pokémon)",
+          "revid": 4611086,
+          "quote": "{{Availability/Entry2|v=Scarlet|v2=Violet|t=FFF|t2=FFF|area=South Province: [[South Province (Area Six)|Area Six]] <small>('''Midday/Midnight Forms''')</small>"
+        }
+      ]
+    },
+    {
+      "id": "fx-052",
+      "slug": "cramorant-gorging",
+      "speciesId": 845,
+      "kind": "includeGames",
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "note": "M16b-C follow-up (2026-09-14): under the new resolver rule, a curated/closedDex/explicit-evolutionVersionGroups game (BDSP/Let's Go/Legends: Arceus/Sword-Shield/Scarlet-Violet/Legends: Z-A) gives NO automatic cross-generation floor for an earlier-generation forme -- this row supplies the citation that licenses it for this specific slug+game(s), found by a mechanical audit of every alternate/battleOnly registry row against every such game the species exists in. Cramorant is present in Scarlet/Violet (Trade, plus Hidden Treasure of Area Zero DLC wild encounters); Gulping/Gorging are a universal in-battle Ability mechanic (Gulp Missile) with no per-game restriction stated anywhere on the page.",
+      "sources": [
+        {
+          "title": "Cramorant (Pokémon)",
+          "revid": 4611718,
+          "quote": "{{Availability/Entry2/None|v=Scarlet|v2=Violet|area=[[Trade]]<sup>Version 2.0.1+</sup>}}"
+        },
+        {
+          "title": "Cramorant (Pokémon)",
+          "revid": 4611718,
+          "quote": "while its other two forms are activated in battle by its [[Ability]], {{a|Gulp Missile}}"
+        }
+      ]
     }
   ],
   "verifiedNoExceptionNeeded": [
@@ -559,7 +1211,10 @@
     {
       "slug": "urshifu-rapid-strike",
       "dlc": "the-isle-of-armor",
-      "alsoAppliesTo": ["urshifu-single-strike-gmax", "urshifu-rapid-strike-gmax"],
+      "alsoAppliesTo": [
+        "urshifu-single-strike-gmax",
+        "urshifu-rapid-strike-gmax"
+      ],
       "note": "registry.json's 'sword-shield' baseline is correct; both Scroll of Darkness (Single Strike) and Scroll of Waters (Rapid Strike) are freely choosable by the player in EITHER Sword or Shield (not version-exclusive). M16b-B review round 2 correction: the claim that this is 'available again in Scarlet/Violet' was WRONG -- species 891/892 are in no Scarlet/Violet Pokedex file in this repo (src/data/dex/{paldea,kitakami,blueberry}.json all lack them); Bulbapedia's 'In Generation IX' sentence describes the SAME evolution mechanic existing in that generation's games in general, not that Urshifu itself is catchable/obtainable in Scarlet/Violet specifically -- removed that assertion so a later milestone doesn't act on it (see also form-evolutions.json fe-117/fe-118's own note on this exact gap). Tagged `dlc` (not excluded) per the M16b-C DLC-tagging rule: Kubfu/Urshifu are Isle of Armor-exclusive content within the Sword/Shield game ids -- must render AVAILABLE under sword/shield (post-DLC is the modelled reality), just labeled as requiring the DLC. Applies identically to the two Urshifu Gigantamax slugs (same Isle-of-Armor-only Kubfu/Urshifu line).",
       "source": {
         "title": "Kubfu (Pokémon)",
@@ -570,7 +1225,9 @@
     {
       "slug": "calyrex-ice",
       "dlc": "the-crown-tundra",
-      "alsoAppliesTo": ["calyrex-shadow"],
+      "alsoAppliesTo": [
+        "calyrex-shadow"
+      ],
       "note": "registry.json's 'sword-shield' baseline is correct. Tagged `dlc` (not excluded): Ice Rider/Shadow Rider Calyrex are Crown Tundra-exclusive content within the Sword/Shield game ids, but must render AVAILABLE under sword/shield per the M16b-C DLC-tagging rule -- tag, don't gate. Applies identically to calyrex-shadow.",
       "source": {
         "title": "Calyrex (Pokémon)",
@@ -581,7 +1238,10 @@
     {
       "slug": "ogerpon-cornerstone-mask",
       "dlc": "the-teal-mask",
-      "alsoAppliesTo": ["ogerpon-hearthflame-mask", "ogerpon-wellspring-mask"],
+      "alsoAppliesTo": [
+        "ogerpon-hearthflame-mask",
+        "ogerpon-wellspring-mask"
+      ],
       "note": "registry.json's 'the-teal-mask' introducedVersionGroup (distinct from plain 'scarlet-violet') is correct and IS a real, separate PokeAPI version group for this DLC -- unlike Sword/Shield's Isle of Armor/Crown Tundra (which share their base game's version group in this dataset), Scarlet/Violet's DLC packs get their own version-group ids ('the-teal-mask', 'the-indigo-disk'). M16b-C resolver rule (documented here per the review): reachability must be by MEMBERSHIP in a game's version-group set (games.ts's `evolutionVersionGroups`, e.g. scarlet/violet: [\"scarlet-violet\",\"the-teal-mask\",\"the-indigo-disk\"]), never a linear/ordered VG-index comparison -- a naive 'VG id <= game's VG id' ordering would make these masks (and terapagos-*, the-indigo-disk) UNAVAILABLE in Scarlet/Violet, which is wrong; they must be AVAILABLE there, just tagged as requiring the DLC. Applies identically to ogerpon-hearthflame-mask and ogerpon-wellspring-mask.",
       "source": {
         "title": "Ogerpon (Pokémon)",
@@ -592,7 +1252,9 @@
     {
       "slug": "terapagos-terastal",
       "dlc": "the-indigo-disk",
-      "alsoAppliesTo": ["terapagos-stellar"],
+      "alsoAppliesTo": [
+        "terapagos-stellar"
+      ],
       "note": "registry.json's 'the-indigo-disk' introducedVersionGroup is correct, same DLC-version-group situation as the Ogerpon masks above (see that entry's resolver-rule note -- reachability by evolutionVersionGroups set membership, not VG ordering). Applies identically to terapagos-stellar.",
       "sourceNote": "Spot-checked against registry.json's introducedVersionGroup only; no additional per-game restriction found on the species page, and no single sentence to cite for that absence.",
       "source": {
@@ -602,7 +1264,9 @@
     },
     {
       "slug": "zacian-crowned",
-      "alsoAppliesTo": ["zamazenta-crowned"],
+      "alsoAppliesTo": [
+        "zamazenta-crowned"
+      ],
       "note": "registry.json's 'sword-shield' baseline is correct; the Rusted Sword is available in both Sword and Shield without DLC (Zacian is one of the two SwSh box legendaries), so no DLC-gating caveat applies here the way it does for Urshifu/Calyrex. Applies identically to zamazenta-crowned (Rusted Shield).",
       "sourceNote": "Spot-checked against registry.json's introducedVersionGroup only; the Rusted Sword/Rusted Shield mechanic is part of base Sword/Shield, not DLC, but no single sentence states that absence outright.",
       "source": {
@@ -711,7 +1375,7 @@
     },
     {
       "slug": "pumpkaboo-large",
-      "note": "registry.json's 'x-y' baseline is correct (Kalos-native, size fixed at encounter and carried through evolution/trade, no cross-game restriction found). Note for whichever milestone owns labels.json: Bulbapedia's current page uses 'Medium/Small/Large/Jumbo Variety' as of Legends: Z-A, but 'Average/Small/Large/Super Size' pre-Z-A -- a display-label concern, not an availability one, so not addressed by this file. Applies identically to gourgeist-large, pumpkaboo-small/-super and gourgeist-small/-super (not separately re-verified; same species-pair mechanic).",
+      "note": "registry.json's 'x-y' baseline is correct (Kalos-native, size fixed at encounter and carried through evolution/trade, no cross-game restriction found). Note for whichever milestone owns labels.json: Bulbapedia's current page uses 'Medium/Small/Large/Jumbo Variety' as of Legends: Z-A, but 'Average/Small/Large/Super Size' pre-Z-A -- a display-label concern, not an availability one, so not addressed by this file. M16b-C follow-up correction (2026-09-14): the previous wording (\"applies identically to...\") was PROSE ONLY, not a functional alsoAppliesTo -- it never actually extended VNEN coverage to those sibling slugs (a real gap for BDSP/SwSh/PLA/SV/Z-A style curated games, where VNEN coverage is per-slug and machine-read from alsoAppliesTo, not prose). gourgeist-large/-small/-super and pumpkaboo-small/-super now each have their own explicit includeGames rows (fx-042..fx-046) for the curated games they need, which is more precise than a blanket VNEN claim would have been anyway (SwSh/Legends: Z-A specifically, not every curated game).",
       "source": {
         "title": "Pumpkaboo (Pokémon)",
         "revid": 4611261,

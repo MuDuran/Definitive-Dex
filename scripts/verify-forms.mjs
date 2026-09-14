@@ -878,14 +878,38 @@ if (OFFLINE) {
   if (cosmeticForms.rows.length === 35) ok(`cosmetic-forms.json has exactly 35 documented rows (27 original + 6 Minior colours + 2 Zygarde ability variants)`);
   else fail("cosmetic-forms.json row count", `expected 35, got ${cosmeticForms.rows.length}`);
 
-  const floetteMega = registry.find((r) => r.slug === "floette-mega");
-  if (floetteMega?.baseForm === "floette-eternal" && registry.some((r) => r.slug === "floette-eternal")) {
-    ok("floette-mega.baseForm === \"floette-eternal\", and floette-eternal is itself a registry row");
-  } else {
-    fail("floette-mega baseForm", `baseForm=${floetteMega?.baseForm}, floette-eternal present=${registry.some((r) => r.slug === "floette-eternal")}`);
+  // Post-review addition (2026-09-14): widened from "floette-mega is the
+  // sole documented case" to a fixture-driven check covering every
+  // baseForm row -- M16b-C found duplicate "Mega Meowstic" rows because
+  // meowstic-female-mega had no baseForm (meowstic-male-mega deliberately
+  // still carries none, its base IS the species default; see
+  // BASE_FORM_OVERRIDES's comment in seed-forms.mjs and the fixture note
+  // below for why the two Meowstic megas are handled asymmetrically).
+  const baseFormFixturePath = join(__dirname, "fixtures", "forms-baseform-2026-09-14.json");
+  const baseFormFixture = JSON.parse(readFileSync(baseFormFixturePath, "utf8"));
+  const EXPECTED_BASE_FORM_ROWS = { "floette-mega": "floette-eternal", "meowstic-female-mega": "meowstic-female" };
+  for (const [slug, expectedBaseForm] of Object.entries(EXPECTED_BASE_FORM_ROWS)) {
+    const row = registry.find((r) => r.slug === slug);
+    const baseFormRowExists = registry.some((r) => r.slug === expectedBaseForm);
+    const fixtureEntry = baseFormFixture.rows[slug];
+    if (row?.baseForm === expectedBaseForm && baseFormRowExists && fixtureEntry?.baseForm === expectedBaseForm) {
+      ok(`${slug}.baseForm === "${expectedBaseForm}" (registry row exists, fixture agrees)`);
+    } else {
+      fail(`${slug} baseForm`, `registry baseForm=${row?.baseForm}, ${expectedBaseForm} present=${baseFormRowExists}, fixture baseForm=${fixtureEntry?.baseForm}`);
+    }
   }
-  const otherBaseForm = registry.filter((r) => r.slug !== "floette-mega" && r.baseForm).length;
-  if (otherBaseForm === 0) ok("no other registry row carries baseForm (floette-mega is the sole documented case)");
+  // meowstic-male-mega must carry NO baseForm (documented choice: its base
+  // is the species default, so per this map's own convention it needs no
+  // override) -- asserted explicitly, not just implied by the "no other
+  // row" check below, so a future accidental removal is caught either way.
+  const meowsticMaleMega = registry.find((r) => r.slug === "meowstic-male-mega");
+  if (meowsticMaleMega && meowsticMaleMega.baseForm === undefined) {
+    ok("meowstic-male-mega carries no baseForm (documented: its base is the species default)");
+  } else {
+    fail("meowstic-male-mega baseForm", `expected no baseForm field, got ${JSON.stringify(meowsticMaleMega?.baseForm)}`);
+  }
+  const otherBaseForm = registry.filter((r) => !(r.slug in EXPECTED_BASE_FORM_ROWS) && r.baseForm).length;
+  if (otherBaseForm === 0) ok(`no other registry row carries baseForm (${Object.keys(EXPECTED_BASE_FORM_ROWS).join(", ")} are the only documented cases)`);
   else fail("unexpected baseForm usage", `${otherBaseForm} other row(s) carry baseForm`);
 
   // Post-review fix (item 3): cherrim-sunshine's data-equality claim must be
@@ -986,6 +1010,23 @@ if (OFFLINE) {
     } else {
       fail("overrides/legends-arceus.json cherrim-sunshine citation", "missing source object");
     }
+
+    // Post-review addition (2026-09-14): forms-baseform-2026-09-14.json's
+    // citations (floette-mega, meowstic-female-mega) must also be
+    // byte-verbatim against a fresh fetch, same rule as every other fixture.
+    let baseFormQuoteBad = 0;
+    for (const [slug, entry] of Object.entries(baseFormFixture.rows)) {
+      if (!wikitextCacheByTitle.has(entry.title)) wikitextCacheByTitle.set(entry.title, await vfBulbapediaWikitext(entry.title));
+      const fetched = wikitextCacheByTitle.get(entry.title);
+      if (!fetched) { baseFormQuoteBad++; console.log(`    forms-baseform-2026-09-14.json ${slug}: could not fetch "${entry.title}"`); continue; }
+      for (const field of ["quote", "secondQuote"]) {
+        const q = entry[field];
+        if (typeof q !== "string") continue;
+        if (!fetched.wikitext.includes(q)) { baseFormQuoteBad++; console.log(`    forms-baseform-2026-09-14.json ${slug}.${field} is NOT byte-verbatim against a fresh fetch of "${entry.title}" (revid ${fetched.revid}, fixture cites ${entry.revid})`); }
+      }
+    }
+    if (baseFormQuoteBad === 0) ok(`every forms-baseform-2026-09-14.json quote is a byte-verbatim substring of a fresh Bulbapedia fetch (${Object.keys(baseFormFixture.rows).length} rows)`);
+    else fail("baseForm fixture byte-verbatim check", `${baseFormQuoteBad} bad quote(s)`);
 
     // Cosmetic-forms.json equality re-check for 10 random rows: re-fetch
     // live and confirm types/stats/abilities really do match what the proof
@@ -1091,7 +1132,7 @@ if (OFFLINE) {
   console.log(`    (disclosure, not a failure) ${unverifiedFallbackCount} of ${m16bLabelKeysUsed.length} M16b-A label keys are english-fallback-unverified -- pending a dedicated per-species Bulbapedia pt_br pass, reported as an open item)`);
 
   if (OFFLINE) {
-    console.log("SKIPPED (offline): M16b-A label citation byte-verbatim re-fetch, and femaleForm/ownTempoForm confirmed-absence re-check");
+    console.log("SKIPPED (offline): M16b-A label citation byte-verbatim re-fetch, and femaleForm/ownTempoForm/tenPercentForme/completeForme/coreForm/unbound confirmed-absence re-check");
   } else {
     // Byte-verbatim re-fetch: every M16b-A label's cited quote (including a
     // `zaVariant`'s own quote, where present) must be an EXACT substring of
@@ -1122,8 +1163,33 @@ if (OFFLINE) {
     // |pt= line exists for the relevant form-name context.
     const ABSENCE_PAGES = {
       femaleForm: ["Meowstic (Pokémon)", "Indeedee (Pokémon)", "Basculegion (Pokémon)", "Oinkologne (Pokémon)"],
-      ownTempoForm: ["Rockruff (Pokémon)"]
+      ownTempoForm: ["Rockruff (Pokémon)"],
+      // Post-review fixes (M16b-C reviewer, 2026-09-14): each of these
+      // keys' previous citation was a real pt_br string, but for the WRONG
+      // (species-baked-in / colour-specific) form name -- fixed to
+      // english-fallback with the absence of a generic term confirmed
+      // live. Species-baked-in checks (BAKED_IN_TOKEN_CHECKS below) share
+      // one generic implementation: find every pt line containing the
+      // key's distinguishing TOKEN, assert none of them omit the species
+      // name (i.e. every attested line bakes it in, so no bare/generic
+      // line exists to cite instead).
+      tenPercentForme: ["Zygarde (Pokémon)"],
+      completeForme: ["Zygarde (Pokémon)"],
+      coreForm: ["Minior (Pokémon)"],
+      unbound: ["Hoopa (Pokémon)"]
     };
+    // key -> { species, token, expectedCount } -- `token` identifies which
+    // pt lines are "about this forme" on a multi-forme page (e.g. Zygarde's
+    // page has 3 forme pt lines; `token` isolates the one(s) for this key);
+    // `expectedCount` pins how many such lines should exist (so a NEW line
+    // appearing, generic or not, is still caught).
+    const BAKED_IN_TOKEN_CHECKS = {
+      tenPercentForme: { species: "Zygarde", token: "10%", expectedCount: 1 },
+      completeForme: { species: "Zygarde", token: "Completa", expectedCount: 1 },
+      coreForm: { species: null, token: "Núcleo", expectedCount: 7 }, // Minior: colour-qualified, not species-qualified -- see below
+      unbound: { species: "Hoopa", token: "Libertado", expectedCount: 1 }
+    };
+    const MINIOR_CORE_COLOURS_PT = ["Vermelho", "Laranja", "Amarelo", "Verde", "Azul", "Anil", "Violeta"];
     let absenceBad = 0;
     for (const [key, titles] of Object.entries(ABSENCE_PAGES)) {
       if (labels[key]?.source !== "english-fallback") continue;
@@ -1141,9 +1207,20 @@ if (OFFLINE) {
             absenceBad++; console.log(`    ${key}: "${title}" now has ${occurrences} |pt=/|pt_br= line(s) (expected exactly 1, the species name) -- re-check and cite the new one instead of english-fallback`);
           }
         }
+        const bic = BAKED_IN_TOKEN_CHECKS[key];
+        if (bic) {
+          const lines = fetched.wikitext.match(new RegExp(`\\|pt(_br)?=[^\\n]*${bic.token}[^\\n]*`, "g")) || [];
+          const bareLine = key === "coreForm"
+            ? lines.find((line) => !MINIOR_CORE_COLOURS_PT.some((colour) => line.includes(colour)))
+            : lines.find((line) => !line.includes(bic.species));
+          if (lines.length !== bic.expectedCount || bareLine) {
+            absenceBad++;
+            console.log(`    ${key}: "${title}" pt "${bic.token}" line(s) changed -- found ${JSON.stringify(lines)} (expected exactly ${bic.expectedCount})${bareLine ? "; a species/colour-agnostic line now exists -- cite it instead of english-fallback" : ""}`);
+          }
+        }
       }
     }
-    if (absenceBad === 0) ok(`femaleForm/ownTempoForm's confirmed-absent pt_br claim re-checked live`);
+    if (absenceBad === 0) ok(`femaleForm/ownTempoForm/tenPercentForme/completeForme/coreForm/unbound's confirmed-absent pt_br claims re-checked live`);
     else fail("M16b-A confirmed-absence re-check", `${absenceBad} bad`);
   }
 }

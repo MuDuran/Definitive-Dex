@@ -771,8 +771,24 @@ const SLUG_FIXUPS_BY_KEY = {
 // Evolution-capable Floette; PokeAPI's floette-mega variety itself carries
 // no species/base-variety link at all (a flat `pokemon` entity), so this is
 // asserted directly rather than derived.
+//
+// Post-review addition (2026-09-14, M16b-C found duplicate "Mega Meowstic"
+// rows): meowstic-female-mega ALSO needs a baseForm -- meowstic-female,
+// not the species default (meowstic-male) -- since PokeAPI/Showdown split
+// Mega Meowstic into two varieties purely by gender-of-origin (see the
+// fixture note below: Mega Evolution itself is NOT gender-exclusive here,
+// unlike Floette; only the SPLIT is gender-based). meowstic-male-mega is
+// deliberately left OUT of this map: its base IS the species default
+// (meowstic-male, PokeAPI's is_default variety), so per this map's own
+// convention ("only when the base is NOT the species default") it carries
+// no baseForm field at all -- the same as every other non-gender-split
+// mega row. Every citation lives in
+// scripts/fixtures/forms-baseform-2026-09-14.json (title/revid/verbatim
+// quote for both rows, including the documented reasoning for
+// meowstic-male-mega's no-field choice).
 const BASE_FORM_OVERRIDES = {
-  "floette-mega": "floette-eternal"
+  "floette-mega": "floette-eternal",
+  "meowstic-female-mega": "meowstic-female"
 };
 
 async function buildBattleForms(currentEntries) {

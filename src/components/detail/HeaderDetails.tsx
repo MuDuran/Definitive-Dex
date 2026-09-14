@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { usePokemon, useSpecies } from "@/lib/pokeapi/hooks";
+import { formRegistryRow } from "@/lib/forms/registry";
 import { Skeleton, ErrorRetry } from "./QueryState";
 
 // Height/weight (and genus) come straight from the API — they haven't
@@ -19,7 +20,16 @@ export function HeaderDetails({ nationalId, formSlug }: { nationalId: number; fo
   const t = useTranslations("detail");
   const locale = useLocale();
 
-  const pokemonQuery = usePokemon(formSlug !== "base" ? formSlug : nationalId);
+  // M16b-C: a `formId` registry row (cherrim-sunshine only) is a PokeAPI
+  // pokemon-FORM, not its own "pokemon" resource (`pokemonId` === the
+  // base species id, 421) -- confirmed live: GET /pokemon/cherrim-
+  // sunshine is a 404, only /pokemon-form/cherrim-sunshine (a resource
+  // this app has no hook for) exists. Query the BASE pokemon record for
+  // these instead, same as the "base" active-form case already did --
+  // height/weight genuinely don't differ for a pokemon-form the way they
+  // can for a real variety (Alolan Raichu), so this loses nothing.
+  const isFormIdRow = formSlug !== "base" && !!formRegistryRow(formSlug)?.formId;
+  const pokemonQuery = usePokemon(formSlug !== "base" && !isFormIdRow ? formSlug : nationalId);
   const speciesQuery = useSpecies(nationalId);
 
   if (pokemonQuery.isPending || speciesQuery.isPending) {

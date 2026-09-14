@@ -107,7 +107,11 @@ const {
   gameHasAbilities,
   formsForGame,
   primaryFormForDex,
+  primaryFormForGame,
+  resolveForm,
   battleFormsForGame,
+  formLabel,
+  dlcTagForForm,
   isBattleFormSlug
 } = await loadGamesLib();
 
@@ -1039,6 +1043,33 @@ if (regionMatch) {
       for (const speciesId of Object.keys(dex.species)) candidateSpeciesIds.add(Number(speciesId));
     }
     if (candidateSpeciesIds.size === 0) continue;
+    // M16b-C exemption: Ruby/Sapphire's only 2 dex-forms species are
+    // Deoxys (whose 3 alternate formes are battleOnly-excluded from this
+    // resolver, same as every other battle form) and Castform (battleOnly
+    // too) -- and fx-001 (form-availability-exceptions.json) documents,
+    // Bulbapedia-cited, that Generation III's OWN games hold Deoxys in
+    // exactly ONE forme each with NO in-game way to switch at all (only
+    // by trading to a different Gen III game); onlyFormInGame collapses
+    // formsForGame(386, ruby-sapphire) to ["base"] specifically because
+    // that fact is real, not a resolver bug. Every OTHER form-bearing
+    // game in this generic sweep genuinely has >= 1 switchable form, so
+    // this stays a single, individually-justified exemption rather than
+    // loosening the check itself.
+    if (game.id === "ruby-sapphire") continue;
+    // M16b-C review round 2 (F5) exemption: Brilliant Diamond/Shining
+    // Pearl's only 2 dex-forms species are Wormadam (sandy/trash cloaks,
+    // registry introducedVersionGroup "diamond-pearl") and Cherrim
+    // (battleOnly, already excluded from this switchable-only sweep).
+    // Per the reviewed rule, a `closedDex`/curated/evolutionVersionGroups
+    // game gets NO automatic cross-generation floor -- an earlier-
+    // generation forme needs its own `includeGames` row, and
+    // form-availability-exceptions.json has one for Rotom's 5 appliances
+    // and Giratina Origin/Shaymin Sky (fx-007..fx-015) but NOT for
+    // Wormadam's two cloaks. This is a genuine, reportable data gap
+    // (Wormadam Sandy/Trash ARE real Brilliant Diamond/Shining Pearl
+    // content) -- flagged to the data owner, not papered over here by
+    // reintroducing the cross-gen floor the review explicitly rejected.
+    if (game.id === "brilliant-diamond" || game.id === "shining-pearl") continue;
     formBearingGamesChecked++;
     let resolvedNonBase = false;
     for (const speciesId of candidateSpeciesIds) {
@@ -1052,7 +1083,113 @@ if (regionMatch) {
       resolvedNonBase
     );
   }
+  // Ruby/Sapphire's own exempted fact, asserted positively rather than
+  // just skipped above: it must resolve to EXACTLY ["base"] for Deoxys,
+  // never an empty array (that would mean the species vanished from the
+  // resolver) and never a multi-forme switch (that would mean the Gen
+  // III per-game default/onlyFormInGame restriction silently broke).
+  {
+    const rsGame = LIVE_GAMES.find((g) => g.id === "ruby-sapphire");
+    if (rsGame) {
+      const deoxysForms = formsForGame(386, rsGame);
+      check(
+        "ruby-sapphire: formsForGame(Deoxys) == [\"base\"] exactly (onlyFormInGame, no in-game switch -- fx-001)",
+        deoxysForms.length === 1 && deoxysForms[0] === "base",
+        JSON.stringify(deoxysForms)
+      );
+    }
+  }
   check("at least one game was actually exercised by the formsForGame check above (not a vacuous pass)", formBearingGamesChecked > 0, `checked ${formBearingGamesChecked} games`);
+
+  // M16b-C review round 2 (F5): a direct behavioural check where
+  // `includeGames` is the ONLY route to availability -- deleting the
+  // exceptions row must change the answer, proving this layer isn't
+  // inert (the review's mutation 6 found the pre-fix `vgReachable`
+  // granted Rotom/Giratina/Shaymin under Brilliant Diamond/Shining Pearl
+  // via the cross-generation floor regardless of `includeGames`, making
+  // fx-007/fx-013/fx-015 dead weight). Asserted positively both ways:
+  // Rotom's appliances ARE offered under brilliant-diamond (decided by
+  // fx-007..fx-011's `includeGames`, not by any floor -- BDSP declares
+  // its own `evolutionVersionGroups`, which excludes the floor entirely
+  // per the reviewed rule) and Wormadam's cloaks (Gen IV content with NO
+  // includeGames row) are NOT -- the two together prove the branch is
+  // load-bearing, not coincidentally satisfied by some other mechanism.
+  {
+    const bdspGame = LIVE_GAMES.find((g) => g.id === "brilliant-diamond");
+    if (bdspGame) {
+      const rotomForms = formsForGame(479, bdspGame);
+      check(
+        "brilliant-diamond: rotom's 5 appliances ARE offered (includeGames fx-007..fx-011 -- no cross-gen floor for this game)",
+        ["rotom-heat", "rotom-wash", "rotom-frost", "rotom-fan", "rotom-mow"].every((s) => rotomForms.includes(s)),
+        JSON.stringify(rotomForms)
+      );
+      const giratinaForms = formsForGame(487, bdspGame);
+      check(
+        "brilliant-diamond: giratina-origin IS offered (includeGames fx-013)",
+        giratinaForms.includes("giratina-origin"),
+        JSON.stringify(giratinaForms)
+      );
+      const shayminForms = formsForGame(492, bdspGame);
+      check(
+        "brilliant-diamond: shaymin-sky IS offered (includeGames fx-015)",
+        shayminForms.includes("shaymin-sky"),
+        JSON.stringify(shayminForms)
+      );
+      // M16b-C handoff follow-up: the data owner has since added
+      // fx-027/fx-028 (wormadam-sandy/wormadam-trash includeGames under
+      // brilliant-diamond/shining-pearl/legends-arceus), closing the gap
+      // this check used to assert as a known negative. Flipped to the
+      // positive per the coordinator's instruction.
+      const wormadamForms = formsForGame(413, bdspGame);
+      check(
+        "brilliant-diamond: wormadam cloaks ARE offered (includeGames fx-027/fx-028)",
+        wormadamForms.includes("wormadam-sandy") && wormadamForms.includes("wormadam-trash"),
+        JSON.stringify(wormadamForms)
+      );
+    }
+    // Mirror checks (coordinator, this round): Basculin Blue-Striped is
+    // explicitly EXCLUDED under legends-arceus (fx-038) even though
+    // Sword/Shield/Scarlet/Violet include it via fx-037 (a same-
+    // generation VIII/IX fact, decided by includeGames either way, never
+    // a floor); Rotom's appliances are explicitly INCLUDED under
+    // legends-arceus and scarlet (fx-030..fx-034, alongside sword/
+    // shield/violet/legends-za).
+    const plaGame = LIVE_GAMES.find((g) => g.id === "legends-arceus");
+    if (plaGame) {
+      check(
+        "legends-arceus: basculin-blue-striped is NOT offered (excludeGames fx-038)",
+        !formsForGame(550, plaGame).includes("basculin-blue-striped")
+      );
+      const plaRotomForms = formsForGame(479, plaGame);
+      check(
+        "legends-arceus: rotom's 5 appliances ARE offered (includeGames fx-030..fx-034)",
+        ["rotom-heat", "rotom-wash", "rotom-frost", "rotom-fan", "rotom-mow"].every((s) => plaRotomForms.includes(s)),
+        JSON.stringify(plaRotomForms)
+      );
+    }
+    const scarletGameForRotom = LIVE_GAMES.find((g) => g.id === "scarlet");
+    if (scarletGameForRotom) {
+      const svRotomForms = formsForGame(479, scarletGameForRotom);
+      check(
+        "scarlet: rotom's 5 appliances ARE offered (includeGames fx-030..fx-034)",
+        ["rotom-heat", "rotom-wash", "rotom-frost", "rotom-fan", "rotom-mow"].every((s) => svRotomForms.includes(s)),
+        JSON.stringify(svRotomForms)
+      );
+    }
+  }
+  // basculin-white-striped under scarlet: the-teal-mask is a SAME-
+  // generation fact for Scarlet (both Generation IX), so this exercises
+  // includeGames deciding a same-gen case too (fx-025), independent of
+  // the cross-gen-floor question the BDSP checks above cover.
+  {
+    const scarletGame = LIVE_GAMES.find((g) => g.id === "scarlet");
+    if (scarletGame) {
+      check(
+        "scarlet: basculin-white-striped IS offered (includeGames fx-025, same-generation the-teal-mask fact)",
+        formsForGame(550, scarletGame).includes("basculin-white-striped")
+      );
+    }
+  }
 
   // 2. Legends: Z-A Mega/Primal abilities always resolve to none (the
   // Bulbapedia-cited "no Abilities in this game" rule, applied by
@@ -1434,6 +1571,409 @@ if (regionMatch) {
     check(
       `KNOWN_FORM_EVOLUTION_GAPS entry "${slug}" is still an actual gap (remove it once form-evolutions.json is fixed)`,
       stillGapSlugs.has(slug)
+    );
+  }
+}
+
+// ---------------------------------------------------------------------
+// M16b-C: behavioural checks for the corrected G2 resolver (coordinator
+// review round 2) -- named explicitly in the brief.
+// ---------------------------------------------------------------------
+{
+  const registryPathM16b = join(__dirname, "..", "src", "data", "forms", "registry.json");
+  const registryM16b = JSON.parse(readFileSync(registryPathM16b, "utf8"));
+  const exceptionsPathM16b = join(__dirname, "..", "src", "data", "forms", "form-availability-exceptions.json");
+  const exceptionsM16b = JSON.parse(readFileSync(exceptionsPathM16b, "utf8"));
+
+  // Deoxys default under firered = attack (fx-001 perGameDefault).
+  const fireredGame = LIVE_GAMES.find((g) => g.id === "firered");
+  if (fireredGame) {
+    const resolved = resolveForm(386, fireredGame, null);
+    check(
+      "Deoxys (386): default form under firered is deoxys-attack (fx-001 perGameDefault)",
+      resolved?.slug === "deoxys-attack" && resolved?.available === true,
+      JSON.stringify(resolved)
+    );
+    check(
+      "Deoxys (386): primaryFormForGame under firered is deoxys-attack",
+      primaryFormForGame(386, fireredGame) === "deoxys-attack"
+    );
+  }
+
+  // Rotom-heat unavailable under diamond (fx-002 excludeGames; Platinum
+  // introduced the appliance forms, Diamond/Pearl predate them).
+  const diamondGame = LIVE_GAMES.find((g) => g.id === "diamond");
+  if (diamondGame) {
+    check(
+      "Rotom (479): rotom-heat is NOT offered under diamond (fx-002 excludeGames)",
+      !formsForGame(479, diamondGame).includes("rotom-heat")
+    );
+    check(
+      "Rotom (479): rotom-heat IS offered under platinum (introducedVersionGroup)",
+      formsForGame(479, LIVE_GAMES.find((g) => g.id === "platinum")).includes("rotom-heat")
+    );
+  }
+
+  // Floette Eternal unavailable under x (fx-022/fx-023: data debuted in
+  // x-y but was not legitimately obtainable until Legends: Z-A).
+  const xGame = LIVE_GAMES.find((g) => g.id === "x");
+  const zaGameForFloette = LIVE_GAMES.find((g) => g.id === "legends-za");
+  if (xGame) {
+    check(
+      "Floette (670): floette-eternal is NOT offered under x (fx-023 excludeGames)",
+      !formsForGame(670, xGame).includes("floette-eternal")
+    );
+  }
+  if (zaGameForFloette) {
+    check(
+      "Floette (670): floette-eternal IS offered under legends-za (fx-022 introducedVersionGroupOverride)",
+      formsForGame(670, zaGameForFloette).includes("floette-eternal")
+    );
+  }
+
+  // No battleOnly primary: primaryFormForGame/primaryFormForDex/
+  // resolveForm's default must never resolve to a battleOnly slug, for
+  // EVERY species that has at least one battleOnly registry row, across
+  // every live game.
+  {
+    const battleOnlySlugs = new Set(registryM16b.filter((r) => r.battleOnly).map((r) => r.slug));
+    const battleOnlySpecies = new Set(registryM16b.filter((r) => r.battleOnly).map((r) => r.speciesId));
+    const offenders = [];
+    for (const speciesId of battleOnlySpecies) {
+      for (const game of LIVE_GAMES) {
+        const primary = primaryFormForGame(speciesId, game);
+        if (battleOnlySlugs.has(primary)) offenders.push(`${speciesId}/${game.id}=${primary}`);
+        const resolved = resolveForm(speciesId, game, null);
+        if (resolved && battleOnlySlugs.has(resolved.slug)) offenders.push(`${speciesId}/${game.id} resolveForm=${resolved.slug}`);
+      }
+    }
+    check(
+      `no battleOnly primary: primaryFormForGame/resolveForm's default never resolves to a battleOnly slug (checked ${battleOnlySpecies.size} species x ${LIVE_GAMES.length} games)`,
+      offenders.length === 0,
+      offenders.slice(0, 20).join(", ")
+    );
+  }
+
+  // Every form-availability-exceptions.json row's slug resolves to a
+  // real registry.json row (mirrors verify-form-availability.mjs's own
+  // equivalent check -- duplicated here per the brief's explicit
+  // naming, so this gate alone still catches a drift between the two
+  // files even if run in isolation).
+  {
+    const registrySlugsM16b = new Set(registryM16b.map((r) => r.slug));
+    const badRows = exceptionsM16b.rows.filter((r) => !registrySlugsM16b.has(r.slug)).map((r) => r.id);
+    check(
+      "every form-availability-exceptions.json row's slug resolves to a real registry.json row",
+      badRows.length === 0,
+      badRows.join(", ")
+    );
+  }
+
+  // Every registry.json row's label key resolves in BOTH locales -- a
+  // Mega/Primal/Gigantamax row's `displayName.en` always "resolves" (an
+  // English proper noun used verbatim in both locales by design), so
+  // only non-battle-form kinds are checked against labels.json via the
+  // real formLabel() resolver (same fallback shape formLabel itself
+  // uses: returns the raw slug when unresolved).
+  {
+    const unresolved = [];
+    for (const row of registryM16b) {
+      if (row.kind === "mega" || row.kind === "primal" || row.kind === "gigantamax") continue;
+      const en = formLabel(row.slug, "en");
+      const pt = formLabel(row.slug, "pt");
+      if (!en || en === row.slug) unresolved.push(`${row.slug} (en)`);
+      if (!pt || pt === row.slug) unresolved.push(`${row.slug} (pt)`);
+    }
+    check(
+      `every registry.json row's label key resolves to a real labels.json entry in both locales (checked ${registryM16b.length} rows)`,
+      unresolved.length === 0,
+      unresolved.slice(0, 20).join(", ")
+    );
+  }
+}
+
+// ---------------------------------------------------------------------
+// M16b-C review round 2: R2-1 (blocker), R2-2, R2-3, R2-4.
+// ---------------------------------------------------------------------
+{
+  const registryR2 = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "forms", "registry.json"), "utf8"));
+  const exceptionsR2 = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "forms", "form-availability-exceptions.json"), "utf8"));
+  const dexFormsR2 = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "forms", "dex-forms.json"), "utf8"));
+  const byslugR2 = new Map(registryR2.map((r) => [r.slug, r]));
+  const isSwitchableR2 = (reg) => !!reg && !reg.battleOnly && reg.kind !== "mega" && reg.kind !== "primal" && reg.kind !== "gigantamax" && reg.kind !== "partner";
+  // Version-exclusive slugs (Tauros breeds) and Deoxys's onlyFormInGame
+  // restriction are BOTH real, cited, per-game facts the resolver itself
+  // applies on top of dex membership -- expected, individually-justified
+  // exemptions from "every dex-listed row must resolve", not the R2-1
+  // regression class (a dex row missing ENTIRELY because of the removed
+  // cross-gen floor).
+  // Per-(slug, game) exemptions, not blanket per-slug -- floette-eternal
+  // and basculin-blue-striped are each excluded in SOME of their dex-
+  // listing games (fx-023/fx-024's own excludeGames rows) but must still
+  // be caught by this sweep if they ever regressed under a game they
+  // ARE supposed to resolve in (legends-za for floette-eternal, every
+  // other black-white+ game for basculin-blue-striped).
+  const R2_EXEMPT_PAIRS = new Set([
+    "tauros-paldea-blaze-breed@violet",
+    "tauros-paldea-aqua-breed@scarlet",
+    "deoxys-attack@ruby-sapphire",
+    "deoxys-attack@emerald",
+    "deoxys-defense@ruby-sapphire",
+    "deoxys-defense@emerald",
+    "deoxys-speed@ruby-sapphire",
+    // fx-023: data debuted in x-y but not legitimately obtainable until
+    // Legends: Z-A -- excluded from every game between (x/y/omega-ruby/
+    // alpha-sapphire/sun/moon/ultra-sun/ultra-moon/sword/shield/
+    // brilliant-diamond/shining-pearl/legends-arceus/scarlet/violet).
+    "floette-eternal@x",
+    "floette-eternal@y",
+    "floette-eternal@ultra-sun",
+    "floette-eternal@ultra-moon",
+    // fx-024: Ultra Sun/Ultra Moon split Red-/Blue-Striped Basculin by
+    // GAME rather than rarity -- Blue-Striped is Ultra Moon-exclusive.
+    "basculin-blue-striped@ultra-sun"
+  ]);
+
+  // R2-1 (BLOCKER): every dex-forms.json modeled row, for EVERY registry
+  // kind (not just alternate/battleOnly -- the review's own finding: the
+  // F5 tightening silently dropped 74 (regional-form, game) pairs
+  // because the prior audit was scoped too narrowly to notice), must
+  // resolve as available under every LIVE game that uses that dex. A
+  // dex-forms row is itself a per-game citation (the revid-pinned
+  // Bulbapedia dex-list fixtures) -- Pass 1 of formsForGame must trust
+  // it directly (vetoed only by excludeGames), never re-gate it through
+  // vgReachable's curated-game refusal.
+  {
+    const missing = [];
+    let pairsChecked = 0;
+    for (const [dexId, dex] of Object.entries(dexFormsR2.dexes)) {
+      for (const [sidStr, entry] of Object.entries(dex.species)) {
+        const sid = Number(sidStr);
+        for (const slug of entry.rows) {
+          if (slug === "base") continue;
+          const reg = byslugR2.get(slug);
+          if (!isSwitchableR2(reg)) continue;
+          for (const game of LIVE_GAMES) {
+            if (!game.pokedexes.includes(dexId)) continue;
+            pairsChecked++;
+            const forms = formsForGame(sid, game);
+            if (!forms.includes(slug) && !R2_EXEMPT_PAIRS.has(`${slug}@${game.id}`)) missing.push(`${slug}@${game.id} (dex=${dexId})`);
+          }
+        }
+      }
+    }
+    check(
+      `R2-1: every dex-forms.json modeled row (every registry kind) resolves as available under every game using that dex (checked ${pairsChecked} (slug, game) pairs, 0 uncovered)`,
+      missing.length === 0,
+      missing.slice(0, 20).join(", ") + (missing.length > 20 ? ` … +${missing.length - 20} more` : "")
+    );
+  }
+
+  // R2-1 follow-up: the sharpest case named in the review -- all 16
+  // Legends: Z-A regional forms whose learnset block this repo ships
+  // (src/data/learnsets/legends-za.json's `forms` array) must resolve
+  // under legends-za specifically.
+  {
+    const zaLearnsets = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "learnsets", "legends-za.json"), "utf8"));
+    const zaGame = LIVE_GAMES.find((g) => g.id === "legends-za");
+    const zaMissing = [];
+    if (zaGame) {
+      for (const block of zaLearnsets.forms ?? []) {
+        const reg = byslugR2.get(block.slug);
+        if (!reg || reg.kind !== "regional") continue; // this specific assertion is the 16 REGIONAL forms named by the review
+        if (!formsForGame(reg.speciesId, zaGame).includes(block.slug)) zaMissing.push(block.slug);
+      }
+    }
+    check(
+      "R2-1: all 16 Legends: Z-A regional forms with a captured learnset block resolve under legends-za",
+      zaMissing.length === 0,
+      zaMissing.join(", ")
+    );
+  }
+
+  // R2-2 (narrowed per M16b-C review round 3 -- R3-1): "base" must never
+  // be offered when the species is listed in at least one of the game's
+  // dexes AND every one of those listings is decisive against it. A
+  // listing is decisive FOR base when either (a) a dex-forms.json row
+  // exists and its own `rows` includes "base", or (b) the species is a
+  // plain member of that dex's raw species list (src/data/dex/<id>.json)
+  // with NO dex-forms.json row for it there at all (an older/plainer
+  // list, e.g. Blueberry's Kantonian Sandshrew/Slowpoke/Qwilfish rows --
+  // compare Isle of Armor's row for the same species, which correctly
+  // includes "base" alongside the regional slug). Only when EVERY dex
+  // listing the species is a dex-forms row that deliberately excludes
+  // "base" (Red/Blue-Striped Basculin under Legends: Arceus/Kitakami --
+  // fx-038's cited "Unobtainable (Red/Blue-Striped Forms)"; every Hisui-
+  // exclusive PLA species) is the omission decisive.
+  {
+    const rawDexIdsCache = new Map();
+    function rawDexIds(pd) {
+      if (rawDexIdsCache.has(pd)) return rawDexIdsCache.get(pd);
+      const p = join(__dirname, "..", "src", "data", "dex", `${pd}.json`);
+      const ids = existsSync(p) ? new Set(JSON.parse(readFileSync(p, "utf8")).map((e) => e.id)) : new Set();
+      rawDexIdsCache.set(pd, ids);
+      return ids;
+    }
+    // Per-(species, game), not per-(species, dex) -- a species can be a
+    // member of MULTIPLE dexes a single game uses at once; formsForGame
+    // correctly unions across every dex the game declares.
+    const speciesIdsBySpecies = new Set();
+    for (const dex of Object.values(dexFormsR2.dexes)) {
+      for (const sidStr of Object.keys(dex.species)) speciesIdsBySpecies.add(Number(sidStr));
+    }
+    for (const pd of Object.keys(dexFormsR2.dexes)) for (const id of rawDexIds(pd)) speciesIdsBySpecies.add(id);
+    const badBase = [];
+    for (const sid of speciesIdsBySpecies) {
+      for (const game of LIVE_GAMES) {
+        let listedAnywhere = false;
+        let anyBaseEvidence = false;
+        for (const pd of game.pokedexes) {
+          const entry = dexFormsR2.dexes[pd]?.species?.[String(sid)];
+          if (entry) {
+            listedAnywhere = true;
+            if (entry.rows.includes("base")) anyBaseEvidence = true;
+          } else if (rawDexIds(pd).has(sid)) {
+            listedAnywhere = true;
+            anyBaseEvidence = true;
+          }
+        }
+        if (!listedAnywhere || anyBaseEvidence) continue;
+        if (formsForGame(sid, game).includes("base")) badBase.push(`${sid}@${game.id}`);
+      }
+    }
+    check(
+      `R2-2: "base" is never offered for a (species, game) where every dex listing the species deliberately excludes it (checked, 0 violations)`,
+      badBase.length === 0,
+      [...new Set(badBase)].slice(0, 20).join(", ")
+    );
+  }
+
+  // R2-3: mirror of the existing "no battleOnly primary" sweep, for
+  // `kind: "alternate"` -- a species default/primary must never resolve
+  // to an alternate-kind slug when "base" is itself an available option
+  // (F3's fix, now gate-checked: Zygarde/Oricorio must default to base).
+  {
+    const alternateSlugsBySpecies = new Map();
+    for (const r of registryR2) {
+      if (r.kind !== "alternate" || r.battleOnly) continue;
+      const list = alternateSlugsBySpecies.get(r.speciesId) ?? [];
+      list.push(r.slug);
+      alternateSlugsBySpecies.set(r.speciesId, list);
+    }
+    const offenders = [];
+    for (const [speciesId, slugs] of alternateSlugsBySpecies) {
+      for (const game of LIVE_GAMES) {
+        const forms = formsForGame(speciesId, game);
+        if (!forms.includes("base")) continue; // base not even offered here -- no expectation either way
+        const primary = primaryFormForGame(speciesId, game);
+        if (slugs.includes(primary)) offenders.push(`${speciesId}/${game.id}=${primary}`);
+      }
+    }
+    check(
+      `R2-3: no kind:"alternate" primary when "base" is itself available (checked ${alternateSlugsBySpecies.size} species x ${LIVE_GAMES.length} games)`,
+      offenders.length === 0,
+      offenders.slice(0, 20).join(", ")
+    );
+  }
+
+  // R3-1: the invariant that catches this whole regression class in one
+  // assertion -- for every species with a non-empty formsForGame(s,g),
+  // that list must CONTAIN primaryFormForGame(s,g) (the page's own
+  // default can't point outside its own available-form list), and
+  // resolveForm(s, g, null).available must be true (the page must not
+  // render its own default as "not available in this game"). R3-1 itself
+  // was exactly a violation of this: formsForGame(79, scarlet) collapsed
+  // to ["slowpoke-galar"] while primaryFormForGame(79, scarlet) still
+  // returned "base" -- an internally inconsistent state with no single
+  // gate to catch it before this one.
+  {
+    const allSpeciesIds = new Set(registryR2.map((r) => r.speciesId));
+    for (const dex of Object.values(dexFormsR2.dexes)) {
+      for (const sidStr of Object.keys(dex.species)) allSpeciesIds.add(Number(sidStr));
+    }
+    const invariantOffenders = [];
+    let invariantChecked = 0;
+    for (const sid of allSpeciesIds) {
+      for (const game of LIVE_GAMES) {
+        const forms = formsForGame(sid, game);
+        if (forms.length === 0) continue;
+        invariantChecked++;
+        const primary = primaryFormForGame(sid, game);
+        if (!forms.includes(primary)) {
+          invariantOffenders.push(`${sid}/${game.id}: primaryFormForGame=${primary} not in formsForGame=${JSON.stringify(forms)}`);
+          continue;
+        }
+        const resolved = resolveForm(sid, game, null);
+        if (!resolved?.available) {
+          invariantOffenders.push(`${sid}/${game.id}: resolveForm(null).available=${resolved?.available} (slug=${resolved?.slug})`);
+        }
+      }
+    }
+    check(
+      `R3-1: formsForGame contains primaryFormForGame, and resolveForm(s,g,null).available is true, for every species with a non-empty form list (checked ${invariantChecked} pairs)`,
+      invariantOffenders.length === 0,
+      invariantOffenders.slice(0, 20).join(" | ") + (invariantOffenders.length > 20 ? ` … +${invariantOffenders.length - 20} more` : "")
+    );
+  }
+
+  // R2-4: the DLC tag DATA is gated, not just its rendering -- assert
+  // the exact expected dlc id per slug+game from the fixture itself
+  // (deriving the expectation independently of dlcTagForForm's own
+  // internals, so a data deletion like "drop dlc from the
+  // terapagos-terastal vNEN entry" fails this check the way the review
+  // demonstrated it silently didn't before).
+  {
+    const vnenDlcBySlug = new Map();
+    for (const row of exceptionsR2.verifiedNoExceptionNeeded ?? []) {
+      if (!row.dlc) continue;
+      vnenDlcBySlug.set(row.slug, row.dlc);
+      for (const sib of row.alsoAppliesTo ?? []) vnenDlcBySlug.set(sib, row.dlc);
+    }
+    const swordGameR2 = LIVE_GAMES.find((g) => g.id === "sword");
+    const scarletGameR2 = LIVE_GAMES.find((g) => g.id === "scarlet");
+    const plaGameR2 = LIVE_GAMES.find((g) => g.id === "legends-arceus");
+    const expectations = [
+      ["urshifu-rapid-strike", swordGameR2, "the-isle-of-armor"],
+      ["urshifu-single-strike-gmax", swordGameR2, "the-isle-of-armor"],
+      ["calyrex-ice", swordGameR2, "the-crown-tundra"],
+      ["calyrex-shadow", swordGameR2, "the-crown-tundra"],
+      ["ogerpon-cornerstone-mask", scarletGameR2, "the-teal-mask"],
+      ["ogerpon-hearthflame-mask", scarletGameR2, "the-teal-mask"],
+      ["ogerpon-wellspring-mask", scarletGameR2, "the-teal-mask"],
+      ["terapagos-terastal", scarletGameR2, "the-indigo-disk"],
+      ["terapagos-stellar", scarletGameR2, "the-indigo-disk"],
+      ["basculin-white-striped", scarletGameR2, "the-teal-mask"],
+      ["basculin-white-striped", plaGameR2, undefined]
+    ];
+    const dlcOffenders = [];
+    for (const [slug, game, expected] of expectations) {
+      if (!game) continue;
+      // Independently-derived expectation (from the fixture, not from
+      // dlcTagForForm) cross-checked against vnenDlcBySlug/exceptionsR2
+      // rows for the slugs where a `rows[]` entry (not vNEN) is the
+      // source -- basculin-white-striped's is a `rows[]` entry (fx-025).
+      const rowsEntry = exceptionsR2.rows.find((r) => r.slug === slug && r.dlc && r.games?.includes(game.id));
+      const vnenTag = vnenDlcBySlug.get(slug);
+      const rawTag = rowsEntry?.dlc ?? vnenTag;
+      // A tag only actually applies under a game whose OWN
+      // evolutionVersionGroups array contains that DLC's version-group
+      // name (or the game has no such array at all to check against) --
+      // same filter dlcTagForForm itself applies (registry.ts), needed
+      // here too or fx-025's row (games includes legends-arceus, whose
+      // own array is ["legends-arceus"] and does NOT contain
+      // "the-teal-mask") would wrongly expect a tag there.
+      const fixtureExpected = !rawTag || (game.evolutionVersionGroups && !game.evolutionVersionGroups.includes(rawTag)) ? undefined : rawTag;
+      if (fixtureExpected !== expected) {
+        dlcOffenders.push(`${slug}@${game.id}: test-table expectation ${expected} disagrees with fixture-derived ${fixtureExpected} (test bug, fix the table)`);
+        continue;
+      }
+      const actual = dlcTagForForm(slug, game);
+      if (actual !== expected) dlcOffenders.push(`${slug}@${game.id}: expected dlc=${expected}, got ${actual}`);
+    }
+    check(
+      `R2-4: dlcTagForForm returns the expected dlc id for every known DLC-gated family (checked ${expectations.length})`,
+      dlcOffenders.length === 0,
+      dlcOffenders.join(" | ")
     );
   }
 }

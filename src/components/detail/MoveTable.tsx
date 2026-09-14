@@ -12,7 +12,7 @@ import { machineForMove, tmsForGame, type TmEntry } from "@/lib/tms";
 // battle.ts) that this component reads no field of. See
 // src/lib/forms.ts's own header comment for the full split.
 import { formLearnsetVariety } from "@/lib/forms/registry";
-import { zaFormLearnset, zaLearnsetBaseFormCaveatApplies } from "@/lib/forms/learnsets";
+import { zaFormLearnset } from "@/lib/forms/learnsets";
 import { zaLearnsetForSpecies } from "@/lib/learnsets";
 import type { Game } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
@@ -304,13 +304,18 @@ function ZaMoveTable({ nationalId, game, activeFormSlug }: { nationalId: number;
   const tClass = useTranslations("damageClass");
   const tCaveats = useTranslations("caveats");
 
-  // M16-C (item 4): for one of the 16 regional forms captured under Z-A
-  // (src/data/learnsets/legends-za.json's `forms` block, e.g.
-  // "slowpoke-galar", "qwilfish-hisui"), read its OWN form-keyed
-  // learnset -- falling back to the species-level (base-form) block only
-  // when no form block exists for this slug (every non-regional-form
-  // species, and the 5 alt-form species this game still can't split out,
-  // see ZA_ALT_FORM_LEARNSET_SPECIES_IDS's own comment in forms.ts).
+  // M16-C (item 4) / M16b-C: for one of the 26 forms captured under Z-A
+  // (src/data/learnsets/legends-za.json's `forms` block -- 16 regional
+  // forms, e.g. "slowpoke-galar", "qwilfish-hisui", plus, as of M16b-A,
+  // the 5 alt-form blocks Meowstic-F/Indeedee-F/Hoopa-Unbound/Toxtricity-
+  // Low-Key/Floette-Eternal), read its OWN form-keyed learnset --
+  // falling back to the species-level (base-form) block only when no
+  // form block exists for this slug at all (every non-regional,
+  // non-alternate-Z-A-form species). The old `caveats.zaLearnsetBaseForm`
+  // banner this used to fall back to for those 5 species (retired
+  // M16b-C, along with ZA_ALT_FORM_LEARNSET_SPECIES_IDS/
+  // zaLearnsetBaseFormCaveatApplies in forms/learnsets.ts) is gone: all
+  // 5 blocks now exist, so `formLearnset` always resolves for them.
   const formLearnset = activeFormSlug !== "base" ? zaFormLearnset(activeFormSlug) : null;
   const species = formLearnset ?? zaLearnsetForSpecies(nationalId, game);
   const tmByMachine = new Map(tmsForGame(game.id).map((entry) => [entry.machine, entry]));
@@ -323,18 +328,6 @@ function ZaMoveTable({ nationalId, game, activeFormSlug }: { nationalId: number;
       {game.moveCaveat && (
         <div className="mt-3 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
           {tCaveats(game.moveCaveat)}
-        </div>
-      )}
-
-      {/* M16-C (item 4): kept ONLY for the 5 alt-form species Z-A's
-          learnset dataset still can't split out by form (Meowstic,
-          Indeedee, Hoopa, Toxtricity, Floette -- see
-          ZA_ALT_FORM_LEARNSET_SPECIES_IDS in src/lib/forms.ts). Every
-          regional-form species now has its own captured form block
-          (`formLearnset` above), so this never fires for them. */}
-      {!formLearnset && zaLearnsetBaseFormCaveatApplies(game.id, nationalId) && (
-        <div className="mt-3 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {tCaveats("zaLearnsetBaseForm", { game: tGames(game.id) })}
         </div>
       )}
 

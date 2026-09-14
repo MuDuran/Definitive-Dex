@@ -205,7 +205,8 @@
     "formNotInGame": "{form} does not exist in {game}.",
     "nameWithForm": "{name} · {form}",
     "baseFormLabel": "Standard Form",
-    "zaNoAbilities": "Legends: Z-A has no Abilities; the extra Attack points shown replace the ability this form would otherwise have (Bulbapedia)."
+    "zaNoAbilities": "Legends: Z-A has no Abilities; the extra Attack points shown replace the ability this form would otherwise have (Bulbapedia).",
+    "visuallyIdenticalHint": "Visually and mechanically identical to the base form — this is a real, documented obtainability fact"
   },
   "tms": {
     "title": "TMs & HMs",
@@ -293,7 +294,11 @@
     "landHitsWithMove": "Land {count} hits with {move}",
     "styleAgile": "Agile",
     "styleStrong": "Strong",
-    "patchNote": "Patch {patch}+"
+    "patchNote": "Patch {patch}+",
+    "recoilDamageGender": "Take at least {damage} recoil damage from its own moves without fainting ({gender})",
+    "levelDusk": "Level {level}, dusk",
+    "nature": "Level {level}, Nature: {natures}",
+    "natureListSeparator": ", "
   },
   "gender": {
     "male": "male",
@@ -396,15 +401,52 @@
   },
   "caveats": {
     "plaStyles": "Move values shown are Legends: Arceus Standard Style figures; Agile and Strong Style power and accuracy are not shown. Move-shop moves appear under \"Move shop\" only where PokeAPI records them and may be incomplete.",
-    "zaMoves": "Legends: Z-A moves have no accuracy or PP; power, duration, cooldown, wind-up and execution frames, and range are Z-A's own values. Plus and Rogue variants are not shown.",
-    "zaLearnsetBaseForm": "In {game} this species also appears as its alternate form; the types, stats, abilities, sprite, evolution and moves shown are the base form's."
+    "zaMoves": "Legends: Z-A moves have no accuracy or PP; power, duration, cooldown, wind-up and execution frames, and range are Z-A's own values. Plus and Rogue variants are not shown."
   },
   "forms": {
     "megaEvolutionTitle": "Mega Evolution",
     "gigantamaxTitle": "Gigantamax",
     "stoneLabel": "Requires holding: {stone}",
-    "megaDimensionBadge": "Mega Dimension",
     "mysteryGiftBadge": "Mystery Gift",
-    "dragonAscentNote": "Requires knowing Dragon Ascent (no Mega Stone)."
+    "dragonAscentNote": "Requires knowing Dragon Ascent (no Mega Stone).",
+    "battleOnlyFormsTitle": "Battle-only forms",
+    "sameStatsAsBase": "Same types, stats and abilities as the base form",
+    "dataIdenticalExceptNote": "Same stats as the base form, except in {games}",
+    "cosmeticVariantsNote": "Also appears as {count} color variants (cosmetic only)",
+    "noAbilitiesInGame": "This game has no Abilities",
+    "dlcBadge": {
+      "the-isle-of-armor": "The Isle of Armor",
+      "the-crown-tundra": "The Crown Tundra",
+      "the-teal-mask": "The Teal Mask",
+      "the-indigo-disk": "The Indigo Disk",
+      "mega-dimension": "Mega Dimension"
+    }
+  },
+  "natures": {
+    "hardy": "Hardy",
+    "lonely": "Lonely",
+    "brave": "Brave",
+    "adamant": "Adamant",
+    "naughty": "Naughty",
+    "bold": "Bold",
+    "docile": "Docile",
+    "relaxed": "Relaxed",
+    "impish": "Impish",
+    "lax": "Lax",
+    "timid": "Timid",
+    "hasty": "Hasty",
+    "serious": "Serious",
+    "jolly": "Jolly",
+    "naive": "Naive",
+    "modest": "Modest",
+    "mild": "Mild",
+    "quiet": "Quiet",
+    "bashful": "Bashful",
+    "rash": "Rash",
+    "calm": "Calm",
+    "gentle": "Gentle",
+    "sassy": "Sassy",
+    "careful": "Careful",
+    "quirky": "Quirky"
   }
 }
