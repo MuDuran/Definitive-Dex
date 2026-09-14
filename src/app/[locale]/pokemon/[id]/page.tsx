@@ -7,6 +7,7 @@ import { StatBlock } from "@/components/detail/StatBlock";
 import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
+import { BattleFormsSection } from "@/components/detail/BattleFormsSection";
 import { nationalEntry, dexMembershipsForGame, dexNumberForGame, highlightedDexMembershipsForGame, resolveDex } from "@/lib/dex";
 import { getGame, getDefaultGame, gameHasAbilities, gameQuery } from "@/lib/games";
 import { GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
@@ -14,7 +15,15 @@ import { existsInGame } from "@/lib/availability";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
-import { regionalFormCaveatFor, zaLearnsetBaseFormCaveatApplies } from "@/lib/forms";
+import {
+  resolveForm,
+  formsForGame,
+  formData,
+  formSpriteForGame,
+  formLabel,
+  speciesStatsOverrideForGame,
+  battleFormsForGame
+} from "@/lib/forms";
 
 // Pokémon detail page. Handles id validation, game-context resolution and
 // the "doesn't exist in this game" fork; renders the generation-accurate
@@ -56,8 +65,9 @@ async function loadPageData(props: PageProps<"/[locale]/pokemon/[id]">) {
   const search = await props.searchParams;
   const game = resolveGame(search);
   const dex = resolveDex(game, search.dex);
+  const rawForm = Array.isArray(search.form) ? search.form[0] : search.form;
 
-  return { nationalId: parsedId, entry, game, dex, rawDex: search.dex };
+  return { nationalId: parsedId, entry, game, dex, rawDex: search.dex, rawForm };
 }
 
 export async function generateMetadata(props: PageProps<"/[locale]/pokemon/[id]">) {
@@ -69,12 +79,10 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const { locale } = await props.params;
   setRequestLocale(locale);
 
-  const { nationalId, entry, game, dex, rawDex } = await loadPageData(props);
+  const { nationalId, entry, game, dex, rawDex, rawForm } = await loadPageData(props);
   const t = await getTranslations("detail");
   const tGames = await getTranslations("games");
   const tDex = await getTranslations("dex");
-  const tCaveats = await getTranslations("caveats");
-  const tFormNames = await getTranslations("regionalFormNames");
   // Carries the arriving ?dex= (or its resolved fallback) back to the
   // regional dex page, so following the back link from a
   // ?dex=kalos-coastal detail page returns to the Coastal tab rather
@@ -123,26 +131,50 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const highlightedMemberships = highlightedDexMembershipsForGame(game, nationalId, rawDex);
   const highlightedPokedexes = new Set(highlightedMemberships.map((membership) => membership.pokedex));
   const gameDexNumber = gameDex?.entryNumber;
-  const types = pokemonTypesForGen(nationalId, game.gen, entry.types);
-  const sprite = spriteForGame(nationalId, game);
 
-  // Hisuian/Galarian-form caveat (M14-e1, see src/lib/forms.ts): this
-  // species' Hisui/Galar dex entry is actually a regional form, but the
-  // page below renders the BASE form's types/stats/abilities/sprite/
-  // evolution (form data is out of scope until M16). Game-gated (not just
-  // dex-membership-gated) so a species that has both forms doesn't wrongly
-  // show the note for a game whose dex isn't the one carrying that form --
-  // e.g. Growlithe exists in Sword/Shield's own Galar dex too, but as its
-  // ordinary Kantonian form there, not Hisuian.
-  const formCaveat = regionalFormCaveatFor(game.id, nationalId);
-  // M15-B4 (B3 finding (c)): a non-regional alternate-form species (see
-  // ZA_ALT_FORM_LEARNSET_SPECIES_IDS's own comment) whose Z-A learnset
-  // isn't captured by the shipped base-form-only dataset. Never fires
-  // together with formCaveat (zaLearnsetBaseFormCaveatApplies already
-  // excludes species formCaveat covers, since that banner's own text
-  // already says "moves shown are the base form's" -- showing both would
-  // be a double banner making the same claim twice).
-  const zaLearnsetCaveat = zaLearnsetBaseFormCaveatApplies(game.id, nationalId);
+  // M16-C: which form of this species the player actually has in this
+  // game (?form=<slug>, defaulting to the arriving/resolved ?dex='s own
+  // primary form -- see src/lib/forms.ts's resolveForm). An unknown slug
+  // (belongs to no registered form, or to a different species) 404s;
+  // a known slug this game doesn't have renders the existing
+  // "not in this game" panel below with a form-specific message instead
+  // of the ordinary species-level one.
+  const resolvedForm = resolveForm(nationalId, game, rawForm, dex);
+  if (!resolvedForm) {
+    notFound();
+  }
+  const activeFormSlug = resolvedForm.slug;
+  const isForm = activeFormSlug !== "base";
+  const activeFormData = isForm ? formData(activeFormSlug, game) : null;
+
+  if (isForm && !resolvedForm.available) {
+    return (
+      <div className="mx-auto w-full max-w-2xl px-4 py-14 text-center">
+        <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
+          <p className="text-ink-muted">
+            {t("formNotInGame", {
+              form: formLabel(activeFormSlug, locale as "en" | "pt"),
+              game: tGames(game.id)
+            })}
+          </p>
+          <Link
+            href={backHref}
+            className="mt-6 inline-block text-sm font-semibold text-accent hover:text-accent-deep"
+          >
+            ← {t("backToDex")}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const types = activeFormData ? activeFormData.types : pokemonTypesForGen(nationalId, game.gen, entry.types);
+  const sprite = isForm ? (formSpriteForGame(activeFormSlug, game) ?? spriteForGame(nationalId, game)) : spriteForGame(nationalId, game);
+  const activeFormLabel = isForm ? formLabel(activeFormSlug, locale as "en" | "pt") : "";
+  const displayName = activeFormLabel ? t("nameWithForm", { name: capitalize(entry.name), form: activeFormLabel }) : capitalize(entry.name);
+
+  const availableForms = formsForGame(nationalId, game);
+  const battleForms = battleFormsForGame(nationalId, game, activeFormSlug);
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-14">
@@ -179,7 +211,7 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
           )}
         </div>
 
-        <h1 className="text-2xl font-bold text-ink">{capitalize(entry.name)}</h1>
+        <h1 className="text-2xl font-bold text-ink">{displayName}</h1>
 
         <div className="flex flex-wrap justify-center gap-1.5">
           {types.map((type) => (
@@ -187,7 +219,28 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
           ))}
         </div>
 
-        <HeaderDetails nationalId={nationalId} />
+        <HeaderDetails nationalId={nationalId} formSlug={activeFormSlug} />
+
+        {availableForms.length >= 2 && (
+          <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+            {availableForms.map((slug) => {
+              const active = slug === activeFormSlug;
+              const href = `/pokemon/${nationalId}${gameQuery(game, dex)}${slug !== "base" ? `&form=${slug}` : ""}`;
+              return (
+                <Link
+                  key={slug}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={active
+                    ? "rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white"
+                    : "rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-muted hover:border-line-strong"}
+                >
+                  {slug === "base" ? t("baseFormLabel") : formLabel(slug, locale as "en" | "pt")}
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       {memberships.length > 0 && (
@@ -222,53 +275,39 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
         </div>
       )}
 
-      {formCaveat && (
-        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {formCaveat.key === "regionalForm"
-            ? tCaveats("regionalForm", {
-                game: tGames(game.id),
-                forms: new Intl.ListFormat(locale, { type: "conjunction" }).format(
-                  formCaveat.forms.map((set) => tFormNames(set))
-                ),
-                count: formCaveat.forms.length
-              })
-            : tCaveats(formCaveat.key)}
-        </div>
-      )}
-
-      {zaLearnsetCaveat && (
-        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {tCaveats("zaLearnsetBaseForm", { game: tGames(game.id) })}
-        </div>
-      )}
-
-      {/* M15-B4: a single Z-A-wide line, not gated to Mega-capable
-          species -- Z-A adds 26 new Mega Evolutions (M16 scope) plus the
-          existing ones; a single truthful "Mega Evolution is not modeled
-          yet" line for every legends-za page is simpler and no less
-          truthful than trying to detect which of the 364 Z-A species can
-          Mega Evolve without a seeded Mega-eligibility dataset (M16). */}
-      {game.id === "legends-za" && (
-        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {tCaveats("zaMegas")}
-        </div>
-      )}
-
       {(() => {
-        const stats =
-          game.gen === 1
-            ? statsForGen(nationalId, 1)
-            : statsForGen(nationalId, game.gen);
+        // M16-C: a non-base active form's own per-gen stats (Z-A Mega/
+        // Primal overrides already folded in by formData); the base
+        // form uses the ordinary species-level statsForGen, overlaid by
+        // speciesStatsOverrideForGame for the two Z-A base-species
+        // overrides (Medicham/Meditite, +Attack for losing Pure Power).
+        if (activeFormData) {
+          return <StatBlock stats={activeFormData.stats} gen={game.gen} />;
+        }
+        const baseOverride = speciesStatsOverrideForGame(nationalId, game);
+        const stats = baseOverride ?? (game.gen === 1 ? statsForGen(nationalId, 1) : statsForGen(nationalId, game.gen));
         return stats ? <StatBlock stats={stats} gen={game.gen} /> : null;
       })()}
 
       {(() => {
         if (!gameHasAbilities(game)) return null;
-        const abilities = abilitiesForGen(nationalId, game.gen);
-        return abilities ? <AbilityList abilities={abilities} /> : null;
+        const abilities = activeFormData ? activeFormData.abilities : abilitiesForGen(nationalId, game.gen);
+        return abilities && abilities.length > 0 ? <AbilityList abilities={abilities} /> : null;
       })()}
 
-      <PokemonDetail nationalId={nationalId} game={game} />
+      {activeFormData && activeFormData.abilities?.length === 0 && game.id === "legends-za" && (
+        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+          {t("zaNoAbilities")}
+        </div>
+      )}
+
+      <BattleFormsSection
+        megas={battleForms.megas}
+        gigantamax={battleForms.gigantamax}
+        gameId={game.id}
+      />
+
+      <PokemonDetail nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
     </div>
   );
 }

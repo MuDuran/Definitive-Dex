@@ -8,12 +8,18 @@ import { Skeleton, ErrorRetry } from "./QueryState";
 // changed across Gen 1-3 remakes — so this is the one part of the header
 // that needs the client fetch. Everything else (sprite/number/name/types)
 // is resolved from the seeded data and stays server-rendered in page.tsx.
-
-export function HeaderDetails({ nationalId }: { nationalId: number }) {
+//
+// M16-C (item 4): for a non-base active form, height/weight come from
+// THAT FORM'S own PokeAPI `/pokemon/<slug>` record (e.g. Alolan Raichu is
+// shorter and lighter than Kantonian Raichu) -- `formSlug` is the form's
+// registry slug (== its PokeAPI variety name, per src/lib/forms.ts). Genus
+// stays species-level (PokeAPI's `/pokemon-species` genus text does not
+// vary per form/variety).
+export function HeaderDetails({ nationalId, formSlug }: { nationalId: number; formSlug: string }) {
   const t = useTranslations("detail");
   const locale = useLocale();
 
-  const pokemonQuery = usePokemon(nationalId);
+  const pokemonQuery = usePokemon(formSlug !== "base" ? formSlug : nationalId);
   const speciesQuery = useSpecies(nationalId);
 
   if (pokemonQuery.isPending || speciesQuery.isPending) {

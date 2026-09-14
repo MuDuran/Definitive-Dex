@@ -5,7 +5,14 @@ import { TypeBadge } from "@/components/TypeBadge";
 import { usePokemon } from "@/lib/pokeapi/hooks";
 import { moveForGame, zaMoveForGame, type GenMove } from "@/lib/moves";
 import { machineForMove, tmsForGame, type TmEntry } from "@/lib/tms";
-import { learnsetVarietyForGame } from "@/lib/forms";
+// M16-C review round 2 (fix E): imports ONLY the two submodules it
+// needs -- never "@/lib/forms" itself, which would also pull in
+// form-evolutions.json (src/lib/forms/evolutions.ts) and
+// mega-availability.json/gigantamax.json/gen6-9.json (src/lib/forms/
+// battle.ts) that this component reads no field of. See
+// src/lib/forms.ts's own header comment for the full split.
+import { formLearnsetVariety } from "@/lib/forms/registry";
+import { zaFormLearnset, zaLearnsetBaseFormCaveatApplies } from "@/lib/forms/learnsets";
 import { zaLearnsetForSpecies } from "@/lib/learnsets";
 import type { Game } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
@@ -64,33 +71,36 @@ function buildGroups(
   return groups;
 }
 
-export function MoveTable({ nationalId, game }: { nationalId: number; game: Game }) {
+export function MoveTable({ nationalId, game, activeFormSlug }: { nationalId: number; game: Game; activeFormSlug: string }) {
   // Dispatch only -- no hooks in this wrapper (Rules of Hooks): the two
   // branches are separate components, each unconditionally calling its
   // own hooks (ZaMoveTable calls none of the PokeAPI query hooks at all
   // -- see its own comment for why no usePokemon call is needed for
   // Z-A).
   return game.moveSchema === "real-time" ? (
-    <ZaMoveTable nationalId={nationalId} game={game} />
+    <ZaMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
   ) : (
-    <TurnBasedMoveTable nationalId={nationalId} game={game} />
+    <TurnBasedMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
   );
 }
 
-function TurnBasedMoveTable({ nationalId, game }: { nationalId: number; game: Game }) {
+function TurnBasedMoveTable({ nationalId, game, activeFormSlug }: { nationalId: number; game: Game; activeFormSlug: string }) {
   const t = useTranslations("detail");
   const tGames = useTranslations("games");
   const tMethods = useTranslations("learnMethods");
   const tClass = useTranslations("damageClass");
   const tCaveats = useTranslations("caveats");
 
-  // M14-e1 review (F2/F3): PokeAPI attaches some species' entire Legends:
-  // Arceus learnset to a named VARIETY rather than the default/national-id
-  // pokemon (e.g. "growlithe-hisui", "basculin-white-striped") -- fetching
-  // by nationalId for these would silently render an empty (or, for
-  // Sneasel, a wrong-but-nonempty) move table. See src/lib/forms.ts's
-  // learnsetVarietyForGame for the full citation and species list.
-  const learnsetVariety = learnsetVarietyForGame(nationalId, game.id);
+  // M16-C (item 4): for a non-base active form, query PokeAPI by the
+  // form's OWN variety slug (src/lib/forms.ts's formLearnsetVariety --
+  // every modeled form's registry `slug` IS its PokeAPI variety name).
+  // This folds the old, legends-arceus-only learnsetVarietyForGame
+  // mechanism entirely: under legends-arceus, the arriving Hisui dex's
+  // PRIMARY form for a Hisuian-form species (e.g. "growlithe-hisui") is
+  // now the active form by default, so this single, general form-driven
+  // lookup already produces the exact same variety redirect the old
+  // per-game/per-species table did -- for every game, not just PLA.
+  const learnsetVariety = formLearnsetVariety(activeFormSlug);
   const pokemonQuery = usePokemon(learnsetVariety ?? nationalId);
 
   if (pokemonQuery.isPending) {
@@ -287,14 +297,22 @@ function versionFromNote(note: string | undefined): string | null {
 // the PokeAPI query hooks (usePokemon included) -- both this component's
 // data sources are static, seeded JSON, same "instant, no loading state"
 // shape as MoveCatalog/TmList.
-function ZaMoveTable({ nationalId, game }: { nationalId: number; game: Game }) {
+function ZaMoveTable({ nationalId, game, activeFormSlug }: { nationalId: number; game: Game; activeFormSlug: string }) {
   const t = useTranslations("detail");
   const tGames = useTranslations("games");
   const tMethods = useTranslations("learnMethods");
   const tClass = useTranslations("damageClass");
   const tCaveats = useTranslations("caveats");
 
-  const species = zaLearnsetForSpecies(nationalId, game);
+  // M16-C (item 4): for one of the 16 regional forms captured under Z-A
+  // (src/data/learnsets/legends-za.json's `forms` block, e.g.
+  // "slowpoke-galar", "qwilfish-hisui"), read its OWN form-keyed
+  // learnset -- falling back to the species-level (base-form) block only
+  // when no form block exists for this slug (every non-regional-form
+  // species, and the 5 alt-form species this game still can't split out,
+  // see ZA_ALT_FORM_LEARNSET_SPECIES_IDS's own comment in forms.ts).
+  const formLearnset = activeFormSlug !== "base" ? zaFormLearnset(activeFormSlug) : null;
+  const species = formLearnset ?? zaLearnsetForSpecies(nationalId, game);
   const tmByMachine = new Map(tmsForGame(game.id).map((entry) => [entry.machine, entry]));
 
   return (
@@ -305,6 +323,18 @@ function ZaMoveTable({ nationalId, game }: { nationalId: number; game: Game }) {
       {game.moveCaveat && (
         <div className="mt-3 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
           {tCaveats(game.moveCaveat)}
+        </div>
+      )}
+
+      {/* M16-C (item 4): kept ONLY for the 5 alt-form species Z-A's
+          learnset dataset still can't split out by form (Meowstic,
+          Indeedee, Hoopa, Toxtricity, Floette -- see
+          ZA_ALT_FORM_LEARNSET_SPECIES_IDS in src/lib/forms.ts). Every
+          regional-form species now has its own captured form block
+          (`formLearnset` above), so this never fires for them. */}
+      {!formLearnset && zaLearnsetBaseFormCaveatApplies(game.id, nationalId) && (
+        <div className="mt-3 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
+          {tCaveats("zaLearnsetBaseForm", { game: tGames(game.id) })}
         </div>
       )}
 

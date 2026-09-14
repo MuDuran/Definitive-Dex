@@ -1,7 +1,826 @@
 {
   "source": "Bulbapedia species pages (evolution data / Evobox templates), Yamask (Pokémon), Runerigus (Pokémon), Eevee (Pokémon), Thunder Stone, Stantler (Pokémon), Qwilfish (Pokémon), and PokeAPI /evolution-chain/{id} for cross-check",
   "capturedAt": "2026-09-13",
-  "rowCount": 73,
+  "formConvention": "Convention (M16-B round-2 review R2-1): from.form ABSENT means the base form, and only the base form -- this is the one place an omission carries meaning. to.form is REQUIRED to be explicit (a real region key, or the literal string \"base\") on every row whose child species has ANY modeled form anywhere in dex-forms.json; the runtime must never guess/default a child form from dex primacy. Region keys used: \"alola\", \"galar\", \"hisui\", \"paldea\", \"white-striped\", \"partner\", \"base\". A row with to: null models a form that cannot evolve at all in the games listed (see cannotEvolve).",
+  "inferredRowsNote": "Every row below carries inferred: true -- its games/method were extended (or, for the suppression rows, added) past what a Bulbapedia citation directly states, on the reasoning given in \"inferred\". Used by docs/DATA-SOURCES and any UI provenance note. 31 of 99 rows.",
+  "inferredRows": [
+    {
+      "id": "fe-002",
+      "from": {
+        "speciesId": 27,
+        "form": "alola"
+      },
+      "to": {
+        "speciesId": 28,
+        "form": "alola"
+      },
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-003",
+      "from": {
+        "speciesId": 37,
+        "form": "alola"
+      },
+      "to": {
+        "speciesId": 38,
+        "form": "alola"
+      },
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "legends-arceus"
+      ],
+      "inferred": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged. legends-arceus added: Alolan Vulpix is a hisui-dex species (src/data/dex/hisui.json / dex-forms.json hisui entry for species 37 includes vulpix-alola) with no Legends: Arceus-specific evolution override found; the Ice Stone mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-004",
+      "from": {
+        "speciesId": 50,
+        "form": "alola"
+      },
+      "to": {
+        "speciesId": 51,
+        "form": "alola"
+      },
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-005",
+      "from": {
+        "speciesId": 74,
+        "form": "alola"
+      },
+      "to": {
+        "speciesId": 75,
+        "form": "alola"
+      },
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-006",
+      "from": {
+        "speciesId": 75,
+        "form": "alola"
+      },
+      "to": {
+        "speciesId": 76,
+        "form": "alola"
+      },
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-008",
+      "from": {
+        "speciesId": 88,
+        "form": "alola"
+      },
+      "to": {
+        "speciesId": 89,
+        "form": "alola"
+      },
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-012",
+      "from": {
+        "speciesId": 102
+      },
+      "to": {
+        "speciesId": 103,
+        "form": "base"
+      },
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "brilliant-diamond",
+        "shining-pearl",
+        "sword",
+        "shield",
+        "legends-arceus",
+        "ruby-sapphire",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "scarlet",
+        "violet"
+      ],
+      "inferred": "Outside of Alola branch. lets-go-pikachu/eevee/scarlet/violet added: base Exeggcute/Exeggutor are letsgo-kanto- and blueberry-dex species with no game-specific evolution override found; the outside-of-Alola Leaf Stone mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-013",
+      "from": {
+        "speciesId": 104
+      },
+      "to": {
+        "speciesId": 105,
+        "form": "base"
+      },
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sword",
+        "shield",
+        "legends-za",
+        "ruby-sapphire",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "Outside of Alola branch. lets-go-pikachu/eevee added: base Cubone/Marowak are letsgo-kanto-dex species with no game-specific evolution override found; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-015",
+      "from": {
+        "speciesId": 109
+      },
+      "to": {
+        "speciesId": 110,
+        "form": "base"
+      },
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet",
+        "ruby-sapphire",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "Outside of Galar branch. lets-go-pikachu/eevee added: base Koffing/Weezing are letsgo-kanto-dex species with no game-specific evolution override found; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-017",
+      "from": {
+        "speciesId": 439
+      },
+      "to": {
+        "speciesId": 122,
+        "form": "base"
+      },
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-za",
+        "ruby-sapphire",
+        "legends-arceus"
+      ],
+      "inferred": "Outside of Galar branch. legends-arceus added: base Mime Jr. is a hisui-dex species with no game-specific evolution override found; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-019",
+      "from": {
+        "speciesId": 122,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 866
+      },
+      "games": [
+        "sword",
+        "shield",
+        "legends-za"
+      ],
+      "inferred": "(no note recorded)"
+    },
+    {
+      "id": "fe-026",
+      "from": {
+        "speciesId": 79,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 80,
+        "form": "galar"
+      },
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "inferred": "legends-za added: Slowpoke's Learnset section states \"Slowpoke and Galarian Slowpoke are available in Scarlet and Violet and Legends: Z-A.\" (species 79/80/199, both forms, are Lumiose-dex -- base game, not DLC-gated). No Z-A-specific evolution override exists; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-027",
+      "from": {
+        "speciesId": 79,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 199,
+        "form": "galar"
+      },
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "inferred": "legends-za added: Slowpoke's Learnset section states \"Slowpoke and Galarian Slowpoke are available in Scarlet and Violet and Legends: Z-A.\" (species 79/80/199, both forms, are Lumiose-dex -- base game, not DLC-gated). No Z-A-specific evolution override exists; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-028",
+      "from": {
+        "speciesId": 79
+      },
+      "to": {
+        "speciesId": 80,
+        "form": "base"
+      },
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "brilliant-diamond",
+        "shining-pearl",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "ruby-sapphire",
+        "legends-za",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "legends-za added: Slowpoke's Learnset section states \"Slowpoke and Galarian Slowpoke are available in Scarlet and Violet and Legends: Z-A.\" (species 79/80/199, both forms, are Lumiose-dex -- base game, not DLC-gated). No Z-A-specific evolution override exists; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-029",
+      "from": {
+        "speciesId": 79
+      },
+      "to": {
+        "speciesId": 199,
+        "form": "base"
+      },
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "brilliant-diamond",
+        "shining-pearl",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "ruby-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "legends-za intentionally NOT extended: Slowking's own Z-A availability entry reads only \"Evolve Slowpoke (Johtonian Form)\" with no method named; Bulbapedia's \"Trade\" article (revid 4577839) never mentions Legends: Z-A, and the Linking Cord that replaced trade evolutions in Legends: Arceus does not exist in Z-A at all (its own Acquisition table lists only Legends: Arceus). GAP: whether trade evolution works in Z-A, and if not what replaces it for this pair, is undetermined -- do not infer \"trade\" here."
+    },
+    {
+      "id": "fe-032",
+      "from": {
+        "speciesId": 215,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 903
+      },
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "inferred": "(no note recorded)"
+    },
+    {
+      "id": "fe-037",
+      "from": {
+        "speciesId": 58,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 59,
+        "form": "hisui"
+      },
+      "games": [
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "inferred": "(no note recorded)"
+    },
+    {
+      "id": "fe-039",
+      "from": {
+        "speciesId": 100
+      },
+      "to": {
+        "speciesId": 101,
+        "form": "base"
+      },
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet",
+        "ruby-sapphire",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "inferred": "lets-go-pikachu/eevee added: base Voltorb/Electrode are letsgo-kanto-dex species with no game-specific evolution override found; the mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-054",
+      "from": {
+        "speciesId": 704
+      },
+      "to": {
+        "speciesId": 705,
+        "form": "base"
+      },
+      "games": [
+        "x",
+        "y",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "inferred": "legends-za added: base (non-Hisuian) Goomy is a native Kalos/Lumiose-dex species (src/data/dex/lumiose-city.json), so this unbranched level-40 method applies there too -- Bulbapedia's own species page never names Z-A explicitly."
+    },
+    {
+      "id": "fe-056",
+      "from": {
+        "speciesId": 705
+      },
+      "to": {
+        "speciesId": 706,
+        "form": "base"
+      },
+      "games": [
+        "x",
+        "y",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "inferred": "legends-za added: base (non-Hisuian) Sliggoo is a native Kalos/Lumiose-dex species, so this unbranched rain-at-level-50 method applies there too -- Bulbapedia's own species page never names Z-A explicitly."
+    },
+    {
+      "id": "fe-057",
+      "from": {
+        "speciesId": 705,
+        "form": "hisui"
+      },
+      "to": {
+        "speciesId": 706,
+        "form": "hisui"
+      },
+      "games": [
+        "legends-arceus",
+        "legends-za"
+      ],
+      "inferred": "legends-za added: Hisuian Sliggoo/Goodra are base-game Lumiose-dex species (src/data/dex/lumiose-city.json, not Hyperspace/DLC-gated) with no Z-A-specific evolution override found; the rain-at-level-50 mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-058",
+      "from": {
+        "speciesId": 712
+      },
+      "to": {
+        "speciesId": 713,
+        "form": "base"
+      },
+      "games": [
+        "x",
+        "y",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "legends-za"
+      ],
+      "inferred": "legends-za added: base (non-Hisuian) Bergmite is a native Kalos/Lumiose-dex species, so this unbranched level-37 method applies there too -- Bulbapedia's own species page never names Z-A explicitly."
+    },
+    {
+      "id": "fe-063",
+      "from": {
+        "speciesId": 123
+      },
+      "to": {
+        "speciesId": 212
+      },
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet",
+        "ruby-sapphire"
+      ],
+      "inferred": "legends-za intentionally NOT extended: Scizor's own Z-A availability entry reads only \"Evolve Scyther\" with no method named; Bulbapedia's \"Trade\" article (revid 4577839) never mentions Legends: Z-A. GAP: whether trade evolution works in Z-A, and if not what replaces it for this pair, is undetermined -- do not infer \"trade\" here. (Contrast fe-095: Legends: Arceus DOES have a cited item-based override for this exact species pair -- Metal Coat, not trade -- which is why that leg is a separate row and not extended to Z-A either.)"
+    },
+    {
+      "id": "fe-064",
+      "from": {
+        "speciesId": 550,
+        "form": "white-striped"
+      },
+      "to": {
+        "speciesId": 902
+      },
+      "games": [
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "inferred": "(no note recorded)"
+    },
+    {
+      "id": "fe-069",
+      "from": {
+        "speciesId": 25
+      },
+      "to": {
+        "speciesId": 26,
+        "form": "base"
+      },
+      "games": [
+        "sword",
+        "shield",
+        "scarlet",
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "ruby-sapphire",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "inferred": "Outside of Alola branch. Extended to every mainline/BDSP/PLA game where base Pikachu exists (per dex-forms.json + src/data/dex membership) -- the outside-of-Alola Thunder Stone mechanic is unchanged since Generation I and no game-specific override exists; the pre-existing games list (sword/shield/scarlet/violet/lets-go only) was an inherited spike-era gap."
+    },
+    {
+      "id": "fe-069b",
+      "from": {
+        "speciesId": 25
+      },
+      "to": {
+        "speciesId": 26,
+        "form": "base"
+      },
+      "games": [
+        "legends-za"
+      ],
+      "inferred": "(no note recorded)"
+    },
+    {
+      "id": "fe-079b",
+      "from": {
+        "speciesId": 52
+      },
+      "to": {
+        "speciesId": 53,
+        "form": "base"
+      },
+      "games": [
+        "legends-za"
+      ],
+      "inferred": "Kantonian Meowth/Persian are Hyperspace-dex species (src/data/dex/hyperspace.json), absent from base Lumiose -- no Z-A-specific override for this evolution exists anywhere on Bulbapedia, so the universal level-28 mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-085",
+      "from": {
+        "speciesId": 52,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 863,
+        "form": "base"
+      },
+      "games": [
+        "legends-za"
+      ],
+      "inferred": "Galarian Meowth/Perrserker are Hyperspace-dex species, trade-obtainable from Version 2.0.0+ onward (\"Meowth, Alolan Meowth, and Galarian Meowth are available in Scarlet and Violet and Legends: Z-A Version 2.0.0+.\"). No Z-A-specific evolution override exists on Bulbapedia; the universal level-28 mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-086",
+      "from": {
+        "speciesId": 83,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 865,
+        "form": "base"
+      },
+      "games": [
+        "legends-za"
+      ],
+      "inferred": "Galarian Farfetch'd/Sirfetch'd are Hyperspace-dex species, trade-obtainable from Version 2.0.0+ onward (\"Farfetch'd and Galarian Farfetch'd are available in Legends: Z-A Version 2.0.0+.\"). No Z-A-specific evolution override exists on Bulbapedia; the universal three-critical-hits mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-091",
+      "from": {
+        "speciesId": 562
+      },
+      "to": {
+        "speciesId": 563
+      },
+      "games": [
+        "legends-za"
+      ],
+      "inferred": "Base Yamask/Cofagrigus are Hyperspace-dex species (src/data/dex/hyperspace.json), absent from base-game Lumiose. No Z-A-specific evolution override exists on Bulbapedia; the universal level-34 mechanic is inferred to carry over unchanged."
+    },
+    {
+      "id": "fe-092",
+      "from": {
+        "speciesId": 52,
+        "form": "alola"
+      },
+      "to": {
+        "speciesId": 53,
+        "form": "alola"
+      },
+      "games": [
+        "legends-za"
+      ],
+      "inferred": "Alolan Meowth/Persian are Hyperspace-dex species, trade-obtainable from Version 2.0.0+ onward (Meowth (Pokémon) revid 4626291: \"Meowth, Alolan Meowth, and Galarian Meowth are available in Scarlet and Violet and Legends: Z-A Version 2.0.0+.\"). No Z-A-specific evolution override exists; the universal friendship mechanic is inferred to carry over unchanged."
+    }
+  ],
+  "rowCount": 99,
   "rows": [
     {
       "id": "fe-000",
@@ -12,10 +831,12 @@
         "ultra-moon"
       ],
       "from": {
-        "speciesId": 19
+        "speciesId": 19,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 20
+        "speciesId": 20,
+        "form": "alola"
       },
       "method": {
         "kind": "levelNight",
@@ -39,10 +860,12 @@
         "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 19
+        "speciesId": 19,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 20
+        "speciesId": 20,
+        "form": "alola"
       },
       "method": {
         "kind": "level",
@@ -69,13 +892,17 @@
         "sword",
         "shield",
         "scarlet",
-        "violet"
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 27
+        "speciesId": 27,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 28
+        "speciesId": 28,
+        "form": "alola"
       },
       "method": {
         "kind": "useItem",
@@ -91,7 +918,8 @@
         "agrees": "partial",
         "note": "PokeAPI tags only version_group the-isle-of-armor; the 8-game list is Bulbapedia-availability-derived, not PokeAPI-derived"
       },
-      "inferred": true
+      "inferred": true,
+      "note": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-003",
@@ -103,13 +931,18 @@
         "sword",
         "shield",
         "scarlet",
-        "violet"
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "legends-arceus"
       ],
       "from": {
-        "speciesId": 37
+        "speciesId": 37,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 38
+        "speciesId": 38,
+        "form": "alola"
       },
       "method": {
         "kind": "useItem",
@@ -124,7 +957,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged. legends-arceus added: Alolan Vulpix is a hisui-dex species (src/data/dex/hisui.json / dex-forms.json hisui entry for species 37 includes vulpix-alola) with no Legends: Arceus-specific evolution override found; the Ice Stone mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-004",
@@ -136,13 +971,17 @@
         "sword",
         "shield",
         "scarlet",
-        "violet"
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 50
+        "speciesId": 50,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 51
+        "speciesId": 51,
+        "form": "alola"
       },
       "method": {
         "kind": "level",
@@ -157,7 +996,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-005",
@@ -169,13 +1010,17 @@
         "sword",
         "shield",
         "scarlet",
-        "violet"
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 74
+        "speciesId": 74,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 75
+        "speciesId": 75,
+        "form": "alola"
       },
       "method": {
         "kind": "level",
@@ -190,7 +1035,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-006",
@@ -202,13 +1049,17 @@
         "sword",
         "shield",
         "scarlet",
-        "violet"
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 75
+        "speciesId": 75,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 76
+        "speciesId": 76,
+        "form": "alola"
       },
       "method": {
         "kind": "trade"
@@ -222,7 +1073,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-007",
@@ -233,7 +1086,8 @@
         "speciesId": 75
       },
       "to": {
-        "speciesId": 76
+        "speciesId": 76,
+        "form": "base"
       },
       "method": {
         "kind": "useItem",
@@ -260,13 +1114,17 @@
         "sword",
         "shield",
         "scarlet",
-        "violet"
+        "violet",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 88
+        "speciesId": 88,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 89
+        "speciesId": 89,
+        "form": "alola"
       },
       "method": {
         "kind": "level",
@@ -281,7 +1139,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "lets-go-pikachu/lets-go-eevee added: species is Alolan-form-listed in src/data/dex/letsgo-kanto.json with no Let's-Go-specific evolution override found on Bulbapedia; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-009",
@@ -296,10 +1156,12 @@
         "violet"
       ],
       "from": {
-        "speciesId": 52
+        "speciesId": 52,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 53
+        "speciesId": 53,
+        "form": "alola"
       },
       "method": {
         "kind": "happiness"
@@ -322,10 +1184,12 @@
         "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 52
+        "speciesId": 52,
+        "form": "alola"
       },
       "to": {
-        "speciesId": 53
+        "speciesId": 53,
+        "form": "alola"
       },
       "method": {
         "kind": "level",
@@ -354,7 +1218,8 @@
         "speciesId": 102
       },
       "to": {
-        "speciesId": 103
+        "speciesId": 103,
+        "form": "alola"
       },
       "method": {
         "kind": "useItem",
@@ -402,13 +1267,18 @@
         "sword",
         "shield",
         "legends-arceus",
-        "ruby-sapphire"
+        "ruby-sapphire",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "scarlet",
+        "violet"
       ],
       "from": {
         "speciesId": 102
       },
       "to": {
-        "speciesId": 103
+        "speciesId": 103,
+        "form": "base"
       },
       "method": {
         "kind": "useItem",
@@ -424,7 +1294,8 @@
         "agrees": "partial",
         "note": "PokeAPI chain 45 tags only red-blue for this leg's item/trigger; the 28-game list beyond that is dex-membership-derived, not PokeAPI-derived (same situation as fe-002, graded partial there)."
       },
-      "note": "Outside of Alola branch."
+      "note": "Outside of Alola branch. lets-go-pikachu/eevee/scarlet/violet added: base Exeggcute/Exeggutor are letsgo-kanto- and blueberry-dex species with no game-specific evolution override found; the outside-of-Alola Leaf Stone mechanic is inferred to carry over unchanged.",
+      "inferred": true
     },
     {
       "id": "fe-013",
@@ -454,13 +1325,16 @@
         "sword",
         "shield",
         "legends-za",
-        "ruby-sapphire"
+        "ruby-sapphire",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
         "speciesId": 104
       },
       "to": {
-        "speciesId": 105
+        "speciesId": 105,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -477,7 +1351,7 @@
         "note": "PokeAPI chain 46 has no legends-za detail (chain 106, for a different species pair, does carry one -- see fe-036); this legends-za leg is curation-only."
       },
       "inferred": true,
-      "note": "Outside of Alola branch."
+      "note": "Outside of Alola branch. lets-go-pikachu/eevee added: base Cubone/Marowak are letsgo-kanto-dex species with no game-specific evolution override found; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-014",
@@ -491,7 +1365,8 @@
         "speciesId": 104
       },
       "to": {
-        "speciesId": 105
+        "speciesId": 105,
+        "form": "alola"
       },
       "method": {
         "kind": "levelNight",
@@ -541,13 +1416,16 @@
         "shining-pearl",
         "scarlet",
         "violet",
-        "ruby-sapphire"
+        "ruby-sapphire",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
         "speciesId": 109
       },
       "to": {
-        "speciesId": 110
+        "speciesId": 110,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -563,7 +1441,8 @@
         "agrees": null,
         "note": "not independently re-checked this session"
       },
-      "note": "Outside of Galar branch."
+      "note": "Outside of Galar branch. lets-go-pikachu/eevee added: base Koffing/Weezing are letsgo-kanto-dex species with no game-specific evolution override found; the mechanic is inferred to carry over unchanged.",
+      "inferred": true
     },
     {
       "id": "fe-016",
@@ -575,7 +1454,8 @@
         "speciesId": 109
       },
       "to": {
-        "speciesId": 110
+        "speciesId": 110,
+        "form": "galar"
       },
       "method": {
         "kind": "level",
@@ -622,13 +1502,15 @@
         "brilliant-diamond",
         "shining-pearl",
         "legends-za",
-        "ruby-sapphire"
+        "ruby-sapphire",
+        "legends-arceus"
       ],
       "from": {
         "speciesId": 439
       },
       "to": {
-        "speciesId": 122
+        "speciesId": 122,
+        "form": "base"
       },
       "method": {
         "kind": "knownMove",
@@ -645,7 +1527,7 @@
         "note": "PokeAPI chain 57 has no legends-za detail; this legends-za leg is curation-only (dex membership)."
       },
       "inferred": true,
-      "note": "Outside of Galar branch."
+      "note": "Outside of Galar branch. legends-arceus added: base Mime Jr. is a hisui-dex species with no game-specific evolution override found; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-018",
@@ -657,7 +1539,8 @@
         "speciesId": 439
       },
       "to": {
-        "speciesId": 122
+        "speciesId": 122,
+        "form": "galar"
       },
       "method": {
         "kind": "knownMove",
@@ -776,13 +1659,12 @@
       },
       "method": {
         "kind": "criticalHits",
-        "hits": 3,
-        "item": "leek"
+        "hits": 3
       },
       "source": {
         "title": "Farfetch'd (Pokémon)",
         "revid": 4620920,
-        "quote": "evo1=[[File:Dream Stick Sprite.png|36px|link=Leek]] {{bag/s|Dire Hit|SV}}<br>Land three {{color2|000|critical hit|critical hits}}<br>in one battle"
+        "quote": "Galarian Farfetch'd [[Evolution|evolves]] into {{p|Sirfetch'd}} after landing three [[critical hit]]s in a single {{pkmn|battle}} (without [[Escape|escaping]] or losing)."
       },
       "pokeapi": {
         "chainId": 35,
@@ -887,7 +1769,8 @@
         "sword",
         "shield",
         "scarlet",
-        "violet"
+        "violet",
+        "legends-za"
       ],
       "from": {
         "speciesId": 79,
@@ -910,7 +1793,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "legends-za added: Slowpoke's Learnset section states \"Slowpoke and Galarian Slowpoke are available in Scarlet and Violet and Legends: Z-A.\" (species 79/80/199, both forms, are Lumiose-dex -- base game, not DLC-gated). No Z-A-specific evolution override exists; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-027",
@@ -918,7 +1803,8 @@
         "sword",
         "shield",
         "scarlet",
-        "violet"
+        "violet",
+        "legends-za"
       ],
       "from": {
         "speciesId": 79,
@@ -941,7 +1827,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "legends-za added: Slowpoke's Learnset section states \"Slowpoke and Galarian Slowpoke are available in Scarlet and Violet and Legends: Z-A.\" (species 79/80/199, both forms, are Lumiose-dex -- base game, not DLC-gated). No Z-A-specific evolution override exists; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-028",
@@ -974,13 +1862,21 @@
         "shield",
         "scarlet",
         "violet",
-        "ruby-sapphire"
+        "ruby-sapphire",
+        "legends-za",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
         "speciesId": 79
       },
       "to": {
-        "speciesId": 80
+        "speciesId": 80,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -995,7 +1891,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "legends-za added: Slowpoke's Learnset section states \"Slowpoke and Galarian Slowpoke are available in Scarlet and Violet and Legends: Z-A.\" (species 79/80/199, both forms, are Lumiose-dex -- base game, not DLC-gated). No Z-A-specific evolution override exists; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-029",
@@ -1025,13 +1923,20 @@
         "shield",
         "scarlet",
         "violet",
-        "ruby-sapphire"
+        "ruby-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
         "speciesId": 79
       },
       "to": {
-        "speciesId": 199
+        "speciesId": 199,
+        "form": "base"
       },
       "method": {
         "kind": "tradeItem",
@@ -1046,7 +1951,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "legends-za intentionally NOT extended: Slowking's own Z-A availability entry reads only \"Evolve Slowpoke (Johtonian Form)\" with no method named; Bulbapedia's \"Trade\" article (revid 4577839) never mentions Legends: Z-A, and the Linking Cord that replaced trade evolutions in Legends: Arceus does not exist in Z-A at all (its own Acquisition table lists only Legends: Arceus). GAP: whether trade evolution works in Z-A, and if not what replaces it for this pair, is undetermined -- do not infer \"trade\" here."
     },
     {
       "id": "fe-030",
@@ -1095,7 +2002,8 @@
         "speciesId": 554
       },
       "to": {
-        "speciesId": 555
+        "speciesId": 555,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -1373,13 +2281,16 @@
         "shining-pearl",
         "scarlet",
         "violet",
-        "ruby-sapphire"
+        "ruby-sapphire",
+        "lets-go-pikachu",
+        "lets-go-eevee"
       ],
       "from": {
         "speciesId": 100
       },
       "to": {
-        "speciesId": 101
+        "speciesId": 101,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -1394,7 +2305,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "lets-go-pikachu/eevee added: base Voltorb/Electrode are letsgo-kanto-dex species with no game-specific evolution override found; the mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-040",
@@ -1470,7 +2383,8 @@
         "speciesId": 723
       },
       "to": {
-        "speciesId": 724
+        "speciesId": 724,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -1563,7 +2477,8 @@
         "speciesId": 156
       },
       "to": {
-        "speciesId": 157
+        "speciesId": 157,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -1655,7 +2570,8 @@
         "speciesId": 502
       },
       "to": {
-        "speciesId": 503
+        "speciesId": 503,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -1721,7 +2637,8 @@
         "speciesId": 548
       },
       "to": {
-        "speciesId": 549
+        "speciesId": 549,
+        "form": "base"
       },
       "method": {
         "kind": "useItem",
@@ -1787,7 +2704,8 @@
         "speciesId": 627
       },
       "to": {
-        "speciesId": 628
+        "speciesId": 628,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -1852,7 +2770,8 @@
         "speciesId": 704
       },
       "to": {
-        "speciesId": 705
+        "speciesId": 705,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -1918,7 +2837,8 @@
         "speciesId": 705
       },
       "to": {
-        "speciesId": 706
+        "speciesId": 706,
+        "form": "base"
       },
       "method": {
         "kind": "rain",
@@ -1940,7 +2860,8 @@
     {
       "id": "fe-057",
       "games": [
-        "legends-arceus"
+        "legends-arceus",
+        "legends-za"
       ],
       "from": {
         "speciesId": 705,
@@ -1963,7 +2884,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "legends-za added: Hisuian Sliggoo/Goodra are base-game Lumiose-dex species (src/data/dex/lumiose-city.json, not Hyperspace/DLC-gated) with no Z-A-specific evolution override found; the rain-at-level-50 mechanic is inferred to carry over unchanged."
     },
     {
       "id": "fe-058",
@@ -1980,7 +2903,8 @@
         "speciesId": 712
       },
       "to": {
-        "speciesId": 713
+        "speciesId": 713,
+        "form": "base"
       },
       "method": {
         "kind": "level",
@@ -2064,7 +2988,8 @@
         "speciesId": 217
       },
       "to": {
-        "speciesId": 901
+        "speciesId": 901,
+        "form": "base"
       },
       "method": {
         "kind": "useItemFullMoon",
@@ -2160,7 +3085,9 @@
         "chainId": null,
         "agrees": null,
         "note": "not independently re-checked this session"
-      }
+      },
+      "inferred": true,
+      "note": "legends-za intentionally NOT extended: Scizor's own Z-A availability entry reads only \"Evolve Scyther\" with no method named; Bulbapedia's \"Trade\" article (revid 4577839) never mentions Legends: Z-A. GAP: whether trade evolution works in Z-A, and if not what replaces it for this pair, is undetermined -- do not infer \"trade\" here. (Contrast fe-095: Legends: Arceus DOES have a cited item-based override for this exact species pair -- Metal Coat, not trade -- which is why that leg is a separate row and not extended to Z-A either.)"
     },
     {
       "id": "fe-064",
@@ -2282,7 +3209,8 @@
         "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 10158
+        "speciesId": 25,
+        "form": "partner"
       },
       "to": null,
       "method": {
@@ -2307,7 +3235,8 @@
         "lets-go-eevee"
       ],
       "from": {
-        "speciesId": 10159
+        "speciesId": 133,
+        "form": "partner"
       },
       "to": null,
       "method": {
@@ -2334,13 +3263,36 @@
         "scarlet",
         "violet",
         "lets-go-pikachu",
-        "lets-go-eevee"
+        "lets-go-eevee",
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "ruby-sapphire",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
       ],
       "from": {
         "speciesId": 25
       },
       "to": {
-        "speciesId": 26
+        "speciesId": 26,
+        "form": "base"
       },
       "method": {
         "kind": "useItem",
@@ -2356,7 +3308,8 @@
         "agrees": "partial",
         "note": "PokeAPI chain 10 tags only red-blue for the outside-of-Alola item/trigger; sword/shield/scarlet/violet/lets-go inherit the same mechanic without their own PokeAPI-tagged detail. No legends-za detail exists (see fe-069b)."
       },
-      "note": "Outside of Alola branch."
+      "note": "Outside of Alola branch. Extended to every mainline/BDSP/PLA game where base Pikachu exists (per dex-forms.json + src/data/dex membership) -- the outside-of-Alola Thunder Stone mechanic is unchanged since Generation I and no game-specific override exists; the pre-existing games list (sword/shield/scarlet/violet/lets-go only) was an inherited spike-era gap.",
+      "inferred": true
     },
     {
       "id": "fe-021b",
@@ -2422,7 +3375,8 @@
         "speciesId": 25
       },
       "to": {
-        "speciesId": 26
+        "speciesId": 26,
+        "form": "base"
       },
       "method": {
         "kind": "useItem",
@@ -2498,6 +3452,958 @@
         "chainId": null,
         "agrees": "exempt",
         "note": "DOCUMENTED EXEMPTION from the chain-agreement check (same reasoning as fe-032b): Bulbapedia explicitly distinguishes the general mechanic from the PLA-specific one in consecutive sentences (\"Sneasel evolves into Weavile when leveled up while holding a Razor Claw during the night. In Legends: Arceus, it evolves into Weavile when exposed to a Razor Claw during the night.\"). No PokeAPI chainId populated (not independently re-checked this session)."
+      }
+    },
+    {
+      "id": "fe-070",
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 77,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 78,
+        "form": "galar"
+      },
+      "method": {
+        "kind": "level",
+        "level": 40
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "sources": [
+        {
+          "title": "Ponyta (Pokémon)",
+          "revid": 4623382,
+          "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 40}}"
+        },
+        {
+          "title": "Ponyta (Pokémon)",
+          "revid": 4623382,
+          "quote": "====Galarian Ponyta====\n{{Evobox-2\n|type1=Psychic\n|pictype=sprite\n|no1=0077Ponyta-Galar\n|name1=Ponyta\n|form1=Galarian Form"
+        }
+      ]
+    },
+    {
+      "id": "fe-071",
+      "games": [
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon"
+      ],
+      "from": {
+        "speciesId": 25
+      },
+      "to": {
+        "speciesId": 26,
+        "form": "alola"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "thunder-stone"
+      },
+      "source": {
+        "title": "Pikachu (Pokémon)",
+        "revid": 4626289,
+        "quote": "evo2b={{Bag/s|Thunder Stone|SV}} + [[File:Alola Champion Ribbon VIII.png|40px|link=Alola]]<br>{{color2|000|Thunder Stone}}<br>in {{color2|000|Alola}}"
+      },
+      "pokeapi": {
+        "chainId": 10,
+        "agrees": true,
+        "note": "PokeAPI [vg=sun-moon] item=thunder-stone evolved_form=raichu-alola region=alola"
+      }
+    },
+    {
+      "id": "fe-072",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "firered",
+        "leafgreen",
+        "heartgold",
+        "soulsilver",
+        "black-2",
+        "white-2",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee"
+      ],
+      "from": {
+        "speciesId": 19
+      },
+      "to": {
+        "speciesId": 20,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 20
+      },
+      "source": {
+        "title": "Rattata (Pokémon)",
+        "revid": 4622980,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 20}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-073",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "ruby-sapphire",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "heartgold",
+        "soulsilver",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 27
+      },
+      "to": {
+        "speciesId": 28,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 22
+      },
+      "source": {
+        "title": "Sandshrew (Pokémon)",
+        "revid": 4628846,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 22}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-074",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "ruby-sapphire",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "heartgold",
+        "soulsilver",
+        "black-2",
+        "white-2",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "sword",
+        "shield",
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 37
+      },
+      "to": {
+        "speciesId": 38,
+        "form": "base"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "fire-stone"
+      },
+      "source": {
+        "title": "Vulpix (Pokémon)",
+        "revid": 4624912,
+        "quote": "evo1={{Bag/s|Fire Stone|SV}}<br>{{color2|000|Fire Stone}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-075",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "firered",
+        "leafgreen",
+        "heartgold",
+        "soulsilver",
+        "x",
+        "y",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 50
+      },
+      "to": {
+        "speciesId": 51,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 26
+      },
+      "source": {
+        "title": "Diglett (Pokémon)",
+        "revid": 4623307,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 26}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-076",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "ruby-sapphire",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 74
+      },
+      "to": {
+        "speciesId": 75,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 25
+      },
+      "source": {
+        "title": "Geodude (Pokémon)",
+        "revid": 4629303,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 25}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-077",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "ruby-sapphire",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "brilliant-diamond",
+        "shining-pearl",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 75
+      },
+      "to": {
+        "speciesId": 76,
+        "form": "base"
+      },
+      "method": {
+        "kind": "trade"
+      },
+      "source": {
+        "title": "Geodude (Pokémon)",
+        "revid": 4629303,
+        "quote": "evo2=[[File:Link Trade icon SV.png|40px|link=Trade]]<br>{{color2|000|Trade}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-078",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "ruby-sapphire",
+        "emerald",
+        "firered",
+        "leafgreen",
+        "heartgold",
+        "soulsilver",
+        "black-2",
+        "white-2",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 88
+      },
+      "to": {
+        "speciesId": 89,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 38
+      },
+      "source": {
+        "title": "Grimer (Pokémon)",
+        "revid": 4610955,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 38}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-079",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "firered",
+        "leafgreen",
+        "heartgold",
+        "soulsilver",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 52
+      },
+      "to": {
+        "speciesId": 53,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 28
+      },
+      "source": {
+        "title": "Meowth (Pokémon)",
+        "revid": 4626291,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 28}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-079b",
+      "games": [
+        "legends-za"
+      ],
+      "dlc": "mega-dimension",
+      "inferred": true,
+      "note": "Kantonian Meowth/Persian are Hyperspace-dex species (src/data/dex/hyperspace.json), absent from base Lumiose -- no Z-A-specific override for this evolution exists anywhere on Bulbapedia, so the universal level-28 mechanic is inferred to carry over unchanged.",
+      "from": {
+        "speciesId": 52
+      },
+      "to": {
+        "speciesId": 53,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 28
+      },
+      "source": {
+        "title": "Meowth (Pokémon)",
+        "revid": 4626291,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 28}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-080",
+      "games": [
+        "ruby-sapphire",
+        "emerald",
+        "x",
+        "y",
+        "omega-ruby",
+        "alpha-sapphire",
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 263
+      },
+      "to": {
+        "speciesId": 264,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 20
+      },
+      "source": {
+        "title": "Zigzagoon (Pokémon)",
+        "revid": 4619738,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 20}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-081",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "firered",
+        "leafgreen",
+        "heartgold",
+        "soulsilver",
+        "black-2",
+        "white-2",
+        "sun",
+        "moon",
+        "ultra-sun",
+        "ultra-moon",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 58
+      },
+      "to": {
+        "speciesId": 59,
+        "form": "base"
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "fire-stone"
+      },
+      "source": {
+        "title": "Growlithe (Pokémon)",
+        "revid": 4625057,
+        "quote": "evo1={{Bag/s|Fire Stone|SV}}<br>{{color2|000|Fire Stone}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-082",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 570
+      },
+      "to": {
+        "speciesId": 571,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 30
+      },
+      "source": {
+        "title": "Zorua (Pokémon)",
+        "revid": 4626383,
+        "quote": "evo1={{bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 30}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-083",
+      "games": [
+        "red",
+        "blue",
+        "yellow",
+        "gold",
+        "silver",
+        "crystal",
+        "firered",
+        "leafgreen",
+        "diamond",
+        "pearl",
+        "platinum",
+        "heartgold",
+        "soulsilver",
+        "lets-go-pikachu",
+        "lets-go-eevee",
+        "sword",
+        "shield",
+        "brilliant-diamond",
+        "shining-pearl",
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 77
+      },
+      "to": {
+        "speciesId": 78,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 40
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      },
+      "sources": [
+        {
+          "title": "Ponyta (Pokémon)",
+          "revid": 4623382,
+          "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 40}}"
+        },
+        {
+          "title": "Ponyta (Pokémon)",
+          "revid": 4623382,
+          "quote": "====Ponyta====\n{{Evobox-2\n|type1=Fire"
+        }
+      ]
+    },
+    {
+      "id": "fe-084",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "x",
+        "y",
+        "ultra-sun",
+        "ultra-moon",
+        "sword",
+        "shield",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 550
+      },
+      "to": null,
+      "method": {
+        "kind": "unknown"
+      },
+      "cannotEvolve": true,
+      "note": "Neither Red-Striped nor Blue-Striped Basculin can evolve (only White-Striped Basculin can, into Basculegion -- see fe-064).",
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "White-Striped Basculin evolves into {{p|Basculegion}}. Neither Red-Striped Basculin nor Blue-Striped Basculin can evolve."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-085",
+      "games": [
+        "legends-za"
+      ],
+      "dlc": "mega-dimension",
+      "inferred": true,
+      "note": "Galarian Meowth/Perrserker are Hyperspace-dex species, trade-obtainable from Version 2.0.0+ onward (\"Meowth, Alolan Meowth, and Galarian Meowth are available in Scarlet and Violet and Legends: Z-A Version 2.0.0+.\"). No Z-A-specific evolution override exists on Bulbapedia; the universal level-28 mechanic is inferred to carry over unchanged.",
+      "from": {
+        "speciesId": 52,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 863,
+        "form": "base"
+      },
+      "method": {
+        "kind": "level",
+        "level": 28
+      },
+      "source": {
+        "title": "Meowth (Pokémon)",
+        "revid": 4626291,
+        "quote": "evo1={{Bag/s|Rare Candy|SV}}<br>{{color2|000|Level|Level 28}}"
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-086",
+      "games": [
+        "legends-za"
+      ],
+      "dlc": "mega-dimension",
+      "inferred": true,
+      "note": "Galarian Farfetch'd/Sirfetch'd are Hyperspace-dex species, trade-obtainable from Version 2.0.0+ onward (\"Farfetch'd and Galarian Farfetch'd are available in Legends: Z-A Version 2.0.0+.\"). No Z-A-specific evolution override exists on Bulbapedia; the universal three-critical-hits mechanic is inferred to carry over unchanged.",
+      "from": {
+        "speciesId": 83,
+        "form": "galar"
+      },
+      "to": {
+        "speciesId": 865,
+        "form": "base"
+      },
+      "method": {
+        "kind": "criticalHits",
+        "hits": 3
+      },
+      "source": {
+        "title": "Farfetch'd (Pokémon)",
+        "revid": 4620920,
+        "quote": "Galarian Farfetch'd [[Evolution|evolves]] into {{p|Sirfetch'd}} after landing three [[critical hit]]s in a single {{pkmn|battle}} (without [[Escape|escaping]] or losing)."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-090",
+      "games": [
+        "black",
+        "white",
+        "black-2",
+        "white-2",
+        "sword",
+        "shield"
+      ],
+      "from": {
+        "speciesId": 562
+      },
+      "to": {
+        "speciesId": 563
+      },
+      "method": {
+        "kind": "level",
+        "level": 34
+      },
+      "source": {
+        "title": "Yamask (Pokémon)",
+        "revid": 4627547,
+        "quote": "Yamask [[Evolution|evolves]] into {{p|Cofagrigus}} starting at [[level]] 34."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-091",
+      "games": [
+        "legends-za"
+      ],
+      "dlc": "mega-dimension",
+      "inferred": true,
+      "note": "Base Yamask/Cofagrigus are Hyperspace-dex species (src/data/dex/hyperspace.json), absent from base-game Lumiose. No Z-A-specific evolution override exists on Bulbapedia; the universal level-34 mechanic is inferred to carry over unchanged.",
+      "from": {
+        "speciesId": 562
+      },
+      "to": {
+        "speciesId": 563
+      },
+      "method": {
+        "kind": "level",
+        "level": 34
+      },
+      "source": {
+        "title": "Yamask (Pokémon)",
+        "revid": 4627547,
+        "quote": "Yamask [[Evolution|evolves]] into {{p|Cofagrigus}} starting at [[level]] 34."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-092",
+      "games": [
+        "legends-za"
+      ],
+      "dlc": "mega-dimension",
+      "inferred": true,
+      "note": "Alolan Meowth/Persian are Hyperspace-dex species, trade-obtainable from Version 2.0.0+ onward (Meowth (Pokémon) revid 4626291: \"Meowth, Alolan Meowth, and Galarian Meowth are available in Scarlet and Violet and Legends: Z-A Version 2.0.0+.\"). No Z-A-specific evolution override exists; the universal friendship mechanic is inferred to carry over unchanged.",
+      "from": {
+        "speciesId": 52,
+        "form": "alola"
+      },
+      "to": {
+        "speciesId": 53,
+        "form": "alola"
+      },
+      "method": {
+        "kind": "happiness"
+      },
+      "source": {
+        "title": "Meowth (Pokémon)",
+        "revid": 4626291,
+        "quote": "{{rf|Alolan}} Meowth evolves into Alolan Persian when [[friendship Evolution|leveled up with high friendship]]."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-093",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "heartgold",
+        "soulsilver",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 234
+      },
+      "to": null,
+      "method": {
+        "kind": "unknown"
+      },
+      "cannotEvolve": true,
+      "note": "Stantler does not evolve in these games -- see the same citation on fe-060 (\"Stantler can only evolve into Wyrdeer in Pokémon Legends: Arceus.\").",
+      "source": {
+        "title": "Stantler (Pokémon)",
+        "revid": 4611403,
+        "quote": "Stantler can only evolve into {{p|Wyrdeer}} in [[Pokémon Legends: Arceus]]."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-094",
+      "games": [
+        "gold",
+        "silver",
+        "crystal",
+        "heartgold",
+        "soulsilver",
+        "x",
+        "y",
+        "scarlet",
+        "violet"
+      ],
+      "from": {
+        "speciesId": 217
+      },
+      "to": null,
+      "method": {
+        "kind": "unknown"
+      },
+      "cannotEvolve": true,
+      "note": "Ursaring does not evolve in these games.",
+      "source": {
+        "title": "Ursaring (Pokémon)",
+        "revid": 4626104,
+        "quote": "Ursaring can only evolve into {{p|Ursaluna}} in {{g|Legends: Arceus}}."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
+      }
+    },
+    {
+      "id": "fe-095",
+      "games": [
+        "legends-arceus"
+      ],
+      "from": {
+        "speciesId": 123
+      },
+      "to": {
+        "speciesId": 212
+      },
+      "method": {
+        "kind": "useItem",
+        "item": "metal-coat"
+      },
+      "source": {
+        "title": "Scyther (Pokémon)",
+        "revid": 4615567,
+        "quote": "In {{g|Legends: Arceus}}, Scyther evolves into Scizor when exposed to a Metal Coat."
+      },
+      "pokeapi": {
+        "chainId": null,
+        "agrees": null,
+        "note": "not independently re-checked this session"
       }
     }
   ]

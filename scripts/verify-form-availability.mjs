@@ -696,6 +696,27 @@ try {
 const VALID_GAME_IDS = new Set(gameIdList);
 check("games.ts's GameId union was resolved (>=30 ids)", VALID_GAME_IDS.size >= 30, `got ${VALID_GAME_IDS.size}`);
 
+// games.ts's GAMES array, each entry's {id, pokedexes[]} -- regex-extracted
+// (this gate runs as plain node, no TS-stripping flags) for the per-game
+// coverage derivation below. Entries are split on "id: \"...\"" boundaries
+// (games.ts always orders `id` before `pokedexes` within one object).
+let ALL_GAME_POKEDEXES = [];
+try {
+  const gamesSrc = readFileSync(join(REPO_ROOT, "src", "lib", "games.ts"), "utf8");
+  const gamesArrIdx = gamesSrc.indexOf("export const GAMES");
+  const gamesArrSrc = gamesArrIdx > -1 ? gamesSrc.slice(gamesArrIdx) : "";
+  const idMatches = [...gamesArrSrc.matchAll(/id:\s*"([a-z0-9-]+)"/g)];
+  for (let i = 0; i < idMatches.length; i++) {
+    const start = idMatches[i].index;
+    const end = i + 1 < idMatches.length ? idMatches[i + 1].index : gamesArrSrc.length;
+    const chunk = gamesArrSrc.slice(start, end);
+    const pdMatch = chunk.match(/pokedexes:\s*\[([^\]]*)\]/);
+    const pokedexes = pdMatch ? [...pdMatch[1].matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]) : [];
+    ALL_GAME_POKEDEXES.push({ id: idMatches[i][1], pokedexes });
+  }
+} catch { ALL_GAME_POKEDEXES = []; }
+check("games.ts's GAMES array pokedexes were resolved (>=30 games)", ALL_GAME_POKEDEXES.length >= 30, `got ${ALL_GAME_POKEDEXES.length}`);
+
 // Fix 14: the meta-token whitelist is GONE. Every row's `games` must be
 // real, registered GameId values -- no exceptions.
 let schemaOk = true;
@@ -749,8 +770,171 @@ check("fix 7: no row carries an undeclared `regionQualifier` field", formEvo.row
   check("R8: no `useItem` row carries a `time` field (use useItemDay/useItemNight instead)", badUseItemTime.length === 0, badUseItemTime.join(","));
 }
 
-check("form-evolutions.json row count == 75 (70 spike rows + fe-021b, fe-032b, fe-033b, fe-044b, fe-069b)",
-  formEvo.rows.length === 75, `got ${formEvo.rows.length}`);
+check("form-evolutions.json row count == 99 (98 + fe-095 Scyther->Scizor legends-arceus)",
+  formEvo.rows.length === 99, `got ${formEvo.rows.length}`);
+
+// M16-C round-2 review R2-2/R2-3 (coordinator's data rule): a REAL
+// derivation, replacing the round-2 hardcoded row-id tripwire the review
+// correctly called out. For every GATED (parent species, parent FORM) --
+// any (from.speciesId, from.form) that appears on at least one row -- every
+// game where that EXACT FORM is available (per dex-forms.json's per-dex
+// `rows` array containing that slug, or "base" via the raw dex fallback)
+// must be covered by at least one row whose `games` list includes it
+// (evolving to any child, or `to: null` suppression). Zero holes required,
+// except a small, individually-justified EXEMPTION list (below) for the
+// one case where no citable "cannot evolve" text could be found.
+{
+  const registry = existsSync(join(FORMS_DIR, "registry.json")) ? readJson(join(FORMS_DIR, "registry.json")) : [];
+  const dexCache = {};
+  function rawDexIds(pd) {
+    if (!dexCache[pd]) {
+      const p = join(REPO_ROOT, "src", "data", "dex", `${pd}.json`);
+      dexCache[pd] = existsSync(p) ? new Set(readJson(p).map((e) => e.id)) : new Set();
+    }
+    return dexCache[pd];
+  }
+  function slugOnDex(speciesId, slug, pd) {
+    const sp = dexForms.dexes[pd]?.species?.[String(speciesId)];
+    if (slug === "base") return sp ? sp.rows.includes("base") : rawDexIds(pd).has(speciesId);
+    return sp ? sp.rows.includes(slug) : false;
+  }
+  function gamesForForm(speciesId, slug) {
+    // GAMES isn't imported here (this file is plain JS, not the TS module
+    // graph) -- reconstruct the game->pokedexes map from games.ts's own
+    // source text instead of re-implementing the registry by hand.
+    return new Set(
+      ALL_GAME_POKEDEXES.filter(({ pokedexes }) => pokedexes.some((pd) => slugOnDex(speciesId, slug, pd)))
+        .map(({ id }) => id)
+    );
+  }
+  function slugForFormKey(speciesId, formKey) {
+    if (!formKey || formKey === "base") return "base";
+    if (formKey === "partner" || formKey === "white-striped") return null; // not modeled in dex-forms as a region slug
+    const cand = registry.filter((r) => r.speciesId === speciesId && r.region === formKey);
+    return cand.length === 1 ? cand[0].slug : null; // 0 or >1 matches: cannot resolve mechanically, skip
+  }
+
+  // Documented, individually-justified exemptions: a real hole this
+  // derivation finds, where no citable Bulbapedia text states the
+  // suppression outright (adding a `to: null` row without a supporting
+  // quote would violate this project's verbatim-citation rule).
+  const COVERAGE_EXEMPTIONS = {
+    "123|base": {
+      games: ["red", "blue", "yellow", "lets-go-pikachu", "lets-go-eevee", "legends-za"],
+      reason: "red/blue/yellow/lets-go-pikachu/lets-go-eevee: Scyther cannot evolve in these games (Scizor debuted in Generation II, Kleavor is Legends: Arceus-only) -- true by generation-introduction fact, but no Bulbapedia sentence states the non-evolution outright the way fe-060/fe-093 (Stantler) and fe-061/fe-094 (Ursaring) do, so no suppression row is added rather than fabricate a citation. legends-za: M16-C round-3 review item 1 -- Scizor's own Z-A availability entry reads only \"Evolve Scyther\" with no method named, and the Linking Cord that replaced trade evolutions in Legends: Arceus does not exist in Z-A at all; whether/how Scyther evolves into Scizor in Z-A is genuinely undetermined (fe-063 was previously extended there with an unsupported inferred trade method -- removed).",
+    },
+  };
+
+  const gatedForms = new Map(); // "speciesId|formKey" -> { games: Set, rowIds: [] }
+  for (const r of formEvo.rows) {
+    const key = `${r.from.speciesId}|${r.from.form || "base"}`;
+    if (!gatedForms.has(key)) gatedForms.set(key, { games: new Set(), rowIds: [] });
+    const info = gatedForms.get(key);
+    info.rowIds.push(r.id);
+    for (const g of r.games) info.games.add(g);
+  }
+
+  const holes = [];
+  const skippedAmbiguous = [];
+  for (const [key, info] of gatedForms) {
+    const [spStr, formKey] = key.split("|");
+    const speciesId = Number(spStr);
+    const slug = slugForFormKey(speciesId, formKey);
+    if (slug == null) { skippedAmbiguous.push(key); continue; }
+    const available = gamesForForm(speciesId, slug);
+    const exemption = COVERAGE_EXEMPTIONS[key];
+    const exemptGames = new Set(exemption ? exemption.games : []);
+    const missing = [...available].filter((g) => !info.games.has(g) && !exemptGames.has(g));
+    if (missing.length) holes.push(`${key} (rows ${info.rowIds.join(",")}): missing ${missing.join(",")}`);
+  }
+  check("per-game coverage: every gated (parent species, parent form) has a row or documented exemption for every game the form is available in (zero holes)",
+    holes.length === 0, holes.join(" || "));
+  report.push(`INFO per-game coverage: ${gatedForms.size} gated (species,form) keys checked, ${skippedAmbiguous.length} skipped as ambiguous (multi-slug region, e.g. Tauros breeds): ${skippedAmbiguous.join(",")}`);
+  for (const [key, ex] of Object.entries(COVERAGE_EXEMPTIONS)) {
+    report.push(`INFO per-game coverage EXEMPT: ${key} for ${ex.games.join(",")} -- ${ex.reason}`);
+  }
+}
+
+// M16-C runtime audit: every row whose quote/condition concerns a specific
+// form must carry an EXPLICIT `from.form`/`to.form` -- a row with no
+// `...form` must mean "the base form" and nothing else. Detected here by
+// scanning the quote text for the same region/cosmetic keywords the
+// coordinator named, then requiring at least one side to be tagged --
+// EXCEPT where the only mention is a purely EXCLUSIONARY "outside of
+// <Region>" phrase (fe-012/fe-013/fe-069: the row correctly targets the
+// BASE form and the quote names the region only to contrast with a sibling
+// row that does carry the tag), or a documented exemption (fe-069b, below).
+{
+  const FORM_KEYWORDS = /\b(alolan?|galarian?|hisuian?|paldean?|partner|white-striped|bloodmoon)\b/i;
+  // fe-069b's quote is Thunder Stone's single-sentence description of BOTH
+  // branches ("...Raichu (outside of Alola) or Alolan Raichu (in Alola)"),
+  // used here only to corroborate the region gate for the "outside of
+  // Alola" leg this row itself models (target: base/Kantonian Raichu,
+  // matching fe-069) -- the "Alolan"/"in Alola" text describes the SIBLING
+  // branch (fe-071), not this row, so it is exempt from the tagging
+  // requirement rather than a miss.
+  const AUDIT_EXEMPTIONS = new Set([
+    "fe-069b",
+    // fe-084: the Basculin suppression row's quote names "White-Striped"
+    // only to contrast with the base (Red/Blue-Striped) form this row
+    // itself models (from stays base, to: null) -- same pattern as the
+    // "outside of X" exclusionary exemption.
+    "fe-084",
+  ]);
+  const untagged = [];
+  for (const row of formEvo.rows) {
+    if (AUDIT_EXEMPTIONS.has(row.id)) continue;
+    const srcs = row.sources ?? (row.source ? [row.source] : []);
+    const mentionsForm = srcs.some((s) => {
+      if (!s?.quote) return false;
+      const withoutExclusionary = s.quote.replace(/outside of\s*(\{\{color2\|000\|)?(alola|galar|hisui|paldea)/gi, "");
+      return FORM_KEYWORDS.test(withoutExclusionary);
+    });
+    if (!mentionsForm) continue;
+    const hasForm = !!row.from?.form || !!row.to?.form;
+    if (!hasForm) untagged.push(row.id);
+  }
+  check("every row whose quote mentions Alolan/Galarian/Hisuian/Paldean/Partner/White-Striped/Bloodmoon carries a from.form or to.form (or is a documented exemption)",
+    untagged.length === 0, untagged.join(","));
+}
+
+// Per-region row counts, re-pinned after the audit (fix 4's `regionOf`
+// looks at whichever side -- from or to -- carries a form tag; "base" means
+// neither side does).
+{
+  function regionOf(row) {
+    return row.from?.form || row.to?.form || "base";
+  }
+  const regionCounts = {};
+  for (const row of formEvo.rows) {
+    const r = regionOf(row);
+    regionCounts[r] = (regionCounts[r] || 0) + 1;
+  }
+  const PINNED_REGION_COUNTS = { base: 49, alola: 14, galar: 16, hisui: 16, "white-striped": 1, paldea: 1, partner: 2 };
+  report.push(`INFO region counts: ${JSON.stringify(regionCounts)}`);
+  for (const [region, expected] of Object.entries(PINNED_REGION_COUNTS)) {
+    check(`form-evolutions.json region count "${region}" == ${expected}`, (regionCounts[region] || 0) === expected, `got ${regionCounts[region] || 0}`);
+  }
+  const sumPinned = Object.values(PINNED_REGION_COUNTS).reduce((a, b) => a + b, 0);
+  check(`region counts sum to row count (${sumPinned} == 99)`, sumPinned === formEvo.rows.length, `sum=${sumPinned} rows=${formEvo.rows.length}`);
+}
+
+// M16-C round-3 review item 4: a top-level `inferredRows` index must exist
+// and stay in exact sync with the rows that actually carry `inferred: true`
+// -- catches both a stale index (a row's inferred flag changed but the
+// index wasn't regenerated) and a missing index (deleted entirely).
+{
+  const actualInferredIds = new Set(formEvo.rows.filter((r) => r.inferred === true).map((r) => r.id));
+  const indexIds = new Set((formEvo.inferredRows || []).map((e) => e.id));
+  const missingFromIndex = [...actualInferredIds].filter((id) => !indexIds.has(id));
+  const staleInIndex = [...indexIds].filter((id) => !actualInferredIds.has(id));
+  check("form-evolutions.json has a top-level `inferredRows` index", Array.isArray(formEvo.inferredRows) && formEvo.inferredRows.length > 0);
+  check("`inferredRows` index exactly matches every row with inferred: true (no missing, no stale entries)",
+    missingFromIndex.length === 0 && staleInIndex.length === 0,
+    `missing=${missingFromIndex.join(",")} stale=${staleInIndex.join(",")}`);
+  check("every `inferredRows` entry carries a non-empty `inferred` reason string",
+    (formEvo.inferredRows || []).every((e) => typeof e.inferred === "string" && e.inferred.length > 10));
+}
 
 // R9 (round-3 review): pin the exact `games`+`method` of the four
 // Hisuian-Sneasel/Sneasel-vs-PLA rows -- a silent revert collapsing the

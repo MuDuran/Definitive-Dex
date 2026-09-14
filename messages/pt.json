@@ -201,7 +201,11 @@
     "rangeMin": "Alcance (Mín.)",
     "rangeMax": "Alcance (Máx.)",
     "rangeEff": "Alcance (Eficaz)",
-    "plusLevel": "Nível Plus"
+    "plusLevel": "Nível Plus",
+    "formNotInGame": "{form} não existe em {game}.",
+    "nameWithForm": "{name} · {form}",
+    "baseFormLabel": "Forma Padrão",
+    "zaNoAbilities": "Legends: Z-A não possui Habilidades; os pontos extras de Ataque mostrados substituem a habilidade que esta forma teria (Bulbapedia)."
   },
   "tms": {
     "title": "TM e HM",
@@ -274,8 +278,6 @@
     "spin": "Girar segurando {item}",
     "criticalHits": "Acertar {hits} golpes críticos",
     "damageTaken": "Sofrer pelo menos {damage} de dano e visitar {location}",
-    "agileStyleMove": "Usar {move} no Estilo Ágil {count} vezes",
-    "strongStyleMove": "Usar {move} no Estilo Forte {count} vezes",
     "recoilDamage": "Sofrer pelo menos {damage} de dano de recuo de seus próprios golpes sem desmaiar",
     "useItemFullMoon": "Usar {item} durante uma lua cheia",
     "useItemDay": "Usar {item} durante o dia",
@@ -286,7 +288,12 @@
     "levelMultiplayer": "Nível {level} em um grupo Union Circle",
     "steps": "Subir de nível após andar {count} passos fora da Poké Bola usando o Let's Go!",
     "levelBattle": "Nível {level} em uma batalha",
-    "unknown": "Condição especial"
+    "unknown": "Condição especial",
+    "useMoveStyle": "Use {move} no Estilo {style} {count} vezes",
+    "landHitsWithMove": "Acerte {count} vezes com {move}",
+    "styleAgile": "Ágil",
+    "styleStrong": "Forte",
+    "patchNote": "Patch {patch}+"
   },
   "gender": {
     "male": "macho",
@@ -384,23 +391,20 @@
     "vast-poni-canyon": "Grande Canyon Poni",
     "dusty-bowl": "Bacia Empoeirada",
     "tower-of-darkness": "Torre da Escuridão",
-    "tower-of-waters": "Torre das Águas"
+    "tower-of-waters": "Torre das Águas",
+    "coulant-waterway": "Via Fluvial Coulant"
   },
   "caveats": {
     "plaStyles": "Os valores de movimentos exibidos são os números do Estilo Padrão de Legends: Arceus; o poder e a precisão dos Estilos Ágil e Forte não são exibidos. Movimentos de loja aparecem em \"Loja de movimentos\" apenas onde a PokeAPI os registra e podem estar incompletos.",
-    "hisuiForm": "Em Legends: Arceus esta espécie aparece em sua forma Hisuiana. Os tipos, status, habilidades, sprite e evolução exibidos são os da forma base; os movimentos listados são o conjunto de movimentos da própria forma Hisuiana em Legends: Arceus.",
-    "hisuiDex": "Algumas espécies da Pokédex de Hisui aparecem aqui em sua forma Hisuiana; esta lista mostra os dados da forma base (veja a página de cada espécie para detalhes).",
-    "galarForm": "Em Sword/Shield esta espécie aparece em sua forma Galariana; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base.",
-    "alolaForm": "Em Sun/Moon/Ultra Sun/Ultra Moon esta espécie aparece em sua forma Alolana; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base.",
-    "regionalForm": "Em {game} esta espécie também aparece em {count, plural, one {sua forma {forms}} other {suas formas {forms}}}; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base.",
     "zaMoves": "Os golpes de Legends: Z-A não têm precisão nem PP; poder, duração, recarga, quadros de preparação e execução, e alcance são os valores próprios de Z-A. As variantes Plus e Rogue não são exibidas.",
-    "zaLearnsetBaseForm": "Em {game} esta espécie também aparece em sua forma alternativa; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base.",
-    "zaMegas": "A Mega Evolução ainda não foi implementada."
+    "zaLearnsetBaseForm": "Em {game} esta espécie também aparece em sua forma alternativa; os tipos, status, habilidades, sprite, evolução e movimentos exibidos são os da forma base."
   },
-  "regionalFormNames": {
-    "alola": "Alolana",
-    "galar": "Galariana",
-    "hisui": "Hisuiana",
-    "paldea": "Paldeana"
+  "forms": {
+    "megaEvolutionTitle": "Mega Evolução",
+    "gigantamaxTitle": "Gigantamax",
+    "stoneLabel": "Requer segurar: {stone}",
+    "megaDimensionBadge": "Mega Dimension",
+    "mysteryGiftBadge": "Presente Misterioso",
+    "dragonAscentNote": "Requer conhecer Dragon Ascent (sem Mega Stone)."
   }
 }

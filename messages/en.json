@@ -192,8 +192,8 @@
     "type": "Type",
     "move": "Move",
     "level": "Level",
-    "dexNumberIn": "{number} · {dex} Pokédex"
-    ,"dexMemberships": "Regional Pokédex memberships",
+    "dexNumberIn": "{number} · {dex} Pokédex",
+    "dexMemberships": "Regional Pokédex memberships",
     "duration": "Duration",
     "cooldown": "Cooldown",
     "windUp": "Wind-up",
@@ -201,7 +201,11 @@
     "rangeMin": "Range (Min)",
     "rangeMax": "Range (Max)",
     "rangeEff": "Range (Eff.)",
-    "plusLevel": "Plus level"
+    "plusLevel": "Plus level",
+    "formNotInGame": "{form} does not exist in {game}.",
+    "nameWithForm": "{name} · {form}",
+    "baseFormLabel": "Standard Form",
+    "zaNoAbilities": "Legends: Z-A has no Abilities; the extra Attack points shown replace the ability this form would otherwise have (Bulbapedia)."
   },
   "tms": {
     "title": "TMs & HMs",
@@ -274,8 +278,6 @@
     "spin": "Spin while holding {item}",
     "criticalHits": "Land {hits} critical hits",
     "damageTaken": "Take at least {damage} damage, then visit {location}",
-    "agileStyleMove": "Use {move} in Agile Style {count} times",
-    "strongStyleMove": "Use {move} in Strong Style {count} times",
     "recoilDamage": "Take at least {damage} recoil damage from its own moves without fainting",
     "useItemFullMoon": "Use {item} during a full moon",
     "useItemDay": "Use {item} during the day",
@@ -286,7 +288,12 @@
     "levelMultiplayer": "Level {level} while in a Union Circle group",
     "steps": "Level up after walking {count} steps outside its Poké Ball using Let's Go!",
     "levelBattle": "Level {level} in a battle",
-    "unknown": "Special condition"
+    "unknown": "Special condition",
+    "useMoveStyle": "Use {move} in {style} Style {count} times",
+    "landHitsWithMove": "Land {count} hits with {move}",
+    "styleAgile": "Agile",
+    "styleStrong": "Strong",
+    "patchNote": "Patch {patch}+"
   },
   "gender": {
     "male": "male",
@@ -384,23 +391,20 @@
     "vast-poni-canyon": "Vast Poni Canyon",
     "dusty-bowl": "Dusty Bowl",
     "tower-of-darkness": "Tower of Darkness",
-    "tower-of-waters": "Tower of Waters"
+    "tower-of-waters": "Tower of Waters",
+    "coulant-waterway": "Coulant Waterway"
   },
   "caveats": {
     "plaStyles": "Move values shown are Legends: Arceus Standard Style figures; Agile and Strong Style power and accuracy are not shown. Move-shop moves appear under \"Move shop\" only where PokeAPI records them and may be incomplete.",
-    "hisuiForm": "In Legends: Arceus this species appears as its Hisuian form. Types, stats, abilities, sprite and evolution shown are the base form's; the moves listed are the Hisuian form's own Legends: Arceus learnset.",
-    "hisuiDex": "Some species in the Hisui Pokédex appear here as their Hisuian form; this list shows base-form data (see each entry's page for details).",
-    "galarForm": "In Sword/Shield this species appears as its Galarian form; the types, stats, abilities, sprite, evolution and moves shown are the base form's.",
-    "alolaForm": "In Sun/Moon/Ultra Sun/Ultra Moon this species appears as its Alolan form; the types, stats, abilities, sprite, evolution and moves shown are the base form's.",
-    "regionalForm": "In {game} this species also appears as its {count, plural, one {{forms} form} other {{forms} forms}}; the types, stats, abilities, sprite, evolution and moves shown are the base form''s.",
     "zaMoves": "Legends: Z-A moves have no accuracy or PP; power, duration, cooldown, wind-up and execution frames, and range are Z-A's own values. Plus and Rogue variants are not shown.",
-    "zaLearnsetBaseForm": "In {game} this species also appears as its alternate form; the types, stats, abilities, sprite, evolution and moves shown are the base form's.",
-    "zaMegas": "Mega Evolution is not modeled yet."
+    "zaLearnsetBaseForm": "In {game} this species also appears as its alternate form; the types, stats, abilities, sprite, evolution and moves shown are the base form's."
   },
-  "regionalFormNames": {
-    "alola": "Alolan",
-    "galar": "Galarian",
-    "hisui": "Hisuian",
-    "paldea": "Paldean"
+  "forms": {
+    "megaEvolutionTitle": "Mega Evolution",
+    "gigantamaxTitle": "Gigantamax",
+    "stoneLabel": "Requires holding: {stone}",
+    "megaDimensionBadge": "Mega Dimension",
+    "mysteryGiftBadge": "Mystery Gift",
+    "dragonAscentNote": "Requires knowing Dragon Ascent (no Mega Stone)."
   }
 }

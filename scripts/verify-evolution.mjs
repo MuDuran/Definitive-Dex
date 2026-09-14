@@ -41,6 +41,12 @@ import swordShieldAvailability from "../src/data/species/sword-shield-availabili
 import scarletVioletAvailability from "../src/data/species/scarlet-violet-availability.json" with { type: "json" };
 import lumioseCityDex from "../src/data/dex/lumiose-city.json" with { type: "json" };
 import hyperspaceDex from "../src/data/dex/hyperspace.json" with { type: "json" };
+// M16-C: cross-references the curated form-evolutions rows that now
+// supersede the four RETIRED species-level rules below (see
+// UNKNOWN_KIND_EXCEPTIONS) -- read-only, never duplicating
+// verify-forms.mjs's own structural/content gate over this same file.
+import formEvolutionsFile from "../src/data/forms/form-evolutions.json" with { type: "json" };
+const formEvolutionRows = formEvolutionsFile.rows;
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 
@@ -972,10 +978,30 @@ async function runNamedCases() {
       SWORD_SHIELD_EVOLUTION_IDS
     );
     const sirfetchd = findStage(sword, 865);
+    // M16-C RETIRED: the species-level "three-critical-hits" trigger
+    // detection (which used to hardcode this exact Bulbapedia fact
+    // unconditionally, regardless of which Farfetch'd form was active) is
+    // removed from evolution.ts -- form-evolutions.json row fe-022 now
+    // supplies this, form-gated, applied by EvolutionChainView's overlay
+    // (UI-layer, not exercised by this script). The species-level
+    // resolver intentionally falls through to "unknown" (see
+    // UNKNOWN_KIND_EXCEPTIONS below); this test now asserts THAT, plus
+    // that fe-022 itself still carries the expected shape.
     check(
-      "Galarian Farfetch'd: Sword evolves into Sirfetch'd after three critical hits",
-      sirfetchd?.method?.kind === "criticalHits" && sirfetchd.method.hits === 3,
+      'Galarian Farfetch\'d: species-level resolver now falls through to "unknown" (three-critical-hits retired, see fe-022)',
+      sirfetchd?.method?.kind === "unknown",
       JSON.stringify(sirfetchd)
+    );
+    const fe022 = formEvolutionRows.find((r) => r.id === "fe-022");
+    check(
+      "fe-022 (form-evolutions.json) covers Galarian Farfetch'd -> Sirfetch'd, criticalHits x3, sword/shield",
+      fe022?.from?.speciesId === 83 &&
+        fe022.from.form === "galar" &&
+        fe022.to?.speciesId === 865 &&
+        fe022.method?.kind === "criticalHits" &&
+        fe022.method.hits === 3 &&
+        JSON.stringify(fe022.games.slice().sort()) === JSON.stringify(["shield", "sword"]),
+      JSON.stringify(fe022)
     );
   }
 
@@ -990,12 +1016,38 @@ async function runNamedCases() {
       SWORD_SHIELD_EVOLUTION_IDS
     );
     const runerigus = findStage(sword, 867);
+    // M16-C RETIRED: same shape as Sirfetch'd above -- the species-level
+    // "take-damage" trigger detection (which hardcoded targetSpeciesId
+    // === 867 to fill in "dusty-bowl") is removed; form-evolutions.json
+    // rows fe-021 (sword/shield, dusty-bowl) and fe-021b (legends-za,
+    // coulant-waterway) now supply this, form-gated and per-game.
     check(
-      "Galarian Yamask: Sword exposes the 49-damage Dusty Bowl requirement",
-      runerigus?.method?.kind === "damageTaken" &&
-        runerigus.method.damage === 49 &&
-        runerigus.method.location === "dusty-bowl",
+      'Galarian Yamask: species-level resolver now falls through to "unknown" (take-damage retired, see fe-021/fe-021b)',
+      runerigus?.method?.kind === "unknown",
       JSON.stringify(runerigus)
+    );
+    const fe021 = formEvolutionRows.find((r) => r.id === "fe-021");
+    const fe021b = formEvolutionRows.find((r) => r.id === "fe-021b");
+    check(
+      "fe-021 (form-evolutions.json) covers Galarian Yamask -> Runerigus, damageTaken 49 @ dusty-bowl, sword/shield",
+      fe021?.from?.speciesId === 562 &&
+        fe021.from.form === "galar" &&
+        fe021.to?.speciesId === 867 &&
+        fe021.method?.kind === "damageTaken" &&
+        fe021.method.damage === 49 &&
+        fe021.method.location === "dusty-bowl" &&
+        JSON.stringify(fe021.games.slice().sort()) === JSON.stringify(["shield", "sword"]),
+      JSON.stringify(fe021)
+    );
+    check(
+      "fe-021b (form-evolutions.json) covers the same transition under legends-za via coulant-waterway",
+      fe021b?.from?.speciesId === 562 &&
+        fe021b.from.form === "galar" &&
+        fe021b.to?.speciesId === 867 &&
+        fe021b.method?.kind === "damageTaken" &&
+        fe021b.method.location === "coulant-waterway" &&
+        JSON.stringify(fe021b.games) === JSON.stringify(["legends-za"]),
+      JSON.stringify(fe021b)
     );
   }
 
@@ -1042,16 +1094,33 @@ async function runNamedCases() {
   // Stantler (234) -> Wyrdeer (899): agile-style-move, used_move
   // psyshield-bash, min_move_count 20. Bulbapedia "Wyrdeer (Pokémon)":
   // evolves after using Psyshield Bash (an Agile Style move) 20 times.
+  //
+  // M16-C RETIRED: the species-level "agile-style-move" trigger detection
+  // (old kind "agileStyleMove") is removed from evolution.ts -- the
+  // unified `useMoveStyle {move,count,style}` kind (item 5) is now
+  // sourced ONLY from form-evolutions.json row fe-060, applied by
+  // EvolutionChainView's overlay. Falls through to "unknown" here.
   {
     const { chain } = await getChainForSpeciesId(234);
     const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
     const wyrdeer = findStage(pla, 899);
     check(
-      "Wyrdeer: PLA evolves via agileStyleMove psyshield-bash x20",
-      wyrdeer?.method?.kind === "agileStyleMove" &&
-        wyrdeer.method.move === "psyshield-bash" &&
-        wyrdeer.method.count === 20,
+      'Wyrdeer: species-level resolver now falls through to "unknown" (agileStyleMove retired, see fe-060)',
+      wyrdeer?.method?.kind === "unknown",
       JSON.stringify(wyrdeer)
+    );
+    const fe060 = formEvolutionRows.find((r) => r.id === "fe-060");
+    check(
+      "fe-060 (form-evolutions.json) covers Stantler -> Wyrdeer, useMoveStyle psyshield-bash x20 agile, legends-arceus",
+      fe060?.from?.speciesId === 234 &&
+        !fe060.from.form &&
+        fe060.to?.speciesId === 899 &&
+        fe060.method?.kind === "useMoveStyle" &&
+        fe060.method.move === "psyshield-bash" &&
+        fe060.method.count === 20 &&
+        fe060.method.style === "agile" &&
+        JSON.stringify(fe060.games) === JSON.stringify(["legends-arceus"]),
+      JSON.stringify(fe060)
     );
   }
 
@@ -1066,16 +1135,34 @@ async function runNamedCases() {
   // group's fallback pool outright, the PLA/LGPE mechanism). Bulbapedia
   // "Overqwil (Pokémon)": evolves after using Barb Barrage (a Strong Style
   // move) 20 times.
+  // M16-C RETIRED: the species-level "strong-style-move" trigger
+  // detection (old kind "strongStyleMove") is removed from evolution.ts
+  // -- the unified `useMoveStyle {move,count,style}` kind (item 5) is now
+  // sourced ONLY from form-evolutions.json row fe-034 (legends-arceus),
+  // applied by EvolutionChainView's overlay. Falls through to "unknown"
+  // here (the still-valid "known_move"/"use-move" cases below, resolving
+  // Overqwil's SV/Z-A methods, are UNAFFECTED by this removal).
   {
     const { chain } = await getChainForSpeciesId(211);
     const pla = filterChainForGen(chain, 8, "legends-arceus", "hisui", "legends-arceus", HISUI_DEX_IDS);
     const overqwil = findStage(pla, 904);
     check(
-      "Overqwil: PLA evolves via strongStyleMove barb-barrage x20 (not known_move, not use-move)",
-      overqwil?.method?.kind === "strongStyleMove" &&
-        overqwil.method.move === "barb-barrage" &&
-        overqwil.method.count === 20,
+      'Overqwil: PLA species-level resolver now falls through to "unknown" (strongStyleMove retired, see fe-034)',
+      overqwil?.method?.kind === "unknown",
       JSON.stringify(overqwil)
+    );
+    const fe034 = formEvolutionRows.find((r) => r.id === "fe-034");
+    check(
+      "fe-034 (form-evolutions.json) covers Hisuian Qwilfish -> Overqwil, useMoveStyle barb-barrage x20 strong, legends-arceus",
+      fe034?.from?.speciesId === 211 &&
+        fe034.from.form === "hisui" &&
+        fe034.to?.speciesId === 904 &&
+        fe034.method?.kind === "useMoveStyle" &&
+        fe034.method.move === "barb-barrage" &&
+        fe034.method.count === 20 &&
+        fe034.method.style === "strong" &&
+        JSON.stringify(fe034.games) === JSON.stringify(["legends-arceus"]),
+      JSON.stringify(fe034)
     );
   }
 
@@ -1925,7 +2012,24 @@ async function runSweep() {
 // constant (rather than deleted outright) so a REGRESSION back to
 // "unknown" for any species fails this gate loudly rather than silently
 // needing a new exception added.
-const UNKNOWN_KIND_EXCEPTIONS = new Set();
+// M16-C additions: four species whose species-level resolver was
+// INTENTIONALLY retired to "unknown" -- each is now sourced from a
+// form-evolutions.json row (applied by EvolutionChainView's UI-layer
+// overlay, which this script cannot exercise directly) instead of a
+// forms-not-modelled species-level workaround in evolution.ts:
+//   - 865 (Sirfetch'd) -- was "three-critical-hits" (only Galarian
+//     Farfetch'd evolves this way); see fe-022.
+//   - 867 (Runerigus) -- was "take-damage" (only Galarian Yamask evolves
+//     this way); see fe-021/fe-021b.
+//   - 899 (Wyrdeer) -- was the old species-level "agileStyleMove" kind,
+//     unified into the new "useMoveStyle" kind; see fe-060.
+//   - 904 (Overqwil) -- was the old species-level "strongStyleMove" kind
+//     under legends-arceus specifically (its scarlet-violet/legends-za
+//     methods are UNCHANGED, still resolve to real kinds, never hit
+//     "unknown"); see fe-034.
+// See the four corresponding named-case updates above (search "M16-C
+// RETIRED") for the direct assertions this pairs with.
+const UNKNOWN_KIND_EXCEPTIONS = new Set([865, 867, 899, 904]);
 
 // Every "location" slug encountered anywhere in the sweep must be a known
 // key of LOCATION_REGION -- otherwise a newly-appearing Gen V+ location

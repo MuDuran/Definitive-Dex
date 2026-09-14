@@ -45,8 +45,9 @@
 //
 // Run with: node scripts/verify-capabilities.mjs
 
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
@@ -63,20 +64,37 @@ const TMS_DIR = join(__dirname, "..", "src", "data", "tms");
 // no "@/" alias resolution or JSON import is ever attempted at runtime;
 // no alias-hook.mjs needed, same as verify-evolution.mjs's plain re-exec
 // of evolution.ts. ---
+// M16-C: also loads src/lib/forms.ts (real GAMES-array-driven form
+// resolver checks, see the "form resolvers" section below) -- unlike
+// games.ts, forms.ts has real runtime imports (@/data/*.json, ./dex,
+// ./sprites, ./learnsets), so the re-exec below ALSO carries
+// --import ./scripts/lib/alias-hook.mjs (harmless for games.ts, which
+// never resolves a "@/" specifier at all).
 async function loadGamesLib() {
   const modUrl = new URL("../src/lib/games.ts", import.meta.url);
+  const formsUrl = new URL("../src/lib/forms.ts", import.meta.url);
+  const guardUrl = new URL("../src/lib/battle-form-guard.ts", import.meta.url);
   try {
-    return await import(modUrl.href);
+    const games = await import(modUrl.href);
+    const forms = await import(formsUrl.href);
+    const guard = await import(guardUrl.href);
+    return { ...games, ...forms, ...guard };
   } catch (err) {
     const message = String(err && err.message ? err.message : err);
     const needsFlag =
       !process.env.__CAPABILITIES_VERIFY_REEXEC &&
-      /strip.?types|Unknown file extension|\.ts/i.test(message);
+      /strip.?types|Unknown file extension|\.ts|Cannot find package|MODULE_NOT_FOUND/i.test(message);
     if (needsFlag) {
       const result = spawnSync(
         process.execPath,
-        ["--experimental-strip-types", fileURLToPath(import.meta.url), ...process.argv.slice(2)],
-        { stdio: "inherit", env: { ...process.env, __CAPABILITIES_VERIFY_REEXEC: "1" } }
+        [
+          "--experimental-strip-types",
+          "--import",
+          "./scripts/lib/alias-hook.mjs",
+          fileURLToPath(import.meta.url),
+          ...process.argv.slice(2)
+        ],
+        { stdio: "inherit", cwd: join(__dirname, ".."), env: { ...process.env, __CAPABILITIES_VERIFY_REEXEC: "1" } }
       );
       process.exit(result.status ?? 1);
     }
@@ -84,7 +102,14 @@ async function loadGamesLib() {
   }
 }
 
-const { GAMES: LIVE_GAMES, gameHasAbilities } = await loadGamesLib();
+const {
+  GAMES: LIVE_GAMES,
+  gameHasAbilities,
+  formsForGame,
+  primaryFormForDex,
+  battleFormsForGame,
+  isBattleFormSlug
+} = await loadGamesLib();
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 // This gate makes no network calls at all -- OFFLINE is accepted (so
@@ -982,135 +1007,434 @@ if (regionMatch) {
 
 
 // ---------------------------------------------------------------------
-// M14-e1 review (nit a): src/lib/forms.ts's REGIONAL_FORM_CAVEAT_GAMES
-// table (which game ids get the hisuiForm/galarForm detail-page caveat)
-// replaces the `game.id === "sword" || game.id === "shield"` literal
-// that used to live directly in the pokemon/[id] page. Parsed the same
-// brace/regex-matching way this whole gate reads games.ts, so a future
-// edit to that table (or a game that should carry one of these caveats
-// but doesn't appear here) fails loudly instead of silently.
-// ---------------------------------------------------------------------
-
-// M15-A5 review round: REGIONAL_FORM_CAVEAT_GAMES's values are now
-// FormSet[] (an inline `["hisui"]`-style array literal for every entry
-// except scarlet/violet, which both reference the shared FORM_SET_ORDER
-// identifier -- `["paldea","hisui","galar","alola"]`, defined earlier in
-// the same file) rather than a single caveat-key string. This parser
-// resolves both shapes: an inline array literal is read directly; a bare
-// identifier is resolved by finding that identifier's own
-// `const NAME: FormSet[] = [...]` declaration earlier in the file.
-const FORMS_TS_PATH = join(__dirname, "..", "src", "lib", "forms.ts");
-const formsSource = readFileSync(FORMS_TS_PATH, "utf8");
-const caveatTableMatch = /REGIONAL_FORM_CAVEAT_GAMES[^{]*=\s*\{([\s\S]*?)\n\};/.exec(formsSource);
-check("REGIONAL_FORM_CAVEAT_GAMES table found in src/lib/forms.ts", !!caveatTableMatch);
-
-function resolveFormSetArrayLiteral(source, name) {
-  const m = new RegExp(`const ${name}(?::\\s*FormSet\\[\\])?\\s*=\\s*\\[([^\\]]*)\\]`).exec(source);
-  if (!m) return null;
-  return m[1]
-    .split(",")
-    .map((s) => s.trim().replace(/^"|"$/g, ""))
-    .filter(Boolean);
-}
-
-if (caveatTableMatch) {
-  const entryRe = /"?([a-zA-Z0-9-]+)"?:\s*(\[[^\]]*\]|[A-Za-z_][A-Za-z0-9_]*)/g;
-  const parsedCaveatTable = {};
-  let cm;
-  while ((cm = entryRe.exec(caveatTableMatch[1]))) {
-    const raw = cm[2];
-    let sets;
-    if (raw.startsWith("[")) {
-      sets = raw
-        .slice(1, -1)
-        .split(",")
-        .map((s) => s.trim().replace(/^"|"$/g, ""))
-        .filter(Boolean);
-    } else {
-      sets = resolveFormSetArrayLiteral(formsSource, raw);
-    }
-    parsedCaveatTable[cm[1]] = sets;
-  }
-  const EXPECTED_REGIONAL_FORM_CAVEAT_GAMES = {
-    "legends-arceus": ["hisui"],
-    sword: ["galar"],
-    shield: ["galar"],
-    sun: ["alola"],
-    moon: ["alola"],
-    "ultra-sun": ["alola"],
-    "ultra-moon": ["alola"],
-    scarlet: ["paldea", "hisui", "galar", "alola"],
-    violet: ["paldea", "hisui", "galar", "alola"],
-    "legends-za": ["hisui", "galar", "alola"]
-  };
-  check(
-    "REGIONAL_FORM_CAVEAT_GAMES has exactly the expected {gameId: FormSet[]} entries",
-    JSON.stringify(parsedCaveatTable, Object.keys(parsedCaveatTable).sort()) ===
-      JSON.stringify(EXPECTED_REGIONAL_FORM_CAVEAT_GAMES, Object.keys(EXPECTED_REGIONAL_FORM_CAVEAT_GAMES).sort()),
-    `got ${JSON.stringify(parsedCaveatTable)}`
-  );
-  for (const gameId of Object.keys(parsedCaveatTable)) {
-    check(`REGIONAL_FORM_CAVEAT_GAMES entry "${gameId}" exists in GAMES`, parsedById.has(gameId));
-  }
-}
-
-// ---------------------------------------------------------------------
-// M15-A5 review round (F6): gate FORM_SET_ORDER, GENERIC_CAVEAT_GAMES and
-// SINGLE_FORM_KEY's exact literal contents in src/lib/forms.ts, and
-// assert messages/en.json + messages/pt.json's `regionalFormNames` has
-// an entry for every FormSet ("alola"/"galar"/"hisui"/"paldea") -- a
-// missing adjective would otherwise only surface as a runtime
-// MISSING_MESSAGE the first time a multi-form species rendered under
-// Scarlet/Violet, not at gate time.
+// M16-C RETIREMENT: this section used to regex-parse src/lib/forms.ts's
+// REGIONAL_FORM_CAVEAT_GAMES/FORM_SET_ORDER/GENERIC_CAVEAT_GAMES/
+// SINGLE_FORM_KEY tables (the M14-e1/M15-A5 "regional-form caveat"
+// mechanism, since retired -- see forms.ts's own top-of-file comment)
+// and messages/*.json's `regionalFormNames` (also retired, along with
+// the caveats.hisuiForm/galarForm/alolaForm/regionalForm keys). Replaced
+// below with REAL, behavioral checks over the new M16-A/A2/B resolvers
+// (formsForGame/battleFormsForGame, the latter's returned entries
+// already carrying resolved formData), run against the REAL imported
+// GAMES array and dex-forms.json -- not text-parsed source, and
+// not duplicating verify-form-availability.mjs's own registry<->
+// dex-forms/mega-availability/gigantamax/form-evolutions slug-existence
+// cross-checks.
 // ---------------------------------------------------------------------
 {
-  const formSetOrderMatch = /const FORM_SET_ORDER: FormSet\[\] = \[([^\]]*)\]/.exec(formsSource);
-  check("FORM_SET_ORDER declaration found in src/lib/forms.ts", !!formSetOrderMatch);
-  const formSetOrder = formSetOrderMatch
-    ? formSetOrderMatch[1].split(",").map((s) => s.trim().replace(/^"|"$/g, ""))
-    : [];
-  check(
-    'FORM_SET_ORDER is exactly ["paldea", "hisui", "galar", "alola"]',
-    JSON.stringify(formSetOrder) === JSON.stringify(["paldea", "hisui", "galar", "alola"]),
-    `got ${JSON.stringify(formSetOrder)}`
-  );
+  const dexFormsPath = join(__dirname, "..", "src", "data", "forms", "dex-forms.json");
+  const dexForms = JSON.parse(readFileSync(dexFormsPath, "utf8"));
 
-  const genericCaveatMatch = /const GENERIC_CAVEAT_GAMES = new Set<GameId>\(\[([^\]]*)\]\)/.exec(formsSource);
-  check("GENERIC_CAVEAT_GAMES declaration found in src/lib/forms.ts", !!genericCaveatMatch);
-  const genericCaveatGames = genericCaveatMatch
-    ? genericCaveatMatch[1].split(",").map((s) => s.trim().replace(/^"|"$/g, "")).filter(Boolean)
-    : [];
-  check(
-    'GENERIC_CAVEAT_GAMES is exactly ["legends-za", "scarlet", "violet"]',
-    JSON.stringify([...genericCaveatGames].sort()) === JSON.stringify(["legends-za", "scarlet", "violet"]),
-    `got ${JSON.stringify(genericCaveatGames)}`
-  );
+  // 1. Every game whose own pokedex(es) carry at least one modeled
+  // (non-empty `species`) dex-forms entry actually resolves >= 1
+  // non-base form for at least one of those species via formsForGame --
+  // i.e. the resolver genuinely surfaces the form, not just the data
+  // file having a row for it.
+  let formBearingGamesChecked = 0;
+  for (const game of LIVE_GAMES) {
+    const candidateSpeciesIds = new Set();
+    for (const pokedexId of game.pokedexes) {
+      const dex = dexForms.dexes[pokedexId];
+      if (!dex) continue;
+      for (const speciesId of Object.keys(dex.species)) candidateSpeciesIds.add(Number(speciesId));
+    }
+    if (candidateSpeciesIds.size === 0) continue;
+    formBearingGamesChecked++;
+    let resolvedNonBase = false;
+    for (const speciesId of candidateSpeciesIds) {
+      if (formsForGame(speciesId, game).some((slug) => slug !== "base")) {
+        resolvedNonBase = true;
+        break;
+      }
+    }
+    check(
+      `${game.id}: formsForGame resolves >= 1 non-base form for at least one of its ${candidateSpeciesIds.size} dex-forms species`,
+      resolvedNonBase
+    );
+  }
+  check("at least one game was actually exercised by the formsForGame check above (not a vacuous pass)", formBearingGamesChecked > 0, `checked ${formBearingGamesChecked} games`);
 
-  const singleFormKeyMatch = /const SINGLE_FORM_KEY:[^=]*=\s*\{([\s\S]*?)\n\};/.exec(formsSource);
-  check("SINGLE_FORM_KEY declaration found in src/lib/forms.ts", !!singleFormKeyMatch);
-  const singleFormKey = {};
-  if (singleFormKeyMatch) {
-    const entryRe = /([a-zA-Z]+):\s*"([a-zA-Z]+)"/g;
-    let sm;
-    while ((sm = entryRe.exec(singleFormKeyMatch[1]))) singleFormKey[sm[1]] = sm[2];
+  // 2. Legends: Z-A Mega/Primal abilities always resolve to none (the
+  // Bulbapedia-cited "no Abilities in this game" rule, applied by
+  // formData -- see overrides/legends-za.json's `abilitiesRuleCitation`).
+  const zaGame = LIVE_GAMES.find((g) => g.id === "legends-za");
+  check('a "legends-za" game is registered (needed for check 2)', !!zaGame);
+  if (zaGame) {
+    const { megas } = battleFormsForGame(121, zaGame); // Starmie -- has a Mega under Z-A
+    check("legends-za: Starmie's Mega Evolution is resolved by battleFormsForGame", megas.length > 0, JSON.stringify(megas));
+    for (const mega of megas) {
+      check(
+        `legends-za: ${mega.slug}'s formData resolves abilities to an empty array (no Abilities in this game)`,
+        Array.isArray(mega.data?.abilities) && mega.data.abilities.length === 0,
+        JSON.stringify(mega.data)
+      );
+    }
+  }
+
+  // 3. Battle forms (Mega/Primal/Gigantamax) never leak into the
+  // switchable dex-forms list formsForGame produces -- grids (which
+  // render exactly that list's primary entry) must never receive one.
+  // Sampled against every species with a registered battle form, across
+  // every game that can reach that species at all.
+  const registryPath = join(__dirname, "..", "src", "data", "forms", "registry.json");
+  const registry = JSON.parse(readFileSync(registryPath, "utf8"));
+  const battleFormSlugs = new Set(
+    registry.filter((r) => r.kind === "mega" || r.kind === "primal" || r.kind === "gigantamax").map((r) => r.slug)
+  );
+  let battleFormLeak = null;
+  outer: for (const game of LIVE_GAMES) {
+    for (const pokedexId of game.pokedexes) {
+      const dex = dexForms.dexes[pokedexId];
+      if (!dex) continue;
+      for (const speciesId of Object.keys(dex.species).map(Number)) {
+        for (const slug of formsForGame(speciesId, game)) {
+          if (battleFormSlugs.has(slug)) {
+            battleFormLeak = { gameId: game.id, speciesId, slug };
+            break outer;
+          }
+        }
+      }
+    }
   }
   check(
-    "SINGLE_FORM_KEY is exactly {hisui: hisuiForm, galar: galarForm, alola: alolaForm} -- NO paldea entry (F5: paldea is unreachable, both its games are GENERIC_CAVEAT_GAMES)",
-    JSON.stringify(singleFormKey) === JSON.stringify({ hisui: "hisuiForm", galar: "galarForm", alola: "alolaForm" }),
-    `got ${JSON.stringify(singleFormKey)}`
+    "grids never receive a battle form: no game's formsForGame output ever includes a mega/primal/gigantamax slug",
+    battleFormLeak === null,
+    battleFormLeak ? JSON.stringify(battleFormLeak) : undefined
   );
 
-  const ALL_FORM_SETS = ["alola", "galar", "hisui", "paldea"];
+  // 4. M16-C review fix 9 (mutation-test gap): the reviewer's own
+  // mutation test showed check 3 above only proves the RESOLVER
+  // (formsForGame) never produces a battle-form slug -- it does NOT
+  // prove a CONSUMER (a grid, a card) would ever notice if some other
+  // code path handed one to it anyway (their mutation of DexGrid's old
+  // local `primaryFormFor` to return "meowth-gmax" sailed through
+  // unnoticed). PokemonCard.tsx now carries its own dev-time throw guard
+  // (src/lib/battle-form-guard.ts's isBattleFormSlug, deliberately
+  // dependency-free so the guard itself doesn't reopen fix 9's bundle-
+  // size problem) -- verified here BEHAVIORALLY against the real,
+  // current registry (every mega/primal/gigantamax slug must trip it,
+  // every regional/partner/alternate slug must not) and STRUCTURALLY
+  // (the guard is actually wired into PokemonCard's render path, not
+  // merely defined and unused).
+  {
+    const battleSlugs = registry.filter((r) => r.kind === "mega" || r.kind === "primal" || r.kind === "gigantamax").map((r) => r.slug);
+    const nonBattleSlugs = registry.filter((r) => r.kind !== "mega" && r.kind !== "primal" && r.kind !== "gigantamax").map((r) => r.slug);
+    const missedBattleSlugs = battleSlugs.filter((slug) => !isBattleFormSlug(slug));
+    const falsePositiveSlugs = nonBattleSlugs.filter((slug) => isBattleFormSlug(slug));
+    check(
+      `isBattleFormSlug catches all ${battleSlugs.length} registry mega/primal/gigantamax slugs`,
+      missedBattleSlugs.length === 0,
+      missedBattleSlugs.length ? `missed: ${missedBattleSlugs.join(", ")}` : undefined
+    );
+    check(
+      `isBattleFormSlug has 0 false positives among the ${nonBattleSlugs.length} regional/partner/alternate slugs`,
+      falsePositiveSlugs.length === 0,
+      falsePositiveSlugs.length ? `false positives: ${falsePositiveSlugs.join(", ")}` : undefined
+    );
+    // The exact reviewer scenario (M2b): DexGrid handing "meowth-gmax"
+    // straight to a card. Confirms the guard that would have caught it.
+    check('isBattleFormSlug("meowth-gmax") === true (the exact M2b mutation-test scenario)', isBattleFormSlug("meowth-gmax") === true);
+
+    const cardSource = readFileSync(join(__dirname, "..", "src", "components", "PokemonCard.tsx"), "utf8");
+    check(
+      "PokemonCard.tsx imports isBattleFormSlug from the dependency-free guard module",
+      /import\s*\{\s*isBattleFormSlug\s*\}\s*from\s*"@\/lib\/battle-form-guard"/.test(cardSource)
+    );
+    check(
+      "PokemonCard.tsx actually calls isBattleFormSlug and throws when it matches (wired in, not dead code)",
+      /isBattleFormSlug\(formSlug\)/.test(cardSource) && /throw new Error/.test(cardSource)
+    );
+    check(
+      "DexGrid.tsx sources PokemonCard's formSlug from the server-resolved formInfo prop (primaryFormForDex), not a local re-implementation",
+      /formSlug=\{formInfo\[e\.id\]\?\.formSlug/.test(readFileSync(join(__dirname, "..", "src", "components", "DexGrid.tsx"), "utf8"))
+    );
+
+    // M16-C review round 2 (fix F): the reviewer's mutation put a
+    // hardcoded "meowth-gmax" INSIDE the gen page's own buildFormInfo
+    // (the server-side function that actually feeds DexGrid's
+    // formInfo prop) -- every check above only exercises formsForGame,
+    // a DIFFERENT resolver buildFormInfo never calls, so none of them
+    // would have caught it (the gap the reviewer's mutation-test
+    // exposed: exit 0 at gate time, a runtime throw only because
+    // PokemonCard.tsx's OWN guard happened to catch it downstream).
+    // Two checks close that gap without needing a JSX/TSX loader (this
+    // script's alias-hook re-exec only strips TYPES, it cannot parse
+    // JSX, so gen/[genId]/page.tsx itself can't be imported as a real
+    // module the way forms.ts/games.ts are above):
+    //   (i) STRUCTURAL, on buildFormInfo's own extracted function body:
+    //       it must derive `formSlug` from a `primaryFormForDex(...)`
+    //       call (never a literal), and its body must contain NO
+    //       hardcoded slug matching the battle-form pattern anywhere
+    //       (this is what directly catches a "meowth-gmax" literal
+    //       mutated into the function, wherever it appears in the body);
+    //   (ii) BEHAVIORAL, on the REAL primaryFormForDex buildFormInfo
+    //       delegates to (per (i)): called for EVERY (species, pokedex)
+    //       pair dex-forms.json actually models, it must never return a
+    //       battle-form slug -- a real assertion against the exact
+    //       function the grid's data flows through, not just
+    //       formsForGame's independent resolver.
+    const genPageSource = readFileSync(
+      join(__dirname, "..", "src", "app", "[locale]", "gen", "[genId]", "page.tsx"),
+      "utf8"
+    );
+    const buildFormInfoMatch = genPageSource.match(
+      /function buildFormInfo\([^)]*\)[^{]*\{([\s\S]*?)\n\}/
+    );
+    check("gen/[genId]/page.tsx's buildFormInfo function found", !!buildFormInfoMatch);
+    const buildFormInfoBody = buildFormInfoMatch ? buildFormInfoMatch[1] : "";
+    check(
+      "buildFormInfo derives formSlug from a real primaryFormForDex(...) call, not a literal",
+      /const\s+formSlug\s*=\s*primaryFormForDex\(/.test(buildFormInfoBody)
+    );
+    const hardcodedBattleSlugMatch = buildFormInfoBody.match(/"[a-z0-9-]*-(?:mega(?:-x|-y|-z)?|primal|gmax)"/);
+    check(
+      "buildFormInfo's body contains no hardcoded mega/primal/gigantamax slug literal (the exact M16-C R2 reviewer mutation)",
+      !hardcodedBattleSlugMatch,
+      hardcodedBattleSlugMatch ? `found: ${hardcodedBattleSlugMatch[0]}` : undefined
+    );
+
+    let gridPrimaryFormLeak = null;
+    outerPrimary: for (const pokedexId of Object.keys(dexForms.dexes)) {
+      const dex = dexForms.dexes[pokedexId];
+      for (const speciesId of Object.keys(dex.species).map(Number)) {
+        const primary = primaryFormForDex(speciesId, pokedexId);
+        if (primary && isBattleFormSlug(primary)) {
+          gridPrimaryFormLeak = { pokedexId, speciesId, primary };
+          break outerPrimary;
+        }
+      }
+    }
+    check(
+      "primaryFormForDex (what buildFormInfo actually calls) never returns a battle-form slug, across every dex-forms.json dex/species pair",
+      gridPrimaryFormLeak === null,
+      gridPrimaryFormLeak ? JSON.stringify(gridPrimaryFormLeak) : undefined
+    );
+  }
+
+  // 5. M16-C review fix 5: Paldean Tauros' Blaze/Aqua breeds are
+  // version-exclusive within the shared `paldea` pokedex (Bulbapedia
+  // "Tauros (Pokémon)", revid 4610375) -- formsForGame must apply
+  // VERSION_EXCLUSIVE_FORMS, not just dex-forms.json's per-pokedex rows.
+  {
+    const scarletGame = LIVE_GAMES.find((g) => g.id === "scarlet");
+    const violetGame = LIVE_GAMES.find((g) => g.id === "violet");
+    check('"scarlet" and "violet" games are both registered (needed for check 5)', !!scarletGame && !!violetGame);
+    if (scarletGame && violetGame) {
+      const underScarlet = formsForGame(128, scarletGame);
+      const underViolet = formsForGame(128, violetGame);
+      check(
+        "Paldean Tauros: Blaze Breed is Scarlet-only",
+        underScarlet.includes("tauros-paldea-blaze-breed") && !underViolet.includes("tauros-paldea-blaze-breed"),
+        `scarlet=${JSON.stringify(underScarlet)} violet=${JSON.stringify(underViolet)}`
+      );
+      check(
+        "Paldean Tauros: Aqua Breed is Violet-only",
+        underViolet.includes("tauros-paldea-aqua-breed") && !underScarlet.includes("tauros-paldea-aqua-breed"),
+        `scarlet=${JSON.stringify(underScarlet)} violet=${JSON.stringify(underViolet)}`
+      );
+      check(
+        "Paldean Tauros: Combat Breed is in both",
+        underScarlet.includes("tauros-paldea-combat-breed") && underViolet.includes("tauros-paldea-combat-breed")
+      );
+    }
+  }
+
+  // 6. M16-C review fix 4: Gigantamax is per-FORM, not per-species --
+  // battleFormsForGame must not offer Gigantamax Meowth for the Galarian
+  // or Alolan form (Bulbapedia "Meowth (Pokémon)", revid 4626291:
+  // "Kantonian Meowth can Gigantamax...").
+  {
+    const swordGame = LIVE_GAMES.find((g) => g.id === "sword");
+    check('a "sword" game is registered (needed for check 6)', !!swordGame);
+    if (swordGame) {
+      const baseGmax = battleFormsForGame(52, swordGame, "base").gigantamax;
+      const galarGmax = battleFormsForGame(52, swordGame, "meowth-galar").gigantamax;
+      const alolaGmax = battleFormsForGame(52, swordGame, "meowth-alola").gigantamax;
+      check("Meowth: Gigantamax offered for the Kantonian/base form", baseGmax.length > 0, JSON.stringify(baseGmax));
+      check("Meowth: Gigantamax NOT offered for the Galarian form", galarGmax.length === 0, JSON.stringify(galarGmax));
+      check("Meowth: Gigantamax NOT offered for the Alolan form", alolaGmax.length === 0, JSON.stringify(alolaGmax));
+    }
+  }
+
+  // 7. The four retired caveat message keys, and regionalFormNames, are
+  // actually gone from both locales -- a regression here would mean a
+  // future edit resurrected dead strings this milestone deleted.
   for (const [label, path] of [
     ["messages/en.json", join(__dirname, "..", "messages", "en.json")],
     ["messages/pt.json", join(__dirname, "..", "messages", "pt.json")]
   ]) {
     const messages = JSON.parse(readFileSync(path, "utf8"));
-    const names = messages.regionalFormNames ?? {};
-    for (const set of ALL_FORM_SETS) {
-      check(`${label}'s regionalFormNames has a "${set}" entry`, typeof names[set] === "string" && names[set].length > 0);
+    check(`${label} has no "regionalFormNames" key (retired)`, !("regionalFormNames" in messages));
+    for (const key of ["hisuiForm", "galarForm", "alolaForm", "regionalForm", "hisuiDex", "zaMegas", "paldeaForm"]) {
+      check(`${label}'s caveats has no "${key}" key (retired)`, !(key in (messages.caveats ?? {})));
     }
-    check(`${label}'s caveats has NO "paldeaForm" key (F5: dead/unreachable)`, !("paldeaForm" in (messages.caveats ?? {})));
+  }
+}
+
+// ---------------------------------------------------------------------
+// 8. M16-C review item 10: form-evolutions.json COMPLETENESS check.
+//
+// For every non-battle, non-base registry form (kind regional/partner/
+// alternate) that is (a) available in >= 1 game (per dex-forms.json) and
+// (b) has >= 1 child in its species' cached PokeAPI evolution chain
+// (i.e. it isn't a genuinely terminal species), there must be either a
+// form-evolutions.json row whose `from` -- explicitly OR via the same
+// "bare row is a catch-all unless the form is claimed elsewhere" rule
+// EvolutionChainView.tsx's buildFormOverlay itself uses -- resolves to
+// this exact form, OR an explicit `to: null` suppression row for it.
+// Absent either, EvolutionChainView now renders NOTHING for that
+// transition rather than a false "does not evolve" claim (see its own
+// item-10 comments) -- this check is what actually SURFACES the gap
+// instead of letting it go silently unnoticed.
+//
+// Reads the PokeAPI cache DIRECTLY (readFileSync, the exact
+// `species-<id>.json` / `evo-<chainId>.json` keys scripts/verify-
+// evolution.mjs's own fetchJsonCached calls use, under the SAME
+// POKEAPI_CACHE_DIR / os.tmpdir()-based default) -- no network call of
+// its own, so it degrades to a per-species SKIP (never a FAIL) when a
+// cache entry is missing, per the coordinator's "offline-skippable"
+// instruction.
+// ---------------------------------------------------------------------
+{
+  const CACHE_DIR = process.env.POKEAPI_CACHE_DIR ?? join(tmpdir(), "pokedex-pokeapi-cache");
+  const registry = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "forms", "registry.json"), "utf8"));
+  const dexForms = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "forms", "dex-forms.json"), "utf8"));
+  const formEvolutionRows = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "forms", "form-evolutions.json"), "utf8")).rows;
+
+  function slugAvailableInAnyDex(slug) {
+    for (const dex of Object.values(dexForms.dexes)) {
+      for (const sp of Object.values(dex.species)) {
+        if (sp.rows.includes(slug)) return true;
+      }
+    }
+    for (const rows of Object.values(dexForms.extra ?? {})) {
+      if (rows.some((r) => r.slug === slug)) return true;
+    }
+    return false;
+  }
+
+  function findNodeForSpecies(node, speciesId) {
+    const m = node.species.url.match(/\/pokemon-species\/(\d+)\/?$/);
+    if (m && Number(m[1]) === speciesId) return node;
+    for (const child of node.evolves_to) {
+      const found = findNodeForSpecies(child, speciesId);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  // Returns {skip:true} when the cache doesn't have this species (no
+  // network fetch attempted), else {skip:false, hasChild}.
+  function speciesHasChildInCache(speciesId) {
+    const speciesPath = join(CACHE_DIR, `species-${speciesId}.json`);
+    if (!existsSync(speciesPath)) return { skip: true };
+    let species;
+    try {
+      species = JSON.parse(readFileSync(speciesPath, "utf8"));
+    } catch {
+      return { skip: true };
+    }
+    const m = species.evolution_chain?.url?.match(/\/evolution-chain\/(\d+)\/?$/);
+    if (!m) return { skip: true };
+    const chainPath = join(CACHE_DIR, `evo-${m[1]}.json`);
+    if (!existsSync(chainPath)) return { skip: true };
+    let data;
+    try {
+      data = JSON.parse(readFileSync(chainPath, "utf8"));
+    } catch {
+      return { skip: true };
+    }
+    const node = findNodeForSpecies(data.chain, speciesId);
+    if (!node) return { skip: false, hasChild: false };
+    return { skip: false, hasChild: node.evolves_to.length > 0 };
+  }
+
+  // Same explicit-form resolution EvolutionChainView.tsx's
+  // buildFormOverlay uses (M16-C review item 11: no catch-all guessing
+  // -- a row with no `from.form` means the base form and nothing else,
+  // never a wildcard for any other form) -- deliberately re-implemented
+  // here (not imported) since that file is a "use client" component
+  // this Node-only gate should not import.
+  function explicitFormOfFrom(from) {
+    const asForm = registry.find((r) => r.pokemonId === from.speciesId);
+    if (asForm) return { speciesId: asForm.speciesId, form: asForm.slug };
+    if (from.form) {
+      const candidateRows = registry.filter((r) => r.speciesId === from.speciesId);
+      // Mirrors EvolutionChainView.tsx's resolveRowFormSlug: `form`
+      // matches a region key, a KIND value (e.g. "partner"), or a bare
+      // slug/slug-suffix.
+      const match = candidateRows.find(
+        (r) => r.region === from.form || r.kind === from.form || r.slug === from.form || r.slug.endsWith(`-${from.form}`)
+      );
+      return { speciesId: from.speciesId, form: match ? match.slug : "base" };
+    }
+    return null;
+  }
+
+  // KNOWN, REPORTED gaps this check has ever found and the coordinator
+  // is routing to the M16-B data owner (form-evolutions.json is not
+  // mine to edit). EMPTY as of this session: the Galarian Ponyta gap
+  // (fe-070, "rapidash-galar" at level 40) and all 8 Alolan-form rows
+  // that used to be bare/untagged (fe-000/002/003/004/009/005/006/008 --
+  // now explicit `from.form`/`to.form: "alola"`, per item 11's "no
+  // catch-all guessing" ruling) landed in form-evolutions.json during
+  // this session and were confirmed resolved by re-running this exact
+  // check before finalising. Kept as a named, commented allowlist (same
+  // shape as UNKNOWN_KIND_EXCEPTIONS in scripts/verify-evolution.mjs) so
+  // a FUTURE gap has a documented place to land rather than silently
+  // passing -- the "still an actual gap" check right below fails loudly
+  // for any entry left here after its row is actually fixed.
+  const KNOWN_FORM_EVOLUTION_GAPS = new Set([]);
+
+  const nonBattleForms = registry.filter((r) => r.kind === "regional" || r.kind === "partner" || r.kind === "alternate");
+  let checkedCount = 0;
+  let skippedCount = 0;
+  const rawGaps = [];
+
+  for (const row of nonBattleForms) {
+    if (!slugAvailableInAnyDex(row.slug)) continue;
+    const { skip, hasChild } = speciesHasChildInCache(row.speciesId);
+    if (skip) {
+      skippedCount++;
+      continue;
+    }
+    if (!hasChild) continue; // terminal species -- nothing for any form to evolve into
+    checkedCount++;
+
+    const hasExplicitRow = formEvolutionRows.some((r) => {
+      const explicit = explicitFormOfFrom(r.from);
+      return explicit && explicit.speciesId === row.speciesId && explicit.form === row.slug;
+    });
+    const hasSuppression = formEvolutionRows.some((r) => {
+      if (r.to !== null) return false;
+      const explicit = explicitFormOfFrom(r.from);
+      return explicit && explicit.speciesId === row.speciesId && explicit.form === row.slug;
+    });
+
+    if (!hasExplicitRow && !hasSuppression) {
+      rawGaps.push({ slug: row.slug, speciesId: row.speciesId, kind: row.kind, region: row.region });
+    }
+  }
+
+  const newUnreportedGaps = rawGaps.filter((g) => !KNOWN_FORM_EVOLUTION_GAPS.has(g.slug));
+  check(
+    `form-evolutions.json completeness: every available, non-terminal regional/partner/alternate form has an EXPLICIT row (from.form/pokemonId naming it) or suppression, or a KNOWN_FORM_EVOLUTION_GAPS entry (checked ${checkedCount}, skipped ${skippedCount} for missing cache)`,
+    newUnreportedGaps.length === 0,
+    newUnreportedGaps.length
+      ? `NEW, UNREPORTED GAPS: ${newUnreportedGaps.map((g) => `${g.slug} (speciesId ${g.speciesId}, ${g.kind}${g.region ? "/" + g.region : ""})`).join("; ")}`
+      : undefined
+  );
+
+  // Anti-staleness guard: once form-evolutions.json gains ponyta-galar's
+  // row, this raw scan will no longer find it a gap -- fail loudly so
+  // the now-dead allowlist entry above gets removed, instead of quietly
+  // hiding a fixed gap forever.
+  const stillGapSlugs = new Set(rawGaps.map((g) => g.slug));
+  for (const slug of KNOWN_FORM_EVOLUTION_GAPS) {
+    check(
+      `KNOWN_FORM_EVOLUTION_GAPS entry "${slug}" is still an actual gap (remove it once form-evolutions.json is fixed)`,
+      stillGapSlugs.has(slug)
+    );
   }
 }
 

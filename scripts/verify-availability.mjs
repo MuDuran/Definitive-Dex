@@ -10,7 +10,14 @@ import { dexMembershipsForGame, highlightedDexMembershipsForGame, requestedDexFo
 import { availableSpeciesIdsForGame, existsInGame } from "@/lib/availability.ts";
 import { moveForGame, moveForGen, movesForGame } from "@/lib/moves.ts";
 
+// M16-C: this gate makes no network calls at all any more (the only
+// network-touching section -- the *-form-species.json live PokeAPI
+// re-derivation cross-checks -- was retired along with those fixtures,
+// see verify-capabilities.mjs's own retirement note). --offline /
+// VERIFY_OFFLINE are still accepted (so `npm run verify:offline` can
+// pass them to every gate uniformly) but have no effect here.
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+void OFFLINE;
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DATA_FILE = join(__dirname, "..", "src", "data", "species", "sword-shield-availability.json");
@@ -588,254 +595,24 @@ const SCARLET_VIOLET_CONFIG = {
 }
 
 // ---------------------------------------------------------------------
-// M14-e1 (hardened in the M14-e1 review, F1): hisui-form-species.json /
-// galar-form-species.json (the Hisuian/Galarian-form caveat mechanism).
+// M16-C RETIREMENT: this file used to carry three gates here --
+// hisui-form-species.json / galar-form-species.json (M14-e1), then
+// paldea-form-species.json (M15-A5) and alola-form-species.json (M15-A5
+// review round) -- validating the four *-form-species.json fixtures that
+// drove the old "regional-form caveat" mechanism (a banner saying "this
+// is really a different form; the data shown is the base form's").
 //
-// F1 finding: the ORIGINAL version of this gate re-derived its "live"
-// cross-check with the exact same `.endsWith("-hisui"/"-galar")`
-// predicate the seeder itself used -- so it could never catch a bug IN
-// that predicate (and didn't: it missed Darmanitan/555, whose varieties
-// are "darmanitan-galar-standard"/"darmanitan-galar-zen", not something
-// ending in "-galar"). This gate is now genuinely independent: its pinned
-// assertion is checked against scripts/fixtures/regional-forms-<date>.json,
-// a FROZEN enumeration of Bulbapedia's "Regional form" article's own list
-// table (parsed from that page's wikitext by a human/one-off script run,
-// not by re-running the seeder's PokeAPI-varieties predicate) intersected
-// with the relevant dex id sets. The live PokeAPI re-derivation below
-// (skippable with --offline) is a THIRD, corroborating source using the
-// corrected segment-boundary predicate -- kept because it catches PokeAPI
-// data churn the frozen fixture wouldn't, but no longer the only check.
-// ---------------------------------------------------------------------
-{
-  const hisuiFormPath = join(__dirname, "..", "src", "data", "forms", "hisui-form-species.json");
-  const galarFormPath = join(__dirname, "..", "src", "data", "forms", "galar-form-species.json");
-  const hisuiForm = JSON.parse(readFileSync(hisuiFormPath, "utf8"));
-  const galarForm = JSON.parse(readFileSync(galarFormPath, "utf8"));
-  const hisuiFormIds = hisuiForm.map((e) => e.id);
-
-  const isSortedUniqueIntArray = (arr) =>
-    Array.isArray(arr) && arr.every(Number.isInteger) && arr.every((id, i) => i === 0 || arr[i - 1] < id);
-  check(
-    "hisui-form-species.json is an array of {id, variety}, sorted/deduplicated by id",
-    Array.isArray(hisuiForm) &&
-      hisuiForm.every((e) => Number.isInteger(e.id) && typeof e.variety === "string" && e.variety.length > 0) &&
-      isSortedUniqueIntArray(hisuiFormIds)
-  );
-  check(
-    "every hisui-form-species.json variety contains a 'hisui' name segment (matches the seeder's corrected predicate)",
-    hisuiForm.every((e) => /(^|-)hisui(-|$)/.test(e.variety)),
-    `offenders=${JSON.stringify(hisuiForm.filter((e) => !/(^|-)hisui(-|$)/.test(e.variety)))}`
-  );
-  check("galar-form-species.json is a sorted, deduplicated array of ids", isSortedUniqueIntArray(galarForm));
-
-  const hisuiDex = JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "dex", "hisui.json"), "utf8"));
-  const hisuiDexIds = new Set(hisuiDex.map((e) => e.id));
-  const galarDexIds = new Set(
-    ["galar", "isle-of-armor", "crown-tundra"].flatMap((f) =>
-      JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "dex", `${f}.json`), "utf8")).map((e) => e.id)
-    )
-  );
-
-  // Independent source: the frozen Bulbapedia fixture, intersected with
-  // the relevant dex id sets (a Bulbapedia-listed regional form whose
-  // species isn't in this project's dex data shouldn't be expected to
-  // appear in the seeded file either -- see F1's discussion).
-  const FIXTURE_PATH = join(__dirname, "fixtures", "regional-forms-2026-09-13.json");
-  const fixture = JSON.parse(readFileSync(FIXTURE_PATH, "utf8"));
-  check("regional-forms fixture is present and has a source URL + capture date", !!fixture.source && !!fixture.captureDate);
-  const expectedHisuiFromFixture = fixture.hisuiFormSpeciesIds.filter((id) => hisuiDexIds.has(id));
-  const expectedGalarFromFixture = fixture.galarFormSpeciesIds.filter((id) => galarDexIds.has(id));
-  check(
-    "hisui-form-species.json ids equal the Bulbapedia fixture ∩ hisui.json (independent source)",
-    sameSet(new Set(hisuiFormIds), new Set(expectedHisuiFromFixture)),
-    `got=${JSON.stringify(hisuiFormIds)} fixture∩dex=${JSON.stringify(expectedHisuiFromFixture)}`
-  );
-  check(
-    "galar-form-species.json ids equal the Bulbapedia fixture ∩ the three Galar dexes (independent source)",
-    sameSet(new Set(galarForm), new Set(expectedGalarFromFixture)),
-    `got=${JSON.stringify(galarForm)} fixture∩dex=${JSON.stringify(expectedGalarFromFixture)}`
-  );
-  // Named regression check for the specific F1 bug (Darmanitan/555).
-  check("galar-form-species.json includes Darmanitan (555) -- the F1 regression", galarForm.includes(555));
-
-  // Every id in these lists must actually be a member of the relevant
-  // dex(es) -- a stale id (species removed from the dex, or never
-  // belonged) would misfire the detail-page caveat for a game where the
-  // species doesn't even appear.
-  check(
-    "every hisui-form-species.json id is a member of src/data/dex/hisui.json",
-    hisuiFormIds.every((id) => hisuiDexIds.has(id)),
-    `offenders=${JSON.stringify(hisuiFormIds.filter((id) => !hisuiDexIds.has(id)))}`
-  );
-  check(
-    "every galar-form-species.json id is a member of one of the three Galar dexes",
-    galarForm.every((id) => galarDexIds.has(id)),
-    `offenders=${JSON.stringify(galarForm.filter((id) => !galarDexIds.has(id)))}`
-  );
-
-  if (OFFLINE) {
-    report.push("SKIPPED (offline): hisui/galar-form-species live PokeAPI re-derivation cross-check");
-  } else {
-    // Corrected segment-boundary predicate (matches scripts/seed-form-
-    // species.mjs's fix) -- NOT `.endsWith(...)`, so this re-derivation
-    // itself would have caught the F1 bug rather than reproducing it.
-    const rederiveFormIds = async (ids, segment) => {
-      const regex = new RegExp(`(^|-)${segment}(-|$)`);
-      const found = [];
-      let idx = 0;
-      const list = Array.from(ids);
-      async function worker() {
-        while (idx < list.length) {
-          const id = list[idx++];
-          const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
-          if (!res.ok) continue;
-          const species = await res.json();
-          if (species.varieties.some((v) => regex.test(v.pokemon.name))) found.push(id);
-        }
-      }
-      await Promise.all(Array.from({ length: 8 }, worker));
-      return found.sort((a, b) => a - b);
-    };
-    const liveHisui = await rederiveFormIds(hisuiDexIds, "hisui");
-    const liveGalar = await rederiveFormIds(galarDexIds, "galar");
-    check(
-      "live PokeAPI re-derivation (corrected predicate) of hisui-form-species matches the committed file",
-      sameSet(new Set(liveHisui), new Set(hisuiFormIds)),
-      `live=${JSON.stringify(liveHisui)} committed=${JSON.stringify(hisuiFormIds)}`
-    );
-    check(
-      "live PokeAPI re-derivation (corrected predicate) of galar-form-species matches the committed file",
-      sameSet(new Set(liveGalar), new Set(galarForm)),
-      `live=${JSON.stringify(liveGalar)} committed=${JSON.stringify(galarForm)}`
-    );
-  }
-}
-
-// ---------------------------------------------------------------------
-// M15-A5: paldea-form-species.json (the Paldean-form caveat mechanism),
-// same shape/gate pattern as the hisui/galar block above.
-// ---------------------------------------------------------------------
-{
-  const paldeaFormPath = join(__dirname, "..", "src", "data", "forms", "paldea-form-species.json");
-  const paldeaForm = JSON.parse(readFileSync(paldeaFormPath, "utf8"));
-  const isSortedUniqueIntArray = (arr) =>
-    Array.isArray(arr) && arr.every(Number.isInteger) && arr.every((id, i) => i === 0 || arr[i - 1] < id);
-  check("paldea-form-species.json is a sorted, deduplicated array of ids", isSortedUniqueIntArray(paldeaForm));
-
-  const svDexIds = new Set(
-    ["paldea", "kitakami", "blueberry"].flatMap((f) =>
-      JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "dex", `${f}.json`), "utf8")).map((e) => e.id)
-    )
-  );
-
-  const FIXTURE_PATH = join(__dirname, "fixtures", "regional-forms-2026-09-13.json");
-  const fixture = JSON.parse(readFileSync(FIXTURE_PATH, "utf8"));
-  const expectedPaldeaFromFixture = (fixture.paldeaFormSpeciesIds ?? []).filter((id) => svDexIds.has(id));
-  check(
-    "paldea-form-species.json ids equal the Bulbapedia fixture ∩ the three SV dexes (independent source)",
-    sameSet(new Set(paldeaForm), new Set(expectedPaldeaFromFixture)),
-    `got=${JSON.stringify(paldeaForm)} fixture∩dex=${JSON.stringify(expectedPaldeaFromFixture)}`
-  );
-  check(
-    "every paldea-form-species.json id is a member of one of the three SV dexes",
-    paldeaForm.every((id) => svDexIds.has(id)),
-    `offenders=${JSON.stringify(paldeaForm.filter((id) => !svDexIds.has(id)))}`
-  );
-  check("paldea-form-species.json includes Wooper (194)", paldeaForm.includes(194));
-  check("paldea-form-species.json includes Tauros (128)", paldeaForm.includes(128));
-
-  if (OFFLINE) {
-    report.push("SKIPPED (offline): paldea-form-species live PokeAPI re-derivation cross-check");
-  } else {
-    const regex = /(^|-)paldea(-|$)/;
-    const found = [];
-    const list = Array.from(svDexIds).sort((a, b) => a - b);
-    let idx = 0;
-    async function worker() {
-      while (idx < list.length) {
-        const id = list[idx++];
-        const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
-        if (!res.ok) continue;
-        const species = await res.json();
-        if (species.varieties.some((v) => regex.test(v.pokemon.name))) found.push(id);
-      }
-    }
-    await Promise.all(Array.from({ length: 8 }, worker));
-    const livePaldea = found.sort((a, b) => a - b);
-    check(
-      "live PokeAPI re-derivation of paldea-form-species matches the committed file",
-      sameSet(new Set(livePaldea), new Set(paldeaForm)),
-      `live=${JSON.stringify(livePaldea)} committed=${JSON.stringify(paldeaForm)}`
-    );
-  }
-}
-
-// ---------------------------------------------------------------------
-// M15-A5 review round: alola-form-species.json (the Alolan-form caveat
-// mechanism, closing the shipped Sun/Moon/Ultra Sun/Ultra Moon gap and
-// extending to Scarlet/Violet's Terarium). Unlike hisui/galar/paldea
-// above, this file is the FULL, un-intersected 18-id list (it serves two
-// different game families with two different dex unions) -- so its
-// fixture cross-check intersects against the SAME dex union the seeder
-// used (original-alola/updated-alola/letsgo-kanto/paldea/kitakami/
-// blueberry), not a single game's own dex.
-// ---------------------------------------------------------------------
-{
-  const alolaFormPath = join(__dirname, "..", "src", "data", "forms", "alola-form-species.json");
-  const alolaForm = JSON.parse(readFileSync(alolaFormPath, "utf8"));
-  const isSortedUniqueIntArray = (arr) =>
-    Array.isArray(arr) && arr.every(Number.isInteger) && arr.every((id, i) => i === 0 || arr[i - 1] < id);
-  check("alola-form-species.json is a sorted, deduplicated array of ids", isSortedUniqueIntArray(alolaForm));
-
-  const alolaCandidateDexIds = new Set(
-    ["original-alola", "updated-alola", "letsgo-kanto", "paldea", "kitakami", "blueberry"].flatMap((f) =>
-      JSON.parse(readFileSync(join(__dirname, "..", "src", "data", "dex", `${f}.json`), "utf8")).map((e) => e.id)
-    )
-  );
-
-  const FIXTURE_PATH2 = join(__dirname, "fixtures", "regional-forms-2026-09-13.json");
-  const fixture2 = JSON.parse(readFileSync(FIXTURE_PATH2, "utf8"));
-  const expectedAlolaFromFixture = (fixture2.alolaFormSpeciesIds ?? []).filter((id) => alolaCandidateDexIds.has(id));
-  check(
-    "alola-form-species.json ids equal the Bulbapedia fixture ∩ the Alola-form candidate dex union (independent source)",
-    sameSet(new Set(alolaForm), new Set(expectedAlolaFromFixture)),
-    `got=${JSON.stringify(alolaForm)} fixture∩dex=${JSON.stringify(expectedAlolaFromFixture)}`
-  );
-  check(
-    "every alola-form-species.json id is a member of the Alolan-form candidate dex union",
-    alolaForm.every((id) => alolaCandidateDexIds.has(id)),
-    `offenders=${JSON.stringify(alolaForm.filter((id) => !alolaCandidateDexIds.has(id)))}`
-  );
-  check("alola-form-species.json does NOT include Pikachu (25) -- the cap-form false positive", !alolaForm.includes(25));
-  check("alola-form-species.json includes Alolan Exeggutor's national id (103)", alolaForm.includes(103));
-
-  if (OFFLINE) {
-    report.push("SKIPPED (offline): alola-form-species live PokeAPI re-derivation cross-check");
-  } else {
-    const regex = /(^|-)alola(-|$)/;
-    const found = [];
-    const list = Array.from(alolaCandidateDexIds)
-      .filter((id) => id !== 25)
-      .sort((a, b) => a - b);
-    let idx = 0;
-    async function worker() {
-      while (idx < list.length) {
-        const id = list[idx++];
-        const res = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${id}`);
-        if (!res.ok) continue;
-        const species = await res.json();
-        if (species.varieties.some((v) => regex.test(v.pokemon.name))) found.push(id);
-      }
-    }
-    await Promise.all(Array.from({ length: 8 }, worker));
-    const liveAlola = found.sort((a, b) => a - b);
-    check(
-      "live PokeAPI re-derivation of alola-form-species (Pikachu excluded) matches the committed file",
-      sameSet(new Set(liveAlola), new Set(alolaForm)),
-      `live=${JSON.stringify(liveAlola)} committed=${JSON.stringify(alolaForm)}`
-    );
-  }
-}
+// M16-A/A2/B's registry.json + dex-forms.json + gen{6-9}.json now model
+// the REAL form data those fixtures used to gesture at, and
+// scripts/verify-forms.mjs / verify-form-availability.mjs are their own
+// dedicated gates (registry <-> live PokeAPI/Showdown/Bulbapedia,
+// dex-forms <-> the per-dex wikitext fixtures) -- a strictly stronger
+// replacement, not a narrower one: those gates check the actual per-form
+// types/stats/abilities/sprites/moves data itself, not just "which
+// species have SOME kind of form". The four *-form-species.json files
+// and scripts/seed-form-species.mjs are deleted (see docs/HANDOFF.md's
+// M16-C record); this section goes with them rather than being pointed
+// at nonexistent files.
 
 console.log(report.join("\n"));
 console.log(`\n${report.length} checks run`);

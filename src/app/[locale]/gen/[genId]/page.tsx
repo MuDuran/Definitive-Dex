@@ -1,13 +1,39 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
-import { DexGrid } from "@/components/DexGrid";
+import { DexGrid, type DexGridFormInfo } from "@/components/DexGrid";
 import { DexTabs } from "@/components/DexTabs";
 import { TmList } from "@/components/gen/TmList";
 import { movesForGame, zaMovesForGame } from "@/lib/moves";
 import { typesForGen } from "@/lib/type-chart";
-import { GENERATIONS, resolveGame, gameQuery, type Generation } from "@/lib/games";
-import { POKEDEX_REGION_KEY, resolveDex } from "@/lib/dex";
+import { GENERATIONS, resolveGame, gameQuery, type Generation, type Game } from "@/lib/games";
+import { POKEDEX_REGION_KEY, resolveDex, DEX_DATA, type PokedexId } from "@/lib/dex";
+import { primaryFormForDex, formData, formSpriteForGame, formLabel } from "@/lib/forms";
+import { pokemonTypesForGen } from "@/lib/history";
+import { spriteForGame } from "@/lib/sprites";
+
+// M16-C review fix 9 (bundle size): resolves every entry's primary form
+// (+ its form-aware types, sprite and label) HERE, on the server -- this
+// page is a plain server component, so importing src/lib/forms.ts (the
+// registry/dex-forms/mega-availability/gen6-9/citation-heavy data layer,
+// ~575 KB uncompressed) costs nothing in the browser. DexGrid/PokemonCard
+// receive only the small, per-species RESULT of that resolution as
+// props, so they no longer need to import forms.ts themselves at all.
+function buildFormInfo(pokedex: PokedexId, game: Game, gen: number, locale: "en" | "pt"): Record<number, DexGridFormInfo> {
+  const info: Record<number, DexGridFormInfo> = {};
+  for (const entry of DEX_DATA[pokedex]) {
+    const formSlug = primaryFormForDex(entry.id, pokedex) ?? "base";
+    const isForm = formSlug !== "base";
+    const data = isForm ? formData(formSlug, game) : null;
+    info[entry.id] = {
+      formSlug,
+      types: data ? data.types : pokemonTypesForGen(entry.id, gen, entry.types),
+      label: isForm ? formLabel(formSlug, locale) : "",
+      sprite: isForm ? (formSpriteForGame(formSlug, game) ?? spriteForGame(entry.id, game)) : spriteForGame(entry.id, game)
+    };
+  }
+  return info;
+}
 
 // Regional dex page: the Pokédex grid, TM/HM table, and link cards to
 // the moves catalog and type chart subpages.
@@ -70,13 +96,20 @@ export default async function GenPage(
 
       <DexTabs />
 
-      {activeDex === "hisui" && (
-        <p className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {t("caveats.hisuiDex")}
-        </p>
-      )}
+      {/* M16-C: the "hisuiDex" caveat (this list shows base-form data)
+          is retired -- DexGrid now renders each species' real PRIMARY
+          form (sprite/types/label chip) for the arriving dex, per
+          src/lib/forms.ts's primaryFormForDex, so the old banner would
+          be actively wrong here (Hisuian Growlithe's card really does
+          show Fire/Rock and a "Hisuian Form" chip, not base-form data). */}
 
-      <DexGrid key={activeDex} gen={gen} pokedex={activeDex} game={activeGame} />
+      <DexGrid
+        key={activeDex}
+        gen={gen}
+        pokedex={activeDex}
+        game={activeGame}
+        formInfo={buildFormInfo(activeDex, activeGame, gen, locale as "en" | "pt")}
+      />
 
       <TmList game={activeGame} />
 

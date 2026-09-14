@@ -7,6 +7,27 @@ import { DEX_DATA, type DexEntry, type PokedexId } from "@/lib/dex";
 import { pokemonTypesForGen } from "@/lib/history";
 import type { Game } from "@/lib/games";
 
+// M16-C review fix 9 (bundle size): form resolution (primary form,
+// form-aware types, sprite, label) is now computed SERVER-SIDE by the
+// page component (gen/[genId]/page.tsx, via src/lib/forms.ts) and
+// handed to this "use client" component as a plain per-species lookup
+// -- DexGrid itself no longer imports forms.ts, so its ~575 KB of
+// committed data (registry/dex-forms/mega-availability/gen6-9/citation
+// prose) no longer ships to the browser just to render a grid. A
+// species missing from the map (shouldn't happen -- the page builds one
+// entry per DEX_DATA row) falls back to "base" + species-level types,
+// matching this component's pre-M16-C behavior exactly.
+export interface DexGridFormInfo {
+  formSlug: string;
+  types: string[];
+  label: string;
+  sprite: string | null;
+}
+
+function effectiveTypes(e: DexEntry, gen: number, formInfo: Record<number, DexGridFormInfo>): string[] {
+  return formInfo[e.id]?.types ?? pokemonTypesForGen(e.id, gen, e.types);
+}
+
 const PAGE_SIZE = 24;
 
 const fieldCls =
@@ -21,11 +42,13 @@ const fieldCls =
 export function DexGrid({
   gen,
   pokedex,
-  game
+  game,
+  formInfo
 }: {
   gen: number;
   pokedex: PokedexId;
   game: Game;
+  formInfo: Record<number, DexGridFormInfo>;
 }) {
   const t = useTranslations();
   const entries: DexEntry[] = DEX_DATA[pokedex];
@@ -37,15 +60,15 @@ export function DexGrid({
   const presentTypes = useMemo(() => {
     const set = new Set<string>();
     for (const e of entries) {
-      for (const ty of pokemonTypesForGen(e.id, gen, e.types)) set.add(ty);
+      for (const ty of effectiveTypes(e, gen, formInfo)) set.add(ty);
     }
     return [...set].sort();
-  }, [entries, gen]);
+  }, [entries, gen, formInfo]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return entries.filter((e) => {
-      if (type !== "all" && !pokemonTypesForGen(e.id, gen, e.types).includes(type)) return false;
+      if (type !== "all" && !effectiveTypes(e, gen, formInfo).includes(type)) return false;
       if (!q) return true;
       // A purely numeric query matches this dex's entry number or the
       // national id.
@@ -55,7 +78,7 @@ export function DexGrid({
       }
       return e.name.replace(/-/g, " ").includes(q);
     });
-  }, [entries, query, type, gen]);
+  }, [entries, query, type, gen, formInfo]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, pages);
@@ -139,7 +162,10 @@ export function DexGrid({
               key={e.id}
               entry={e}
               game={game}
-              types={pokemonTypesForGen(e.id, gen, e.types)}
+              types={effectiveTypes(e, gen, formInfo)}
+              formSlug={formInfo[e.id]?.formSlug ?? "base"}
+              sprite={formInfo[e.id]?.sprite ?? null}
+              label={formInfo[e.id]?.label}
             />
           ))}
         </div>

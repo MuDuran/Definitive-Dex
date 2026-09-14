@@ -516,8 +516,6 @@ export interface EvoMethod {
     | "damageTaken"
     | "levelDay"
     | "levelNight"
-    | "agileStyleMove"
-    | "strongStyleMove"
     | "recoilDamage"
     | "useItemFullMoon"
     | "useItemDay"
@@ -528,6 +526,17 @@ export interface EvoMethod {
     | "levelMultiplayer"
     | "steps"
     | "levelBattle"
+    // M16-C (item 5): two new curated-row-only kinds below -- evolution.ts's
+    // own methodFromDetail never PRODUCES either of these (no PokeAPI
+    // trigger maps to them) -- they exist purely as the shape
+    // EvolutionChainView's form-evolutions overlay constructs from a
+    // row's own `method` field (src/data/forms/form-evolutions.json).
+    // Retired in the same commit: the old species-level agile/strong
+    // style-move kinds (see the REMOVED comment above methodFromDetail)
+    // -- their two cases are now unified into the first kind below, with
+    // an explicit `style` field instead of two separate kind literals.
+    | "useMoveStyle"
+    | "landHitsWithMove"
     | "unknown";
   level?: number;
   item?: string;
@@ -542,9 +551,20 @@ export interface EvoMethod {
   affection?: number;
   hits?: number;
   damage?: number;
-  // agileStyleMove / strongStyleMove: `move` is the used_move slug,
-  // `count` is min_move_count (both PokeAPI Legends: Arceus fields).
+  // useMoveStyle/landHitsWithMove/useMove: `move` is the used_move slug,
+  // `count` is min_move_count (or the curated row's own count for
+  // landHitsWithMove, which PokeAPI doesn't tag with a trigger at all).
   count?: number;
+  // useMoveStyle only: which Legends: Arceus move style this transition
+  // requires -- drives evolutionMethods.useMoveStyle's {style} param.
+  style?: "agile" | "strong";
+  // M16-C (item 5): optional on ANY method -- a curated row's own
+  // "this changed as of game patch X" qualifier (e.g. form-evolutions.json
+  // fe-035's Overqwil-under-Scarlet/Violet row, patch "3.0.0"). Never
+  // produced by methodFromDetail (PokeAPI has no patch-version field);
+  // only ever set by EvolutionChainView's overlay from a row's own
+  // `patch` field.
+  patch?: string;
 }
 
 export interface EvoStage {
@@ -555,6 +575,15 @@ export interface EvoStage {
   // Additional source-backed ways to reach this same species-level stage.
   // Present only for the narrowly modelled Kubfu -> Urshifu tower choice.
   alternatives?: EvoMethod[];
+  // M16-C: the species id of the stage this one evolved FROM (null for
+  // roots) -- `columns` is a flat per-depth breadth-first structure with
+  // no other way to recover which parent produced which child once
+  // multiple parents/children are in play at the same depth (e.g. a
+  // branching chain). Added so EvolutionChainView's form-evolutions
+  // overlay can look up a form-evolutions.json row by the EXACT
+  // (parentSpeciesId, stage.speciesId) pair, not just "some species at
+  // the previous depth".
+  parentSpeciesId: number | null;
 }
 
 function speciesIdFromUrl(url: string): number {
@@ -971,22 +1000,36 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
 
   const trigger = detail.trigger?.name;
 
-  // Generation VIII's form-dependent methods are represented by PokeAPI as
-  // custom triggers with no item/quantity fields. Keep the UI species-level
-  // (full form modeling is deferred) but preserve the actionable caveat.
+  // Milcery(853)->Alcremie(869): "spin" custom trigger, no form dependency
+  // (Alcremie's cream/color varieties are cosmetic, out of M16 scope per
+  // the forms plan) -- kept as a species-level rule, unlike the two
+  // REMOVED cases below, because no form-evolutions.json row models it.
   if (trigger === "spin") {
     return { kind: "spin", item: targetSpeciesId === 869 ? "sweet" : undefined };
   }
-  if (trigger === "three-critical-hits") {
-    return { kind: "criticalHits", hits: 3 };
-  }
-  if (trigger === "take-damage") {
-    return {
-      kind: "damageTaken",
-      damage: detail.min_damage_taken ?? 49,
-      location: targetSpeciesId === 867 ? "dusty-bowl" : undefined
-    };
-  }
+
+  // M16-C REMOVED (form-evolutions.json now covers these, source-backed
+  // and form-gated, applied by EvolutionChainView's overlay):
+  //   - "three-critical-hits" (Galarian Farfetch'd(83,form:galar)->
+  //     Sirfetch'd(865)) -- was rendered for EVERY Farfetch'd regardless
+  //     of form, which is false: only the Galarian variety evolves this
+  //     way. Now src/data/forms/form-evolutions.json row fe-022 (games
+  //     sword/shield, kind criticalHits) supplies the real, form-gated
+  //     answer; this species-level resolver intentionally falls through
+  //     to `unknown` below (see UNKNOWN_KIND_EXCEPTIONS in
+  //     scripts/verify-evolution.mjs for the species-level acknowledgment
+  //     that species 865 is now sourced elsewhere).
+  //   - "take-damage" (Galarian Yamask(562,form:galar)->Runerigus(867))
+  //     -- same shape/reasoning: only the Galarian variety evolves this
+  //     way, not the Unovan one (which trades into Cofagrigus instead,
+  //     unaffected). Now form-evolutions.json rows fe-021 (sword/shield)
+  //     and fe-021b (legends-za, "coulant-waterway" instead of
+  //     "dusty-bowl") supply the real, form-gated, per-game answer.
+  // Both used to hardcode a species id inside this generic function
+  // (targetSpeciesId === 867's `location: "dusty-bowl"`) specifically
+  // because there was no other way to know it was the Galarian variety --
+  // the exact kind of forms-not-modelled workaround this milestone
+  // retires.
 
   // Kubfu's Isle of Armor evolution is represented by custom triggers
   // rather than a normal item/location field. Treat the selected tower as
@@ -1000,30 +1043,20 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
     return { kind: "shed" };
   }
 
-  // Legends: Arceus's Agile Style / Strong Style move-mastery triggers.
-  // Live-confirmed 2026-09-12: Stantler(234)->Wyrdeer(899) is
-  // agile-style-move / used_move psyshield-bash / min_move_count 20;
-  // Qwilfish(211)->Overqwil(904) is strong-style-move / used_move
-  // barb-barrage / min_move_count 20 (that species also carries a
-  // scarlet-violet known_move detail and a legends-za use-move detail on
-  // the same target -- both are excluded here because they use different
-  // triggers, and are excluded from every Gen VIII game's chain because
-  // pickDetail's nearest-gen fallback caps at vgGen <= 8, which excludes
-  // gen 9's scarlet-violet and the untagged/unmapped legends-za group).
-  if (trigger === "agile-style-move") {
-    return {
-      kind: "agileStyleMove",
-      move: detail.used_move?.name,
-      count: detail.min_move_count ?? undefined
-    };
-  }
-  if (trigger === "strong-style-move") {
-    return {
-      kind: "strongStyleMove",
-      move: detail.used_move?.name,
-      count: detail.min_move_count ?? undefined
-    };
-  }
+  // M16-C REMOVED: Legends: Arceus's Agile Style / Strong Style
+  // move-mastery triggers ("agile-style-move"/"strong-style-move") used
+  // to be modelled here as species-level kinds "agileStyleMove"/
+  // "strongStyleMove" for exactly two species -- Stantler(234)->
+  // Wyrdeer(899) and Qwilfish(211,form:hisui)->Overqwil(904) -- both now
+  // curated as form-evolutions.json rows (fe-060, fe-034) using the
+  // unified `useMoveStyle {move,count,style}` kind (item 5 of the M16
+  // brief), applied by EvolutionChainView's overlay. Wyrdeer isn't a
+  // "form" species at all (the row's `from` has no `form` field, so the
+  // overlay applies it unconditionally) -- it moved here anyway because
+  // the OLD species-level "agileStyleMove" kind is retired in favor of
+  // the new unified kind, not because Stantler needed form-gating.
+  // Falls through to `unknown` below; both species are acknowledged in
+  // scripts/verify-evolution.mjs's UNKNOWN_KIND_EXCEPTIONS.
 
   // Legends: Arceus's recoil-damage trigger. Live-confirmed 2026-09-12:
   // Basculin(550, white-striped form)->Basculegion(902) requires
@@ -1211,11 +1244,17 @@ function methodFromDetail(detail: EvolutionDetail | undefined, targetSpeciesId?:
   return { kind: "unknown" };
 }
 
-function toStage(link: ChainLink, method: EvoMethod | null, alternatives?: EvoMethod[]): EvoStage {
+function toStage(
+  link: ChainLink,
+  method: EvoMethod | null,
+  parentSpeciesId: number | null,
+  alternatives?: EvoMethod[]
+): EvoStage {
   const stage: EvoStage = {
     speciesId: speciesIdFromUrl(link.species.url),
     name: link.species.name,
-    method
+    method,
+    parentSpeciesId
   };
   if (alternatives && alternatives.length > 0) stage.alternatives = alternatives;
   return stage;
@@ -1291,7 +1330,7 @@ function resolveRoots(
   if (!exists(id)) {
     return link.evolves_to.flatMap((child) => resolveRoots(child, exists));
   }
-  return [{ link, stage: toStage(link, null) }];
+  return [{ link, stage: toStage(link, null, null) }];
 }
 
 // Resolves the kept children of a node. A child that doesn't `exist` (a
@@ -1340,7 +1379,7 @@ function resolveChildren(
     if (methods.length === 0) continue;
 
     const [method, ...alternatives] = methods;
-    kept.push({ link: child, stage: toStage(child, method, alternatives) });
+    kept.push({ link: child, stage: toStage(child, method, parentSpeciesId, alternatives) });
   }
   return kept;
 }

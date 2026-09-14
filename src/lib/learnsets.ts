@@ -4,13 +4,17 @@
 // component's real-time branch), never falling back to a PokeAPI fetch
 // for this game's moves.
 //
-// The dataset is BASE-FORM-ONLY (src/data/learnsets/legends-za.json's
-// own `source` note): Bulbapedia's Lumiose/Hyperspace species lists
-// carry alternate (Alolan/Galarian/Hisuian/gender/forme) Z-A learnsets
-// under the SAME slot as the base form, and only the base-form block was
-// captured (M15-B3 finding (c)). See src/lib/forms.ts's
-// ZA_ALT_FORM_LEARNSET_SPECIES_IDS / regionalFormCaveatFor for the
-// species-level caveat this gap requires.
+// This species-level block is BASE-FORM-ONLY (src/data/learnsets/
+// legends-za.json's own `source` note): Bulbapedia's Lumiose/Hyperspace
+// species lists carry alternate (Alolan/Galarian/Hisuian/gender/forme)
+// Z-A learnsets under the SAME slot as the base form. M16-C captured the
+// 16 REGIONAL-form blocks separately (the file's own `forms` array,
+// keyed by slug -- see src/lib/forms.ts's zaFormLearnset, read by
+// MoveTable's ZaMoveTable). The 5 remaining non-regional alt-form
+// species (Meowstic/Indeedee/Toxtricity/Hoopa/Floette) still have no
+// captured form block at all -- see forms.ts's
+// ZA_ALT_FORM_LEARNSET_SPECIES_IDS / zaLearnsetBaseFormCaveatApplies for
+// the caveat that gap still requires.
 import legendsZaLearnsets from "@/data/learnsets/legends-za.json";
 import type { Game } from "@/lib/games";
 

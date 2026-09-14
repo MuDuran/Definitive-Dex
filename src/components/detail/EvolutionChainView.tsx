@@ -1,12 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { useSpecies, useEvolutionChain } from "@/lib/pokeapi/hooks";
 import { filterChainForGen, type EvoMethod, type EvoStage } from "@/lib/evolution";
 import { DEX_DATA } from "@/lib/dex";
 import { availableSpeciesIdsForGame } from "@/lib/availability";
+// M16-C review round 2 (fix E): imports ONLY the two submodules it
+// needs (registry/dex-forms resolution + form-evolutions rows) --
+// never "@/lib/forms" itself, which would also pull in
+// mega-availability.json/gigantamax.json/gen6-9.json (src/lib/forms/
+// battle.ts) and the Z-A learnset file (src/lib/forms/learnsets.ts)
+// that this component reads no field of. See src/lib/forms.ts's own
+// header comment for the full split.
+import {
+  formRegistryRowsForSpecies,
+  formRegistryRowByPokemonId,
+  formSpriteForGame,
+  formLabel,
+  primaryFormForGame
+} from "@/lib/forms/registry";
+import { formEvolutionsForGame, allFormEvolutions, type FormEvolutionRow } from "@/lib/forms/evolutions";
 import type { Game } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
 
@@ -172,13 +187,24 @@ function methodLabel(
       return t("rain", { level: method.level ?? 0 });
     case "partyType":
       return t("partyType", { type: method.partyType ? typeLabel(method.partyType, tTypes) : "", level: method.level ?? 0 });
-    case "agileStyleMove":
-      return t("agileStyleMove", {
+    // M16-C (item 5): unified replacement for the old separate
+    // agileStyleMove/strongStyleMove kinds -- `style` selects which
+    // evolutionMethods.useMoveStyle {style} variant renders (Bulbapedia
+    // "Agile Style"/"Strong Style" terminology). Sourced only from a
+    // form-evolutions.json row via buildFormOverlay below -- evolution.ts's
+    // methodFromDetail never produces this kind itself.
+    case "useMoveStyle":
+      return t("useMoveStyle", {
         move: method.move ? moveLabel(method.move) : "",
-        count: method.count ?? 0
+        count: method.count ?? 0,
+        style: method.style === "agile" ? t("styleAgile") : t("styleStrong")
       });
-    case "strongStyleMove":
-      return t("strongStyleMove", {
+    // M16-C (item 5): Legends: Z-A's Overqwil mechanic (form-evolutions.json
+    // row fe-036) -- "land N hits with <move>" is a materially different
+    // requirement from "use the move N times" (useMove), so it gets its
+    // own key rather than reusing useMove's wording.
+    case "landHitsWithMove":
+      return t("landHitsWithMove", {
         move: method.move ? moveLabel(method.move) : "",
         count: method.count ?? 0
       });
@@ -225,20 +251,370 @@ function assertNever(value: never): never {
   throw new Error(`Unhandled EvoMethod kind: ${JSON.stringify(value)}`);
 }
 
+// ---------------------------------------------------------------------
+// M16-C: form-evolutions overlay.
+//
+// filterChainForGen (evolution.ts) resolves the SPECIES-level chain only
+// -- it has no notion of "which form of this species the player actually
+// has". This overlay walks that species-level result and, for each
+// non-root stage, checks src/data/forms/form-evolutions.json (via
+// formEvolutionsForGame) for rows about a given (parent species+form,
+// child species) pair.
+//
+// M16-C REVIEW FIX (round 2, Opus 5 FAIL -- fixes 1/2/3): the first cut
+// of this overlay had two defects the reviewer caught with live browser
+// evidence: (a) a row with no `from.form` was treated as a WILDCARD
+// (matching every parent form), so a base-form-only transition leaked
+// onto regional forms (Galarian Meowth wrongly showed BOTH Persian and
+// Perrserker); (b) an UNCURATED species-level transition (no row at all
+// mentions the pair) was kept unconditionally once found, so Perrserker
+// also leaked onto Kantonian Meowth (PokeAPI's own detail is tagged to
+// the Galar variety, but nothing here read that tag); (c) the chain ROOT
+// always inherited the PAGE's active form even when the root was a
+// different, unrelated species (Pichu rendered with Alolan Raichu's
+// sprite on /pokemon/26?game=sun).
+//
+// FINAL coordinator ruling (supersedes every prior "catch-all"/"claimed
+// by another form" heuristic this file went through during review): the
+// M16-B data owner adds an explicit BASE row (no `from.form`) for every
+// form-gated (parent-species, child-species) pair that needs one, so the
+// runtime rule is purely PER-PAIR, symmetric between base and non-base
+// parents:
+//   1. A (parent-species, child-species) pair with NO form-evolutions
+//      row AT ALL, in ANY game (see allFormEvolutions -- NOT the
+//      game-filtered formEvolutionsForGame) -> the species-level PokeAPI
+//      chain, completely unchanged from before M16 (this is the ONLY
+//      case that ever consults `stage.method`, the pre-existing
+//      species-level result).
+//   2. A pair with >= 1 row in ANY game (a "form-gated" pair) -> ROWS
+//      FOR *THIS* GAME ONLY decide it, for a base parent exactly the
+//      same as a non-base one; the species-level chain is NEVER
+//      consulted for a form-gated pair, even when the parent is base
+//      (this is what stops Perrserker leaking onto Kantonian Meowth --
+//      the pair (52,863) has a row, fe-020, so base Meowth must find
+//      its OWN matching row too, not fall back to PokeAPI's form-blind
+//      chain) and, per review round 2 fix B, even when a row exists for
+//      the pair in SOME OTHER game but not this one (a form-gated pair
+//      with no row for the CURRENT game renders nothing for that
+//      child -- it must never revert to the form-blind species chain
+//      just because this particular game lacks a curated row). A row
+//      matches when its `from` names the parent's exact effective form
+//      -- a BASE parent matches a row with NO `from.form`; a non-base
+//      parent matches a row whose `from.form` (or, for the two "cannot
+//      evolve" rows, pokemonId) resolves to that exact form. A matched
+//      `to: null` row -> confirmed "does not evolve". The matched row's
+//      `to.form` (review round 2 fix A -- a literal "base" is a valid
+//      value, and a MISSING `to.form` also defaults to "base", NEVER to
+//      a guessed `primaryFormForGame`) gives the child's form. No row
+//      matches the parent's form -> render NOTHING for that child
+//      (never guess, never claim "does not evolve") -- this is a gap
+//      for a completeness gate to catch (scripts/verify-capabilities.mjs
+//      for non-base parents; the M16-B data owner's own gate for base
+//      ones), not for the UI to paper over.
+//   3. Review round 2 fix C: the page's OWN species is anchored to its
+//      active (possibly-switched) `?form=` WHEREVER it sits in the
+//      chain -- root, mid-chain, or leaf -- not only when it happens to
+//      be the chain root. Every ANCESTOR between the true chain root and
+//      the page's species is then derived BACKWARDS from that anchor:
+//      walking up the parent chain, each ancestor's effective form is
+//      read off the `from` side of whichever row's `to` (across ANY
+//      game, preferring a row valid for the CURRENT game when more than
+//      one qualifies -- see resolveAncestorForm) produced the child's
+//      already-known (species, form). This is what makes
+//      /pokemon/53?game=sword (Persian, non-root) show the Kantonian
+//      Meowth leg that actually reaches Persian instead of whatever
+//      `primaryFormForGame` would have guessed for Meowth (Galarian, the
+//      dex primary) -- which reaches Perrserker, not Persian. Every
+//      OTHER (off-path, sibling) stage still starts at its own
+//      `primaryFormForGame`/rule-2 resolution, unaffected by the anchor.
+interface OverlayStage extends EvoStage {
+  /** The concrete form slug ("base" or a registry slug) this stage
+   * should render as -- sprite, form-label chip, and (via the matched
+   * row, when one exists) the method reaching it. */
+  formSlug: string;
+}
+
+interface OverlayResult {
+  columns: OverlayStage[][];
+  /** True when at least one child of a FORM-GATED pair (base or
+   * non-base parent alike) was pruned because no row licensed the
+   * parent's exact form (rule 2's "no row matches" case). This is a
+   * genuine curation GAP, not a confirmed "does not evolve" fact -- the
+   * caller must never render the `noEvolution` message when this is
+   * true, since that would be a false statement. The gap itself is
+   * surfaced by a completeness gate (scripts/verify-capabilities.mjs for
+   * non-base parents, the M16-B data owner's own gate for base ones),
+   * not by the UI. */
+  hadGapPrune: boolean;
+}
+
+// Resolves a form-evolutions row's `from`/`to`.form value -- a REGION KEY
+// (matches a regional-form registry row's own `region` field, e.g.
+// "galar"/"hisui"/"alola"/"paldea") OR a SLUG or slug-SUFFIX (e.g.
+// "white-striped" for basculin-white-striped, an "alternate"-kind row
+// with no `region` at all) -- to the concrete registered slug for this
+// species. Returns "base" when `form` itself is undefined/unresolvable
+// (also used as the trivial "no form" comparison value).
+function resolveRowFormSlug(speciesId: number, form: string | undefined): string {
+  if (!form) return "base";
+  const rows = formRegistryRowsForSpecies(speciesId);
+  // `form` matches a REGION key ("alola"/"galar"/"hisui"/"paldea"), a
+  // KIND value (e.g. "partner" -- fe-067/fe-068's current shape,
+  // {speciesId, form: "partner"}, no region of their own), or a bare
+  // slug/slug-suffix (e.g. "white-striped").
+  const match = rows.find((r) => r.region === form || r.kind === form || r.slug === form || r.slug.endsWith(`-${form}`));
+  return match ? match.slug : "base";
+}
+
+// The species id a row's `from` refers to -- resolving a form's own
+// PokeAPI pokemonId (fe-067/fe-068) to its national species id when
+// keyed that way, else the `from.speciesId` as-is.
+function fromSpeciesId(from: { speciesId: number }): number {
+  return formRegistryRowByPokemonId(from.speciesId)?.speciesId ?? from.speciesId;
+}
+
+// True when `row.from` names EXACTLY (parentSpeciesId, parentForm) --
+// either via a form's own pokemonId (unambiguous) or a real national id
+// plus a resolved `from.form` string. A row with NO `from.form` at all
+// (and not pokemonId-keyed) means the BASE form and ONLY the base form
+// (rule 2 above) -- no catch-all, no guessing.
+function rowAppliesToForm(
+  from: { speciesId: number; form?: string },
+  parentSpeciesId: number,
+  parentForm: string
+): boolean {
+  const asForm = formRegistryRowByPokemonId(from.speciesId);
+  if (asForm) return asForm.speciesId === parentSpeciesId && asForm.slug === parentForm;
+  if (from.speciesId !== parentSpeciesId) return false;
+  if (!from.form) return parentForm === "base";
+  return resolveRowFormSlug(parentSpeciesId, from.form) === parentForm;
+}
+
+// The parent's effective form implied by a row's `from` side -- a form's
+// own pokemonId (unambiguous), else a resolved `from.form` string, else
+// (no `from.form` at all) "base". Shared by the forward per-game matcher
+// (rowAppliesToForm, boolean form) and the backward ancestor resolver
+// below (this one, value form) -- kept separate because the forward
+// matcher must compare against an ALREADY-KNOWN parent form while the
+// backward resolver DERIVES the parent form from the row itself.
+function parentFormOfRow(from: { speciesId: number; form?: string }, parentSpeciesId: number): string {
+  const asForm = formRegistryRowByPokemonId(from.speciesId);
+  if (asForm) return asForm.slug;
+  return resolveRowFormSlug(parentSpeciesId, from.form);
+}
+
+// Review round 2 fix C: given a child's already-known (speciesId, form)
+// -- the page's own anchored species, or an ancestor resolved on a
+// previous iteration of the backward walk -- finds the row that
+// produced it from `parentSpeciesId` and returns that row's implied
+// parent form + method. Searches EVERY game's rows (allFormEvolutions),
+// not just the current game's: the page's active form can be one this
+// specific game has no curated row for at all (e.g. base Raichu under
+// Sun -- no Sun-specific "outside of Alola" row exists, only Sword/
+// Shield/Scarlet/Violet/LGPE's fe-069 and Legends:Z-A's fe-069b do, yet
+// the mechanic itself -- Thunder Stone outside Alola -- is the same one;
+// the form switcher already lets a page show ANY modeled form of a
+// species under ANY game regardless of whether that exact form is
+// "natively" reachable there, and the evolution arrow into a
+// user-forced form follows the same principle). When more than one game
+// has a qualifying row, a row valid for the CURRENT game is preferred
+// (keeps the common case -- an ancestor on the path within its own
+// game's curated rows -- using that exact game's row and citation).
+// Returns null when no row anywhere reaches this exact child form from
+// this parent species (the pair may still be form-gated for a
+// DIFFERENT child form, or not gated at all).
+function resolveAncestorForm(
+  childId: number,
+  childForm: string,
+  parentSpeciesId: number,
+  game: Game
+): { parentForm: string; method: FormEvolutionRow["method"] } | null {
+  const candidates = allFormEvolutions().filter(
+    (r) =>
+      r.to !== null &&
+      r.to.speciesId === childId &&
+      fromSpeciesId(r.from) === parentSpeciesId &&
+      resolveRowFormSlug(childId, r.to.form) === childForm
+  );
+  if (candidates.length === 0) return null;
+  const chosen = candidates.find((r) => r.games.includes(game.id)) ?? candidates[0];
+  return { parentForm: parentFormOfRow(chosen.from, parentSpeciesId), method: chosen.method };
+}
+
+function buildFormOverlay(
+  columns: EvoStage[][],
+  game: Game,
+  pageSpeciesId: number,
+  pageFormSlug: string
+): OverlayResult {
+  const rows = formEvolutionsForGame(game);
+  const stageById = new Map<number, EvoStage>();
+  for (const stages of columns) {
+    for (const stage of stages) stageById.set(stage.speciesId, stage);
+  }
+
+  const effectiveForm = new Map<number, string>();
+  // The method for the INCOMING edge into a pre-seeded node (an ancestor
+  // on the root->page-species path, or the page species itself when it
+  // isn't the root) -- computed once by the backward walk below so the
+  // forward pass can render it directly instead of re-deriving it (which
+  // could disagree, e.g. pick a different game's row than the one the
+  // backward walk actually anchored to).
+  const forcedMethod = new Map<number, FormEvolutionRow["method"]>();
+
+  // Review round 2 fix C: anchor the page's own species to its active
+  // form WHEREVER it sits in the chain, then walk backwards to the true
+  // root, deriving each ancestor's effective form from the row that
+  // reaches the already-known child (species, form) below it.
+  if (stageById.has(pageSpeciesId)) {
+    effectiveForm.set(pageSpeciesId, pageFormSlug);
+    let childId = pageSpeciesId;
+    let childForm = pageFormSlug;
+    let parentId = stageById.get(pageSpeciesId)!.parentSpeciesId;
+    while (parentId != null) {
+      const resolved = resolveAncestorForm(childId, childForm, parentId, game);
+      const parentForm = resolved ? resolved.parentForm : primaryFormForGame(parentId, game);
+      if (resolved) forcedMethod.set(childId, resolved.method);
+      effectiveForm.set(parentId, parentForm);
+      childId = parentId;
+      childForm = parentForm;
+      const parentStage = stageById.get(parentId);
+      parentId = parentStage ? parentStage.parentSpeciesId : null;
+    }
+  }
+
+  const prunedIds = new Set<number>();
+  const result: OverlayStage[][] = [];
+  let hadGapPrune = false;
+
+  for (const stages of columns) {
+    const kept: OverlayStage[] = [];
+    for (const stage of stages) {
+      const parentId = stage.parentSpeciesId;
+
+      if (parentId != null && prunedIds.has(parentId)) {
+        prunedIds.add(stage.speciesId);
+        continue;
+      }
+
+      if (parentId == null) {
+        // A root already anchored by the backward walk (it IS the page
+        // species, e.g. the ordinary case where the page species is the
+        // chain root) keeps that form; any other root (e.g. Pichu, when
+        // the page species is Raichu) starts at its own dex primary.
+        const formSlug = effectiveForm.get(stage.speciesId) ?? primaryFormForGame(stage.speciesId, game);
+        effectiveForm.set(stage.speciesId, formSlug);
+        kept.push({ ...stage, formSlug });
+        continue;
+      }
+
+      // Fix C: this node is on the root->page-species path (the page's
+      // own species, or an ancestor between it and the root) -- its
+      // form and incoming method were already pinned by the backward
+      // walk above. Render them directly; never re-run rule 1/2 gap
+      // logic on a node the anchor has already resolved (that logic is
+      // for the OTHER, off-path stages only).
+      if (stage.speciesId === pageSpeciesId || forcedMethod.has(stage.speciesId)) {
+        const formSlug = effectiveForm.get(stage.speciesId)!;
+        const forced = forcedMethod.get(stage.speciesId);
+        const method = forced ? (forced as unknown as EvoMethod) : stage.method;
+        kept.push({ ...stage, method, formSlug });
+        continue;
+      }
+
+      const parentForm = effectiveForm.get(parentId) ?? primaryFormForGame(parentId, game);
+
+      // A matched "cannot evolve" row (`to: null`) prunes every child of
+      // this (parent, form) and IS a confirmed "does not evolve" fact
+      // (never a gap) -- e.g. Partner Pikachu's fe-067.
+      const cannotEvolveRow = rows.find((r) => r.to === null && rowAppliesToForm(r.from, parentId, parentForm));
+      if (cannotEvolveRow) {
+        prunedIds.add(stage.speciesId);
+        continue;
+      }
+
+      // Rule 1: does ANY row, in ANY game (fix B -- NOT just this game),
+      // target this exact child from this exact parent species (for any
+      // form)? If not, this pair is genuinely uncurated everywhere --
+      // fall straight through to the species-level chain's own
+      // already-resolved method, completely unchanged from before M16
+      // (an "unknown" species-level method -- the 4 retired evolution.ts
+      // rules -- Sirfetch'd/Runerigus/Wyrdeer/Overqwil-PLA, see
+      // evolution.ts's own comments -- is still pruned, as it always
+      // was).
+      const isPairGatedAnyGame = allFormEvolutions().some(
+        (r) => r.to !== null && r.to.speciesId === stage.speciesId && fromSpeciesId(r.from) === parentId
+      );
+
+      if (!isPairGatedAnyGame) {
+        if (stage.method?.kind === "unknown") {
+          prunedIds.add(stage.speciesId);
+          continue;
+        }
+        const childForm = primaryFormForGame(stage.speciesId, game);
+        effectiveForm.set(stage.speciesId, childForm);
+        kept.push({ ...stage, formSlug: childForm });
+        continue;
+      }
+
+      // Rule 2: a form-gated pair -- ONLY rows valid for THIS game
+      // decide it (fix B), for base and non-base parents alike; the
+      // species-level chain is never consulted here, and a pair gated
+      // in some OTHER game but not this one is a gap for THIS game, not
+      // a fallback to the form-blind species chain.
+      const rowsForPair = rows.filter(
+        (r) => r.to !== null && r.to.speciesId === stage.speciesId && fromSpeciesId(r.from) === parentId
+      );
+
+      if (rowsForPair.length === 0) {
+        prunedIds.add(stage.speciesId);
+        hadGapPrune = true;
+        continue;
+      }
+
+      const matched = rowsForPair.find((r) => rowAppliesToForm(r.from, parentId, parentForm));
+      if (matched && matched.to) {
+        // Fix A: the child's form comes ONLY from the row's own
+        // `to.form` (a literal "base" is valid data; a MISSING
+        // `to.form` also resolves to "base" via resolveRowFormSlug's
+        // own `!form` fallback) -- never a guessed `primaryFormForGame`.
+        const childForm = resolveRowFormSlug(stage.speciesId, matched.to.form);
+        effectiveForm.set(stage.speciesId, childForm);
+        kept.push({ ...stage, method: matched.method as unknown as EvoMethod, formSlug: childForm });
+        continue;
+      }
+
+      // No row licenses the parent's current form -- render NOTHING
+      // (never guess, never claim "does not evolve") and flag the gap;
+      // the completeness gates (scripts/verify-capabilities.mjs for
+      // non-base parents, the M16-B data owner's own gate for base ones)
+      // are what actually surface this to developers.
+      prunedIds.add(stage.speciesId);
+      hadGapPrune = true;
+    }
+    if (kept.length > 0) result.push(kept);
+  }
+  return { columns: result, hadGapPrune };
+}
+
 function StageCard({
   stage,
   game,
-  currentId
+  currentId,
+  locale
 }: {
-  stage: EvoStage;
+  stage: OverlayStage;
   game: Game;
   currentId: number;
+  locale: "en" | "pt";
 }) {
+  const isForm = stage.formSlug !== "base";
+  const sprite = isForm ? (formSpriteForGame(stage.formSlug, game) ?? spriteUrl(stage.speciesId)) : spriteUrl(stage.speciesId);
   const content = (
     <div className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface p-3 shadow-sm">
       <div className="screen flex h-20 w-20 items-center justify-center rounded-xl">
         <Image
-          src={spriteUrl(stage.speciesId)}
+          src={sprite}
           alt={stage.name}
           width={64}
           height={64}
@@ -248,6 +624,11 @@ function StageCard({
       <span className="text-sm font-medium capitalize text-ink">
         {stage.name.replace(/-/g, " ")}
       </span>
+      {isForm && (
+        <span className="rounded-full bg-sunken px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
+          {formLabel(stage.formSlug, locale)}
+        </span>
+      )}
     </div>
   );
 
@@ -267,10 +648,16 @@ function StageCard({
 
 export function EvolutionChainView({
   nationalId,
-  game
+  game,
+  activeFormSlug
 }: {
   nationalId: number;
   game: Game;
+  /** The species' currently active/displayed form on this page (see
+   * src/lib/forms.ts's resolveForm) -- "base" for a species with no
+   * modeled forms, or when the base form is what's displayed. Drives the
+   * form-evolutions overlay's root form (see buildFormOverlay above). */
+  activeFormSlug: string;
 }) {
   const t = useTranslations("detail");
   const tMethod = useTranslations("evolutionMethods");
@@ -278,6 +665,7 @@ export function EvolutionChainView({
   const tLocations = useTranslations("locations");
   const tGender = useTranslations("gender");
   const tTypes = useTranslations("types");
+  const locale = useLocale() as "en" | "pt";
 
   const speciesQuery = useSpecies(nationalId);
   const chainQuery = useEvolutionChain(speciesQuery.data?.evolution_chain.url);
@@ -285,16 +673,22 @@ export function EvolutionChainView({
   const isPending = speciesQuery.isPending || chainQuery.isPending;
   const isError = speciesQuery.isError || chainQuery.isError;
 
-  return (
-    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-ink">{t("evolutionTitle")}</h2>
-
-      {isPending ? (
+  if (isPending) {
+    return (
+      <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-ink">{t("evolutionTitle")}</h2>
         <div className="mt-4 flex justify-center gap-6">
           <Skeleton className="h-20 w-20" />
           <Skeleton className="h-20 w-20" />
         </div>
-      ) : isError ? (
+      </section>
+    );
+  }
+
+  if (isError) {
+    return (
+      <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+        <h2 className="text-lg font-semibold text-ink">{t("evolutionTitle")}</h2>
         <div className="mt-4">
           <ErrorRetry
             onRetry={() => {
@@ -303,45 +697,67 @@ export function EvolutionChainView({
             }}
           />
         </div>
+      </section>
+    );
+  }
+
+  const speciesColumns = filterChainForGen(
+    chainQuery.data!.chain,
+    game.gen,
+    game.evolutionVersionGroups ?? [game.versionGroupName],
+    game.region,
+    game.id,
+    dexIdsForGame(game)
+  );
+  const { columns, hadGapPrune } = buildFormOverlay(speciesColumns, game, nationalId, activeFormSlug);
+  const collapsed = columns.length <= 1 && (columns[0]?.length ?? 0) <= 1;
+
+  // Review round 2 fix D: a chain that collapsed to a lone root because
+  // the overlay pruned every child of a FORM-GATED pair (a curation
+  // GAP, not a genuine fact) must not render an "Evolution" heading over
+  // an otherwise-empty box -- that heading-with-nothing-under-it asserted
+  // nothing true, and rendering "does not evolve" instead would be a
+  // false statement (item 10). Hide the section ENTIRELY -- no heading
+  // either -- in that case. A species whose species-level chain never
+  // branches at all (it genuinely never evolves, in any form, in any
+  // game) is NOT a gap -- it keeps the pre-M16 heading + "does not
+  // evolve" text, unchanged.
+  if (collapsed && hadGapPrune) {
+    return null;
+  }
+
+  return (
+    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <h2 className="text-lg font-semibold text-ink">{t("evolutionTitle")}</h2>
+      {collapsed ? (
+        <p className="mt-4 text-sm text-ink-muted">{t("noEvolution")}</p>
       ) : (
-        (() => {
-          const columns = filterChainForGen(
-            chainQuery.data!.chain,
-            game.gen,
-            game.evolutionVersionGroups ?? [game.versionGroupName],
-            game.region,
-            game.id,
-            dexIdsForGame(game)
-          );
-
-          if (columns.length <= 1 && (columns[0]?.length ?? 0) <= 1) {
-            return <p className="mt-4 text-sm text-ink-muted">{t("noEvolution")}</p>;
-          }
-
-          return (
-            <div className="mt-4 flex flex-wrap items-start justify-center gap-6">
-              {columns.map((stages, colIndex) => (
-                <div key={colIndex} className="flex flex-col items-center gap-4">
-                  {stages.map((stage) => (
-                    <div key={stage.speciesId} className="flex items-center gap-3">
-                      {colIndex > 0 && stage.method && (
-                        <div className="flex flex-col items-center gap-1 text-ink-muted">
-                          <span aria-hidden>→</span>
-                          <span className="max-w-24 text-center text-xs leading-tight text-ink-faint">
-                            {[stage.method, ...(stage.alternatives ?? [])]
-                              .map((method) => methodLabel(method, tMethod, tItems, tLocations, tGender, tTypes))
-                              .join(` ${tMethod("or")} `)}
-                          </span>
-                        </div>
+        <div className="mt-4 flex flex-wrap items-start justify-center gap-6">
+          {columns.map((stages, colIndex) => (
+            <div key={colIndex} className="flex flex-col items-center gap-4">
+              {stages.map((stage) => (
+                <div key={stage.speciesId} className="flex items-center gap-3">
+                  {colIndex > 0 && stage.method && (
+                    <div className="flex flex-col items-center gap-1 text-ink-muted">
+                      <span aria-hidden>→</span>
+                      <span className="max-w-24 text-center text-xs leading-tight text-ink-faint">
+                        {[stage.method, ...(stage.alternatives ?? [])]
+                          .map((method) => methodLabel(method, tMethod, tItems, tLocations, tGender, tTypes))
+                          .join(` ${tMethod("or")} `)}
+                      </span>
+                      {stage.method.patch && (
+                        <span className="rounded-full bg-sunken px-1.5 py-0.5 text-[9px] font-semibold text-ink-faint">
+                          {tMethod("patchNote", { patch: stage.method.patch })}
+                        </span>
                       )}
-                      <StageCard stage={stage} game={game} currentId={nationalId} />
                     </div>
-                  ))}
+                  )}
+                  <StageCard stage={stage} game={game} currentId={nationalId} locale={locale} />
                 </div>
               ))}
             </div>
-          );
-        })()
+          ))}
+        </div>
       )}
     </section>
   );
