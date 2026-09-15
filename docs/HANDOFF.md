@@ -1,28 +1,30 @@
 # Handoff — Generation-Accurate Pokédex
 
 Status as of 2026-09-15. Branch `main` is at `6303fc3` plus this docs
-commit (**M17 shipped** — version exclusives/trade-only species-and-forms
-disclosure, live per game, plus the Ruby/Sapphire split; see the M17
-session record below). `npm run verify:all` is green across **17/17
-gates**, **12,894 checks** (`history` 81, `dex` 341, `sprites` 294, `stats`
+commit and **M17b** (Gen VI Fairy retype completeness fix — the four
+missing rows for Mime Jr. #439, Togekiss #468, Cottonee #546, Whimsicott
+#547 are now committed to `src/data/history/type-changes.json`, and
+`scripts/verify-history.mjs` gained a two-way completeness sweep against
+live PokeAPI so a future missing row can't slip through silently again;
+see the M17b section below). `npm run verify:all` is green across **17/17
+gates**, **12,900 checks** (`history` 87, `dex` 341, `sprites` 294, `stats`
 271, `abilities` 3134, `moves` 5103, `learnsets` 131, `evolution` 175, `tms`
 429, `type-chart` 234, `capabilities` 772, `dex-routing` 1005,
 `availability` 138, `seeders` 292, `forms` 75, `form-availability` 243 (1
 skip), `exclusives` 176 — counted live 2026-09-15 from `npm run
 verify:all`'s own PASS/FAIL summary and each gate's own "N checks run"
 line). `npm run verify:offline` is also green: **3,986 checks run**
-across the same 17 gates — `history` 2 (2 skipped), `dex` 201 (27), `sprites`
+across the same 17 gates — `history` 2 (4 skipped), `dex` 201 (27), `sprites`
 136 (3), `stats` 54 (11), `abilities` 19 (7), `moves` 224 (2), `learnsets` 69
 (2), `evolution` 20 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities`
 772 (0), `dex-routing` 1005 (0), `availability` 138 (0), `seeders` 292 (0),
 `forms` 49 (0 — that gate's own OK/FAIL summary format doesn't tally a
 skip count, but prints 8 informational `SKIPPED (offline):` lines covering
 its live-refetch/independent-rederivation sections), `form-availability`
-205 (4), `exclusives` 149 (2) — 74 skips are numerically reported by their
+205 (4), `exclusives` 149 (2) — 76 skips are numerically reported by their
 own gate plus `forms`' 8 informational lines. `npm run lint`, `npx tsc
 --noEmit` and `git diff --check` are all green too (re-run live 2026-09-15
-for this docs-only commit; `npm run build` was not re-run since no source
-file changed). **Generations I–IX are shipped, 38 games** — Ruby and
+for M17b). **Generations I–IX are shipped, 38 games** — Ruby and
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
 alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
@@ -2979,12 +2981,10 @@ edited, per the plan's explicit instruction.
   study kept out of every M17 commit (see "Working-tree hygiene" below).
   Neither was touched by M17; both will need a 37→38 pass whenever the UI
   revamp phase picks them up.
-- **The working tree carries an uncommitted, unrelated Gen VI Fairy retype
-  fix** to `src/data/history/type-changes.json` (Mime Jr., Togekiss,
-  Cottonee, Whimsicott) that predates M17, is not part of any M17 commit,
-  and awaits its own commit — `verify:history` passes with it in the tree
-  (confirmed by this milestone's own gate runs) but it was left uncommitted
-  and untouched per M17-D's own scope, exactly as instructed.
+- **The Gen VI Fairy retype fix shipped at M17b** (below) — the four rows
+  that had sat uncommitted in the working tree through all of M17 (Mime
+  Jr., Togekiss, Cottonee, Whimsicott) are now committed, with a
+  completeness gate guarding against the same class of gap recurring.
 - **`mega-availability.json`'s `corrections` provenance block is dropped
   by a re-seed.** `seed-mega-availability.mjs` reproduces the file
   byte-for-byte from its frozen fixture except for the `corrections` field
@@ -2999,12 +2999,12 @@ Every M17 commit staged by explicit path (never `git add -A`, never
 (`docs/UI-DRAFT.md`, `src/app/[locale]/design-preview/**`,
 `src/components/design-preview/**`, `src/components/AppChrome.tsx`, the
 edits to `src/app/[locale]/layout.tsx` and `src/app/globals.css`,
-`scripts/verify-preview-data.mjs`) and the uncommitted `type-changes.json`
-fix both sat in the working tree throughout every M17 stage and this
-docs pass; none was read, staged, committed, or otherwise touched by any
-M17 task, confirmed by `git status --short` at the end of this session
-still showing exactly the same untracked/modified file set it showed at
-the start.
+`scripts/verify-preview-data.mjs`) sat untouched in the working tree
+throughout every M17 stage, this docs pass, and M17b; none of it was
+read, staged, committed, or otherwise touched by any M17/M17b task. The
+`type-changes.json` fix that also sat uncommitted through M17 was
+committed at M17b (see below), by explicit path alongside its owned
+files only.
 
 #### Post-deployment record (2026-09-15)
 
@@ -3061,14 +3061,62 @@ No mismatch found between expected and rendered behavior on any of the 15
 probes.
 
 **Roadmap after this milestone:** M17 shipped in full (`441c097` →
-`6b7690e` → `6303fc3`, all committed and pushed) → **UI revamp**, scope
+`6b7690e` → `6303fc3`, all committed and pushed), M17b (Fairy retype
+completeness fix, see below) also shipped → **UI revamp**, scope
 not yet planned beyond the note that the user's own installed design
 skills/tools for that phase live outside this repo and are not part of
-this project's own milestone plan. Two loose ends carry into that phase
-(not M17's to fix, both already disclosed above): the uncommitted
-Gen VI Fairy retype fix to `type-changes.json`, and the untracked UI
+this project's own milestone plan. One loose end still carries into that
+phase (not M17/M17b's to fix, already disclosed above): the untracked UI
 draft's stale 37-game assertions (`verify-preview-data.mjs`,
 `docs/UI-DRAFT.md`).
+
+### M17b — Gen VI Fairy retype completeness fix (2026-09-15)
+
+Plan: `pokedex-m17b-fairy-retype-fix.md`. Fable planned, Sonnet 5
+implemented, Opus 5 reviewed. Problem: `type-changes.json`'s curated
+Pokémon list omitted four Gen VI Fairy retypes (Mime Jr. #439, Togekiss
+#468, Cottonee #546, Whimsicott #547), so production rendered their
+modern Fairy typing under Gens IV–V instead of their pre-Fairy types; an
+uncommitted working-tree edit already carried the fix, but nothing
+verified the list was *complete* — `verify-history.mjs`'s existing checks
+only ever validated forward, from a curated row to PokeAPI, never the
+reverse (PokeAPI → "is there a curated row for this").
+
+Live audit (PokeAPI `/pokemon/{id}` for national ids 1..1025, `/move/{id}`
+for the project's full 919-move catalog, UA `DefinitiveDex/M17b (contact:
+s0ckzz@gmail.com)`) confirmed the four uncommitted rows exactly match
+PokeAPI's `past_types` (id, `changedInGen`, `typesBefore` all agree) and
+found **no other missing or mismatched rows** in either direction for
+Pokémon or moves. The four rows were committed as-is (D1). One documented
+exemption: Curse's `???`(unknown)→Ghost change at Gen V is real in
+PokeAPI's `past_values`, but is **not** added as a `moves` row — it's
+already baked directly into `src/data/moves/gen{2,3,4}.json` (`unknown`)
+and `gen{5..9}.json` (`ghost`) by `seed-moves.mjs`, so a `type-changes.json`
+row would double-apply the flip on top of already-correct data (this was
+already documented in `docs/DATA-SOURCES.md`'s Gen V extensions note
+before M17b; M17b's new gate verifies the claim directly against the
+per-generation move files rather than trusting the comment).
+
+`scripts/verify-history.mjs` gained a completeness section: online, it
+sweeps every national id 1..`NATIONAL_MAX` and every catalog move id
+(cached via `scripts/lib/cache.mjs`'s `pokemon-${id}`/`move-${id}` keys,
+reusing entries other gates already wrote) and asserts, both directions,
+that every PokeAPI `past_types`/`past_values` entry has a matching
+curated row (or, for moves, a verified exemption) and every curated row
+has a matching PokeAPI entry; offline, it prints `SKIPPED` lines with
+counts. `history` grew from 81 to 87 checks online (2 completeness
+summary lines + 1 exemption line, plus, after Opus review, an
+exemption-usage guard and two multi-entry-per-species/move sanity checks
+— 6 new lines total) and from 2 (2 skipped) to 2 (4 skipped) offline.
+Docs updated:
+`docs/DATA-SOURCES.md` (dated subsection), `README.md`'s `verify:history`
+row, and this file.
+
+Production-verified (`npm run build && npm run start`, local): Togekiss
+under `?game=platinum` renders Normal/Flying, Cottonee under `?game=black`
+renders Grass, Mime Jr. under `?game=diamond` renders Psychic, and
+Togekiss under `?game=x` renders Fairy/Flying — confirming the resolver
+flips exactly at Gen VI as documented.
 
 ### Remaining work
 
@@ -3096,14 +3144,17 @@ draft's stale 37-game assertions (`verify-preview-data.mjs`,
   Gigantamax raid exclusives, Totem-sized Pokémon, wild-only prose-bullet
   exclusives, in-game trade/raid/breeding workarounds (all G2); Basculin's
   UI naming asymmetry between the detail banner and the grid chip.
-- **UI revamp**, after M17 — scope not yet planned. Note the user has
+- **M17b — Gen VI Fairy retype completeness fix.** **Shipped in full** —
+  see the M17b session record above. The four missing rows (Mime Jr.,
+  Togekiss, Cottonee, Whimsicott) are committed, and `verify-history.mjs`
+  now has a two-way completeness gate against live PokeAPI so a species
+  or move retype can't silently go missing from the curated list again.
+- **UI revamp**, after M17/M17b — scope not yet planned. Note the user has
   design-related skills/tooling installed outside this repo for that
-  phase; they are not part of this project's own milestone plan. Two
-  loose ends from M17 carry in: the uncommitted Gen VI Fairy retype fix
-  to `src/data/history/type-changes.json` (Mime Jr., Togekiss, Cottonee,
-  Whimsicott — awaits its own commit, not part of M17), and the untracked
-  UI draft's stale 37-game assertions (`scripts/verify-preview-data.mjs`,
-  `docs/UI-DRAFT.md`) that will need a 37→38 pass once that phase starts.
+  phase; they are not part of this project's own milestone plan. One
+  loose end carries in: the untracked UI draft's stale 37-game assertions
+  (`scripts/verify-preview-data.mjs`, `docs/UI-DRAFT.md`) that will need a
+  37→38 pass once that phase starts.
 
 ### Session-flow notes for the orchestrator
 

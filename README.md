@@ -106,7 +106,7 @@ milestone — superseded by `seed:forms`/`seed:dex-forms`.
 
 | Gate | Purpose |
 |---|---|
-| `verify:history` | Curated Gen I–III type/move-type corrections match live PokeAPI |
+| `verify:history` | Curated Gen I–III type/move-type corrections match live PokeAPI, plus a two-way completeness sweep (every PokeAPI species/move retype has a curated row or documented exemption, and vice versa) |
 | `verify:dex` | Every regional Pokédex's entry count, boundaries and name set |
 | `verify:sprites` | Sprite-key coverage and per-generation transparency encoding |
 | `verify:stats` | Base stats cross-checked against PokeAPI + pokemondb, whitelisted diffs cited |

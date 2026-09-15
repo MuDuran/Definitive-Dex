@@ -20,7 +20,11 @@
     { "id": 281, "name": "kirlia", "changedInGen": 6, "typesBefore": ["psychic"] },
     { "id": 282, "name": "gardevoir", "changedInGen": 6, "typesBefore": ["psychic"] },
     { "id": 298, "name": "azurill", "changedInGen": 6, "typesBefore": ["normal"] },
-    { "id": 303, "name": "mawile", "changedInGen": 6, "typesBefore": ["steel"] }
+    { "id": 303, "name": "mawile", "changedInGen": 6, "typesBefore": ["steel"] },
+    { "id": 439, "name": "mime-jr", "changedInGen": 6, "typesBefore": ["psychic"] },
+    { "id": 468, "name": "togekiss", "changedInGen": 6, "typesBefore": ["normal", "flying"] },
+    { "id": 546, "name": "cottonee", "changedInGen": 6, "typesBefore": ["grass"] },
+    { "id": 547, "name": "whimsicott", "changedInGen": 6, "typesBefore": ["grass"] }
   ],
   "moves": [
     { "name": "bite", "changedInGen": 2, "typeBefore": "normal" },
