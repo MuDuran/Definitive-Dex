@@ -142,8 +142,7 @@ skipped rather than failed.
   type formes, Eternatus's Eternamax, Gigantamax/G-Max moves — no data
   changes, same treatment as Terastal), Pumpkaboo/Gourgeist's Legends: Z-A
   trade-evolution availability (undetermined whether ordinary trading
-  works in that game at all), the Basculin Red/Blue-Striped Ultra
-  Sun–Ultra Moon exclusion asymmetry, and a handful of small UI/i18n/data
+  works in that game at all), and a handful of small UI/i18n/data
   gaps: nature names render as English proper nouns in both locales by
   design (a `natures.<slug>` i18n key is required and gated, not merely
   disclosed); Basculegion's male/female evolution rows render identically;

@@ -2,8 +2,8 @@
   "_schema": {
     "description": "M16b-B G2 exceptions layer for alternate/battleOnly forms. This file patches PER-GAME facts on top of registry.json's introducedVersionGroup + a plain 'introduced at or before this version group, within the same generation-ordering' rule. It exists because that plain rule is not sufficient in three ways demonstrated by the rows below: (1) a form can be excluded from an earlier game in the SAME Pokedex/generation as a later game that has it (Rotom appliances: introducedVersionGroup is 'platinum', but 'diamond'/'pearl' share Platinum's generation and dex list yet do NOT have it); (2) a remake can carry a feature its own remade games lacked (Brilliant Diamond/Shining Pearl remake Diamond/Pearl, which lacked Rotom appliances and Giratina Origin, but BDSP itself has both); (3) one species has a different DEFAULT form per game within one generation (Deoxys, Generation III). Every row cites Bulbapedia (title + revid + a byte-verbatim wikitext substring) and, where a per-generation Pokedex page exists on Serebii, a cross-check URL + fetch date. `games` values are GameId strings from src/lib/games.ts; `slug` values are registry.json slugs. Rows are additive facts, not a replacement for registry.json's introducedVersionGroup -- a slug with no row here is fully governed by that field.",
     "rowKinds": {
-      "excludeGames": "The form does NOT exist in these specific games, even though registry.json's introducedVersionGroup / generation-ordering would otherwise suggest it does (case 1 above).",
-      "includeGames": "The form DOES exist in these specific games, even though they are a remake/later release of an earlier game/version group that lacked it (case 2 above) -- an affirmative override, not just 'ordering allows it'.",
+      "excludeGames": "The form does NOT exist in these specific games, even though registry.json's introducedVersionGroup / generation-ordering would otherwise suggest it does (case 1 above). M18-1 extension: `slug: \"base\"` is legal on an excludeGames (or includeGames) row ONLY when the row also carries `speciesId` -- 'base' is not a registry.json slug shared across species, so a bare `slug: \"base\"` row would ambiguously exclude/include every species' default form in that game; a `speciesId`-keyed base row instead names one species' own default form specifically (fx-061: Basculin's base/Red-Striped form is excluded from ultra-moon). registry.ts's excludedByException/includedByException match a base row's `speciesId` against the species actually being resolved, never against the shared 'base' slug alone.",
+      "includeGames": "The form DOES exist in these specific games, even though they are a remake/later release of an earlier game/version group that lacked it (case 2 above) -- an affirmative override, not just 'ordering allows it'. Same M18-1 `slug: \"base\"` + required `speciesId` rule as excludeGames above applies here too (no includeGames base row exists yet, but the mechanism generalizes identically).",
       "perGameDefault": "For a species whose in-game DEFAULT/only-obtainable form differs per game within one generation (case 3 above, Deoxys only): `defaults` maps GameId -> slug (or 'base'), and `onlyFormInGame` when that game can only ever hold that one form (true for every Generation III Deoxys game).",
       "introducedVersionGroupOverride": "registry.json's own introducedVersionGroup for this slug is technically correct as PokeAPI's `pokemon-form.version_group` (where the form DATA first appears) but does not equal where the form is actually, legitimately OBTAINABLE -- the corrected value given here (`correctedVersionGroup`) is the obtainability floor, not a claim that PokeAPI's field itself is factually wrong. M16b-B review round 2 reworded this entry: the original wording ('registry.json's ... is wrong per Bulbapedia/PokeAPI's actual version_group') contradicted fx-022's own note, which correctly says PokeAPI genuinely reports x-y and it is obtainability, not the field, that differs."
     },
@@ -424,7 +424,7 @@
       "games": [
         "ultra-sun"
       ],
-      "note": "Registry.json's 'black-white' baseline is correct for Basculin's initial release (both Red- and Blue-Striped exist, at different rarity, in every Black/White-family game) -- but Ultra Sun and Ultra Moon split the two forms by GAME rather than rarity: Red-Striped only in Ultra Sun, Blue-Striped only in Ultra Moon. This row excludes ultra-sun for blue-striped; a companion exclusion for basculin's base/red-striped form (ultra-moon) cannot be expressed with the current schema, since every row here is keyed by a registry.json `slug` and 'base' is not one -- Red-Striped Basculin will incorrectly show as available in Ultra Moon until this is addressed. Proposed schema extension for M16b-C: a `baseFormExcludeGames` field on a row (or a `speciesId`-keyed sibling table) naming games where a species' DEFAULT form specifically is excluded despite the species itself being present -- this is the only case in the whole file where that gap matters (every other excludeGames row targets a non-default slug, where the mechanism already works).",
+      "note": "Registry.json's 'black-white' baseline is correct for Basculin's initial release (both Red- and Blue-Striped exist, at different rarity, in every Black/White-family game) -- but Ultra Sun and Ultra Moon split the two forms by GAME rather than rarity: Red-Striped only in Ultra Sun, Blue-Striped only in Ultra Moon. This row excludes ultra-sun for blue-striped; the companion exclusion for Basculin's base/red-striped form (ultra-moon) is now expressed by fx-061 below, a `slug: \"base\"` row keyed by `speciesId` (M18-1 schema extension -- see `_schema.rowKinds.excludeGames` and the base-row note there for the general rule).",
       "source": {
         "title": "Basculin (Pokémon)",
         "revid": 4626363,
@@ -1309,6 +1309,21 @@
           "quote": "| {{gameabbrev9|SV}}\n| [[Porto Marinada]] (from an auction, if the player owns a {{p|Necrozma}})"
         }
       ]
+    },
+    {
+      "id": "fx-061",
+      "slug": "base",
+      "kind": "excludeGames",
+      "speciesId": 550,
+      "games": [
+        "ultra-moon"
+      ],
+      "note": "M18-1: the companion exclusion fx-024 flagged as inexpressible -- Basculin's own base/Red-Striped form is excluded from Ultra Moon specifically (Blue-Striped Basculin is Ultra Moon's own default there instead). This is the first `slug: \"base\"` row this file carries; per the M18-1 `_schema` extension, it applies ONLY to species 550's own default form under ultra-moon, never to any other species' base form (see registry.ts's excludedByException/includedByException, which match a `slug: \"base\"` row's `speciesId` against the species being resolved rather than treating 'base' as a shared slug).",
+      "source": {
+        "title": "Basculin (Pokémon)",
+        "revid": 4626363,
+        "quote": "By contrast, in {{g|Ultra Sun and Ultra Moon}}, Red-Striped Basculin is exclusive to Ultra Sun and Blue-Striped Basculin is exclusive to Ultra Moon."
+      }
     }
   ],
   "verifiedNoExceptionNeeded": [

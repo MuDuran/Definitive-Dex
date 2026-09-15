@@ -8,7 +8,7 @@ import { movesForGame, zaMovesForGame } from "@/lib/moves";
 import { typesForGen } from "@/lib/type-chart";
 import { GENERATIONS, resolveGame, gameQuery, type Generation, type Game } from "@/lib/games";
 import { POKEDEX_REGION_KEY, resolveDex, DEX_DATA, type PokedexId } from "@/lib/dex";
-import { primaryFormForDex, formData, formSpriteForGame, formLabel } from "@/lib/forms";
+import { primaryFormForDexInGame, formData, formSpriteForGame, formLabel } from "@/lib/forms";
 import { exclusivityForGame } from "@/lib/exclusives";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
@@ -20,10 +20,18 @@ import { spriteForGame } from "@/lib/sprites";
 // ~575 KB uncompressed) costs nothing in the browser. DexGrid/PokemonCard
 // receive only the small, per-species RESULT of that resolution as
 // props, so they no longer need to import forms.ts themselves at all.
+// M18-1 (grid-card fix): uses primaryFormForDexInGame, not the plain
+// (game-blind) primaryFormForDex -- a per-dex primary computed without a
+// `game` can never see a `slug: "base"` exclusion like fx-061 (Basculin's
+// Red-Striped excluded from Ultra Moon specifically), so the bare
+// primaryFormForDex call here kept defaulting Basculin's card to
+// Red-Striped under Ultra Moon even after formsForGame/primaryFormForGame/
+// resolveForm were all fixed. See src/lib/forms/registry.ts's
+// primaryFormForDexInGame for the full rule.
 function buildFormInfo(pokedex: PokedexId, game: Game, gen: number, locale: "en" | "pt"): Record<number, DexGridFormInfo> {
   const info: Record<number, DexGridFormInfo> = {};
   for (const entry of DEX_DATA[pokedex]) {
-    const formSlug = primaryFormForDex(entry.id, pokedex) ?? "base";
+    const formSlug = primaryFormForDexInGame(entry.id, pokedex, game) ?? "base";
     const isForm = formSlug !== "base";
     const data = isForm ? formData(formSlug, game) : null;
     info[entry.id] = {
@@ -120,7 +128,8 @@ export default async function GenPage(
       {/* M16-C: the "hisuiDex" caveat (this list shows base-form data)
           is retired -- DexGrid now renders each species' real PRIMARY
           form (sprite/types/label chip) for the arriving dex, per
-          src/lib/forms.ts's primaryFormForDex, so the old banner would
+          src/lib/forms.ts's primaryFormForDexInGame (M18-1: game-aware,
+          formerly the plain primaryFormForDex), so the old banner would
           be actively wrong here (Hisuian Growlithe's card really does
           show Fire/Rock and a "Hisuian Form" chip, not base-form data). */}
 

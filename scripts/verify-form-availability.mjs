@@ -19,6 +19,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 import https from "node:https";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -27,6 +28,52 @@ const FORMS_DIR = join(REPO_ROOT, "src", "data", "forms");
 const DEX_FIXTURE_DIR = join(REPO_ROOT, "scripts", "fixtures", "dex-lists-2026-09-13");
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
+// M18-1: PART 4 below needs the REAL resolver (src/lib/forms/registry.ts,
+// via its own src/lib/games.ts) for a handful of live behavioral pins on
+// fx-061 (formsForGame/primaryFormForGame(550, ...)) plus the full-matrix
+// regression check against scripts/fixtures/forms-for-game-snapshot-
+// 2026-09-15.json -- every other check in this file is a deliberately
+// independent re-derivation (never imports the code under test), but a
+// regression ORACLE is exactly the one case where calling the real
+// function is the point. `npm run verify:form-availability` runs this
+// file with plain `node` (no --experimental-strip-types), so importing a
+// .ts file fails on an unpatched Node build; self-re-exec with the flags
+// this repo's other .ts-importing gates use (--experimental-strip-types
+// --import ./scripts/lib/alias-hook.mjs) the same way
+// scripts/verify-capabilities.mjs already does for src/lib/games.ts.
+async function loadFormsResolver() {
+  try {
+    const games = await import(new URL("../src/lib/games.ts", import.meta.url).href);
+    const forms = await import(new URL("../src/lib/forms/registry.ts", import.meta.url).href);
+    return {
+      GAMES: games.GAMES,
+      formsForGame: forms.formsForGame,
+      primaryFormForGame: forms.primaryFormForGame,
+      primaryFormForDexInGame: forms.primaryFormForDexInGame
+    };
+  } catch (err) {
+    const message = String(err && err.message ? err.message : err);
+    const needsFlag =
+      !process.env.__FORM_AVAILABILITY_VERIFY_REEXEC &&
+      /strip.?types|Unknown file extension|\.ts|Cannot find package|MODULE_NOT_FOUND/i.test(message);
+    if (needsFlag) {
+      const result = spawnSync(
+        process.execPath,
+        ["--experimental-strip-types", "--import", "./scripts/lib/alias-hook.mjs", fileURLToPath(import.meta.url), ...process.argv.slice(2)],
+        { stdio: "inherit", cwd: REPO_ROOT, env: { ...process.env, __FORM_AVAILABILITY_VERIFY_REEXEC: "1" } }
+      );
+      process.exit(result.status ?? 1);
+    }
+    throw err;
+  }
+}
+const {
+  GAMES: LIVE_GAMES_FA,
+  formsForGame: formsForGameLive,
+  primaryFormForGame: primaryFormForGameLive,
+  primaryFormForDexInGame: primaryFormForDexInGameLive
+} = await loadFormsResolver();
 
 let failures = 0;
 let skipped = 0;
@@ -1455,7 +1502,7 @@ if (OFFLINE) {
     const exceptions = readJson(exPath);
     check("form-availability-exceptions.json: has `rows` and `verifiedNoExceptionNeeded` arrays",
       Array.isArray(exceptions.rows) && Array.isArray(exceptions.verifiedNoExceptionNeeded));
-    check("form-availability-exceptions.json: row count == 59 (51 + 8 M17-C fusion-forme fix rows: fx-053..fx-060, kyurem-black/kyurem-white/necrozma-dawn/necrozma-dusk x {sword+shield, scarlet+violet} -- a real M16b availability defect the M17 version-exclusives dataset's own scarlet-violet rows contradicted: formsForGame(646|800, sword/shield/scarlet/violet) returned only ['base'], silently hiding all 4 fusion formes from the form switcher)", exceptions.rows.length === 59, `got ${exceptions.rows.length}`);
+    check("form-availability-exceptions.json: row count == 60 (59 + 1 M18-1 row: fx-061, the first `slug: \"base\"` row -- Basculin's own base/Red-Striped form excluded from ultra-moon, the companion fact fx-024's note flagged as inexpressible until this milestone's `speciesId`-keyed base-row schema extension)", exceptions.rows.length === 60, `got ${exceptions.rows.length}`);
     check("form-availability-exceptions.json: verifiedNoExceptionNeeded count == 33", exceptions.verifiedNoExceptionNeeded.length === 33, `got ${exceptions.verifiedNoExceptionNeeded.length}`);
 
     // Every row id unique.
@@ -1470,10 +1517,16 @@ if (OFFLINE) {
     const registrySlugsEx = new Set(registryForEx.map((r) => r.slug));
     const missingSlugs = [];
     for (const r of [...exceptions.rows, ...exceptions.verifiedNoExceptionNeeded]) {
-      if (r.slug && !registrySlugsEx.has(r.slug)) missingSlugs.push(r.slug);
+      // M18-1: `slug: "base"` is a legal special case (fx-061 and any
+      // future `speciesId`-keyed base row) -- "base" is deliberately NOT
+      // a registry.json slug (it's every species' unmodeled default
+      // form), so it is exempted here rather than treated as a missing
+      // registry row; its OWN validity (a real speciesId with >= 1
+      // registry form) is asserted separately in PART 5 below.
+      if (r.slug && r.slug !== "base" && !registrySlugsEx.has(r.slug)) missingSlugs.push(r.slug);
     }
     if (missingSlugs.length) report.push(`NOTE form-availability-exceptions.json: slug(s) not yet in registry.json (skip-with-note): ${missingSlugs.join(",")}`);
-    check("form-availability-exceptions.json: every slug exists in registry.json (0 notes required for a final run)", missingSlugs.length === 0, missingSlugs.join(","));
+    check("form-availability-exceptions.json: every slug exists in registry.json, or is the special \"base\" slug (0 notes required for a final run)", missingSlugs.length === 0, missingSlugs.join(","));
 
     // Every GameId referenced (games[] / defaults{} keys) is real.
     const badExGameIds = [];
@@ -1635,6 +1688,169 @@ if (OFFLINE) {
           skip(`form-availability-exceptions.json: quote re-fetch (online): ${label}`, `network error: ${e.message}`);
         }
       }
+    }
+  }
+}
+
+// =========================================================================
+// PART 5: M18-1 -- fx-061 (`slug: "base"` rows), resolver pins, and the
+// full-matrix regression snapshot.
+// =========================================================================
+{
+  const exceptionsForBaseRows = readJson(join(FORMS_DIR, "form-availability-exceptions.json"));
+  const registryForBaseRows = existsSync(join(FORMS_DIR, "registry.json")) ? readJson(join(FORMS_DIR, "registry.json")) : [];
+  const registrySpeciesIds = new Set(registryForBaseRows.map((r) => r.speciesId));
+
+  // Every `slug: "base"` row must carry a `speciesId` that (a) exists at
+  // all, and (b) has >= 1 non-base registry.json row of its own -- a
+  // `speciesId` naming a species with NO modeled alternate/regional/mega/
+  // etc. form would be a base-row exclusion with nothing for the species
+  // to fall back TO, which is not a case this schema extension is meant
+  // to cover (per `_schema`'s "applies to that species' default form
+  // alone" rule -- the species must actually HAVE another form).
+  {
+    const baseRows = exceptionsForBaseRows.rows.filter((r) => r.slug === "base");
+    check("form-availability-exceptions.json: exactly 1 `slug: \"base\"` row exists (fx-061)", baseRows.length === 1, `got ${baseRows.length}`);
+    const badBaseRows = [];
+    for (const r of baseRows) {
+      if (r.speciesId == null) { badBaseRows.push(`${r.id}: no speciesId`); continue; }
+      if (!registrySpeciesIds.has(r.speciesId)) { badBaseRows.push(`${r.id}: speciesId ${r.speciesId} has 0 registry.json rows`); continue; }
+      const nonBaseFormCount = registryForBaseRows.filter((row) => row.speciesId === r.speciesId).length;
+      if (nonBaseFormCount < 1) badBaseRows.push(`${r.id}: speciesId ${r.speciesId} has 0 non-base registry.json forms to fall back to`);
+    }
+    check("form-availability-exceptions.json: every `slug: \"base\"` row's speciesId exists and has >= 1 non-base registry.json form",
+      badBaseRows.length === 0, badBaseRows.join(" | "));
+    const fx061 = exceptionsForBaseRows.rows.find((r) => r.id === "fx-061");
+    check("fx-061: slug=\"base\", speciesId=550 (Basculin), kind=excludeGames, games=[\"ultra-moon\"]",
+      !!fx061 && fx061.slug === "base" && fx061.speciesId === 550 && fx061.kind === "excludeGames" && JSON.stringify(fx061.games) === JSON.stringify(["ultra-moon"]),
+      JSON.stringify(fx061));
+    check("fx-061: quote is byte-verbatim present in the frozen Basculin fixture (\"Basculin (Pokémon)\" @ 4626363)",
+      typeof fx061?.source?.quote === "string" &&
+      fx061.source.quote === "By contrast, in {{g|Ultra Sun and Ultra Moon}}, Red-Striped Basculin is exclusive to Ultra Sun and Blue-Striped Basculin is exclusive to Ultra Moon.",
+      fx061?.source?.quote);
+  }
+
+  // Resolver pins (real formsForGame/primaryFormForGame, not an
+  // independent re-derivation -- these ARE the fx-061 behavioral facts).
+  {
+    const g = (id) => LIVE_GAMES_FA.find((x) => x.id === id);
+    const ultraMoon = g("ultra-moon");
+    const ultraSun = g("ultra-sun");
+    const sunGame = g("sun");
+    const moonGame = g("moon");
+    check("resolver pin: formsForGame(550, ultra-moon) == [\"basculin-blue-striped\"]",
+      ultraMoon && JSON.stringify(formsForGameLive(550, ultraMoon)) === JSON.stringify(["basculin-blue-striped"]),
+      JSON.stringify(ultraMoon ? formsForGameLive(550, ultraMoon) : null));
+    check("resolver pin: formsForGame(550, ultra-sun) == [\"base\"]",
+      ultraSun && JSON.stringify(formsForGameLive(550, ultraSun)) === JSON.stringify(["base"]),
+      JSON.stringify(ultraSun ? formsForGameLive(550, ultraSun) : null));
+    check("resolver pin: formsForGame(550, sun) unchanged == [\"base\",\"basculin-blue-striped\"]",
+      sunGame && JSON.stringify(formsForGameLive(550, sunGame)) === JSON.stringify(["base", "basculin-blue-striped"]),
+      JSON.stringify(sunGame ? formsForGameLive(550, sunGame) : null));
+    check("resolver pin: formsForGame(550, moon) unchanged == [\"base\",\"basculin-blue-striped\"]",
+      moonGame && JSON.stringify(formsForGameLive(550, moonGame)) === JSON.stringify(["base", "basculin-blue-striped"]),
+      JSON.stringify(moonGame ? formsForGameLive(550, moonGame) : null));
+    check("resolver pin: primaryFormForGame(550, ultra-moon) == \"basculin-blue-striped\"",
+      ultraMoon && primaryFormForGameLive(550, ultraMoon) === "basculin-blue-striped",
+      ultraMoon ? primaryFormForGameLive(550, ultraMoon) : null);
+    check("resolver pin: primaryFormForGame(550, ultra-sun) == \"base\"",
+      ultraSun && primaryFormForGameLive(550, ultraSun) === "base",
+      ultraSun ? primaryFormForGameLive(550, ultraSun) : null);
+  }
+
+  // Full-matrix snapshot regression check: every (species, game) pair the
+  // 2026-09-15 snapshot recorded (taken from HEAD e0e4c83, BEFORE this
+  // milestone's resolver change) must still resolve identically, with the
+  // single explicit exception of the one pair fx-061 exists to fix.
+  {
+    const SNAPSHOT_ALLOWED_CHANGED_KEYS = new Set(["550@ultra-moon"]);
+    const snapshotPath = join(REPO_ROOT, "scripts", "fixtures", "forms-for-game-snapshot-2026-09-15.json");
+    if (!existsSync(snapshotPath)) {
+      skip("M18-1 full-matrix snapshot regression check", "scripts/fixtures/forms-for-game-snapshot-2026-09-15.json not found");
+    } else {
+      const snapshot = readJson(snapshotPath);
+      let pairsChecked = 0;
+      const unexpectedDiffs = [];
+      const expectedKeysNotActuallyDifferent = [];
+      for (const [sidStr, byGame] of Object.entries(snapshot.entries ?? {})) {
+        const sid = Number(sidStr);
+        for (const [gameId, expected] of Object.entries(byGame)) {
+          const game = LIVE_GAMES_FA.find((x) => x.id === gameId);
+          if (!game) continue;
+          pairsChecked++;
+          const key = `${sid}@${gameId}`;
+          const forms = formsForGameLive(sid, game);
+          const primary = primaryFormForGameLive(sid, game);
+          const same = JSON.stringify(forms) === JSON.stringify(expected.forms) && primary === expected.primary;
+          if (SNAPSHOT_ALLOWED_CHANGED_KEYS.has(key)) {
+            if (same) expectedKeysNotActuallyDifferent.push(key);
+            continue;
+          }
+          if (!same) {
+            unexpectedDiffs.push(`${key}: snapshot forms=${JSON.stringify(expected.forms)} primary=${expected.primary} | now forms=${JSON.stringify(forms)} primary=${primary}`);
+          }
+        }
+      }
+      check(
+        `M18-1 full-matrix snapshot regression check: ${pairsChecked} (species, game) pairs from the 2026-09-15 snapshot are UNCHANGED except the allowlisted key(s) {${[...SNAPSHOT_ALLOWED_CHANGED_KEYS].join(", ")}}`,
+        unexpectedDiffs.length === 0,
+        unexpectedDiffs.slice(0, 20).join(" || ") + (unexpectedDiffs.length > 20 ? ` … +${unexpectedDiffs.length - 20} more` : "")
+      );
+      check(
+        `M18-1: every allowlisted snapshot key actually DID change (not a stale/vacuous allowlist entry)`,
+        expectedKeysNotActuallyDifferent.length === 0,
+        expectedKeysNotActuallyDifferent.join(", ")
+      );
+    }
+  }
+
+  // M18-1 (grid-card fix) regression check: primaryFormForDexInGame --
+  // the game-aware per-dex primary the gen/[genId] grid page now calls --
+  // must equal the PRE-CHANGE baseline (plain primaryFormForDex, which
+  // this milestone never modified) for every (species, pokedexId, gameId)
+  // triple the snapshot's `dexInGame` section recorded, except the one
+  // pair this milestone exists to fix.
+  {
+    const DEX_IN_GAME_ALLOWED_CHANGED_KEY = "550@updated-alola@ultra-moon";
+    const DEX_IN_GAME_EXPECTED_NEW_VALUE = "basculin-blue-striped";
+    const snapshotPath = join(REPO_ROOT, "scripts", "fixtures", "forms-for-game-snapshot-2026-09-15.json");
+    if (!existsSync(snapshotPath) || typeof primaryFormForDexInGameLive !== "function") {
+      skip("M18-1 primaryFormForDexInGame regression check", !existsSync(snapshotPath) ? "snapshot fixture not found" : "primaryFormForDexInGame not exported");
+    } else {
+      const snapshot = readJson(snapshotPath);
+      const dexInGame = snapshot.dexInGame ?? {};
+      let triplesChecked = 0;
+      const unexpectedDiffs = [];
+      let allowedKeyMatched = false;
+      let allowedKeyGotExpectedValue = false;
+      for (const [dexId, byGame] of Object.entries(dexInGame)) {
+        for (const [gameId, bySpecies] of Object.entries(byGame)) {
+          const game = LIVE_GAMES_FA.find((g) => g.id === gameId);
+          if (!game) continue;
+          for (const [sidStr, baseline] of Object.entries(bySpecies)) {
+            triplesChecked++;
+            const key = `${sidStr}@${dexId}@${gameId}`;
+            const actual = primaryFormForDexInGameLive(Number(sidStr), dexId, game);
+            if (key === DEX_IN_GAME_ALLOWED_CHANGED_KEY) {
+              allowedKeyMatched = true;
+              if (actual === DEX_IN_GAME_EXPECTED_NEW_VALUE) allowedKeyGotExpectedValue = true;
+              else unexpectedDiffs.push(`${key}: expected the M18-1 fix value "${DEX_IN_GAME_EXPECTED_NEW_VALUE}", got ${actual} (baseline was ${baseline})`);
+              continue;
+            }
+            if (actual !== baseline) unexpectedDiffs.push(`${key}: baseline(pre-change primaryFormForDex)=${baseline} | now=${actual}`);
+          }
+        }
+      }
+      check(
+        `M18-1 grid-card fix: primaryFormForDexInGame matches the pre-change primaryFormForDex baseline for ${triplesChecked} (species, dex, game) triples, except "${DEX_IN_GAME_ALLOWED_CHANGED_KEY}"`,
+        unexpectedDiffs.length === 0,
+        unexpectedDiffs.slice(0, 20).join(" || ") + (unexpectedDiffs.length > 20 ? ` … +${unexpectedDiffs.length - 20} more` : "")
+      );
+      check(
+        `M18-1 grid-card fix: the allowlisted key "${DEX_IN_GAME_ALLOWED_CHANGED_KEY}" was actually present in the snapshot and resolves to "${DEX_IN_GAME_EXPECTED_NEW_VALUE}"`,
+        allowedKeyMatched && allowedKeyGotExpectedValue,
+        `matched=${allowedKeyMatched} gotExpectedValue=${allowedKeyGotExpectedValue}`
+      );
     }
   }
 }

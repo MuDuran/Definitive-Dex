@@ -9,25 +9,40 @@ live PokeAPI so a future missing row can't slip through silently again;
 see the M17b section below), and **M17c** (Huntail/Gorebyss unobtainable
 in Platinum — two more `adjudicated[]` rows, `source:
 "bulbapedia-species-page"`, resolving the M17 "Class J" residual gap; see
-the M17c section below). `npm run verify:all` is green across **17/17
-gates**, **12,935 checks** (`history` 87, `dex` 341, `sprites` 294, `stats`
-271, `abilities` 3134, `moves` 5103, `learnsets` 131, `evolution` 175, `tms`
-429, `type-chart` 234, `capabilities` 772, `dex-routing` 1005,
-`availability` 138, `seeders` 292, `forms` 75, `form-availability` 243 (1
-skip), `exclusives` 211 — counted live 2026-09-15 from `npm run
-verify:all`'s own PASS/FAIL summary and each gate's own "N checks run"
-line). `npm run verify:offline` is also green: **4,018 checks run**
-across the same 17 gates — `history` 2 (4 skipped), `dex` 201 (27), `sprites`
+the M17c section below), and **M18-1** (Basculin Red-Striped is not
+obtainable in Ultra Moon — `fx-061`, the first `speciesId`-keyed
+`slug: "base"` exception row, the matching resolver/gate changes, and two
+same-day follow-up fixes: a grid-card fix (the gen/[genId] Pokédex grid
+computed its card's form via the plain, game-blind `primaryFormForDex`,
+which could never see a per-game base exclusion like fx-061, so
+Basculin's card kept showing Red-Striped under Ultra Moon even after the
+detail page was fixed — closed with a new game-aware
+`primaryFormForDexInGame` helper) and a detail-page guard fix (the
+`if (isForm && !resolvedForm.available)` early return silently skipped
+the `formNotInGame` panel whenever the resolved slug was `"base"`, so
+`?game=ultra-moon&form=base` rendered the full Red-Striped page instead
+of the panel — closed by dropping the `isForm &&` prefix); see the
+M18-1 note in "Residual gaps / M17 notes" above and
+`docs/DATA-SOURCES.md`'s own M18-1 section). `npm run verify:all` is
+green across **17/17 gates**, **12,956 checks** (`history` 87, `dex` 341,
+`sprites` 294, `stats` 271, `abilities` 3134, `moves` 5103, `learnsets`
+131, `evolution` 175, `tms` 429, `type-chart` 234, `capabilities` 772,
+`dex-routing` 1005, `availability` 138, `seeders` 292, `forms` 75,
+`form-availability` 257 (1 skip), `exclusives` 218 — counted live
+2026-09-15 from `npm run verify:all`'s own PASS/FAIL summary and each
+gate's own "N checks run" line). `npm run verify:offline` is also green:
+**4,039 checks run** across the same 17 gates — `history` 2 (4 skipped),
+`dex` 201 (27), `sprites`
 136 (3), `stats` 54 (11), `abilities` 19 (7), `moves` 224 (2), `learnsets` 69
 (2), `evolution` 20 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities`
 772 (0), `dex-routing` 1005 (0), `availability` 138 (0), `seeders` 292 (0),
 `forms` 49 (0 — that gate's own OK/FAIL summary format doesn't tally a
 skip count, but prints 8 informational `SKIPPED (offline):` lines covering
 its live-refetch/independent-rederivation sections), `form-availability`
-205 (4), `exclusives` 181 (3) — 77 skips are numerically reported by their
+219 (4), `exclusives` 188 (3) — 77 skips are numerically reported by their
 own gate plus `forms`' 8 informational lines. `npm run lint`, `npx tsc
 --noEmit` and `git diff --check` are all green too (re-run live 2026-09-15
-for M17c). **Generations I–IX are shipped, 38 games** — Ruby and
+for M18-1). **Generations I–IX are shipped, 38 games** — Ruby and
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
 alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
@@ -2356,8 +2371,11 @@ re-learn them:
   *any* dex listing the species doesn't deliberately exclude it — plain
   pokédex-species-list membership (no dex-forms row at all) counts as
   affirmative evidence exactly like an explicit dex-forms `"base"` row
-  does. There is no `excludeGames`-style mechanism that can name the
-  literal string `"base"` today (see the Basculin/Ultra Moon gap below).
+  does. As of M18-1, an `excludeGames`/`includeGames` row CAN name the
+  literal string `"base"` — but only when it also carries `speciesId`,
+  scoping it to that one species' own default form (never a bare, shared
+  `"base"` fact across every species); see the M18-1 note below and
+  `fx-061`.
 
 #### Residual gaps / M17 notes
 
@@ -2408,12 +2426,51 @@ re-learn them:
   the project's Paldea/Kitakami/Blueberry dexes genuinely do not carry the
   species — re-confirmed live against PokeAPI's `blueberry` pokédex (243
   entries, no Kubfu/Urshifu) during the M16b-C review.
-- **Basculin Red-Striped/Blue-Striped's Ultra Sun–Ultra Moon asymmetry is
-  modelled one-sided.** `fx-024` excludes Blue-Striped from Ultra Sun, but
-  Red-Striped is the `"base"` form and has no row of its own to exclude it
-  from Ultra Moon the other way — `"base"` still has no
-  `excludeGames`-style mechanism (see the trap above). Red-Striped
-  Basculin will show as available in Ultra Moon.
+- **RESOLVED 2026-09-15 (M18-1) — Basculin Red-Striped/Blue-Striped's
+  Ultra Sun–Ultra Moon asymmetry was modelled one-sided.** `fx-024`
+  excluded Blue-Striped from Ultra Sun, but Red-Striped (Basculin's
+  `"base"` form) had no row of its own to exclude it from Ultra Moon the
+  other way, since `"base"` had no `excludeGames`-style mechanism at all
+  (see the trap above, now updated). Closed by `fx-061` (`slug: "base"`,
+  `speciesId: 550`, `excludeGames: ["ultra-moon"]`) plus the
+  `_schema`/resolver `speciesId`-keyed base-row extension described there.
+  `formsForGame(550, ultra-moon)` now returns `["basculin-blue-striped"]`
+  only; `formsForGame(550, ultra-sun)` is unchanged, still `["base"]`.
+  Two same-day follow-up fixes were needed for this to actually reach the
+  UI: (1) the gen/[genId] grid card computed its form via the plain,
+  game-blind `primaryFormForDex`, which can never see a per-game
+  exclusion like fx-061 — closed with the new game-aware
+  `primaryFormForDexInGame` helper (`src/lib/forms/registry.ts`), whose
+  call site is protected by a structural + mutation-tested check in
+  `verify-exclusives.mjs`'s PART 9 (a resolver-level regression on the
+  snapshot's own `dexInGame` section catches a DATA/behavioural
+  regression in the helper itself, but only PART 9's own source-text
+  check catches a plain revert of the gen page's call site back to the
+  bare `primaryFormForDex`); (2) the detail page's own
+  `if (isForm && !resolvedForm.available)` guard (`pokemon/[id]/page.tsx`)
+  silently skipped the `formNotInGame` panel whenever the resolved slug
+  was `"base"` — so `?game=ultra-moon&form=base` rendered the full
+  Red-Striped page instead of the panel, even though
+  `resolveForm(550, ultra-moon, "base")` correctly reported
+  `available: false`. Fixed by dropping the `isForm &&` prefix (any
+  unavailable resolved form, `"base"` included, now renders the panel),
+  naming the form via the existing `detail.baseFormLabel` ("Standard
+  Form"/"Forma Padrão") when the slug is `"base"` (`formLabel("base", …)`
+  always returns `""`).
+  See `docs/DATA-SOURCES.md`'s M18-1 section for the full fact/mechanism/
+  regression-oracle writeup.
+- **NEW (found during M18-1, not fixed) — `formsForGame(901, scarlet|violet)`
+  returns only `ursaluna-bloodmoon`, so `?form=base` on Ursaluna now shows
+  the not-in-game panel in Scarlet/Violet.** This is the M18-1 detail-page
+  guard fix correctly exposing a pre-existing M16 data question rather
+  than a new regression: whether plain (non-Bloodmoon) Ursaluna is
+  actually obtainable in Scarlet/Violet at all (Bulbapedia records a Peat
+  Block trade route into Kitakami for the base form) was never modeled
+  either way, so the panel was always the accurate rendering of the
+  data — it was simply unreachable before this milestone's guard fix
+  (the old `isForm &&` prefix skipped it for every `"base"` query,
+  Ursaluna included). To be checked in a later M18 item; not addressed
+  here.
 - **Nature names are stored and displayed as English proper nouns in
   both locales, by design** — `fe-109`/`fe-110`'s `natures[]` arrays are
   the 13/12 English nature names (Hardy, Brave, …), with no invented
@@ -3250,8 +3307,10 @@ production deployment after this lands on `main`.
   renders per game; the remaining, explicitly-disclosed gaps are
   cosmetic-by-decision exclusions (Arceus/Silvally/Genesect type formes,
   Eternamax, Gigantamax/G-Max moves), the Pumpkaboo/Gourgeist Z-A
-  trade-evolution gap, the Basculin Ultra Moon asymmetry, and the small
-  UI/i18n/data-hygiene items in "Residual gaps / M17 notes" above.
+  trade-evolution gap, and the small UI/i18n/data-hygiene items in
+  "Residual gaps / M17 notes" above. (The Basculin Ultra Moon asymmetry
+  named in earlier drafts of this bullet was closed at M18-1 — see the
+  RESOLVED note in "Residual gaps / M17 notes" above.)
 - **M17 — Version exclusives.** **Shipped in full** — `441c097` (Ruby/
   Sapphire split) → `6b7690e` (data layer, resolver, gate) → `6303fc3`
   (go live per game) — see the M17 session record above for the fold

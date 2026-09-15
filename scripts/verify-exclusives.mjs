@@ -799,7 +799,7 @@ if (OFFLINE) {
 const { exclusivityForGame, exclusivityMapForGame, familyForGame } = await import(pathToFileURL(join(REPO_ROOT, "src", "lib", "exclusives.ts")).href);
 const { getGame } = await import(pathToFileURL(join(REPO_ROOT, "src", "lib", "games.ts")).href);
 const { existsInGame } = await import(pathToFileURL(join(REPO_ROOT, "src", "lib", "availability.ts")).href);
-const { formsForGame } = await import(pathToFileURL(join(REPO_ROOT, "src", "lib", "forms", "registry.ts")).href);
+const { formsForGame, resolveForm } = await import(pathToFileURL(join(REPO_ROOT, "src", "lib", "forms", "registry.ts")).href);
 
 {
   // Tauros breeds: the dataset's own in{} must agree with formsForGame's
@@ -1214,6 +1214,44 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
   );
 
   // -----------------------------------------------------------------------
+  // 9.3b M18-1 (grid-card fix): the gen page's buildFormInfo must call the
+  // GAME-AWARE primaryFormForDexInGame, not the plain (game-blind)
+  // primaryFormForDex -- the latter can never see a `slug: "base"`
+  // exclusion like fx-061 (Basculin's Red-Striped excluded from Ultra
+  // Moon specifically), which is exactly the bug this milestone's grid
+  // fix closed (the card kept showing Red-Striped under Ultra Moon even
+  // after formsForGame/primaryFormForGame/resolveForm were all fixed,
+  // because this ONE call site still went through the game-blind
+  // function). Mutation-tested inline: reverting the call site's own text
+  // to the pre-fix spelling must flip this check to FAIL, proving it
+  // actually reads the file rather than trusting a cached assumption.
+  // -----------------------------------------------------------------------
+  {
+    const usesGameAwareHelper = /primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*pokedex\s*,\s*game\s*\)/.test(GEN_PAGE_SRC);
+    const usesBareHelperOnly = /\bprimaryFormForDex\s*\(\s*entry\.id\s*,\s*pokedex\s*\)/.test(GEN_PAGE_SRC);
+    check(
+      "gen page's buildFormInfo calls the game-aware primaryFormForDexInGame(entry.id, pokedex, game), not the plain primaryFormForDex",
+      usesGameAwareHelper && !usesBareHelperOnly
+    );
+    // Mutation direction 1: the pre-fix call site text (what this file
+    // looked like before M18-1's grid fix) must NOT satisfy the
+    // game-aware regex above -- if it did, the check above would pass
+    // vacuously regardless of which function the page actually calls.
+    const preFixSpelling = 'const formSlug = primaryFormForDex(entry.id, pokedex) ?? "base";';
+    check(
+      "mutation: the pre-M18-1 call site spelling (bare primaryFormForDex) fails the game-aware-helper check above (direction 1: false-negative catch)",
+      !/primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*pokedex\s*,\s*game\s*\)/.test(preFixSpelling)
+    );
+    // Mutation direction 2: the CURRENT file's own call-site line does
+    // satisfy it (no false positive from the mutation harness itself).
+    const currentCallSiteLine = GEN_PAGE_SRC.split("\n").find((l) => /primaryFormForDexInGame\s*\(\s*entry\.id/.test(l)) ?? "";
+    check(
+      "mutation: the gen page's actual current call-site line satisfies the game-aware-helper check (direction 2: no false positive)",
+      /primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*pokedex\s*,\s*game\s*\)/.test(currentCallSiteLine)
+    );
+  }
+
+  // -----------------------------------------------------------------------
   // 9.4 The detail page passes the active form slug through to the
   // exclusivity resolution path (never a hardcoded "base" -- C2 depends on
   // the real per-form slug reaching the resolver).
@@ -1232,6 +1270,75 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
   // to still be "false"), and the formSlug prop is tested INSIDE that
   // extracted snippet only.
   // -----------------------------------------------------------------------
+  // -----------------------------------------------------------------------
+  // 9.3c M18-1 (Opus review BLOCKING fix 1): the detail page's own
+  // unavailable-form early return used to read
+  // `if (isForm && !resolvedForm.available)`, which silently skipped the
+  // `formNotInGame` panel whenever the resolved slug was "base" -- so
+  // `?game=ultra-moon&form=base` rendered the full Red-Striped Basculin
+  // page instead of the panel, even though
+  // resolveForm(550, ultra-moon, "base") correctly reports
+  // `available: false`. Two checks close this permanently:
+  //   (i) STRUCTURAL, on the page source: the guard must read
+  //       `!resolvedForm.available` with no `isForm &&` prefix anywhere
+  //       immediately before it. Mutation-tested inline (both
+  //       directions): re-adding the `isForm &&` prefix to the CURRENT
+  //       line must flip this check to FAIL, and the current line itself
+  //       must pass.
+  //   (ii) BEHAVIORAL, on the REAL resolver: resolveForm(550, ultra-moon,
+  //       "base").available must be false (this is the fact the guard
+  //       depends on reaching the panel at all -- gates cannot render
+  //       pages, so this is the closest a gate gets to the actual bug).
+  // -----------------------------------------------------------------------
+  {
+    // Anchored to an actual `if (...)` statement, never a comment line --
+    // a first pass here matched this very block's own explanatory
+    // comment above the real guard (which also contains the substring
+    // "!resolvedForm.available"), making the check vacuously pass
+    // against a live mutation of the REAL guard. `if\s*\(` requires the
+    // line to open a conditional, not merely mention the expression.
+    //
+    // Opus re-review fix: a plain `.find()` still has a gap -- a decoy
+    // conditional ABOVE the real guard that also matches this pattern
+    // (e.g. an unrelated `if (!resolvedForm.available) { }` no-op
+    // inserted earlier in the file) would be the FIRST match `.find()`
+    // returns, so a mutated REAL guard further down (`isForm &&`
+    // re-added) would never even be inspected -- the check would pass
+    // vacuously off the decoy. `.filter()` + `.every()` closes that: at
+    // least one line must match this pattern at all, AND every line that
+    // matches it must be clean (no `isForm &&` prefix) -- a single
+    // violator anywhere fails the whole check, decoy or not.
+    const guardLines = DETAIL_PAGE_SRC.split("\n").filter((l) => /^\s*if\s*\([^)]*!resolvedForm\.available/.test(l));
+    check(
+      "detail page's unavailable-form guard reads `!resolvedForm.available` with no `isForm &&` prefix (M18-1 Opus fix 1 -- base must not be swallowed)",
+      guardLines.length > 0 && guardLines.every((l) => !/isForm\s*&&\s*!resolvedForm\.available/.test(l)),
+      guardLines.join(" || ")
+    );
+    // Mutation direction 1: the pre-fix spelling (what this line looked
+    // like before the fix) must fail the check above -- if it didn't,
+    // the check would pass vacuously regardless of which guard the page
+    // actually has.
+    const preFixGuardLine = "  if (isForm && !resolvedForm.available) {";
+    check(
+      "mutation: the pre-M18-1 guard spelling (`isForm && !resolvedForm.available`) fails the guard check above (direction 1: false-negative catch)",
+      preFixGuardLine.length > 0 && /isForm\s*&&\s*!resolvedForm\.available/.test(preFixGuardLine)
+    );
+    // Mutation direction 2: the current file's own guard line(s) pass (no
+    // false positive from the mutation harness itself).
+    check(
+      "mutation: the detail page's actual current guard line(s) pass the check above (direction 2: no false positive)",
+      guardLines.length > 0 && guardLines.every((l) => !/isForm\s*&&\s*!resolvedForm\.available/.test(l))
+    );
+    // Behavioral pin: the exact resolver fact the guard depends on.
+    const ultraMoonGame = getGame("ultra-moon");
+    const resolvedBaseUltraMoon = ultraMoonGame ? resolveForm(550, ultraMoonGame, "base") : null;
+    check(
+      'resolver pin: resolveForm(550, ultra-moon, "base").available === false (Basculin\'s base/Red-Striped form is excluded from Ultra Moon by fx-061)',
+      !!ultraMoonGame && resolvedBaseUltraMoon?.slug === "base" && resolvedBaseUltraMoon?.available === false,
+      JSON.stringify(resolvedBaseUltraMoon)
+    );
+  }
+
   const exclusivityBannerElementMatch = DETAIL_PAGE_SRC.match(/<ExclusivityBanner[\s\S]*?\/>/);
   check(
     "detail page renders an <ExclusivityBanner ... /> element (found, not renamed/removed)",

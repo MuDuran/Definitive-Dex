@@ -152,13 +152,26 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
   const isForm = activeFormSlug !== "base";
   const activeFormData = isForm ? formData(activeFormSlug, game) : null;
 
-  if (isForm && !resolvedForm.available) {
+  // M18-1 (Opus review fix 1): this guard used to read `isForm &&
+  // !resolvedForm.available`, which silently skipped the panel whenever
+  // the resolved slug was "base" -- exactly the new case fx-061
+  // introduces (resolveForm(550, ultra-moon, "base") correctly returns
+  // {slug: "base", available: false}, but the page rendered the full
+  // Red-Striped Basculin page under ?game=ultra-moon&form=base instead
+  // of this panel). Dropped `isForm &&` entirely: ANY unavailable
+  // resolved form -- "base" included -- must render this panel.
+  // `formLabel("base", ...)` always returns "" (registry.ts's formLabel:
+  // "Returns '' for 'base'"), so the base case names the form via the
+  // existing `detail.baseFormLabel` ("Standard Form"/"Forma Padrão",
+  // already used the same way at this file's own form-switch renderer
+  // below) instead of an empty string.
+  if (!resolvedForm.available) {
     return (
       <div className="mx-auto w-full max-w-2xl px-4 py-14 text-center">
         <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
           <p className="text-ink-muted">
             {t("formNotInGame", {
-              form: formLabel(activeFormSlug, locale as "en" | "pt", game.id),
+              form: isForm ? formLabel(activeFormSlug, locale as "en" | "pt", game.id) : t("baseFormLabel"),
               game: tGames(game.id)
             })}
           </p>

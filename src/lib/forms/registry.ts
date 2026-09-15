@@ -353,11 +353,29 @@ function vgReachable(game: Game, versionGroup: string, slug: string): boolean {
   return gameIndex >= formIndex;
 }
 
-function excludedByException(slug: string, game: Game): boolean {
-  return (EXCEPTIONS_BY_SLUG.get(slug) ?? []).some((r) => r.kind === "excludeGames" && r.games?.includes(game.id));
+// M18-1: a `slug: "base"` row (fx-061 is the first one) is keyed by
+// `speciesId` -- it names ONE species' own default form specifically,
+// never a shared "base" fact across every species. `excludedByException`/
+// `includedByException` are called both for real registry slugs (never
+// ambiguous -- a registry slug already belongs to exactly one species) and
+// for the literal string "base" (formsForGame's 3 "base" call sites); for
+// the latter, a row only matches when its own `speciesId` equals the
+// species actually being resolved, and a base row with no `speciesId` at
+// all is ignored outright (invalid per `_schema`, caught by the
+// verify-form-availability.mjs gate, never silently treated as universal).
+function excludedByException(slug: string, game: Game, speciesId?: number): boolean {
+  return (EXCEPTIONS_BY_SLUG.get(slug) ?? []).some((r) => {
+    if (r.kind !== "excludeGames" || !r.games?.includes(game.id)) return false;
+    if (slug === "base") return r.speciesId != null && r.speciesId === speciesId;
+    return true;
+  });
 }
-function includedByException(slug: string, game: Game): boolean {
-  return (EXCEPTIONS_BY_SLUG.get(slug) ?? []).some((r) => r.kind === "includeGames" && r.games?.includes(game.id));
+function includedByException(slug: string, game: Game, speciesId?: number): boolean {
+  return (EXCEPTIONS_BY_SLUG.get(slug) ?? []).some((r) => {
+    if (r.kind !== "includeGames" || !r.games?.includes(game.id)) return false;
+    if (slug === "base") return r.speciesId != null && r.speciesId === speciesId;
+    return true;
+  });
 }
 
 // The DLC tag (mega-dimension/the-teal-mask/...) an includeGames/
@@ -577,7 +595,12 @@ export function formsForGame(speciesId: number, game: Game): string[] {
     if (entry.rows.includes("base")) anyBaseEvidence = true;
     for (const slug of entry.rows) {
       if (slug === "base") {
-        add("base");
+        // M18-1: a literal dex-forms.json "base" row is still vetoable by
+        // a species-scoped excludeGames row on the "base" slug (fx-061) --
+        // without this check, Basculin's updated-alola dex row (which
+        // lists "base" literally) would add it unconditionally here,
+        // bypassing the exclusion entirely (the bug this milestone fixes).
+        if (!excludedByException("base", game, speciesId)) add("base");
         continue;
       }
       const reg = FORM_REGISTRY_BY_SLUG.get(slug);
@@ -588,7 +611,7 @@ export function formsForGame(speciesId: number, game: Game): string[] {
   // Not yet added via a literal dex-forms "base" row above, but there IS
   // supporting evidence (plain species-list membership with no dex-forms
   // row at all in that specific dex) -- add it now.
-  if (anyBaseEvidence && !excludedByException("base", game)) add("base");
+  if (anyBaseEvidence && !excludedByException("base", game, speciesId)) add("base");
   const hasAnyDexRow = speciesListedAnywhere;
 
   // Pass 2: every OTHER registered switchable form of this species, not
@@ -634,9 +657,9 @@ export function formsForGame(speciesId: number, game: Game): string[] {
   // "base" (none exist today, but the mechanism generalizes) still wins
   // either way, exactly like any other slug.
   if (!seen.has("base")) {
-    if (excludedByException("base", game)) {
+    if (excludedByException("base", game, speciesId)) {
       // explicit veto -- never add, regardless of hasAnyDexRow
-    } else if (includedByException("base", game) || !hasAnyDexRow) {
+    } else if (includedByException("base", game, speciesId) || !hasAnyDexRow) {
       result.unshift("base");
     }
   }
@@ -699,6 +722,47 @@ export function primaryFormForDex(speciesId: number, pokedexId: PokedexId): stri
 // fallback) when the species is in the game's generation but member of
 // none of its regional dexes (the National-fallback case already handled
 // elsewhere on the page).
+// M18-1: when the computed default is "base" but "base" is specifically
+// excluded for this species+game (fx-061: Basculin's base/Red-Striped
+// form under ultra-moon), the default must fall back to the first slug
+// formsForGame actually offers for this game (Blue-Striped) -- never to a
+// form that isn't available, and never silently defaulting to an
+// unavailable "base" the way primaryFormForDex's own dex-primary lookup
+// would otherwise do. When formsForGame is empty (should not happen for a
+// species with a registry row, but keeps this total), today's behaviour
+// -- returning "base" unchanged -- is preserved rather than inventing a
+// slug nothing vouches for.
+function fallbackForExcludedBaseDefault(speciesId: number, game: Game, slug: string): string {
+  if (slug !== "base" || !excludedByException("base", game, speciesId)) return slug;
+  const available = formsForGame(speciesId, game);
+  return available.length > 0 ? available[0] : slug;
+}
+
+// M18-1 (grid-card fix): a per-dex primary computed WITHOUT a `game` --
+// primaryFormForDex above -- can never see a `slug: "base"` exclusion
+// (fx-061), because that exclusion is per-game. This is exactly the gap
+// the gen/[genId] grid page hit: it calls primaryFormForDex directly (one
+// dex, no game), so its card for Basculin under Ultra Moon kept resolving
+// "base" (Red-Striped) even after formsForGame/primaryFormForGame/
+// resolveForm were all fixed. This wrapper applies the identical
+// excluded-base fallback those three already use, but PREFERS a
+// replacement slug that this exact dex's own `rows` also lists (falling
+// back to formsForGame's first slug when the dex's rows don't help, and
+// to the plain dex primary when formsForGame has nothing at all) --
+// giving a per-dex caller the same game-aware correctness `formsForGame`/
+// `primaryFormForGame` have, without inventing a slug this dex never
+// actually lists.
+export function primaryFormForDexInGame(speciesId: number, pokedexId: PokedexId, game: Game): string | null {
+  const primary = primaryFormForDex(speciesId, pokedexId);
+  if (primary == null) return null;
+  if (primary !== "base" || !excludedByException("base", game, speciesId)) return primary;
+  const available = formsForGame(speciesId, game);
+  if (available.length === 0) return primary; // nothing to fall back to -- keep today's "base"
+  const dexRows = DEX_FORMS.dexes[pokedexId]?.species[String(speciesId)]?.rows;
+  const dexPreferred = dexRows ? available.find((slug) => dexRows.includes(slug)) : undefined;
+  return dexPreferred ?? available[0];
+}
+
 export function primaryFormForGame(speciesId: number, game: Game): string {
   // M16b-C (G3): a perGameDefault exceptions row (Deoxys only) wins over
   // the ordinary dex-primary/base fallback below -- dex-forms.json's own
@@ -708,9 +772,9 @@ export function primaryFormForGame(speciesId: number, game: Game): string {
   if (forced) return forced;
   for (const pokedexId of game.pokedexes) {
     const primary = primaryFormForDex(speciesId, pokedexId);
-    if (primary) return primary;
+    if (primary) return fallbackForExcludedBaseDefault(speciesId, game, primary);
   }
-  return "base";
+  return fallbackForExcludedBaseDefault(speciesId, game, "base");
 }
 
 export interface ResolvedForm {
@@ -737,11 +801,28 @@ export function resolveForm(
   // "hoenn"/"updated-hoenn" dex primary, "base"), but the two hold a
   // DIFFERENT default forme per fx-001.
   const forcedDefault = perGameDefaultFormSlug(speciesId, game);
-  const slug =
-    formParam ||
+  // M18-1: the fallback-for-excluded-base rule applies to every branch of
+  // the DEFAULT chain (dex-primary and game-primary alike -- a requested
+  // dex's own primary can be "base" and excluded exactly the same way the
+  // game-wide primary can, e.g. ?dex=updated-alola&game=ultra-moon), but
+  // NEVER to an explicit `formParam` -- a caller who asks for
+  // ?form=base explicitly must still get "base" back (with
+  // available: false, rendering the formNotInGame panel), not a silent
+  // substitution.
+  // M18-1 (Opus review fix 4): `forcedDefault` participates in this same
+  // `||` chain before the fallback wrap below, so a hypothetical future
+  // perGameDefault row whose own `defaults[gameId]` is literally "base"
+  // (fx-001's today are never "base" for a game where that species' base
+  // is separately excluded, so this is dormant, not live) would ALSO be
+  // subject to fallbackForExcludedBaseDefault -- by design: a
+  // perGameDefault fact is not exempt from a base exclusion just because
+  // it's the more specific rule; both express real per-game facts and an
+  // excluded base is excluded regardless of which mechanism computed it.
+  const defaultSlug =
     forcedDefault ||
     (requestedDexId ? primaryFormForDex(speciesId, requestedDexId) : null) ||
     primaryFormForGame(speciesId, game);
+  const slug = formParam || fallbackForExcludedBaseDefault(speciesId, game, defaultSlug);
   // M16b-C: a perGameDefault row (Deoxys) is, by construction, the
   // confirmed-obtainable fact for this exact game -- fx-001 exists
   // precisely because Deoxys IS legitimately catchable in FireRed/

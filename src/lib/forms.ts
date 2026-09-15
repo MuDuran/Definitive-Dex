@@ -16,7 +16,13 @@
 // The implementation now lives in 4 focused submodules under
 // src/lib/forms/, split by which data file(s) each actually needs:
 //   ./registry.ts    -- registry.json, dex-forms.json, labels.json,
-//                        sprite files (formsForGame, primaryForm*,
+//                        sprite files (formsForGame, primaryForm*
+//                        [primaryFormForDex, primaryFormForGame, and
+//                        M18-1's primaryFormForDexInGame -- the
+//                        game-aware per-dex primary a grid page needs so
+//                        an excluded-base fact like fx-061 (Basculin
+//                        under Ultra Moon) is seen even by a caller that
+//                        only has one dex, not a whole game, in hand],
 //                        resolveForm, formSpriteForGame, formLabel,
 //                        formLearnsetVariety, formRegistryRow*)
 //   ./evolutions.ts   -- form-evolutions.json (formEvolutionsForGame,

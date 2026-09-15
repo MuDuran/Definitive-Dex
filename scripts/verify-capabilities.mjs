@@ -106,7 +106,7 @@ const {
   GAMES: LIVE_GAMES,
   gameHasAbilities,
   formsForGame,
-  primaryFormForDex,
+  primaryFormForDexInGame,
   primaryFormForGame,
   resolveForm,
   battleFormsForGame,
@@ -1289,7 +1289,7 @@ if (regionMatch) {
       /isBattleFormSlug\(formSlug\)/.test(cardSource) && /throw new Error/.test(cardSource)
     );
     check(
-      "DexGrid.tsx sources PokemonCard's formSlug from the server-resolved formInfo prop (primaryFormForDex), not a local re-implementation",
+      "DexGrid.tsx sources PokemonCard's formSlug from the server-resolved formInfo prop (primaryFormForDexInGame, M18-1: game-aware), not a local re-implementation",
       /formSlug=\{formInfo\[e\.id\]\?\.formSlug/.test(readFileSync(join(__dirname, "..", "src", "components", "DexGrid.tsx"), "utf8"))
     );
 
@@ -1306,17 +1306,22 @@ if (regionMatch) {
     // JSX, so gen/[genId]/page.tsx itself can't be imported as a real
     // module the way forms.ts/games.ts are above):
     //   (i) STRUCTURAL, on buildFormInfo's own extracted function body:
-    //       it must derive `formSlug` from a `primaryFormForDex(...)`
-    //       call (never a literal), and its body must contain NO
-    //       hardcoded slug matching the battle-form pattern anywhere
-    //       (this is what directly catches a "meowth-gmax" literal
-    //       mutated into the function, wherever it appears in the body);
-    //   (ii) BEHAVIORAL, on the REAL primaryFormForDex buildFormInfo
-    //       delegates to (per (i)): called for EVERY (species, pokedex)
-    //       pair dex-forms.json actually models, it must never return a
-    //       battle-form slug -- a real assertion against the exact
-    //       function the grid's data flows through, not just
-    //       formsForGame's independent resolver.
+    //       it must derive `formSlug` from a real resolver call (never a
+    //       literal), and its body must contain NO hardcoded slug
+    //       matching the battle-form pattern anywhere (this is what
+    //       directly catches a "meowth-gmax" literal mutated into the
+    //       function, wherever it appears in the body). M18-1 (grid-card
+    //       fix): the real call is now primaryFormForDexInGame (game-
+    //       aware -- see that function's own comment in registry.ts for
+    //       why the plain, game-blind primaryFormForDex can no longer be
+    //       the one buildFormInfo calls: it can't see a per-game `slug:
+    //       "base"` exclusion like fx-061);
+    //   (ii) BEHAVIORAL, on the REAL primaryFormForDexInGame
+    //       buildFormInfo delegates to (per (i)): called for EVERY
+    //       (species, pokedex, game) triple this page can actually
+    //       reach, it must never return a battle-form slug -- a real
+    //       assertion against the exact function the grid's data flows
+    //       through, not just formsForGame's independent resolver.
     const genPageSource = readFileSync(
       join(__dirname, "..", "src", "app", "[locale]", "gen", "[genId]", "page.tsx"),
       "utf8"
@@ -1327,8 +1332,8 @@ if (regionMatch) {
     check("gen/[genId]/page.tsx's buildFormInfo function found", !!buildFormInfoMatch);
     const buildFormInfoBody = buildFormInfoMatch ? buildFormInfoMatch[1] : "";
     check(
-      "buildFormInfo derives formSlug from a real primaryFormForDex(...) call, not a literal",
-      /const\s+formSlug\s*=\s*primaryFormForDex\(/.test(buildFormInfoBody)
+      "buildFormInfo derives formSlug from a real primaryFormForDexInGame(...) call, not a literal (M18-1: game-aware, was primaryFormForDex)",
+      /const\s+formSlug\s*=\s*primaryFormForDexInGame\(/.test(buildFormInfoBody)
     );
     const hardcodedBattleSlugMatch = buildFormInfoBody.match(/"[a-z0-9-]*-(?:mega(?:-x|-y|-z)?|primal|gmax)"/);
     check(
@@ -1337,19 +1342,27 @@ if (regionMatch) {
       hardcodedBattleSlugMatch ? `found: ${hardcodedBattleSlugMatch[0]}` : undefined
     );
 
+    // M18-1: mirrors what buildFormInfo actually does now -- for every
+    // (pokedexId, game) pair a LIVE game actually declares (not just
+    // every dex on its own, game-blind), call the SAME
+    // primaryFormForDexInGame the page calls, for every species that dex
+    // models, and assert it never returns a battle-form slug.
     let gridPrimaryFormLeak = null;
-    outerPrimary: for (const pokedexId of Object.keys(dexForms.dexes)) {
-      const dex = dexForms.dexes[pokedexId];
-      for (const speciesId of Object.keys(dex.species).map(Number)) {
-        const primary = primaryFormForDex(speciesId, pokedexId);
-        if (primary && isBattleFormSlug(primary)) {
-          gridPrimaryFormLeak = { pokedexId, speciesId, primary };
-          break outerPrimary;
+    outerPrimary: for (const game of LIVE_GAMES) {
+      for (const pokedexId of game.pokedexes) {
+        const dex = dexForms.dexes[pokedexId];
+        if (!dex) continue;
+        for (const speciesId of Object.keys(dex.species).map(Number)) {
+          const primary = primaryFormForDexInGame(speciesId, pokedexId, game);
+          if (primary && isBattleFormSlug(primary)) {
+            gridPrimaryFormLeak = { pokedexId, gameId: game.id, speciesId, primary };
+            break outerPrimary;
+          }
         }
       }
     }
     check(
-      "primaryFormForDex (what buildFormInfo actually calls) never returns a battle-form slug, across every dex-forms.json dex/species pair",
+      "primaryFormForDexInGame (what buildFormInfo actually calls) never returns a battle-form slug, across every LIVE_GAMES dex/species pair",
       gridPrimaryFormLeak === null,
       gridPrimaryFormLeak ? JSON.stringify(gridPrimaryFormLeak) : undefined
     );
@@ -1668,9 +1681,15 @@ if (regionMatch) {
   // files even if run in isolation).
   {
     const registrySlugsM16b = new Set(registryM16b.map((r) => r.slug));
-    const badRows = exceptionsM16b.rows.filter((r) => !registrySlugsM16b.has(r.slug)).map((r) => r.id);
+    // M18-1: `slug: "base"` (fx-061 and any future `speciesId`-keyed base
+    // row) is a deliberate exception -- "base" is never a registry.json
+    // row (it's a species' own unmodeled default form), so it can't
+    // "resolve to a real registry.json row" the way every other slug
+    // here must. See src/data/forms/form-availability-exceptions.json's
+    // `_schema.rowKinds.excludeGames` note for the rule this permits.
+    const badRows = exceptionsM16b.rows.filter((r) => r.slug !== "base" && !registrySlugsM16b.has(r.slug)).map((r) => r.id);
     check(
-      "every form-availability-exceptions.json row's slug resolves to a real registry.json row",
+      "every form-availability-exceptions.json row's slug resolves to a real registry.json row, or is the special \"base\" slug (M18-1: fx-061)",
       badRows.length === 0,
       badRows.join(", ")
     );

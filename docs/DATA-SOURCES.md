@@ -3052,6 +3052,99 @@ off its `exclusivity` prop. The M17-C Opus review round confirmed checks
 M16b-C "inert regex" failure mode, where a single check could pass
 vacuously if an unrelated string in the page also matched its pattern.
 
+### M18-1 — Basculin Red-Striped is not obtainable in Ultra Moon (2026-09-15)
+
+**Fact.** Bulbapedia "Basculin (Pokémon)" (revid 4626363, the same page
+fx-024 already cites): "By contrast, in {{g|Ultra Sun and Ultra Moon}},
+Red-Striped Basculin is exclusive to Ultra Sun and Blue-Striped Basculin
+is exclusive to Ultra Moon." fx-024 (M16b-C) already excluded Blue-Striped
+from Ultra Sun, but its own note flagged the companion fact — Red-Striped
+(Basculin's "base" registry form) being excluded from Ultra Moon — as
+inexpressible: every row in `form-availability-exceptions.json` is keyed
+by a registry.json `slug`, and "base" was never one, so an excludeGames
+row naming it would have ambiguously applied to every OTHER species' base
+form too. `formsForGame(550, ultra-moon)` returned `["base",
+"basculin-blue-striped"]` (Red-Striped as the default) until this
+milestone; it should have returned `["basculin-blue-striped"]` only.
+
+**Mechanism.** `_schema` (and its `excludeGames`/`includeGames`
+`rowKinds` entries) now states that `slug: "base"` is legal on a row ONLY
+when that row also carries `speciesId` — the row then applies to that one
+species' own default form specifically, never to "base" as a shared
+slug. `fx-061` is the first such row: `speciesId: 550`, `excludeGames`,
+`games: ["ultra-moon"]`, citing the same fx-024 quote verbatim.
+`src/lib/forms/registry.ts`'s `excludedByException`/`includedByException`
+took an optional `speciesId` third argument: for every OTHER slug (a real
+registry.json slug already belongs to exactly one species, so the
+argument is irrelevant there) behaviour is unchanged; for the literal
+string `"base"`, a row only matches when its OWN `speciesId` equals the
+species being resolved, and a `speciesId`-less base row is ignored
+outright (an invalid row the gate below catches, not a universal
+exclusion). `formsForGame`'s three "base" call sites (a literal
+dex-forms.json "base" row, the "no dex-forms row but plain species-list
+membership" fallback, and the final "add base if nothing said otherwise"
+step) all now pass `speciesId` through — the FIRST of these three was the
+one silently letting Basculin's `updated-alola` dex row's literal "base"
+member through unconditionally, unaffected by the exclusion, before this
+fix. `primaryFormForGame`/`resolveForm`'s default-resolution chain also
+gained a small fallback: when the computed default is "base" but "base"
+is excluded for this exact species+game, the default becomes the FIRST
+slug `formsForGame` actually offers there (Blue-Striped) rather than an
+excluded "base" — never an invented slug, and never applied to an
+explicit `?form=` request (`?form=base` under Ultra Moon still resolves
+to `{slug: "base", available: false}`, rendering the existing
+`formNotInGame` panel, exactly like any other excluded form request).
+
+**Regression oracle.** `scripts/fixtures/forms-for-game-snapshot-
+2026-09-15.json` freezes `formsForGame`/`primaryFormForGame` for every one
+of the 210 registry-bearing species across all 38 games (7,980 pairs),
+taken at HEAD `e0e4c83` (M17c), immediately before this change.
+`verify-form-availability.mjs` asserts every pair still matches except the
+one key this milestone exists to change, `550@ultra-moon` — and that the
+allowlisted key actually DID change (never a silently-stale entry).
+`verify-form-availability.mjs`'s row-count pin moved from 59 to **60**.
+
+**Effects.** Under `?game=ultra-moon`, the detail page's default now
+shows Blue-Striped (banner: "Basculin · Blue-Striped Form … cannot be
+obtained in Pokémon Ultra Sun without trading"); `?form=base` still
+renders the `formNotInGame` panel; `?game=ultra-sun` is unchanged
+(Red-Striped/base, banner naming Ultra Moon); `?game=sun`/`?game=moon`
+are unchanged (both forms, no split). `exclusivityForGame(550,
+ultra-moon, "base")` still reports trade-only (that data was never wrong
+— the form genuinely isn't obtainable natively there, only by trade),
+consistent with the form now correctly not being offered as Ultra Moon's
+own default.
+
+**Grid-card follow-up fix (same day).** The resolver fix above did NOT
+make the Alola-dex grid card correct on its own: `src/app/[locale]/gen/
+[genId]/page.tsx`'s `buildFormInfo` computed each card's form via
+`primaryFormForDex(speciesId, pokedexId)` — a function with no `game`
+parameter, so it can never see a per-game exclusion like fx-061. Basculin's
+card kept showing Red-Striped under `?game=ultra-moon` even after
+`formsForGame`/`primaryFormForGame`/`resolveForm` were all fixed. Closed
+with a new `primaryFormForDexInGame(speciesId, pokedexId, game)` helper
+in `src/lib/forms/registry.ts`, re-exported through `src/lib/forms.ts`:
+it starts from `primaryFormForDex`'s own answer, and — only when that
+answer is an excluded `"base"` — falls back to the first `formsForGame`
+slug this dex's own `rows` also lists (else the first `formsForGame`
+slug overall, else the plain dex primary if `formsForGame` has nothing).
+`buildFormInfo` now calls this helper with its own `game` parameter (the
+function's local name for the page's `activeGame` argument);
+`buildExclusivity` needed no change (it already keys off `buildFormInfo`'s
+resulting slug).
+Regression oracle: the same snapshot fixture gained a `dexInGame` section
+— for every (pokedexId, gameId) pair any of the 38 games actually
+declares and every species that dex models (51 pairs, 11,340 triples),
+the PRE-CHANGE baseline (plain `primaryFormForDex`, itself untouched by
+this fix) is frozen; the gate asserts the new helper matches it
+everywhere except `550@updated-alola@ultra-moon`, pinned to
+`basculin-blue-striped`. `verify-exclusives.mjs`'s UI-contract section
+also asserts (mutation-tested both directions) that `buildFormInfo` calls
+`primaryFormForDexInGame`, not the bare `primaryFormForDex`. Byte-compared
+an unrelated grid (`/en/gen/8?game=sword`) between a pre-fix and post-fix
+build: the embedded `formInfo` (400 entries) and `exclusivity` map (55
+entries) are identical, confirming zero incidental regression.
+
 ### Gate ordinals and counts, refreshed 2026-09-15
 
 `verify:all` now runs **17** gates (`verify:exclusives` added at the final
