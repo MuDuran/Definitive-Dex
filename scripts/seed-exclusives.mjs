@@ -466,6 +466,94 @@ const adjudicated = [
 }
 
 // ---------------------------------------------------------------------
+// Step 4b: M17c -- Huntail (367) and Gorebyss (368) are unobtainable in
+// Platinum. Bulbapedia's Version-exclusive Pokémon table (revid 4628178)
+// carries only {{Vex4|366|Clamperl|yes|yes|no}} for this family and never
+// mentions Huntail/Gorebyss at all, so the seeder's template scan alone
+// produces no D/P/Pt row for either evolution. Their own species pages
+// (frozen fixtures below) contradict that omission directly: each has an
+// explicit Platinum "none" availability entry and a Diamond/Pearl "Evolve
+// Clamperl" entry. Same adjudicated-row mechanism as Gulpin/Swalot (D4),
+// but source: "bulbapedia-species-page" with a `sources[]` (not a single
+// `bullet`) since the evidence is two wikitext lines from the species's
+// OWN page rather than one Vex-table bullet, plus a `corroboration` entry
+// quoting Clamperl's own (Super Rod) Diamond/Pearl line as independent
+// confirmation that the family's D/P availability mechanism for this
+// evolutionary line is real, just omitted for the evolutions specifically.
+// ---------------------------------------------------------------------
+const CLAMPERL_PAGE = readFixture("clamperl-pokemon");
+const HUNTAIL_PAGE = readFixture("huntail-pokemon");
+const GOREBYSS_PAGE = readFixture("gorebyss-pokemon");
+
+const CLAMPERL_DP_SUPER_ROD_LINE =
+  "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Route]]s {{rtn|219|Sinnoh}} and {{rtn|221|Sinnoh}} ([[Super Rod]])}}";
+const PLATINUM_NONE_LINE = "{{Availability/Entry1/None|v=Platinum}}";
+const EVOLVE_CLAMPERL_DP_LINE =
+  "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Evolution|Evolve]] {{p|Clamperl}}}}";
+
+function speciesPageQuote(page) {
+  // Byte-verbatim: the D/P evolve line immediately followed (next line) by
+  // the Platinum "none" line, exactly as they appear consecutively in the
+  // frozen species-page fixture.
+  const quote = `${EVOLVE_CLAMPERL_DP_LINE}\n${PLATINUM_NONE_LINE}`;
+  if (!page.wikitext.includes(quote)) {
+    throw new Error(`speciesPageQuote: expected quote not found verbatim in ${page.title} fixture (revid ${page.revid}).`);
+  }
+  return quote;
+}
+if (!CLAMPERL_PAGE.wikitext.includes(CLAMPERL_DP_SUPER_ROD_LINE)) {
+  throw new Error("Clamperl species-page corroboration line not found verbatim in the frozen fixture.");
+}
+if (!CLAMPERL_PAGE.wikitext.includes(PLATINUM_NONE_LINE)) {
+  throw new Error("Clamperl species-page Platinum-none line not found verbatim in the frozen fixture.");
+}
+
+const HUNTAIL_GOREBYSS_NOTE =
+  "Bulbapedia's Version-exclusive Pokémon table (revid 4628178) lists only {{Vex4|366|Clamperl|yes|yes|no}} for the Diamond/Pearl/Platinum family and omits both of Clamperl's evolutions. The species pages adjudicate: Huntail (revid 4611003) and Gorebyss (revid 4610940) each carry their own explicit Platinum \"none\" availability entry alongside a Diamond/Pearl \"Evolve Clamperl\" entry, contradicting the table's silence. PokeAPI encounters concur (no platinum entries for either id, consistent with the wider family), and the user's complete_pokemon_exclusives.md list agreed that both are Platinum unobtainables.";
+
+const huntailGorebyss = [
+  {
+    id: 367,
+    name: "huntail",
+    form: null,
+    in: { diamond: true, pearl: true, platinum: false },
+    context: "base",
+    source: "bulbapedia-species-page",
+    sources: [{ title: HUNTAIL_PAGE.title, revid: HUNTAIL_PAGE.revid, quote: speciesPageQuote(HUNTAIL_PAGE) }],
+    corroboration: { title: CLAMPERL_PAGE.title, revid: CLAMPERL_PAGE.revid, quote: CLAMPERL_DP_SUPER_ROD_LINE },
+    note: HUNTAIL_GOREBYSS_NOTE
+  },
+  {
+    id: 368,
+    name: "gorebyss",
+    form: null,
+    in: { diamond: true, pearl: true, platinum: false },
+    context: "base",
+    source: "bulbapedia-species-page",
+    sources: [{ title: GOREBYSS_PAGE.title, revid: GOREBYSS_PAGE.revid, quote: speciesPageQuote(GOREBYSS_PAGE) }],
+    corroboration: { title: CLAMPERL_PAGE.title, revid: CLAMPERL_PAGE.revid, quote: CLAMPERL_DP_SUPER_ROD_LINE },
+    note: HUNTAIL_GOREBYSS_NOTE
+  }
+];
+adjudicated.push(...huntailGorebyss);
+{
+  const dppFam = familiesById.get("diamond-pearl-platinum");
+  for (const row of huntailGorebyss) {
+    dppFam.rows.push({
+      id: row.id,
+      name: row.name,
+      form: row.form,
+      in: row.in,
+      context: row.context,
+      source: row.source,
+      sources: row.sources,
+      corroboration: row.corroboration,
+      note: row.note
+    });
+  }
+}
+
+// ---------------------------------------------------------------------
 // Step 5: encounterException / encounterless annotations (C5/C6) and
 // serebiiDiscrepancies (C7) -- curated against the notes[] this seeder
 // already collected verbatim above, plus this project's own M17-B
@@ -501,8 +589,8 @@ const output = {
     speciesDefaultForm: "When species-level is null AND the species has both a `form: null` row and >=1 form row in the family, the `form: null` row IS the species-default form's own row (C2) -- e.g. Basculin's plain \"base\" page in Sword resolves to that row's own exclusive status, in Shield to trade-only, independent of the species-level null.",
     excludedReasons: ["mega-availability", "cosmetic-form", "gigantamax", "totem"],
     contexts: ["base", "emerald-national-dex", "white-forest", "dlc:the-isle-of-armor", "dlc:the-crown-tundra", "dlc:the-teal-mask", "dlc:the-indigo-disk"],
-    adjudicated: "Rows with no `template` field (source: \"bulbapedia-bullet\") are absent from Bulbapedia's own Vex table for that family but stated as fact in that table's own prose bullet, quoted verbatim in `bullet`.",
-    accounting: `${totalTemplateCalls} core-series {{Vex*}} template calls parsed from the fixture = ${totalRows} dataset rows + ${totalExcluded} excluded rows (mega-availability/cosmetic-form/gigantamax/totem). The two adjudicated rows (Gulpin/Swalot) are NOT counted here -- they have no template call at all.`
+    adjudicated: "Rows with no `template` field are absent from Bulbapedia's own Vex table for that family but adjudicated as fact from other Bulbapedia evidence: `source: \"bulbapedia-bullet\"` (Gulpin/Swalot) quotes the table's own prose bullet verbatim in `bullet`; `source: \"bulbapedia-species-page\"` (Huntail/Gorebyss) quotes each species's own page verbatim in `sources[]` (plus a `corroboration` entry) since no bullet exists for them.",
+    accounting: `${totalTemplateCalls} core-series {{Vex*}} template calls parsed from the fixture = ${totalRows} dataset rows + ${totalExcluded} excluded rows (mega-availability/cosmetic-form/gigantamax/totem). The four adjudicated rows (Gulpin, Swalot, Huntail, Gorebyss) are NOT counted here -- they have no template call at all.`
   },
   source: {
     title: PAGE.title,

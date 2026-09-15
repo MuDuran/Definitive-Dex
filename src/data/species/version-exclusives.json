@@ -17,8 +17,8 @@
       "dlc:the-teal-mask",
       "dlc:the-indigo-disk"
     ],
-    "adjudicated": "Rows with no `template` field (source: \"bulbapedia-bullet\") are absent from Bulbapedia's own Vex table for that family but stated as fact in that table's own prose bullet, quoted verbatim in `bullet`.",
-    "accounting": "903 core-series {{Vex*}} template calls parsed from the fixture = 879 dataset rows + 24 excluded rows (mega-availability/cosmetic-form/gigantamax/totem). The two adjudicated rows (Gulpin/Swalot) are NOT counted here -- they have no template call at all."
+    "adjudicated": "Rows with no `template` field are absent from Bulbapedia's own Vex table for that family but adjudicated as fact from other Bulbapedia evidence: `source: \"bulbapedia-bullet\"` (Gulpin/Swalot) quotes the table's own prose bullet verbatim in `bullet`; `source: \"bulbapedia-species-page\"` (Huntail/Gorebyss) quotes each species's own page verbatim in `sources[]` (plus a `corroboration` entry) since no bullet exists for them.",
+    "accounting": "903 core-series {{Vex*}} template calls parsed from the fixture = 879 dataset rows + 24 excluded rows (mega-availability/cosmetic-form/gigantamax/totem). The four adjudicated rows (Gulpin, Swalot, Huntail, Gorebyss) are NOT counted here -- they have no template call at all."
   },
   "source": {
     "title": "Version-exclusive Pokémon",
@@ -2491,6 +2491,56 @@
           },
           "context": "base",
           "template": "{{Vex4|366|Clamperl|yes|yes|no}}"
+        },
+        {
+          "id": 367,
+          "name": "huntail",
+          "form": null,
+          "in": {
+            "diamond": true,
+            "pearl": true,
+            "platinum": false
+          },
+          "context": "base",
+          "source": "bulbapedia-species-page",
+          "sources": [
+            {
+              "title": "Huntail (Pokémon)",
+              "revid": 4611003,
+              "quote": "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Evolution|Evolve]] {{p|Clamperl}}}}\n{{Availability/Entry1/None|v=Platinum}}"
+            }
+          ],
+          "corroboration": {
+            "title": "Clamperl (Pokémon)",
+            "revid": 4610733,
+            "quote": "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Route]]s {{rtn|219|Sinnoh}} and {{rtn|221|Sinnoh}} ([[Super Rod]])}}"
+          },
+          "note": "Bulbapedia's Version-exclusive Pokémon table (revid 4628178) lists only {{Vex4|366|Clamperl|yes|yes|no}} for the Diamond/Pearl/Platinum family and omits both of Clamperl's evolutions. The species pages adjudicate: Huntail (revid 4611003) and Gorebyss (revid 4610940) each carry their own explicit Platinum \"none\" availability entry alongside a Diamond/Pearl \"Evolve Clamperl\" entry, contradicting the table's silence. PokeAPI encounters concur (no platinum entries for either id, consistent with the wider family), and the user's complete_pokemon_exclusives.md list agreed that both are Platinum unobtainables."
+        },
+        {
+          "id": 368,
+          "name": "gorebyss",
+          "form": null,
+          "in": {
+            "diamond": true,
+            "pearl": true,
+            "platinum": false
+          },
+          "context": "base",
+          "source": "bulbapedia-species-page",
+          "sources": [
+            {
+              "title": "Gorebyss (Pokémon)",
+              "revid": 4610940,
+              "quote": "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Evolution|Evolve]] {{p|Clamperl}}}}\n{{Availability/Entry1/None|v=Platinum}}"
+            }
+          ],
+          "corroboration": {
+            "title": "Clamperl (Pokémon)",
+            "revid": 4610733,
+            "quote": "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Route]]s {{rtn|219|Sinnoh}} and {{rtn|221|Sinnoh}} ([[Super Rod]])}}"
+          },
+          "note": "Bulbapedia's Version-exclusive Pokémon table (revid 4628178) lists only {{Vex4|366|Clamperl|yes|yes|no}} for the Diamond/Pearl/Platinum family and omits both of Clamperl's evolutions. The species pages adjudicate: Huntail (revid 4611003) and Gorebyss (revid 4610940) each carry their own explicit Platinum \"none\" availability entry alongside a Diamond/Pearl \"Evolve Clamperl\" entry, contradicting the table's silence. PokeAPI encounters concur (no platinum entries for either id, consistent with the wider family), and the user's complete_pokemon_exclusives.md list agreed that both are Platinum unobtainables."
         },
         {
           "id": 371,
@@ -11184,6 +11234,56 @@
       "context": "base",
       "source": "bulbapedia-bullet",
       "bullet": "* While {{p|Gulpin}} and {{p|Swalot}} are exclusive to Violet in the base game, Scarlet players can obtain them by trading with [[Jacq]] if they purchase The Hidden Treasure of Area Zero DLC."
+    },
+    {
+      "id": 367,
+      "name": "huntail",
+      "form": null,
+      "in": {
+        "diamond": true,
+        "pearl": true,
+        "platinum": false
+      },
+      "context": "base",
+      "source": "bulbapedia-species-page",
+      "sources": [
+        {
+          "title": "Huntail (Pokémon)",
+          "revid": 4611003,
+          "quote": "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Evolution|Evolve]] {{p|Clamperl}}}}\n{{Availability/Entry1/None|v=Platinum}}"
+        }
+      ],
+      "corroboration": {
+        "title": "Clamperl (Pokémon)",
+        "revid": 4610733,
+        "quote": "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Route]]s {{rtn|219|Sinnoh}} and {{rtn|221|Sinnoh}} ([[Super Rod]])}}"
+      },
+      "note": "Bulbapedia's Version-exclusive Pokémon table (revid 4628178) lists only {{Vex4|366|Clamperl|yes|yes|no}} for the Diamond/Pearl/Platinum family and omits both of Clamperl's evolutions. The species pages adjudicate: Huntail (revid 4611003) and Gorebyss (revid 4610940) each carry their own explicit Platinum \"none\" availability entry alongside a Diamond/Pearl \"Evolve Clamperl\" entry, contradicting the table's silence. PokeAPI encounters concur (no platinum entries for either id, consistent with the wider family), and the user's complete_pokemon_exclusives.md list agreed that both are Platinum unobtainables."
+    },
+    {
+      "id": 368,
+      "name": "gorebyss",
+      "form": null,
+      "in": {
+        "diamond": true,
+        "pearl": true,
+        "platinum": false
+      },
+      "context": "base",
+      "source": "bulbapedia-species-page",
+      "sources": [
+        {
+          "title": "Gorebyss (Pokémon)",
+          "revid": 4610940,
+          "quote": "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Evolution|Evolve]] {{p|Clamperl}}}}\n{{Availability/Entry1/None|v=Platinum}}"
+        }
+      ],
+      "corroboration": {
+        "title": "Clamperl (Pokémon)",
+        "revid": 4610733,
+        "quote": "{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Route]]s {{rtn|219|Sinnoh}} and {{rtn|221|Sinnoh}} ([[Super Rod]])}}"
+      },
+      "note": "Bulbapedia's Version-exclusive Pokémon table (revid 4628178) lists only {{Vex4|366|Clamperl|yes|yes|no}} for the Diamond/Pearl/Platinum family and omits both of Clamperl's evolutions. The species pages adjudicate: Huntail (revid 4611003) and Gorebyss (revid 4610940) each carry their own explicit Platinum \"none\" availability entry alongside a Diamond/Pearl \"Evolve Clamperl\" entry, contradicting the table's silence. PokeAPI encounters concur (no platinum entries for either id, consistent with the wider family), and the user's complete_pokemon_exclusives.md list agreed that both are Platinum unobtainables."
     }
   ]
 }

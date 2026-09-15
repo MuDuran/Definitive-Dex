@@ -1,19 +1,22 @@
 # Handoff — Generation-Accurate Pokédex
 
 Status as of 2026-09-15. Branch `main` is at `6303fc3` plus this docs
-commit and **M17b** (Gen VI Fairy retype completeness fix — the four
+commit, **M17b** (Gen VI Fairy retype completeness fix — the four
 missing rows for Mime Jr. #439, Togekiss #468, Cottonee #546, Whimsicott
 #547 are now committed to `src/data/history/type-changes.json`, and
 `scripts/verify-history.mjs` gained a two-way completeness sweep against
 live PokeAPI so a future missing row can't slip through silently again;
-see the M17b section below). `npm run verify:all` is green across **17/17
-gates**, **12,900 checks** (`history` 87, `dex` 341, `sprites` 294, `stats`
+see the M17b section below), and **M17c** (Huntail/Gorebyss unobtainable
+in Platinum — two more `adjudicated[]` rows, `source:
+"bulbapedia-species-page"`, resolving the M17 "Class J" residual gap; see
+the M17c section below). `npm run verify:all` is green across **17/17
+gates**, **12,935 checks** (`history` 87, `dex` 341, `sprites` 294, `stats`
 271, `abilities` 3134, `moves` 5103, `learnsets` 131, `evolution` 175, `tms`
 429, `type-chart` 234, `capabilities` 772, `dex-routing` 1005,
 `availability` 138, `seeders` 292, `forms` 75, `form-availability` 243 (1
-skip), `exclusives` 176 — counted live 2026-09-15 from `npm run
+skip), `exclusives` 211 — counted live 2026-09-15 from `npm run
 verify:all`'s own PASS/FAIL summary and each gate's own "N checks run"
-line). `npm run verify:offline` is also green: **3,986 checks run**
+line). `npm run verify:offline` is also green: **4,018 checks run**
 across the same 17 gates — `history` 2 (4 skipped), `dex` 201 (27), `sprites`
 136 (3), `stats` 54 (11), `abilities` 19 (7), `moves` 224 (2), `learnsets` 69
 (2), `evolution` 20 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities`
@@ -21,10 +24,10 @@ across the same 17 gates — `history` 2 (4 skipped), `dex` 201 (27), `sprites`
 `forms` 49 (0 — that gate's own OK/FAIL summary format doesn't tally a
 skip count, but prints 8 informational `SKIPPED (offline):` lines covering
 its live-refetch/independent-rederivation sections), `form-availability`
-205 (4), `exclusives` 149 (2) — 76 skips are numerically reported by their
+205 (4), `exclusives` 181 (3) — 77 skips are numerically reported by their
 own gate plus `forms`' 8 informational lines. `npm run lint`, `npx tsc
 --noEmit` and `git diff --check` are all green too (re-run live 2026-09-15
-for M17b). **Generations I–IX are shipped, 38 games** — Ruby and
+for M17c). **Generations I–IX are shipped, 38 games** — Ruby and
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
 alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
@@ -2922,6 +2925,34 @@ edited, per the plan's explicit instruction.
   file. No Bulbapedia bullet or table cell was found either way during
   the spike or this milestone.
 
+  **Resolved at M17c (2026-09-15).** The unresolved status above stood
+  through M17-A/B/C/D; this pass re-examined Huntail's and Gorebyss's own
+  Bulbapedia species pages (not just the Version-exclusive Pokémon table
+  and its bullets, which is as far as M17 looked) and found the missing
+  evidence: `Huntail (Pokémon)` (revid 4611003) and `Gorebyss (Pokémon)`
+  (revid 4610940) each carry, back to back:
+
+  ```
+  {{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Evolution|Evolve]] {{p|Clamperl}}}}
+  {{Availability/Entry1/None|v=Platinum}}
+  ```
+
+  — obtainable by evolving Clamperl in Diamond/Pearl, explicitly
+  unobtainable in Platinum. Clamperl's own page corroborates the family's
+  D/P availability mechanism independently (its own D/P line is the
+  Super Rod fishing entry, not an evolve-line). The user's file was
+  right; the Vex4 table is simply incomplete for this evolutionary line.
+  Modeled as two more `adjudicated[]` rows (`source:
+  "bulbapedia-species-page"`, `in: {diamond:true,pearl:true,
+  platinum:false}`) — see DATA-SOURCES.md's "Huntail/Gorebyss (Platinum)
+  adjudication" section for the full citation chain and the Opus-review
+  correction to the encounter-check reasoning. Per `exclusivityForGame`,
+  this resolves to the trade-only banner for Huntail/Gorebyss under
+  `?game=platinum` (naming Diamond and Pearl) and the exclusive banner
+  under `?game=diamond`/`?game=pearl` (naming Platinum), confirmed with a
+  local production build (see the M17c session record below); the
+  orchestrator verifies the actual production deployment separately.
+
 #### Residual gaps / M18 notes
 
 - **G2 exclusions, restated as a single list for the next milestone.**
@@ -3062,12 +3093,13 @@ probes.
 
 **Roadmap after this milestone:** M17 shipped in full (`441c097` →
 `6b7690e` → `6303fc3`, all committed and pushed), M17b (Fairy retype
-completeness fix, see below) also shipped → **UI revamp**, scope
+completeness fix, see below) also shipped, and M17c (Huntail/Gorebyss
+Platinum adjudication, see below) also shipped → **UI revamp**, scope
 not yet planned beyond the note that the user's own installed design
 skills/tools for that phase live outside this repo and are not part of
 this project's own milestone plan. One loose end still carries into that
-phase (not M17/M17b's to fix, already disclosed above): the untracked UI
-draft's stale 37-game assertions (`verify-preview-data.mjs`,
+phase (not M17/M17b/M17c's to fix, already disclosed above): the untracked
+UI draft's stale 37-game assertions (`verify-preview-data.mjs`,
 `docs/UI-DRAFT.md`).
 
 ### M17b — Gen VI Fairy retype completeness fix (2026-09-15)
@@ -3118,6 +3150,90 @@ renders Grass, Mime Jr. under `?game=diamond` renders Psychic, and
 Togekiss under `?game=x` renders Fairy/Flying — confirming the resolver
 flips exactly at Gen VI as documented.
 
+### M17c — Huntail/Gorebyss unobtainable in Platinum (2026-09-15)
+
+Plan: `pokedex-m17c-huntail-gorebyss-platinum.md`. Fable planned, Sonnet 5
+implemented, Opus 5 reviewed. Problem: M17's own "Class J" ruling (above)
+disclosed as **unresolved** that the user's `complete_pokemon_exclusives.md`
+flagged Huntail (367) and Gorebyss (368) as Platinum-unobtainable while
+the dataset did not — Bulbapedia's Version-exclusive Pokémon table (revid
+4628178) carries only `{{Vex4|366|Clamperl|yes|yes|no}}` for this family
+and never mentions either evolution, so M17-B's template-only seeder had
+no row to produce for them.
+
+This pass looked past the Vex table to each species's own Bulbapedia
+page and found the missing evidence directly: `Huntail (Pokémon)` (revid
+4611003) and `Gorebyss (Pokémon)` (revid 4610940) each carry, back to
+back, a Diamond/Pearl "Evolve Clamperl" availability line immediately
+followed by a Platinum "none" availability line. `Clamperl (Pokémon)`
+(revid 4610733) corroborates independently: its own Diamond/Pearl line is
+the Super Rod fishing entry, not an evolve line, alongside the same
+Platinum "none" entry the dataset already carried for Clamperl (366,
+unchanged). All three pages were fetched fresh via the MediaWiki API (UA
+`DefinitiveDex/M17c (contact: s0ckzz@gmail.com)`; actual revids matched
+the plan's expected 4610733/4611003/4610940 exactly) and frozen as
+`scripts/fixtures/bulba-pages-2026-09-15/{clamperl,huntail,gorebyss}-pokemon.json`,
+appended to `scripts/fixtures/bulba-fetch-report-2026-09-15.json`.
+
+`scripts/seed-exclusives.mjs` gained two more `adjudicated[]` rows,
+`source: "bulbapedia-species-page"` (a new source kind alongside Gulpin/
+Swalot's `bulbapedia-bullet`, since the evidence is two wikitext lines
+from each species's own page rather than one Vex-table bullet): each
+carries a `sources[]` array of `{title, revid, quote}` (the byte-verbatim
+evolve/Platinum-none pair) and a `corroboration` field quoting Clamperl's
+own Super Rod line, plus a `note` restating the resolution. The seeder
+re-ran deterministically (byte-identical across two runs); the 903
+core-series template-call accounting is unchanged (adjudicated rows sit
+outside it, 2 → 4 non-template rows total).
+
+**Correction (Opus review round, M17c).** The first pass through this
+milestone wrongly assumed Huntail/Gorebyss were wild-encounter-free
+everywhere and added 367/368 to `scripts/lib/exclusives-annotations.mjs`'s
+and `scripts/verify-exclusives.mjs`'s own (independently-defined, per the
+M17 plan's D7) `NOT_BASE_STAGE_EXEMPT` sets to paper over the gap. That
+was false: live `/pokemon/367/encounters` and `/pokemon/368/encounters`
+show Huntail wild in Black, Black 2, X, Ultra Sun and Ultra Moon, and
+Gorebyss wild in White, White 2, Y, Ultra Sun and Ultra Moon — ordinary
+Gen V–VII fishing encounters outside the Diamond/Pearl/Platinum family,
+not "evolve-only, zero encounters anywhere" as first written here. Both
+keys were added to `scripts/fixtures/pokeapi-encounters-2026-09-15.json`
+(413 → 415 keys, fetched live, UA `DefinitiveDex/M17c (contact:
+s0ckzz@gmail.com)`) and the exemption was reverted in both files — with
+real encounter data present, neither species has any encounter in
+`diamond`/`pearl`/`platinum`, so the ordinary encounter cross-check
+already confirms `in.platinum=false` without contradiction, and no
+`encounterless` citation is needed for the `true` games either (PokeAPI
+does record wild encounters for both, just not in Sinnoh). The gate also
+gained a check the Opus review found missing: `DATA.adjudicated` was
+being verified but its separate copy inside `families[].rows` (what the
+runtime resolver actually reads) was not, so a corrupted quote there
+would have passed silently — a new deep-equal check compares each of the
+4 allowlisted family rows against its `adjudicated[]` twin, mutation-
+tested by corrupting a family copy's quote and confirming a FAIL.
+
+`verify-exclusives.mjs`'s non-template allowlist is now exactly four rows:
+Gulpin (316)/Swalot (317) `bulbapedia-bullet`, Huntail (367)/Gorebyss
+(368) `bulbapedia-species-page` — any other template-less row FAILs, and
+a dedicated section re-verifies each new row's `sources[]`/`corroboration`
+quotes byte-verbatim against the frozen species-page fixtures (online:
+WARN if a live revid has moved). New pins: Huntail@platinum trade-only
+(`obtainableIn: [diamond, pearl]`), Huntail@diamond exclusive
+(`notObtainableIn: [platinum]`), the same pair for Gorebyss, and
+Clamperl@platinum re-confirmed unchanged. `exclusives` grew from 176 to
+211 checks online, 149 (2 skipped) to 181 (3 skipped) offline. 17/17
+gates green online and offline; `npm run lint`, `npx tsc --noEmit`,
+`npm run build` and `git diff --check` all green.
+
+Locally verified with a production build (`npm run build && npm run
+start`): `/en/pokemon/367?game=platinum` and `/en/pokemon/368?game=platinum`
+both render the trade-only banner naming Pokémon Diamond and Pokémon
+Pearl; `/en/pokemon/367?game=diamond` renders the exclusive banner naming
+Pokémon Platinum; `/pt/pokemon/368?game=platinum` renders the Portuguese
+trade-only string; `/en/pokemon/366?game=platinum` (Clamperl) is
+unchanged, still trade-only. This is a local dev-server smoke check, not
+a production-deployment check — the orchestrator verifies the actual
+production deployment after this lands on `main`.
+
 ### Remaining work
 
 - **M16 — Forms.** **Shipped** (data layer at `81f3ea0`, runtime/UI at
@@ -3149,7 +3265,12 @@ flips exactly at Gen VI as documented.
   Togekiss, Cottonee, Whimsicott) are committed, and `verify-history.mjs`
   now has a two-way completeness gate against live PokeAPI so a species
   or move retype can't silently go missing from the curated list again.
-- **UI revamp**, after M17/M17b — scope not yet planned. Note the user has
+- **M17c — Huntail/Gorebyss unobtainable in Platinum.** **Shipped in
+  full** — see the M17c session record above. Resolves M17's own "Class
+  J" unresolved discrepancy against `complete_pokemon_exclusives.md`; two
+  more `adjudicated[]` rows (`source: "bulbapedia-species-page"`) and the
+  gate's allowlist now covers all four non-template rows.
+- **UI revamp**, after M17/M17b/M17c — scope not yet planned. Note the user has
   design-related skills/tooling installed outside this repo for that
   phase; they are not part of this project's own milestone plan. One
   loose end carries in: the untracked UI draft's stale 37-game assertions

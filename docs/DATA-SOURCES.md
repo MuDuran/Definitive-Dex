@@ -2604,7 +2604,9 @@ independently re-implement (never import the spike's own scratch code).
    `rows[]` (excluding `excluded[]`, which are never encounter-checked)
    reference **375 distinct species ids** and **26 distinct form slugs**.
    Frozen fixture `scripts/fixtures/pokeapi-encounters-2026-09-15.json`
-   holds **413 keys** (379 species-id keys + 34 form-slug keys) —
+   holds **415 keys** (381 species-id keys + 34 form-slug keys, the
+   last 2 species-id keys — Huntail 367, Gorebyss 368 — added live at
+   M17c) —
    slightly more than the dataset strictly needs, since it was built
    species-first (every id the spike's draft ever touched) then extended
    with every form slug this milestone's own form-row resolution could
@@ -2614,9 +2616,10 @@ independently re-implement (never import the spike's own scratch code).
    every Galarian/Alolan variety slug the dataset's form rows use, the
    Mega Charizard/Mewtwo X/Y varieties, `basculin-white-striped`), a
    superset that fully covers the dataset's 375+26 with margin to spare.
-   Every one of the 413 keys was live-refetched and verified against the
-   M17-0 spike's own same-day cache during this milestone (**0 drift, 0
-   errors**). Confirmed: PokeAPI carries **zero** encounter records for
+   Every one of the (then-413) keys was live-refetched and verified
+   against the M17-0 spike's own same-day cache during this milestone
+   (**0 drift, 0 errors**); 367/368 were fetched fresh at M17c (see the
+   M17c section below) and were not part of that same-day cache. Confirmed: PokeAPI carries **zero** encounter records for
    any species in `brilliant-diamond`, `shining-pearl`, `scarlet` or
    `violet` (the gate and seeder both skip these four games entirely for
    this cross-check, rather than reporting a wall of false positives).
@@ -2776,6 +2779,82 @@ Per Bulbapedia's own table scope and the plan's G2:
   `in: {scarlet: false, violet: true}`) — "obtainable only by trading" is
   exactly what `trade-only` means, so no new status kind was needed.
 
+**Huntail/Gorebyss (Platinum) adjudication (M17c, 2026-09-15).** Bulbapedia's
+Version-exclusive Pokémon table (revid 4628178) carries only
+`{{Vex4|366|Clamperl|yes|yes|no}}` for the Diamond/Pearl/Platinum family —
+it never mentions Huntail (367) or Gorebyss (368) at all, so M17-B's
+seeder produced no D/P/Pt row for either evolution and the app showed no
+banner for them under `?game=platinum`. Each evolution's own species page
+contradicts that omission directly: **Huntail** (`Huntail (Pokémon)`,
+revid 4611003) and **Gorebyss** (`Gorebyss (Pokémon)`, revid 4610940) both
+carry, back to back in their Availability section, the following two
+lines verbatim:
+
+```
+{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Evolution|Evolve]] {{p|Clamperl}}}}
+{{Availability/Entry1/None|v=Platinum}}
+```
+
+— obtainable by evolving Clamperl in Diamond and Pearl, explicitly
+unobtainable in Platinum. Clamperl's own page (`Clamperl (Pokémon)`,
+revid 4610733) corroborates the family's D/P availability mechanism
+independently: its own Diamond/Pearl line reads (Super Rod fishing, not
+an evolve-line)
+
+```
+{{Availability/Entry2|v=Diamond|v2=Pearl|area=[[Route]]s {{rtn|219|Sinnoh}} and {{rtn|221|Sinnoh}} ([[Super Rod]])}}
+```
+
+alongside the same Platinum "none" entry the dataset already carries for
+Clamperl (366, unchanged). All three pages were fetched fresh via the
+MediaWiki API (UA `DefinitiveDex/M17c (contact: s0ckzz@gmail.com)`) and
+frozen as `scripts/fixtures/bulba-pages-2026-09-15/{clamperl,huntail,
+gorebyss}-pokemon.json`.
+
+**Correction (Opus review round, M17c).** The first pass through this
+milestone assumed Huntail/Gorebyss were wild-encounter-free everywhere
+(evolve-only) and added them to the `encounterless` exemption list
+instead of checking PokeAPI directly — that assumption was **false**.
+Live `/pokemon/{367,368}/encounters` shows Huntail wild in `black`,
+`black-2`, `x`, `ultra-sun`, `ultra-moon` and Gorebyss wild in `white`,
+`white-2`, `y`, `ultra-sun`, `ultra-moon` — both are ordinary Gen V/VI/VII
+fishing encounters, not evolve-only, just not in *this* family's three
+games. Both keys were added to
+`scripts/fixtures/pokeapi-encounters-2026-09-15.json` (413 → 415 keys,
+live-fetched, see above) and the `NOT_BASE_STAGE_EXEMPT` addition was
+reverted in both `scripts/lib/exclusives-annotations.mjs` and
+`scripts/verify-exclusives.mjs` — the real, non-empty encounter set makes
+the exemption unnecessary: neither species has ANY encounter in
+`diamond`, `pearl` or `platinum`, so the `in.platinum=false` fact is
+checked by the ordinary encounter cross-check like any other row (no
+contradiction: `platinum` is absent from both encounter sets), and the
+`in.diamond=true`/`in.pearl=true` facts need no `encounterless` citation
+at all, since PokeAPI does record wild encounters for both species (just
+not in Sinnoh) — the check that matters here is "does this row's own
+`false` game show up in PokeAPI", not "does this species have zero
+encounters anywhere". The user's `complete_pokemon_exclusives.md` list
+independently agreed both are Platinum unobtainables.
+
+Modeled as two more `adjudicated[]` rows, `source:
+"bulbapedia-species-page"` (distinct from Gulpin/Swalot's
+`bulbapedia-bullet`, since the evidence is two wikitext lines from each
+species's own page rather than one Vex-table bullet): each carries a
+`sources[]` array of `{title, revid, quote}` (the byte-verbatim
+D/P-then-Platinum-none pair above) and a `corroboration` field quoting
+Clamperl's own Super Rod D/P line, plus a `note` restating the table's
+omission and the resolution chain. **The gate's non-template allowlist is
+now exactly four rows**: Gulpin (316) and Swalot (317),
+`bulbapedia-bullet`; Huntail (367) and Gorebyss (368),
+`bulbapedia-species-page` — any other template-less row FAILs, and a
+dedicated check now deep-equals each of these four family-row copies
+against its `adjudicated[]` twin (catching a divergence between the two
+places the same row is stored). Pins: Huntail@platinum trade-only
+(`obtainableIn: [diamond, pearl]`), Huntail@diamond exclusive
+(`notObtainableIn: [platinum]`), the same pair for Gorebyss, and
+Clamperl@platinum re-confirmed unchanged (still trade-only). The 903
+core-series template-call accounting is unchanged — these adjudicated
+rows sit outside it, same as Gulpin/Swalot (2 → 4).
+
 ### Serebii discrepancy rulings (C7)
 
 **Correction (M17-D):** the paragraph below originally described only one
@@ -2863,9 +2942,9 @@ PokeAPI data-modelling quirk, not a franchise mechanic).
 
 | Fixture | Contents |
 |---|---|
-| `scripts/fixtures/bulba-pages-2026-09-15/` | 19 frozen Bulbapedia fetches (page + 16 `Template:VexN` + Header/Footer), 0 drift vs a live re-fetch |
+| `scripts/fixtures/bulba-pages-2026-09-15/` | 22 frozen Bulbapedia fetches (page + 16 `Template:VexN` + Header/Footer + Clamperl/Huntail/Gorebyss species pages, the last 3 added M17c), 0 drift vs a live re-fetch |
 | `scripts/fixtures/serebii-exclusives-2026-09-15/` | 14 full-HTML Serebii "Version Exclusives" pages, sha256-verified against a live re-fetch (12 from the M17-B first pass + rubysapphire/fireredleafgreen added during the Opus review round) |
-| `scripts/fixtures/pokeapi-encounters-2026-09-15.json` | Compact `{id-or-slug: [version names]}` map, 413 keys, live-verified |
+| `scripts/fixtures/pokeapi-encounters-2026-09-15.json` | Compact `{id-or-slug: [version names]}` map, 415 keys (413 + Huntail/Gorebyss added M17c), live-verified |
 
 ### Known simplification (disclosed, not silently assumed)
 

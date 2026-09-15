@@ -147,9 +147,15 @@ try {
 
   let adjudicatedOk = true;
   for (const a of DATA.adjudicated) {
-    if (a.source !== "bulbapedia-bullet" || !a.bullet) { adjudicatedOk = false; }
+    if (a.source === "bulbapedia-bullet") {
+      if (!a.bullet) adjudicatedOk = false;
+    } else if (a.source === "bulbapedia-species-page") {
+      if (!Array.isArray(a.sources) || a.sources.length === 0 || a.sources.some((s) => !s.title || !s.revid || !s.quote)) adjudicatedOk = false;
+    } else {
+      adjudicatedOk = false;
+    }
   }
-  check("adjudicated[] has exactly 2 rows (Gulpin/Swalot), each source:bulbapedia-bullet with a bullet quote", DATA.adjudicated.length === 2 && adjudicatedOk);
+  check("adjudicated[] has exactly 4 rows (Gulpin/Swalot source:bulbapedia-bullet with a bullet quote; Huntail/Gorebyss source:bulbapedia-species-page with a sources[] of {title,revid,quote})", DATA.adjudicated.length === 4 && adjudicatedOk);
 }
 
 // =========================================================================
@@ -450,6 +456,137 @@ check("independent re-parse: at least 20 excluded rows found (mega/cosmetic/tote
   // table has none (the adjudicated rows exist to cover exactly that gap).
   const gulpinSwalotHaveNoRow = !independentRows.some((r) => (r.id === 316 || r.id === 317) && r.familyId === "scarlet-violet");
   check("Gulpin/Swalot have NO {{Vexscvi|...}} row in the fixture (confirming the adjudicated-row path is genuinely needed)", gulpinSwalotHaveNoRow);
+}
+
+// M17c: adjudicated non-template allowlist is now EXACTLY 4 rows -- Gulpin
+// (316) / Swalot (317), source:bulbapedia-bullet; Huntail (367) / Gorebyss
+// (368), source:bulbapedia-species-page. Any other non-template row, or
+// any of these 4 with a different id/source, FAILs.
+{
+  const ALLOWED_ADJUDICATED = new Map([
+    [316, "bulbapedia-bullet"],
+    [317, "bulbapedia-bullet"],
+    [367, "bulbapedia-species-page"],
+    [368, "bulbapedia-species-page"]
+  ]);
+  let allowlistOk = true;
+  for (const a of DATA.adjudicated) {
+    if (ALLOWED_ADJUDICATED.get(a.id) !== a.source) { allowlistOk = false; check(`adjudicated row id ${a.id} source "${a.source}" is on the non-template allowlist`, false); }
+  }
+  const idsPresent = new Set(DATA.adjudicated.map((a) => a.id));
+  const allFourPresent = [...ALLOWED_ADJUDICATED.keys()].every((id) => idsPresent.has(id));
+  check("non-template allowlist is exactly {316,317}->bulbapedia-bullet, {367,368}->bulbapedia-species-page", allowlistOk && allFourPresent && DATA.adjudicated.length === 4);
+
+  // Every family row without a `template` field must be one of these 4 --
+  // any other template-less row is an unlisted, unverified adjudication.
+  let unlistedRows = 0;
+  for (const fam of DATA.families) {
+    for (const row of fam.rows) {
+      if (row.template) continue;
+      if (ALLOWED_ADJUDICATED.get(row.id) !== row.source) {
+        unlistedRows++;
+        check(`non-template row ${fam.id}#${row.id} is on the allowlist`, false, `source=${row.source}`);
+      }
+    }
+  }
+  check("no unlisted non-template (adjudicated) rows exist in families[].rows", unlistedRows === 0);
+
+  // Opus review (M17c): the checks above only ever inspected
+  // `DATA.adjudicated` -- the SEPARATE copy folded into `families[].rows`
+  // (what the runtime resolver actually reads) was never independently
+  // verified, so a corrupted quote/bullet/note in the family copy alone
+  // would still pass every check above. Deep-equal each of the 4
+  // allowlisted family rows against its `adjudicated[]` twin (by id).
+  const adjudicatedById = new Map(DATA.adjudicated.map((a) => [a.id, a]));
+  let twinMismatches = 0;
+  for (const fam of DATA.families) {
+    for (const row of fam.rows) {
+      if (row.template) continue;
+      const twin = adjudicatedById.get(row.id);
+      if (!twin) continue; // already reported as unlisted above
+      const rowKeys = Object.keys(row).filter((k) => k !== "id" && k !== "name");
+      const twinKeys = Object.keys(twin).filter((k) => k !== "id" && k !== "name");
+      const keysMatch = JSON.stringify(rowKeys.sort()) === JSON.stringify(twinKeys.sort());
+      const valuesMatch = keysMatch && rowKeys.every((k) => JSON.stringify(row[k]) === JSON.stringify(twin[k]));
+      if (!keysMatch || !valuesMatch) {
+        twinMismatches++;
+        check(`family row ${fam.id}#${row.id} deep-equals its adjudicated[] twin`, false, `family=${JSON.stringify(row)} adjudicated=${JSON.stringify(twin)}`);
+      }
+    }
+  }
+  check("all 4 allowlisted family-row copies (source/bullet/sources/corroboration/note/context/form/in) deep-equal their adjudicated[] twin", twinMismatches === 0);
+}
+
+// Huntail (367) / Gorebyss (368) species-page adjudication (M17c).
+{
+  const huntailRow = DATA.adjudicated.find((a) => a.id === 367);
+  const gorebyssRow = DATA.adjudicated.find((a) => a.id === 368);
+  check("Huntail and Gorebyss adjudicated rows both exist", !!huntailRow && !!gorebyssRow);
+
+  const CLAMPERL_FX = bulbaBySlug.get("clamperl-pokemon");
+  const HUNTAIL_FX = bulbaBySlug.get("huntail-pokemon");
+  const GOREBYSS_FX = bulbaBySlug.get("gorebyss-pokemon");
+  check("clamperl-pokemon / huntail-pokemon / gorebyss-pokemon species-page fixtures exist", !!CLAMPERL_FX && !!HUNTAIL_FX && !!GOREBYSS_FX);
+
+  const FIXTURE_BY_TITLE = new Map([
+    [CLAMPERL_FX?.title, CLAMPERL_FX],
+    [HUNTAIL_FX?.title, HUNTAIL_FX],
+    [GOREBYSS_FX?.title, GOREBYSS_FX]
+  ]);
+
+  for (const [label, row] of [["Huntail", huntailRow], ["Gorebyss", gorebyssRow]]) {
+    if (!row) continue;
+    check(`${label} adjudicated row: in.diamond=true, in.pearl=true, in.platinum=false`, row.in?.diamond === true && row.in?.pearl === true && row.in?.platinum === false, JSON.stringify(row.in));
+    check(`${label} adjudicated row: context=="base", form==null, source=="bulbapedia-species-page"`, row.context === "base" && row.form === null && row.source === "bulbapedia-species-page");
+    check(`${label} adjudicated row: sources[] is non-empty`, Array.isArray(row.sources) && row.sources.length > 0);
+    let sourcesVerbatim = true;
+    for (const s of row.sources ?? []) {
+      const fx = FIXTURE_BY_TITLE.get(s.title);
+      if (!fx || fx.revid !== s.revid || !fx.wikitext.includes(s.quote)) { sourcesVerbatim = false; check(`${label} sources[] entry "${s.title}"@${s.revid} is a byte-verbatim quote of the frozen fixture`, false); }
+    }
+    check(`${label} sources[] every entry byte-verbatim + revid matches its own frozen fixture`, sourcesVerbatim);
+    check(`${label} corroboration.title/revid/quote present`, !!(row.corroboration?.title && row.corroboration?.revid && row.corroboration?.quote));
+    const corrobFx = FIXTURE_BY_TITLE.get(row.corroboration?.title);
+    check(`${label} corroboration quote is byte-verbatim in its own frozen fixture and revid matches`, !!corrobFx && corrobFx.revid === row.corroboration?.revid && corrobFx.wikitext.includes(row.corroboration?.quote));
+    check(`${label} has a note explaining the table's omission`, typeof row.note === "string" && row.note.length > 0);
+  }
+  // Confirm both quotes carry the Platinum "none" line verbatim (the
+  // actual fact being adjudicated), not merely some unrelated substring.
+  check("Huntail sources[] quote contains the Platinum \"none\" availability line", !!huntailRow?.sources?.[0]?.quote.includes("{{Availability/Entry1/None|v=Platinum}}"));
+  check("Gorebyss sources[] quote contains the Platinum \"none\" availability line", !!gorebyssRow?.sources?.[0]?.quote.includes("{{Availability/Entry1/None|v=Platinum}}"));
+
+  // Confirm Huntail/Gorebyss have NO {{Vex4|...}} row in the fixture for
+  // this family (the table omission the adjudication exists to cover).
+  const noVex4Row = !independentRows.some((r) => (r.id === 367 || r.id === 368) && r.familyId === "diamond-pearl-platinum");
+  check("Huntail/Gorebyss have NO {{Vex4|...}} row in the fixture (confirming the table omission)", noVex4Row);
+
+  // Online: WARN if either species page's live revid has moved.
+  if (!OFFLINE) {
+    for (const fx of [CLAMPERL_FX, HUNTAIL_FX, GOREBYSS_FX]) {
+      if (!fx) continue;
+      try {
+        const url = new URL("https://bulbapedia.bulbagarden.net/w/api.php");
+        url.searchParams.set("action", "query");
+        url.searchParams.set("titles", fx.title);
+        url.searchParams.set("prop", "revisions");
+        url.searchParams.set("rvslots", "main");
+        url.searchParams.set("rvprop", "ids");
+        url.searchParams.set("format", "json");
+        url.searchParams.set("formatversion", "2");
+        const json = await httpsGetJson(url.href, { "User-Agent": UA });
+        const liveRevid = json.query?.pages?.[0]?.revisions?.[0]?.revid;
+        if (liveRevid !== fx.revid) {
+          report.push(`WARN "${fx.title}" revid moved (fixture=${fx.revid}, live=${liveRevid}) -- diff needs a human look before trusting this species-page adjudication further.`);
+        }
+        check(`online: "${fx.title}" revid check completed`, true);
+      } catch (e) {
+        check(`online: revid check "${fx.title}"`, false, e.message);
+      }
+      await new Promise((r) => setTimeout(r, 120));
+    }
+  } else {
+    skip("online revid drift check for clamperl/huntail/gorebyss species pages", "--offline");
+  }
 }
 
 // =========================================================================
@@ -770,6 +907,28 @@ pin("Kyurem(species)@scarlet null", 646, "scarlet", undefined, null);
 pin("kyurem-white@scarlet exclusive, scope form", 646, "scarlet", "kyurem-white", { status: "exclusive", formSlug: "kyurem-white", scope: "form" });
 pin("Gulpin@scarlet trade-only", 316, "scarlet", undefined, { status: "trade-only" });
 pin("Koraidon@scarlet exclusive", 1007, "scarlet", undefined, { status: "exclusive" });
+
+// M17c pins: Huntail/Gorebyss unobtainable in Platinum (adjudicated),
+// Clamperl itself unchanged.
+pin("Huntail@platinum trade-only, scope species", 367, "platinum", undefined, { status: "trade-only", scope: "species" });
+pin("Huntail@diamond exclusive, scope species", 367, "diamond", undefined, { status: "exclusive", scope: "species" });
+pin("Gorebyss@platinum trade-only, scope species", 368, "platinum", undefined, { status: "trade-only", scope: "species" });
+pin("Gorebyss@diamond exclusive, scope species", 368, "diamond", undefined, { status: "exclusive", scope: "species" });
+pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", undefined, { status: "trade-only", scope: "species" });
+{
+  const huntailPlatinum = exclusivityForGame(367, getGame("platinum"));
+  check("pinned: Huntail@platinum obtainableIn == [diamond, pearl]", JSON.stringify(huntailPlatinum?.obtainableIn?.slice().sort()) === JSON.stringify(["diamond", "pearl"]));
+  const huntailDiamond = exclusivityForGame(367, getGame("diamond"));
+  check("pinned: Huntail@diamond notObtainableIn == [platinum]", JSON.stringify(huntailDiamond?.notObtainableIn) === JSON.stringify(["platinum"]));
+
+  const gorebyssPlatinum = exclusivityForGame(368, getGame("platinum"));
+  check("pinned: Gorebyss@platinum obtainableIn == [diamond, pearl]", JSON.stringify(gorebyssPlatinum?.obtainableIn?.slice().sort()) === JSON.stringify(["diamond", "pearl"]));
+  const gorebyssDiamond = exclusivityForGame(368, getGame("diamond"));
+  check("pinned: Gorebyss@diamond notObtainableIn == [platinum]", JSON.stringify(gorebyssDiamond?.notObtainableIn) === JSON.stringify(["platinum"]));
+
+  const clamperlPlatinum = exclusivityForGame(366, getGame("platinum"));
+  check("pinned: Clamperl@platinum obtainableIn == [diamond, pearl] (still trade-only)", JSON.stringify(clamperlPlatinum?.obtainableIn?.slice().sort()) === JSON.stringify(["diamond", "pearl"]));
+}
 {
   let anyNonNull = false;
   for (const id of [23, 25, 133, 487, 550, 646, 1, 150, 249]) {

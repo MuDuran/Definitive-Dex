@@ -48,7 +48,7 @@ Pokémon is obtainable natively, exclusive to this game within its
 pair/family, or trade-only (including third versions like Yellow, Crystal,
 Emerald and Platinum): a detail-page banner and dex-grid chips/an
 availability filter, backed by `src/data/species/version-exclusives.json`
-(16 families, 879 dataset rows + 24 excluded + 2 adjudicated) and gated by
+(16 families, 879 dataset rows + 24 excluded + 4 adjudicated) and gated by
 `verify:exclusives`. A few residual gaps stay documented rather than
 modeled — see Known limitations below.
 
@@ -122,7 +122,7 @@ milestone — superseded by `seed:forms`/`seed:dex-forms`.
 | `verify:seeders` | Every seeder still runs and produces no orphaned/stale output |
 | `verify:forms` | Form registry (270 rows: 58 regional / 2 partner / 77 alternate, 22 of them battle-only / 97 mega / 2 primal / 34 gigantamax) and per-generation form data (gens 3–9), independently re-derived against live PokeAPI/Showdown, Legends: Arceus/Z-A game-scoped overrides and Bulbapedia fixtures (new in M16, extended M16b) |
 | `verify:form-availability` | Per-dex form membership (390 modeled rows across all 24 Pokédexes), per-game availability exceptions, Mega/Primal/Gigantamax availability and the curated form-evolutions table (124 rows), each independently re-parsed from frozen Bulbapedia fixtures (new in M16, extended M16b) |
-| `verify:exclusives` | Per-game version-exclusive/trade-only species and forms (16 families, 879 dataset rows + 24 excluded + 2 adjudicated), independently re-parsed from frozen Bulbapedia/Serebii/PokeAPI-encounter fixtures, cross-checked against `existsInGame`, the mega-availability correction and the form registry (new in M17) |
+| `verify:exclusives` | Per-game version-exclusive/trade-only species and forms (16 families, 879 dataset rows + 24 excluded + 4 adjudicated), independently re-parsed from frozen Bulbapedia/Serebii/PokeAPI-encounter fixtures, cross-checked against `existsInGame`, the mega-availability correction and the form registry (new in M17; extended M17c) |
 
 `verify:all` runs all 17 in order and prints a PASS/FAIL/SKIP summary;
 `verify:offline` forwards `--offline` so network-dependent checks are
@@ -227,10 +227,13 @@ skipped rather than failed.
   reach its own "missing" species (recorded as a cited
   `encounterException` on the affected row, not a change to the row's own
   exclusivity fact); Japanese-only Blue and Green (unregistered games);
-  and every spin-off/anime section of Bulbapedia's page. Two adjudicated
-  rows (Gulpin/Swalot in Scarlet/Violet) exist despite having no
-  Bulbapedia table row of their own, because the table's own prose bullet
-  states the fact directly — see `docs/DATA-SOURCES.md`'s M17 section.
+  and every spin-off/anime section of Bulbapedia's page. Four adjudicated
+  rows exist despite having no Bulbapedia table row of their own: Gulpin/
+  Swalot in Scarlet/Violet, because the table's own prose bullet states
+  the fact directly, and Huntail/Gorebyss unobtainable in Platinum
+  (M17c), adjudicated from each species's own Bulbapedia page since no
+  table row or bullet exists for them — see `docs/DATA-SOURCES.md`'s M17
+  section.
 - **Basculin's version-exclusivity chip doesn't name the form it's about.**
   The detail-page banner correctly names the default form ("Basculin ·
   Standard Form cannot be obtained…"), but the dex-grid chip renders the

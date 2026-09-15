@@ -150,5 +150,29 @@
     "revidDrift": false,
     "wikitextDrift": false,
     "liveBytes": 1091
+  },
+  {
+    "title": "Clamperl (Pokémon)",
+    "cachedRevid": 4610733,
+    "liveRevid": 4610733,
+    "revidDrift": false,
+    "wikitextDrift": false,
+    "liveBytes": 26467
+  },
+  {
+    "title": "Huntail (Pokémon)",
+    "cachedRevid": 4611003,
+    "liveRevid": 4611003,
+    "revidDrift": false,
+    "wikitextDrift": false,
+    "liveBytes": 24905
+  },
+  {
+    "title": "Gorebyss (Pokémon)",
+    "cachedRevid": 4610940,
+    "liveRevid": 4610940,
+    "revidDrift": false,
+    "wikitextDrift": false,
+    "liveBytes": 26054
   }
 ]
