@@ -1391,6 +1391,137 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
     "PokemonCard renders chipExclusive/chipTradeOnly keyed off its exclusivity prop",
     /chipExclusive/.test(POKEMON_CARD_SRC) && /chipTradeOnly/.test(POKEMON_CARD_SRC)
   );
+
+  // -----------------------------------------------------------------------
+  // 9.7 M18-3 (item B): DLC pack names in pt.json (forms.dlcBadge.*,
+  // tms.dlcMegaDimension, home.desc.9) must match a frozen, source-cited
+  // provenance fixture -- not just "identical to en.json" left unexamined.
+  // scripts/fixtures/dlc-names-2026-09-15.json records, per pack, the
+  // Bulbapedia page fetched (MediaWiki API, UA below), its revid, and the
+  // page's ENTIRE "In other languages" {{Langtable}} block verbatim.
+  // Live-checked 2026-09-15: none of the five pages (The Isle of Armor,
+  // The Crown Tundra, The Teal Mask, The Indigo Disk, Mega Dimension)
+  // carry a `pt`/`pt_br` row -- only zh_yue/zh_cmn/fr/de/it/ko/es(/ru/th/
+  // es_la/es_eu depending on the page) -- so every entry is
+  // `source: "english-fallback"` (pt.json correctly keeps the English
+  // proper noun) and the quoted Langtable block IS the absence proof.
+  // -----------------------------------------------------------------------
+  const DLC_NAMES_FX_PATH = join(REPO_ROOT, "scripts", "fixtures", "dlc-names-2026-09-15.json");
+  const DLC_NAMES_FX = readJson(DLC_NAMES_FX_PATH);
+  const DLC_PAGES_DIR = join(REPO_ROOT, "scripts", "fixtures", "bulba-pages-2026-09-15");
+  const DLC_PT_PATHS = {
+    "the-isle-of-armor": "forms.dlcBadge.the-isle-of-armor",
+    "the-crown-tundra": "forms.dlcBadge.the-crown-tundra",
+    "the-teal-mask": "forms.dlcBadge.the-teal-mask",
+    "the-indigo-disk": "forms.dlcBadge.the-indigo-disk",
+    "mega-dimension": "forms.dlcBadge.mega-dimension"
+  };
+  const DLC_PAGE_FILES = {
+    "the-isle-of-armor": "The_Isle_of_Armor.json",
+    "the-crown-tundra": "The_Crown_Tundra.json",
+    "the-teal-mask": "The_Teal_Mask.json",
+    "the-indigo-disk": "The_Indigo_Disk.json",
+    "mega-dimension": "Mega_Dimension.json"
+  };
+
+  check(
+    "dlc-names-2026-09-15.json fixture has exactly the 5 expected pack keys",
+    JSON.stringify(DLC_NAMES_FX.map((e) => e.key).slice().sort()) ===
+      JSON.stringify(Object.keys(DLC_PT_PATHS).slice().sort()),
+    JSON.stringify(DLC_NAMES_FX.map((e) => e.key))
+  );
+
+  for (const entry of DLC_NAMES_FX) {
+    const expectedPt = entry.source === "english-fallback" ? entry.en : entry.ptBR;
+    const ptVal = getPath(PT_MESSAGES, DLC_PT_PATHS[entry.key]);
+    check(
+      `pt.json "${DLC_PT_PATHS[entry.key]}" matches the fixture's expected value (source: ${entry.source})`,
+      ptVal === expectedPt,
+      `pt="${ptVal}" expected="${expectedPt}"`
+    );
+
+    // The quote must appear byte-verbatim in the frozen page fixture --
+    // proves the "no pt/pt_br row" claim is checkable, not asserted on
+    // faith.
+    const pageFile = DLC_PAGE_FILES[entry.key];
+    let pageOk = false;
+    let pageRevid;
+    if (pageFile) {
+      try {
+        const pageFx = readJson(join(DLC_PAGES_DIR, pageFile));
+        const wikitext = pageFx.query?.pages?.[0]?.revisions?.[0]?.slots?.main?.content ?? "";
+        pageRevid = pageFx.query?.pages?.[0]?.revisions?.[0]?.revid;
+        pageOk = typeof entry.quote === "string" && entry.quote.length > 0 && wikitext.includes(entry.quote);
+      } catch {
+        pageOk = false;
+      }
+    }
+    check(`"${entry.key}" fixture quote is verbatim in the frozen bulba-pages-2026-09-15/${pageFile}`, pageOk);
+    check(
+      `"${entry.key}" fixture revid matches the frozen page's own revid`,
+      pageRevid === entry.revid,
+      `fixture.revid=${entry.revid} page.revid=${pageRevid}`
+    );
+    // NB-3 (Opus review round 2): this and the two checks above are
+    // STATIC-TEXT assertions against the frozen 2026-09-15 page -- on
+    // their own they can never detect Bulbapedia adding a genuine
+    // Brazilian Portuguese name to a page AFTER that date. The online
+    // re-fetch sub-block below (WARN-on-drift) is what actually
+    // continues to guard the english-fallback conclusion over time;
+    // read this check as "true of the frozen fixture," not as a
+    // permanently-settled fact on its own.
+    check(
+      `"${entry.key}" quoted Langtable carries no pt/pt_br row (english-fallback proof)`,
+      entry.source !== "english-fallback" || !/\|\s*pt(_br)?\s*=/.test(entry.quote)
+    );
+  }
+
+  check(
+    'home.desc.9 (pt.json) uses the same English pack names inline ("The Teal Mask", "The Indigo Disk")',
+    typeof getPath(PT_MESSAGES, "home.desc.9") === "string" &&
+      getPath(PT_MESSAGES, "home.desc.9").includes("The Teal Mask") &&
+      getPath(PT_MESSAGES, "home.desc.9").includes("The Indigo Disk"),
+    JSON.stringify(getPath(PT_MESSAGES, "home.desc.9"))
+  );
+  check(
+    'tms.dlcMegaDimension (pt.json) matches the "mega-dimension" fixture entry',
+    getPath(PT_MESSAGES, "tms.dlcMegaDimension") ===
+      (DLC_NAMES_FX.find((e) => e.key === "mega-dimension")?.en ?? "__missing__"),
+    JSON.stringify(getPath(PT_MESSAGES, "tms.dlcMegaDimension"))
+  );
+
+  if (OFFLINE) {
+    skip("online re-fetch of the 5 DLC pack pages (dlc-names-2026-09-15.json)", "--offline");
+  } else {
+    for (const entry of DLC_NAMES_FX) {
+      const title = entry.title;
+      try {
+        const url = new URL("https://bulbapedia.bulbagarden.net/w/api.php");
+        url.searchParams.set("action", "query");
+        url.searchParams.set("titles", title);
+        url.searchParams.set("prop", "revisions");
+        url.searchParams.set("rvslots", "main");
+        url.searchParams.set("rvprop", "content|ids");
+        url.searchParams.set("format", "json");
+        url.searchParams.set("formatversion", "2");
+        const json = await httpsGetJson(url.href, { "User-Agent": UA });
+        const page = json.query?.pages?.[0];
+        const rev = page?.revisions?.[0];
+        const liveRevid = rev?.revid;
+        const liveWikitext = rev?.slots?.main?.content ?? "";
+        if (liveRevid !== entry.revid) {
+          report.push(`WARN "${title}" revid moved (fixture=${entry.revid}, live=${liveRevid}) -- re-check the "In other languages" table for a new pt/pt_br row before trusting the english-fallback further.`);
+        }
+        check(
+          `online: "${title}" still carries no pt/pt_br row in "In other languages"`,
+          !/\|\s*pt(_br)?\s*=/.test(liveWikitext.split("==References==")[0]) || entry.source !== "english-fallback"
+        );
+      } catch (e) {
+        check(`online: re-fetch "${title}" (DLC name)`, false, e.message);
+      }
+      await new Promise((r) => setTimeout(r, 120));
+    }
+  }
 }
 
 } catch (err) {

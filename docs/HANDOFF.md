@@ -29,26 +29,39 @@ to the right form — `battleFormsForGame`'s old blanket
 `activeFormSlug === "base"` guard replaced by per-row registry `baseForm`
 matching, same as the M16b-A Mega Floette/Mega Meowstic mechanism; see
 the residual-gap resolution below and `docs/DATA-SOURCES.md`'s M18-2
-paragraph). `npm run verify:all` is
-green across **17/17 gates**, **12,966 checks** (`history` 87, `dex` 341,
+paragraph), and **M18-3** (Basculegion's male/female evolution rows now
+render as two distinct cards, the five DLC pack names are confirmed
+english-fallback with frozen "In other languages" table citations rather
+than an unexamined gap, and Ursaluna's Scarlet/Violet `?form=base` panel
+is closed as source-backed-correct rather than an open question — see
+the three M18-3 residual-gap resolutions above and `docs/DATA-SOURCES.md`'s
+M18-3 section). `npm run verify:all` is
+green across **17/17 gates**, **13,009 checks** (`history` 87, `dex` 341,
 `sprites` 294, `stats` 271, `abilities` 3134, `moves` 5103, `learnsets`
-131, `evolution` 175, `tms` 429, `type-chart` 234, `capabilities` 772,
+131, `evolution` 190, `tms` 429, `type-chart` 234, `capabilities` 772,
 `dex-routing` 1005, `availability` 138, `seeders` 292, `forms` 85,
-`form-availability` 257 (1 skip), `exclusives` 218 — counted live
+`form-availability` 257 (1 skip), `exclusives` 246 — counted live
 2026-09-15 from `npm run verify:all`'s own PASS/FAIL summary and each
-gate's own "N checks run" line). `npm run verify:offline` is also green:
-**4,049 checks run** across the same 17 gates — `history` 2 (4 skipped),
+gate's own "N checks run" line; `evolution` +15 and `exclusives` +28 over
+the M18-2 baseline are this milestone's own new checks (evolution's +15
+= the initial +3 form-evolutions.json row-shape pins, plus Opus review
+round 2's `runOverlayGenderSplitChecks()` -- 8 checks that run both
+online and offline, driving the real, imported `buildFormOverlay` against
+frozen chain fixtures, plus 4 more that are online-only re-fetch/WARN
+checks), per `docs/DATA-SOURCES.md`'s M18-3 gate-counts paragraph).
+`npm run verify:offline` is also green:
+**4,080 checks run** across the same 17 gates — `history` 2 (4 skipped),
 `dex` 201 (27), `sprites`
 136 (3), `stats` 54 (11), `abilities` 19 (7), `moves` 224 (2), `learnsets` 69
-(2), `evolution` 20 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities`
+(2), `evolution` 28 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities`
 772 (0), `dex-routing` 1005 (0), `availability` 138 (0), `seeders` 292 (0),
 `forms` 59 (0 — that gate's own OK/FAIL summary format doesn't tally a
 skip count, but prints 8 informational `SKIPPED (offline):` lines covering
 its live-refetch/independent-rederivation sections), `form-availability`
-219 (4), `exclusives` 188 (3) — 77 skips are numerically reported by their
+219 (4), `exclusives` 211 (4) — skips are numerically reported by their
 own gate plus `forms`' 8 informational lines. `npm run lint`, `npx tsc
 --noEmit` and `git diff --check` are all green too (re-run live 2026-09-15
-for M18-2). **Generations I–IX are shipped, 38 games** — Ruby and
+for M18-3, Opus review round 2). **Generations I–IX are shipped, 38 games** — Ruby and
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
 alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
@@ -2465,18 +2478,25 @@ re-learn them:
   always returns `""`).
   See `docs/DATA-SOURCES.md`'s M18-1 section for the full fact/mechanism/
   regression-oracle writeup.
-- **NEW (found during M18-1, not fixed) — `formsForGame(901, scarlet|violet)`
-  returns only `ursaluna-bloodmoon`, so `?form=base` on Ursaluna now shows
-  the not-in-game panel in Scarlet/Violet.** This is the M18-1 detail-page
-  guard fix correctly exposing a pre-existing M16 data question rather
-  than a new regression: whether plain (non-Bloodmoon) Ursaluna is
-  actually obtainable in Scarlet/Violet at all (Bulbapedia records a Peat
-  Block trade route into Kitakami for the base form) was never modeled
-  either way, so the panel was always the accurate rendering of the
-  data — it was simply unreachable before this milestone's guard fix
-  (the old `isForm &&` prefix skipped it for every `"base"` query,
-  Ursaluna included). To be checked in a later M18 item; not addressed
-  here.
+- **RESOLVED 2026-09-15 (M18-3, item C) — `formsForGame(901, scarlet|violet)`
+  returning only `ursaluna-bloodmoon` (so `?form=base` shows the
+  not-in-game panel) is CORRECT, not a gap.** Bulbapedia "Ursaluna
+  (Pokémon)" (revid 4621568) Game locations:
+  `{{Availability/Entry2/None|v=Scarlet|v2=Violet|area={{g|HOME}},
+  [[Evolution|Evolve]] {{p|Ursaring}} in {{g|Legends: Arceus}}
+  <small>('''regular form''')</small><br>[[Trade]]
+  <small>('''Bloodmoon''')</small> <sup>Version 2.0.1+</sup>}}` — the
+  regular form reaches Scarlet/Violet only via HOME transfer or evolving
+  Ursaring in Legends: Arceus, never natively in-game; Bloodmoon Ursaluna
+  is Trade-only. A `verifiedNoExceptionNeeded` entry (`ursaluna-bloodmoon`)
+  now cites this line byte-verbatim in
+  `src/data/forms/form-availability-exceptions.json` (count pin 33 → 34);
+  the page is frozen under `scripts/fixtures/bulba-pages-2026-09-15/
+  Ursaluna_Pokemon.json` and merged into the M17-C dated companion
+  fixture `scripts/fixtures/form-availability-exceptions-2026-09-15.json`.
+  Both the `forms-for-game-snapshot-2026-09-15.json` and
+  `battle-forms-snapshot-2026-09-15.json` regression oracles show zero
+  new diffs. See `docs/DATA-SOURCES.md`'s M18-3 section, item C.
 - **Nature names are stored and displayed as English proper nouns in
   both locales, by design** — `fe-109`/`fe-110`'s `natures[]` arrays are
   the 13/12 English nature names (Hardy, Brave, …), with no invented
@@ -2491,14 +2511,55 @@ re-learn them:
   the `unmodeled` `cap` classification) rather than merged under one
   proof, as the M16b-0 spike's own non-blocking suggestion proposed. Not
   claimed fixed; the population still reconciles correctly split as-is.
-- **Basculegion's male/female evolution rows render identically** —
-  `fe-113`/`fe-114` differ only by a `gender` field the current
-  `recoilDamage` message doesn't surface; a `recoilDamageGender` kind (or
-  an extended message) is open for a future milestone.
-- **`dlc` badge pack names are untranslated** — `forms.dlcBadge.*` is
-  identical in both locales (English pack names: "The Isle of Armor",
-  "The Teal Mask", …), consistent with the pre-existing "Mega Dimension"
-  treatment from M16.
+- **RESOLVED 2026-09-15 (M18-3, item A) — Basculegion's AND Oinkologne's
+  male/female evolution rows now render as two distinct cards; Burmy
+  and Toxtricity are confirmed unaffected.** The `recoilDamageGender`
+  message key and fe-113/fe-114 (Basculegion)/fe-115/fe-116
+  (Oinkologne)'s `gender` fields already existed; the actual bug was
+  `EvolutionChainView.tsx`'s form-evolutions overlay collapsing every
+  qualifying destination into ONE card (species-keyed `columns` model),
+  folding the other gender's method into the first card's
+  `alternatives` — same simplification as Toxtricity's nature split, but
+  wrong here because the destinations are different FORMS with their
+  own sprite and page, not "the same evolution either way". **Round 1
+  of the fix (Opus review FAIL)** fired whenever every matched group was
+  gender-tagged — too broad: Burmy → Wormadam (fe-096/097/098) also has
+  every group gender-tagged, but all three carry the identical
+  `gender: "female"` (the cloak is decided by which Burmy you caught,
+  not a real per-gender destination), so round 1 would have wrongly
+  rendered three identically-captioned Wormadam cards. **Round 2**
+  (shipped) requires every group's gender to be pairwise DISTINCT:
+  Basculegion and Oinkologne both qualify (male vs. female); Burmy's
+  three same-gender groups now correctly fall through to the unchanged
+  single-card path; Toxtricity's nature-split rows (no `gender` field at
+  all) were never eligible either round. The overlay logic
+  (`buildFormOverlay`/`dexIdsForGame` and helpers) was also extracted
+  out of the `"use client"` component into a new plain module,
+  `src/lib/evolution-overlay.ts`, so `scripts/verify-evolution.mjs` can
+  import and exercise the exact function the UI renders (frozen PokeAPI
+  chain fixtures for Basculin/Lechonk/Burmy/Toxel under
+  `scripts/fixtures/evolution-chains-2026-09-15/`), not just assert
+  `form-evolutions.json`'s own row shape. Every non-root ancestor card's
+  link now carries `&form=<slug>` chain-wide (previously none did) — see
+  `docs/DATA-SOURCES.md`'s M18-3 section, item A, for the full
+  mechanism/gate/mutation-test/acceptance writeup, including the NB-2
+  disclosure about that link-wide change. **`npm run verify:evolution`
+  now requires the alias hook** (`package.json`'s script gained
+  `--experimental-strip-types --import ./scripts/lib/alias-hook.mjs`,
+  same flags every other "@/"-importing gate already used) because
+  `evolution-overlay.ts` imports `dex.ts`/`availability.ts`, which carry
+  "@/" imports the bare `node scripts/verify-evolution.mjs` invocation
+  can no longer resolve on its own.
+- **RESOLVED 2026-09-15 (M18-3, item B) — `dlc` badge pack names are
+  confirmed english-fallback, not silently untranslated.** Fetched all
+  five DLC pages' "In other languages" tables (MediaWiki API, frozen
+  under `scripts/fixtures/bulba-pages-2026-09-15/`): none carries a
+  `pt`/`pt_br` row, so `forms.dlcBadge.*`/`tms.dlcMegaDimension`/
+  `home.desc.9` correctly keep the English proper noun in `pt.json`. This
+  is now a cited, gated fact
+  (`scripts/fixtures/dlc-names-2026-09-15.json`,
+  `scripts/verify-exclusives.mjs` PART 9.7) rather than an unexamined
+  gap. See `docs/DATA-SOURCES.md`'s M18-3 section, item B.
 - **RESOLVED 2026-09-15 (M18-2): Two Gigantamax rows no longer both
   render on Urshifu's base (Single Strike) page.** `/pokemon/892?game=sword`
   now lists only "Gigantamax Urshifu Single Strike Style";

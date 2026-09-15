@@ -81,6 +81,19 @@ const GATE_NODE_ARGS = {
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  // M18-3: the new overlay gender-split coverage dynamically imports
+  // src/lib/evolution-overlay.ts, which itself imports src/lib/dex.ts
+  // and src/lib/availability.ts -- both "@/..."-aliased -- same reason
+  // as the gates above. evolution.ts/games.ts alone (this gate's
+  // pre-M18-3 imports) have zero "@/" imports and were handled by this
+  // script's own self-reexec-with-strip-types fallback (loadEvolutionLib);
+  // that fallback has no alias-hook, so it cannot satisfy the NEW
+  // evolution-overlay.ts import chain on its own.
+  "evolution": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
   ]
 };
 

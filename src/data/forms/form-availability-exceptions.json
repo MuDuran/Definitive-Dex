@@ -1644,6 +1644,15 @@
         "revid": 4627572,
         "quote": "Gimmighoul has two non-interchangeable forms: Chest Form and Roaming Form. Both can be found in [[Paldea]]'s overworld, but only Chest Form can be {{pkmn|battle}}d and [[catching|caught]], while Roaming Form will flee upon being interacted with, leaving behind Gimmighoul Coins"
       }
+    },
+    {
+      "slug": "ursaluna-bloodmoon",
+      "note": "NB-4 (Opus review round 2): this entry is KEYED on the Bloodmoon slug (a `verifiedNoExceptionNeeded` row requires a real registry.json slug key -- 'base' would need the M18-1 speciesId-keyed schema extension, which this fact does not need), but the FACT it confirms is about the REGULAR (base) Ursaluna form's Scarlet/Violet unavailability, not about ursaluna-bloodmoon's own availability (which was never in question -- Bloodmoon is already correctly Trade-only-tagged and dex-listed). M18-3 (item C) closes a residual gap: Bulbapedia's own Game locations entry for Scarlet/Violet says the REGULAR Ursaluna form is reachable there only via HOME + evolving Ursaring in Legends: Arceus (never natively, in-game, in Scarlet/Violet itself), while Bloodmoon Ursaluna is Trade-only (post-2.0.1, i.e. after The Hidden Treasure of Area Zero). So Kitakami's dex row/formsForGame(901, scarlet) correctly resolving to only [\"ursaluna-bloodmoon\"] -- and the base form never appearing as natively obtainable, i.e. the detail page's `?form=base` panel showing it as such -- is the CORRECT, source-backed outcome, not a gap. No exception row needed beyond this confirmation (registry.json's own introducedVersionGroup already puts ursaluna-bloodmoon at the-teal-mask, matching Kitakami; the regular form's own dex-forms.json membership is untouched by this entry).",
+      "source": {
+        "title": "Ursaluna (Pokémon)",
+        "revid": 4621568,
+        "quote": "{{Availability/Entry2/None|v=Scarlet|v2=Violet|area={{g|HOME}}, [[Evolution|Evolve]] {{p|Ursaring}} in {{g|Legends: Arceus}} <small>('''regular form''')</small><br>[[Trade]] <small>('''Bloodmoon''')</small> <sup>Version 2.0.1+</sup>}}"
+      }
     }
   ]
 }

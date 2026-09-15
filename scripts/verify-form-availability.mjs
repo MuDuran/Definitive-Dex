@@ -1503,7 +1503,10 @@ if (OFFLINE) {
     check("form-availability-exceptions.json: has `rows` and `verifiedNoExceptionNeeded` arrays",
       Array.isArray(exceptions.rows) && Array.isArray(exceptions.verifiedNoExceptionNeeded));
     check("form-availability-exceptions.json: row count == 60 (59 + 1 M18-1 row: fx-061, the first `slug: \"base\"` row -- Basculin's own base/Red-Striped form excluded from ultra-moon, the companion fact fx-024's note flagged as inexpressible until this milestone's `speciesId`-keyed base-row schema extension)", exceptions.rows.length === 60, `got ${exceptions.rows.length}`);
-    check("form-availability-exceptions.json: verifiedNoExceptionNeeded count == 33", exceptions.verifiedNoExceptionNeeded.length === 33, `got ${exceptions.verifiedNoExceptionNeeded.length}`);
+    // M18-3 (item C): 33 -> 34, adds ursaluna-bloodmoon (closes the
+    // Ursaluna residual-gap bullet -- see form-availability-exceptions.json's
+    // own note on that entry).
+    check("form-availability-exceptions.json: verifiedNoExceptionNeeded count == 34", exceptions.verifiedNoExceptionNeeded.length === 34, `got ${exceptions.verifiedNoExceptionNeeded.length}`);
 
     // Every row id unique.
     const exIds = exceptions.rows.map((r) => r.id);

@@ -22,7 +22,7 @@
     "verify:abilities": "node scripts/verify-abilities.mjs",
     "verify:moves": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-moves.mjs",
     "verify:learnsets": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-learnsets.mjs",
-    "verify:evolution": "node scripts/verify-evolution.mjs",
+    "verify:evolution": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-evolution.mjs",
     "verify:tms": "node scripts/verify-tms.mjs",
     "verify:type-chart": "node scripts/verify-type-chart.mjs",
     "verify:capabilities": "node scripts/verify-capabilities.mjs",

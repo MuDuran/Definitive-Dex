@@ -1,10 +1,21 @@
 // QA gate: validates src/lib/evolution.ts's filterChainForGen() against live
 // PokeAPI data for Gens I-VIII.
 //
-// Run with: node scripts/verify-evolution.mjs
-//   (or, when this Node build doesn't strip TypeScript types by default,
-//   this script re-execs itself with --experimental-strip-types
-//   automatically -- no manual flag needed either way.)
+// Run with: npm run verify:evolution
+//   (which is `node --experimental-strip-types --import
+//   ./scripts/lib/alias-hook.mjs scripts/verify-evolution.mjs` --
+//   the alias hook is REQUIRED as of M18-3: this script dynamically
+//   imports src/lib/evolution-overlay.ts, which itself imports
+//   src/lib/dex.ts/availability.ts, both "@/..."-aliased. Before M18-3,
+//   this script only dynamically imported evolution.ts/games.ts -- ZERO
+//   "@/" imports between them -- so it could get away with a
+//   self-reexec-with-strip-types-only fallback (loadEvolutionLib,
+//   below) when run as plain `node scripts/verify-evolution.mjs`; that
+//   fallback has no alias-hook and can no longer satisfy this file's
+//   own import chain on its own. Running the bare `node
+//   scripts/verify-evolution.mjs` command (skipping npm run) now fails
+//   with ERR_MODULE_NOT_FOUND '@/data' the moment evolution-overlay.ts
+//   loads -- use the npm script, or pass the same two flags by hand.)
 //
 // Four layers of checks:
 //   1. Named cases -- hand-picked chains whose gen-by-gen shape is known
@@ -120,11 +131,18 @@ function evolutionIdsForVersionGroup(versionGroupName) {
 // national-id cap (1-493, decision 1 -- a plain ceiling, not a curated
 // roster). brilliant-diamond/shining-pearl/legends-arceus are now
 // registered in GAMES (M14-e), but this script STILL builds these sets by
-// hand rather than importing src/lib/games.ts/availability.ts directly:
-// this script runs as plain `node scripts/verify-evolution.mjs` (no
-// alias-hook import, unlike verify-availability.mjs/verify-dex-routing.mjs),
-// so "@/" path aliases used throughout availability.ts don't resolve here.
-// HISUI_DEX_IDS is read from the same committed src/data/dex/hisui.json
+// hand rather than importing src/lib/availability.ts's own
+// nationalCapSpecies/curatedSpecies helpers directly: even though this
+// script now runs with the alias-hook (M18-3, `npm run verify:evolution`
+// -- required for its own dynamic import of src/lib/evolution-overlay.ts,
+// see the file header above) and so COULD resolve availability.ts's "@/"
+// imports if it imported that module, keeping HISUI_DEX_IDS/
+// BDSP_NATIONAL_CAP_IDS as this script's own hand-built, independently-
+// sourced sets is still deliberate: it's an independent second source
+// for the sweep to check the real code against, not a shortcut that
+// would just re-trust availability.ts's own possibly-buggy definition of
+// "the Hisui dex"/"the BDSP national cap". HISUI_DEX_IDS is read from the
+// same committed src/data/dex/hisui.json
 // file the registry's `pokedexes: ["hisui"]` entry itself points at (not
 // an independent literal), and the version-group-name strings passed to
 // filterChainForGen below ("brilliant-diamond-shining-pearl",
@@ -246,6 +264,16 @@ const SV_REGISTRY_GEN = SV_REGISTRY_GAME?.gen ?? 9;
 // registration (M15-A4).
 const ZA_REGISTRY_GAME = EVOLUTION_VERIFY_GAMES.find((g) => g.id === "legends-za");
 const ZA_REGISTRY_GEN = ZA_REGISTRY_GAME?.gen ?? 9;
+
+// M18-3 (item A, Opus review round 2 fix 2): src/lib/evolution-overlay.ts
+// (dexIdsForGame + buildFormOverlay, extracted out of the "use client"
+// EvolutionChainView.tsx so this gate can drive the SAME pure overlay
+// logic the UI renders) has zero "@/" imports, same constraint as
+// evolution.ts/games.ts above, so the same dynamic-import-by-URL trick
+// works here with no alias-hook needed.
+const { buildFormOverlay: EVOLUTION_OVERLAY_BUILD } = await import(
+  new URL("../src/lib/evolution-overlay.ts", import.meta.url).href
+);
 
 // --- caching fetch ---
 
@@ -1002,6 +1030,54 @@ async function runNamedCases() {
         fe022.method.hits === 3 &&
         JSON.stringify(fe022.games.slice().sort()) === JSON.stringify(["shield", "sword"]),
       JSON.stringify(fe022)
+    );
+  }
+
+  // M18-3 (item A): Basculin White-Striped -> Basculegion is a single
+  // species-level transition (PokeAPI chain 280) that curated
+  // form-evolutions.json rows split into TWO distinct child FORMS by the
+  // caught Basculin's gender -- fe-113 (male -> Basculegion base) and
+  // fe-114 (female -> "basculegion-female"). Both rows must carry the
+  // same `from` (550/white-striped), the same games (legends-arceus,
+  // scarlet, violet), the same recoilDamage/294 method shape, and their
+  // OWN distinct `to.form` + `method.gender` -- exactly what
+  // EvolutionChainView's isGenderSplitAcrossForms branch (M18-3) keys
+  // off of to render two separate cards instead of collapsing into one.
+  // This gate only asserts the curated DATA's shape (the overlay render
+  // itself is UI-layer, not exercised by this script, per the fe-022/
+  // fe-060/fe-034 precedent above).
+  {
+    const fe113 = formEvolutionRows.find((r) => r.id === "fe-113");
+    const fe114 = formEvolutionRows.find((r) => r.id === "fe-114");
+    const sharedGames = JSON.stringify(["legends-arceus", "scarlet", "violet"]);
+    check(
+      "fe-113 (form-evolutions.json): Basculin White-Striped -> Basculegion base, recoilDamage 294, male",
+      fe113?.from?.speciesId === 550 &&
+        fe113.from.form === "white-striped" &&
+        fe113.to?.speciesId === 902 &&
+        (fe113.to.form === "base" || fe113.to.form === undefined) &&
+        fe113.method?.kind === "recoilDamage" &&
+        fe113.method.damage === 294 &&
+        fe113.method.gender === "male" &&
+        JSON.stringify(fe113.games.slice().sort()) === sharedGames,
+      JSON.stringify(fe113)
+    );
+    check(
+      "fe-114 (form-evolutions.json): Basculin White-Striped -> Basculegion-Female, recoilDamage 294, female",
+      fe114?.from?.speciesId === 550 &&
+        fe114.from.form === "white-striped" &&
+        fe114.to?.speciesId === 902 &&
+        fe114.to.form === "female" &&
+        fe114.method?.kind === "recoilDamage" &&
+        fe114.method.damage === 294 &&
+        fe114.method.gender === "female" &&
+        JSON.stringify(fe114.games.slice().sort()) === sharedGames,
+      JSON.stringify(fe114)
+    );
+    check(
+      "fe-113/fe-114: two DIFFERENT destination forms (base vs basculegion-female), same species, both gender-gated",
+      fe113 && fe114 && (fe113.to.form ?? "base") !== fe114.to.form && fe113.method.gender !== fe114.method.gender,
+      `fe113.to=${JSON.stringify(fe113?.to)} fe114.to=${JSON.stringify(fe114?.to)}`
     );
   }
 
@@ -3015,6 +3091,214 @@ runStructuralCapGate();
   );
 }
 
+// M18-3 (item A, Opus review round 2 fix 2): drives the REAL, imported
+// buildFormOverlay (src/lib/evolution-overlay.ts -- the exact function
+// EvolutionChainView.tsx renders from) against frozen PokeAPI
+// evolution-chain fixtures for Basculin (chain 280), Lechonk (chain
+// 481), Burmy (chain 213) and Toxel (chain 446), under
+// scripts/fixtures/evolution-chains-2026-09-15/. This is real coverage
+// of the overlay's rendering DECISION (how many stages a species
+// produces, and with what formSlug/gender), not just of
+// form-evolutions.json's own row shape (the +3 named-case checks
+// added earlier in this file). Offline-safe: the fixtures are frozen
+// JSON, no network involved; an online-only sub-block below re-fetches
+// each chain and WARNs (never fails) on drift, same convention as the
+// Bulbapedia re-fetch checks elsewhere in this repo.
+async function runOverlayGenderSplitChecks() {
+  const fixtureDir = fileURLToPath(new URL("./fixtures/evolution-chains-2026-09-15/", import.meta.url));
+  function loadChainFixture(name) {
+    return JSON.parse(readFileSync(join(fixtureDir, `${name}.json`), "utf8"));
+  }
+  const scarletGame = EVOLUTION_VERIFY_GAMES.find((g) => g.id === "scarlet");
+  const legendsArceusGame = EVOLUTION_VERIFY_GAMES.find((g) => g.id === "legends-arceus");
+  const diamondGame = EVOLUTION_VERIFY_GAMES.find((g) => g.id === "diamond");
+
+  function overlayFor(fixtureName, game, pageSpeciesId, pageFormSlug) {
+    const fx = loadChainFixture(fixtureName);
+    const speciesColumns = filterChainForGen(
+      fx.chain.chain,
+      game.gen,
+      game.evolutionVersionGroups ?? [game.versionGroupName],
+      game.region,
+      game.id
+    );
+    return EVOLUTION_OVERLAY_BUILD(speciesColumns, game, pageSpeciesId, pageFormSlug);
+  }
+
+  // Basculegion (902): 2 stages, base/male + female/female.
+  {
+    const { columns } = overlayFor("basculin-280", scarletGame, 550, "basculin-white-striped");
+    const stages = columns.flat().filter((s) => s.speciesId === 902);
+    check(
+      "overlay (scarlet, frozen chain 280): Basculin White-Striped -> Basculegion renders 2 stages (base/male, female/female)",
+      stages.length === 2 &&
+        new Set(stages.map((s) => s.formSlug)).size === 2 &&
+        new Set(stages.map((s) => s.method?.gender)).size === 2,
+      JSON.stringify(stages.map((s) => ({ formSlug: s.formSlug, gender: s.method?.gender })))
+    );
+    const { columns: plaColumns } = overlayFor("basculin-280", legendsArceusGame, 550, "basculin-white-striped");
+    const plaStages = plaColumns.flat().filter((s) => s.speciesId === 902);
+    check(
+      "overlay (legends-arceus, frozen chain 280): Basculin White-Striped -> Basculegion renders 2 stages",
+      plaStages.length === 2,
+      JSON.stringify(plaStages.map((s) => s.formSlug))
+    );
+  }
+
+  // Oinkologne (916): 2 stages, base/male + female/female.
+  {
+    const { columns } = overlayFor("lechonk-481", scarletGame, 915, "base");
+    const stages = columns.flat().filter((s) => s.speciesId === 916);
+    check(
+      "overlay (scarlet, frozen chain 481): Lechonk -> Oinkologne renders 2 stages (base/male, female/female)",
+      stages.length === 2 &&
+        new Set(stages.map((s) => s.formSlug)).size === 2 &&
+        new Set(stages.map((s) => s.method?.gender)).size === 2,
+      JSON.stringify(stages.map((s) => ({ formSlug: s.formSlug, gender: s.method?.gender })))
+    );
+  }
+
+  // Wormadam (413) via Burmy under Diamond: exactly 1 stage, 2
+  // alternatives (3 cloak conditions total) -- the gender-split
+  // predicate must NOT fire here (fe-096/097/098 all carry the SAME
+  // gender: "female", so they fail the pairwise-distinct requirement).
+  {
+    const { columns } = overlayFor("burmy-213", diamondGame, 412, "base");
+    const stages = columns.flat().filter((s) => s.speciesId === 413);
+    check(
+      'overlay (diamond, frozen chain 213): Burmy -> Wormadam renders exactly 1 stage (gender-split predicate correctly does NOT fire -- fe-096/097/098 all carry the SAME gender:"female")',
+      stages.length === 1 && (stages[0]?.alternatives ?? []).length === 2,
+      JSON.stringify(stages.map((s) => ({ formSlug: s.formSlug, altCount: (s.alternatives ?? []).length })))
+    );
+  }
+
+  // Toxtricity (869) via Toxel: exactly 1 stage, 1 alternative (2 nature
+  // conditions total) -- fe-109/fe-110 carry no `gender` field at all,
+  // so the gender-split predicate was never eligible to fire here in
+  // the first place; unaffected by this milestone.
+  {
+    const { columns } = overlayFor("toxel-446", scarletGame, 848, "base");
+    const stages = columns.flat().filter((s) => s.speciesId === 849);
+    check(
+      "overlay (scarlet, frozen chain 446): Toxel -> Toxtricity renders exactly 1 stage (nature-split predicate unaffected by the gender-split branch)",
+      stages.length === 1 && (stages[0]?.alternatives ?? []).length === 1,
+      JSON.stringify(stages.map((s) => ({ formSlug: s.formSlug, altCount: (s.alternatives ?? []).length })))
+    );
+  }
+
+  // Opus review round 2 (fix 2): these three checks are EXECUTABLE
+  // DOCUMENTATION, not mutation tests of evolution-overlay.ts itself --
+  // relabeled "doc:" (was "mutation direction N:") because they
+  // re-implement both the OLD (round-1) and CURRENT predicates inline,
+  // over hardcoded rows, and always pass regardless of what
+  // evolution-overlay.ts's real `isGenderSplitAcrossForms` actually
+  // does (there's no runtime seam to swap the real function's internal
+  // predicate, so these can't be true mutation tests of it). Their
+  // purpose is narrower and still worth keeping: they record WHY the
+  // pairwise-distinct-gender rule was chosen over the round-1 "every
+  // group has some gender" rule, in a form that would visibly need
+  // updating (not silently rot) if fe-096/097/098's or fe-113/114's
+  // `gender` values ever changed underneath this reasoning. The ACTUAL
+  // regression coverage for the predicate lives entirely in the four
+  // `runOverlayGenderSplitChecks()` assertions above, which drive the
+  // real, imported `buildFormOverlay` against frozen chain fixtures --
+  // THOSE are what would fail if isGenderSplitAcrossForms regressed to
+  // its round-1 shape (Burmy would jump from 1 stage to 3).
+  {
+    const fe096 = formEvolutionRows.find((r) => r.id === "fe-096");
+    const fe097 = formEvolutionRows.find((r) => r.id === "fe-097");
+    const fe098 = formEvolutionRows.find((r) => r.id === "fe-098");
+    const burmyGroups = [[fe096], [fe097], [fe098]];
+    const oldBuggyPredicate =
+      burmyGroups.length > 1 && burmyGroups.every((group) => group.every((r) => r?.method?.gender != null));
+    const newPredicate = (() => {
+      const genders = burmyGroups.map((group) => group[0]?.method?.gender);
+      return (
+        burmyGroups.length > 1 &&
+        genders.every((g) => typeof g === "string") &&
+        new Set(genders).size === genders.length
+      );
+    })();
+    check(
+      "doc: the OLD (pre-round-2) \"every group has some gender\" predicate WOULD wrongly classify Burmy (fe-096/097/098, all gender:\"female\") as a gender split -- inline reproduction, not a test of evolution-overlay.ts itself; see runOverlayGenderSplitChecks above for the real coverage",
+      oldBuggyPredicate === true,
+      `oldBuggyPredicate=${oldBuggyPredicate}`
+    );
+    check(
+      "doc: the CURRENT pairwise-distinct-gender predicate correctly rejects Burmy as a gender split -- inline reproduction, not a test of evolution-overlay.ts itself",
+      newPredicate === false,
+      `newPredicate=${newPredicate}`
+    );
+    // Same reasoning for Basculegion (male/female, genuinely distinct) --
+    // records that the discriminator doesn't just reject everything:
+    // both old and new predicates correctly say "split" for a real
+    // gender-distinct pair.
+    const fe113 = formEvolutionRows.find((r) => r.id === "fe-113");
+    const fe114 = formEvolutionRows.find((r) => r.id === "fe-114");
+    const basculegionGroups = [[fe113], [fe114]];
+    const newPredicateBasculegion = (() => {
+      const genders = basculegionGroups.map((group) => group[0]?.method?.gender);
+      return (
+        basculegionGroups.length > 1 &&
+        genders.every((g) => typeof g === "string") &&
+        new Set(genders).size === genders.length
+      );
+    })();
+    check(
+      "doc: the current predicate correctly ACCEPTS Basculegion (fe-113 male / fe-114 female, pairwise distinct) as a gender split -- inline reproduction, not a test of evolution-overlay.ts itself",
+      newPredicateBasculegion === true,
+      `newPredicateBasculegion=${newPredicateBasculegion}`
+    );
+  }
+
+  // Online-only: re-fetch each frozen chain and WARN (never fail) if
+  // PokeAPI's data has drifted since 2026-09-15 -- same convention as
+  // every other Bulbapedia/PokeAPI re-fetch check in this repo.
+  if (!OFFLINE) {
+    const liveChecks = [
+      { name: "basculin-280", id: 280 },
+      { name: "lechonk-481", id: 481 },
+      { name: "burmy-213", id: 213 },
+      { name: "toxel-446", id: 446 }
+    ];
+    for (const { name, id } of liveChecks) {
+      try {
+        const live = await fetchChain(id);
+        // fetchChain returns the FULL raw evolution-chain API response
+        // (of which `.chain` is only the tree sub-object); the frozen
+        // fixture stores that same full raw response under its own
+        // `.chain` key (`{fetchedAt, chainId, chain: <raw API response>}`)
+        // -- compare like-for-like against the full object, not the
+        // tree alone, or every chain would spuriously "drift" on the
+        // (stable) surrounding fields (id, baby_trigger_item, etc.).
+        const frozen = loadChainFixture(name).chain;
+        const same = JSON.stringify(live) === JSON.stringify(frozen);
+        // Opus review round 2 (fix 3): the check's own `ok`/detail now
+        // carry the ACTUAL comparison result (previously hardcoded
+        // `true` regardless of `same`, which made this check vacuous --
+        // it always "passed" whether or not the live payload matched).
+        // `ok` still evaluates to `true` on a drift (never fails the
+        // gate over drift alone -- same non-fatal convention as every
+        // other Bulbapedia/PokeAPI re-fetch WARN in this repo), but the
+        // label and detail now visibly say "matches" vs. "has DRIFTED",
+        // and the drift is ALSO reported as its own WARN line above.
+        // Only a genuine fetch/network error (the catch block below)
+        // fails this check.
+        if (!same) {
+          report.push(`WARN evolution-chain ${id} ("${name}") has drifted from the frozen 2026-09-15 fixture -- re-check Basculegion/Oinkologne/Burmy/Toxtricity overlay behaviour before trusting this fixture further.`);
+        }
+        check(
+          `online: evolution-chain ${id} ("${name}") ${same ? "matches" : "has DRIFTED from"} the frozen fixture (drift WARNs above, never fails this check; only a fetch error does)`,
+          true,
+          `same=${same}`
+        );
+      } catch (e) {
+        check(`online: re-fetch evolution-chain ${id} ("${name}")`, false, e.message);
+      }
+    }
+  }
+}
+
 // --- run ---
 
 let sweepStats = { chainsFetched: 0, sweepFailures: 0, oddities: [] };
@@ -3045,6 +3329,13 @@ if (OFFLINE) {
   svVsSwshDiffs = await runSVvsSwordShieldDiff(SV_DEX_IDS, svStats.byName);
   zaStats = await runZASweep(ZA_DEX_IDS);
 }
+
+// M18-3 (item A, Opus review round 2 fix 2): unconditional (both online
+// and offline) -- unlike everything else in the if/else above, this
+// uses frozen fixtures only, no live PokeAPI fetch, so it runs the same
+// way regardless of --offline (only its own internal re-fetch/WARN
+// sub-block is online-only).
+await runOverlayGenderSplitChecks();
 
 console.log(report.join("\n"));
 console.log(

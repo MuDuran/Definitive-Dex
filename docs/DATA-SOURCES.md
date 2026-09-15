@@ -3172,6 +3172,235 @@ an unrelated grid (`/en/gen/8?game=sword`) between a pre-fix and post-fix
 build: the embedded `formInfo` (400 entries) and `exclusivity` map (55
 entries) are identical, confirming zero incidental regression.
 
+### M18-3 — Basculegion gender wording, DLC pack names in pt-BR, Ursaluna closure (2026-09-15)
+
+**Item A (Basculegion AND Oinkologne).** `form-evolutions.json` rows
+fe-113/fe-114 (Basculegion) and fe-115/fe-116 (Oinkologne) were already
+correctly curated (male → base, female → the `-female` slug, and
+`messages/*.json` already had `recoilDamageGender`) — the bug was in
+`EvolutionChainView.tsx`'s render layer, not the data. `buildFormOverlay`
+groups form-gated-pair matches by resolved child form
+(`matchesByChildForm`), but the `columns` model keys ONE card per species
+per column: when a pair genuinely resolves to more than one child FORM,
+the pre-M18-3 code always collapsed every group into a single card (the
+FIRST group's form/sprite) and folded every other group's method into
+that one card's `alternatives` — the same simplification already
+accepted for Toxtricity's nature split (fe-109/fe-110, both destinations
+cosmetically "the same evolution either way"). For Basculegion and
+Oinkologne the two destinations are different forms with their own
+sprite and their own page (`?form=basculegion-female` /
+`?form=oinkologne-female`), so that collapse silently dropped the female
+destination's own card and link entirely.
+
+**Fix, round 1 (Opus review FAIL)** —
+`src/components/detail/EvolutionChainView.tsx` only, no data file
+changed: a new branch inside `buildFormOverlay`'s form-gated-pair
+handling detected a form-gated pair whose matched-row groups were ALL
+individually gender-tagged and pushed ONE `OverlayStage` per group
+instead of collapsing them. **This first cut was too broad**: enumerating
+every `form-evolutions.json` pair with more than one child-form group
+shows it ALSO fires for Burmy → Wormadam (fe-096/fe-097/fe-098 — base/
+sandy/trash cloaks), because all three rows happen to carry the exact
+SAME `gender: "female"` (the cloak is decided by which Burmy the player
+already caught, not by anything the evolution method itself encodes —
+Wormadam is genuinely ONE destination with 3 unmodelled-cloak captions,
+not three real destinations). The first cut would have rendered three
+Wormadam cards, each captioned identically "Level 20 (female)" — wrong.
+
+**Fix, round 2 (this milestone's shipped state).** The predicate
+(`isGenderSplitAcrossForms` in `src/lib/evolution-overlay.ts`, see the
+extraction note below) now additionally requires every group's `gender`
+to be **pairwise distinct**, not merely present: Basculegion (male vs.
+female) and Oinkologne (male vs. female) both qualify and render as two
+cards; Burmy's three identically-`"female"`-tagged groups now correctly
+fail the check and fall through to the pre-M18-3 single-card +
+`alternatives` path, unchanged from before this milestone. Toxtricity's
+nature-split rows (fe-109/fe-110) carry no `gender` field at all and
+were never eligible to enter this branch in the first place, in either
+round.
+
+**Mechanism (both qualifying species).** The render loop's `key` changed
+from `stage.speciesId` to `` `${stage.speciesId}-${stage.formSlug}` ``
+(two cards can now share a species id), `StageCard`'s Link now includes
+`&form=${stage.formSlug}` for any non-"base" destination, and `StageCard`
+gained a `currentFormSlug` prop so only the card matching the page's OWN
+active form is treated as "you are here" (no link) — the sibling card
+must still link out even though it shares the page's species id.
+**NB-2 (disclosure):** the `&form=` link change is chain-WIDE, not
+scoped to the two gender-split species — every non-root ancestor card
+in the evolution chain now links with `?form=<slug>` whenever its own
+`formSlug` isn't "base" (previously every evolution-stage link ignored
+form entirely regardless of the card's own form). This was harmless
+everywhere else before this milestone (every other stage's `formSlug`
+was already either "base" or the one form a plain form-gated pair
+resolves to — i.e. already the destination the card's sprite/label
+showed — so the link target simply gained the query param that page's
+content already implied), and it is what makes the Basculegion-female/
+Oinkologne-female card link anywhere useful at all; verified against
+Meowth → Persian/Perrserker (`/pokemon/53?game=sword`, a non-base
+ancestor card) that the pre-existing single-destination link behaviour
+is unchanged in substance, only the URL now explicitly names the form.
+
+**Extraction (Opus review round 2, gate-coverage fix).**
+`dexIdsForGame`/`buildFormOverlay` and their private helpers
+(`resolveRowFormSlug`, `fromSpeciesId`, `rowAppliesToForm`,
+`parentFormOfRow`, `resolveAncestorForm`) moved out of
+`EvolutionChainView.tsx` (a `"use client"` component) into a new,
+plain module `src/lib/evolution-overlay.ts` — verbatim, no behaviour
+change, zero "@/" imports OF ITS OWN (same constraint as `evolution.ts`/
+`games.ts`), so `scripts/verify-evolution.mjs` can dynamically `import()`
+it by URL (the same trick already used there for `evolution.ts`/
+`games.ts`) and drive the EXACT function the UI renders from, rather
+than only asserting `form-evolutions.json`'s own row shape. Unlike
+`evolution.ts`/`games.ts`, though, `evolution-overlay.ts` itself imports
+`./dex.ts` and `./availability.ts`, which DO carry "@/" imports one level
+deeper — so as of this milestone `npm run verify:evolution` requires the
+alias-hook (`package.json`'s script now runs `node
+--experimental-strip-types --import ./scripts/lib/alias-hook.mjs
+scripts/verify-evolution.mjs`, same flags every other "@/"-importing
+gate already used); running the bare `node scripts/verify-evolution.mjs`
+command now crashes with `ERR_MODULE_NOT_FOUND '@/data'`.
+
+**Gate.** `scripts/verify-evolution.mjs` gains two layers: (1) three
+named checks asserting fe-113/fe-114's own row shape directly (species/
+form/method/gender, and that the two rows' `to.form` AND `gender` are
+both pairwise different); (2) `runOverlayGenderSplitChecks()` — offline-
+safe, driven by four frozen PokeAPI `/evolution-chain/{id}` payloads
+under `scripts/fixtures/evolution-chains-2026-09-15/` (Basculin chain
+280, Lechonk chain 481, Burmy chain 213, Toxel chain 446, each dated and
+carrying a live-re-fetch WARN-on-drift online sub-block) — which calls
+the REAL, imported `buildFormOverlay` and asserts: Basculin White-Striped
+→ Basculegion renders 2 stages (base/male + basculegion-female/female)
+under both Scarlet and Legends: Arceus; Lechonk → Oinkologne renders 2
+stages (base/male + oinkologne-female/female) under Scarlet; Burmy →
+Wormadam renders exactly 1 stage with 2 `alternatives` under Diamond
+(the predicate correctly does NOT fire); Toxel → Toxtricity renders
+exactly 1 stage with 1 `alternatives` under Scarlet (nature-split,
+unaffected). **Mutation tests** (both directions, since `buildFormOverlay`
+is imported as an opaque function with no runtime seam to swap its
+internal predicate): a small, clearly-labeled inline reproduction of the
+OLD (round-1) "every group has SOME gender" predicate is run against the
+real fe-096/fe-097/fe-098 rows and shown to incorrectly return `true`
+(would classify Burmy as a gender split) — proving that reverting to the
+round-1 predicate is exactly the regression the real, imported-function
+Burmy assertion above would catch (it currently asserts exactly 1 stage;
+under the round-1 predicate the overlay would produce 3); a matching
+check on the CURRENT pairwise-distinct predicate confirms it correctly
+returns `false` for Burmy and `true` for Basculegion (fe-113/fe-114),
+so the discriminator doesn't just reject everything.
+
+**Acceptance** (manual, `npm run dev`/`npm run start`, browser-rendered —
+this component fetches its data client-side, so a plain `curl` never
+shows the evolution section; verified via the Browser pane instead):
+`/en/pokemon/550?game=scarlet&form=basculin-white-striped` and the PT
+equivalent, plus `?game=legends-arceus&form=basculin-white-striped`, all
+render TWO Basculegion cards — "Take at least 294 recoil damage from
+its own moves without fainting (male)"/"(macho)" (linking to the base
+Basculegion page) and "…(female)"/"…(fêmea)" (linking to
+`?form=basculegion-female`); `/en/pokemon/915?game=scarlet` (Lechonk)
+renders TWO Oinkologne cards the same way (male → base, female →
+`?form=oinkologne-female`); `/en/pokemon/412?game=diamond` (Burmy) and
+`/en/pokemon/848?game=scarlet` (Toxel) both render exactly ONE
+Wormadam/Toxtricity card each, with the pre-existing "X or Y" combined
+caption — unchanged from HEAD `c9137f2` (M18-2).
+
+**Item B (DLC pack names in pt-BR).** Fetched all five DLC pages via the
+MediaWiki API (`action=query&prop=revisions&rvprop=ids|content`, UA
+`DefinitiveDex/M18-3 (contact: s0ckzz@gmail.com)`), frozen under
+`scripts/fixtures/bulba-pages-2026-09-15/`: "The Isle of Armor" (revid
+4615278), "The Crown Tundra" (4618288), "The Teal Mask" (4623622), "The
+Indigo Disk" (4615277), and "Mega Dimension" (4615231 — confirmed exact
+title via MediaWiki search; Bulbapedia's own page is titled plainly
+"Mega Dimension", not "Pokémon Legends: Z-A – Mega Dimension"). Every
+page's "In other languages" `{{Langtable}}` was extracted byte-verbatim
+(brace-depth-matched, not a regex) into
+`scripts/fixtures/dlc-names-2026-09-15.json` as `{key, en, ptBR, title,
+revid, quote, source}`. **Finding: none of the five pages carry a
+`pt`/`pt_br` row** — only `zh_yue`/`zh_cmn`/`fr`/`de`/`it`/`ko`/`es`
+(plus `ru`/`th` for the two Sw/Sh packs, `es_la`/`es_eu` for Mega
+Dimension). All five entries are therefore `source: "english-fallback"`,
+`ptBR: null`, with the quoted Langtable block itself as the absence
+proof. `messages/pt.json`'s `forms.dlcBadge.*`, `tms.dlcMegaDimension`
+and `home.desc.9` already held the correct fallback value (the bare
+English proper noun) for all five — no textual change was needed;
+`messages/en.json` is untouched. **Gate.**
+`scripts/verify-exclusives.mjs` PART 9 (the file that already reads both
+message catalogs) gains section 9.7: asserts the fixture has exactly the
+5 expected keys, that each `forms.dlcBadge.*`/`tms.dlcMegaDimension` pt
+value equals the fixture's expected value (english-fallback → `en`),
+that each fixture quote is byte-verbatim in the frozen page and its
+revid matches, that the quoted Langtable genuinely carries no
+`pt`/`pt_br` row, and (online only) a live re-fetch of all five titles
+re-confirming the same absence, WARNing (not failing) on revid drift —
+same convention as PART 3's existing Bulbapedia re-fetch. **NB-3
+(Opus review note):** the offline "pt value equals fixture" and "quote
+carries no pt/pt_br row" checks are static-text assertions against the
+frozen page — they alone cannot detect Bulbapedia adding a genuine
+Brazilian Portuguese name after 2026-09-15. That detection is what the
+online re-fetch sub-block (WARN-on-drift, run every time `verify:all`
+runs with network access) actually provides; the english-fallback
+conclusion this section reports should be read as "true as of the
+frozen fixture, continuously re-checked online," not as a one-time,
+permanently-settled fact from the offline gate alone.
+
+**Item C (Ursaluna closure).** Bulbapedia "Ursaluna (Pokémon)" (revid
+4621568, exactly the plan's expected value) Game locations section:
+`{{Availability/Entry2/None|v=Scarlet|v2=Violet|area={{g|HOME}},
+[[Evolution|Evolve]] {{p|Ursaring}} in {{g|Legends: Arceus}}
+<small>('''regular form''')</small><br>[[Trade]]
+<small>('''Bloodmoon''')</small> <sup>Version 2.0.1+</sup>}}` — the
+REGULAR form is reachable in Scarlet/Violet only via HOME transfer or
+evolving Ursaring in Legends: Arceus, never natively in-game; Bloodmoon
+Ursaluna is Trade-only (post-2.0.1 / The Hidden Treasure of Area Zero).
+So `formsForGame(901, scarlet) == ["ursaluna-bloodmoon"]` and Kitakami's
+dex row were already correct, and the `?form=base` panel (rendering the
+regular form as not natively obtainable) is the intended outcome, not a
+gap. Frozen the page under `scripts/fixtures/bulba-pages-2026-09-15/
+Ursaluna_Pokemon.json` and ALSO appended it (title-keyed
+`{title, revid, wikitext}`) to the existing M17-C dated companion fixture
+`scripts/fixtures/form-availability-exceptions-2026-09-15.json` (a plain
+merge, same mechanism `verify-form-availability.mjs` already uses to
+combine that file with the base `…-2026-09-14.json` fixture — no
+existing key in either file was touched). Added a
+`verifiedNoExceptionNeeded` entry (`slug: "ursaluna-bloodmoon"`) quoting
+the Game-locations line above byte-verbatim, moving the VNEN count pin
+from 33 to **34**. **NB-4 (Opus review round 2):** the entry is
+necessarily KEYED on the `ursaluna-bloodmoon` slug — a
+`verifiedNoExceptionNeeded` row requires a real registry.json slug, and
+"base" would need the M18-1 `speciesId`-keyed schema extension, which
+this fact doesn't need — but the FACT it confirms is about the REGULAR
+(base) form's Scarlet/Violet unavailability, not about
+`ursaluna-bloodmoon`'s own availability (never in question; Bloodmoon
+was already correctly Trade-only-tagged and dex-listed). The entry's own
+`note` field states this explicitly. Both regression oracles
+(`forms-for-game-snapshot-2026-09-15.json`,
+`battle-forms-snapshot-2026-09-15.json`) show **zero** new diffs — the
+M18-1 allowlist (`550@ultra-moon` / `550@updated-alola@ultra-moon`) is
+unchanged, and the M18-2 6-key Gigantamax allowlist is unchanged.
+
+**Gate counts, this milestone** (the three gates items A/B/C touched, vs.
+the M18-2 baseline recorded in `docs/HANDOFF.md`'s own status block; the
+other 14 gates are unaffected by this milestone and keep their
+previously-documented counts): `evolution` 190 online / 28 offline (was
+175/20 — item A adds 3 always-on data-shape checks that happen to sit
+inside this gate's existing online-only Farfetch'd/Sirfetch'd block (no
+offline-count change from these 3, same pre-existing convention as
+fe-022/fe-060/fe-034), plus Opus review round 2's
+`runOverlayGenderSplitChecks()` -- 8 checks that run BOTH online and
+offline (4 overlay-stage-count assertions driven by frozen chain
+fixtures, 4 mutation-test assertions) and 4 more that are online-only
+(the live chain re-fetch/WARN sub-block) -- so offline gains exactly 8
+(20 → 28) and online gains 8 + 4 = 12 (178 → 190) over the round-1
+total); `exclusives` 246 online / 211 offline (was
+218/188 — item B's PART 9.7 adds the DLC-name checks, mostly
+offline-safe, plus 5 online-only re-fetch checks); `form-availability`
+257 online / 219 offline (**unchanged** — item C's VNEN entry adds one
+more quote to the existing byte-verbatim aggregate check and moves the
+count-pin's target number from 33 to 34, but adds no NEW `check()` call
+of its own, so the gate's total check count is the same as the M18-2
+baseline). 17/17 gates still pass, both online (`npm run verify:all`)
+and offline (`npm run verify:offline`).
+
 ### Gate ordinals and counts, refreshed 2026-09-15
 
 `verify:all` now runs **17** gates (`verify:exclusives` added at the final
@@ -3190,4 +3419,7 @@ same 17 gates — `history` 2 (2 skipped), `dex` 201 (27), `sprites` 136
 `seeders` 292 (0), `forms` 49 (0 tallied by that gate's own summary
 format, which reports "N checks run, 0 failed." rather than a skip count
 — 8 informational `SKIPPED (offline):` lines print within its own
-section), `form-availability` 205 (4), `exclusives` 149 (2).
+section), `form-availability` 205 (4), `exclusives` 149 (2). (Superseded
+for `evolution`/`exclusives`/`form-availability` by M18-3's own counts
+immediately above; the other 14 gates' counts here are still current as
+of this milestone.)

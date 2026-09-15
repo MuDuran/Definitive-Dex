@@ -1,0 +1,47 @@
+[
+  {
+    "key": "the-isle-of-armor",
+    "en": "The Isle of Armor",
+    "ptBR": null,
+    "title": "The Isle of Armor",
+    "revid": 4615278,
+    "quote": "{{Langtable|color={{Isle of Armor color light}}|bordercolor={{Isle of Armor color dark}}\n|zh_yue=鎧之孤島 ''{{tt|Hói jī Gūdóu|The Solitary Island of Armor}}''\n|zh_cmn=鎧之孤島 / 铠之孤岛 ''{{tt|Kǎi zhī Gūdǎo|The Solitary Island of Armor}}''\n|fr=L'île solitaire de l'Armure\n|de=Die Insel der Rüstung\n|it=L'isola solitaria dell'armatura\n|ko=갑옷의 외딴섬 ''{{tt|Gabosui Oettanseom|The Solitary Island of Armor}}''\n|ru=Бронированный Остров ''Bronirovannyy Ostrov''{{tt|*|Official website}}<br>Остров доспехов ''Ostrov dospekhov''{{tt|*|Press release}}\n|es=La isla de la armadura\n|th=เกาะโดดเดี่ยวแห่งเกราะ ''Kodotdiao-haeng Kro''\n}}",
+    "source": "english-fallback"
+  },
+  {
+    "key": "the-crown-tundra",
+    "en": "The Crown Tundra",
+    "ptBR": null,
+    "title": "The Crown Tundra",
+    "revid": 4618288,
+    "quote": "{{Langtable|color={{Crown Tundra color light}}|bordercolor={{Crown Tundra color dark}}\n|zh_yue=冠之雪原 ''{{tt|Gūn jī Syutyùhn|The Snowfield of the Crown}}''\n|zh_cmn=冠之雪原 ''{{tt|Guān zhī Xuěyuán|The Snowfield of the Crown}}''\n|fr=Les terres enneigées de la Couronne\n|de=Die Schneelande der Krone\n|it=Le terre innevate della corona\n|ko=왕관의 설원 ''{{tt|Wanggwan-ui Seorwon|The Snowfield of the Crown}}''\n|ru=Корона Снежной Земли ''Korona Snezhnoy Zemli ''{{tt|*|Official website}}<br>Горная тундра ''Gornaya tundra'' {{tt|*|Press release}}\n|es=Las nieves de la corona\n|th=ทุ่งหิมะแห่งมงกุฎ ''Thunghima-haeng Mongkut''\n}}",
+    "source": "english-fallback"
+  },
+  {
+    "key": "the-teal-mask",
+    "en": "The Teal Mask",
+    "ptBR": null,
+    "title": "The Teal Mask",
+    "revid": 4623622,
+    "quote": "{{Langtable|color={{Teal Mask color light}}|bordercolor={{Teal Mask color}}\n|zh_yue=碧之假面 ''{{tt|Bīk jī Gámihn|The Turquoise Mask}}''\n|zh_cmn=碧之假面 ''{{tt|Bì zhī Jiǎmiàn |The Turquoise Mask}}''\n|fr=Le Masque Turquoise\n|de=Die Türkisgrüne Maske\n|it=La maschera turchese\n|ko=벽록의 가면 ''{{tt|Byeongnog-ui Gamyeon|The Turquoise Mask}}''\n|es=La máscara turquesa\n}}",
+    "source": "english-fallback"
+  },
+  {
+    "key": "the-indigo-disk",
+    "en": "The Indigo Disk",
+    "ptBR": null,
+    "title": "The Indigo Disk",
+    "revid": 4615277,
+    "quote": "{{Langtable|color={{Indigo Disk color light}}|bordercolor={{Indigo Disk color dark}}\n|zh_yue=藍之圓盤 ''{{tt|Làahm jī Yùhnpùhn|The Indigo Disk}}''\n|zh_cmn=藍之圓盤 / 蓝之圆盘  ''{{tt|Lán zhī Yuánpán|The Indigo Disk}}''\n|fr=Le Disque Indigo\n|de=Die Indigoblaue Scheibe\n|it=Il disco indaco\n|ko=남청의 원반 ''{{tt|Namcheong-ui Wonban|The Indigo Disk}}''\n|es=El disco índigo\n}}",
+    "source": "english-fallback"
+  },
+  {
+    "key": "mega-dimension",
+    "en": "Mega Dimension",
+    "ptBR": null,
+    "title": "Mega Dimension",
+    "revid": 4615231,
+    "quote": "{{Langtable|color={{Mega Dimension color light}}|bordercolor={{Mega Dimension color dark}}\n|zh_yue=超次元爆湧 (超級進化次元爆湧) ''Chīu Chiyùhn Baauyúng (Chīukāp Jeunfa Chiyùhn Baauyúng)''\n|zh_cmn=超次元爆湧 (超級進化次元爆湧) / 超次元爆涌 (超级进化次元爆涌) ''Chāo Cìyuán Bàoyǒng (Chāojí Jìnhuà Cìyuán Bàoyǒng)''\n|fr=Méga-Dimension\n|de=Mega-Dimension\n|it=Megadimensione\n|ko=메가 차원 러시 ''Mega Chawon Reosi''\n|es_la=Megadimensión\n|es_eu=Megadimensión\n}}",
+    "source": "english-fallback"
+  }
+]

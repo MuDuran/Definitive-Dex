@@ -145,8 +145,11 @@ skipped rather than failed.
   works in that game at all), and a handful of small UI/i18n/data
   gaps: nature names render as English proper nouns in both locales by
   design (a `natures.<slug>` i18n key is required and gated, not merely
-  disclosed); Basculegion's male/female evolution rows render identically;
-  and ~15 `blueberry`-pokédex dex-forms rows omit an explicit `"base"` entry for
+  disclosed); DLC pack names (`forms.dlcBadge.*`, `tms.dlcMegaDimension`)
+  are English proper nouns in pt-BR too, by design — Bulbapedia's own
+  "In other languages" tables for all five DLC packs carry no Brazilian
+  Portuguese name, a cited and gated fact (M18-3), not an oversight; and
+  ~15 `blueberry`-pokédex dex-forms rows omit an explicit `"base"` entry for
   species whose Kantonian form the dex genuinely carries (the resolver's
   plain-pokédex-membership fallback already covers for this correctly —
   it's a data-hygiene note, not a live bug).
