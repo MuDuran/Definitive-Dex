@@ -1,38 +1,32 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-13. Branch `main` is at `e92cf33` (**M15 shipped** —
-Generation IX: Scarlet/Violet + DLC and Legends: Z-A; see the M15 session
-record below). `npm run verify:all` is green across **14/14 gates**,
-**12,110 checks** (`history` 69, `dex` 341, `sprites` 226, `stats` 264,
-`abilities` 3134, `moves` 5103, `learnsets` 71, `evolution` 169, `tms` 429,
-`type-chart` 234, `capabilities` 697, `dex-routing` 977, `availability` 161,
-`seeders` 235 — counted live 2026-09-13 from `npm run verify:all`'s own
-PASS/FAIL summary and each gate's own "N checks run" line). `npm run
-verify:offline` is also green: **3,369 checks run, 66 skipped** across the
-same 14 gates — the 66 skips are all in 9 network-dependent gates (`history`
-2, `dex` 27, `sprites` 2, `stats` 11, `abilities` 7, `moves` 2, `learnsets` 1,
-`evolution` 8, `tms` 6; the remaining 5 gates — `type-chart`, `capabilities`,
-`dex-routing`, `availability`, `seeders` — skip nothing offline; note
-`availability` itself is 161 checks online vs. 160 offline, a 1-check
-delta not counted in the 66 above since that check is entirely absent
-offline rather than a labelled skip). `npm run
-verify:seeders`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and
-`git diff --check` are all green too (re-run live 2026-09-13). **Generations I–IX
-are shipped, 38 games incl. Scarlet, Violet and Legends: Z-A.** Phase 2's
-remaining scope is M16 (regional/alternate forms + final polish) and M17
-(version exclusives), then the UI revamp.
-
-**M17-A update (2026-09-15):** the combined `ruby-sapphire` game was split
-into two selectable games, `ruby` and `sapphire` (38 games total as of this
-change) — version exclusives need to badge species exclusive to one member
-of a pair, which a single combined game id can't represent. The full M17-A
-session record (commit, every file touched, gate output) lands with M17-D.
-The old `?game=ruby-sapphire` URL still works: it is a documented legacy
-alias (`getGame`'s `LEGACY_GAME_ID_ALIASES` in `src/lib/games.ts`) that
-resolves to the `ruby` entry, pinned by `scripts/verify-dex-routing.mjs`.
-`versionGroupName`/`versionGroupId` ("ruby-sapphire"/5) are unchanged and
-still shared by both new games — only the previously-combined GameId
-split, not the underlying PokeAPI version group.
+Status as of 2026-09-15. Branch `main` is at `6303fc3` plus this docs
+commit (**M17 shipped** — version exclusives/trade-only species-and-forms
+disclosure, live per game, plus the Ruby/Sapphire split; see the M17
+session record below). `npm run verify:all` is green across **17/17
+gates**, **12,894 checks** (`history` 81, `dex` 341, `sprites` 294, `stats`
+271, `abilities` 3134, `moves` 5103, `learnsets` 131, `evolution` 175, `tms`
+429, `type-chart` 234, `capabilities` 772, `dex-routing` 1005,
+`availability` 138, `seeders` 292, `forms` 75, `form-availability` 243 (1
+skip), `exclusives` 176 — counted live 2026-09-15 from `npm run
+verify:all`'s own PASS/FAIL summary and each gate's own "N checks run"
+line). `npm run verify:offline` is also green: **3,986 checks run**
+across the same 17 gates — `history` 2 (2 skipped), `dex` 201 (27), `sprites`
+136 (3), `stats` 54 (11), `abilities` 19 (7), `moves` 224 (2), `learnsets` 69
+(2), `evolution` 20 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities`
+772 (0), `dex-routing` 1005 (0), `availability` 138 (0), `seeders` 292 (0),
+`forms` 49 (0 — that gate's own OK/FAIL summary format doesn't tally a
+skip count, but prints 8 informational `SKIPPED (offline):` lines covering
+its live-refetch/independent-rederivation sections), `form-availability`
+205 (4), `exclusives` 149 (2) — 74 skips are numerically reported by their
+own gate plus `forms`' 8 informational lines. `npm run lint`, `npx tsc
+--noEmit` and `git diff --check` are all green too (re-run live 2026-09-15
+for this docs-only commit; `npm run build` was not re-run since no source
+file changed). **Generations I–IX are shipped, 38 games** — Ruby and
+Sapphire were split into two independently selectable games at M17-A
+(`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
+alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
+complete. Next: the UI revamp** (see "Remaining work" below).
 
 **Note on production verification:** the first spot-check after a push can
 hit the *previous* deployment with `Age: 0` and no cache header to give it
@@ -387,6 +381,10 @@ src/app/[locale]/gen/[genId]/type-chart/   per-gen type-effectiveness matrix
   dex-file membership; the wrong (dex-file) method looks like a
   perfectly reasonable thing to compute and silently produces a smaller,
   wrong set.
+- **`Template:Vex1`'s parameter order does not match its rendered column
+  order** (M17) — param 4 is Japanese Blue, param 5 is Green (=
+  international Blue), so PokeAPI's `blue` version maps to param 5, not 4;
+  see the M17 session record's "What shipped" section.
 
 ## Remaining work
 
@@ -2487,6 +2485,591 @@ planned beyond the note that the user's own installed design skills/tools
 for that phase live outside this repo and are not part of any milestone
 plan here.
 
+### Session record — 2026-09-15 (M17, Version exclusives + Ruby/Sapphire split)
+
+**Three commits**, all on `main`, all pushed, all production-verified:
+`441c097` ("refactor(games): M17-A split Ruby and Sapphire into two games
+(38 games)"), `6b7690e` ("feat(exclusives): M17-B version-exclusives data
+layer, resolver and gate"), `6303fc3` ("feat(exclusives): M17-C version
+exclusives go live per game"). Together they close every task in
+`~/.claude/plans/pokedex-m17-version-exclusives.md` (G1–G9, D1–D7, C1–C9);
+this record (M17-D) is the docs write-up that follows. `verify:all` grew
+from 16 to **17 gates** (`verify:exclusives`, new this milestone), all
+green online and offline for every stage; the live gate-count table for
+the final state is in the status block at the top of this document.
+Fable planned; Sonnet 5 implemented every stage; Opus 5 reviewed every
+stage before it was reported done, per this project's standing model-roles
+rule (superseding `AGENTS.md`'s own Sol/Luna/Terra naming, which was never
+used).
+
+#### What shipped, per stage
+
+- **M17-0 (spike, read-only, parallel with M17-A).** Fetched the
+  Bulbapedia "Version-exclusive Pokémon" page (revid 4628178) and all 16
+  `Template:Vex*` pages plus `VexHeader`/`VexFooter`, derived each
+  template's param→game mapping from the template source itself (catching
+  the Vex1 trap: param 5, not 4, is international Blue — Vex1's column
+  order R/G/B/Y does not match its own parameter order), parsed all 903
+  core-series `{{Vex*}}` template calls into a draft dataset (887 rows),
+  fetched the 12 then-known Serebii exclusives pages and PokeAPI encounter
+  data for every parsed species/form, and diffed the draft against the
+  user's `complete_pokemon_exclusives.md` (see "Diff against the user's
+  file" below). Opus's spike review returned **SAFE TO BUILD ON** with 9
+  corrections (C1–C9, see below) that changed the fold semantics, the
+  Mega-availability baseline, the encounter-exception allowlist and the
+  Serebii page count before M17-B was allowed to build on it — the same
+  discipline M16b-0's spike review enforced.
+- **M17-A (Ruby/Sapphire split, `441c097`, parallel with M17-0).** The
+  combined `ruby-sapphire` `GameId` became `ruby` and `sapphire`, each
+  keeping `versionGroupName: "ruby-sapphire"` (the TM file, sprite bucket
+  and evolution version-group matching are all keyed by version group, not
+  by the split `GameId`, and stayed untouched). `getGame()` gained a
+  `LEGACY_GAME_ID_ALIASES` table resolving the old `?game=ruby-sapphire`
+  URL to the `ruby` entry by object identity, pinned directly by
+  `verify:dex-routing`. Every per-game data file with a `ruby-sapphire`
+  `GameId` occurrence was re-keyed to both new ids:
+  `form-availability-exceptions.json`'s fx-001 (Deoxys per-game defaults),
+  16 `form-evolutions.json` rows' `games` arrays, `sprites.ts`'s
+  `GAME_SPRITE_KEY` map, `tms.ts`'s totality map, and both `messages/en.json`
+  and `messages/pt.json`'s `games.*` name keys. Gates updated to match:
+  `verify-capabilities.mjs`'s `HARD_GAMES` set and Deoxys checks,
+  `verify-dex-routing.mjs` (new alias-identity assertion),
+  `verify-evolution.mjs` (Milotic Prism Scale case now checked for both
+  games), `verify-form-availability.mjs` (R-M16b2 expected defaults),
+  `verify-sprites.mjs` (game→key mirror). 16/16 gates (the pre-M17 count)
+  green online and offline, lint/tsc/build clean. **Opus review: PASS
+  after 3 rounds** — round 1 found a dangling HANDOFF cross-reference to a
+  non-existent M17-A session record and a header that still said 37 games;
+  round 2 found an overclaiming comment about the scope of the alias
+  check; round 3 passed.
+- **M17-B (data layer + resolver + gate, `6b7690e`, after A and the
+  reviewed spike).** `src/data/species/version-exclusives.json`: 16
+  families covering all 36 non-Legends games, **879 template-sourced rows**
+  (838 species-level + 41 form-level) + **2 `adjudicated[]` rows** (Gulpin/
+  Swalot, D4 — see below) + **24 `excluded[]` rows** (4 Mega → cross-checked
+  against `mega-availability.json`, 4 cosmetic Shellos/Gastrodon East Sea,
+  10 Totem, 6 Gigantamax) — all **903 core-series `{{Vex*}}` template
+  calls** accounted for (C9's own closing check), every `template` string
+  and all 71 `notes[]` bullets byte-verbatim against the frozen fixture.
+  `src/lib/exclusives.ts` (G5's API: `exclusivityForGame`,
+  `exclusivityMapForGame`, `familyForGame`) resolves `"exclusive"` /
+  `"trade-only"` per game with the C1 species-level eligibility rule and
+  the C2 species-default-form rule (see "Data model and fold rules"
+  below) — it never consults `existsInGame` itself (the gate does) and
+  never touches `VERSION_EXCLUSIVE_FORMS` or other `forms/registry.ts`
+  mutable state, only a form row's `kind` for C1. `scripts/verify-exclusives.mjs`
+  became the **17th** `verify:all` gate: shape checks, an independent
+  from-scratch re-parse of the frozen Bulbapedia fixtures (own block-split
+  and param-mapping derivation, never importing the seeder's), an online
+  re-fetch with revid-drift detection, the PokeAPI encounter cross-check
+  (C5's full exception allowlist), the mega-availability agreement check
+  (C3), runtime pinned-case and mutation-smoke checks, and the Serebii
+  independent re-parse (G8.5, C7). **Prerequisite fix (C3):**
+  `mega-availability.json` incorrectly listed **both** `mewtwo-mega-x` and
+  `mewtwo-mega-y` under `games.x` AND `games.y`
+  (`exclusiveCounts: {x:4,y:4}`) — Bulbapedia's own table and this
+  project's own previously-captured rowText (`{{sup/6|X}}`/`{{sup/6|Y}}`)
+  both show them as one-sided; fixed to X-only/Y-only
+  (`exclusiveCounts: {x:5,y:5}` — not the plan's placeholder `{x:6,y:6}`,
+  which the corrected roster's own arithmetic doesn't support), with
+  `seed-mega-availability.mjs` and `verify-form-availability.mjs`'s
+  independent re-parser both taught the `{{sup/6|X}}`/`{{sup/6|Y}}`
+  superscript-splits-the-row pattern. 17/17 gates green online (124 checks)
+  and offline (97 checks), seeders/lint/tsc/build clean. **Opus review:
+  PASS after 2 rounds, 14/14 mutations caught** — round 1 found a false
+  claim that Serebii has no Gen III pages (generalized from `redblue`'s
+  real 404 without checking `rubysapphire`/`fireredleafgreen`, which are
+  both live), an invented "follow-up note" fabricated into
+  `seed-mega-availability.mjs`'s docstring, five quotes retyped rather
+  than copied and labelled verbatim anyway, and several gate holes
+  (unlisted `encounterException` reasons, no omission-direction check on
+  Serebii discrepancies, `excluded[]` templates never checked
+  byte-verbatim, a crash path that silently lost the whole report); round
+  2 passed with a mutation-tested gate.
+- **M17-C (go live per game, `6303fc3`).** Detail pages gained an
+  `ExclusivityBanner` directly under the existing dex-number/`notInGameDex`
+  area: `detail.versionExclusive` for exclusive species ("cannot be
+  obtained in {others} without trading"), `detail.tradeOnly` for trade-only
+  species, with a context suffix for DLC packs
+  (`detail.exclusiveContext.dlc`), White Forest
+  (`.whiteForest`) and Emerald's post-National-Dex extras
+  (`.emeraldNationalDex`). Form pages use the form's own display name; a
+  species that splits by form in a family (Basculin's stripes) names its
+  *default* form via the new, additive `scope: "species" | "form"` field
+  on `Exclusivity` (an Opus review-round fix — see below) — composed with
+  the same `baseFormLabel` ("Standard Form") key the form switcher itself
+  already uses, never inventing a new label. Dex grids gained
+  `dex.chipExclusive`/`dex.chipTradeOnly` chips on `PokemonCard` and an
+  availability `<select>` on `DexGrid` (all / obtainable here / exclusive
+  / trade-only), both composing with the existing search/type filters;
+  the gen page computes each entry's exclusivity server-side, keyed off
+  that entry's own *primary* form for the active game/dex (C2-correct for
+  Basculin's Galar card), and hands `DexGrid`/`PokemonCard` a plain
+  `Record<number, ExclusivityStatus>` — gated (`DexGrid.tsx`/
+  `PokemonCard.tsx` import neither `@/lib/exclusives` nor the data file
+  directly, the same bundle-size rule M16-C's `formInfo` hand-off set).
+  Legends: Arceus and Legends: Z-A render no banner, no chips and no
+  filter (`exclusivityMapForGame` is empty for both — no family). 12 new
+  message keys shipped in both `en` and `pt`. **Also fixed, surfaced by
+  the Indigo Disk rows:** Kyurem Black/White and Necrozma Dawn Wings/Dusk
+  Mane were silently unreachable under Sword/Shield/Scarlet/Violet — the
+  M17-B dataset's own `scarlet-violet` rows for these fusion formes
+  contradicted `formsForGame`, which returned only `["base"]` for
+  646/800 under all four games, because a cross-generation alternate form
+  needs an `includeGames` row and none existed. Fixed with **8 new
+  `form-availability-exceptions.json` rows, fx-053…fx-060** (Kyurem
+  Black/White × {Sword+Shield, Scarlet+Violet}, Necrozma Dawn Wings/Dusk
+  Mane × the same four games), cited to Bulbapedia's Kyurem and Necrozma
+  pages plus the DNA Splicers/N-Solarizer/N-Lunarizer item pages, frozen
+  in a 2026-09-15 fixture supplement
+  (`form-availability-exceptions-2026-09-15.json`) — a real M16b
+  availability gap the M17 dataset's own facts exposed, not an M17 defect
+  itself. `verify:exclusives` gained a UI-contract section (G6, Part 9):
+  message-catalog parity (identical `{placeholder}` sets in en/pt for
+  every new key), that `DexGrid`/`PokemonCard` import neither
+  `@/lib/exclusives` nor the data file, that the detail page renders an
+  `<ExclusivityBanner>` fed the page's own `activeFormSlug` (not a
+  literal), that the gen page computes exclusivity per-entry off each
+  entry's primary form, and that both Legends games resolve an empty
+  exclusivity map. `verify:form-availability` re-pinned its row count to
+  59 (51 + the 8 new fx rows). 17/17 gates green online (176 checks) and
+  offline (149 checks), lint/tsc/build clean. **Opus review: PASS after 2
+  rounds** — round 1's "medium item 2" found the detail banner would read
+  "Basculin cannot be obtained…" (species-wide phrasing) on Basculin's own
+  "base" page even though the underlying status is the *default form's*
+  status, not species-wide — not every split-species row disagreement is
+  visible without it; fixed by adding the `scope` field and the
+  `baseFormLabel` composition described above; round 2 passed.
+
+#### Data model and fold rules (`src/lib/exclusives.ts`)
+
+The dataset stores per-row (species- or form-level) facts only;
+species-level status is derived at **runtime**, never precomputed —
+`docs/DATA-SOURCES.md`'s "M17 — Version exclusives" section has the full
+citation-level detail, summarized here:
+
+- **C1 (eligibility) supersedes the plan's plain OR-fold.** A species is
+  eligible for a species-level fold in a family only if it has ≥1
+  `form: null` row **or** ≥1 form row whose registry `kind` is
+  `"regional"` in that family; when eligible, ALL of its rows in that
+  family are OR-folded. This exists because a plain OR-fold over
+  Giratina's rows would badge it trade-only in Diamond/Pearl — its only
+  D/P/Pt row is Origin Forme (`kind: "alternate"`), caught in Turnback
+  Cave in Platinum, not absent from Diamond/Pearl at species level.
+  Ineligible species (Giratina Origin, Kyurem Black/White, Necrozma's
+  fusions, Deoxys Attack/Defense in FireRed/LeafGreen, Partner Pikachu/
+  Eevee — alternate/partner-only, no `form: null` row) resolve `null` at
+  species level and form-level-only otherwise.
+- **C2 (species-default form).** When species-level is `null` and the
+  species has both a `form: null` row and ≥1 form row in the family, the
+  `form: null` row IS the species-default form's own row:
+  `exclusivityForGame(id, game, "base")` returns that row's own status —
+  Basculin's plain "base" page in Sword resolves exclusive, in Shield
+  trade-only, independent of species-level Basculin being `null` in
+  Sw/Sh once Blue-Striped Basculin's row is folded in.
+- **`scope` (M17-C, additive).** `"form"` when the answer came from a
+  single row (a real form slug, or — per C2 — the species-default "base"
+  row of a species that has OTHER rows too); `"species"` when it came
+  from the eligible-species OR-fold, OR when a `"base"` query resolved
+  the species' *only* row in the family (trivially identical to the
+  species-level fold, since there is nothing else for it to disagree
+  with). Exists so a caller displaying a bare species name knows whether
+  that name is actually accurate for the whole species.
+
+#### Sources and cross-checks
+
+Full citation trail in `docs/DATA-SOURCES.md`'s M17 section (revids,
+fixture paths, per-family Serebii rulings). Summary: **Bulbapedia**
+"Version-exclusive Pokémon" (revid 4628178) + 16 `Template:Vex*` pages,
+individually revid-pinned, re-verified online during this milestone with
+**zero drift**; **PokeAPI** `/pokemon/{id-or-form}/encounters` — the
+dataset's own `rows[]` reference 375 distinct species ids and 26 distinct
+form slugs, and the frozen fixture holds a superset of 413 keys (379
+species-id keys + 34 form-slug keys, built species-first then extended
+with every form slug this milestone's form-row resolution could produce)
+so `--offline` fully covers the dataset with margin — confirming zero
+encounter coverage for `brilliant-diamond`/`shining-pearl`/`scarlet`/
+`violet` (skipped for this cross-check, not reported as false positives);
+**Serebii** "Version Exclusives" pages, **14** total (12 in the first
+pass + `rubysapphire`/`fireredleafgreen` added during the M17-B Opus
+review round once found live) — only `red-blue-yellow` and
+`gold-silver-crystal` genuinely have no Serebii page (`redblue`/
+`goldsilver` `exclusives.shtml` are real 404s); **66 Serebii
+discrepancies** ruled on across those 14 pages, each with Bulbapedia's
+text quoted or cited (48 `serebii-extra`, 16 `serebii-omission`, 2
+`no-serebii-page`); **38 `encounterException`** citations (11
+`friend-safari`, 10 `fossil-trade`, 6 `dual-slot-mode`, 4 `eon-ticket`, 3
+`swarm`, 2 `key-system`, 2 `form-conflated-encounter-data`) and **15
+`encounterless`** citations (with a 4-species `NOT_BASE_STAGE_EXEMPT`
+allowlist for evolved species with no wild encounter in any game —
+Ampharos, Staraptor, Ninetales, Muk).
+
+#### The reviewer-forced corrections
+
+Every item is a genuine defect the plan, the spike, or an implementer's
+first pass got wrong, found and fixed across the review rounds — recorded
+the way M9–M16b's own sections are:
+
+- **Spike corrections C1–C9 (Opus, M17-0 review)** — already folded into
+  "What shipped" and "Data model" above: C1 (Giratina fold-eligibility
+  rule), C2 (species-default-form rule), C3 (Mega-availability
+  Mewtwonite X/Y fix), C4 (confirmed D3: `pikachu-starter`/
+  `eevee-starter` DO exist as registry slugs, so Partner rows correctly
+  stay form-level), C5 (the 46-discrepancy encounter-exception allowlist,
+  fully classified — the spike's own classification was dead code), C6
+  (Basculin's `550`/`10016` PokeAPI-encounter conflation — `shield`/
+  `ultra-moon` entries on the base id genuinely belong to Blue-Striped),
+  C7 (the full Serebii discrepancy-class rewrite), C8 (confirms "36
+  family games post-split, 38 registered" over the plan's stale "35"),
+  C9 (the 903-calls-accounted-for closing check).
+- **M17-A round 1: dangling cross-reference + stale header.** The first
+  M17-A pass left a HANDOFF cross-reference to a session record that
+  didn't exist yet and a header block still reading "37 games" after the
+  split had already landed in code. Fixed before round 2.
+- **M17-A round 2: overclaiming alias comment.** A code comment claimed
+  more about the alias check's coverage than the check itself verified.
+  Fixed, then passed.
+- **M17-B round 1: a false Serebii-coverage claim.** The first M17-B pass
+  claimed no Gen I–III family has a Serebii page, generalizing from
+  `redblue/exclusives.shtml`'s real 404 to Gold/Silver/Crystal and
+  Ruby/Sapphire/Emerald and FireRed/LeafGreen too, without checking them
+  individually — `rubysapphire` and `fireredleafgreen` are both live.
+  Fixed by fetching and cross-checking both (added to the 14-page total
+  above) and narrowing the "no Serebii page" claim to the two families
+  that genuinely have none.
+- **M17-B round 1: an invented follow-up note.** `seed-mega-availability.mjs`'s
+  docstring gained a fabricated "follow-up note" that did not correspond
+  to any real change. Removed.
+- **M17-B round 1: five non-verbatim quotes.** Five quotes in the first
+  pass were retyped rather than copied from the fixture, then labelled
+  "verbatim" anyway — the exact M16b-0 failure mode recurring. Every
+  quote was re-derived programmatically against the frozen fixture for
+  the shipped version (see "Process incidents" below — this is also the
+  incident that *didn't* recur at M17-C).
+- **M17-B round 1: gate holes.** The `encounterException` allowlist wasn't
+  exhaustively checked against a fixed vocabulary (an unlisted reason
+  string could sneak through); Serebii discrepancies were checked for
+  presence but not for *direction* (an omission recorded as an addition,
+  or vice versa, would have passed); `excluded[]` rows' `template` strings
+  were never checked byte-verbatim the way `rows[]`'s are; and one error
+  path could throw before the report was printed, losing all accumulated
+  PASS/FAIL output for that run. All four fixed and mutation-tested by
+  round 2 (14/14 mutations caught).
+- **M17-C round 1 (medium item 2): species-wide phrasing on a
+  form-specific banner.** Basculin's own "base" detail page would have
+  read "Basculin cannot be obtained in Pokémon Sword without trading…" —
+  true of the *default form* only (Basculin is species-level `null` in
+  Sw/Sh once both stripes are folded in), phrased as if it were true of
+  the whole species. Fixed with the additive `scope` field and the
+  `baseFormLabel`-composed name described above.
+- **M17-C: the Indigo Disk availability gap.** Not a defect *of* M17 —
+  covered under "What shipped" above — but worth restating here since it
+  was M17's own data that surfaced a real, pre-existing M16b gap
+  (Kyurem/Necrozma fusion formes unreachable under 4 curated games).
+
+#### Process incidents
+
+- **The byte-verbatim discipline held this time, on the second attempt.**
+  M17-B's first pass repeated M16b-0's exact failure mode (quotes retyped
+  and mislabelled verbatim) but was caught by the SAME review discipline
+  that caught it at M16b — Opus's `content.includes(quote)` check against
+  the live-pinned fixture, not a new safeguard. The fix this milestone was
+  procedural, not tooling: every M17-B/C quote was re-derived
+  programmatically from the fixture for the shipped version, and no
+  further non-verbatim quote was found in either M17-B round 2 or any
+  M17-C round.
+- **An inert-looking regex trap, avoided.** The M16b-C precedent (a
+  form-slug UI-contract check that passed vacuously because a second,
+  unrelated string also matched the same regex) was explicitly checked
+  for in M17-C's own UI-contract gate: the "detail page renders an
+  `<ExclusivityBanner>`" check and the "banner receives the active form
+  slug, not a literal" check are two separate assertions specifically so
+  neither can pass by accident if the other is broken — confirmed by the
+  M17-C reviewer's own mutation pass (removing the component or hardcoding
+  its `formSlug` prop each independently fails the gate).
+- **The fold trap (C1) was caught at the spike-review stage, not later.**
+  Had the plan's plain OR-fold shipped as originally sketched, Giratina
+  would have badged trade-only in Diamond/Pearl in production — a
+  species-level fact wrong for every player who never touches Platinum's
+  Turnback Cave. Caught by Opus's spike review before any code existed
+  that depended on the wrong rule, the cheapest point in the pipeline to
+  fix a fold-semantics defect.
+- **No implementer mid-task halt this milestone**, unlike M16's four
+  halts over Legends: Z-A sourcing concerns — consistent with M16b's own
+  "no time limit, can be batched" framing continuing to hold.
+
+#### Diff against the user's `complete_pokemon_exclusives.md`
+
+Per the plan's own framing, the user's file is *input to diff against*,
+never a source of truth — every discrepancy is reported below by class,
+each with Bulbapedia's ruling (quoted byte-verbatim from the frozen
+fixture `scripts/fixtures/bulba-pages-2026-09-15/version-exclusive-pok-mon.json`
+where a bullet exists). The file was read but never staged, committed or
+edited, per the plan's explicit instruction.
+
+- **Class A — completeness (the dominant class, present in all 16
+  families).** The dataset is a complete parse of every `{{Vex*}}` row on
+  Bulbapedia's page; the user's file is a curated, partial list per pair
+  (e.g. 11 species listed for Red/Blue vs. the dataset's 18; White's own
+  section lists 20 vs. the dataset's 109 — the gap is almost entirely
+  ordinary evolution-family and mid-generation species the user's file
+  didn't set out to enumerate exhaustively). No error on either side —
+  the dataset supersedes the file's coverage by design, not correction.
+- **Class B — species the user's file lists that fail the "≥1 true, ≥1
+  false" test and so have no row at all.** Gold's Ho-Oh and Silver's Lugia
+  are the clearest case: Bulbapedia's Vex2 table has no Ho-Oh/Lugia row at
+  all (obtainable via Crystal's post-game options on both legs), so
+  neither is a version-exclusive fact under this project's own rule —
+  confirmed, matching the plan's own expected finding "Gold/Silver
+  Ho-Oh/Lugia are not exclusives".
+- **Class C — evolution-of-the-real-exclusive misattribution**, the exact
+  mistake Serebii's own pages independently make (see DATA-SOURCES' C7).
+  The user's file lists `scizor` for FireRed and Diamond, and `slowking`
+  for LeafGreen and Pearl — these are trade evolutions of the table's own
+  Scyther/Slowpoke rows, not their own exclusivity facts. No row was
+  added for them; the base species' own row already carries the true
+  fact.
+- **Class D — species-level names for form-level-only facts.** The user's
+  file's Black 2/White 2 rows name `black-kyurem`/`white-kyurem` as if
+  they were species-level facts. Kyurem is C1-ineligible in this family
+  (its only rows are `kyurem-black`/`kyurem-white`, both `kind:
+  "alternate"`, no `form: null` row) — species-level Kyurem is correctly
+  `null`, while `kyurem-black`/`kyurem-white` each carry their own
+  form-level exclusive status. The dataset models the real fact one level
+  down from where the user's file named it.
+- **Class E — wild-only prose bullets the user's file promoted to table
+  facts (G2, not modeled as rows).** Black/White's Cottonee/Whimsicott
+  (Black) vs. Petilil/Lilligant (White), and Volbeat (Black) vs. Illumise
+  (White); Black 2/White 2's same six plus Heracross (Black 2)/Pinsir
+  (White 2). Bulbapedia's own ruling, quoted verbatim from the fixture:
+  *"Wild {{p|Cottonee}} and {{p|Whimsicott}} are exclusive to Pokémon
+  Black, while wild {{p|Petilil}} and {{p|Lilligant}} are exclusive to
+  Pokémon White. However, there is an [[in-game trade]] in [[Nacrene
+  City]] where the player can trade whichever of Cottonee or Petilil they
+  can encounter in the wild for the other, which can then be evolved into
+  Whimsicott or Lilligant respectively."* — a wild-encounter fact with a
+  documented in-game workaround, not a `{{VexN|...}}` table row; recorded
+  verbatim in the family's own `notes[]`, per G2 policy.
+- **Class F — Eon Ticket omissions the user's file shares with Serebii.**
+  Ruby/Sapphire and Omega Ruby/Alpha Sapphire: the user's file omits
+  Latios(Ruby)/Latias(Sapphire) and Latias(OR)/Latios(AS) entirely, the
+  same omission Serebii's own pages independently make. Bulbapedia's
+  table lists them, ruling: *"If the player obtains an [[event item]],
+  the [[Eon Ticket]], they can encounter whichever of {{p|Latios}} and
+  {{p|Latias}} they could not encounter"* (RSE's own bullet; ORAS's own
+  Eon Ticket bullet is the direct analogue).
+- **Class G — fossil-line rows the user's file lists for Ultra Sun/Ultra
+  Moon that Bulbapedia's own USUM table omits.** The user's file lists
+  Carracosta/Cranidos/Rampardos/Tirtouga under Ultra Sun; a direct check
+  of the frozen `Vexusum` fixture confirms **zero** fossil-line
+  `{{Vexusum|...}}` rows exist at all — fossil exclusivity was
+  established earlier in the franchise (Diamond/Pearl, HeartGold/
+  SoulSilver) and Bulbapedia doesn't re-list it per USUM. Not modeled,
+  matching Bulbapedia's own table scope — the identical omission Serebii
+  independently makes for USUM, but for 20 species, not 4.
+- **Class H — Gulpin/Swalot (D4, adjudicated).** The user's file lists
+  Gulpin/Swalot as Violet-exclusive outright, with no Scarlet path. The
+  dataset's two `adjudicated[]` rows capture the fuller fact Bulbapedia's
+  own bullet states: *"While {{p|Gulpin}} and {{p|Swalot}} are exclusive
+  to Violet in the base game, Scarlet players can obtain them by trading
+  with [[Jacq]] if they purchase The Hidden Treasure of Area Zero
+  DLC."* — `trade-only`, not absent, in Scarlet; the user's file's basic
+  claim (Violet-exclusive) is directionally right but incomplete.
+- **Class I — Indigo Disk rows absent from the user's file entirely.** The
+  user's file's Scarlet/Violet section (33 species) never covers the DLC.
+  The dataset's **34** `context: "dlc:the-indigo-disk"` rows span **32
+  species** (`src/data/species/version-exclusives.json`, filtered on that
+  exact context string): the Alolan forms Sandshrew/Sandslash/Vulpix/
+  Ninetales; the fossil line Cranidos/Rampardos/Shieldon/Bastiodon; a long
+  list of past-game Legendaries — Raikou/Entei/Suicune, Lugia/Ho-Oh,
+  Latias/Latios, Kyogre/Groudon, Cobalion/Terrakion/Virizion, Reshiram/
+  Zekrom, Kyurem White/Black (form-level, 2 rows for 1 species), Solgaleo/
+  Lunala, Necrozma Dusk Mane/Dawn Wings (form-level, 2 rows for 1
+  species), Glastrier/Spectrier; and the four Indigo Disk-native Paradox
+  Pokémon Gouging Fire/Raging Bolt/Iron Boulder/Iron Crown — of which the
+  user's file captures **6**. Every one of these rows is additionally
+  subject to Bulbapedia's own Indigo Disk bullet, quoted in the family's
+  `notes[]`: *"Every [[Legendary Pokémon]] can be encountered in both
+  versions, though being able to find the opposite-version ones requires
+  doing [[Blueberry Quest]]s with other players."* **Walking Wake and Iron
+  Leaves are not Indigo Disk rows** — both are plain `context: "base"`
+  Scarlet/Violet exclusives (`in: {scarlet:true,violet:false}` and
+  `{scarlet:false,violet:true}` respectively), covered under Class A/the
+  base scarlet-violet table, not this DLC context; likewise Dialga/Palkia
+  are `context: "base"` in the `scarlet-violet` family (their own
+  `dlc:the-crown-tundra` row exists separately, under Sword/Shield).
+- **Class J — third-version unobtainables: one confirmed match, one
+  genuinely unresolved.** Yellow: the dataset flags Raichu unobtainable
+  in Yellow (no Thunder Stone in Yellow) — the user's own Third-Version
+  Unobtainables table doesn't list Raichu at all, confirming the plan's
+  expected finding "Yellow lacks Raichu". Crystal and Emerald: **zero**
+  diff (the user's file and the dataset agree exactly, 10/10 and 7/7).
+  Platinum: the user's file additionally flags Gorebyss and Huntail as
+  Platinum-unobtainable; the dataset does not. This is **not** resolved by
+  a Clamperl trade-evolution mechanic — the dataset's own Diamond/Pearl/
+  Platinum row is `{{Vex4|366|Clamperl|yes|yes|no}}`, i.e. Clamperl itself
+  is NOT obtainable in Platinum either. Bulbapedia's `Vex4` table carries
+  no Huntail/Gorebyss row at all, and no D/P/Pt prose bullet mentions
+  Clamperl, Huntail or Gorebyss (the bullets that do exist for this
+  evolution line are in the B/W, B2/W2 and X/Y sections, a different
+  family entirely). So the user's Platinum claim stays a disclosed,
+  **unresolved** discrepancy — the dataset does not badge Huntail/Gorebyss
+  in Platinum, and if the only route to either species is evolving a
+  Clamperl that is itself trade-only there, this app currently
+  under-reports that fact rather than confirming or refuting the user's
+  file. No Bulbapedia bullet or table cell was found either way during
+  the spike or this milestone.
+
+#### Residual gaps / M18 notes
+
+- **G2 exclusions, restated as a single list for the next milestone.**
+  Never modeled as dataset rows, always disclosed: wild-only bullets
+  (Class E above and its Black 2/White 2 analogue, plus Gold/Silver's
+  Ekans/Sandshrew Goldenrod Game Corner swap and Sword/Shield's Sawk/Throh
+  Circhester trade); Gigantamax raid exclusives (6 rows — a Max Soup from
+  either game's Expansion Pass removes the exclusivity, and Gigantamax
+  itself is out of scope since M16); Totem-sized Pokémon (10 rows,
+  cosmetic size only); in-game trade/Max Raid/Tera Raid/Dynamax
+  Adventure/Jacq-trade/breeding workarounds (recorded as a cited
+  `encounterException` on the affected row, never a change to the row's
+  own fact).
+- **LGPE Persian is trade-only per the table, despite the gift-Persian
+  bullet.** Let's Go Pikachu/Eevee's own Persian row is Alolan-only
+  (trade-only in Let's Go Pikachu); the franchise-wide "gift Persian"
+  workaround some players know is a general mechanic bullet, not a
+  version-exclusive-table fact, and is out of scope here (G2).
+- **Every Indigo Disk row carries the Blueberry Quest caveat** (Class I
+  above) — worth restating as its own bullet since it applies uniformly
+  to all 32 rows in that context, not per-species.
+- **Basculin's UI naming asymmetry (disclosed, not a bug).** The detail
+  banner names the default form explicitly ("Basculin · Standard Form
+  cannot be obtained…", via `scope`+`baseFormLabel`), but the page's own
+  `<h1>` still reads the bare species name "Basculin" (unchanged M17-C
+  behavior — the detail page has never composed a form label into its
+  `<h1>` for any species) and the grid chip renders the bare "{game}
+  only"/"Trade only" text with no form qualifier at all (`PokemonCard`'s
+  `exclusivity` prop is a plain status literal, `scope` is discarded at
+  the `buildExclusivity` hand-off in `gen/[genId]/page.tsx`). A player
+  who has only seen the grid chip has no on-page signal that the fact is
+  about Basculin's default form specifically, not the species as a
+  whole; the detail page is the only surface that discloses this today.
+- **`exclusivityMapForGame` is gate-only, not a UI shortcut.** It exists
+  for `verify:exclusives`' own runtime checks; `DexGrid`/`PokemonCard`
+  never call it — every dex-grid entry's status is computed by
+  `gen/[genId]/page.tsx`'s own `buildExclusivity` helper via
+  `exclusivityForGame(id, game, formSlug)` per entry, using that entry's
+  *own* primary form slug (C2-correct per-entry), not the species-wide
+  map.
+- **The 8 newly `dlc`-tagged fusion slugs sit in `verify-form-availability`'s
+  SKIP bucket.** `kyurem-black`/`kyurem-white`/`necrozma-dawn`/
+  `necrozma-dusk` (all `dlc: "the-indigo-disk"`) join the pre-existing ~26
+  `mega-dimension` slugs in the "DLC oracle: some dlc-tagged slugs have no
+  dex-forms.json membership to check" skip — mega/primal/fusion rows are
+  never dex members, so that particular cross-check has nothing to check
+  them against; this is a skip, not a gap in the fx-053…fx-060 fix itself
+  (which is checked a different way — see M17-C's UI-contract section).
+- **PokeAPI has no encounter data at all for BDSP or Scarlet/Violet**, so
+  those four games' families rely on Bulbapedia + Serebii only for the
+  encounter-style cross-check; the gate and seeder both skip the
+  PokeAPI-encounter check entirely for these four rather than reporting a
+  wall of false positives.
+- **Two untracked, unrelated files still assert the pre-split 37-game
+  count** — `scripts/verify-preview-data.mjs` (a draft, not a `verify:all`
+  gate) and `docs/UI-DRAFT.md` — both part of the concurrent UI-design
+  study kept out of every M17 commit (see "Working-tree hygiene" below).
+  Neither was touched by M17; both will need a 37→38 pass whenever the UI
+  revamp phase picks them up.
+- **The working tree carries an uncommitted, unrelated Gen VI Fairy retype
+  fix** to `src/data/history/type-changes.json` (Mime Jr., Togekiss,
+  Cottonee, Whimsicott) that predates M17, is not part of any M17 commit,
+  and awaits its own commit — `verify:history` passes with it in the tree
+  (confirmed by this milestone's own gate runs) but it was left uncommitted
+  and untouched per M17-D's own scope, exactly as instructed.
+- **`mega-availability.json`'s `corrections` provenance block is dropped
+  by a re-seed.** `seed-mega-availability.mjs` reproduces the file
+  byte-for-byte from its frozen fixture except for the `corrections` field
+  recording the C3 incident, which the seeder has no schema for emitting
+  itself — a future re-seed needs to re-add that field by hand or extend
+  the seeder's schema.
+
+#### Working-tree hygiene
+
+Every M17 commit staged by explicit path (never `git add -A`, never
+`git add -- src`). The concurrent, unrelated UI-design study
+(`docs/UI-DRAFT.md`, `src/app/[locale]/design-preview/**`,
+`src/components/design-preview/**`, `src/components/AppChrome.tsx`, the
+edits to `src/app/[locale]/layout.tsx` and `src/app/globals.css`,
+`scripts/verify-preview-data.mjs`) and the uncommitted `type-changes.json`
+fix both sat in the working tree throughout every M17 stage and this
+docs pass; none was read, staged, committed, or otherwise touched by any
+M17 task, confirmed by `git status --short` at the end of this session
+still showing exactly the same untracked/modified file set it showed at
+the start.
+
+#### Post-deployment record (2026-09-15)
+
+M17-C (`6303fc3`) is on `main`, pushed; production
+(<https://definitive-dex.vercel.app>) auto-deploys from `main`. Verified
+with `curl` (server-rendered HTML, no browser session) across both
+locales, capturing one `X-Vercel-Id` response header
+(`gru1::gru1::w6h9j-1789458039508-d4b750b3c171`, region `gru1`, all probed
+responses `HTTP/1.1 200`):
+
+- `/en/pokemon/23?game=red` — banner reads *"Version exclusive: Ekans
+  cannot be obtained in Pokémon Blue and Pokémon Yellow without
+  trading."*
+- `/en/pokemon/23?game=blue` — *"…cannot be obtained in Pokémon Blue
+  without trading from Pokémon Red."*
+- `/en/pokemon/23?game=yellow` — *"…cannot be obtained in Pokémon Yellow
+  without trading from Pokémon Red."*
+- `/pt/pokemon/23?game=red` — *"Exclusivo de versão: Ekans não pode ser
+  obtido em Pokémon Blue e Pokémon Yellow sem troca."* (pt-BR banner
+  renders correctly)
+- `/en/pokemon/52?game=emerald` — *"Version exclusive: Meowth cannot be
+  obtained in Pokémon Ruby and Pokémon Sapphire without trading."* plus
+  the Emerald-National-Dex context suffix *"Available in Emerald after
+  obtaining the National Pokédex."*
+- `/en/pokemon/487?game=diamond` — **no banner** (Giratina is
+  species-level `null` in Diamond/Pearl per C1 — correct, confirmed no
+  banner markup present).
+- `/en/pokemon/487?game=platinum&form=giratina-origin` — *"Version
+  exclusive: Giratina · Origin Forme cannot be obtained in Pokémon
+  Diamond and Pokémon Pearl without trading."*
+- `/en/pokemon/550?game=sword` — *"Version exclusive: Basculin · Standard
+  Form cannot be obtained in Pokémon Shield without trading."* (the
+  `scope`/`baseFormLabel` fix rendering correctly in production)
+- `/en/pokemon/646?game=scarlet&form=kyurem-white` — *"Version exclusive:
+  Kyurem · White Kyurem cannot be obtained in Pokémon Violet without
+  trading."* plus *"Available with The Indigo Disk."*
+- `/en/pokemon/316?game=scarlet` — *"…cannot be obtained in Pokémon
+  Scarlet without trading from Pokémon Violet."* (Gulpin, the D4
+  adjudicated row)
+- `/en/pokemon/23?game=legends-za` — **no banner** (no family for Legends
+  games — correct).
+- `/en/gen/1?game=red` — availability `<select aria-label="Availability">`
+  present with all four options (`All availability`/`Obtainable here`/
+  `Exclusive to this game`/`Trade only`).
+- `/pt/gen/1?game=red` — the same select's pt-BR labels present
+  (`Disponibilidade`/`Todas as disponibilidades`/`Disponível neste jogo`/
+  `Exclusivo deste jogo`/`Só por troca`).
+- `/en/gen/9?game=legends-za` — **no** `aria-label="Availability"` select
+  and no chip text anywhere in the rendered HTML (grep count 0 for both).
+- `/en/gen/3?game=ruby-sapphire` — HTTP 200, legacy alias resolves and
+  renders (Ruby's grid).
+
+No mismatch found between expected and rendered behavior on any of the 15
+probes.
+
+**Roadmap after this milestone:** M17 shipped in full (`441c097` →
+`6b7690e` → `6303fc3`, all committed and pushed) → **UI revamp**, scope
+not yet planned beyond the note that the user's own installed design
+skills/tools for that phase live outside this repo and are not part of
+this project's own milestone plan. Two loose ends carry into that phase
+(not M17's to fix, both already disclosed above): the uncommitted
+Gen VI Fairy retype fix to `type-changes.json`, and the untracked UI
+draft's stale 37-game assertions (`verify-preview-data.mjs`,
+`docs/UI-DRAFT.md`).
+
 ### Remaining work
 
 - **M16 — Forms.** **Shipped** (data layer at `81f3ea0`, runtime/UI at
@@ -2494,7 +3077,9 @@ plan here.
   Pikachu/Eevee) and the two non-regional dex-list alternate forms
   (Basculin White-Striped, Ursaluna Bloodmoon), plus Mega Evolution/
   Primal Reversion and Gigantamax as full per-game data switches, are
-  live across all 37 games.
+  live across all 38 games (37 at the time M16 itself shipped; the count
+  moved to 38 at M17-A's Ruby/Sapphire split, after which every M16
+  feature kept working unchanged for both new game ids).
 - **M16b — Alternate and battle-only formes.** **Shipped in full** — data
   layer at `f394eea`, runtime/UI at `a60401d` — see the M16b session
   record above. Every alternate/battle-only forme with distinct data
@@ -2503,11 +3088,22 @@ plan here.
   Eternamax, Gigantamax/G-Max moves), the Pumpkaboo/Gourgeist Z-A
   trade-evolution gap, the Basculin Ultra Moon asymmetry, and the small
   UI/i18n/data-hygiene items in "Residual gaps / M17 notes" above.
-- **M17 — Version exclusives**, after M16b. `complete_pokemon_exclusives.md`
-  (untracked, user-owned) is likely input for this milestone.
+- **M17 — Version exclusives.** **Shipped in full** — `441c097` (Ruby/
+  Sapphire split) → `6b7690e` (data layer, resolver, gate) → `6303fc3`
+  (go live per game) — see the M17 session record above for the fold
+  rules, sources, reviewer-forced corrections and the full diff against
+  `complete_pokemon_exclusives.md`. Explicitly disclosed, not modeled:
+  Gigantamax raid exclusives, Totem-sized Pokémon, wild-only prose-bullet
+  exclusives, in-game trade/raid/breeding workarounds (all G2); Basculin's
+  UI naming asymmetry between the detail banner and the grid chip.
 - **UI revamp**, after M17 — scope not yet planned. Note the user has
   design-related skills/tooling installed outside this repo for that
-  phase; they are not part of this project's own milestone plan.
+  phase; they are not part of this project's own milestone plan. Two
+  loose ends from M17 carry in: the uncommitted Gen VI Fairy retype fix
+  to `src/data/history/type-changes.json` (Mime Jr., Togekiss, Cottonee,
+  Whimsicott — awaits its own commit, not part of M17), and the untracked
+  UI draft's stale 37-game assertions (`scripts/verify-preview-data.mjs`,
+  `docs/UI-DRAFT.md`) that will need a 37→38 pass once that phase starts.
 
 ### Session-flow notes for the orchestrator
 

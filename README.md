@@ -40,12 +40,17 @@ active game's own DLC applies — switchable via a per-species form picker
 (`?form=<slug>`), gated per game by `verify:forms` and
 `verify:form-availability`, covering the registry (270 rows), per-generation
 data (gens 3–9), dex-list membership (390 modeled rows across all 24
-Pokédexes), 51 curated per-game availability exceptions, Mega/Gigantamax
+Pokédexes), 59 curated per-game availability exceptions, Mega/Gigantamax
 availability and form-aware evolutions (124 rows), keeping `verify:all` at
-17 gates (M17 added a version-exclusive/trade-only species-and-forms
-dataset and resolver, `verify:exclusives` — data layer only so far, no UI
-yet). A few residual gaps stay documented rather than modeled — see
-Known limitations below.
+17 gates. **Version exclusives (M17)** — every game page discloses,
+per species (and per form where a game splits by form), whether that
+Pokémon is obtainable natively, exclusive to this game within its
+pair/family, or trade-only (including third versions like Yellow, Crystal,
+Emerald and Platinum): a detail-page banner and dex-grid chips/an
+availability filter, backed by `src/data/species/version-exclusives.json`
+(16 families, 879 dataset rows + 24 excluded + 2 adjudicated) and gated by
+`verify:exclusives`. A few residual gaps stay documented rather than
+modeled — see Known limitations below.
 
 ## Stack
 
@@ -205,24 +210,35 @@ skipped rather than failed.
   of every pt-BR string introduced for Legends: Z-A's real-time move
   mechanics (duration, cooldown, wind-up/execution frames, range) — there
   is no official Portuguese localization of that game to check against yet.
-- **Version-exclusive/trade-only data (M17) is a data layer only — no UI
-  yet** (M17-C will add the detail-page banner and dex-grid chips).
-  Deliberately **not modeled**, per Bulbapedia's own table scope: Gigantamax
-  raid exclusives (a Max Soup obtained from either game's Expansion Pass
-  removes the exclusivity entirely, and Gigantamax itself is out of scope
-  since M16); Totem-sized Pokémon (a cosmetic size variant, not a species/
-  form fact); "wild-only" exclusives documented only in a table's prose
-  bullets (e.g. wild Ninetales being Sword-only while Vulpix is in both
-  games) — recorded verbatim in each family's `notes[]`, never modeled as
-  a row; in-game trade / Max Raid / Tera Raid / Dynamax Adventure /
-  Jacq-trade / breeding workarounds that let a game reach its own
-  "missing" species (recorded as a cited `encounterException` on the
-  affected row, not a change to the row's own exclusivity fact); Japanese-
-  only Blue and Green (unregistered games); and every spin-off/anime
-  section of Bulbapedia's page. Two adjudicated rows (Gulpin/Swalot in
-  Scarlet/Violet) exist despite having no Bulbapedia table row of their
-  own, because the table's own prose bullet states the fact directly —
-  see `docs/DATA-SOURCES.md`'s M17 section.
+- **Version-exclusive/trade-only data (M17) is fully live** — a detail-page
+  banner and dex-grid chips/an availability filter, per game, in both
+  locales; Legends: Arceus and Legends: Z-A render neither (no
+  pair/family, so the concept doesn't apply). Deliberately **not
+  modeled**, per Bulbapedia's own table scope: Gigantamax raid exclusives
+  (a Max Soup obtained from either game's Expansion Pass removes the
+  exclusivity entirely, and Gigantamax itself is out of scope since M16);
+  Totem-sized Pokémon (a cosmetic size variant, not a species/form fact);
+  "wild-only" exclusives documented only in a table's prose bullets (e.g.
+  wild Ninetales being Sword-only while Vulpix is in both games; the
+  Black/White Cottonee-Whimsicott-vs-Petilil-Lilligant swap; Gold/Silver's
+  Ekans/Sandshrew Game Corner swap) — recorded verbatim in each family's
+  `notes[]`, never modeled as a row; in-game trade / Max Raid / Tera Raid
+  / Dynamax Adventure / Jacq-trade / breeding workarounds that let a game
+  reach its own "missing" species (recorded as a cited
+  `encounterException` on the affected row, not a change to the row's own
+  exclusivity fact); Japanese-only Blue and Green (unregistered games);
+  and every spin-off/anime section of Bulbapedia's page. Two adjudicated
+  rows (Gulpin/Swalot in Scarlet/Violet) exist despite having no
+  Bulbapedia table row of their own, because the table's own prose bullet
+  states the fact directly — see `docs/DATA-SOURCES.md`'s M17 section.
+- **Basculin's version-exclusivity chip doesn't name the form it's about.**
+  The detail-page banner correctly names the default form ("Basculin ·
+  Standard Form cannot be obtained…"), but the dex-grid chip renders the
+  bare "{game} only"/"Trade only" text with no form qualifier, and the
+  page's own `<h1>` always shows the bare species name — a player who has
+  only seen the grid chip has no on-page signal that the fact concerns
+  Basculin's default form specifically, not the species as a whole. See
+  `docs/HANDOFF.md`'s M17 session record.
 
 ## Credits
 

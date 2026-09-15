@@ -1372,6 +1372,11 @@ fires unconditionally for every Z-A species.
 
 ### Gate ordinals and counts, refreshed 2026-09-13
 
+**Superseded by the "Gate ordinals and counts, refreshed 2026-09-15"
+section under "M17 — Version exclusives" below**, which reflects the
+current 17-gate state; this section is left as the historical record of
+the 14-gate (M15) state.
+
 `verify:all` now runs **14** gates (`verify:learnsets` added at position 7,
 after `verify:moves` and before `verify:evolution`). Live counts from
 `npm run verify:all`'s own PASS/FAIL summary: `history` 69, `dex` 341,
@@ -2720,10 +2725,23 @@ Per Bulbapedia's own table scope and the plan's G2:
 
 ### Serebii discrepancy rulings (C7)
 
-Every Serebii-only name (a species Serebii's own page lists as exclusive
-to one game that this project's dataset does not, after excluding
-Mega/cosmetic-form/Totem/Gigantamax rows) is enumerated per family in
-`serebiiDiscrepancies[]`, with Bulbapedia's ruling quoted or cited:
+**Correction (M17-D):** the paragraph below originally described only one
+direction. Every discrepancy between Serebii's own per-game exclusives
+page and this project's dataset is enumerated per family in
+`serebiiDiscrepancies[]`, with Bulbapedia's ruling quoted or cited, in
+**either** direction: `serebii-extra` (a name Serebii's page lists as
+exclusive to one game that the dataset, after excluding
+Mega/cosmetic-form/Totem/Gigantamax rows, does not — the majority class,
+48 of the 66 total rulings, mostly wild-only/evolution/fossil facts
+Serebii's own per-generation pages restate) and `serebii-omission` (a name
+the dataset carries, backed by a real `{{VexN|...}}` table row, that
+Serebii's own page does not list on either side at all — 16 rulings, the
+Eon Ticket Latios/Latias pairs and the Scarlet/Violet Dialga/Palkia pair
+below being the clearest examples). A third type, `no-serebii-page` (2
+rulings), records that a family has no Serebii exclusives page to compare
+against at all. Every ruling's `type` field distinguishes the two
+directions explicitly — the seeder and gate both record it, not just the
+prose below:
 
 - **Ruby/Sapphire:** Serebii omits Latios (Ruby)/Latias (Sapphire)
   entirely; Bulbapedia lists them with the Eon Ticket bullet (added
@@ -2760,8 +2778,15 @@ Mega/cosmetic-form/Totem/Gigantamax rows) is enumerated per family in
   facts from Bulbapedia's own bullets (Passimian/Oranguru's Expansion
   Pass bullet; Indeedee's gender/breeding bullet; Slurpuff/Aromatisse are
   X/Y-table facts Serebii's Sword/Shield page restates).
-- **Scarlet/Violet:** Serebii lists Gulpin/Swalot — the two adjudicated
-  rows above.
+- **Scarlet/Violet:** Serebii lists Gulpin/Swalot (`serebii-extra`) — the
+  two adjudicated rows above. In the other direction (`serebii-omission`,
+  found during the M17-B Opus review round, not the original pass):
+  Serebii's Scarlet/Violet exclusives page lists neither **Dialga**
+  (Scarlet-exclusive per the dataset's own `{{Vexscvi|0483|Dialga|yes|no}}`
+  row) nor **Palkia** (Violet-exclusive per
+  `{{Vexscvi|0484|Palkia|no|yes}}`) on either side at all — no stated
+  reason on Serebii's part, recorded as a plain page-content gap rather
+  than a documented mechanic.
 - **Structural, not disagreements:** Serebii's plain per-game tables have
   no White Forest column, no third-version (Yellow/Crystal/Emerald/
   Platinum) column, and no Scarlet/Violet DLC section at all — Generation
@@ -2799,3 +2824,118 @@ hand-verified `NOT_BASE_STAGE_EXEMPT` allowlist
 known evolved species it would otherwise misfire on (Ampharos, Staraptor,
 Ninetales, Muk — all reached only by evolving up, never a wild
 encounter, in any game) rather than a general evolution-chain lookup.
+
+### Ruby/Sapphire split (M17-A)
+
+The combined `ruby-sapphire` `GameId` became two independently selectable
+games, `ruby` and `sapphire` — version exclusives need to badge a species
+exclusive to one member of a pair, which a single combined game id can't
+represent. `getGame()`'s `LEGACY_GAME_ID_ALIASES` table resolves the old
+`?game=ruby-sapphire` URL to the `ruby` entry by object identity, pinned
+by `verify:dex-routing`. Everything keyed by **version group** rather than
+by the per-game `GameId` stayed exactly as it was: `versionGroupName`/
+`versionGroupId` (`"ruby-sapphire"`/5), `src/data/tms/ruby-sapphire.json`,
+the `ruby-sapphire` sprite bucket, and every `version_group` match in the
+evolution resolver — only the previously-combined `GameId` split, not the
+underlying PokeAPI version group it names. Every `src`/`scripts` file with
+a `GameId`-typed `"ruby-sapphire"` occurrence was re-keyed to both new
+ids: `form-availability-exceptions.json`'s fx-001 (Deoxys per-game
+defaults), 16 `form-evolutions.json` rows' `games` arrays,
+`sprites.ts`'s `GAME_SPRITE_KEY` map, `tms.ts`'s totality map, and both
+message catalogs' `games.*` name keys — see `docs/HANDOFF.md`'s M17
+session record for the full file list and the Opus review rounds.
+
+### M17-C additions
+
+**UI go-live (`6303fc3`).** Detail pages render an `ExclusivityBanner`
+(`detail.versionExclusive`/`detail.tradeOnly`, with
+`detail.exclusiveContext.dlc`/`.whiteForest`/`.emeraldNationalDex` suffix
+keys); dex grids render `dex.chipExclusive`/`dex.chipTradeOnly` chips on
+`PokemonCard` and an availability `<select>` on `DexGrid`. 12 new message
+keys, both `en` and `pt`, all checked for identical `{placeholder}` sets
+by the gate's own UI-contract section (see below).
+
+**The `scope` field.** `Exclusivity` gained an additive
+`scope: "species" | "form"` field (never present in the M17-B shape).
+`"form"` marks an answer that came from a single row — either a real form
+slug, or (per C2) the species-default `"base"` row of a species that has
+other rows too, which can legitimately disagree with a sibling row and so
+does not speak for the whole species. `"species"` marks an answer from the
+eligible-species OR-fold, or a `"base"` query that resolved the species'
+only row in the family (trivially identical to the species-level fold).
+Exists so a caller displaying a bare species name — the detail page's own
+`<h1>`, or a dex-grid chip — can tell whether that name is actually
+accurate for the whole species. Added during the M17-C Opus review round
+(medium item 2) after the first pass's banner read "Basculin cannot be
+obtained in Pokémon Sword without trading…" on Basculin's own "base" page,
+phrasing a fact true only of the default form as if it were species-wide.
+
+**Basculin naming disclosure.** The fix above closed the detail-page
+case — Basculin's "base" page now composes `nameWithForm(displayName,
+baseFormLabel)` ("Basculin · Standard Form") whenever `scope === "form"`
+on a `"base"` query, so the banner names the form the fact is actually
+about. Two places still do **not** carry that qualifier, disclosed rather
+than fixed this milestone: the page's own `<h1>` still renders the bare
+species name "Basculin" (unchanged M17-C behavior — no detail-page
+surface has ever composed a form label into the `<h1>` for any species),
+and the dex-grid chip (`PokemonCard`'s `exclusivity` prop) renders the
+bare `"{game} only"`/`"Trade only"` text with no form qualifier at all —
+`scope` is computed by `exclusivityForGame` but discarded at the
+`buildExclusivity` hand-off in `gen/[genId]/page.tsx`, which passes only
+the plain `ExclusivityStatus` literal to the client component (the same
+bundle-size discipline that keeps `PokemonCard` from importing
+`@/lib/exclusives` at all). A player who has only seen the grid chip has
+no on-page signal that the fact concerns Basculin's default form
+specifically, not the species as a whole.
+
+**Indigo Disk fusion-forme fix (fx-053…fx-060).** M17-C's own dataset
+rows for `kyurem-black`/`kyurem-white`/`necrozma-dawn`/`necrozma-dusk`
+under Scarlet/Violet exposed a real, pre-existing M16b defect: these four
+cross-generation alternate forms had no `includeGames` row for
+Sword/Shield/Scarlet/Violet, so `formsForGame` silently returned only
+`["base"]` for Kyurem (646) and Necrozma (800) under all four games. Fixed
+with 8 new `form-availability-exceptions.json` rows, cited to Bulbapedia's
+"Kyurem (Pokémon)" and "Necrozma (Pokémon)" pages plus the DNA Splicers/
+N-Solarizer/N-Lunarizer item pages (each quote byte-verbatim, re-checked
+online during the M17-C review round), frozen in a dated supplement
+fixture, `scripts/fixtures/form-availability-exceptions-2026-09-15.json`.
+`verify-form-availability.mjs`'s row-count pin moved from 51 to **59**.
+
+**UI-contract gate section (`verify-exclusives.mjs` Part 9, G6).**
+Offline-safe, no network calls: (1) every new message key exists in both
+`en`/`pt`, non-empty, with identical `{placeholder}` sets between the two
+catalogs; (2) `DexGrid.tsx`/`PokemonCard.tsx` import neither
+`@/lib/exclusives` nor `version-exclusives.json` directly; (3) the detail
+page (or its `ExclusivityBanner` helper) and the gen page both import
+`exclusivityForGame` from `@/lib/exclusives`; (4) the detail page renders
+an `<ExclusivityBanner>` element that receives the page's own
+`activeFormSlug`, never a literal; (5) the gen page computes each entry's
+exclusivity off that entry's own primary form slug (C2-correct), not a
+species-wide default; (6) `exclusivityMapForGame` is empty for both
+`legends-arceus` and `legends-za`; (7) `DexGrid` gates its availability
+`<select>` on there being any exclusivity data at all for the active
+game/dex; (8) `PokemonCard` renders `chipExclusive`/`chipTradeOnly` keyed
+off its `exclusivity` prop. The M17-C Opus review round confirmed checks
+(4) and (5) are independent assertions — deliberately guarding against the
+M16b-C "inert regex" failure mode, where a single check could pass
+vacuously if an unrelated string in the page also matched its pattern.
+
+### Gate ordinals and counts, refreshed 2026-09-15
+
+`verify:all` now runs **17** gates (`verify:exclusives` added at the final
+position, after `verify:form-availability`). Live counts from `npm run
+verify:all`'s own PASS/FAIL summary: `history` 81, `dex` 341, `sprites`
+294, `stats` 271, `abilities` 3134, `moves` 5103, `learnsets` 131,
+`evolution` 175, `tms` 429, `type-chart` 234, `capabilities` 772,
+`dex-routing` 1005, `availability` 138, `seeders` 292, `forms` 75,
+`form-availability` 243 (1 skip: the DLC oracle's mega/primal/fusion
+slugs with no dex-forms.json membership), `exclusives` 176 — **12,894
+checks total**. `npm run verify:offline`: **3,986 checks run** across the
+same 17 gates — `history` 2 (2 skipped), `dex` 201 (27), `sprites` 136
+(3), `stats` 54 (11), `abilities` 19 (7), `moves` 224 (2), `learnsets` 69
+(2), `evolution` 20 (8), `tms` 417 (6), `type-chart` 234 (0),
+`capabilities` 772 (0), `dex-routing` 1005 (0), `availability` 138 (0),
+`seeders` 292 (0), `forms` 49 (0 tallied by that gate's own summary
+format, which reports "N checks run, 0 failed." rather than a skip count
+— 8 informational `SKIPPED (offline):` lines print within its own
+section), `form-availability` 205 (4), `exclusives` 149 (2).
