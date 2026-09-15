@@ -1,0 +1,6 @@
+{
+  "title": "Template:Vex7",
+  "revid": 4346126,
+  "wikitext": "<noinclude>{|</noinclude>\n|- style=\"text-align: center\"\n| style=\"background: #fff; font-family:monospace,monospace\" | {{padleft:{{{1|722}}}|4|0}}\n| style=\"background: #fff\" | {{MSP/6|{{{1|722}}}|{{{2|Rowlet}}}|form={{{form|}}}}}\n| style=\"background: #fff\" | {{pcolor|{{{2|Rowlet}}}|1b45c1}}{{#switch: {{{form|}}}|A=<br><small>{{color2|1b45c1|Alolan form|Alolan Form}}</small>|}}\n| width=6% style=\"background: #{{#switch: {{{3|no}}}|yes={{sun color}}|no=fff}};\" | '''{{color2|{{#switch: {{{3|no}}}|yes=000|no={{sun color}}}}|Pokémon Sun and Moon|S}}'''\n| width=6% style=\"background: #{{#switch: {{{4|no}}}|yes={{moon color}}|no=fff}};\" | '''{{color2|{{#switch: {{{4|no}}}|yes=000|no={{moon color}}}}|Pokémon Sun and Moon|M}}'''<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

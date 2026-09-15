@@ -613,12 +613,31 @@ const REGISTERED_GAMES_CHECK = ["x", "y", "omega-ruby", "alpha-sapphire", "sun",
     const gameInGame = new Map(); // game -> {inGame, dlc}
     for (const row of rows) {
       const inGame = independentIsInGame(row.cellLines);
+      // M17-B (C3) fix: a combined "XY" acquisition row can still be
+      // version-exclusive WITHIN the pair -- Mewtwonite X's own "XY" row
+      // reads "...(after catching Mewtwo){{sup/6|X}}" and Mewtwonite Y's
+      // symmetric row reads "...{{sup/6|Y}}", each with NO separate row
+      // for the other side anywhere else in the table (confirmed against
+      // this project's own M17-B Bulbapedia fixtures). Both the seeder and
+      // this independent re-parser used to apply the SAME `inGame` to both
+      // x and y for any "XY"-coded row, which wrongly listed Mega Mewtwo
+      // X/Y as obtainable in either game. When the row's own cell text
+      // carries exactly one of these two markers, only that side is
+      // in-game via this row -- the other side has no acquisition method
+      // here at all (checked live: no other row in either page's table
+      // carries an "XY"/"X"/"Y" code a second time).
+      const rowText = row.cellLines.join(" ");
+      const hasSupX = /\{\{sup\/6\|X\}\}/.test(rowText);
+      const hasSupY = /\{\{sup\/6\|Y\}\}/.test(rowText);
+      const xyExclusiveSide = hasSupX !== hasSupY ? (hasSupX ? "x" : "y") : null;
       for (const code of row.codes) {
         if (code === "ZA" && hasMD) continue; // combined ZA+MD row means MD-gated only
         const games = CODE_TO_GAMES[code] || [];
         for (const g of games) {
           const dlc = code === "MD";
-          gameInGame.set(g + (dlc ? ":dlc" : ""), { game: g, inGame, dlc });
+          let gInGame = inGame;
+          if (code === "XY" && xyExclusiveSide) gInGame = g === xyExclusiveSide ? inGame : false;
+          gameInGame.set(g + (dlc ? ":dlc" : ""), { game: g, inGame: gInGame, dlc });
         }
       }
     }
@@ -637,7 +656,10 @@ const REGISTERED_GAMES_CHECK = ["x", "y", "omega-ruby", "alpha-sapphire", "sun",
       if (info.inGame) perGameCount[info.game].add(entry.stone);
     }
   }
-  const PINNED = { x: 23, y: 23, "omega-ruby": 47, "alpha-sapphire": 47, sun: 20, moon: 20, "ultra-sun": 47, "ultra-moon": 47, "lets-go-pikachu": 15, "lets-go-eevee": 15 };
+  // M17-B (C3): x/y drop from 23 to 22 each -- Mewtwonite Y is no longer
+  // counted as an in-game x stone (nor Mewtwonite X as an in-game y
+  // stone), per the XY-row sup/6 split above.
+  const PINNED = { x: 22, y: 22, "omega-ruby": 47, "alpha-sapphire": 47, sun: 20, moon: 20, "ultra-sun": 47, "ultra-moon": 47, "lets-go-pikachu": 15, "lets-go-eevee": 15 };
   for (const [g, expected] of Object.entries(PINNED)) {
     check(`mega-availability ${g} unique-stone count (independent fixture re-parse, roster-only) == ${expected}`, perGameCount[g].size === expected, `got ${perGameCount[g].size}`);
   }
@@ -652,7 +674,12 @@ const REGISTERED_GAMES_CHECK = ["x", "y", "omega-ruby", "alpha-sapphire", "sun",
   check("legends-za roster-only in-game unique-stone total (independent fixture re-parse) == 89", zaInGameTotal === 89, `got ${zaInGameTotal} (dlc=${zaDlcStones.size} plain=${zaPlain.size})`);
   check("debut counts (independent) XY 30 / ORAS 17 / ZA 26 / MD 19",
     debutCounts.XY === 30 && debutCounts.ORAS === 17 && debutCounts.ZA === 26 && debutCounts.MD === 19, JSON.stringify(debutCounts));
-  check("X-vs-Y exclusives (independent) == 8 (4 each way)", exclusive.x === 4 && exclusive.y === 4, JSON.stringify(exclusive));
+  // M17-B (C3): was "== 8 (4 each way)" before Mewtwonite X/Y's own
+  // sup/6-marked exclusivity was recognized (see the XY-split fix above);
+  // Mega Mewtwo X/Y each add one newly-recognized exclusive stone.
+  check("X-vs-Y exclusives (independent) == 10 (5 each way)", exclusive.x === 5 && exclusive.y === 5, JSON.stringify(exclusive));
+  check("Mewtwonite X is independently x-exclusive (not shared with y) -- M17-B C3", perGameCount.x.has("Mewtwonite X") && !perGameCount.y.has("Mewtwonite X"));
+  check("Mewtwonite Y is independently y-exclusive (not shared with x) -- M17-B C3", perGameCount.y.has("Mewtwonite Y") && !perGameCount.x.has("Mewtwonite Y"));
   check("OR-vs-AS exclusives (independent) == 0", exclusive.or === 0 && exclusive.as === 0, JSON.stringify(exclusive));
 
   // Cross-check against the SHIPPED file (roster-only, excluding Orbs).
@@ -661,6 +688,24 @@ const REGISTERED_GAMES_CHECK = ["x", "y", "omega-ruby", "alpha-sapphire", "sun",
     const shippedUnique = new Set(shipped.map((r) => r.stone)).size;
     check(`mega-availability ${g}: shipped roster-only unique-stone count matches independent re-parse`, shippedUnique === perGameCount[g].size, `shipped=${shippedUnique} independent=${perGameCount[g].size}`);
   }
+
+  // M17-B (C3): the shipped file's own exclusiveCounts.x/.y must equal the
+  // independent re-parse's exclusive.x/.y exactly (not just be "some
+  // number") -- this is the field the M17-B correction touched, so it
+  // gets its own explicit pin rather than relying only on the games.x/
+  // games.y-derived checks above. NOTE (recorded, not silently changed):
+  // the M17 plan text proposed {x:6,y:6}; the value actually derivable
+  // from the corrected roster (both this independent re-parse and a plain
+  // venn diagram over the corrected games.x/games.y arrays) is {x:5,y:5}
+  // -- Mewtwonite X/Y are the ONLY two stones whose x/y legs disagree
+  // that weren't already counted (Charizardite X/Y, Tyranitarite,
+  // Pinsirite, Manectite/Houndoominite, Aggronite, Heracronite were
+  // already correctly exclusive before this fix), one newly-recognized
+  // exclusive stone per side, 4+1=5 each. Shipped with the arithmetically
+  // consistent value; see docs/DATA-SOURCES.md's M17 section for the
+  // full note.
+  check("mega-availability.json exclusiveCounts.x == 5 (independent re-parse agrees) -- M17-B C3", mega.exclusiveCounts?.x === 5, `shipped=${mega.exclusiveCounts?.x}`);
+  check("mega-availability.json exclusiveCounts.y == 5 (independent re-parse agrees) -- M17-B C3", mega.exclusiveCounts?.y === 5, `shipped=${mega.exclusiveCounts?.y}`);
 }
 
 // Fix 5 / R2 (round-2 review): Primal Reversion (Blue Orb / Red Orb) --

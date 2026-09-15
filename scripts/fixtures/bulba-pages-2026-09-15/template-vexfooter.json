@@ -1,0 +1,6 @@
+{
+  "title": "Template:VexFooter",
+  "revid": 3513500,
+  "wikitext": "<noinclude>{|</noinclude>\n|-\n| colspan=\"{{{2|5|6|7}}}\"  style=\"background: #{{{{{1|johto}}} color light}}; {{roundybottom|5px}}\" | '''<small>{{color|{{{{{1|johto}}} color dark}}|A colored background means that the Pokémon can be found in the specified game while a white background means that it cannot.}}</small>'''\n|}{{-}}<noinclude>[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

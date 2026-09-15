@@ -1,0 +1,6 @@
+{
+  "title": "Template:Vex1",
+  "revid": 3774857,
+  "wikitext": "<noinclude>{|</noinclude>\n|- style=\"text-align: center\"\n| style=\"background: #fff; font-family:monospace,monospace\" | {{padleft:{{{1|001}}}|4|0}}\n| style=\"background: #fff\" | {{MSP/3|{{{1|001}}}|{{{2|Bulbasaur}}}}}\n| style=\"background: #fff\" | {{pcolor|{{{2|Bulbasaur}}}|1b45c1}}\n| width=6% style=\"background: #{{#switch: {{{3|no}}}|yes={{red color}}|no=fff}};\" | '''{{color2|{{#switch: {{{3|no}}}|yes=000|no={{red color}}}}|Pokémon Red and Blue Versions|R}}'''\n| width=6% style=\"background: #{{#switch: {{{5|no}}}|yes={{green color}}|no=fff}};\" | '''{{color2|{{#switch: {{{5|no}}}|yes=000|no={{green color}}}}|Pokémon Red and Green Versions|G}}'''\n| width=6% style=\"background: #{{#switch: {{{4|no}}}|yes={{blue color}}|no=fff}};\" | '''{{color2|{{#switch: {{{4|no}}}|yes=fff|no={{blue color}}}}|Pokémon Blue Version (Japanese)|B}}'''\n| width=6% style=\"background: #{{#switch: {{{6|no}}}|yes={{yellow color}}|no=fff}};\" | '''{{color2|{{#switch: {{{6|no}}}|yes=000|no={{yellow color}}}}|Pokémon Yellow Version|Y}}'''<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

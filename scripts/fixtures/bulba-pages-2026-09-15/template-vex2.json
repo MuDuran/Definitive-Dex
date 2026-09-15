@@ -1,0 +1,6 @@
+{
+  "title": "Template:Vex2",
+  "revid": 3774858,
+  "wikitext": "<noinclude>{|</noinclude>\n|- style=\"text-align: center\"\n| style=\"background: #fff; font-family:monospace,monospace\" | {{padleft:{{{1|152}}}|4|0}}\n| style=\"background: #fff\" | {{MSP/3|{{{1|152}}}|{{{2|Chikorita}}}}}\n| style=\"background: #fff\" | {{pcolor|{{{2|Chikorita}}}|1b45c1}}\n| width=6% style=\"background: #{{#switch: {{{3|no}}}|yes={{gold color}}|no=fff}};\" | '''{{color2|{{#switch: {{{3|no}}}|yes=000|no={{gold color}}}}|Pokémon Gold and Silver Versions|G}}'''\n| width=6% style=\"background: #{{#switch: {{{4|no}}}|yes={{silver color}}|no=fff}};\" | '''{{color2|{{#switch: {{{4|no}}}|yes=000|no={{silver color}}}}|Pokémon Gold and Silver Versions|S}}'''\n| width=6% style=\"background: #{{#switch: {{{5|no}}}|yes={{crystal color}}|no=fff}};\" | '''{{color2|{{#switch: {{{5|no}}}|yes=000|no={{crystal color}}}}|Pokémon Crystal Version|C}}'''<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

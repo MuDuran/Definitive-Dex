@@ -85,17 +85,6 @@
         ]
       },
       {
-        "slug": "mewtwo-mega-y",
-        "stone": "Mewtwonite Y",
-        "sources": [
-          {
-            "title": "Mewtwonite Y",
-            "revid": 4605163,
-            "rowText": "{{kal|Unknown Dungeon}} (after catching {{p|Mewtwo}}){{sup/6|Y}} | "
-          }
-        ]
-      },
-      {
         "slug": "medicham-mega",
         "stone": "Medichamite",
         "sources": [
@@ -314,17 +303,6 @@
             "title": "Blastoisinite",
             "revid": 4568318,
             "rowText": "{{kal|Pokémon Research Lab|Sycamore Pokémon Lab}} (if {{p|Squirtle}} is chosen)<br>[[Stone Emporium]] (if {{p|Squirtle}} is not chosen)"
-          }
-        ]
-      },
-      {
-        "slug": "mewtwo-mega-x",
-        "stone": "Mewtwonite X",
-        "sources": [
-          {
-            "title": "Mewtwonite X",
-            "revid": 4590841,
-            "rowText": "{{kal|Unknown Dungeon}} (after catching {{p|Mewtwo}}){{sup/6|X}} | "
           }
         ]
       },
@@ -4653,10 +4631,24 @@
     "MD": 19
   },
   "exclusiveCounts": {
-    "x": 4,
-    "y": 4,
+    "x": 5,
+    "y": 5,
     "or": 0,
     "as": 0
   },
-  "championsStoneCount": 81
+  "championsStoneCount": 81,
+  "corrections": [
+    {
+      "id": "m17-b-c3",
+      "date": "2026-09-15",
+      "field": "games.x / games.y / exclusiveCounts.x / exclusiveCounts.y",
+      "issue": "Mewtwonite X and Mewtwonite Y were both listed under BOTH games.x and games.y (seed-mega-availability.mjs's availabilityForStone() did not apply the {{sup/6|X}}/{{sup/6|Y}} version-exclusivity superscript already captured in each row's own rowText), which would have badged Mega Mewtwo X/Y as obtainable in either game -- false.",
+      "evidence": [
+        "Bulbapedia \"Mega Stone\" master table (revid 4626376): {{Vex6|150MX|Mewtwo|yes|no}} / {{Vex6|150MY|Mewtwo|no|yes}} (this project's own M17-B Bulbapedia fixture, scripts/fixtures/bulba-pages-2026-09-15/template-vex6.json parsed against version-exclusive-pok-mon.json).",
+        "This file's own M16-captured rowText: Mewtwonite X -> \"...{{sup/6|X}} | \", Mewtwonite Y -> \"...{{sup/6|Y}} | \" (unchanged by this correction, already present above)."
+      ],
+      "fix": "seed-mega-availability.mjs's availabilityForStone() now splits any \"XY\"-coded acquisition row on this exact marker (ported to the seeder itself during the Opus review round, not just this shipped file and the gate); re-running `node scripts/seed-mega-availability.mjs` from the frozen, network-free mega-stones-2026-09-13.json fixture reproduces this exact corrected file byte-for-byte except for this `corrections` field itself (the seeder has no field for one-off audit notes) -- confirmed live during that review round.",
+      "fixedBy": "scripts/seed-mega-availability.mjs's availabilityForStone() (seeder-level fix) and scripts/verify-form-availability.mjs's Mewtwo-exclusivity checks (gate-level pin)"
+    }
+  ]
 }

@@ -1,0 +1,6 @@
+{
+  "title": "Template:Vexusum",
+  "revid": 4346123,
+  "wikitext": "<noinclude>{|</noinclude>\n|- style=\"text-align: center\"\n| style=\"background: #fff; font-family:monospace,monospace\" | {{padleft:{{{1|722}}}|4|0}}\n| style=\"background: #fff\" | {{MSP/6|{{{1|722}}}|{{{2|Rowlet}}}|form={{{form|}}}}}\n| style=\"background: #fff\" | {{pcolor|{{{2|Rowlet}}}|1b45c1}}{{#switch: {{{1|722}}}{{{form|}}}|550=<br><small>{{color2|1b45c1|List of Pokémon with form differences#Basculin|Red-Striped&nbsp;Form}}</small>|550B=<br><small>{{color2|1b45c1|List of Pokémon with form differences#Basculin|Blue-Striped&nbsp;Form}}</small>|020A|027A|028A|037A|038A|105A=<br><small>{{color2|1b45c1|Alolan form|Alolan Form}}</small>|}}\n| width=6% style=\"background: #{{#switch: {{{3|no}}}|yes={{ultra sun color}}|no=fff}};\" | '''{{color2|{{#switch: {{{3|no}}}|yes=000|no={{ultra sun color}}}}|Pokémon Ultra Sun and Ultra Moon|US}}'''\n| width=6% style=\"background: #{{#switch: {{{4|no}}}|yes={{ultra moon color}}|no=fff}};\" | '''{{color2|{{#switch: {{{4|no}}}|yes=000|no={{ultra moon color}}}}|Pokémon Ultra Sun and Ultra Moon|UM}}'''<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

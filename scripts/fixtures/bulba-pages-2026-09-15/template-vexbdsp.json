@@ -1,0 +1,6 @@
+{
+  "title": "Template:Vexbdsp",
+  "revid": 3774875,
+  "wikitext": "<noinclude>{|</noinclude>\n|- style=\"text-align: center\"\n| style=\"background: #fff; font-family:monospace,monospace\" | {{padleft:{{{1|387}}}|4|0}}\n| style=\"background: #fff\" | {{MSP/BDSP|{{{1|387}}}|{{{2|Turtwig}}}|form={{{form|}}}}}\n| style=\"background: #fff\" | {{pcolor|{{{2|Turtwig}}}|1b45c1}}\n| width=6% style=\"background: #{{#switch: {{{3|no}}}|yes={{brilliant diamond color}}|no=fff}};\" | '''{{color2|{{#switch: {{{3|no}}}|yes=000|no={{brilliant diamond color}}}}|Pokémon Brilliant Diamond and Shining Pearl|BD}}'''\n| width=6% style=\"background: #{{#switch: {{{4|no}}}|yes={{shining pearl color}}|no=fff}};\" | '''{{color2|{{#switch: {{{4|no}}}|yes=000|no={{shining pearl color}}}}|Pokémon Brilliant Diamond and Shining Pearl|SP}}'''<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

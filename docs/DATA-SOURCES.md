@@ -2493,3 +2493,309 @@ gender-aware wording yet — a disclosed UI gap, not a data error.
 | `scripts/fixtures/form-evolution-sources-2026-09-14.json` | Draft/staging companion to the 25 new `form-evolutions.json` rows |
 | `scripts/fixtures/legends-za-learnsets-2026-09-14.json`, `legends-za-form-learnsets-2026-09-14.json` | Raw + per-form Legends: Z-A learnset re-parses backing the 26-block content gate (the 16 M16 regional forms plus the 10 new blocks) |
 | `scripts/fixtures/forms-baseform-2026-09-14.json` (M16b-C) | Backs the `baseForm` field on `floette-mega`/`meowstic-female-mega` and the resolver rule that skips a Mega row whose `baseForm` doesn't match the active form |
+
+## M17 — Version exclusives
+
+Data layer landed M17-B (resolver `src/lib/exclusives.ts`, dataset
+`src/data/species/version-exclusives.json`, gate
+`scripts/verify-exclusives.mjs`, 17th `verify:all` gate). No UI yet — see
+`docs/HANDOFF.md`'s M17 notes for the M17-A (Ruby/Sapphire split) and
+M17-C (go-live) records. M17-0 (spike) and its Opus review supplied the
+param-mapping/id-suffix rules this milestone's seeder and gate both
+independently re-implement (never import the spike's own scratch code).
+
+### Sources
+
+1. **Bulbapedia "Version-exclusive Pokémon"**, revid **4628178**, fetched
+   2026-09-15 (`https://bulbapedia.bulbagarden.net/wiki/Version-exclusive_Pok%C3%A9mon`).
+   The "In the core series games" section is fully templated: one
+   `{{VexN|<dex-id>|<Name>|yes|no|...}}` row per species inside a
+   `{{VexHeader}}…{{VexFooter}}` table, one template per family. 16
+   `Template:VexN` pages back the 16 families, each individually fetched
+   and revid-pinned:
+
+   | Family | Template | Revid |
+   |---|---|---|
+   | Gen I (R/B/Y) | `Vex1` | 3774857 |
+   | Gen II (G/S/C) | `Vex2` | 3774858 |
+   | Gen III R/S/E | `Vex3` | 3774860 |
+   | Gen III FR/LG | `Vexfl` | 3774861 |
+   | Gen IV D/P/Pt | `Vex4` | 3774862 |
+   | Gen IV HG/SS | `Vexhs` | 3774863 |
+   | Gen V B/W | `Vex5` | 3774864 |
+   | Gen V B2/W2 | `Vexb2w2` | 3774865 |
+   | Gen VI X/Y | `Vex6` | 3774866 |
+   | Gen VI OR/AS | `Vexoras` | 3774867 |
+   | Gen VII S/M | `Vex7` | 4346126 |
+   | Gen VII US/UM | `Vexusum` | 4346123 |
+   | Gen VII LGPE | `Vexpe` | 4346124 |
+   | Gen VIII Sw/Sh | `Vexswsh` | 4346122 |
+   | Gen VIII BD/SP | `Vexbdsp` | 3774875 |
+   | Gen IX S/V | `Vexscvi` | 4346121 |
+
+   Plus `Template:VexHeader` (revid 1279646, styling only) and
+   `Template:VexFooter` (revid 3513500, legend only). All 19 fixtures
+   copied to `scripts/fixtures/bulba-pages-2026-09-15/` and re-verified
+   with a fresh live fetch during this milestone: **zero revid/byte
+   drift** from the spike's own same-day capture.
+
+2. **PokeAPI `/pokemon/{id-or-form-slug}/encounters`** — cross-check that
+   an `in[g]=false` row genuinely has no wild encounter in game `g`, and
+   that an `in[g]=true` base-stage species has at least one (or a cited
+   `fossil`/`gift`/`static-legendary`/`event` reason). The dataset's own
+   `rows[]` (excluding `excluded[]`, which are never encounter-checked)
+   reference **375 distinct species ids** and **26 distinct form slugs**.
+   Frozen fixture `scripts/fixtures/pokeapi-encounters-2026-09-15.json`
+   holds **413 keys** (379 species-id keys + 34 form-slug keys) —
+   slightly more than the dataset strictly needs, since it was built
+   species-first (every id the spike's draft ever touched) then extended
+   with every form slug this milestone's own form-row resolution could
+   produce (`basculin-blue-striped`, `kyurem-black`/`white`,
+   `necrozma-dusk`/`dawn`, `giratina-origin`, `deoxys-attack`/`defense`/
+   `speed`, `pikachu-starter`/`eevee-starter`, the Tauros Paldean breeds,
+   every Galarian/Alolan variety slug the dataset's form rows use, the
+   Mega Charizard/Mewtwo X/Y varieties, `basculin-white-striped`), a
+   superset that fully covers the dataset's 375+26 with margin to spare.
+   Every one of the 413 keys was live-refetched and verified against the
+   M17-0 spike's own same-day cache during this milestone (**0 drift, 0
+   errors**). Confirmed: PokeAPI carries **zero** encounter records for
+   any species in `brilliant-diamond`, `shining-pearl`, `scarlet` or
+   `violet` (the gate and seeder both skip these four games entirely for
+   this cross-check, rather than reporting a wall of false positives).
+3. **Serebii "Version Exclusives"** pages — a third cross-check per the
+   user's 2026-09-14 decision. **14 pages** in total (12 fetched during
+   the M17-0 spike/M17-B first pass 2026-09-15, all HTTP 200, stored as
+   full HTML — `scripts/fixtures/serebii-exclusives-2026-09-15/`,
+   re-verified via a fresh fetch, sha256-identical to the spike's own
+   same-day copy for all 12; **2 more** — `rubysapphire.html` (52,881
+   bytes) and `fireredleafgreen.html` (84,304 bytes) — added during the
+   Opus review round, both fetched fresh 2026-09-15). **Correction (Opus
+   review):** the first pass wrongly claimed no Gen I–III family has a
+   Serebii page, generalizing from `redblue/exclusives.shtml`'s real 404
+   to the whole generation without checking the other three. Only
+   **`red-blue-yellow` and `gold-silver-crystal`** genuinely have no page
+   (`redblue`/`goldsilver` `exclusives.shtml` are both real 404s,
+   re-confirmed live during the review round) — those two families rely
+   on Bulbapedia + PokeAPI encounters only, disclosed in each one's own
+   `serebiiDiscrepancies: [{type: "no-serebii-page", ...}]` entry.
+   `rubysapphire/exclusives.shtml` and `fireredleafgreen/exclusives.shtml`
+   are both live and now cross-checked exactly like the other 12 pages:
+   Serebii's Ruby/Sapphire page omits Latios(Ruby)/Latias(Sapphire) (the
+   same Eon Ticket bullet as Omega Ruby/Alpha Sapphire and HeartGold/
+   SoulSilver below); Serebii's FireRed/LeafGreen page adds Scizor
+   (FireRed)/Slowking (LeafGreen) — trade evolutions of the table's own
+   Scyther/Slowpoke rows, the same pattern as Diamond/Pearl/Platinum and
+   Brilliant Diamond/Shining Pearl.
+4. `complete_pokemon_exclusives.md` (repo root, untracked, user-owned) —
+   input to diff against for M17-D, not read by this milestone's code at
+   all (per the plan's own instruction that it is never staged/committed/
+   edited).
+
+### Fold rules (`src/lib/exclusives.ts`, C1/C2)
+
+The dataset stores per-row (species- or form-level) facts only;
+species-level status is derived at **runtime**, never precomputed:
+
+- **C1 eligibility.** A species is eligible for a species-level fold in a
+  family only if it has ≥1 `form: null` row **or** ≥1 form row whose
+  registry `kind` is `"regional"` in that family. When eligible, ALL of
+  its rows are OR-folded (`in(g) = true` if any row has `in[g]=true`).
+  Ineligible species (only `alternate`/`partner`/other kinds present, no
+  `form: null` row — Giratina Origin, Kyurem Black/White, Necrozma's
+  fusions, Deoxys Attack/Defense in FireRed/LeafGreen, Partner Pikachu/
+  Eevee) get species-level `null` and form-level status only. This
+  matters because a plain OR-fold over ALL of Giratina's rows would
+  wrongly badge it trade-only in Diamond/Pearl (its only D/P/Pt row is
+  Origin Forme, caught in Turnback Cave in Platinum, not absent from
+  Diamond/Pearl at species level).
+- **C2 species-default form.** When species-level is `null` and the
+  species has BOTH a `form: null` row and ≥1 form row in the family, the
+  `form: null` row is the species-default form's own row:
+  `exclusivityForGame(id, game, "base")` returns THAT row's own status,
+  not the species-level fold — Basculin's base page in Sword resolves
+  exclusive, in Shield trade-only, independent of species-level Basculin
+  being `null` in Sw/Sh once Blue-Striped Basculin's own row is folded in
+  at species level.
+
+### Mega-availability correction (C3)
+
+`src/data/forms/mega-availability.json` incorrectly listed **both**
+`mewtwo-mega-x` and `mewtwo-mega-y` under `games.x` AND `games.y`
+(`exclusiveCounts: {x:4, y:4}`), which would have badged Mega Mewtwo X/Y
+as obtainable in either game — false. Root cause: Mewtwonite X/Y's own
+Bulbapedia acquisition table rows use the COMBINED `{{gameabbrev6|XY}}`
+code for their one in-game method, with a `{{sup/6|X}}`/`{{sup/6|Y}}`
+superscript on the location text marking it exclusive to one side — both
+`seed-mega-availability.mjs` and `verify-form-availability.mjs`'s
+independent re-parser treated every `"XY"`-coded row as identical for
+both sides, missing that superscript-encoded split (the only two rows in
+the entire 92-stone roster where this pattern occurs). Evidence:
+Bulbapedia "Mega Stone" master table (revid 4626376):
+`{{Vex6|150MX|Mewtwo|yes|no}}` / `{{Vex6|150MY|Mewtwo|no|yes}}`; this
+project's own M16-captured rowText for Mewtwonite X/Y already carried
+`{{sup/6|X}}` / `{{sup/6|Y}}` (present in the file before this fix,
+unread by the exclusivity logic). Fixed by:
+
+1. Removing `mewtwo-mega-y` from `games.x` and `mewtwo-mega-x` from
+   `games.y`.
+2. Updating `verify-form-availability.mjs`'s independent re-parser to
+   split any `"XY"`-coded acquisition row whose cell text carries exactly
+   one of the two `{{sup/6|X}}`/`{{sup/6|Y}}` markers, crediting the
+   marked side only (checked: the only two stones in the fixture with
+   either marker are Mewtwonite X and Mewtwonite Y).
+3. Re-pinning that gate's `x`/`y` unique-stone counts from 23/23 to
+   22/22, its "X-vs-Y exclusives" count from 8 (4 each way) to 10 (5 each
+   way), and adding two direct assertions that Mewtwonite X/Y are each
+   exclusive to their own side.
+4. Recomputing `exclusiveCounts` from the corrected roster:
+   **`{x: 5, y: 5}`**, verified by an explicit gate check
+   (`mega-availability.json exclusiveCounts.x/.y == 5`). **Note:** the
+   M17 plan's own text proposed `{x: 6, y: 6}`; the value actually
+   derivable from the corrected roster — both this gate's independent
+   re-parse and a plain venn diagram over the corrected `games.x`/
+   `games.y` arrays — is `{x: 5, y: 5}` (Mewtwonite X/Y are the only two
+   stones whose exclusivity flips; every other exclusive stone,
+   Charizardite X/Y included, was already correctly counted). Shipped
+   with the arithmetically consistent value rather than the plan's
+   placeholder.
+
+`scripts/seed-mega-availability.mjs`'s `availabilityForStone()` carries
+the identical fix (ported during the Opus review round): any `"XY"`-coded
+acquisition row whose cell text contains exactly one of
+`{{sup/6|X}}`/`{{sup/6|Y}}` now credits only that side, the other side
+receiving `inGame: false` instead of the row's shared value (Mewtwonite
+X/Y are the only 2 of the master roster's 92 stone articles carrying
+either marker — checked directly against every stone's own acquisition
+table). Despite its docstring calling it "the live-fetching seeder", it
+in fact reads only the frozen `scripts/fixtures/mega-stones-2026-09-13.json`
+fixture and makes no network calls at all — re-running
+`node scripts/seed-mega-availability.mjs` from that fixture reproduces
+`src/data/forms/mega-availability.json` byte-for-byte identical to the
+shipped, corrected file (confirmed live during the review round), except
+for the file's own `corrections` field, which records this incident and
+which the seeder has no schema for emitting itself.
+
+### G2 — deliberately not modeled
+
+Per Bulbapedia's own table scope and the plan's G2:
+
+- **Gigantamax raid exclusives** (`form=Gi` rows, 6 total: Machamp,
+  Gengar, Lapras, Coalossal, Flapple, Appletun) — a Max Soup obtained
+  from either game's Expansion Pass removes the exclusivity, and
+  Gigantamax data itself is out of scope since M16 (G8).
+- **Totem-sized Pokémon** (10 rows, Ultra Sun/Ultra Moon's own
+  "Totem-sized Pokémon" subsection) — a cosmetic size variant, not a
+  species/form fact.
+- **Cosmetic-form rows** (Shellos/Gastrodon West/East Sea, 4 rows:
+  422/422E/423/423E under Omega Ruby/Alpha Sapphire) — species-level
+  Shellos/Gastrodon exist in both OR and AS regardless of coloration;
+  this project doesn't model cosmetic forms at all (M16b policy).
+- **"Wild-only" exclusives** stated only in a table's prose bullets
+  (e.g. wild Ninetales being Sword-only while Vulpix itself is in both
+  games; Cottonee/Whimsicott/Volbeat vs Petilil/Lilligant/Illumise in
+  Black/White and Black 2/White 2; Pinsir/Heracross in Black 2/White 2;
+  Ekans/Sandshrew's Goldenrod Game Corner prize swap in Gold/Silver;
+  Sawk/Throh's Circhester trade in Sword/Shield) — recorded verbatim in
+  the family's own `notes[]`, never modeled as a dataset row (several of
+  these have no `{{VexN|...}}` row at all to model).
+- **In-game trade / Max Raid / Tera Raid / Dynamax Adventure / Jacq-trade
+  / breeding / Friend Safari / Key System / Eon Ticket / dual-slot-mode /
+  fossil-trading workarounds** that let a game reach its own "missing"
+  species are recorded as a cited `encounterException` on the affected
+  row (38 rows total: 11 `friend-safari`, 10 `fossil-trade`, 6
+  `dual-slot-mode`, 4 `eon-ticket`, 3 `swarm`, 2 `key-system`, 2
+  `form-conflated-encounter-data`), never a change to the row's own
+  `in{}` fact.
+- **Japanese-only Blue and Green** (Vex1's params 4/5 trap — see
+  `src/lib/exclusives.ts`'s own header comment) and every spin-off/anime
+  section of the page.
+- **Gulpin/Swalot in Scarlet/Violet (D4/adjudicated).** Bulbapedia's S/V
+  table omits them entirely, but its own bullet states: *"While
+  {{p|Gulpin}} and {{p|Swalot}} are exclusive to Violet in the base game,
+  Scarlet players can obtain them by trading with [[Jacq]] if they
+  purchase The Hidden Treasure of Area Zero DLC."* Modeled as two
+  `adjudicated[]` rows (`source: "bulbapedia-bullet"`,
+  `in: {scarlet: false, violet: true}`) — "obtainable only by trading" is
+  exactly what `trade-only` means, so no new status kind was needed.
+
+### Serebii discrepancy rulings (C7)
+
+Every Serebii-only name (a species Serebii's own page lists as exclusive
+to one game that this project's dataset does not, after excluding
+Mega/cosmetic-form/Totem/Gigantamax rows) is enumerated per family in
+`serebiiDiscrepancies[]`, with Bulbapedia's ruling quoted or cited:
+
+- **Ruby/Sapphire:** Serebii omits Latios (Ruby)/Latias (Sapphire)
+  entirely; Bulbapedia lists them with the Eon Ticket bullet (added
+  during the Opus review round once this page was found to be live).
+- **FireRed/LeafGreen:** Serebii adds Scizor (FireRed)/Slowking
+  (LeafGreen) — trade evolutions of the table's own Scyther/Slowpoke rows
+  (added during the Opus review round).
+- **HeartGold/SoulSilver:** Serebii omits Latias (HeartGold)/Latios
+  (SoulSilver) (the Enigma Stone bullet) and all 4 fossil-line species
+  (Omanyte/Omastar, Kabuto/Kabutops, Lileep/Cradily, Anorith/Armaldo) —
+  the fossil bullet's own reasoning (never wild-encountered) plausibly
+  explains a wild-encounters-focused page omitting them.
+- **Omega Ruby/Alpha Sapphire:** Serebii omits Latias (OR)/Latios (AS)
+  entirely; Bulbapedia lists them with the Eon Ticket bullet.
+- **Black/White and Black 2/White 2:** Serebii adds Cottonee/Whimsicott/
+  Volbeat (Black side) and Petilil/Lilligant/Illumise (White side), plus
+  Heracross (Black 2)/Pinsir (White 2) — all wild-only facts from
+  Bulbapedia's own prose bullets, not table rows.
+- **Diamond/Pearl:** Serebii adds Scizor/Slowking (trade evolutions of
+  the table's own Scyther/Slowpoke rows) and misspells Shieldon as
+  "Sheildon" (a Serebii typo).
+- **Brilliant Diamond/Shining Pearl:** Serebii adds Electivire/Magmortar
+  (evolutions of the table's own Elekid/Magby rows) and, like Diamond/
+  Pearl/FireRed/LeafGreen, Scizor/Slowking.
+- **Ultra Sun/Ultra Moon:** Serebii lists 20 fossil-line species
+  (Omanyte/Omastar, Kabuto/Kabutops, Lileep/Cradily, Anorith/Armaldo,
+  Cranidos/Rampardos, Shieldon/Bastiodon, Tirtouga/Carracosta, Archen/
+  Archeops, Tyrunt/Tyrantrum, Amaura/Aurorus) that Bulbapedia's own USUM
+  table omits (fossil exclusivity was established earlier in the
+  franchise and isn't re-listed per game here).
+- **Sword/Shield:** Serebii folds 4 Gigantamax rows (already excluded,
+  reason `gigantamax`) plus Indeedee/Passimian/Oranguru/Slurpuff/
+  Aromatisse into its plain per-game list — all wild-only/base-game-only
+  facts from Bulbapedia's own bullets (Passimian/Oranguru's Expansion
+  Pass bullet; Indeedee's gender/breeding bullet; Slurpuff/Aromatisse are
+  X/Y-table facts Serebii's Sword/Shield page restates).
+- **Scarlet/Violet:** Serebii lists Gulpin/Swalot — the two adjudicated
+  rows above.
+- **Structural, not disagreements:** Serebii's plain per-game tables have
+  no White Forest column, no third-version (Yellow/Crystal/Emerald/
+  Platinum) column, and no Scarlet/Violet DLC section at all — Generation
+  I–III have no Serebii page whatsoever.
+
+### PokeAPI-encounter discrepancy ruling (C6)
+
+`kyurem-black`/`kyurem-white` and `charizard-mega-x` genuinely have zero
+PokeAPI encounters (resolved by D5: form-row checks use the form's own
+PokeAPI pokemon resource, not the species id). One pair does NOT resolve
+this way: PokeAPI's `550` resource is Red-Striped/base Basculin, but its
+own `/encounters` response still lists `shield` and `ultra-moon` entries
+that actually belong to Blue-Striped Basculin's (`basculin-blue-striped`,
+10016) real distribution — `{{Vexswsh|550|Basculin|yes|no}}`@shield and
+`{{Vexusum|550|Basculin|yes|no}}`@ultra-moon are annotated
+`encounterException: {reason: "form-conflated-encounter-data"}`, citing
+the Bulbapedia row itself (no prose bullet exists for this one — it's a
+PokeAPI data-modelling quirk, not a franchise mechanic).
+
+### Fixtures (all dated 2026-09-15)
+
+| Fixture | Contents |
+|---|---|
+| `scripts/fixtures/bulba-pages-2026-09-15/` | 19 frozen Bulbapedia fetches (page + 16 `Template:VexN` + Header/Footer), 0 drift vs a live re-fetch |
+| `scripts/fixtures/serebii-exclusives-2026-09-15/` | 14 full-HTML Serebii "Version Exclusives" pages, sha256-verified against a live re-fetch (12 from the M17-B first pass + rubysapphire/fireredleafgreen added during the Opus review round) |
+| `scripts/fixtures/pokeapi-encounters-2026-09-15.json` | Compact `{id-or-slug: [version names]}` map, 413 keys, live-verified |
+
+### Known simplification (disclosed, not silently assumed)
+
+`encounterless` (an `in[g]=true` row with zero PokeAPI encounters
+anywhere) is scoped by the plan to base-stage species only; this
+project's seeder carries no evolution-chain data of its own, so a small,
+hand-verified `NOT_BASE_STAGE_EXEMPT` allowlist
+(`scripts/lib/exclusives-annotations.mjs`) suppresses the check for the 4
+known evolved species it would otherwise misfire on (Ampharos, Staraptor,
+Ninetales, Muk — all reached only by evolving up, never a wild
+encounter, in any game) rather than a general evolution-chain lookup.

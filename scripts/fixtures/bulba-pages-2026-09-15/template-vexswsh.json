@@ -1,0 +1,6 @@
+{
+  "title": "Template:Vexswsh",
+  "revid": 4346122,
+  "wikitext": "<noinclude>{|</noinclude>\n|- align=\"center\"\n| style=\"background: #fff; font-family:monospace,monospace\" | {{padleft:{{{1|810}}}|4|0}}\n| style=\"background: #fff\" | {{MSP/8|{{{1|810}}}|{{{2|Grookey}}}|form={{{form|}}}}}\n| style=\"background: #fff\" | {{pcolor|{{{2|Grookey}}}|1b45c1}}{{#switch: {{{1|810}}}{{{form|}}}|077G|078G|083G|222G|554G|555G=<br><small>{{color2|1b45c1|Galarian form|Galarian Form}}</small>|068Gi|094Gi|131Gi|839Gi|841Gi|842Gi=<br><small>{{color2|1b45c1|Gigantamax|Gigantamax {{{2|Grookey}}}}}</small>|550=<br><small>{{color2|1b45c1|List of Pokémon with form differences#Basculin|Red-Striped&nbsp;Form}}</small>|550B=<br><small>{{color2|1b45c1|List of Pokémon with form differences#Basculin|Blue-Striped&nbsp;Form}}</small>}}\n| width=6% style=\"background: #{{#switch: {{{3|no}}}|yes={{sword color}}|no=FFFFFF}};\" | '''{{color2|{{#switch: {{{3|no}}}|yes=fff|no={{sword color}}}}|Pokémon Sword and Shield|Sw}}'''\n| width=6% style=\"background: #{{#switch: {{{4|no}}}|yes={{shield color}}|no=FFFFFF}};\" | '''{{color2|{{#switch: {{{4|no}}}|yes=fff|no={{shield color}}}}|Pokémon Sword and Shield|Sh}}'''<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

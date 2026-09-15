@@ -33,7 +33,8 @@ const GATES = [
   "availability",
   "seeders",
   "forms",
-  "form-availability"
+  "form-availability",
+  "exclusives"
 ];
 
 // Most gates run as plain `node scripts/verify-<gate>.mjs`. A gate that
@@ -61,6 +62,14 @@ const GATE_NODE_ARGS = {
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
   ],
   "learnsets": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  // M17-B: imports src/lib/exclusives.ts, games.ts, availability.ts and
+  // forms/registry.ts, all "@/..."-aliased -- same reason as the gates
+  // above.
+  "exclusives": [
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href

@@ -151,9 +151,29 @@ function availabilityForStone(wikitext) {
   for (const row of rows) {
     const rowText = row.cells.join(" | ");
     const inGame = row.cells.some((c) => !isNonInGameCell(c));
+    // M17-B (C3, ported from the Opus review): a combined "XY" row can
+    // still be version-exclusive WITHIN the pair. Mewtwonite X's own
+    // "XY" acquisition row reads "...(after catching Mewtwo){{sup/6|X}}"
+    // and Mewtwonite Y's symmetric row reads "...{{sup/6|Y}}", each with
+    // NO separate row for the other side anywhere else in the table
+    // (these are the only 2 of the master roster's 92 stone articles
+    // that carry either marker at all -- checked against every stone's
+    // own acquisition table). Without this, a single "XY" row applies
+    // the SAME `inGame` to both x and y, which wrongly listed Mega
+    // Mewtwo X/Y as obtainable in either game (see mega-availability.json's
+    // own `corrections` field and docs/DATA-SOURCES.md's M17 section for
+    // the full incident writeup -- this is the seeder-side fix promised
+    // there).
+    const hasSupX = row.codes.includes("XY") && /\{\{sup\/6\|X\}\}/.test(rowText);
+    const hasSupY = row.codes.includes("XY") && /\{\{sup\/6\|Y\}\}/.test(rowText);
+    const xyExclusiveSide = hasSupX !== hasSupY ? (hasSupX ? "x" : "y") : null;
     for (const expanded of expandCodes(row.codes)) {
       const key = expanded.game + (expanded.dlc ? ":" + expanded.dlc : "");
-      perGame.set(key, { game: expanded.game, dlc: expanded.dlc, inGame, rowText });
+      let gInGame = inGame;
+      if (row.codes.includes("XY") && xyExclusiveSide && (expanded.game === "x" || expanded.game === "y")) {
+        gInGame = expanded.game === xyExclusiveSide ? inGame : false;
+      }
+      perGame.set(key, { game: expanded.game, dlc: expanded.dlc, inGame: gInGame, rowText });
     }
   }
   return perGame;

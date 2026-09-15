@@ -1,0 +1,126 @@
+[
+  {
+    "pair": "diamondpearl",
+    "url": "https://www.serebii.net/diamondpearl/exclusives.shtml",
+    "bytes": 57615,
+    "sha256": "24270caec93e4d9f3ca99d7ca93e722e57732f7c82eb28b0348209d08bde95ba",
+    "cachedSha256": "24270caec93e4d9f3ca99d7ca93e722e57732f7c82eb28b0348209d08bde95ba",
+    "drift": false
+  },
+  {
+    "pair": "heartgoldsoulsilver",
+    "url": "https://www.serebii.net/heartgoldsoulsilver/exclusives.shtml",
+    "bytes": 56060,
+    "sha256": "459edf9c48d6dc6c0a0cd9983c33dc9c25fce5f709d3310d0c1c446e3e236464",
+    "cachedSha256": "459edf9c48d6dc6c0a0cd9983c33dc9c25fce5f709d3310d0c1c446e3e236464",
+    "drift": false
+  },
+  {
+    "pair": "blackwhite",
+    "url": "https://www.serebii.net/blackwhite/exclusives.shtml",
+    "bytes": 84224,
+    "sha256": "25b9560c20526e697882c7bf71cf3af86ad29ce738f92cfdd9a6f69665399e02",
+    "cachedSha256": "25b9560c20526e697882c7bf71cf3af86ad29ce738f92cfdd9a6f69665399e02",
+    "drift": false
+  },
+  {
+    "pair": "black2white2",
+    "url": "https://www.serebii.net/black2white2/exclusives.shtml",
+    "bytes": 106018,
+    "sha256": "1181843c2dd1dd592ad8a0c939bf39591ba0305cd9088b7dbb3ac4e613e9dcc2",
+    "cachedSha256": "1181843c2dd1dd592ad8a0c939bf39591ba0305cd9088b7dbb3ac4e613e9dcc2",
+    "drift": false
+  },
+  {
+    "pair": "xy",
+    "url": "https://www.serebii.net/xy/exclusives.shtml",
+    "bytes": 88393,
+    "sha256": "41d3a865d808f75a00a14a6d73447cbefd97448eac3b56992a83870f3f25b67c",
+    "cachedSha256": "41d3a865d808f75a00a14a6d73447cbefd97448eac3b56992a83870f3f25b67c",
+    "drift": false
+  },
+  {
+    "pair": "omegarubyalphasapphire",
+    "url": "https://www.serebii.net/omegarubyalphasapphire/exclusives.shtml",
+    "bytes": 90532,
+    "sha256": "15500866301c0de3d8bfba846d88818c9188efc87f6059b842d8fd74c817f750",
+    "cachedSha256": "15500866301c0de3d8bfba846d88818c9188efc87f6059b842d8fd74c817f750",
+    "drift": false
+  },
+  {
+    "pair": "sunmoon",
+    "url": "https://www.serebii.net/sunmoon/exclusives.shtml",
+    "bytes": 75475,
+    "sha256": "4dd6bc47c482568d197c6fb9516eb7f971ea60e7a4f4ec1f1a79d08af8f52681",
+    "cachedSha256": "4dd6bc47c482568d197c6fb9516eb7f971ea60e7a4f4ec1f1a79d08af8f52681",
+    "drift": false
+  },
+  {
+    "pair": "ultrasunultramoon",
+    "url": "https://www.serebii.net/ultrasunultramoon/exclusives.shtml",
+    "bytes": 132951,
+    "sha256": "377c0ef34905e5833bdc2e05bf8ea716a10c1c74446310e0a4b0b0557370ba02",
+    "cachedSha256": "377c0ef34905e5833bdc2e05bf8ea716a10c1c74446310e0a4b0b0557370ba02",
+    "drift": false
+  },
+  {
+    "pair": "letsgopikachueevee",
+    "url": "https://www.serebii.net/letsgopikachueevee/exclusives.shtml",
+    "bytes": 69000,
+    "sha256": "a0be1581f1dba9902a0184b4af053275078f285a6d3af08a4f1a1c977f817584",
+    "cachedSha256": "a0be1581f1dba9902a0184b4af053275078f285a6d3af08a4f1a1c977f817584",
+    "drift": false
+  },
+  {
+    "pair": "swordshield",
+    "url": "https://www.serebii.net/swordshield/exclusives.shtml",
+    "bytes": 136923,
+    "sha256": "77bd0fe70073043c5f89fee6d65c6aefbeab63bed26d18699f56f74f366813a0",
+    "cachedSha256": "77bd0fe70073043c5f89fee6d65c6aefbeab63bed26d18699f56f74f366813a0",
+    "drift": false
+  },
+  {
+    "pair": "brilliantdiamondshiningpearl",
+    "url": "https://www.serebii.net/brilliantdiamondshiningpearl/exclusives.shtml",
+    "bytes": 109113,
+    "sha256": "c314c7096c36ec8d330c34ff9ecd29bb2f03f57e6e968bf0e036407f0939477b",
+    "cachedSha256": "c314c7096c36ec8d330c34ff9ecd29bb2f03f57e6e968bf0e036407f0939477b",
+    "drift": false
+  },
+  {
+    "pair": "scarletviolet",
+    "url": "https://www.serebii.net/scarletviolet/exclusives.shtml",
+    "bytes": 103699,
+    "sha256": "d08c7701cbf7f1608a544ca68f52d8d34aaf73a385793a879cef0a8ba5dc33d8",
+    "cachedSha256": "d08c7701cbf7f1608a544ca68f52d8d34aaf73a385793a879cef0a8ba5dc33d8",
+    "drift": false
+  },
+  {
+    "pair": "redblue",
+    "url": "https://www.serebii.net/redblue/exclusives.shtml",
+    "status": 404,
+    "note": "Confirmed 404 live 2026-09-15 (re-checked during the Opus review round after rubysapphire/fireredleafgreen turned out to be live -- red-blue-yellow genuinely has no Serebii page)."
+  },
+  {
+    "pair": "goldsilver",
+    "url": "https://www.serebii.net/goldsilver/exclusives.shtml",
+    "status": 404,
+    "note": "Confirmed 404 live 2026-09-15 (same re-check -- gold-silver-crystal genuinely has no Serebii page)."
+  },
+  {
+    "pair": "rubysapphire",
+    "url": "https://www.serebii.net/rubysapphire/exclusives.shtml",
+    "status": 200,
+    "bytes": 52881,
+    "sha256": "fc2c435c073c422e370c403f73365e84bf3d3b863212513d7aeff15cb93deff8",
+    "note": "Added during the Opus review round: the M17-B first pass wrongly claimed no Serebii page exists for any Gen I-III family -- this page is live (200, 'Exclusive to Ruby' / 'Exclusive to Pokémon Sapphire')."
+  },
+  {
+    "pair": "fireredleafgreen",
+    "url": "https://www.serebii.net/fireredleafgreen/exclusives.shtml",
+    "status": 200,
+    "bytes": 84304,
+    "sha256": "6e4675a5689d75485f12f19ccad4ca6c8a867ca2f4aebb792a462d058c28a9e2",
+    "note": "Added during the Opus review round -- this page is live (200, 'Exclusive to FireRed' / 'Exclusive to Pokémon LeafGreen')."
+  }
+]

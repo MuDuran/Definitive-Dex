@@ -1,0 +1,6 @@
+{
+  "title": "Template:VexHeader",
+  "revid": 1279646,
+  "wikitext": "{| class=\"roundy\" align=\"center\" width=\"375px\" style=\"background: #{{{{{4|{{{1|johto}}}}}} color dark}}; border: 3px solid #{{{{{1|johto}}} color}}\"\n|- \n! width=20% colspan=\"3\" style=\"background: #{{{{{3|{{{1|johto}}}}}} color light}}; {{roundytl|5px}}\" | {{color2|{{{{{3|{{{1|johto}}}}}} color dark}}|Pokémon (species)|Pokémon}}\n! width=18% colspan=\"{{{2|3|4}}}\" style=\"background: #{{{{{3|{{{1|johto}}}}}} color light}}; {{roundytr|5px}}\" | {{color2|{{{{{3|{{{1|johto}}}}}} color dark}}|Pokémon games|Games}}<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

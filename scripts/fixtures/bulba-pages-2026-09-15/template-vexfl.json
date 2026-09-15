@@ -1,0 +1,6 @@
+{
+  "title": "Template:Vexfl",
+  "revid": 3774861,
+  "wikitext": "<noinclude>{|</noinclude>\n|- align=\"center\" \n| style=\"background: #fff; font-family:monospace,monospace\" | {{padleft:{{#switch: {{{1|001}}}|386A|386D|386S=386|{{{1|001}}}}}|4|0}}\n| style=\"background: #fff\" | {{MSP/3|{{{1|001}}}|{{{2|Bulbasaur}}}}}\n| style=\"background: #fff\" | {{pcolor|{{{2|Bulbasaur}}}|1b45c1}}{{#switch: {{{1|387}}}|386=<br><small>{{color2|1b45c1|List of Pokémon with form differences#Deoxys|Normal&nbsp;Forme}}</small>|386A=<br><small>{{color2|1b45c1|List of Pokémon with form differences#Deoxys|Attack&nbsp;Forme}}</small>|386D=<br><small>{{color2|1b45c1|List of Pokémon with form differences#Deoxys|Defense&nbsp;Forme}}</small>|386S=<br><small>{{color2|1b45c1|List of Pokémon with form differences#Deoxys|Speed&nbsp;Forme}}</small>|}}\n| width=9% style=\"background: #{{#switch: {{{3|no}}}|yes={{firered color}}|no=FFFFFF}};\" | '''{{color2|{{#switch: {{{3|no}}}|yes=000|no={{firered color}}}}|Pokémon FireRed and LeafGreen Versions|FR}}'''\n| width=9% style=\"background: #{{#switch: {{{4|no}}}|yes={{leafgreen color}}|no=FFFFFF}};\" | '''{{color2|{{#switch: {{{4|no}}}|yes=000|no={{leafgreen color}}}}|Pokémon FireRed and LeafGreen Versions|LG}}'''<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}

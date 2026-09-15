@@ -38,7 +38,9 @@
     "verify:forms": "node scripts/verify-forms.mjs",
     "seed:dex-forms": "node scripts/seed-dex-forms.mjs",
     "seed:mega-availability": "node scripts/seed-mega-availability.mjs",
-    "verify:form-availability": "node scripts/verify-form-availability.mjs"
+    "verify:form-availability": "node scripts/verify-form-availability.mjs",
+    "seed:exclusives": "node scripts/seed-exclusives.mjs",
+    "verify:exclusives": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-exclusives.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.102.8",

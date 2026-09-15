@@ -42,7 +42,9 @@ active game's own DLC applies — switchable via a per-species form picker
 data (gens 3–9), dex-list membership (390 modeled rows across all 24
 Pokédexes), 51 curated per-game availability exceptions, Mega/Gigantamax
 availability and form-aware evolutions (124 rows), keeping `verify:all` at
-16 gates. A few residual gaps stay documented rather than modeled — see
+17 gates (M17 added a version-exclusive/trade-only species-and-forms
+dataset and resolver, `verify:exclusives` — data layer only so far, no UI
+yet). A few residual gaps stay documented rather than modeled — see
 Known limitations below.
 
 ## Stack
@@ -76,7 +78,7 @@ citation trail.
 
 ```bash
 npm run dev             # development server
-npm run verify:all      # all 16 QA gates — run before every commit
+npm run verify:all      # all 17 QA gates — run before every commit
 npm run verify:offline  # same gates, network-dependent checks skipped
 npm run lint
 npx tsc --noEmit
@@ -89,11 +91,13 @@ Reseeders (only when refreshing upstream data):
 `seed:type-chart`, `seed:sprites`, `seed:za-moves`, `seed:za-learnsets`,
 `seed:forms` (M16 form registry + per-gen data), `seed:dex-forms` (M16
 per-dex form membership), `seed:mega-availability` (M16 Mega/Primal
-stone availability + Gigantamax). `seed:form-species` (the M14/M15
+stone availability + Gigantamax), `seed:exclusives` (M17 version-exclusive/
+trade-only species and forms, parsed from frozen Bulbapedia fixtures).
+`seed:form-species` (the M14/M15
 per-region form-species caveat fixtures) was **removed** this
 milestone — superseded by `seed:forms`/`seed:dex-forms`.
 
-## The 16 QA gates
+## The 17 QA gates
 
 | Gate | Purpose |
 |---|---|
@@ -113,8 +117,9 @@ milestone — superseded by `seed:forms`/`seed:dex-forms`.
 | `verify:seeders` | Every seeder still runs and produces no orphaned/stale output |
 | `verify:forms` | Form registry (270 rows: 58 regional / 2 partner / 77 alternate, 22 of them battle-only / 97 mega / 2 primal / 34 gigantamax) and per-generation form data (gens 3–9), independently re-derived against live PokeAPI/Showdown, Legends: Arceus/Z-A game-scoped overrides and Bulbapedia fixtures (new in M16, extended M16b) |
 | `verify:form-availability` | Per-dex form membership (390 modeled rows across all 24 Pokédexes), per-game availability exceptions, Mega/Primal/Gigantamax availability and the curated form-evolutions table (124 rows), each independently re-parsed from frozen Bulbapedia fixtures (new in M16, extended M16b) |
+| `verify:exclusives` | Per-game version-exclusive/trade-only species and forms (16 families, 879 dataset rows + 24 excluded + 2 adjudicated), independently re-parsed from frozen Bulbapedia/Serebii/PokeAPI-encounter fixtures, cross-checked against `existsInGame`, the mega-availability correction and the form registry (new in M17) |
 
-`verify:all` runs all 16 in order and prints a PASS/FAIL/SKIP summary;
+`verify:all` runs all 17 in order and prints a PASS/FAIL/SKIP summary;
 `verify:offline` forwards `--offline` so network-dependent checks are
 skipped rather than failed.
 
@@ -200,6 +205,24 @@ skipped rather than failed.
   of every pt-BR string introduced for Legends: Z-A's real-time move
   mechanics (duration, cooldown, wind-up/execution frames, range) — there
   is no official Portuguese localization of that game to check against yet.
+- **Version-exclusive/trade-only data (M17) is a data layer only — no UI
+  yet** (M17-C will add the detail-page banner and dex-grid chips).
+  Deliberately **not modeled**, per Bulbapedia's own table scope: Gigantamax
+  raid exclusives (a Max Soup obtained from either game's Expansion Pass
+  removes the exclusivity entirely, and Gigantamax itself is out of scope
+  since M16); Totem-sized Pokémon (a cosmetic size variant, not a species/
+  form fact); "wild-only" exclusives documented only in a table's prose
+  bullets (e.g. wild Ninetales being Sword-only while Vulpix is in both
+  games) — recorded verbatim in each family's `notes[]`, never modeled as
+  a row; in-game trade / Max Raid / Tera Raid / Dynamax Adventure /
+  Jacq-trade / breeding workarounds that let a game reach its own
+  "missing" species (recorded as a cited `encounterException` on the
+  affected row, not a change to the row's own exclusivity fact); Japanese-
+  only Blue and Green (unregistered games); and every spin-off/anime
+  section of Bulbapedia's page. Two adjudicated rows (Gulpin/Swalot in
+  Scarlet/Violet) exist despite having no Bulbapedia table row of their
+  own, because the table's own prose bullet states the fact directly —
+  see `docs/DATA-SOURCES.md`'s M17 section.
 
 ## Credits
 

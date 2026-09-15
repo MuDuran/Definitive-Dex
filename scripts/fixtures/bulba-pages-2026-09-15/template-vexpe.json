@@ -1,0 +1,6 @@
+{
+  "title": "Template:Vexpe",
+  "revid": 4346124,
+  "wikitext": "<noinclude>{|</noinclude>\n|- style=\"text-align: center\"\n| style=\"background: #fff; font-family:monospace,monospace\" | {{padleft:{{{1|025}}}|4|0}}\n| style=\"background: #fff\" | {{MSP/PE|{{{1|025Pa}}}|{{{2|Pikachu}}}|form={{{form|}}}}}\n| style=\"background: #fff\" | {{pcolor|{{{2|Pikachu}}}|1b45c1}}{{#switch: {{{1|025}}}{{{form|}}}|025Pa|133Pa=<br><small>{{color2|1b45c1|Partner Pokémon (Let's Go, Pikachu! and Let's Go, Eevee!)|Partner}}</small>|027A|028A|037A|038A||052A|053A|088A|089A=<br><small>{{color2|1b45c1|Alolan form|Alolan Form}}</small>|}}\n| width=6% style=\"background: #{{#switch: {{{3|no}}}|yes={{Let's Go Pikachu color}}|no=fff}};\" | '''{{color2|{{#switch: {{{3|no}}}|yes=000|no={{Let's Go Pikachu color}}}}|Pokémon: Let's Go, Pikachu! and Let's Go, Eevee!|P}}'''\n| width=6% style=\"background: #{{#switch: {{{4|no}}}|yes={{Let's Go Eevee color}}|no=fff}};\" | '''{{color2|{{#switch: {{{4|no}}}|yes=000|no={{Let's Go Eevee color}}}}|Pokémon: Let's Go, Pikachu! and Let's Go, Eevee!|E}}'''<noinclude>\n|}[[Category:Table templates]]</noinclude>",
+  "fetchedAt": "2026-09-15"
+}
