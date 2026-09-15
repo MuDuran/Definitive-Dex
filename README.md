@@ -146,8 +146,7 @@ skipped rather than failed.
   gaps: nature names render as English proper nouns in both locales by
   design (a `natures.<slug>` i18n key is required and gated, not merely
   disclosed); Basculegion's male/female evolution rows render identically;
-  two Gigantamax entries still list on Urshifu's base page; and ~15
-  `blueberry`-pokédex dex-forms rows omit an explicit `"base"` entry for
+  and ~15 `blueberry`-pokédex dex-forms rows omit an explicit `"base"` entry for
   species whose Kantonian form the dex genuinely carries (the resolver's
   plain-pokédex-membership fallback already covers for this correctly —
   it's a data-hygiene note, not a live bug).

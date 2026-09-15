@@ -1396,10 +1396,16 @@ if (regionMatch) {
     }
   }
 
-  // 6. M16-C review fix 4: Gigantamax is per-FORM, not per-species --
-  // battleFormsForGame must not offer Gigantamax Meowth for the Galarian
-  // or Alolan form (Bulbapedia "Meowth (Pokémon)", revid 4626291:
-  // "Kantonian Meowth can Gigantamax...").
+  // 6. M16-C review fix 4 (mechanism updated by M18-2, behavior unchanged):
+  // Gigantamax is per-FORM, not per-species -- battleFormsForGame must not
+  // offer Gigantamax Meowth for the Galarian or Alolan form (Bulbapedia
+  // "Meowth (Pokémon)", revid 4626291: "Kantonian Meowth can
+  // Gigantamax..."). M18-2 replaced the old blanket
+  // `activeFormSlug === "base"` guard in src/lib/forms/battle.ts with
+  // per-row registry `baseForm` matching (needed so Urshifu/Toxtricity's
+  // form-specific Gigantamax rows resolve correctly); this still holds for
+  // Meowth because meowth-galar/meowth-alola carry no gigantamax registry
+  // row at all, so neither can ever match any activeFormSlug.
   {
     const swordGame = LIVE_GAMES.find((g) => g.id === "sword");
     check('a "sword" game is registered (needed for check 6)', !!swordGame);

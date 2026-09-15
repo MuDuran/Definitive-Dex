@@ -1,0 +1,20 @@
+{
+  "_purpose": "M18-2 citations for the two gigantamax.json/registry.json rows that gained a `baseForm` field this milestone -- same convention as forms-baseform-2026-09-14.json (floette-mega, meowstic-female-mega), kept as a separate dated fixture rather than editing that frozen one. Quote is byte-verbatim from the ALREADY-FROZEN scripts/fixtures/gigantamax-2026-09-13.json (Bulbapedia \"Gigantamax\" article, revid 4624145) -- no new fetch needed since that fixture's `gigantamax.wikitext` already carries the exact sentence cited here. Re-verified byte-verbatim against a fresh fetch of the same article at gate time (see verify-forms.mjs section 15).",
+  "rows": {
+    "urshifu-rapid-strike-gmax": {
+      "baseForm": "urshifu-rapid-strike",
+      "title": "Gigantamax",
+      "revid": 4624145,
+      "quote": "Urshifu}} has two Gigantamax forms depending on its form (though {{p|Alcremie}} and {{p|Toxtricity}} have one Gigantamax form regardless of their form).",
+      "note": "Confirms Urshifu is documented with a SEPARATE Gigantamax form per battle style (Single Strike / Rapid Strike), unlike Alcremie/Toxtricity which keep one Gigantamax form across their varieties. urshifu-single-strike-gmax stays attached to the species default (no baseForm, matching the same convention meowstic-male-mega uses); urshifu-rapid-strike-gmax's baseForm is therefore set to urshifu-rapid-strike, the exact registry slug (kind: alternate) of the style it Gigantamaxes from."
+    },
+    "toxtricity-low-key-gmax": {
+      "baseForm": "toxtricity-low-key",
+      "title": "Gigantamax",
+      "revid": 4624145,
+      "quote": "Urshifu}} has two Gigantamax forms depending on its form (though {{p|Alcremie}} and {{p|Toxtricity}} have one Gigantamax form regardless of their form).",
+      "secondQuote": "some (the [[Pokédex (HOME)|Pokédex]] in the mobile version of [[Pokémon HOME]] and the [https://zukan.pokemon.co.jp/ official Japanese Pokédex website]) list it as having two Gigantamax forms, one for Amped Form and one for Low Key Form, which look identica",
+      "note": "Toxtricity's gigantamax.json row keeps a single Bulbapedia row (formLabel '(Both forms)') with two PokeAPI slugs, per the first quote's parenthetical ('Toxtricity have one Gigantamax form regardless of their form') -- but each slug still needs to resolve on its OWN page: toxtricity-amped-gmax carries no baseForm (species default/Amped), toxtricity-low-key-gmax's baseForm is toxtricity-low-key so the same row also renders on the Low Key page. secondQuote documents that some official sources DO track the two as visually-identical-but-separate Gigantamax forms (Pokemon HOME mobile Pokedex / Japanese Pokedex site), supporting modeling them as two registry rows rather than collapsing to one."
+    }
+  }
+}

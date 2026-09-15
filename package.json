@@ -35,7 +35,7 @@
     "verify:dex": "node scripts/verify-dex.mjs",
     "verify:sprites": "node scripts/verify-sprites.mjs",
     "seed:forms": "node scripts/seed-forms.mjs",
-    "verify:forms": "node scripts/verify-forms.mjs",
+    "verify:forms": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-forms.mjs",
     "seed:dex-forms": "node scripts/seed-dex-forms.mjs",
     "seed:mega-availability": "node scripts/seed-mega-availability.mjs",
     "verify:form-availability": "node scripts/verify-form-availability.mjs",

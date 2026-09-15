@@ -6,10 +6,10 @@ missing rows for Mime Jr. #439, Togekiss #468, Cottonee #546, Whimsicott
 #547 are now committed to `src/data/history/type-changes.json`, and
 `scripts/verify-history.mjs` gained a two-way completeness sweep against
 live PokeAPI so a future missing row can't slip through silently again;
-see the M17b section below), and **M17c** (Huntail/Gorebyss unobtainable
+see the M17b section below), **M17c** (Huntail/Gorebyss unobtainable
 in Platinum — two more `adjudicated[]` rows, `source:
 "bulbapedia-species-page"`, resolving the M17 "Class J" residual gap; see
-the M17c section below), and **M18-1** (Basculin Red-Striped is not
+the M17c section below), **M18-1** (Basculin Red-Striped is not
 obtainable in Ultra Moon — `fx-061`, the first `speciesId`-keyed
 `slug: "base"` exception row, the matching resolver/gate changes, and two
 same-day follow-up fixes: a grid-card fix (the gen/[genId] Pokédex grid
@@ -23,26 +23,32 @@ the `formNotInGame` panel whenever the resolved slug was `"base"`, so
 `?game=ultra-moon&form=base` rendered the full Red-Striped page instead
 of the panel — closed by dropping the `isForm &&` prefix); see the
 M18-1 note in "Residual gaps / M17 notes" above and
-`docs/DATA-SOURCES.md`'s own M18-1 section). `npm run verify:all` is
-green across **17/17 gates**, **12,956 checks** (`history` 87, `dex` 341,
+`docs/DATA-SOURCES.md`'s own M18-1 section), and **M18-2** (Urshifu's two
+Gigantamax rows and Toxtricity's one two-slug Gigantamax row now attach
+to the right form — `battleFormsForGame`'s old blanket
+`activeFormSlug === "base"` guard replaced by per-row registry `baseForm`
+matching, same as the M16b-A Mega Floette/Mega Meowstic mechanism; see
+the residual-gap resolution below and `docs/DATA-SOURCES.md`'s M18-2
+paragraph). `npm run verify:all` is
+green across **17/17 gates**, **12,966 checks** (`history` 87, `dex` 341,
 `sprites` 294, `stats` 271, `abilities` 3134, `moves` 5103, `learnsets`
 131, `evolution` 175, `tms` 429, `type-chart` 234, `capabilities` 772,
-`dex-routing` 1005, `availability` 138, `seeders` 292, `forms` 75,
+`dex-routing` 1005, `availability` 138, `seeders` 292, `forms` 85,
 `form-availability` 257 (1 skip), `exclusives` 218 — counted live
 2026-09-15 from `npm run verify:all`'s own PASS/FAIL summary and each
 gate's own "N checks run" line). `npm run verify:offline` is also green:
-**4,039 checks run** across the same 17 gates — `history` 2 (4 skipped),
+**4,049 checks run** across the same 17 gates — `history` 2 (4 skipped),
 `dex` 201 (27), `sprites`
 136 (3), `stats` 54 (11), `abilities` 19 (7), `moves` 224 (2), `learnsets` 69
 (2), `evolution` 20 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities`
 772 (0), `dex-routing` 1005 (0), `availability` 138 (0), `seeders` 292 (0),
-`forms` 49 (0 — that gate's own OK/FAIL summary format doesn't tally a
+`forms` 59 (0 — that gate's own OK/FAIL summary format doesn't tally a
 skip count, but prints 8 informational `SKIPPED (offline):` lines covering
 its live-refetch/independent-rederivation sections), `form-availability`
 219 (4), `exclusives` 188 (3) — 77 skips are numerically reported by their
 own gate plus `forms`' 8 informational lines. `npm run lint`, `npx tsc
 --noEmit` and `git diff --check` are all green too (re-run live 2026-09-15
-for M18-1). **Generations I–IX are shipped, 38 games** — Ruby and
+for M18-2). **Generations I–IX are shipped, 38 games** — Ruby and
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
 alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
@@ -2493,12 +2499,20 @@ re-learn them:
   identical in both locales (English pack names: "The Isle of Armor",
   "The Teal Mask", …), consistent with the pre-existing "Mega Dimension"
   treatment from M16.
-- **Two Gigantamax rows still render on Urshifu's base (Single Strike)
-  page** — `/pokemon/892?game=sword` lists both "Gigantamax Urshifu Single
-  Strike Style" and "… Rapid Strike Style". The `baseForm` machinery added
-  this milestone (Mega Floette, Mega Meowstic) would settle this the same
-  way, but Gigantamax itself is out of scope per the plan's G8, so it was
-  left as a known, disclosed gap rather than pulled in scope to fix.
+- **RESOLVED 2026-09-15 (M18-2): Two Gigantamax rows no longer both
+  render on Urshifu's base (Single Strike) page.** `/pokemon/892?game=sword`
+  now lists only "Gigantamax Urshifu Single Strike Style";
+  `?form=urshifu-rapid-strike` lists only "… Rapid Strike Style".
+  Toxtricity's single two-slug row now also renders on its Low Key page
+  (`?form=toxtricity-low-key`), not just Amped/base. Fixed exactly the way
+  this bullet predicted: the same `baseForm` machinery M16b-A added for
+  Mega Floette/Mega Meowstic, now also set on `urshifu-rapid-strike-gmax`
+  (→ `"urshifu-rapid-strike"`) and `toxtricity-low-key-gmax` (→
+  `"toxtricity-low-key"`), with `battleFormsForGame`'s old blanket
+  `activeFormSlug === "base"` guard replaced by per-row `baseForm`
+  matching. See `docs/DATA-SOURCES.md`'s Gigantamax section for citations
+  and the regression-snapshot gate that pins exactly the 6
+  (species, game, form) keys this changed.
 - **All six M16b `english-fallback` label keys are closed.** `femaleForm`,
   `ownTempoForm`, `tenPercentForme`, `completeForme`, `coreForm` and
   `unbound` each carry `source: "english-fallback"` with its own

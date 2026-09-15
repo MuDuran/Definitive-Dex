@@ -1680,12 +1680,39 @@ verbatim: *"Unlike [[Dynamax]] or [[Gigantamax]], the transformation is
 unobtainable to the player, but appears when {{m|Eternabeam}} is
 used."*) — not a Gigantamax form at all. Gigantamax changes no
 type/stat/ability (only size, and the unmodeled G-Max Move access) and
-is gated per-**form**, not per-species: `battleFormsForGame` only
-renders the Gigantamax section when the active form is `"base"`
-(Bulbapedia, "Meowth (Pokémon)" revid 4626291, verbatim: *"Some
-Kantonian Meowth are capable of Gigantamaxing."* — the Alolan and
-Galarian rows carry no such sentence, and `gigantamax.json` holds no
-Alolan/Galarian Meowth slug).
+is gated per-**form**, not per-species (Bulbapedia, "Meowth (Pokémon)"
+revid 4626291, verbatim: *"Some Kantonian Meowth are capable of
+Gigantamaxing."* — the Alolan and Galarian rows carry no such sentence,
+and `gigantamax.json` holds no Alolan/Galarian Meowth slug).
+
+**M18-2 (2026-09-15):** `battleFormsForGame`'s old gate — render the
+Gigantamax section only when the active form is `"base"` — was itself
+wrong for the one species pair the article's own two-rows-for-one-
+species framing already flagged above: Urshifu's two rows are
+documented as *"two Gigantamax forms depending on its form"* (Single
+Strike Style stays attached to the species default, Rapid Strike Style
+to its own alternate form), and Toxtricity's single two-slug row must
+resolve on BOTH the Amped/base page and the Low Key page, not just the
+former. Fixed by giving `urshifu-rapid-strike-gmax` and
+`toxtricity-low-key-gmax` a registry `baseForm` (`"urshifu-rapid-strike"`
+and `"toxtricity-low-key"` respectively — same convention as
+`floette-mega`/`meowstic-female-mega`'s `baseForm`, citations in
+`scripts/fixtures/forms-baseform-2026-09-15.json`, sourced from the
+already-frozen `scripts/fixtures/gigantamax-2026-09-13.json`) and
+replacing the blanket `activeFormSlug === "base"` guard with per-row
+matching: a `gigantamax.json` row now renders iff any of its `slugs`
+resolves to a registry row whose `baseForm ?? "base"` equals the active
+form slug. `urshifu-single-strike-gmax`/`toxtricity-amped-gmax` carry no
+`baseForm` (species default, unchanged), and no Meowth/Pikachu/Eevee
+regional or partner slug carries one either, so their pages still show
+nothing. A regression snapshot of every (species, game, form) key with
+a mega/gigantamax registry row, taken at HEAD before this change
+(`scripts/fixtures/battle-forms-snapshot-2026-09-15.json`, 10,032 keys),
+pins that exactly 6 keys changed: Urshifu's base page under
+Sword/Shield (loses `urshifu-rapid-strike-gmax`) and its
+`urshifu-rapid-strike` page under Sword/Shield (gains it), and
+Toxtricity's `toxtricity-low-key` page under Sword/Shield (gains
+`toxtricity-low-key-gmax`).
 
 ### Form-evolutions (99 cited rows, 31 disclosed as `inferred`)
 

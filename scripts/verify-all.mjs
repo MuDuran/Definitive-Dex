@@ -73,6 +73,14 @@ const GATE_NODE_ARGS = {
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  // M18-2: the new battleFormsForGame regression-snapshot gate dynamically
+  // imports src/lib/forms/battle.ts (itself "@/..."-aliased) and
+  // src/lib/games.ts -- same reason as the gates above.
+  "forms": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
   ]
 };
 

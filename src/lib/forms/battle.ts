@@ -223,36 +223,59 @@ export function battleFormsForGame(speciesId: number, game: Game, activeFormSlug
     }
   }
 
-  // M16-C review fix 4: Gigantamax is per-FORM, not per-species --
-  // Bulbapedia "Meowth (Pokémon)", revid 4626291: "Kantonian Meowth can
-  // Gigantamax into Gigantamax Meowth if it has the Gigantamax Factor."
-  // Its Alolan/Galarian counterparts cannot. Every gigantamax.json row
-  // whose species ALSO has a registered regional/partner form (Pikachu,
-  // Meowth, Eevee -- confirmed the only 3 overlaps) has `formLabel: null`
-  // and a single slug, meaning Bulbapedia documents it for that
-  // species' BASE/default form only (a `formLabel` naming a specific
-  // form, e.g. a hypothetical regional Gigantamax, would be the
-  // exception -- none exist today). So the section only renders when the
-  // active form is "base"; Also consumes each row's OWN `games` array
-  // instead of a hardcoded sword/shield literal (the data already
-  // records this, no other games carry Gigantamax today, but a future
-  // one should not require a code change here).
+  // M16-C review fix 4 (superseded by M18-2, see below): Gigantamax is
+  // per-FORM, not per-species -- Bulbapedia "Meowth (Pokémon)", revid
+  // 4626291: "Kantonian Meowth can Gigantamax into Gigantamax Meowth if
+  // it has the Gigantamax Factor." Its Alolan/Galarian counterparts
+  // cannot. Also consumes each row's OWN `games` array instead of a
+  // hardcoded sword/shield literal (the data already records this, no
+  // other games carry Gigantamax today, but a future one should not
+  // require a code change here).
+  //
+  // M18-2: the old blanket `activeFormSlug === "base"` guard assumed every
+  // gigantamax.json row belongs to the species' base form. That's true for
+  // Meowth/Pikachu/Eevee's single-slug rows (no registry slug of theirs
+  // carries a `baseForm`, so they still only match "base" below -- same
+  // effective behaviour as before) but wrong for Urshifu, which Bulbapedia
+  // documents as having a SEPARATE Gigantamax form per battle style
+  // (Single Strike / Rapid Strike -- "Gigantamax" article, revid 4624145,
+  // frozen in scripts/fixtures/gigantamax-2026-09-13.json: "Urshifu has two
+  // Gigantamax forms depending on its form (though Alcremie and Toxtricity
+  // have one Gigantamax form regardless of their form)"), and for
+  // Toxtricity, whose single row's two `slugs` (Amped/Low Key) must each
+  // still resolve on their own page. registry.json's `baseForm` on
+  // urshifu-rapid-strike-gmax ("urshifu-rapid-strike") and
+  // toxtricity-low-key-gmax ("toxtricity-low-key") names the exact form
+  // slug each keeps its own Gigantamax row for (mirrors the mega
+  // `baseForm` convention above); a row's OTHER slugs carry no `baseForm`
+  // at all and so still resolve to the species default ("base"). A row
+  // renders on the active form iff ANY of its `slugs` maps to a registry
+  // row whose `baseForm ?? "base"` equals `activeFormSlug` -- Urshifu's two
+  // rows then split one per style, and Toxtricity's one row renders on
+  // BOTH the Amped/base page and the Low Key page (never twice on the same
+  // page: `slugs.find` stops at the first match, and no row has two slugs
+  // that could both match the same activeFormSlug). Regional/partner forms
+  // (Meowth-Galar/Alola, Pikachu's regional caps, Eevee-partner) still show
+  // nothing: no gigantamax slug in the registry carries their `baseForm`.
   const gigantamax: BattleFormEntry[] = [];
-  if (activeFormSlug === "base") {
-    for (const row of GIGANTAMAX_ROWS) {
-      if (row.ndex !== speciesId || !row.games.includes(game.id)) continue;
-      // One line per Bulbapedia ROW, not per PokeAPI slug -- Toxtricity
-      // is the one species with 2 slugs (Amped/Low Key) under a single
-      // row (Bulbapedia: "Alcremie and Toxtricity have one Gigantamax
-      // form regardless of their form"), so this must not render twice.
-      gigantamax.push({
-        slug: row.slugs[0],
-        kind: "gigantamax",
-        displayName: `Gigantamax ${row.species}${row.formLabel ? ` ${row.formLabel}` : ""}`,
-        labelKey: "gigantamax",
-        data: null
-      });
-    }
+  for (const row of GIGANTAMAX_ROWS) {
+    if (row.ndex !== speciesId || !row.games.includes(game.id)) continue;
+    // One line per Bulbapedia ROW, not per PokeAPI slug -- Toxtricity is
+    // the one species with 2 slugs (Amped/Low Key) under a single row, so
+    // this must not render twice even though `matchedSlug` below can be
+    // either one depending on activeFormSlug.
+    const matchedSlug = row.slugs.find((slug) => {
+      const reg = formRegistryRow(slug);
+      return !!reg && (reg.baseForm ?? "base") === activeFormSlug;
+    });
+    if (!matchedSlug) continue;
+    gigantamax.push({
+      slug: matchedSlug,
+      kind: "gigantamax",
+      displayName: `Gigantamax ${row.species}${row.formLabel ? ` ${row.formLabel}` : ""}`,
+      labelKey: "gigantamax",
+      data: null
+    });
   }
   return { megas, gigantamax };
 }

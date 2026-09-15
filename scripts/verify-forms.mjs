@@ -886,8 +886,21 @@ if (OFFLINE) {
   // BASE_FORM_OVERRIDES's comment in seed-forms.mjs and the fixture note
   // below for why the two Meowstic megas are handled asymmetrically).
   const baseFormFixturePath = join(__dirname, "fixtures", "forms-baseform-2026-09-14.json");
+  // M18-2: urshifu-rapid-strike-gmax/toxtricity-low-key-gmax gained their own
+  // baseForm this milestone -- citations live in a SEPARATE dated fixture
+  // (forms-baseform-2026-09-15.json) rather than editing the frozen 09-14
+  // one; merged here so the generic check below (and its byte-verbatim
+  // re-fetch) covers all 4 baseForm rows uniformly.
+  const baseFormFixture2Path = join(__dirname, "fixtures", "forms-baseform-2026-09-15.json");
   const baseFormFixture = JSON.parse(readFileSync(baseFormFixturePath, "utf8"));
-  const EXPECTED_BASE_FORM_ROWS = { "floette-mega": "floette-eternal", "meowstic-female-mega": "meowstic-female" };
+  const baseFormFixture2 = JSON.parse(readFileSync(baseFormFixture2Path, "utf8"));
+  baseFormFixture.rows = { ...baseFormFixture.rows, ...baseFormFixture2.rows };
+  const EXPECTED_BASE_FORM_ROWS = {
+    "floette-mega": "floette-eternal",
+    "meowstic-female-mega": "meowstic-female",
+    "urshifu-rapid-strike-gmax": "urshifu-rapid-strike",
+    "toxtricity-low-key-gmax": "toxtricity-low-key"
+  };
   for (const [slug, expectedBaseForm] of Object.entries(EXPECTED_BASE_FORM_ROWS)) {
     const row = registry.find((r) => r.slug === slug);
     const baseFormRowExists = registry.some((r) => r.slug === expectedBaseForm);
@@ -1025,7 +1038,7 @@ if (OFFLINE) {
         if (!fetched.wikitext.includes(q)) { baseFormQuoteBad++; console.log(`    forms-baseform-2026-09-14.json ${slug}.${field} is NOT byte-verbatim against a fresh fetch of "${entry.title}" (revid ${fetched.revid}, fixture cites ${entry.revid})`); }
       }
     }
-    if (baseFormQuoteBad === 0) ok(`every forms-baseform-2026-09-14.json quote is a byte-verbatim substring of a fresh Bulbapedia fetch (${Object.keys(baseFormFixture.rows).length} rows)`);
+    if (baseFormQuoteBad === 0) ok(`every forms-baseform-2026-09-14.json + forms-baseform-2026-09-15.json quote is a byte-verbatim substring of a fresh Bulbapedia fetch (${Object.keys(baseFormFixture.rows).length} rows)`);
     else fail("baseForm fixture byte-verbatim check", `${baseFormQuoteBad} bad quote(s)`);
 
     // Cosmetic-forms.json equality re-check for 10 random rows: re-fetch
@@ -1222,6 +1235,174 @@ if (OFFLINE) {
     }
     if (absenceBad === 0) ok(`femaleForm/ownTempoForm/tenPercentForme/completeForme/coreForm/unbound's confirmed-absent pt_br claims re-checked live`);
     else fail("M16b-A confirmed-absence re-check", `${absenceBad} bad`);
+  }
+}
+
+// ===========================================================================
+// 15. M18-2 gates: gigantamax.json row/registry-baseForm shape (Urshifu's
+//     two rows, Toxtricity's one two-slug row), and the battleFormsForGame
+//     resolver regression snapshot (only the 6 documented keys may change
+//     from the pre-M18-2, HEAD-a4887a1 snapshot).
+// ===========================================================================
+{
+  const gmax = readJson(join(FORMS_DIR, "gigantamax.json"));
+  const registryBySlug = new Map(registry.map((r) => [r.slug, r]));
+
+  // Opus review (post-M18-2): the new resolver looks up each gigantamax.json
+  // slug via formRegistryRow and silently DROPS the row if that lookup
+  // fails (the old activeFormSlug === "base" guard rendered a row
+  // regardless of whether its slug even existed in the registry). A future
+  // registry deletion/rename would therefore make a Gigantamax row vanish
+  // from every page with no test failure -- pin that every slug named by
+  // every gigantamax.json row resolves to a real registry row today (34
+  // gigantamax registry rows total per EXPECTED_COUNTS above).
+  const allGmaxSlugs = gmax.rows.flatMap((r) => r.slugs);
+  const missingGmaxRegistryRows = allGmaxSlugs.filter((slug) => !registryBySlug.has(slug));
+  if (missingGmaxRegistryRows.length === 0) {
+    ok(`every gigantamax.json slug (${allGmaxSlugs.length} across ${gmax.rows.length} rows) resolves to a registry row -- none silently drop out of battleFormsForGame`);
+  } else {
+    fail("gigantamax.json slug -> registry row coverage", `${missingGmaxRegistryRows.length} slug(s) with no registry row: ${JSON.stringify(missingGmaxRegistryRows)}`);
+  }
+
+  // baseForm on a gigantamax registry row must name a registry slug of the
+  // SAME species with kind: "alternate" (mirrors what floette-mega/
+  // meowstic-female-mega already require of mega rows -- see section 14's
+  // EXPECTED_BASE_FORM_ROWS, which now also lists these two).
+  let gmaxBaseFormTargetBad = 0;
+  for (const [slug, expectedBaseForm] of [
+    ["urshifu-rapid-strike-gmax", "urshifu-rapid-strike"],
+    ["toxtricity-low-key-gmax", "toxtricity-low-key"]
+  ]) {
+    const row = registryBySlug.get(slug);
+    const target = registryBySlug.get(expectedBaseForm);
+    if (row?.baseForm !== expectedBaseForm) { gmaxBaseFormTargetBad++; console.log(`    ${slug}.baseForm !== "${expectedBaseForm}" (got ${JSON.stringify(row?.baseForm)})`); continue; }
+    if (!target || target.kind !== "alternate" || target.speciesId !== row.speciesId) {
+      gmaxBaseFormTargetBad++;
+      console.log(`    ${slug}.baseForm target "${expectedBaseForm}" is not a same-species kind:"alternate" registry row (found kind=${target?.kind}, speciesId=${target?.speciesId} vs row speciesId=${row.speciesId})`);
+    }
+  }
+  if (gmaxBaseFormTargetBad === 0) ok(`gigantamax baseForm rows (urshifu-rapid-strike-gmax, toxtricity-low-key-gmax) each name a same-species kind:"alternate" registry slug`);
+  else fail("gigantamax baseForm target shape", `${gmaxBaseFormTargetBad} bad`);
+
+  // Urshifu: exactly 2 gigantamax.json rows, each with exactly 1 slug and a
+  // non-null, style-specific formLabel; exactly one of the two slugs
+  // (urshifu-rapid-strike-gmax) carries a baseForm, the other
+  // (urshifu-single-strike-gmax, the species' base/default style) carries
+  // none -- same convention meowstic-male-mega/meowstic-female-mega use.
+  const urshifuRows = gmax.rows.filter((r) => r.ndex === 892);
+  const urshifuOk =
+    urshifuRows.length === 2 &&
+    urshifuRows.every((r) => r.formLabel && r.slugs.length === 1) &&
+    urshifuRows.some((r) => registryBySlug.get(r.slugs[0])?.baseForm === "urshifu-rapid-strike") &&
+    urshifuRows.some((r) => registryBySlug.get(r.slugs[0])?.baseForm === undefined);
+  if (urshifuOk) ok(`Urshifu: 2 gigantamax.json rows (Single Strike/Rapid Strike), each 1 slug, exactly one carrying baseForm`);
+  else fail("Urshifu gigantamax row shape", JSON.stringify(urshifuRows));
+
+  // Toxtricity: exactly 1 gigantamax.json row with exactly 2 slugs -- one
+  // with no baseForm (toxtricity-amped-gmax, species default) and one with
+  // baseForm "toxtricity-low-key" (toxtricity-low-key-gmax).
+  const toxtricityRows = gmax.rows.filter((r) => r.ndex === 849);
+  const toxSlugBaseForms = toxtricityRows[0]?.slugs.map((s) => registryBySlug.get(s)?.baseForm) ?? [];
+  const toxtricityOk =
+    toxtricityRows.length === 1 &&
+    toxtricityRows[0].slugs.length === 2 &&
+    toxSlugBaseForms.filter((b) => b === undefined).length === 1 &&
+    toxSlugBaseForms.filter((b) => b === "toxtricity-low-key").length === 1;
+  if (toxtricityOk) ok(`Toxtricity: 1 gigantamax.json row, 2 slugs, exactly one base slug and one baseForm ("toxtricity-low-key") slug`);
+  else fail("Toxtricity gigantamax row shape", JSON.stringify({ toxtricityRows, toxSlugBaseForms }));
+
+  // Control species: no baseForm anywhere else among gigantamax rows
+  // (Meowth/Charizard/Pikachu single-slug rows stay base-only; Meowth's
+  // regional forms carry no gigantamax slug at all).
+  const otherGmaxWithBaseForm = registry.filter(
+    (r) => r.kind === "gigantamax" && r.baseForm && r.slug !== "urshifu-rapid-strike-gmax" && r.slug !== "toxtricity-low-key-gmax"
+  );
+  if (otherGmaxWithBaseForm.length === 0) ok(`no other gigantamax registry row carries baseForm (meowth-gmax/charizard-gmax/pikachu-gmax/etc. stay base-only)`);
+  else fail("unexpected gigantamax baseForm usage", JSON.stringify(otherGmaxWithBaseForm.map((r) => r.slug)));
+  const meowthRegionalHasGmax = registry.some((r) => r.kind === "gigantamax" && (r.slug.includes("meowth-galar") || r.slug.includes("meowth-alola")));
+  if (!meowthRegionalHasGmax) ok(`meowth-galar/meowth-alola have no gigantamax registry row (regional Meowth cannot Gigantamax)`);
+  else fail("Meowth regional gigantamax control", "found a gigantamax row for a Meowth regional slug");
+
+  // battleFormsForGame resolver regression: the M18-2 change (per-row
+  // baseForm matching replacing the old activeFormSlug === "base" guard)
+  // must change ONLY the 6 documented (speciesId, game, formSlug) keys
+  // below, against the snapshot taken at HEAD (a4887a1) before the change.
+  // Any other key drifting means the resolver change had an unintended
+  // side effect somewhere else in the mega/gigantamax matching logic.
+  const snapshotPath = join(__dirname, "fixtures", "battle-forms-snapshot-2026-09-15.json");
+  let snapshot;
+  try {
+    snapshot = readJson(snapshotPath);
+  } catch (e) {
+    fail("battle-forms-snapshot-2026-09-15.json", `could not load -- ${e.message}`);
+    snapshot = null;
+  }
+  if (snapshot) {
+    const ALLOWED_CHANGED_KEYS = new Set([
+      "892|sword|base", // Urshifu base (Single Strike): loses urshifu-rapid-strike-gmax
+      "892|shield|base",
+      "892|sword|urshifu-rapid-strike", // Urshifu Rapid Strike: gains urshifu-rapid-strike-gmax
+      "892|shield|urshifu-rapid-strike",
+      "849|sword|toxtricity-low-key", // Toxtricity Low Key: gains toxtricity-low-key-gmax
+      "849|shield|toxtricity-low-key"
+    ]);
+    const { battleFormsForGame } = await import("../src/lib/forms/battle.ts");
+    const { GAMES } = await import("../src/lib/games.ts");
+    const battleKinds = new Set(["mega", "primal", "gigantamax"]);
+    const speciesWithBattleForms = new Set(registry.filter((r) => battleKinds.has(r.kind)).map((r) => r.speciesId));
+    const rowsBySpecies = new Map();
+    for (const r of registry) {
+      if (!rowsBySpecies.has(r.speciesId)) rowsBySpecies.set(r.speciesId, []);
+      rowsBySpecies.get(r.speciesId).push(r);
+    }
+    let regressionBad = 0;
+    let checkedKeys = 0;
+    const actuallyChanged = [];
+    for (const speciesId of speciesWithBattleForms) {
+      const rows = rowsBySpecies.get(speciesId) ?? [];
+      const formSlugs = ["base", ...rows.map((r) => r.slug)];
+      for (const game of GAMES) {
+        for (const formSlug of formSlugs) {
+          const key = `${speciesId}|${game.id}|${formSlug}`;
+          const before = snapshot.entries[key];
+          if (!before) { regressionBad++; console.log(`    snapshot missing key ${key} (registry/game list drifted since the snapshot was taken)`); continue; }
+          checkedKeys++;
+          const after = battleFormsForGame(speciesId, game, formSlug);
+          const afterMegas = after.megas.map((m) => m.slug).sort();
+          const afterGmax = after.gigantamax.map((g) => g.slug).sort();
+          const changed = JSON.stringify(afterMegas) !== JSON.stringify(before.megas) || JSON.stringify(afterGmax) !== JSON.stringify(before.gigantamax);
+          if (changed) actuallyChanged.push(key);
+          if (changed && !ALLOWED_CHANGED_KEYS.has(key)) {
+            regressionBad++;
+            console.log(`    UNEXPECTED regression at ${key}: before=${JSON.stringify(before)} after=${JSON.stringify({ megas: afterMegas, gigantamax: afterGmax })}`);
+          }
+        }
+      }
+    }
+    const missingAllowed = [...ALLOWED_CHANGED_KEYS].filter((k) => !actuallyChanged.includes(k));
+    if (missingAllowed.length > 0) { regressionBad++; console.log(`    expected key(s) did NOT change: ${JSON.stringify(missingAllowed)}`); }
+    if (regressionBad === 0) {
+      ok(`battleFormsForGame snapshot regression: ${checkedKeys} keys checked, only the 6 documented Urshifu/Toxtricity keys changed`);
+    } else {
+      fail("battleFormsForGame snapshot regression", `${regressionBad} problem(s) (see log above); actually-changed keys: ${JSON.stringify(actuallyChanged)}`);
+    }
+
+    // Opus review (post-M18-2): the loop above only fails on a key it
+    // enumerates but the snapshot is MISSING -- it never notices the
+    // reverse (a fixture entry that no longer gets enumerated at all,
+    // e.g. because a species/game/form combination silently dropped out
+    // of scope), and never asserts the fixture's own declared `keyCount`.
+    // Pin all three counts equal so a shrinking enumeration or a corrupted
+    // `keyCount` fails loudly instead of just quietly checking fewer keys.
+    const snapshotEntryCount = Object.keys(snapshot.entries).length;
+    if (checkedKeys === snapshot.keyCount && checkedKeys === snapshotEntryCount && snapshot.keyCount === snapshotEntryCount) {
+      ok(`battle-forms-snapshot-2026-09-15.json key count is consistent: enumerated ${checkedKeys} === snapshot.keyCount ${snapshot.keyCount} === Object.keys(snapshot.entries).length ${snapshotEntryCount}`);
+    } else {
+      fail(
+        "battle-forms-snapshot-2026-09-15.json key count",
+        `enumerated ${checkedKeys}, snapshot.keyCount ${snapshot.keyCount}, Object.keys(snapshot.entries).length ${snapshotEntryCount}`
+      );
+    }
   }
 }
 

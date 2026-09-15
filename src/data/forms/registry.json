@@ -3839,7 +3839,8 @@
     "displayName": {
       "en": "Gigantamax Low Key Toxtricity",
       "source": "pokeapi-names-en"
-    }
+    },
+    "baseForm": "toxtricity-low-key"
   },
   {
     "slug": "centiskorch-gmax",
@@ -3951,7 +3952,8 @@
     "displayName": {
       "en": "Gigantamax Rapid Strike Urshifu",
       "source": "pokeapi-names-en"
-    }
+    },
+    "baseForm": "urshifu-rapid-strike"
   },
   {
     "slug": "urshifu-single-strike-gmax",
