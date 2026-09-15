@@ -1455,7 +1455,7 @@ if (OFFLINE) {
     const exceptions = readJson(exPath);
     check("form-availability-exceptions.json: has `rows` and `verifiedNoExceptionNeeded` arrays",
       Array.isArray(exceptions.rows) && Array.isArray(exceptions.verifiedNoExceptionNeeded));
-    check("form-availability-exceptions.json: row count == 51 (25 + 26 M16b-C curated-game follow-up rows: Wormadam/Cherrim/Rotom/Giratina/Shaymin/Basculin/Therians/Pumpkaboo/Gourgeist/Zygarde/Oricorio/Rockruff/Lycanroc/Cramorant under BDSP/PLA/SwSh/SV/Z-A)", exceptions.rows.length === 51, `got ${exceptions.rows.length}`);
+    check("form-availability-exceptions.json: row count == 59 (51 + 8 M17-C fusion-forme fix rows: fx-053..fx-060, kyurem-black/kyurem-white/necrozma-dawn/necrozma-dusk x {sword+shield, scarlet+violet} -- a real M16b availability defect the M17 version-exclusives dataset's own scarlet-violet rows contradicted: formsForGame(646|800, sword/shield/scarlet/violet) returned only ['base'], silently hiding all 4 fusion formes from the form switcher)", exceptions.rows.length === 59, `got ${exceptions.rows.length}`);
     check("form-availability-exceptions.json: verifiedNoExceptionNeeded count == 33", exceptions.verifiedNoExceptionNeeded.length === 33, `got ${exceptions.verifiedNoExceptionNeeded.length}`);
 
     // Every row id unique.
@@ -1558,9 +1558,22 @@ if (OFFLINE) {
     const allExCitations = [...exceptions.rows, ...exceptions.verifiedNoExceptionNeeded].flatMap(exCitations);
 
     // Byte-verbatim quote check OFFLINE against the frozen fixture (title-keyed,
-    // scripts/fixtures/form-availability-exceptions-2026-09-14.json).
+    // scripts/fixtures/form-availability-exceptions-2026-09-14.json), MERGED
+    // with a dated companion fixture (2026-09-15) added for M17-C's fusion-
+    // forme fix rows (fx-053..fx-060, which cite 3 titles -- "DNA Splicers",
+    // "N-Solarizer", "N-Lunarizer" -- not present in the 09-14 fixture; the
+    // other 2 titles those rows cite, "Kyurem (Pokémon)"/"Necrozma
+    // (Pokémon)", were ALREADY frozen there with byte-identical content,
+    // confirmed by a live re-fetch during the fix, so no new entry was
+    // needed for either). Per the M17 plan's own working-tree-hygiene rule
+    // (never edit a frozen/dated fixture), the 09-14 file is untouched --
+    // this is a plain object merge, later files' keys win on collision
+    // (none expected; the two fixtures cover disjoint titles).
     const exFixturePath = join(REPO_ROOT, "scripts", "fixtures", "form-availability-exceptions-2026-09-14.json");
-    const exFixture = existsSync(exFixturePath) ? readJson(exFixturePath) : null;
+    const exFixtureSupplementPath = join(REPO_ROOT, "scripts", "fixtures", "form-availability-exceptions-2026-09-15.json");
+    const exFixtureBase = existsSync(exFixturePath) ? readJson(exFixturePath) : null;
+    const exFixtureSupplement = existsSync(exFixtureSupplementPath) ? readJson(exFixtureSupplementPath) : null;
+    const exFixture = exFixtureBase || exFixtureSupplement ? { ...(exFixtureBase ?? {}), ...(exFixtureSupplement ?? {}) } : null;
     if (!exFixture) {
       skip("form-availability-exceptions.json: quotes byte-verbatim (offline)", "fixture not found");
     } else {

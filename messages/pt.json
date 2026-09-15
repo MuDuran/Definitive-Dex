@@ -105,6 +105,13 @@
     "searchPlaceholder": "Buscar por nome ou número…",
     "filterType": "Filtrar por tipo",
     "allTypes": "Todos os tipos",
+    "availabilityFilter": "Disponibilidade",
+    "availabilityAll": "Todas as disponibilidades",
+    "availabilityNative": "Disponível neste jogo",
+    "availabilityExclusive": "Exclusivo deste jogo",
+    "availabilityTradeOnly": "Só por troca",
+    "chipExclusive": "Só em {game}",
+    "chipTradeOnly": "Só por troca",
     "results": "{shown} de {total} Pokémon",
     "noResults": "Nenhum Pokémon encontrado.",
     "clearFilters": "Limpar filtros",
@@ -207,7 +214,14 @@
     "nameWithForm": "{name} · {form}",
     "baseFormLabel": "Forma Padrão",
     "zaNoAbilities": "Legends: Z-A não possui Habilidades; os pontos extras de Ataque mostrados substituem a habilidade que esta forma teria (Bulbapedia).",
-    "visuallyIdenticalHint": "Visual e mecanicamente idêntico à forma base — este é um fato de obtenção real e documentado"
+    "visuallyIdenticalHint": "Visual e mecanicamente idêntico à forma base — este é um fato de obtenção real e documentado",
+    "versionExclusive": "Exclusivo de versão: {name} não pode ser obtido em {others} sem troca.",
+    "tradeOnly": "{name} não pode ser obtido em {game} sem troca a partir de {others}.",
+    "exclusiveContext": {
+      "dlc": "Disponível com {pack}.",
+      "whiteForest": "Encontrado apenas na White Forest.",
+      "emeraldNationalDex": "Disponível em Emerald após obter a Pokédex Nacional."
+    }
   },
   "tms": {
     "title": "TM e HM",

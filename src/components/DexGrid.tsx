@@ -24,6 +24,15 @@ export interface DexGridFormInfo {
   sprite: string | null;
 }
 
+// M17-C: species-level exclusivity STATUS only (never the full
+// Exclusivity object, and never src/lib/exclusives.ts itself -- same
+// bundle-size rule as DexGridFormInfo above: this "use client" component
+// must not import the ~data-heavy resolver just to render a chip). The
+// page component (gen/[genId]/page.tsx) resolves this server-side via
+// exclusivityForGame and hands down a plain lookup.
+export type ExclusivityStatus = "exclusive" | "trade-only";
+export type AvailabilityFilter = "all" | "native" | "exclusive" | "trade-only";
+
 function effectiveTypes(e: DexEntry, gen: number, formInfo: Record<number, DexGridFormInfo>): string[] {
   return formInfo[e.id]?.types ?? pokemonTypesForGen(e.id, gen, e.types);
 }
@@ -43,19 +52,31 @@ export function DexGrid({
   gen,
   pokedex,
   game,
-  formInfo
+  formInfo,
+  exclusivity
 }: {
   gen: number;
   pokedex: PokedexId;
   game: Game;
   formInfo: Record<number, DexGridFormInfo>;
+  exclusivity: Record<number, ExclusivityStatus>;
 }) {
   const t = useTranslations();
   const entries: DexEntry[] = DEX_DATA[pokedex];
 
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
+  const [availability, setAvailability] = useState<AvailabilityFilter>("all");
   const [page, setPage] = useState(1);
+
+  // M17-C: whether this game/dex has ANY version-exclusive data at all --
+  // Legends: Arceus / Legends: Z-A belong to no exclusives family, so
+  // exclusivityForGame returns null for every species and the page's
+  // exclusivity map arrives empty. Rather than have this "use client"
+  // component special-case those two game ids itself (duplicating
+  // knowledge that belongs to src/lib/exclusives.ts), the filter simply
+  // hides itself when there is nothing for it to filter.
+  const hasExclusivityData = Object.keys(exclusivity).length > 0;
 
   const presentTypes = useMemo(() => {
     const set = new Set<string>();
@@ -69,6 +90,15 @@ export function DexGrid({
     const q = query.trim().toLowerCase();
     return entries.filter((e) => {
       if (type !== "all" && !effectiveTypes(e, gen, formInfo).includes(type)) return false;
+      if (availability !== "all") {
+        const status = exclusivity[e.id];
+        // "Obtainable here" (native) means anything that ISN'T
+        // trade-only -- an ordinary species (no status at all) or one
+        // that's exclusive TO this game are both obtainable here.
+        if (availability === "native" && status === "trade-only") return false;
+        if (availability === "exclusive" && status !== "exclusive") return false;
+        if (availability === "trade-only" && status !== "trade-only") return false;
+      }
       if (!q) return true;
       // A purely numeric query matches this dex's entry number or the
       // national id.
@@ -78,7 +108,7 @@ export function DexGrid({
       }
       return e.name.replace(/-/g, " ").includes(q);
     });
-  }, [entries, query, type, gen, formInfo]);
+  }, [entries, query, type, gen, formInfo, availability, exclusivity]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, pages);
@@ -97,9 +127,15 @@ export function DexGrid({
     setPage(1);
   }
 
+  function onAvailability(next: AvailabilityFilter) {
+    setAvailability(next);
+    setPage(1);
+  }
+
   function clearFilters() {
     setQuery("");
     setType("all");
+    setAvailability("all");
     setPage(1);
   }
 
@@ -135,6 +171,19 @@ export function DexGrid({
               </option>
             ))}
           </select>
+          {hasExclusivityData && (
+            <select
+              value={availability}
+              onChange={(e) => onAvailability(e.target.value as AvailabilityFilter)}
+              className={fieldCls}
+              aria-label={t("dex.availabilityFilter")}
+            >
+              <option value="all">{t("dex.availabilityAll")}</option>
+              <option value="native">{t("dex.availabilityNative")}</option>
+              <option value="exclusive">{t("dex.availabilityExclusive")}</option>
+              <option value="trade-only">{t("dex.availabilityTradeOnly")}</option>
+            </select>
+          )}
           <span className="ml-auto text-xs text-ink-muted">
             {t("dex.results", {
               shown: filtered.length,
@@ -166,6 +215,7 @@ export function DexGrid({
               formSlug={formInfo[e.id]?.formSlug ?? "base"}
               sprite={formInfo[e.id]?.sprite ?? null}
               label={formInfo[e.id]?.label}
+              exclusivity={exclusivity[e.id]}
             />
           ))}
         </div>

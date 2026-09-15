@@ -715,10 +715,17 @@ const { formsForGame } = await import(pathToFileURL(join(REPO_ROOT, "src", "lib"
 function pin(label, id, gameId, formSlug, expected) {
   const game = getGame(gameId);
   const actual = exclusivityForGame(id, game, formSlug);
-  const ok = expected === null ? actual === null : (actual?.status === expected.status && (expected.formSlug === undefined || actual?.formSlug === expected.formSlug));
+  const ok = expected === null
+    ? actual === null
+    : (actual?.status === expected.status
+        && (expected.formSlug === undefined || actual?.formSlug === expected.formSlug)
+        // Opus review fix (medium item 2, scope pins): optional -- only
+        // asserted when the caller supplies `expected.scope`, so every
+        // pre-existing pin() call above stays exactly as strict as before.
+        && (expected.scope === undefined || actual?.scope === expected.scope));
   check(`pinned: ${label}`, ok, `got ${JSON.stringify(actual)}`);
 }
-pin("Ekans@red exclusive", 23, "red", undefined, { status: "exclusive" });
+pin("Ekans@red exclusive, scope species", 23, "red", undefined, { status: "exclusive", scope: "species" });
 pin("Ekans@blue trade-only", 23, "blue", undefined, { status: "trade-only" });
 pin("Ekans@yellow trade-only", 23, "yellow", undefined, { status: "trade-only" });
 pin("Raichu@yellow trade-only", 26, "yellow", undefined, { status: "trade-only" });
@@ -736,7 +743,7 @@ pin("Tangela@diamond trade-only", 114, "diamond", undefined, { status: "trade-on
 pin("Giratina@diamond null (species-level)", 487, "diamond", undefined, null);
 pin("Giratina@platinum null (species-level)", 487, "platinum", undefined, null);
 pin("giratina-origin@platinum exclusive", 487, "platinum", "giratina-origin", { status: "exclusive", formSlug: "giratina-origin" });
-pin("Vulpix(species)@moon trade-only", 37, "moon", undefined, { status: "trade-only" });
+pin("Vulpix(species)@moon trade-only, scope species", 37, "moon", undefined, { status: "trade-only", scope: "species" });
 pin("Ponyta@sword trade-only", 77, "sword", undefined, { status: "trade-only" });
 {
   const pinsirSword = exclusivityForGame(127, getGame("sword"));
@@ -747,11 +754,20 @@ pin("Ponyta@sword trade-only", 77, "sword", undefined, { status: "trade-only" })
   const baseShield = exclusivityForGame(550, getGame("shield"), "base");
   check("pinned: Basculin base@sword exclusive (C2)", baseSword?.status === "exclusive");
   check("pinned: Basculin base@shield trade-only (C2)", baseShield?.status === "trade-only");
+  // Opus review fix (medium item 2): the C2 species-default "base" row's
+  // status is a SINGLE-ROW fact (scope "form"), never the species-level
+  // fold -- Basculin itself is species-level null in Sw/Sh (Red-Striped
+  // and Blue-Striped disagree), so a caller must be able to tell this
+  // exclusive/trade-only answer is about the base/default form only, not
+  // "Basculin" as a whole (the exact false-species-wide-copy bug the
+  // ExclusivityBanner fix addresses).
+  check("pinned: Basculin base@sword scope == form (C2 single-row fact, not species-wide)", baseSword?.scope === "form");
+  check("pinned: Basculin base@shield scope == form (C2 single-row fact, not species-wide)", baseShield?.scope === "form");
 }
 pin("Pikachu(species)@lets-go-pikachu null", 25, "lets-go-pikachu", undefined, null);
 pin("pikachu-starter@lets-go-pikachu exclusive", 25, "lets-go-pikachu", "pikachu-starter", { status: "exclusive", formSlug: "pikachu-starter" });
 pin("Kyurem(species)@scarlet null", 646, "scarlet", undefined, null);
-pin("kyurem-white@scarlet exclusive", 646, "scarlet", "kyurem-white", { status: "exclusive", formSlug: "kyurem-white" });
+pin("kyurem-white@scarlet exclusive, scope form", 646, "scarlet", "kyurem-white", { status: "exclusive", formSlug: "kyurem-white", scope: "form" });
 pin("Gulpin@scarlet trade-only", 316, "scarlet", undefined, { status: "trade-only" });
 pin("Koraidon@scarlet exclusive", 1007, "scarlet", undefined, { status: "exclusive" });
 {
@@ -935,6 +951,180 @@ pin("Koraidon@scarlet exclusive", 1007, "scarlet", undefined, { status: "exclusi
     check(`${familyId} does NOT disclose "no Serebii page" (its page is live, confirmed 200)`, !fam.serebiiDiscrepancies.some((d) => d.type === "no-serebii-page"));
     check(`${familyId} was actually cross-checked against its live Serebii page`, familyId in SEREBII_PAGES);
   }
+}
+
+// =========================================================================
+// PART 9: UI contract (M17-C, G6). Offline-safe -- everything here is a
+// structural check against committed source/message files, no network.
+// =========================================================================
+{
+  // -----------------------------------------------------------------------
+  // 9.1 Every new message key exists in BOTH catalogs, non-empty, with
+  // identical {placeholder} sets between en/pt (a mismatched placeholder
+  // would silently break next-intl's interpolation in one locale only).
+  // -----------------------------------------------------------------------
+  const EN_MESSAGES = readJson(join(REPO_ROOT, "messages", "en.json"));
+  const PT_MESSAGES = readJson(join(REPO_ROOT, "messages", "pt.json"));
+
+  function getPath(obj, path) {
+    return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  }
+  function placeholderSet(str) {
+    return new Set([...String(str).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
+  }
+  function setsEqual(a, b) {
+    if (a.size !== b.size) return false;
+    for (const v of a) if (!b.has(v)) return false;
+    return true;
+  }
+
+  const NEW_MESSAGE_KEYS = [
+    "detail.versionExclusive",
+    "detail.tradeOnly",
+    "detail.exclusiveContext.dlc",
+    "detail.exclusiveContext.whiteForest",
+    "detail.exclusiveContext.emeraldNationalDex",
+    "dex.availabilityFilter",
+    "dex.availabilityAll",
+    "dex.availabilityNative",
+    "dex.availabilityExclusive",
+    "dex.availabilityTradeOnly",
+    "dex.chipExclusive",
+    "dex.chipTradeOnly"
+  ];
+  for (const key of NEW_MESSAGE_KEYS) {
+    const enVal = getPath(EN_MESSAGES, key);
+    const ptVal = getPath(PT_MESSAGES, key);
+    const enOk = typeof enVal === "string" && enVal.trim().length > 0;
+    const ptOk = typeof ptVal === "string" && ptVal.trim().length > 0;
+    check(`en.messages "${key}" exists and is non-empty`, enOk, JSON.stringify(enVal));
+    check(`pt.messages "${key}" exists and is non-empty`, ptOk, JSON.stringify(ptVal));
+    if (enOk && ptOk) {
+      const enPh = placeholderSet(enVal);
+      const ptPh = placeholderSet(ptVal);
+      check(
+        `"${key}" carries identical {placeholder} sets in en/pt`,
+        setsEqual(enPh, ptPh),
+        `en={${[...enPh].join(",")}} pt={${[...ptPh].join(",")}}`
+      );
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // 9.2 Bundle-size boundary: DexGrid.tsx and PokemonCard.tsx ("use client"
+  // components) must never import src/lib/exclusives.ts or the raw
+  // version-exclusives.json data file -- the same rule M16-C already
+  // enforces for src/lib/forms.ts (see both files' own "review fix 9"
+  // comments). Structural text checks, mirroring verify-capabilities.mjs's
+  // own style for this kind of source-shape assertion.
+  // -----------------------------------------------------------------------
+  const DEX_GRID_SRC = readFileSync(join(REPO_ROOT, "src", "components", "DexGrid.tsx"), "utf8");
+  const POKEMON_CARD_SRC = readFileSync(join(REPO_ROOT, "src", "components", "PokemonCard.tsx"), "utf8");
+  const DETAIL_PAGE_SRC = readFileSync(join(REPO_ROOT, "src", "app", "[locale]", "pokemon", "[id]", "page.tsx"), "utf8");
+  const EXCLUSIVITY_BANNER_PATH = join(REPO_ROOT, "src", "components", "detail", "ExclusivityBanner.tsx");
+  let EXCLUSIVITY_BANNER_SRC = "";
+  try {
+    EXCLUSIVITY_BANNER_SRC = readFileSync(EXCLUSIVITY_BANNER_PATH, "utf8");
+  } catch {
+    // Optional per the brief -- if it doesn't exist, the detail page must
+    // import exclusivityForGame directly instead (checked below against
+    // the concatenation, which is just DETAIL_PAGE_SRC in that case).
+  }
+  const GEN_PAGE_SRC = readFileSync(join(REPO_ROOT, "src", "app", "[locale]", "gen", "[genId]", "page.tsx"), "utf8");
+
+  check("DexGrid.tsx does not import @/lib/exclusives", !/@\/lib\/exclusives/.test(DEX_GRID_SRC));
+  check("DexGrid.tsx does not import version-exclusives.json", !/version-exclusives\.json/.test(DEX_GRID_SRC));
+  check("PokemonCard.tsx does not import @/lib/exclusives", !/@\/lib\/exclusives/.test(POKEMON_CARD_SRC));
+  check("PokemonCard.tsx does not import version-exclusives.json", !/version-exclusives\.json/.test(POKEMON_CARD_SRC));
+
+  // -----------------------------------------------------------------------
+  // 9.3 The detail page and the gen page DO import exclusivityForGame from
+  // @/lib/exclusives. The detail page is allowed (per the brief) to do
+  // this through its own owned src/components/detail/ExclusivityBanner.tsx
+  // helper instead of importing it inline -- checked against the
+  // concatenation of both files so either shape passes.
+  // -----------------------------------------------------------------------
+  const detailSurfaceSrc = DETAIL_PAGE_SRC + EXCLUSIVITY_BANNER_SRC;
+  check(
+    "detail page surface (page.tsx, or its own ExclusivityBanner helper) imports exclusivityForGame from @/lib/exclusives",
+    /exclusivityForGame/.test(detailSurfaceSrc) && /from\s*"@\/lib\/exclusives"/.test(detailSurfaceSrc)
+  );
+  check(
+    "gen page imports exclusivityForGame from @/lib/exclusives",
+    /import\s*\{\s*exclusivityForGame\s*\}\s*from\s*"@\/lib\/exclusives"/.test(GEN_PAGE_SRC)
+  );
+
+  // -----------------------------------------------------------------------
+  // 9.4 The detail page passes the active form slug through to the
+  // exclusivity resolution path (never a hardcoded "base" -- C2 depends on
+  // the real per-form slug reaching the resolver).
+  //
+  // Opus review fix (BLOCKING item 1): the previous check,
+  // `/formSlug=\{activeFormSlug\}/.test(DETAIL_PAGE_SRC)`, tested the
+  // WHOLE page source rather than the <ExclusivityBanner> element itself
+  // -- <HeaderDetails formSlug={activeFormSlug}> (an unrelated, pre-
+  // existing component a few lines above) already satisfies that regex
+  // against the whole file, so the check stayed green even when the
+  // reviewer mutated ExclusivityBanner's OWN prop to a hardcoded
+  // `formSlug={"base"}`. Anchored to the <ExclusivityBanner ... /> tag's
+  // own extracted source instead: `elementSrc` must be found at all (a
+  // rename of the component/prop must fail loudly, not silently pass
+  // because the regex simply stops matching anything and `false` happens
+  // to still be "false"), and the formSlug prop is tested INSIDE that
+  // extracted snippet only.
+  // -----------------------------------------------------------------------
+  const exclusivityBannerElementMatch = DETAIL_PAGE_SRC.match(/<ExclusivityBanner[\s\S]*?\/>/);
+  check(
+    "detail page renders an <ExclusivityBanner ... /> element (found, not renamed/removed)",
+    !!exclusivityBannerElementMatch
+  );
+  check(
+    "detail page's <ExclusivityBanner> element passes the active form slug (activeFormSlug), not a literal",
+    !!exclusivityBannerElementMatch && /formSlug=\{activeFormSlug\}/.test(exclusivityBannerElementMatch[0])
+  );
+  if (EXCLUSIVITY_BANNER_SRC) {
+    check(
+      "ExclusivityBanner resolves exclusivityForGame(nationalId, game, formSlug) -- the received form slug, not a literal",
+      /exclusivityForGame\(\s*nationalId\s*,\s*game\s*,\s*formSlug\s*\)/.test(EXCLUSIVITY_BANNER_SRC)
+    );
+  }
+  check(
+    "gen page computes per-entry exclusivity using each entry's own primary form slug (C2), not a species-wide default",
+    /exclusivityForGame\(\s*entry\.id\s*,\s*game\s*,\s*formSlug\s*\)/.test(GEN_PAGE_SRC)
+  );
+
+  // -----------------------------------------------------------------------
+  // 9.5 Legends games produce no status for any species. This is the SAME
+  // fact PART 6/7's pinned cases already exercise via exclusivityForGame
+  // for a handful of species (id list above) -- re-asserted here at the
+  // exclusivityMapForGame level (what DexGrid actually consumes, and what
+  // it uses to decide whether to render the availability <select> at
+  // all: see 9.6).
+  // -----------------------------------------------------------------------
+  check(
+    "exclusivityMapForGame(legends-arceus) is empty -- no family, so no chip/filter data ever reaches its grids",
+    exclusivityMapForGame(getGame("legends-arceus")).size === 0
+  );
+  check(
+    "exclusivityMapForGame(legends-za) is empty -- no family, so no chip/filter data ever reaches its grids",
+    exclusivityMapForGame(getGame("legends-za")).size === 0
+  );
+
+  // -----------------------------------------------------------------------
+  // 9.6 DexGrid's availability filter is wired to hide itself when there is
+  // no exclusivity data for the active game (the implementer's judgement
+  // call for Legends games, per the brief) -- structural check that the
+  // gating condition exists and is keyed off the exclusivity prop, not a
+  // hardcoded game-id check that could drift from src/lib/exclusives.ts.
+  // -----------------------------------------------------------------------
+  check(
+    "DexGrid gates its availability <select> on there being ANY exclusivity data for the active game/dex",
+    /hasExclusivityData/.test(DEX_GRID_SRC) && /Object\.keys\(exclusivity\)\.length\s*>\s*0/.test(DEX_GRID_SRC)
+  );
+  check(
+    "PokemonCard renders chipExclusive/chipTradeOnly keyed off its exclusivity prop",
+    /chipExclusive/.test(POKEMON_CARD_SRC) && /chipTradeOnly/.test(POKEMON_CARD_SRC)
+  );
 }
 
 } catch (err) {

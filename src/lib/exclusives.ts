@@ -20,6 +20,18 @@ export interface Exclusivity {
   notObtainableIn: GameId[];
   context: string;
   formSlug: string | null;
+  /** M17-C review fix (Opus, medium item 2): whether `status` describes
+   * the WHOLE species or just the one row/form it came from. "form" when
+   * the caller passed a `formSlug` (a real form-level row, OR -- per C2
+   * -- the species-default "base" row's own single-row status, which can
+   * legitimately disagree with the species-level fold for a split
+   * species like Basculin/Kyurem/Necrozma). "species" only when no
+   * `formSlug` was given and the answer came from the eligible-species
+   * OR-fold across every row. Callers that display a bare species name
+   * (no form) need this to know whether that name is actually accurate --
+   * a "form" scope on the species-default row means the species has
+   * OTHER rows/forms this status does NOT apply to. */
+  scope: "species" | "form";
 }
 
 // Narrow, local shape for the seeded JSON -- deliberately NOT widening
@@ -186,7 +198,23 @@ export function exclusivityForGame(nationalId: number, game: Game, formSlug?: st
     if (!row) return null;
     const result = statusFromFold(row.in, family.games, game.id);
     if (!result) return null;
-    return { ...result, familyId: family.id, family: family.games, context: row.context, formSlug: row.form };
+    // M17-C review fix (Opus, medium item 2): a row with a real form
+    // slug (row.form !== null, e.g. giratina-origin, kyurem-white) is
+    // always scope "form" -- it can never claim to speak for the whole
+    // species. A `form: null` ("base") row queried explicitly is scope
+    // "form" ONLY when the species has OTHER rows too (C2's species-
+    // default-of-a-split-species case, e.g. Basculin/Kyurem/Necrozma,
+    // where the base row's own answer can legitimately disagree with a
+    // sibling row and so does NOT represent the species as a whole).
+    // When a `form: null` row is the species' ONLY row in this family
+    // (Ekans, Pinsir, Koraidon, ...), querying it via an explicit "base"
+    // formSlug (which every detail-page caller does, even for a species
+    // with zero registered forms) is trivially identical to the species-
+    // level fold below -- there is nothing else for it to disagree with
+    // -- so it is scope "species", not "form" (this is NOT the C2 case:
+    // C2 is specifically about SPLIT species).
+    const scope = row.form !== null || rows.length > 1 ? "form" : "species";
+    return { ...result, familyId: family.id, family: family.games, context: row.context, formSlug: row.form, scope };
   }
 
   if (!speciesEligibleForFold(rows)) return null;
@@ -194,7 +222,7 @@ export function exclusivityForGame(nationalId: number, game: Game, formSlug?: st
   const result = statusFromFold(folded, family.games, game.id);
   if (!result) return null;
   const context = representativeContext(rows, game.id, folded[game.id]);
-  return { ...result, familyId: family.id, family: family.games, context, formSlug: null };
+  return { ...result, familyId: family.id, family: family.games, context, formSlug: null, scope: "species" };
 }
 
 const SPECIES_MAP_CACHE = new Map<GameId, ReadonlyMap<number, ExclusivityStatus>>();

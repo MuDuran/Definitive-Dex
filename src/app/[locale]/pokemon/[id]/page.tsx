@@ -8,6 +8,7 @@ import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
 import { PokemonDetail } from "@/components/detail/PokemonDetail";
 import { BattleFormsSection } from "@/components/detail/BattleFormsSection";
+import { ExclusivityBanner } from "@/components/detail/ExclusivityBanner";
 import { nationalEntry, dexMembershipsForGame, dexNumberForGame, highlightedDexMembershipsForGame, resolveDex } from "@/lib/dex";
 import { getGame, getDefaultGame, gameHasAbilities, gameQuery } from "@/lib/games";
 import { GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
@@ -301,6 +302,14 @@ export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[i
           })}
         </div>
       )}
+
+      <ExclusivityBanner
+        nationalId={nationalId}
+        game={game}
+        formSlug={activeFormSlug}
+        displayName={displayName}
+        locale={locale as "en" | "pt"}
+      />
 
       {(() => {
         // M16-C: a non-base active form's own per-gen stats (Z-A Mega/

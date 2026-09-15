@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { TypeBadge } from "./TypeBadge";
@@ -38,7 +39,8 @@ export function PokemonCard({
   types,
   formSlug,
   sprite,
-  label
+  label,
+  exclusivity
 }: {
   entry: DexEntry;
   game: Game;
@@ -46,6 +48,13 @@ export function PokemonCard({
   formSlug?: string;
   sprite: string | null;
   label?: string;
+  /** M17-C: species-level exclusivity status for the ACTIVE game, resolved
+   * server-side by the page component (gen/[genId]/page.tsx) via
+   * src/lib/exclusives.ts's exclusivityForGame -- a plain literal union,
+   * never the resolver or its data file, so this "use client" component
+   * never imports either (same bundle-size rule DexGridFormInfo already
+   * follows for src/lib/forms.ts). */
+  exclusivity?: "exclusive" | "trade-only";
 }) {
   // M16-C review fix 9: "battle forms never reach grids" was previously
   // enforced only inside formsForGame's dex-forms row filter -- a
@@ -63,6 +72,8 @@ export function PokemonCard({
   const searchParams = useSearchParams();
   const activeDex = resolveDex(game, searchParams.get("dex"));
   const href = `/pokemon/${entry.id}${gameQuery(game, activeDex)}${isForm ? `&form=${formSlug}` : ""}`;
+  const tDex = useTranslations("dex");
+  const tGames = useTranslations("games");
 
   return (
     <Link
@@ -88,10 +99,19 @@ export function PokemonCard({
       <h3 className="text-sm font-semibold capitalize text-ink">
         {entry.name.replace(/-/g, " ")}
       </h3>
-      {isForm && label && (
-        <span className="rounded-full bg-sunken px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
-          {label}
-        </span>
+      {((isForm && label) || exclusivity) && (
+        <div className="flex flex-wrap items-center justify-center gap-1">
+          {isForm && label && (
+            <span className="rounded-full bg-sunken px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
+              {label}
+            </span>
+          )}
+          {exclusivity && (
+            <span className="rounded-full bg-sunken px-2 py-0.5 text-[10px] font-semibold text-ink-muted">
+              {exclusivity === "exclusive" ? tDex("chipExclusive", { game: tGames(game.id) }) : tDex("chipTradeOnly")}
+            </span>
+          )}
+        </div>
       )}
       <div className="flex flex-wrap justify-center gap-1">
         {types.map((type) => (

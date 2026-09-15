@@ -1117,6 +1117,198 @@
           "quote": "while its other two forms are activated in battle by its [[Ability]], {{a|Gulp Missile}}"
         }
       ]
+    },
+    {
+      "id": "fx-053",
+      "slug": "kyurem-black",
+      "kind": "includeGames",
+      "speciesId": 646,
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "dlc": "the-crown-tundra",
+      "note": "M17-C fix: diagnosed during the M17-C version-exclusives UI-acceptance pass. src/lib/forms/registry.ts's formsForGame(646, sword|shield) returned only ['base'] -- kyurem-black/kyurem-white had NO includeGames row and no verifiedNoExceptionNeeded citation, so formExceptionGate's vgReachable cross-generation branch (formGen for 'black-2-white-2' = 5 < game.gen = 8, and Sword/Shield is a curated evolutionVersionGroups game) fell through to `VNEN_SLUGS.has(slug)` = false and silently hid both fusion formes from the form switcher. This contradicted src/data/species/version-exclusives.json's own scarlet-violet family rows (`{{Vexscvi|0646|Kyurem|no|yes|form=-Black}}` / `{{Vexscvi|0646|Kyurem|yes|no|form=-White}}`, context dlc:the-indigo-disk), which already modeled both fusions as real, obtainable-with-DLC facts -- just not for Sword/Shield, which needed its own row. Evidence: Kyurem's own species page documents it as catchable in the Crown Tundra via the Max Lair (Dynamax Adventure); the DNA Splicers item needed to perform Absofusion is purchasable in BOTH Sword and Shield at Stow-on-Side once the player owns a Kyurem, with no version split for either fact -- unlike Scarlet/Violet, where the exclusives table splits White Kyurem/Black Kyurem one-per-version, Sword and Shield get BOTH fusion formes equally (no version-exclusives.json rows exist for kyurem under the sword-shield family at all, by design).",
+      "sources": [
+        {
+          "title": "Kyurem (Pokémon)",
+          "revid": 4610478,
+          "quote": "{{Availability/Entry1|v=Expansion Pass|color={{Isle of Armor color}}|t={{Crown Tundra color dark}}|link=Pokémon Sword and Shield Expansion Pass|area=[[Max Lair]] ([[Dynamax Adventure]]) ([[List of in-game event Pokémon in Pokémon Sword and Shield#Kyurem|Only one]])}}"
+        },
+        {
+          "title": "DNA Splicers",
+          "revid": 4561792,
+          "quote": "| {{gameabbrev8|SwSh}}\n| [[Stow-on-Side]] (from the bargain shop keeper, if the player owns a Kyurem)"
+        }
+      ]
+    },
+    {
+      "id": "fx-054",
+      "slug": "kyurem-white",
+      "kind": "includeGames",
+      "speciesId": 646,
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "dlc": "the-crown-tundra",
+      "note": "M17-C fix: same diagnosis and evidence as fx-053 (kyurem-black), for the other fusion forme -- the DNA Splicers item and the base Kyurem catch (Max Lair, Dynamax Adventure) are the SAME per-game facts for both Black and White Kyurem; only which partner legendary (Zekrom vs Reshiram) the player supplies differs, which is a battle/party fact, not a per-game availability fact this exceptions layer models.",
+      "sources": [
+        {
+          "title": "Kyurem (Pokémon)",
+          "revid": 4610478,
+          "quote": "{{Availability/Entry1|v=Expansion Pass|color={{Isle of Armor color}}|t={{Crown Tundra color dark}}|link=Pokémon Sword and Shield Expansion Pass|area=[[Max Lair]] ([[Dynamax Adventure]]) ([[List of in-game event Pokémon in Pokémon Sword and Shield#Kyurem|Only one]])}}"
+        },
+        {
+          "title": "DNA Splicers",
+          "revid": 4561792,
+          "quote": "| {{gameabbrev8|SwSh}}\n| [[Stow-on-Side]] (from the bargain shop keeper, if the player owns a Kyurem)"
+        }
+      ]
+    },
+    {
+      "id": "fx-055",
+      "slug": "kyurem-black",
+      "kind": "includeGames",
+      "speciesId": 646,
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "dlc": "the-indigo-disk",
+      "note": "M17-C fix: same class of bug as fx-053, for Scarlet/Violet (formGen for 'black-2-white-2' = 5 < game.gen = 9, VNEN_SLUGS lacked kyurem-black/white). Evidence: Kyurem's own species page documents it as catchable in the Indigo Disk at Dalizapa Passage (Kyurem Treat from Snacksworth); the DNA Splicers item is purchasable in BOTH Scarlet and Violet at Porto Marinada once the player owns a Kyurem, no version split for either fact. The VERSION split (White Kyurem exclusive to Scarlet, Black Kyurem exclusive to Violet, each trade-only in the other) is modeled separately by src/lib/exclusives.ts against src/data/species/version-exclusives.json's scarlet-violet family rows -- this row only establishes that the FORM EXISTS and is reachable in both games (a prerequisite the exclusivity resolver needs formsForGame/existsInGame-adjacent facts for; it does not itself decide exclusivity).",
+      "sources": [
+        {
+          "title": "Kyurem (Pokémon)",
+          "revid": 4610478,
+          "quote": "{{Availability/Entry1|v=The Hidden Treasure of Area Zero|color={{Teal Mask color light}}|t={{Indigo Disk color}}|link=The Hidden Treasure of Area Zero|area=[[Dalizapa Passage]], after receiving the [[Kyurem Treat]] from [[Snacksworth]] ([[List of in-game event Pokémon in Pokémon Scarlet and Violet#Kyurem|Only one]])}}"
+        },
+        {
+          "title": "DNA Splicers",
+          "revid": 4561792,
+          "quote": "| {{gameabbrev9|SV}}\n| [[Porto Marinada]] (from an auction, if the player owns a Kyurem)"
+        }
+      ]
+    },
+    {
+      "id": "fx-056",
+      "slug": "kyurem-white",
+      "kind": "includeGames",
+      "speciesId": 646,
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "dlc": "the-indigo-disk",
+      "note": "M17-C fix: same diagnosis and evidence as fx-055 (kyurem-black), for the other fusion forme -- see fx-054's note for why Black/White share identical per-game availability facts.",
+      "sources": [
+        {
+          "title": "Kyurem (Pokémon)",
+          "revid": 4610478,
+          "quote": "{{Availability/Entry1|v=The Hidden Treasure of Area Zero|color={{Teal Mask color light}}|t={{Indigo Disk color}}|link=The Hidden Treasure of Area Zero|area=[[Dalizapa Passage]], after receiving the [[Kyurem Treat]] from [[Snacksworth]] ([[List of in-game event Pokémon in Pokémon Scarlet and Violet#Kyurem|Only one]])}}"
+        },
+        {
+          "title": "DNA Splicers",
+          "revid": 4561792,
+          "quote": "| {{gameabbrev9|SV}}\n| [[Porto Marinada]] (from an auction, if the player owns a Kyurem)"
+        }
+      ]
+    },
+    {
+      "id": "fx-057",
+      "slug": "necrozma-dawn",
+      "kind": "includeGames",
+      "speciesId": 800,
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "dlc": "the-crown-tundra",
+      "note": "M17-C fix: same class of bug as fx-053 (Kyurem), found for Necrozma Dawn Wings during the same audit -- registry.json's necrozma-dawn (introducedVersionGroup 'ultra-sun-ultra-moon', Gen VII) has no includeGames row and, unlike its sibling necrozma-dusk, no verifiedNoExceptionNeeded entry either, so it was invisible under Sword/Shield despite Necrozma itself being catchable there. This contradicted version-exclusives.json's scarlet-violet family row for necrozma-dawn (`{{Vexscvi|0800|Necrozma|no|yes|form=-Dawn Wings}}`, context dlc:the-indigo-disk). Evidence: Necrozma's own species page documents the Crown Tundra's Max Lair quest 'They Came From The Ultra Beyond!' as its Sword/Shield catch method; the N-Lunarizer item (fuses Necrozma with Lunala into Dawn Wings Necrozma) is purchasable in BOTH Sword and Shield at Stow-on-Side once the player owns a Necrozma, no version split.",
+      "sources": [
+        {
+          "title": "Necrozma (Pokémon)",
+          "revid": 4616408,
+          "quote": "{{Availability/Entry1|v=Expansion Pass|color={{Isle of Armor color}}|t={{Crown Tundra color dark}}|link=Pokémon Sword and Shield Expansion Pass|area=[[Max Lair]] ([[Dynamax Adventure]]) ([[List of in-game event Pokémon in Pokémon Sword and Shield#Necrozma|Only one]], requires unlocking the '''They Came From The Ultra Beyond!''' adventure)}}"
+        },
+        {
+          "title": "N-Lunarizer",
+          "revid": 4499806,
+          "quote": "| {{gameabbrev8|SwSh}}\n| [[Stow-on-Side]] (from the bargain shop keeper, if the player owns a {{p|Necrozma}})"
+        }
+      ]
+    },
+    {
+      "id": "fx-058",
+      "slug": "necrozma-dawn",
+      "kind": "includeGames",
+      "speciesId": 800,
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "dlc": "the-indigo-disk",
+      "note": "M17-C fix: same class of bug as fx-057, for Scarlet/Violet. Evidence: Necrozma's own species page documents the Indigo Disk's Socarrat Trail (Necrozma Treat from Snacksworth) as its Scarlet/Violet catch method; the N-Lunarizer item is purchasable in BOTH Scarlet and Violet at Porto Marinada once the player owns a Necrozma, no version split. The VERSION split (Dusk Mane exclusive to Scarlet, Dawn Wings exclusive to Violet, each trade-only in the other) is modeled separately by src/lib/exclusives.ts against version-exclusives.json's scarlet-violet family rows, the same relationship fx-055's note describes for Kyurem.",
+      "sources": [
+        {
+          "title": "Necrozma (Pokémon)",
+          "revid": 4616408,
+          "quote": "{{Availability/Entry1|v=The Hidden Treasure of Area Zero|color={{Teal Mask color light}}|t={{Indigo Disk color}}|link=The Hidden Treasure of Area Zero|area=[[Socarrat Trail]], after receiving the [[Necrozma Treat]] from [[Snacksworth]] ([[List of in-game event Pokémon in Pokémon Scarlet and Violet#Necrozma|Only one]])}}"
+        },
+        {
+          "title": "N-Lunarizer",
+          "revid": 4499806,
+          "quote": "| {{gameabbrev9|SV}}\n| [[Porto Marinada]] (from an auction, if the player owns a {{p|Necrozma}})"
+        }
+      ]
+    },
+    {
+      "id": "fx-059",
+      "slug": "necrozma-dusk",
+      "kind": "includeGames",
+      "speciesId": 800,
+      "games": [
+        "sword",
+        "shield"
+      ],
+      "dlc": "the-crown-tundra",
+      "note": "M17-C symmetry fix: necrozma-dusk already resolved to available under Sword/Shield/Scarlet/Violet BEFORE this row, but only as an accidental side effect of the pre-existing 'necrozma-dusk' verifiedNoExceptionNeeded entry below -- that entry's own citation/rationale is about INTRA-Generation-VII ordering ('Ultra Sun/Ultra Moon is the first game of the pair, so no earlier same-generation exclusion applies'), which has nothing to do with vgReachable's SEPARATE cross-generation branch that actually gates Sword/Shield/Scarlet/Violet reachability (both branches happen to consult the same VNEN_SLUGS set, so the VNEN entry passed BOTH checks even though only one was ever deliberately verified). necrozma-dawn had no such entry at all and was correctly caught as a bug (fx-057/fx-058); this row gives necrozma-dusk its OWN dedicated, independently-cited fact for the Sword/Shield/Crown-Tundra inheritance specifically, symmetric with its sibling, rather than continuing to rely on an unrelated citation's incidental reach. The pre-existing verifiedNoExceptionNeeded entry is left untouched (still correct for the USUM-vs-Sun/Moon fact it was actually written for).",
+      "sources": [
+        {
+          "title": "Necrozma (Pokémon)",
+          "revid": 4616408,
+          "quote": "{{Availability/Entry1|v=Expansion Pass|color={{Isle of Armor color}}|t={{Crown Tundra color dark}}|link=Pokémon Sword and Shield Expansion Pass|area=[[Max Lair]] ([[Dynamax Adventure]]) ([[List of in-game event Pokémon in Pokémon Sword and Shield#Necrozma|Only one]], requires unlocking the '''They Came From The Ultra Beyond!''' adventure)}}"
+        },
+        {
+          "title": "N-Solarizer",
+          "revid": 4499805,
+          "quote": "| {{gameabbrev8|SwSh}}\n| [[Stow-on-Side]] (from the bargain shop keeper, if the player owns a {{p|Necrozma}})"
+        }
+      ]
+    },
+    {
+      "id": "fx-060",
+      "slug": "necrozma-dusk",
+      "kind": "includeGames",
+      "speciesId": 800,
+      "games": [
+        "scarlet",
+        "violet"
+      ],
+      "dlc": "the-indigo-disk",
+      "note": "M17-C symmetry fix: see fx-059's note for why necrozma-dusk gets its own dedicated row despite already passing via the pre-existing verifiedNoExceptionNeeded entry. Evidence for Scarlet/Violet specifically: Necrozma's own species page documents the Indigo Disk's Socarrat Trail (Necrozma Treat from Snacksworth); the N-Solarizer item (fuses Necrozma with Solgaleo into Dusk Mane Necrozma) is purchasable in BOTH Scarlet and Violet at Porto Marinada once the player owns a Necrozma, no version split -- the Dusk Mane/Scarlet vs Dawn Wings/Violet exclusivity split is modeled separately by src/lib/exclusives.ts, per fx-058's note.",
+      "sources": [
+        {
+          "title": "Necrozma (Pokémon)",
+          "revid": 4616408,
+          "quote": "{{Availability/Entry1|v=The Hidden Treasure of Area Zero|color={{Teal Mask color light}}|t={{Indigo Disk color}}|link=The Hidden Treasure of Area Zero|area=[[Socarrat Trail]], after receiving the [[Necrozma Treat]] from [[Snacksworth]] ([[List of in-game event Pokémon in Pokémon Scarlet and Violet#Necrozma|Only one]])}}"
+        },
+        {
+          "title": "N-Solarizer",
+          "revid": 4499805,
+          "quote": "| {{gameabbrev9|SV}}\n| [[Porto Marinada]] (from an auction, if the player owns a {{p|Necrozma}})"
+        }
+      ]
     }
   ],
   "verifiedNoExceptionNeeded": [

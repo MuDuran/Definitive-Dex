@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
-import { DexGrid, type DexGridFormInfo } from "@/components/DexGrid";
+import { DexGrid, type DexGridFormInfo, type ExclusivityStatus } from "@/components/DexGrid";
 import { DexTabs } from "@/components/DexTabs";
 import { TmList } from "@/components/gen/TmList";
 import { movesForGame, zaMovesForGame } from "@/lib/moves";
@@ -9,6 +9,7 @@ import { typesForGen } from "@/lib/type-chart";
 import { GENERATIONS, resolveGame, gameQuery, type Generation, type Game } from "@/lib/games";
 import { POKEDEX_REGION_KEY, resolveDex, DEX_DATA, type PokedexId } from "@/lib/dex";
 import { primaryFormForDex, formData, formSpriteForGame, formLabel } from "@/lib/forms";
+import { exclusivityForGame } from "@/lib/exclusives";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
 
@@ -35,6 +36,25 @@ function buildFormInfo(pokedex: PokedexId, game: Game, gen: number, locale: "en"
   return info;
 }
 
+// M17-C: per-entry species-level exclusivity STATUS for the arriving
+// dex, resolved server-side against the entry's own PRIMARY form slug
+// (per-entry, not species-wide) -- so a species whose primary form
+// differs per game (Basculin's Galar card, C2) reports the status of
+// the form actually shown on the card, matching the detail page's own
+// per-form resolution. Only species with a non-null status are included
+// (a plain Record, same shape/reasoning as buildFormInfo's hand-off:
+// DexGrid/PokemonCard must never import src/lib/exclusives.ts or its
+// data file themselves).
+function buildExclusivity(pokedex: PokedexId, game: Game, formInfo: Record<number, DexGridFormInfo>): Record<number, ExclusivityStatus> {
+  const map: Record<number, ExclusivityStatus> = {};
+  for (const entry of DEX_DATA[pokedex]) {
+    const formSlug = formInfo[entry.id]?.formSlug ?? "base";
+    const status = exclusivityForGame(entry.id, game, formSlug)?.status;
+    if (status) map[entry.id] = status;
+  }
+  return map;
+}
+
 // Regional dex page: the Pokédex grid, TM/HM table, and link cards to
 // the moves catalog and type chart subpages.
 export default async function GenPage(
@@ -53,6 +73,7 @@ export default async function GenPage(
   const activeDex = resolveDex(activeGame, search.dex);
 
   const t = await getTranslations();
+  const dexFormInfo = buildFormInfo(activeDex, activeGame, gen, locale as "en" | "pt");
 
   const moveCount =
     activeGame.moveSchema === "real-time" ? zaMovesForGame(activeGame).length : movesForGame(activeGame).length;
@@ -108,7 +129,8 @@ export default async function GenPage(
         gen={gen}
         pokedex={activeDex}
         game={activeGame}
-        formInfo={buildFormInfo(activeDex, activeGame, gen, locale as "en" | "pt")}
+        formInfo={dexFormInfo}
+        exclusivity={buildExclusivity(activeDex, activeGame, dexFormInfo)}
       />
 
       <TmList game={activeGame} />
