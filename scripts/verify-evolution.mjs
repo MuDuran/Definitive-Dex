@@ -1801,12 +1801,20 @@ async function runNamedCases() {
   {
     const { chain } = await getChainForSpeciesId(349);
 
-    const rubySapphire = findStage(filterChainForGen(chain, 3, "ruby-sapphire", "hoenn", "ruby-sapphire"), 350);
-    check(
-      "Milotic: Ruby/Sapphire unchanged -- beauty (Contests/Pokéblocks exist)",
-      rubySapphire?.method?.kind === "beauty" && rubySapphire.alternatives === undefined,
-      JSON.stringify(rubySapphire)
-    );
+    // M17-A: the 5th argument is a GameId (see filterChainForGen's own
+    // signature), not the version-group name -- "ruby-sapphire" was the
+    // combined GameId before the split; "ruby"/"sapphire" are the real
+    // GameIds now (the 3rd argument, versionGroupName, is unaffected by
+    // the split). Reviewer fix: the check's label claims "Ruby/Sapphire"
+    // but only exercised "ruby" -- loop over both so the label is true.
+    for (const gameId of ["ruby", "sapphire"]) {
+      const rubySapphire = findStage(filterChainForGen(chain, 3, "ruby-sapphire", "hoenn", gameId), 350);
+      check(
+        `Milotic: ${gameId === "ruby" ? "Ruby" : "Sapphire"} unchanged -- beauty (Contests/Pokéblocks exist)`,
+        rubySapphire?.method?.kind === "beauty" && rubySapphire.alternatives === undefined,
+        JSON.stringify(rubySapphire)
+      );
+    }
 
     const bdsp = findStage(
       filterChainForGen(chain, 8, "brilliant-diamond-shining-pearl", "sinnoh", "brilliant-diamond", BDSP_NATIONAL_CAP_IDS),

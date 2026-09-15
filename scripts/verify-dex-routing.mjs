@@ -29,11 +29,21 @@
 //      back to that generation's default).
 //   7. For every generation in GENERATIONS: resolveGame(gen, undefined)
 //      === getDefaultGame(gen) (same Game object).
+//   8. M17-A: getGame("ruby-sapphire") === getGame("ruby") by object
+//      IDENTITY -- the actual proof of the pinned legacy alias for the
+//      combined GameId this milestone split into "ruby"/"sapphire"
+//      (fails if LEGACY_GAME_ID_ALIASES is emptied). resolveGame(3,
+//      "ruby-sapphire") === getGame("ruby") is also asserted, but as a
+//      regression pin on resolveGame's plumbing, not independent proof
+//      of the alias: gen 3's default game IS Ruby, so that comparison
+//      cannot distinguish the alias firing from resolveGame's ordinary
+//      unknown-id-falls-back-to-default behavior. Also: "ruby-sapphire"
+//      no longer appears as a real GameId in GAMES.
 //
 // A mutation test (flip resolveDex's `includes` check to always-true) is
 // expected to fail check set 1 -- see docs/HANDOFF.md's M11-d notes.
 
-import { GAMES, GENERATIONS, resolveGame, gameQuery, getDefaultGame } from "@/lib/games.ts";
+import { GAMES, GENERATIONS, resolveGame, gameQuery, getDefaultGame, getGame } from "@/lib/games.ts";
 import { dexMembershipsForGame, requestedDexForGame, resolveDex } from "@/lib/dex.ts";
 
 let failures = 0;
@@ -157,6 +167,40 @@ check(
   'resolveGame(8, "legends-arceus").id === "legends-arceus"',
   resolveGame(8, "legends-arceus").id === "legends-arceus",
   resolveGame(8, "legends-arceus").id
+);
+
+// M17-A: Ruby/Sapphire split pinned legacy alias. "ruby-sapphire" was the
+// combined GameId before this split (see games.ts's GAMES array comment
+// and its LEGACY_GAME_ID_ALIASES map) -- any link/bookmark shipped with
+// `?game=ruby-sapphire` must keep resolving to Ruby, not silently fall
+// back to gen 3's default game. The FIRST check below is the actual proof
+// of the alias: getGame("ruby-sapphire") === getGame("ruby") by object
+// IDENTITY (not just `.id` equality, which a coincidental same-id-different-
+// object bug could still pass) -- mutation-tested by the reviewer: emptying
+// LEGACY_GAME_ID_ALIASES makes only this check fail. The SECOND check,
+// resolveGame(3, "ruby-sapphire") === getGame("ruby"), cannot by
+// construction distinguish the alias firing from resolveGame's ordinary
+// unknown-id-falls-back-to-default behavior, because gen 3's default game
+// IS this same Ruby object -- emptying LEGACY_GAME_ID_ALIASES does not
+// fail it, since resolveGame() falls through to getDefaultGame(3) and
+// lands on the identical object either way. It is kept anyway as a
+// regression pin on resolveGame's own plumbing (it still must return the
+// right object for this input), not as independent evidence the alias
+// exists -- that burden falls entirely on the first check.
+const rubyGame = getGame("ruby");
+check(
+  'getGame("ruby-sapphire") === getGame("ruby") (legacy alias, same object)',
+  getGame("ruby-sapphire") === rubyGame,
+  getGame("ruby-sapphire")?.id
+);
+check(
+  'resolveGame(3, "ruby-sapphire") === getGame("ruby") (legacy alias via resolveGame, same object)',
+  resolveGame(3, "ruby-sapphire") === rubyGame,
+  resolveGame(3, "ruby-sapphire")?.id
+);
+check(
+  'GameId "ruby-sapphire" no longer appears in GAMES (replaced by "ruby" + "sapphire")',
+  !GAMES.some((g) => g.id === "ruby-sapphire") && GAMES.some((g) => g.id === "ruby") && GAMES.some((g) => g.id === "sapphire")
 );
 
 for (const gen of GENERATIONS) {

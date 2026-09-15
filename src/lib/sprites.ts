@@ -133,7 +133,12 @@ const GAME_SPRITE_KEY: Partial<Record<GameId, SpriteKey>> = {
   gold: "gold",
   silver: "silver",
   crystal: "crystal",
-  "ruby-sapphire": "ruby-sapphire",
+  // M17-A: Ruby and Sapphire were split into two GameIds; both still
+  // share the one "ruby-sapphire" sprite key (a PokeAPI generation-key
+  // bucket, not a GameId) the same way diamond/pearl share "diamond-pearl"
+  // below.
+  ruby: "ruby-sapphire",
+  sapphire: "ruby-sapphire",
   emerald: "emerald",
   firered: "firered-leafgreen",
   leafgreen: "firered-leafgreen",

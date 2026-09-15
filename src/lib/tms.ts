@@ -133,7 +133,9 @@ const ALL_GAME_IDS_TOTALITY_CHECK: Record<GameId, true> = {
   gold: true,
   silver: true,
   crystal: true,
-  "ruby-sapphire": true,
+  // M17-A: Ruby and Sapphire split into two GameIds.
+  ruby: true,
+  sapphire: true,
   emerald: true,
   firered: true,
   leafgreen: true,

@@ -604,7 +604,10 @@ const HARD_GAMES = [
   { id: "gold", versionGroupName: "gold-silver", gen: 2 },
   { id: "silver", versionGroupName: "gold-silver", gen: 2 },
   { id: "crystal", versionGroupName: "crystal", gen: 2 },
-  { id: "ruby-sapphire", versionGroupName: "ruby-sapphire", gen: 3 },
+  // M17-A: Ruby and Sapphire split into two GameIds, both still sharing
+  // the "ruby-sapphire" version group/versionGroupName.
+  { id: "ruby", versionGroupName: "ruby-sapphire", gen: 3 },
+  { id: "sapphire", versionGroupName: "ruby-sapphire", gen: 3 },
   { id: "emerald", versionGroupName: "emerald", gen: 3 },
   { id: "firered", versionGroupName: "firered-leafgreen", gen: 3 },
   { id: "leafgreen", versionGroupName: "firered-leafgreen", gen: 3 },
@@ -1050,12 +1053,14 @@ if (regionMatch) {
     // Bulbapedia-cited, that Generation III's OWN games hold Deoxys in
     // exactly ONE forme each with NO in-game way to switch at all (only
     // by trading to a different Gen III game); onlyFormInGame collapses
-    // formsForGame(386, ruby-sapphire) to ["base"] specifically because
-    // that fact is real, not a resolver bug. Every OTHER form-bearing
-    // game in this generic sweep genuinely has >= 1 switchable form, so
-    // this stays a single, individually-justified exemption rather than
-    // loosening the check itself.
-    if (game.id === "ruby-sapphire") continue;
+    // formsForGame(386, ruby)/formsForGame(386, sapphire) to ["base"]
+    // specifically because that fact is real, not a resolver bug. Every
+    // OTHER form-bearing game in this generic sweep genuinely has >= 1
+    // switchable form, so this stays a single, individually-justified
+    // exemption rather than loosening the check itself. (M17-A: Ruby and
+    // Sapphire were split from one combined GameId into two -- both are
+    // exempted here, same fact for each.)
+    if (game.id === "ruby" || game.id === "sapphire") continue;
     // M16b-C review round 2 (F5) exemption: Brilliant Diamond/Shining
     // Pearl's only 2 dex-forms species are Wormadam (sandy/trash cloaks,
     // registry introducedVersionGroup "diamond-pearl") and Cherrim
@@ -1084,16 +1089,18 @@ if (regionMatch) {
     );
   }
   // Ruby/Sapphire's own exempted fact, asserted positively rather than
-  // just skipped above: it must resolve to EXACTLY ["base"] for Deoxys,
+  // just skipped above: each must resolve to EXACTLY ["base"] for Deoxys,
   // never an empty array (that would mean the species vanished from the
   // resolver) and never a multi-forme switch (that would mean the Gen
   // III per-game default/onlyFormInGame restriction silently broke).
-  {
-    const rsGame = LIVE_GAMES.find((g) => g.id === "ruby-sapphire");
+  // M17-A: checked for both split GameIds (previously one combined
+  // "ruby-sapphire" id).
+  for (const gameId of ["ruby", "sapphire"]) {
+    const rsGame = LIVE_GAMES.find((g) => g.id === gameId);
     if (rsGame) {
       const deoxysForms = formsForGame(386, rsGame);
       check(
-        "ruby-sapphire: formsForGame(Deoxys) == [\"base\"] exactly (onlyFormInGame, no in-game switch -- fx-001)",
+        `${gameId}: formsForGame(Deoxys) == ["base"] exactly (onlyFormInGame, no in-game switch -- fx-001)`,
         deoxysForms.length === 1 && deoxysForms[0] === "base",
         JSON.stringify(deoxysForms)
       );
@@ -1716,11 +1723,17 @@ if (regionMatch) {
   const R2_EXEMPT_PAIRS = new Set([
     "tauros-paldea-blaze-breed@violet",
     "tauros-paldea-aqua-breed@scarlet",
-    "deoxys-attack@ruby-sapphire",
+    // M17-A: Ruby and Sapphire split into two GameIds -- each of Deoxys's
+    // exemptions now needs its own pair entry (was one "ruby-sapphire"
+    // entry per forme before the split).
+    "deoxys-attack@ruby",
+    "deoxys-attack@sapphire",
     "deoxys-attack@emerald",
-    "deoxys-defense@ruby-sapphire",
+    "deoxys-defense@ruby",
+    "deoxys-defense@sapphire",
     "deoxys-defense@emerald",
-    "deoxys-speed@ruby-sapphire",
+    "deoxys-speed@ruby",
+    "deoxys-speed@sapphire",
     // fx-023: data debuted in x-y but not legitimately obtainable until
     // Legends: Z-A -- excluded from every game between (x/y/omega-ruby/
     // alpha-sapphire/sun/moon/ultra-sun/ultra-moon/sword/shield/

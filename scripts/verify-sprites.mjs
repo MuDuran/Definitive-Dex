@@ -687,7 +687,10 @@ const GAME_SPRITE_KEY = {
   gold: "gold",
   silver: "silver",
   crystal: "crystal",
-  "ruby-sapphire": "ruby-sapphire",
+  // M17-A: Ruby and Sapphire split into two GameIds, both still sharing
+  // the "ruby-sapphire" sprite key (mirrors sprites.ts's own comment).
+  ruby: "ruby-sapphire",
+  sapphire: "ruby-sapphire",
   emerald: "emerald",
   firered: "firered-leafgreen",
   leafgreen: "firered-leafgreen",

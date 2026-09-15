@@ -21,7 +21,8 @@ export type GameId =
   | "gold"
   | "silver"
   | "crystal"
-  | "ruby-sapphire"
+  | "ruby"
+  | "sapphire"
   | "emerald"
   | "firered"
   | "leafgreen"
@@ -477,15 +478,42 @@ export const GAMES: Game[] = [
     versionGroupName: "crystal",
     flavorVersions: ["crystal"]
   },
+  // M17-A: Ruby and Sapphire were previously registered as one combined
+  // "ruby-sapphire" GameId (matching the shared PokeAPI version group).
+  // User decision 2026-09-15 split them into two selectable games so the
+  // upcoming version-exclusives feature (M17-B/C) can badge species that
+  // are exclusive to one of the pair (e.g. Seedot vs Lotad) -- something a
+  // single combined game id cannot represent. Both entries are otherwise
+  // identical to the old combined one (same dex, capabilities, version
+  // group id/name) and differ only in `id` and `flavorVersions`.
+  // `versionGroupName`/`versionGroupId` stay "ruby-sapphire"/5 on both --
+  // that's the PokeAPI version-group these two games share, not a GameId,
+  // and every version-group-keyed file (TM data, sprite bucket, evolution
+  // `version_group` matching) is untouched by this split.
+  //
+  // Legacy alias: `getGame("ruby-sapphire")` below still resolves (to this
+  // Ruby entry) so any link/bookmark using the old combined id
+  // (`?game=ruby-sapphire`) keeps working after this split -- pinned by
+  // scripts/verify-dex-routing.mjs.
   {
-    id: "ruby-sapphire",
+    id: "ruby",
     gen: 3,
     region: "hoenn",
     pokedexes: ["hoenn"],
     capabilities: DEFAULT_CAPS,
     versionGroupId: 5,
     versionGroupName: "ruby-sapphire",
-    flavorVersions: ["ruby", "sapphire"]
+    flavorVersions: ["ruby"]
+  },
+  {
+    id: "sapphire",
+    gen: 3,
+    region: "hoenn",
+    pokedexes: ["hoenn"],
+    capabilities: DEFAULT_CAPS,
+    versionGroupId: 5,
+    versionGroupName: "ruby-sapphire",
+    flavorVersions: ["sapphire"]
   },
   {
     id: "emerald",
@@ -902,8 +930,23 @@ export function getGamesByGen(gen: Generation): Game[] {
   return GAMES.filter((g) => g.gen === gen);
 }
 
+// M17-A legacy alias: "ruby-sapphire" was the combined GameId before this
+// split (see the GAMES array comment above) and shipped in URLs as
+// `?game=ruby-sapphire`. Those links must keep resolving rather than
+// silently falling back to gen 3's default game, so the old id is mapped
+// to the new Ruby entry here -- not by keeping "ruby-sapphire" in GameId/
+// GAMES. resolveGame() calls this function, so `?game=ruby-sapphire` is
+// aliased for it too. Pinned by scripts/verify-dex-routing.mjs.
+const LEGACY_GAME_ID_ALIASES: Record<string, GameId> = {
+  "ruby-sapphire": "ruby"
+};
+
 export function getGame(id: string | null | undefined): Game | undefined {
-  return GAMES.find((g) => g.id === id);
+  // Object.hasOwn (not `id in LEGACY_GAME_ID_ALIASES`) so a lookup for an
+  // inherited Object.prototype key (e.g. "toString", "constructor") can
+  // never spuriously take the alias branch.
+  const resolvedId = id != null && Object.hasOwn(LEGACY_GAME_ID_ALIASES, id) ? LEGACY_GAME_ID_ALIASES[id] : id;
+  return GAMES.find((g) => g.id === resolvedId);
 }
 
 export function getDefaultGame(gen: Generation): Game {

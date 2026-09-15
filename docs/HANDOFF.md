@@ -18,9 +18,21 @@ delta not counted in the 66 above since that check is entirely absent
 offline rather than a labelled skip). `npm run
 verify:seeders`, `npm run lint`, `npx tsc --noEmit`, `npm run build`, and
 `git diff --check` are all green too (re-run live 2026-09-13). **Generations I–IX
-are shipped, 37 games incl. Scarlet, Violet and Legends: Z-A.** Phase 2's
+are shipped, 38 games incl. Scarlet, Violet and Legends: Z-A.** Phase 2's
 remaining scope is M16 (regional/alternate forms + final polish) and M17
 (version exclusives), then the UI revamp.
+
+**M17-A update (2026-09-15):** the combined `ruby-sapphire` game was split
+into two selectable games, `ruby` and `sapphire` (38 games total as of this
+change) — version exclusives need to badge species exclusive to one member
+of a pair, which a single combined game id can't represent. The full M17-A
+session record (commit, every file touched, gate output) lands with M17-D.
+The old `?game=ruby-sapphire` URL still works: it is a documented legacy
+alias (`getGame`'s `LEGACY_GAME_ID_ALIASES` in `src/lib/games.ts`) that
+resolves to the `ruby` entry, pinned by `scripts/verify-dex-routing.mjs`.
+`versionGroupName`/`versionGroupId` ("ruby-sapphire"/5) are unchanged and
+still shared by both new games — only the previously-combined GameId
+split, not the underlying PokeAPI version group.
 
 **Note on production verification:** the first spot-check after a push can
 hit the *previous* deployment with `Age: 0` and no cache header to give it
@@ -66,8 +78,9 @@ showed as Fairy in Red — it was Normal until Gen VI.
 
 **Stack:** Next.js 16 (App Router, typed routes, `src/proxy.ts` instead of
 middleware), React 19, Tailwind 4 (CSS-first `@theme`), next-intl v4 (en +
-pt-BR), TanStack Query v5. Scope: Generations I–IX, 37 games (Scarlet,
-Violet, and Legends: Z-A all included as of M15).
+pt-BR), TanStack Query v5. Scope: Generations I–IX, 38 games (Scarlet,
+Violet, and Legends: Z-A all included as of M15; Ruby and Sapphire split
+into two selectable games as of M17-A).
 
 ## Non-negotiable working rules
 

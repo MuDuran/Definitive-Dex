@@ -23,13 +23,15 @@
       "kind": "perGameDefault",
       "speciesId": 386,
       "defaults": {
-        "ruby-sapphire": "base",
+        "ruby": "base",
+        "sapphire": "base",
         "firered": "deoxys-attack",
         "leafgreen": "deoxys-defense",
         "emerald": "deoxys-speed"
       },
       "onlyFormInGame": {
-        "ruby-sapphire": "base",
+        "ruby": "base",
+        "sapphire": "base",
         "firered": "deoxys-attack",
         "leafgreen": "deoxys-defense",
         "emerald": "deoxys-speed"

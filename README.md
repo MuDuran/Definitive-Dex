@@ -11,11 +11,11 @@ Live at **<https://definitive-dex.vercel.app>**.
 
 ## Scope
 
-**Generations I–IX, 37 games**, English + pt-BR:
+**Generations I–IX, 38 games**, English + pt-BR:
 
 - **Gen I** — Red, Blue, Yellow
 - **Gen II** — Gold, Silver, Crystal
-- **Gen III** — Ruby & Sapphire (one combined entry), Emerald, FireRed, LeafGreen
+- **Gen III** — Ruby, Sapphire, Emerald, FireRed, LeafGreen
 - **Gen IV** — Diamond, Pearl, Platinum, HeartGold, SoulSilver
 - **Gen V** — Black, White, Black 2, White 2
 - **Gen VI** — X, Y, Omega Ruby, Alpha Sapphire

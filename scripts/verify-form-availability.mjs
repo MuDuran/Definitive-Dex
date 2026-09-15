@@ -1448,10 +1448,13 @@ if (OFFLINE) {
     // above all passed with `fx-001.defaults["ruby-sapphire"]` mutated to
     // "deoxys-attack", because nothing ever compared the row's DATA against
     // its own cited quote. Same R9 precedent as fe-032/033's pinned methods.
+    // M17-A: Ruby and Sapphire split into two GameIds -- fx-001.defaults/
+    // onlyFormInGame now key the combined-game fact under BOTH "ruby" and
+    // "sapphire" instead of one "ruby-sapphire" key.
     {
       const fx001 = exceptions.rows.find((r) => r.id === "fx-001");
-      const expectedDefaults = { "ruby-sapphire": "base", firered: "deoxys-attack", leafgreen: "deoxys-defense", emerald: "deoxys-speed" };
-      check("R-M16b2: fx-001.defaults == {ruby-sapphire:base, firered:deoxys-attack, leafgreen:deoxys-defense, emerald:deoxys-speed}",
+      const expectedDefaults = { ruby: "base", sapphire: "base", firered: "deoxys-attack", leafgreen: "deoxys-defense", emerald: "deoxys-speed" };
+      check("R-M16b2: fx-001.defaults == {ruby:base, sapphire:base, firered:deoxys-attack, leafgreen:deoxys-defense, emerald:deoxys-speed}",
         JSON.stringify(fx001?.defaults) === JSON.stringify(expectedDefaults), JSON.stringify(fx001?.defaults));
       check("R-M16b2: fx-001.onlyFormInGame == fx-001.defaults (every Gen III game holds exactly the one default form)",
         JSON.stringify(fx001?.onlyFormInGame) === JSON.stringify(expectedDefaults), JSON.stringify(fx001?.onlyFormInGame));
