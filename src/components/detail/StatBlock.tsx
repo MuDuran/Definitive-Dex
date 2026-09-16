@@ -14,10 +14,13 @@ interface StatRow {
 
 export async function StatBlock({
   stats,
-  gen
+  gen,
+  compact = false,
 }: {
   stats: Gen1Stats | ModernStats;
   gen: number;
+  /** Render the rows inline when the caller already owns the panel. */
+  compact?: boolean;
 }) {
   const t = await getTranslations("detail");
 
@@ -28,7 +31,7 @@ export async function StatBlock({
           { label: t("attack"), value: stats.atk },
           { label: t("defense"), value: stats.def },
           { label: t("special"), value: stats.spc },
-          { label: t("speed"), value: stats.spe }
+          { label: t("speed"), value: stats.spe },
         ]
       : [
           { label: t("hp"), value: stats.hp },
@@ -36,12 +39,20 @@ export async function StatBlock({
           { label: t("defense"), value: stats.def },
           { label: t("specialAttack"), value: stats.spa },
           { label: t("specialDefense"), value: stats.spd },
-          { label: t("speed"), value: stats.spe }
+          { label: t("speed"), value: stats.spe },
         ];
 
   return (
-    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-ink">{t("statsTitle")}</h2>
+    <section
+      className={
+        compact
+          ? ""
+          : "mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm"
+      }
+    >
+      {!compact && (
+        <h2 className="text-lg font-semibold text-ink">{t("statsTitle")}</h2>
+      )}
 
       <div className="mt-4 space-y-2.5">
         {rows.map((row) => (
