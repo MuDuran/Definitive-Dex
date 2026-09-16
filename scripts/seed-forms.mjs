@@ -26,10 +26,17 @@
 // gen8->gen9 hidden-ability changes, e.g. growlithe-hisui H Justified (g8)
 // -> Rock Head (g9)).
 //
+// M18-5: after the per-gen ability rule above resolves gen9, a final
+// override pass (applyAbilityPinsOverride, called from main()) re-applies
+// scripts/fixtures/forms-ability-pins-2026-09-13.json's `correctedFromShowdown`
+// pins for 5 Z-A Mega rows whose Showdown chain entry (at the pinned
+// SHOWDOWN_SHA) still inherits the wrong ability -- see that function's own
+// comment and scripts/lib/gen-config.mjs's SHOWDOWN_SHA annotation.
+//
 // Run with: npm run seed:forms (supports --dry-run, see scripts/lib/cache.mjs)
 
 import { mkdirSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHOWDOWN_SHA, SHOWDOWN_CHAIN } from "./lib/gen-config.mjs";
 import { CACHE_DIR, isDryRun, writeOut, handleSeedResult, fetchTextCached, fetchJsonCached } from "./lib/cache.mjs";
@@ -1014,6 +1021,124 @@ async function buildGenFiles(registry, chain) {
 }
 
 // ---------------------------------------------------------------------------
+// M18-5 -- final override pass: applies the M16-adjudicated ability pins
+// (scripts/fixtures/forms-ability-pins-2026-09-13.json `correctedFromShowdown`)
+// over whatever buildGenFiles's chain-walk/PokeAPI-current derivation just
+// produced for gen9. This exists because, at the pinned SHOWDOWN_SHA (see
+// scripts/lib/gen-config.mjs's comment there), Showdown's data/pokedex.ts
+// still gives these 5 Z-A Mega formes their PRECEDING Mega's ability instead
+// of their own real one (absol-mega-z/garchomp-mega-z/lucario-mega-z inherit
+// their non-Z Mega's ability; golisopod-mega/baxcalibur-mega inherit their
+// base species' ability) -- Bulbapedia's species-INFOBOX `abilitym`/
+// `abilitym2` lines say otherwise for all 5 (M16 fixture, cited per-row).
+// Re-running the fixture's own ability-name -> PokeAPI-slug resolution (the
+// same showdownAbilityNameToSlug helper every other ability in this file
+// goes through) keeps this pass honest against a live ability index rather
+// than hardcoding the already-known slugs.
+//
+// Runs AFTER buildGenFiles so it always wins regardless of which upstream
+// path (Showdown chain vs PokeAPI-current) produced the pre-override gen9
+// value; only touches genFiles[9] (the fixture is gen9/Z-A-Mega-only by
+// construction -- every entry's slug is one of the 5 rows above).
+//
+// gen9.json's on-disk shape is a plain top-level array (JSON.stringify(rows)),
+// not an object -- there is no existing `_meta`/provenance object anywhere in
+// this seeder's output to add an `abilityPinsApplied` field to, and inventing
+// one here would break every consumer that treats gen9.json as a bare
+// Array<Row> (src/data/forms/*.json's shape is load-bearing, see
+// docs/DATA-SOURCES.md). So provenance is recorded as a console log line
+// only (`abilityPinsApplied: [...]`, matching the plan's own fallback:
+// "otherwise log only and say so") -- verify-forms.mjs's new structural
+// check (section 16) instead asserts this function exists, is imported off
+// the fixture file, and is actually called, so a silently-deleted override
+// pass still fails the gate even though nothing on disk records it.
+// Exported (not called by any other project script yet) so
+// scripts/verify-forms.mjs's structural gate can unit-drive it directly
+// against a synthetic row set, rather than trusting only a source-text
+// regex -- see that gate's section 16.
+export async function applyAbilityPinsOverride(genFiles) {
+  const fixture = JSON.parse(readFileSync(join(FIXTURES_DIR, "forms-ability-pins-2026-09-13.json"), "utf8"));
+  const gen9BySlug = new Map(genFiles[9].map((r) => [r.slug, r]));
+  const applied = [];
+  for (const entry of fixture.correctedFromShowdown) {
+    const row = gen9BySlug.get(entry.slug);
+    if (!row) {
+      console.warn(`  [seed-forms] WARNING: ability-pins fixture entry "${entry.slug}" has no gen9 row to override against -- skipped`);
+      continue;
+    }
+    const before = JSON.stringify(row.abilities);
+    // Opus review note: this pass replaces the WHOLE abilities array with
+    // one non-hidden entry -- correct today because all 5 pinned rows are
+    // adjudicated (Bulbapedia infobox `abilitym`/`abilitym2`) to have
+    // exactly one non-hidden Mega ability and no hidden slot (Baxcalibur-
+    // Mega included: its citedAbility is Thermal Exchange only, dropping
+    // Showdown's extra Ice Body -- see forms-ability-pins-2026-09-13.json's
+    // own note on that row). If a FUTURE fixture entry ever needs a hidden
+    // ability alongside the pinned non-hidden one, this single-entry
+    // overwrite would silently drop it -- guarded below so that case is a
+    // loud failure, not a silent data loss, until this function is
+    // extended to carry a hidden slot too.
+    if (row.abilities.length > 1) {
+      throw new Error(`seed-forms: ability-pins override for "${entry.slug}" expected the pre-pin row to carry at most 1 ability entry, found ${row.abilities.length} (${JSON.stringify(row.abilities)}) -- this override pass only writes a single non-hidden ability and would silently drop the rest; extend applyAbilityPinsOverride to handle a hidden slot before proceeding`);
+    }
+    const pinnedSlug = await showdownAbilityNameToSlug(entry.citedAbility);
+    row.abilities = [{ name: pinnedSlug, isHidden: false }];
+    applied.push(entry.slug);
+    console.log(`  [seed-forms] ability pin applied: ${entry.slug} ${before} -> ${JSON.stringify(row.abilities)} (Bulbapedia "${entry.bulbapediaTitle}" revid ${entry.revid})`);
+  }
+  console.log(`[seed-forms] abilityPinsApplied (${applied.length}/${fixture.correctedFromShowdown.length}): ${JSON.stringify(applied)} (fixture: forms-ability-pins-2026-09-13.json)`);
+  return applied;
+}
+
+// M18-5 (coordinator amendment) -- registry-wide baseForm override pass,
+// driven directly off the two cited fixtures verify-forms.mjs already
+// merges into its own EXPECTED_BASE_FORM_ROWS (forms-baseform-2026-09-14.json:
+// floette-mega, meowstic-female-mega; forms-baseform-2026-09-15.json:
+// urshifu-rapid-strike-gmax, toxtricity-low-key-gmax).
+//
+// BASE_FORM_OVERRIDES above (a hand-maintained slug->value map applied
+// inline inside buildBattleForms, for mega/primal/gigantamax rows alike)
+// already derives floette-mega and meowstic-female-mega correctly -- that
+// mechanism is untouched. It was NEVER given entries for the two
+// gigantamax rows, though (nothing else in this file adds baseForm to a
+// gigantamax-kind row), which is exactly the gap a real re-seed exposed:
+// registry.json shipped urshifu-rapid-strike-gmax/toxtricity-low-key-gmax
+// with baseForm (added by hand alongside M18-2/M18-3's registry.ts changes,
+// per the citations already sitting in forms-baseform-2026-09-15.json), but
+// nothing in the seeder reproduced it.
+//
+// Rather than hand-add two more entries to BASE_FORM_OVERRIDES (a second,
+// undated, uncited place the same 4 slug->value pairs would need to be kept
+// in sync), this pass makes the two fixture files themselves the single
+// source of truth for every baseForm row: it applies BOTH fixtures' values
+// to the registry, unconditionally, right after the registry is fully
+// assembled. For floette-mega/meowstic-female-mega this is a no-op
+// (BASE_FORM_OVERRIDES already set the identical value -- verified
+// idempotent, see report) since the fixture and that map agree by
+// construction (verify-forms.mjs already asserts they agree); for the two
+// gigantamax rows this is what actually derives the field.
+export async function applyBaseFormPins(registry) {
+  const fixture1 = JSON.parse(readFileSync(join(FIXTURES_DIR, "forms-baseform-2026-09-14.json"), "utf8"));
+  const fixture2 = JSON.parse(readFileSync(join(FIXTURES_DIR, "forms-baseform-2026-09-15.json"), "utf8"));
+  const fixtureRows = { ...fixture1.rows, ...fixture2.rows };
+  const bySlug = new Map(registry.map((r) => [r.slug, r]));
+  const applied = [];
+  for (const [slug, entry] of Object.entries(fixtureRows)) {
+    const row = bySlug.get(slug);
+    if (!row) {
+      console.warn(`  [seed-forms] WARNING: baseForm fixture entry "${slug}" has no registry row to override against -- skipped`);
+      continue;
+    }
+    const before = row.baseForm;
+    row.baseForm = entry.baseForm;
+    applied.push(slug);
+    const changedNote = before === entry.baseForm ? "(unchanged, already correct)" : `${before ?? "(none)"} -> ${entry.baseForm}`;
+    console.log(`  [seed-forms] baseForm pin applied: ${slug} ${changedNote} (Bulbapedia "${entry.title}" revid ${entry.revid})`);
+  }
+  console.log(`[seed-forms] baseFormPinsApplied (${applied.length}/${Object.keys(fixtureRows).length}): ${JSON.stringify(applied)} (fixtures: forms-baseform-2026-09-14.json, forms-baseform-2026-09-15.json)`);
+  return applied;
+}
+
 async function main() {
   console.log(`Pinned Pokemon Showdown commit: ${SHOWDOWN_SHA}`);
   mkdirSync(OUT_DIR, { recursive: true });
@@ -1052,8 +1177,14 @@ async function main() {
     `(regional ${regional.length}, partner ${partner.length}, alternate ${alternate.length}, ` +
     `mega ${battleForms.mega.length}, primal ${battleForms.primal.length}, gigantamax ${battleForms.gigantamax.length})`);
 
+  console.log("Applying M18-5 baseForm pins pass (forms-baseform-2026-09-14.json + forms-baseform-2026-09-15.json) ...");
+  await applyBaseFormPins(registry);
+
   console.log("Building per-gen data files (gens 3-9) ...");
   const genFiles = await buildGenFiles(registry, chain);
+
+  console.log("Applying M18-5 ability-pins override pass (forms-ability-pins-2026-09-13.json) ...");
+  await applyAbilityPinsOverride(genFiles);
 
   console.log("Building Legends: Z-A overrides ...");
   const zaOverrides = await buildZAOverrides();
@@ -1080,4 +1211,12 @@ async function main() {
   console.log("Done.");
 }
 
-main().catch((err) => handleSeedResult(err, DRY_RUN));
+// M18-5: guarded so verify-forms.mjs can `import { applyAbilityPinsOverride }
+// from "./seed-forms.mjs"` (section 16's unit-drive check) without that
+// import itself triggering a full network-fetching seed run as a side
+// effect -- main() only runs when this file is the actual entry point
+// (`npm run seed:forms` / a direct `node scripts/seed-forms.mjs` invocation).
+const isDirectRun = process.argv[1] !== undefined && fileURLToPath(import.meta.url) === resolve(process.argv[1]);
+if (isDirectRun) {
+  main().catch((err) => handleSeedResult(err, DRY_RUN));
+}

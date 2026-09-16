@@ -1495,6 +1495,83 @@ PokeAPI-gap cases, alongside a Meowstic-specific note); `verify-forms.mjs`
 cross-checks the fixture's own values against a fresh live fetch, not
 just its slug list.
 
+**M18-5 (2026-09-15) — the 5 Showdown-wrong pins now survive a re-seed.**
+`scripts/seed-forms.mjs` previously had no mechanism of its own to re-apply
+the `correctedFromShowdown` pins above — a `npm run seed:forms` re-run
+would silently regenerate the 5 rows' pre-correction values from whichever
+upstream source (Showdown chain / PokeAPI-current) happened to resolve
+them, relying entirely on `verify-forms.mjs`'s section 10 cross-check to
+catch the regression after the fact rather than preventing it. The seeder
+now applies a final override pass, `applyAbilityPinsOverride` (called from
+`main()` right after `buildGenFiles` resolves gen9), which re-derives each
+of the 5 pinned ability slugs from the fixture's own `citedAbility` field
+(through the same `showdownAbilityNameToSlug` live-ability-index check
+every other ability in the file goes through) and overwrites the row:
+Absol-Mega-Z → `sharpness`, Garchomp-Mega-Z → `levitate`, Lucario-Mega-Z
+→ `aura-guard`, Golisopod-Mega → `tough-claws`, Baxcalibur-Mega →
+`thermal-exchange` (unchanged from the already-shipped values — see the
+reproducibility note below). Each application is logged
+(`abilityPinsApplied: [...]`); `gen9.json`'s on-disk shape is a bare
+top-level array with no `_meta`/provenance object of its own to extend
+without breaking every consumer that treats it as `Array<Row>`, so this
+provenance is a console-log line, not a written field.
+`scripts/lib/gen-config.mjs`'s `SHOWDOWN_SHA` constant is annotated with
+the same 5 slugs and this pass, and is deliberately NOT bumped (would
+re-open every OTHER generation's rollback data to chase 5 already-pinned
+values). `verify-forms.mjs` gained a new section (16): a structural check
+that the seeder still imports the fixture and calls the override function,
+plus a direct unit-drive of the exported `applyAbilityPinsOverride`
+against a synthetic Showdown-wrong row set (pinned values must come back
+out) — independent of section 10's shipped-data cross-check, so deleting
+the override pass fails the gate even if the committed `gen9.json` still
+happens to carry the right values. Reproducibility: with a fully populated
+`POKEAPI_CACHE_DIR` (no network fetch needed for any of the ~11k cached
+entries this repo's cache already held), `npm run seed:forms` was run
+twice; every `gen{3..9}.json` and both `overrides/*.json` files came back
+byte-identical to the committed HEAD both times.
+
+**Same milestone, coordinator amendment — `registry.json`'s `baseForm`
+rows now also survive a re-seed.** The first reproducibility run above
+also showed `registry.json` did NOT come back byte-identical: two
+Gigantamax rows, `toxtricity-low-key-gmax` and `urshifu-rapid-strike-gmax`,
+lost their committed `baseForm` field, because `buildBattleForms`'s
+`BASE_FORM_OVERRIDES` map (which already derives `floette-mega`/
+`meowstic-female-mega` correctly, inline, for mega-kind rows) was never
+given entries for the two gigantamax rows. Rather than leave this as a
+second gap, the seeder gained a second override pass in the same
+milestone: `applyBaseFormPins` (called from `main()` right after the
+registry array is assembled), which reads BOTH cited baseForm fixtures --
+`scripts/fixtures/forms-baseform-2026-09-14.json` (floette-mega,
+meowstic-female-mega) and `scripts/fixtures/forms-baseform-2026-09-15.json`
+(the two gigantamax rows) -- the same two files `verify-forms.mjs` already
+merges into its own `EXPECTED_BASE_FORM_ROWS` check -- and applies every
+row they list directly to the registry, unconditionally. This makes the
+fixtures themselves the single source of truth for all 4 `baseForm` rows
+(rather than duplicating the same 4 slug→value pairs in a second,
+hand-maintained map): confirmed idempotent for the 2 rows
+`BASE_FORM_OVERRIDES` already derived (re-applying the identical value is
+a no-op, logged as `(unchanged, already correct)`), and newly derives the
+2 gigantamax rows (logged as `(none) -> <value>`). Each application is
+logged (`baseFormPinsApplied: [...]`). `verify-forms.mjs` gained a
+matching section (17): the same structural-check + unit-drive +
+mutation-test pattern as section 16, driving the exported
+`applyBaseFormPins` against a synthetic no-`baseForm` row set. Re-running
+`npm run seed:forms` for real twice with both passes in place, stated
+precisely: EVERY file the seeder writes, `registry.json` included, had
+bytes equal to the committed HEAD blob both times -- `git hash-object
+--no-filters <path>` matched `git rev-parse HEAD:<path>` exactly for each
+file, both runs (`--no-filters` matters on this Windows checkout: with
+`core.autocrlf=true`, a plain `git hash-object` silently applies a CRLF
+clean filter before hashing, which can mask a real difference; the
+seeder's own `writeOut`/`writeFileSync` never rewrites line endings --
+it writes exactly the LF string it is given, matching what is already
+committed). Separately, `git status --short` did at times flag
+`registry.json` as modified even though its content hash matched HEAD --
+a stale git index stat entry (an artifact of `core.autocrlf=true` plus
+this working copy's own prior `git checkout --` calls), not a real
+content diff; it clears on the next `git checkout --`/index refresh.
+`git status --short -- src/data` is empty.
+
 **`zaDebut` (base vs. Mega Dimension debut).** All 49 Legends: Z-A-era
 Mega rows share `introducedVersionGroup: "mega-dimension"` regardless of
 whether Bulbapedia documents them as base-Z-A or DLC-exclusive — that
@@ -3487,7 +3564,64 @@ future battle-form sprite UI, not a visible change on its own. See
 `docs/HANDOFF.md`'s residual-gaps section for the closed bullet and the
 new UI-revamp note.
 
+### M18-5 — Showdown pin: a re-seed now keeps the 5 adjudicated Z-A Mega abilities AND the 4 documented baseForm rows (2026-09-15)
+
+See the two M18-5 paragraphs inlined above (right after "Mega/Primal
+ability rule (adjudicated)") for both fixes -- the ability-pins override
+pass, and the coordinator-amendment baseForm-pins pass folded into the
+same milestone after the first reproducibility run surfaced the gap.
+Reproducibility detail: this milestone's `POKEAPI_CACHE_DIR` already held
+every entry `seed-forms.mjs` needs (Showdown pokedex.ts + all gen mods,
+every `/pokemon`, `/pokemon-form`, `/pokemon-species` and the ability
+index for all 270 registry rows), so `npm run seed:forms` was run for
+real (not `--dry-run`) twice in a row, with both override passes in
+place. Stated precisely: both runs left EVERY file the seeder writes --
+`registry.json` included -- with bytes equal to the committed HEAD blob,
+confirmed via `git hash-object --no-filters <path>` matching
+`git rev-parse HEAD:<path>` exactly, for `registry.json`, all 7
+`gen{3..9}.json` files, and both `overrides/legends-*.json` files, both
+runs (`--no-filters` matters on this Windows checkout: with
+`core.autocrlf=true`, a plain `git hash-object` silently applies a CRLF
+clean filter before hashing, which can mask a real difference between the
+seeder's LF output and a CRLF-smudged working-tree copy; the seeder's own
+`writeOut`/`writeFileSync` never rewrites line endings, so its output is
+directly comparable to the committed LF blob). `git status --short --
+src/data` is empty after each run, with one caveat worth stating rather
+than glossing over: `git status --short` did at times flag `registry.json`
+as modified even though its content hash matched HEAD exactly -- a stale
+git index stat entry (an artifact of `core.autocrlf=true` combined with
+this working copy's own earlier `git checkout --` calls), not a real
+content diff; it clears on the next `git checkout --`/index refresh and
+was independently confirmed spurious via `cmp` and a byte-count-zero
+`git diff` before being cleared.
+
+`verify-forms.mjs`'s two new sections were each mutation-tested by hand,
+scoped precisely to the actual load expression (not the surrounding
+comments/log lines, which still mention the real filename): renaming ONLY
+the `readFileSync(join(FIXTURES_DIR, "..."))` argument --
+`forms-ability-pins-2026-09-13.json` → a nonexistent name for section
+16's load call, `forms-baseform-2026-09-14.json` → a nonexistent name for
+section 17's -- made BOTH of that section's checks (the structural regex
+and the unit-drive, which reads the same now-renamed fixture path) FAIL
+as expected: the structural check because its regex is now scoped to
+`join(FIXTURES_DIR, "forms-...-2026-09-1{3,4}.json")` specifically (a
+plain `.includes()` on the bare filename was tried first and did NOT
+catch this mutation, since the filename still appeared in nearby comments
+-- tightened per Opus review, see the fixed regex in section 16/17's own
+code), and the unit-drive because it calls the real exported function,
+which now throws `ENOENT` reading the renamed path. Reverting made the
+gate green again at 93/93 (online) and 67/67 (offline,
+ability-index-cache-served). `npm run verify:seeders` (which spawns every
+`seed-*.mjs` under `--dry-run`, including `seed-forms.mjs`) stayed green
+throughout.
+
 ### Gate ordinals and counts, refreshed 2026-09-15
+
+**Superseded by the "(M18-5)" dated block below** (repo convention:
+append-and-supersede, not overwrite-in-place -- restored here verbatim
+from `git show HEAD:docs/DATA-SOURCES.md` since an earlier pass of this
+same M18-5 milestone had rewritten this block in place instead of
+appending a new one).
 
 `verify:all` now runs **17** gates (`verify:exclusives` added at the final
 position, after `verify:form-availability`). Live counts from `npm run
@@ -3509,3 +3643,28 @@ section), `form-availability` 205 (4), `exclusives` 149 (2). (Superseded
 for `evolution`/`exclusives`/`form-availability` by M18-3's own counts
 immediately above; the other 14 gates' counts here are still current as
 of this milestone.)
+
+### Gate ordinals and counts, refreshed 2026-09-15 (M18-5)
+
+`verify:all` runs **17** gates (`verify:exclusives` added at the final
+position, after `verify:form-availability`). Live counts from `npm run
+verify:all`'s own PASS/FAIL summary, re-run for M18-5 (both the
+ability-pins AND baseForm-pins passes in place): `history` 87, `dex` 341,
+`sprites` 302, `stats` 271, `abilities` 3134, `moves` 5103, `learnsets`
+131, `evolution` 190, `tms` 429, `type-chart` 234, `capabilities` 772,
+`dex-routing` 1005, `availability` 138, `seeders` 292, `forms` 93 (+8 from
+M18-5's own sections 16+17 -- structural check + unit-drive for each of
+the two override passes -- on top of drift already present from
+M18-2/M18-4 that this block had not previously re-tallied),
+`form-availability` 257 (1 skip), `exclusives` 246 — **13,025 checks
+total**. `npm run verify:offline`: **4,091 checks run** across the same 17
+gates — `history` 2 (4 skipped), `dex` 201 (27), `sprites` 139 (4), `stats`
+54 (11), `abilities` 19 (7), `moves` 224 (2), `learnsets` 69 (2),
+`evolution` 28 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities`
+772 (0), `dex-routing` 1005 (0), `availability` 138 (0), `seeders` 292 (0),
+`forms` 67 (0 tallied by that gate's own summary format, which reports "N
+checks run, 0 failed." rather than a skip count — 8 informational
+`SKIPPED (offline):` lines print within its own section),
+`form-availability` 219 (4), `exclusives` 211 (4). These supersede the
+M18-3/M18-4 counts above for every gate (a full live re-run was done for
+this refresh, not just the gates this milestone touched).

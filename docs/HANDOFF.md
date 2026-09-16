@@ -83,6 +83,46 @@ block is text/stats-only, no `<img>`) — a prerequisite for a future
 battle-form sprite UI, not a visible change on its own; see the residual
 gap noted under "Remaining work" below.
 
+**M18-5** (Showdown pin: a re-seed now keeps the 5 adjudicated Z-A Mega
+abilities, AND (same milestone, coordinator amendment) keeps the 4
+documented `baseForm` rows — see the resolved residual-gap bullet above
+and `docs/DATA-SOURCES.md`'s M18-5 section) moves only the `forms` gate's
+counts over the M18-4 baseline, from its two new sections (16: ability-pins
+structural check + unit-drive; 17: baseForm-pins structural check +
+unit-drive): **85→93** online and **59→67** offline, verified live
+2026-09-15 re-running `npm run verify:all`/`npm run verify:offline` in
+full — both still 17/17 gates green (**13,025 checks** online, **4,091**
+offline, each +8 over the M18-4 totals above; several other gates' own
+counts also drifted slightly from unrelated causes since M18-4 was last
+tallied — `history` 81→87, `sprites` 302 (as of M18-4's own re-tally,
+unchanged here), `evolution` 175→190, `form-availability` 243→257,
+`exclusives` 176→246 — this refresh re-counted every gate live rather than
+assume only `forms` moved). `npm run lint`, `npx tsc --noEmit`, `npm run
+build` and `git diff --check` all re-run green for this milestone.
+Reproducibility, stated precisely: `npm run seed:forms` was run for real
+(not `--dry-run`, `POKEAPI_CACHE_DIR` fully cache-served) twice; EVERY
+file the seeder writes — `registry.json` included — came back with bytes
+equal to the committed HEAD blob both times, confirmed with
+`git hash-object --no-filters <path>` matched against
+`git rev-parse HEAD:<path>` for `registry.json`, all 7 `gen{3..9}.json`
+files, and both `overrides/legends-*.json` files (`--no-filters` matters
+on this Windows checkout: without it, `core.autocrlf=true` can make
+`git hash-object` apply a CRLF clean filter before hashing, which would
+mask a real difference or manufacture a false one). The seeder itself
+never rewrites line endings — `writeFileSync` in `scripts/lib/cache.mjs`'s
+`writeOut` writes exactly the LF-joined string `JSON.stringify(...) + "\n"`
+it is given, matching what is already committed. Separately, on this
+Windows checkout with `core.autocrlf=true`, a **stale git index stat
+entry** can leave `git status --short` reporting `registry.json` as
+modified even when its content hash equals HEAD's — this is an index
+bookkeeping artifact, not a real diff, and clears on the next `git
+checkout --`/`git add`/index refresh; it is not evidence of any content
+change. This is a **data-provenance/reproducibility** fix only:
+`src/data/forms/gen9.json` and `registry.json` are both byte-unchanged
+(`git diff --stat -- src/data` is empty for this milestone), since the 5
+pinned ability values and the 4 `baseForm` values were already shipped
+correctly — the fix is that a *future* re-seed no longer regresses either.
+
 **Generations I–IX are shipped, 38 games** — Ruby and
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
@@ -2650,14 +2690,69 @@ re-learn them:
   neither species) — their battle-only forms (Aegislash Blade, Wishiwashi
   School) never appearing under SV is the curated roster working as
   intended, not a forms-layer gap.
-- **`SHOWDOWN_SHA` remains pinned ahead of five Z-A Mega ability values.**
-  M16's own five ability-infobox adjudications (Absol/Garchomp/Lucario
-  Mega-Z, Golisopod-Mega, Baxcalibur-Mega) have since been independently
-  corrected on Showdown's own master branch, confirming the M16 pins —
-  but the pinned SHA itself still carries the pre-correction values, so a
-  future re-seed *from the pin* would silently regress them unless the
-  SHA is bumped or the pin is annotated. Unchanged from the M16b-0 spike's
-  own low-priority note; not actioned this milestone.
+- ~~**`SHOWDOWN_SHA` remains pinned ahead of five Z-A Mega ability values.**~~
+  **RESOLVED (M18-5, 2026-09-15).** `scripts/seed-forms.mjs` now applies
+  `scripts/fixtures/forms-ability-pins-2026-09-13.json`'s
+  `correctedFromShowdown` as a final override pass
+  (`applyAbilityPinsOverride`, called from `main()` right after gen9's
+  per-gen ability derivation) — a `npm run seed:forms` re-run no longer
+  silently regresses Absol/Garchomp/Lucario Mega-Z, Golisopod-Mega or
+  Baxcalibur-Mega to their pre-correction values regardless of which
+  upstream source (Showdown chain or PokeAPI-current) the rest of the
+  seeder resolves them from. `scripts/lib/gen-config.mjs`'s `SHOWDOWN_SHA`
+  is annotated with the 5 slugs, the fixture, and the override pass, but
+  deliberately still NOT bumped (would re-derive every other generation's
+  rollback data to chase 5 values already pinned independently — out of
+  scope). `verify-forms.mjs` gained a new section (16): a structural check
+  that the seeder still imports the fixture and calls the override
+  function, plus a unit-drive of the exported function against a
+  synthetic Showdown-wrong row set, mutation-tested (renaming the fixture
+  filename in a scratch copy made both new checks FAIL as expected;
+  restoring made them pass).
+
+  **Folded into the same fix (coordinator amendment, same day):** the
+  first reproducibility run also surfaced that `registry.json` did NOT
+  come back byte-identical — `toxtricity-low-key-gmax` and
+  `urshifu-rapid-strike-gmax` lost their committed `baseForm` field on a
+  real re-seed, because `buildBattleForms`'s `BASE_FORM_OVERRIDES` map
+  (which already derives `floette-mega`/`meowstic-female-mega` correctly)
+  was never given entries for the two gigantamax rows. Rather than leave
+  this as a second open gap, it is fixed in this same milestone:
+  `seed-forms.mjs` gained a second, independent override pass,
+  `applyBaseFormPins` (called from `main()` right after the registry is
+  assembled), which applies BOTH cited baseForm fixtures
+  (`scripts/fixtures/forms-baseform-2026-09-14.json`:
+  floette-mega/meowstic-female-mega; `forms-baseform-2026-09-15.json`:
+  the two gigantamax rows — the same two files `verify-forms.mjs` already
+  merges into its `EXPECTED_BASE_FORM_ROWS` check) directly to the
+  registry, making the fixtures the single source of truth for all 4
+  `baseForm` rows instead of duplicating slug→value pairs in a second,
+  hand-maintained map. Confirmed idempotent for the 2 rows
+  `BASE_FORM_OVERRIDES` already derived (same value, re-applied is a
+  no-op) and newly derives the 2 gigantamax rows. `verify-forms.mjs`
+  gained a matching section (17): the same structural-check +
+  unit-drive + mutation-test pattern as section 16, against
+  `applyBaseFormPins`.
+
+  **Reproducibility (both passes together), stated precisely:**
+  `POKEAPI_CACHE_DIR` already held every entry this seeder needs, so
+  `npm run seed:forms` was run for real (not `--dry-run`) twice. Both
+  times, EVERY file the seeder writes — `registry.json` included — had
+  bytes equal to the committed HEAD blob: `git hash-object --no-filters
+  <path>` matched `git rev-parse HEAD:<path>` exactly for `registry.json`,
+  all 7 `gen{3..9}.json` files, and both `overrides/legends-*.json`
+  files, both runs (`--no-filters` matters here: with `core.autocrlf=true`
+  on this Windows checkout, a plain `git hash-object` silently applies a
+  CRLF clean filter before hashing, which can mask a real difference; the
+  seeder's own `writeOut`/`writeFileSync` never rewrites line endings —
+  it writes exactly the LF string it is given). Separately, `git status
+  --short` did at times flag `registry.json` as modified even though its
+  content hash matched HEAD — a stale git index stat entry (an artifact
+  of `core.autocrlf=true` plus this working copy's own prior
+  `git checkout --` calls), not a real content diff; it clears on the
+  next `git checkout --`/index refresh. `git status --short -- src/data`
+  is empty. See `docs/DATA-SOURCES.md`'s M18-5 section for the full
+  before/after values and gate counts.
 
 **Roadmap after this milestone:** M16b shipped in full (data layer at
 `f394eea`, runtime/UI at `a60401d`, both committed) → **M17 — version

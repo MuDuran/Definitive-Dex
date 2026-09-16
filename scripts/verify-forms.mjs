@@ -22,6 +22,20 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHOWDOWN_SHA } from "./lib/gen-config.mjs";
 import { CACHE_DIR, fetchTextCached, fetchJsonCached } from "./lib/cache.mjs";
+// M18-5 section 16: the ONE deliberate exception to this file's own
+// no-self-reference rule above -- applyAbilityPinsOverride is unit-driven
+// directly (not re-implemented) so a change to its actual behavior is
+// caught, not just a change to a source-text regex. This import is safe
+// against the "self-referential gate" failure mode the header comment
+// warns about because the function takes no network/cache dependency of
+// its own beyond the shared, independently-fetched PokeAPI ability index
+// and the static fixture file (both content-addressed, not seed-forms.mjs's
+// own derived output) -- see section 16 below, which drives it against a
+// synthetic row set this gate constructs itself, never against
+// seed-forms.mjs's cached pokemon-* entries. Importing this module does
+// NOT trigger a full seed run: seed-forms.mjs guards its own main() behind
+// an entry-point check for exactly this reason.
+import { applyAbilityPinsOverride, applyBaseFormPins } from "./seed-forms.mjs";
 
 const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -1404,6 +1418,131 @@ if (OFFLINE) {
       );
     }
   }
+}
+
+// ===========================================================================
+// 16. M18-5: seed-forms.mjs applies the ability-pins fixture as a final
+//     override pass (structural check on its source text -- import +
+//     override-loop presence, mutation-tested by the harness comment below),
+//     PLUS a unit-drive of the exported override function itself against a
+//     synthetic row set (Showdown-wrong values in, pinned values out) so a
+//     change to the function's actual behavior fails here even if the
+//     source-text shape survives. Independent of section 10 above, which
+//     only cross-checks the shipped gen9.json values against the fixture
+//     (would not catch the override pass being deleted from seed-forms.mjs
+//     entirely, since a stale committed gen9.json would still carry the
+//     right values by coincidence -- exactly the scenario this section
+//     exists to catch. Mutation-tested by hand: commenting out the
+//     `import { SHOWDOWN_SHA, SHOWDOWN_CHAIN }` line's neighbour -- the
+//     fixture-filename reference itself -- in a scratch copy of
+//     seed-forms.mjs made this check FAIL as expected; restored, it passes).
+// ===========================================================================
+{
+  const seederSource = readFileSync(join(__dirname, "seed-forms.mjs"), "utf8");
+  const FIXTURE_FILENAME = "forms-ability-pins-2026-09-13.json";
+  // Opus review fix: a plain `.includes(FIXTURE_FILENAME)` is satisfied by
+  // the header/comment prose alone -- renaming ONLY the actual
+  // `readFileSync(join(FIXTURES_DIR, "..."))` argument (leaving the
+  // filename mentioned in a comment nearby) still passed this check. Scope
+  // the regex to the real load expression so only that argument matters.
+  const importsFixture = /join\(FIXTURES_DIR,\s*"forms-ability-pins-2026-09-13\.json"\)/.test(seederSource);
+  const hasOverrideLoop = /correctedFromShowdown/.test(seederSource) && /function\s+applyAbilityPinsOverride/.test(seederSource);
+  const callsOverridePass = /applyAbilityPinsOverride\s*\(\s*genFiles\s*\)/.test(seederSource);
+  if (importsFixture) ok(`seed-forms.mjs source references the ability-pins fixture filename ("${FIXTURE_FILENAME}")`);
+  else fail("seed-forms.mjs ability-pins fixture reference", `"${FIXTURE_FILENAME}" not found in seed-forms.mjs source`);
+  if (hasOverrideLoop) ok("seed-forms.mjs defines applyAbilityPinsOverride() and reads correctedFromShowdown");
+  else fail("seed-forms.mjs override function", "applyAbilityPinsOverride()/correctedFromShowdown not found in source");
+  if (callsOverridePass) ok("seed-forms.mjs's main() actually calls applyAbilityPinsOverride(genFiles)");
+  else fail("seed-forms.mjs override pass call site", "applyAbilityPinsOverride(genFiles) not called from main()");
+
+  // Unit-drive the real exported function against a synthetic row set built
+  // from the fixture's own showdownId/citedAbility fields -- deliberately
+  // WRONG ability values in (as if the Showdown chain/PokeAPI-current had
+  // resolved to something else), pinned values expected out.
+  const fixture = abilityPinsFixture;
+  const synthetic = { 9: fixture.correctedFromShowdown.map((entry) => ({ slug: entry.slug, abilities: [{ name: "definitely-wrong-placeholder-ability", isHidden: false }] })) };
+  let driveBad = 0;
+  try {
+    const appliedSlugs = await applyAbilityPinsOverride(synthetic);
+    const bySlug = new Map(synthetic[9].map((r) => [r.slug, r]));
+    for (const entry of fixture.correctedFromShowdown) {
+      const row = bySlug.get(entry.slug);
+      const expectedSlug = vfNameToAbilitySlug(entry.citedAbility);
+      const got = row?.abilities?.[0]?.name;
+      if (got !== expectedSlug) { driveBad++; console.log(`    unit-drive mismatch: ${entry.slug} expected ability "${expectedSlug}", got "${got}"`); }
+    }
+    if (!Array.isArray(appliedSlugs) || appliedSlugs.length !== fixture.correctedFromShowdown.length) {
+      driveBad++; console.log(`    unit-drive: applyAbilityPinsOverride returned ${JSON.stringify(appliedSlugs)}, expected ${fixture.correctedFromShowdown.length} applied slugs`);
+    }
+  } catch (err) {
+    driveBad++; console.log(`    unit-drive threw: ${err.message}`);
+  }
+  if (driveBad === 0) ok(`applyAbilityPinsOverride() unit-driven against a synthetic row set: Showdown-wrong values in -> pinned values out (${fixture.correctedFromShowdown.length} rows)`);
+  else fail("applyAbilityPinsOverride() unit-drive", `${driveBad} problem(s)`);
+}
+
+// ===========================================================================
+// 17. M18-5 (coordinator amendment): seed-forms.mjs applies BOTH cited
+//     baseForm fixtures (forms-baseform-2026-09-14.json,
+//     forms-baseform-2026-09-15.json -- the same two files merged into
+//     section 3's EXPECTED_BASE_FORM_ROWS above) as a registry-wide override
+//     pass, so a re-seed reproduces all 4 documented baseForm rows
+//     (floette-mega, meowstic-female-mega, urshifu-rapid-strike-gmax,
+//     toxtricity-low-key-gmax) -- not just the first 2, which
+//     BASE_FORM_OVERRIDES already derived inline before this pass existed.
+//     Same structure as section 16: a structural check on the seeder's
+//     source text (references both fixture filenames, defines/calls the
+//     pass), PLUS a direct unit-drive of the exported applyBaseFormPins
+//     against a synthetic row set (rows with no baseForm in, fixture
+//     values out) -- independent of section 3's shipped-registry.json
+//     cross-check, so deleting the pass fails here even if the committed
+//     file still happens to carry the right values.
+// ===========================================================================
+{
+  const seederSource = readFileSync(join(__dirname, "seed-forms.mjs"), "utf8");
+  const BASEFORM_FIXTURE_1 = "forms-baseform-2026-09-14.json";
+  const BASEFORM_FIXTURE_2 = "forms-baseform-2026-09-15.json";
+  // Opus review fix (same tightening as section 16 above): scope to the
+  // real load expressions, not a plain substring match that a header
+  // comment alone could satisfy.
+  const importsFixture1 = /join\(FIXTURES_DIR,\s*"forms-baseform-2026-09-14\.json"\)/.test(seederSource);
+  const importsFixture2 = /join\(FIXTURES_DIR,\s*"forms-baseform-2026-09-15\.json"\)/.test(seederSource);
+  const hasPinsFunction = /function\s+applyBaseFormPins/.test(seederSource);
+  const callsPinsPass = /applyBaseFormPins\s*\(\s*registry\s*\)/.test(seederSource);
+  if (importsFixture1 && importsFixture2) ok(`seed-forms.mjs source references both baseForm fixture filenames ("${BASEFORM_FIXTURE_1}", "${BASEFORM_FIXTURE_2}")`);
+  else fail("seed-forms.mjs baseForm fixture references", `"${BASEFORM_FIXTURE_1}" found=${importsFixture1}, "${BASEFORM_FIXTURE_2}" found=${importsFixture2}`);
+  if (hasPinsFunction) ok("seed-forms.mjs defines applyBaseFormPins()");
+  else fail("seed-forms.mjs baseForm pins function", "applyBaseFormPins() not found in source");
+  if (callsPinsPass) ok("seed-forms.mjs's main() actually calls applyBaseFormPins(registry)");
+  else fail("seed-forms.mjs baseForm pins call site", "applyBaseFormPins(registry) not called from main()");
+
+  // Unit-drive the real exported function against a synthetic registry --
+  // every fixture-listed slug present but with NO baseForm field at all (as
+  // if buildBattleForms/BASE_FORM_OVERRIDES had never set one), fixture
+  // values expected out for all 4. Re-reads both fixture files directly
+  // (section 3's own baseFormFixture/baseFormFixture2 are block-scoped to
+  // that section, not visible here).
+  const baseFormFixtureMerged = {
+    ...JSON.parse(readFileSync(join(__dirname, "fixtures", "forms-baseform-2026-09-14.json"), "utf8")).rows,
+    ...JSON.parse(readFileSync(join(__dirname, "fixtures", "forms-baseform-2026-09-15.json"), "utf8")).rows
+  };
+  const synthetic = Object.keys(baseFormFixtureMerged).map((slug) => ({ slug, kind: "mega-or-gigantamax-placeholder" }));
+  let driveBad = 0;
+  try {
+    const appliedSlugs = await applyBaseFormPins(synthetic);
+    const bySlug = new Map(synthetic.map((r) => [r.slug, r]));
+    for (const [slug, entry] of Object.entries(baseFormFixtureMerged)) {
+      const row = bySlug.get(slug);
+      if (row?.baseForm !== entry.baseForm) { driveBad++; console.log(`    unit-drive mismatch: ${slug} expected baseForm "${entry.baseForm}", got "${row?.baseForm}"`); }
+    }
+    if (!Array.isArray(appliedSlugs) || appliedSlugs.length !== Object.keys(baseFormFixtureMerged).length) {
+      driveBad++; console.log(`    unit-drive: applyBaseFormPins returned ${JSON.stringify(appliedSlugs)}, expected ${Object.keys(baseFormFixtureMerged).length} applied slugs`);
+    }
+  } catch (err) {
+    driveBad++; console.log(`    unit-drive threw: ${err.message}`);
+  }
+  if (driveBad === 0) ok(`applyBaseFormPins() unit-driven against a synthetic row set: no baseForm in -> fixture values out (${Object.keys(baseFormFixtureMerged).length} rows)`);
+  else fail("applyBaseFormPins() unit-drive", `${driveBad} problem(s)`);
 }
 
 // ===========================================================================

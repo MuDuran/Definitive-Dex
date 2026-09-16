@@ -251,6 +251,28 @@ export const NATIONAL_MAX = 1025;
 
 // Pinned Pokemon Showdown commit, obtained via:
 // GET https://api.github.com/repos/smogon/pokemon-showdown/commits/master
+//
+// M18-5: at this pinned SHA, data/pokedex.ts still gives 5 Legends: Z-A Mega
+// formes the wrong ability -- absol-mega-z, garchomp-mega-z, lucario-mega-z
+// (each inherits its non-Z Mega's ability instead of its own) and
+// golisopod-mega, baxcalibur-mega (each inherits its base species' ability).
+// M16 adjudicated the real values against Bulbapedia species-INFOBOX
+// `abilitym`/`abilitym2` lines (scripts/fixtures/forms-ability-pins-2026-09-13.json
+// `correctedFromShowdown`) and shipped the corrected values in
+// src/data/forms/gen9.json; scripts/seed-forms.mjs now reproduces that on
+// every re-seed via a final override pass (applyAbilityPinsOverride, applied
+// after the per-gen ability derivation -- see that file's header comment and
+// the function itself) instead of relying on the SHA alone. The SHA is
+// deliberately NOT bumped to chase an upstream fix to these 5 formes:
+// bumping it re-derives every OTHER generation's rollback data too (the
+// gen3-8 Showdown chain walk in seed-forms.mjs, the move/type-chart/learnset
+// seeders that also import this constant) purely to pick up 5 ability
+// values already pinned independently -- out of scope for this fix, and
+// each of those seeders would need its own from-scratch re-verification
+// against the new commit. Showdown's master has since corrected these same
+// five values (per the M18-5 planning note) -- when the SHA is next bumped
+// for an unrelated reason, this override pass still applies harmlessly (the
+// pin already matches the corrected upstream value).
 export const SHOWDOWN_SHA = "bb179fbf8449e3c31632bd56f671ffb4404fa6e7";
 
 // Real Gen VIII-era chain, newest to oldest for this release.
