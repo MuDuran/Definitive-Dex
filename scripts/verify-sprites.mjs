@@ -956,10 +956,16 @@ const FORM_BUCKET_KEYS = [
 // verified live 2026-09-14 -- see this task's own independent
 // check-all-buckets scan, and seed-sprites.mjs's own "Form sprite coverage"
 // console output, both of which reproduced these exact counts.
+// M18-4: diamond-pearl/platinum/heartgold-soulsilver/black-white each +1
+// (8->9, 15->16, 15->16, 268->269) for cherrim-sunshine, applied by
+// seed-sprites.mjs's post-pass from scripts/fixtures/sprite-exceptions-
+// 2026-09-15.json -- a cited exception (PokeAPI's own pokemon-form
+// resource does not declare these four, but the PNGs genuinely exist
+// upstream, see that fixture and docs/DATA-SOURCES.md's M18-4 paragraph).
 const EXPECTED_FORM_BUCKET_COVERAGE = {
   "ruby-sapphire": 3, emerald: 4, "firered-leafgreen": 5,
-  "diamond-pearl": 8, platinum: 15, "heartgold-soulsilver": 15,
-  "black-white": 268,
+  "diamond-pearl": 9, platinum: 16, "heartgold-soulsilver": 16,
+  "black-white": 269,
   "x-y": 62, "omegaruby-alphasapphire": 83,
   "ultra-sun-ultra-moon": 116,
   // +1 for cherrim-sunshine (item 8, nit 6): its own pokemon-form resource
@@ -1059,6 +1065,177 @@ for (const key of FORM_BUCKET_KEYS) {
     pass(`forms/${key}.json: coverage pinned at ${expectedCoverage} (of 269 registry-derived varieties)`);
   } else {
     fail(`forms/${key}.json: coverage mismatch -- expected ${expectedCoverage}, got ${slugs.length}`);
+  }
+}
+
+// -- M18-4: cherrim-sunshine Gen IV/V sprites cited exception --------------
+// PokeAPI's /pokemon-form/cherrim-sunshine declares a non-null front_default
+// under sprites.versions only for generation-viii/brilliant-diamond-
+// shining-pearl -- yet the underlying PNGs genuinely exist upstream at
+// raw.githubusercontent.com under the 421-sunshine.png naming for
+// diamond-pearl/platinum/heartgold-soulsilver/black-white (verified live,
+// see scripts/fixtures/sprite-exceptions-2026-09-15.json and
+// docs/DATA-SOURCES.md's M18-4 paragraph). Closed-list gate: every
+// exception row's URL must be present verbatim in its named bucket, and
+// the excepted slug must be ABSENT from every OTHER bucket that is neither
+// declared by the fixture's own PokeAPI-declaration snapshot nor covered
+// by an exception row for that bucket -- i.e. no bucket can carry this
+// slug's sprite without a citation. The online half re-probes every
+// exception URL and re-fetches the declaration itself, so a future PokeAPI
+// change (declaring a real sprite here, or the upstream PNG changing)
+// cannot go unnoticed.
+const SPRITE_EXCEPTIONS_PATH = join(__dirname, "fixtures", "sprite-exceptions-2026-09-15.json");
+let spriteExceptions = null;
+try {
+  spriteExceptions = JSON.parse(readFileSync(SPRITE_EXCEPTIONS_PATH, "utf8"));
+  if (!Array.isArray(spriteExceptions.exceptions) || spriteExceptions.exceptions.length === 0) {
+    throw new Error("exceptions array is empty or missing");
+  }
+} catch (err) {
+  fail(`sprite exceptions fixture: could not load ${SPRITE_EXCEPTIONS_PATH} -- ${err.message}`);
+  spriteExceptions = null;
+}
+
+if (spriteExceptions) {
+  // "Declared" buckets, per the fixture's own recorded PokeAPI snapshot
+  // (a gen/bucket pair only counts if the API's front_default was
+  // non-null at fetch time -- generation-ix/scarlet-violet is present in
+  // the raw JSON but null there, and correctly excluded from
+  // declaredVersions, see the fixture's _description).
+  const declaredBuckets = new Set(
+    (spriteExceptions.pokeapiDeclaration?.declaredVersions ?? []).map((v) => v.split("/")[1]).filter(Boolean)
+  );
+  const bySlug = new Map();
+  for (const exc of spriteExceptions.exceptions) {
+    if (!bySlug.has(exc.slug)) bySlug.set(exc.slug, []);
+    bySlug.get(exc.slug).push(exc);
+  }
+
+  // Offline: every exception row carries recorded probe evidence.
+  {
+    let missingProbe = 0;
+    for (const exc of spriteExceptions.exceptions) {
+      if (!exc.probe || typeof exc.probe.sha256 !== "string" || typeof exc.probe.bytes !== "number") {
+        missingProbe++;
+        fail(`sprite exceptions: "${exc.slug}"/${exc.bucket} missing probe.sha256/probe.bytes`);
+      }
+    }
+    if (missingProbe === 0) {
+      pass(`sprite exceptions: all ${spriteExceptions.exceptions.length} exception row(s) carry recorded probe.sha256/probe.bytes`);
+    }
+  }
+
+  // Closed-list, part 1: exception URL present verbatim in its bucket.
+  {
+    let bad = 0;
+    for (const exc of spriteExceptions.exceptions) {
+      const actual = formData[exc.bucket]?.[exc.slug];
+      if (actual !== exc.url) {
+        bad++;
+        fail(
+          `sprite exceptions: forms/${exc.bucket}.json["${exc.slug}"] = ${JSON.stringify(actual)}, expected exception url ${JSON.stringify(exc.url)}`
+        );
+      }
+    }
+    if (bad === 0) {
+      pass(`sprite exceptions: every exception row's URL is present verbatim in its named bucket`);
+    }
+  }
+
+  // Closed-list, part 2: the excepted slug is absent from every OTHER
+  // bucket not covered by the fixture's own declared-versions snapshot or
+  // its exceptions list -- no bucket can carry this slug's sprite without
+  // a citation either way.
+  for (const [slug, excs] of bySlug) {
+    const exceptedBuckets = new Set(excs.map((e) => e.bucket));
+    const allowed = new Set([...declaredBuckets, ...exceptedBuckets]);
+    let leaked = 0;
+    for (const key of FORM_BUCKET_KEYS) {
+      if (allowed.has(key)) continue;
+      if (formData[key]?.[slug] !== undefined) {
+        leaked++;
+        fail(`sprite exceptions: forms/${key}.json unexpectedly carries "${slug}" (neither declared by PokeAPI nor excepted for this bucket)`);
+      }
+    }
+    if (leaked === 0) {
+      pass(
+        `sprite exceptions: "${slug}" is confined to its declared bucket(s) (${[...declaredBuckets].join(", ") || "none"}) and its excepted bucket(s) (${[...exceptedBuckets].join(", ")})`
+      );
+    }
+  }
+
+  // Online: re-probe every exception URL, and re-fetch the declaration
+  // itself so a newly-declared version (the "retire the exception" case)
+  // cannot slip past silently.
+  if (OFFLINE) {
+    report.push(
+      `SKIPPED (offline): sprite exceptions live re-probe (${spriteExceptions.exceptions.length} URLs) + PokeAPI declaration re-check`
+    );
+  } else {
+    const { createHash: createSha256 } = await import("node:crypto");
+    for (const exc of spriteExceptions.exceptions) {
+      try {
+        const res = await fetch(exc.url);
+        if (!res.ok) {
+          fail(`sprite exception re-probe "${exc.slug}"/${exc.bucket}: HTTP ${res.status} -> ${exc.url}`);
+          continue;
+        }
+        const contentType = res.headers.get("content-type") ?? "";
+        const buf = Buffer.from(await res.arrayBuffer());
+        const sha256 = createSha256("sha256").update(buf).digest("hex");
+        if (!contentType.includes("image/png")) {
+          fail(`sprite exception re-probe "${exc.slug}"/${exc.bucket}: content-type ${contentType} (expected image/png) -> ${exc.url}`);
+        } else if (buf.length !== exc.probe?.bytes) {
+          // A different byte length is not a lossless re-optimization --
+          // that always preserves the exact byte count for a re-encode of
+          // the same pixels, so a length mismatch means the upstream file
+          // genuinely changed (or the recorded probe was wrong). Hard FAIL,
+          // not a WARN.
+          fail(
+            `sprite exception re-probe "${exc.slug}"/${exc.bucket}: byte length changed (recorded ${exc.probe?.bytes}, now ${buf.length}) -- not a lossless re-optimization, ${exc.url}`
+          );
+        } else if (sha256 !== exc.probe?.sha256) {
+          // Same byte count, different hash: plausibly a lossless
+          // re-optimization (metadata/chunk reordering) of the same
+          // image -- WARN, not FAIL.
+          report.push(
+            `WARN sprite exception re-probe "${exc.slug}"/${exc.bucket}: sha256 drift at the same byte length (recorded ${exc.probe?.bytes}/${exc.probe?.sha256}, now ${buf.length}/${sha256}) -- ${exc.url}`
+          );
+        } else {
+          pass(`sprite exception re-probe "${exc.slug}"/${exc.bucket}: HTTP 200, image/png, sha256 matches recorded probe -> ${exc.url}`);
+        }
+      } catch (err) {
+        fail(`sprite exception re-probe "${exc.slug}"/${exc.bucket}: request error ${err.message} -> ${exc.url}`);
+      }
+    }
+
+    const resource = spriteExceptions.pokeapiDeclaration?.resource;
+    if (resource) {
+      try {
+        const res = await fetch(`https://pokeapi.co/api/v2${resource}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const declaredNow = [];
+        for (const gen of Object.keys(data.sprites?.versions ?? {})) {
+          for (const bucket of Object.keys(data.sprites.versions[gen])) {
+            if (data.sprites.versions[gen][bucket]?.front_default) declaredNow.push(`${gen}/${bucket}`);
+          }
+        }
+        const declaredNowSet = new Set(declaredNow);
+        const declaredFixtureSet = new Set(spriteExceptions.pokeapiDeclaration.declaredVersions ?? []);
+        const same =
+          declaredNowSet.size === declaredFixtureSet.size && [...declaredNowSet].every((v) => declaredFixtureSet.has(v));
+        if (same) {
+          pass(`sprite exceptions: PokeAPI ${resource} still declares exactly ${JSON.stringify([...declaredFixtureSet])} -- exception(s) still warranted`);
+        } else {
+          fail(
+            `sprite exceptions: PokeAPI ${resource} now declares ${JSON.stringify([...declaredNowSet])} (fixture recorded ${JSON.stringify([...declaredFixtureSet])}) -- retire the exception for any newly-declared bucket`
+          );
+        }
+      } catch (err) {
+        fail(`sprite exceptions: re-fetch of ${resource} failed -- ${err.message}`);
+      }
+    }
   }
 }
 
@@ -1168,7 +1345,8 @@ console.log(report.join("\n"));
 
 const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
 const skippedCount = report.filter((l) => l.startsWith("SKIPPED")).length;
-console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)`);
+const warnCount = report.filter((l) => l.startsWith("WARN")).length;
+console.log(`\n${checksRun} checks run, ${skippedCount} skipped (offline)${warnCount > 0 ? `, ${warnCount} WARN(s)` : ""}`);
 if (OFFLINE && checksRun === 0) {
   console.log("OFFLINE: no local checks for this gate — nothing verified");
 }

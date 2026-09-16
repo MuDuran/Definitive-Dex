@@ -61,7 +61,29 @@ its live-refetch/independent-rederivation sections), `form-availability`
 219 (4), `exclusives` 211 (4) — skips are numerically reported by their
 own gate plus `forms`' 8 informational lines. `npm run lint`, `npx tsc
 --noEmit` and `git diff --check` are all green too (re-run live 2026-09-15
-for M18-3, Opus review round 2). **Generations I–IX are shipped, 38 games** — Ruby and
+for M18-3, Opus review round 2).
+
+**M18-4** (Cherrim Sunshine's Gen IV/V sprites recorded as a cited
+exception rather than left an open gap — see the residual-gap resolution
+above and `docs/DATA-SOURCES.md`'s M18-4 section) moves only the
+`sprites` gate's counts over the M18-3 baseline just above: **294→302**
+online (0 skipped, unchanged) and **136→139** offline (3→4 skipped),
+verified live 2026-09-15 re-running `npm run verify:all`/`verify:offline`
+in full — both still 17/17 gates green (**13,017 checks** online,
+**4,083** offline, each +8/+3 respectively over the M18-3 totals above).
+`verify:forms` (85 checks) and `verify:form-availability` (257 checks, 1
+skip) are unchanged, confirming sprite data plays no part in either
+snapshot oracle. `npm run lint`, `npx tsc --noEmit`, `npm run build` and
+`git diff --check` all re-run green for this milestone too. This closes a
+**data** gap only: `cherrim-sunshine` is `battleOnly: true`, so no
+renderer consumes the resolved URL yet (`?form=cherrim-sunshine` still
+renders the not-in-game panel in every game, BDSP included, unchanged
+from before this milestone, and `BattleFormsSection.tsx`'s battle-only
+block is text/stats-only, no `<img>`) — a prerequisite for a future
+battle-form sprite UI, not a visible change on its own; see the residual
+gap noted under "Remaining work" below.
+
+**Generations I–IX are shipped, 38 games** — Ruby and
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
 alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
@@ -2419,19 +2441,42 @@ re-learn them:
   scope per the plan's G8. `dex-forms.json`'s `excluded` bucket names
   exactly four species (493/649/773/890) for the type-forme/Eternamax
   case.
-- **Cherrim's Gen IV/V sprites are a known, deliberate gap, not a bug.**
-  PokeAPI's `/pokemon-form/cherrim-sunshine` `sprites.versions` declares
-  only a Generation VIII/BDSP entry plus the `default` fallback — the
-  Generation IV (`diamond-pearl`/`platinum`/`heartgold-soulsilver`) and
-  Generation V (`black-white`) sprite files were confirmed to genuinely
-  exist upstream (four live 200 `image/png` probes), but recording them
-  would mean constructing URLs by pattern rather than reading the API's
-  own declaration — a discipline this project has never broken (the same
-  reasoning that correctly left `deoxys-defense` out of the `emerald`
-  bucket in M16). `HeaderDetails`/`formLearnsetVariety` deliberately fall
-  back to the base record (`GET /pokemon/cherrim-sunshine` is itself a
-  404). If a future milestone wants these four sprites, that is a
-  deliberate, cited exception to add, not a silent pattern-guess.
+- **RESOLVED 2026-09-15 (M18-4) — Cherrim's Gen IV/V sprites are now a
+  cited exception, not a gap.** PokeAPI's `/pokemon-form/cherrim-sunshine`
+  `sprites.versions` still declares a non-null `front_default` only for
+  Generation VIII/BDSP — but the Generation IV
+  (`diamond-pearl`/`platinum`/`heartgold-soulsilver`) and Generation V
+  (`black-white`) sprite files were re-confirmed live (four 200
+  `image/png` probes, bytes/sha256 recorded) to genuinely exist upstream
+  under the `421-sunshine.png` naming, so this milestone added them to
+  the four form-sprite buckets as an explicit, cited exception rather
+  than a silent pattern-guess:
+  `scripts/fixtures/sprite-exceptions-2026-09-15.json` records the
+  PokeAPI declaration snapshot and each URL's probe evidence;
+  `scripts/seed-sprites.mjs` applies it as a post-pass after the API pass
+  (so a re-seed keeps the entries); `scripts/verify-sprites.mjs` gates it
+  closed-list (every exception URL present in its bucket; the slug absent
+  from every other undeclared, unexcepted bucket) with an online re-probe
+  of each URL and a re-fetch of the declaration itself, so a future
+  PokeAPI change surfaces as a "retire the exception" failure instead of
+  silent drift. Per-bucket coverage: `diamond-pearl` 8→9, `platinum`
+  15→16, `heartgold-soulsilver` 15→16, `black-white` 268→269.
+  `formSpriteForGame("cherrim-sunshine", …)` now resolves the bucket URL
+  for diamond/pearl, platinum, heartgold/soulsilver and black/white
+  instead of falling back to `default.json`; BDSP is unchanged.
+  `HeaderDetails`/`formLearnsetVariety`'s unrelated base-record fallback
+  (`GET /pokemon/cherrim-sunshine` is itself a 404) is untouched. **This
+  closes the data gap only — no renderer consumes the resolved URL
+  today**: `cherrim-sunshine` is `battleOnly: true`, so `?form=cherrim-
+  sunshine` still renders the not-in-game panel in every game (BDSP
+  included, unchanged before/after this milestone), and
+  `BattleFormsSection.tsx`'s battle-only block, the section that actually
+  lists Sunshine Form per game, is text/stats-only with no `<img>`. A
+  prerequisite for a future battle-form sprite UI, not a visible change on
+  its own — see the new residual-gap bullet under "Remaining work"/UI
+  revamp notes. See
+  `docs/DATA-SOURCES.md`'s M18-4 paragraph for the full citation and the
+  retire-when-declared rule.
 - **Pumpkaboo → Gourgeist's Legends: Z-A trade-evolution gap remains
   open** (`fe-105`…`fe-108`'s `games` stay `x, y, sword, shield` only) —
   the same shape as M16's Slowpoke→Slowking/Scyther→Scizor Z-A trade gap:
@@ -3410,6 +3455,15 @@ production deployment after this lands on `main`.
   loose end carries in: the untracked UI draft's stale 37-game assertions
   (`scripts/verify-preview-data.mjs`, `docs/UI-DRAFT.md`) that will need a
   37→38 pass once that phase starts.
+- **Battle-only forms (Castform, Cherrim Sunshine, Aegislash Blade, …)
+  have per-game sprites in the buckets but the battle-only section is
+  text-only** — `formSpriteForGame` resolves a real URL for every
+  `battleOnly` registry row that has one (M18-4 added Cherrim Sunshine's
+  own Gen IV/V bucket entries as a cited exception, see that milestone's
+  note above), but `BattleFormsSection.tsx`'s battle-only block
+  (`battleOnlyFormsForGame`'s `BattleOnlyFormEntry`) carries no sprite
+  field at all and renders types/stats/abilities only, no `<img>` —
+  rendering them is a UI-phase item, not started.
 
 ### Session-flow notes for the orchestrator
 

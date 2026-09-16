@@ -3401,6 +3401,92 @@ of its own, so the gate's total check count is the same as the M18-2
 baseline). 17/17 gates still pass, both online (`npm run verify:all`)
 and offline (`npm run verify:offline`).
 
+### M18-4 — Cherrim Sunshine's Gen IV/V sprites, a cited exception (2026-09-15)
+
+`GET /pokemon-form/cherrim-sunshine` was re-verified live (UA
+`DefinitiveDex/M18-4 (contact: s0ckzz@gmail.com)`): its `sprites.versions`
+object carries `generation-ix.scarlet-violet` (both `front_default` and
+`front_female` null — not a real declaration) and
+`generation-viii.brilliant-diamond-shining-pearl` (`front_default`
+populated) — **no other generation key is present at all**, matching
+M16b-A's original finding. Yet four raw.githubusercontent.com URLs the
+API never mentions resolve live and correctly:
+`sprites/pokemon/versions/generation-iv/diamond-pearl/421-sunshine.png`
+(817 bytes), `.../generation-iv/platinum/421-sunshine.png` (618 bytes),
+`.../generation-iv/heartgold-soulsilver/421-sunshine.png` (742 bytes),
+`.../generation-v/black-white/421-sunshine.png` (553 bytes) — all HTTP
+200, `image/png`, sha256-recorded. (The `10046.png`-style id-based naming
+every other Gen IV/V form sprite in this project uses is a 404 here in
+Gen IV; Black/White does also happen to serve a `10046.png`, but that is
+Scizor Mega's id in this project's own registry, an unrelated collision,
+not Cherrim's.)
+
+Rather than construct these four URLs by pattern (the discipline M16b-A
+established and this project has never broken — see the `deoxys-defense`/
+`emerald` precedent from M16), they are recorded as an explicit, cited
+exception: `scripts/fixtures/sprite-exceptions-2026-09-15.json` carries
+the PokeAPI declaration snapshot
+(`pokeapiDeclaration.declaredVersions: ["generation-viii/brilliant-diamond-shining-pearl"]`)
+and, per URL, `{slug, bucket, url, reason:
+"pokeapi-form-sprites-undeclared", probe: {status, contentType, bytes,
+sha256, fetchedAt}}`. `scripts/seed-sprites.mjs` applies this fixture as a
+**post-pass**, after both form-variety API passes (`FORM_VARIETIES` and
+`FORM_ID_VARIETIES`) populate `formOut`/`formDefault` — so a future re-seed
+without any code change still reproduces the same four entries, and the
+seeder refuses (throws) if a bucket's slug already carries a *different*,
+API-declared URL at apply time (the "PokeAPI started declaring this for
+real" case, meant to be caught here loudly rather than silently
+overwritten).
+
+`scripts/verify-sprites.mjs` gates the exception closed-list: (1) offline,
+every exception row carries recorded `probe.sha256`/`probe.bytes`; (2)
+offline, each exception's URL is present **verbatim** in its named bucket;
+(3) offline, the excepted slug is confirmed **absent** from every other
+form-sprite bucket that is neither declared by the fixture's own
+declaration snapshot nor covered by an exception row for that bucket — the
+actual closed-list property, checked structurally rather than assumed; (4)
+online, each exception URL is re-fetched (200 + `image/png` + sha256
+match → PASS; a byte-length change → FAIL (not a lossless
+re-optimization); a sha256 drift at the same byte length → WARN, counted
+in the gate's tail line; a fetch error → FAIL); (5) online,
+`/pokemon-form/cherrim-sunshine` is
+re-fetched and its non-null-`front_default` version set is asserted to
+still equal exactly the fixture's `declaredVersions` — if PokeAPI ever
+declares a real sprite for one of the four excepted buckets, this FAILs
+with an explicit "retire the exception" message instead of silently
+tolerating a URL that duplicates what the API would now provide directly.
+
+Per-bucket coverage pins (`EXPECTED_FORM_BUCKET_COVERAGE`) moved
+`diamond-pearl` 8→9, `platinum` 15→16, `heartgold-soulsilver` 15→16,
+`black-white` 268→269 (each +1 for `cherrim-sunshine`); `git diff --stat`
+on `src/data/sprites/forms/` after the seed run touched exactly those four
+files, one inserted key each, nothing else. `sprites` gate counts moved
+294→302 online (0 skipped, unchanged) and 136→139 offline (3→4 skipped —
+the new online-only re-probe/declaration-recheck block collapses to one
+`SKIPPED (offline)` line when `--offline` is passed). No other gate is
+affected; `verify:forms`/`verify:form-availability` (the two forms
+snapshot oracles) have zero diff from this milestone, since sprite data
+plays no part in either — confirmed by re-running both.
+
+Runtime: no code change. `formSpriteForGame("cherrim-sunshine", <game>)`
+(`src/lib/forms/registry.ts`) now resolves the bucket URL for
+diamond/pearl, platinum, heartgold/soulsilver and black/white the same
+way it already did for brilliant-diamond-shining-pearl; every other game
+still falls through to `forms/default.json`, unchanged.
+`HeaderDetails`/`formLearnsetVariety`'s base-record fallback for `formId`
+rows (`GET /pokemon/cherrim-sunshine` is itself a 404) is unrelated and
+untouched. **No renderer consumes this URL today**: `cherrim-sunshine` is
+`battleOnly: true`, so `resolveForm`/`formsForGame` never mark it
+available via `?form=`, in any game (confirmed unchanged for
+brilliant-diamond-shining-pearl too — `?form=cherrim-sunshine` renders
+the not-in-game panel there as well, before and after this milestone),
+and `BattleFormsSection.tsx`'s battle-only block (the section that
+actually lists Sunshine Form per game) renders text/stats only, no
+`<img>` — this milestone closes the data gap and is a prerequisite for a
+future battle-form sprite UI, not a visible change on its own. See
+`docs/HANDOFF.md`'s residual-gaps section for the closed bullet and the
+new UI-revamp note.
+
 ### Gate ordinals and counts, refreshed 2026-09-15
 
 `verify:all` now runs **17** gates (`verify:exclusives` added at the final

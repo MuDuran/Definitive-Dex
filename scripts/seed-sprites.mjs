@@ -22,6 +22,17 @@ const OUT = join(__dirname, "..", "src", "data", "sprites");
 const REGISTRY_PATH = join(__dirname, "..", "src", "data", "forms", "registry.json");
 const BASE = "https://pokeapi.co/api/v2";
 
+// M18-4: cherrim-sunshine's Gen IV/V form sprites are undeclared by
+// PokeAPI's /pokemon-form/cherrim-sunshine resource (see this fixture's own
+// _description and docs/DATA-SOURCES.md's M18-4 paragraph) yet genuinely
+// exist upstream. Applied as a POST-PASS below (after both form-variety
+// fetch loops populate formOut/formDefault from live API data), never
+// hand-edited into the JSON output files directly -- a re-seed without this
+// fixture applied would otherwise silently drop these four entries. This
+// path is read-only local JSON, so it adds no network dependency and
+// leaves --dry-run untouched.
+const SPRITE_EXCEPTIONS_PATH = join(__dirname, "fixtures", "sprite-exceptions-2026-09-15.json");
+
 // Raw-response cache shared with the other seed/verify scripts.
 
 // default.json's range is the highest *seeded* sprite generation, NOT
@@ -544,6 +555,44 @@ const expectedFormSlugs = new Set([...FORM_VARIETIES.map(([slug]) => slug), ...F
 if (expectedFormSlugs.size !== FORM_VARIETIES.length + FORM_ID_VARIETIES.length) {
   throw new Error("FORM_VARIETIES/FORM_ID_VARIETIES has duplicate slugs");
 }
+
+// --- M18-4: apply the cited sprite-exceptions fixture (post-pass) --------
+// Every row is a (slug, bucket, url) the live API pass above could never
+// have produced (PokeAPI does not declare a sprite there), so this must
+// run AFTER both form-variety loops and BEFORE the sanity/coverage checks
+// below (which then validate the fixture's entries exactly like every
+// other seeded URL: known slug, allowed host). Refuses to silently
+// overwrite a real, API-declared URL with a stale exception -- if PokeAPI
+// starts declaring one of these buckets for real, that is exactly the
+// "retire the exception" case scripts/verify-sprites.mjs's online gate
+// also checks for on every run.
+{
+  const fixture = JSON.parse(readFileSync(SPRITE_EXCEPTIONS_PATH, "utf8"));
+  if (!Array.isArray(fixture.exceptions) || fixture.exceptions.length === 0) {
+    throw new Error(`${SPRITE_EXCEPTIONS_PATH}: exceptions array is empty or missing`);
+  }
+  let applied = 0;
+  for (const exc of fixture.exceptions) {
+    const { slug, bucket, url } = exc;
+    if (!FORM_KEYS[bucket]) {
+      throw new Error(`sprite exception for "${slug}": bucket "${bucket}" is not a known FORM_KEYS bucket`);
+    }
+    if (!expectedFormSlugs.has(slug)) {
+      throw new Error(`sprite exception for "${slug}": not a known form-registry slug (FORM_VARIETIES/FORM_ID_VARIETIES)`);
+    }
+    const existing = formOut[bucket][slug];
+    if (existing !== undefined && existing !== url) {
+      throw new Error(
+        `sprite exception for "${slug}"/${bucket}: PokeAPI now declares a real sprite (${existing}) that conflicts with the ` +
+          `exception URL (${url}) -- retire this exception in ${SPRITE_EXCEPTIONS_PATH} and re-run.`
+      );
+    }
+    formOut[bucket][slug] = url;
+    applied++;
+  }
+  console.log(`Applied ${applied} sprite exception(s) from ${SPRITE_EXCEPTIONS_PATH.split(/[\\/]/).pop()}`);
+}
+
 if (Object.keys(formDefault).length !== FORM_VARIETIES.length + FORM_ID_VARIETIES.length - FORM_DEFAULT_MISSING.length) {
   throw new Error(
     `forms/default.json: expected ${FORM_VARIETIES.length + FORM_ID_VARIETIES.length - FORM_DEFAULT_MISSING.length} entries ` +

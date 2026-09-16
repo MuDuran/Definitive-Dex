@@ -1,0 +1,63 @@
+{
+  "_schema": "sprite-exceptions-v1",
+  "_description": "M18-4: cherrim-sunshine's Gen IV/V form sprites are undeclared by PokeAPI's /pokemon-form/cherrim-sunshine resource (its sprites.versions object carries a non-null front_default only for generation-viii/brilliant-diamond-shining-pearl -- generation-ix/scarlet-violet is present in the JSON but both front_default and front_female are null there, so it does not count as a declaration either), yet the underlying PNGs genuinely exist upstream at raw.githubusercontent.com/PokeAPI/sprites under the 421-sunshine.png naming for diamond-pearl/platinum/heartgold-soulsilver/black-white. Each row below is a cited, verified exception (never a pattern-guessed URL): probe fields were captured from a live fetch performed for this fixture. See docs/DATA-SOURCES.md's M18-4 paragraph and scripts/verify-sprites.mjs's closed-list gate, which re-probes every row and re-fetches the declaration on every online run so this fixture cannot go stale silently -- if PokeAPI ever declares a real (non-null front_default) version for one of these buckets, the gate FAILs with 'retire the exception'.",
+  "pokeapiDeclaration": {
+    "resource": "/pokemon-form/cherrim-sunshine",
+    "fetchedAt": "2026-09-15T23:52:08Z",
+    "declaredVersions": ["generation-viii/brilliant-diamond-shining-pearl"]
+  },
+  "exceptions": [
+    {
+      "slug": "cherrim-sunshine",
+      "bucket": "diamond-pearl",
+      "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/diamond-pearl/421-sunshine.png",
+      "reason": "pokeapi-form-sprites-undeclared",
+      "probe": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 817,
+        "sha256": "2444349ab1cc230c839dabfe6bf70598988fb4629691da1044d754c7caea047d",
+        "fetchedAt": "2026-09-15T23:52:08Z"
+      }
+    },
+    {
+      "slug": "cherrim-sunshine",
+      "bucket": "platinum",
+      "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/platinum/421-sunshine.png",
+      "reason": "pokeapi-form-sprites-undeclared",
+      "probe": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 618,
+        "sha256": "5b4e8e12068c86566aed180e929f4b76c5b8236d3c70ba9817798f273ca4a3d4",
+        "fetchedAt": "2026-09-15T23:52:08Z"
+      }
+    },
+    {
+      "slug": "cherrim-sunshine",
+      "bucket": "heartgold-soulsilver",
+      "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/heartgold-soulsilver/421-sunshine.png",
+      "reason": "pokeapi-form-sprites-undeclared",
+      "probe": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 742,
+        "sha256": "87b4b571a1c243c466a9fc5a699904172561209d67b7156ce84b5bb3dd0d4171",
+        "fetchedAt": "2026-09-15T23:52:08Z"
+      }
+    },
+    {
+      "slug": "cherrim-sunshine",
+      "bucket": "black-white",
+      "url": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/421-sunshine.png",
+      "reason": "pokeapi-form-sprites-undeclared",
+      "probe": {
+        "status": 200,
+        "contentType": "image/png",
+        "bytes": 553,
+        "sha256": "7853bfcdf5f093d2e17f8db2ecf206c86d2e665e81dc8d1b10b056622835ea08",
+        "fetchedAt": "2026-09-15T23:52:08Z"
+      }
+    }
+  ]
+}
