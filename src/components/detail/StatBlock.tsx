@@ -46,7 +46,7 @@ export async function StatBlock({
     <section
       className={
         compact
-          ? ""
+          ? undefined
           : "mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm"
       }
     >

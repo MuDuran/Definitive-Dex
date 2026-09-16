@@ -31,7 +31,7 @@ export function PreviewShell({
   const isDexPage =
     pathname === "/design-preview" ||
     pathname.includes("/design-preview/pokemon/");
-  const query = `?game=${game.id}&dex=${dex}${activeFormSlug ? `&form=${activeFormSlug}` : ""}`;
+  const query = `?game=${game.id}&dex=${dex}${activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : ""}`;
   const tabs = [
     ["/games", p("tabGames")],
     ["/game", p("tabHub")],
@@ -121,7 +121,7 @@ export function PreviewShell({
                     ? dex
                     : next.pokedexes[0];
                   router.push(
-                    `${pathname}?game=${next.id}&dex=${nextDex}${activeFormSlug ? `&form=${activeFormSlug}` : ""}`,
+                    `${pathname}?game=${next.id}&dex=${nextDex}`,
                   );
                 }}
               >

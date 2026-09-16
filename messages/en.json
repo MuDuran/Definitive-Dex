@@ -595,12 +595,10 @@
       "noImmunities": "No type immunities.",
       "typeOnlyNote": "Type matchups only; Abilities and held items are excluded.",
       "overview": "Overview",
-      "overviewText": "A field record with historical data for the selected game.",
       "forms": "Forms",
       "moves": "Moves",
       "nationalNumber": "National number",
       "nationalNumberShort": "National #{number}",
-      "dexRecords": "Dex records",
       "artworkUnavailable": "Artwork unavailable"
     }
   }

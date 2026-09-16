@@ -595,12 +595,10 @@
       "noImmunities": "Nenhuma imunidade de tipo.",
       "typeOnlyNote": "Apenas combinações de tipos; habilidades e itens equipados são ignorados.",
       "overview": "Visão geral",
-      "overviewText": "Registro de campo com dados históricos para o jogo selecionado.",
       "forms": "Formas",
       "moves": "Movimentos",
       "nationalNumber": "Número nacional",
       "nationalNumberShort": "Nacional nº{number}",
-      "dexRecords": "Registros na Pokédex",
       "artworkUnavailable": "Arte indisponível"
     }
   }
