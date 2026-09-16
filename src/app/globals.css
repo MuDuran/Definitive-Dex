@@ -33,6 +33,10 @@
   --color-ink: #17191c;
   --color-ink-muted: #5a6472;
   --color-ink-faint: #8a93a0;
+  --color-guide-paper: #f7f5ef;
+  --color-guide-screen: #e9eee5;
+  --color-guide-shell: #b91d35;
+  --color-guide-shell-dark: #95192e;
 
   /* Canonical Pokémon type hues. Rendered by .type-badge as a light tint
    * with dark same-hue text, so every type stays legible on white.
@@ -160,4 +164,24 @@ body::after {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   border-radius: 0.375rem;
+}
+
+/* The draft is a self-contained opaque device; legacy wallpaper is untouched. */
+.design-preview {
+  --color-surface: var(--color-surface-solid);
+  --color-sunken: var(--color-guide-paper);
+  background: var(--color-guide-paper);
+  min-height: 100vh;
+}
+.design-preview .screen {
+  background: var(--color-guide-screen);
+  backdrop-filter: none;
+}
+.design-preview .bg-surface { backdrop-filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .design-preview *, .design-preview *::before, .design-preview *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }

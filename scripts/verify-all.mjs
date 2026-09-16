@@ -34,7 +34,8 @@ const GATES = [
   "seeders",
   "forms",
   "form-availability",
-  "exclusives"
+  "exclusives",
+  "preview"
 ];
 
 // Most gates run as plain `node scripts/verify-<gate>.mjs`. A gate that
@@ -91,6 +92,15 @@ const GATE_NODE_ARGS = {
   // that fallback has no alias-hook, so it cannot satisfy the NEW
   // evolution-overlay.ts import chain on its own.
   "evolution": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  // U1: the design-preview gate dynamically imports src/lib/games.ts,
+  // dex.ts, history.ts, forms.ts, tms.ts, moves.ts and type-chart.ts (all
+  // "@/..."-aliased) to re-run the old verify-preview-data.mjs contract --
+  // same reason as the gates above.
+  "preview": [
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href

@@ -160,6 +160,144 @@ per-version-group move overrides needed for the deferred LGPE/PLA divergence;
 **M16** covers regional-form data and final polish. No M14/M16 work is included
 in this deployment.
 
+## U1 — design-preview hardening (opt-in preview, 2026-09-16)
+
+A separate "Field Guide" design study lives at `/[locale]/design-preview` (and
+its `/games`, `/game`, `/moves`, `/type-chart`, `/tms` and
+`/pokemon/[id]` sub-routes) — a red-shell/blue-lens Pokédex-device UI over the
+same generation-accurate data, built in a prior session outside this project's
+Fable/Sonnet/Opus workflow. U1 was that draft's first review under this
+workflow: hardening it into a properly opt-in, reviewable preview rather than
+adopting it site-wide. It is reachable only by typing the URL — no production
+nav links to it — and every preview page is `noindex, nofollow`. **U2/U3
+(replacing production routes, dropping the old UI) are not authorised**; the
+user is evaluating the preview before deciding anything further.
+
+What U1 changed: every inline `pt ? … : …` ternary and hardcoded English
+string in the preview components and the Pokémon record page moved into a new
+`preview` namespace in `messages/en.json`/`messages/pt.json` (natural pt-BR
+copy, proper nouns kept); the Pokédex page now resolves its card forms with
+the game-aware `primaryFormForDexInGame` (M18-1) instead of the game-blind
+`primaryFormForDex`; the record page's duplicate "trade requirements" box was
+removed (`ExclusivityBanner` is the single source) and its "Standard form"
+label now comes from `detail.baseFormLabel`; a new **Moves** tab
+(`/design-preview/moves`) reuses the production per-generation
+`MoveCatalog` component between Pokédex and Weaknesses in the shell, with a
+fourth Game Hub card; and the record header's artwork switched from the
+game sprite to official artwork (`other/official-artwork/{pokemonId}.png` —
+species id for the base form, the form's own registry `pokemonId` for a
+non-base form) per the user's decision to show modern artwork everywhere in
+this preview while types/stats/moves stay generation-accurate — this is a
+presentation decision for the preview only, not a data change, and not a
+change to the production detail page's sprites. A client `onError` fallback
+chain (`RecordArtwork.tsx`: artwork → game sprite → "Artwork unavailable"
+text) covers the rare PokeAPI pokemon-FORM id with no official-artwork file;
+probing all ten of the plan's sample forms plus the two sample base species
+returned `200` (cherrim-sunshine's registry `pokemonId` is the base species
+421, a documented exception — see `docs/DATA-SOURCES.md`'s M18-4 note — so it
+resolves trivially). A full sweep of all 270 form-registry `pokemonId`s
+(Opus review round 1) found exactly **3 real `404`s**: `mimikyu-busted`
+(10143), `tatsugiri-curly-mega` (10322) and `tatsugiri-droopy-mega` (10323).
+`mimikyu-busted` is `battleOnly: true` — not linked from the Forms section —
+but still reachable by a direct `?form=mimikyu-busted` URL (`resolveForm`
+does not gate on `battleOnly`), so the fallback path this covers is live,
+not dead code.
+
+The old ad-hoc `scripts/verify-preview-data.mjs` was replaced by
+`scripts/verify-preview.mjs` (`npm run verify:preview`), registered 18th in
+`verify-all.mjs`. It keeps that script's 38-game/51-dex-context contract
+(regional first-entry numbering, historical types within each generation's
+type set, every machine-to-move lookup, the four Gen V/VI Fairy-retype
+boundaries) and adds: `preview.*` key parity and non-empty/placeholder checks
+between both catalogs; a structural sweep of every file under
+`src/components/design-preview/**` and `src/app/[locale]/design-preview/**`
+for a leftover `pt ? "…"` ternary or a `locale === "pt"` comparison outside
+the `locale === "pt" ? "pt" : "en"` normalization idiom (allowed everywhere,
+since it feeds typed `"en" | "pt"` props, not rendered copy) or
+`PreviewShell.tsx`'s own language switcher; a bundle-size boundary (no
+`"use client"` component under `design-preview/` imports `@/lib/forms`,
+`@/lib/exclusives`, or a raw `src/data/*.json`); the game-aware
+`primaryFormForDexInGame` call-site check; the Moves-tab route/wiring; and
+asset completeness (every game has a cover file and a device mapping, both
+manifests list exactly the files on disk). Mutation-tested: reintroducing an
+inline `pt ?` ternary, deleting a `preview.*` key from `pt.json`, having a
+client component import `@/lib/exclusives`, and renaming a cover file each
+flip the gate to FAIL; all four were reverted after confirming the FAIL.
+`npm run verify:all` is green across **18/18 gates** (re-run live 2026-09-16;
+the 17 pre-existing gates' own counts are unchanged from the M18-5 baseline
+above — **13,025 checks** — plus `preview`'s own **15,618 checks**, for
+**28,643 checks** online) and `npm run verify:offline` is also green across
+the same 18 gates (M18-5's **4,091** plus `preview`'s same **15,618** — that
+gate is fully offline, no network calls at all — for **19,709** offline).
+`npm run lint`, `npx tsc --noEmit` and `git diff --check` are all green too.
+
+Owned files for U1: everything under `src/components/design-preview/`,
+`src/app/[locale]/design-preview/`, `src/components/AppChrome.tsx`,
+the `messages/{en,pt}.json` `preview` namespace (**113 leaf keys** as of the
+review-2 fixes below: `shell` 10, `games` 14, `hub` 12, `moves` 3, `trade` 4,
+`guide` 17, `machines` 22, `weakness` 12, `meta` 7, `record` 12),
+`scripts/verify-preview.mjs` (new; `scripts/verify-preview-data.mjs`
+deleted), `scripts/verify-all.mjs`, `package.json`, and this doc plus
+`docs/UI-DRAFT.md`/`docs/GAME-COVERS.md`/`README.md`. Also part of this
+commit (pre-existing production edits/assets this milestone reviewed and
+kept, not newly authored by U1): the four already-modified production files
+`src/app/[locale]/layout.tsx`, `src/app/globals.css`,
+`src/components/detail/EvolutionChainView.tsx` (U1 review-2 added its
+`artwork` prop — see below) and `src/components/detail/PokemonDetail.tsx`;
+and `public/game-covers/` + `public/pokedex-devices/` (54 asset files + two
+manifests). `src/lib/**`, `src/data/**`, and the other 17 gates were not
+touched by U1.
+
+**Review round 2 (Opus, same day):** three blocking findings, all fixed
+live. (1) The i18n sweep in `verify-preview.mjs` only ever matched the
+`pt ? "…" : "…"` ternary SHAPE — replacing a translation call with a plain
+literal (`{p("openSection")} →` → `Open section →`) passed it. Replaced with
+a real TypeScript-parser AST walk (the `typescript` package, already a
+project dependency) over every JSX text node and
+`aria-label`/`placeholder`/`alt`/`title` string-literal attribute under
+`design-preview/**`, checked against a small proper-noun/symbol allow-list;
+mutation-tested against that exact literal, which now fails the gate. (2) A
+literal `` `National #${…}` `` string rendered in both locales whenever a
+species has no regional number in the selected game/dex — replaced with
+`preview.record.nationalNumberShort` (a `{number}` placeholder key in both
+catalogs). (3) `docs/UI-DRAFT.md` still described an abandoned
+scanner/mobile-inspector layout, listed four preview routes instead of the
+current seven, said the full-entry action "leaves the study" (it opens the
+preview's own record page instead), stated preview cards use "official
+artwork, not box covers" (true for catalogue/record artwork, but read as
+contradicting the box-art-covers decision — clarified as two separate
+assets), and kept a stale "Astra Medium" provenance credit from the draft's
+original, pre-workflow session — the document was rewritten end-to-end,
+with a new "Superseded decisions" note recording what changed and why.
+
+Also applied as part of review round 2 (non-blocking, cheap): the seven
+preview route titles are now localized via `generateMetadata` +
+`preview.meta.*` (still `robots: {index: false, follow: false}`); pt-BR's
+`preview.shell.tabMachines`/`preview.hub.machinesTitle`/
+`machinesTextArceus` no longer say "MTs" (a mistranslation) but "TMs"/"TM",
+matching production's own TM/HM terminology; the record page's display name
+now goes through `t("detail.nameWithForm", …)` instead of a hand-built
+template string; the Moves tab gained the same eyebrow/title/subtitle header
+panel every other section has (`preview.moves.*`), with a disclosed note in
+`docs/UI-DRAFT.md` that the reused, unmodified `MoveCatalog` component's own
+control sizing is a known U2-scope item, not silently left; `FieldGuide.tsx`
+no longer declares its own duplicate `control` constant (imports
+`previewControl` from `PreviewShell.tsx` instead); the reused evolution-chain
+cards on the record page now also show official artwork — a new optional
+`artwork?: "sprite" | "official"` prop on `EvolutionChainView` (default
+`"sprite"`, i.e. a no-op for every existing production call site, re-proven
+by re-running the D8 production regression below), with the preview record
+page passing `artwork="official"` (now gated structurally in
+`verify-preview.mjs`); the record page's form-switch chips gained
+`min-h-11`; and the dead `.design-preview .scanner-orbit` CSS rule (used by
+nothing since the record page replaced the scanner) was removed from
+`src/app/globals.css`. `npm run verify:all`/`verify:offline` (18/18, now
+**15,657** `preview` checks each), `npm run lint`, `npx tsc --noEmit`,
+`npm run build`, `git diff --check` and a fresh D8 production-regression
+worktree comparison (`8cfc560`, `/en/gen/1?game=red` and
+`/en/pokemon/23?game=red` — `formInfo`/`exclusivity` payloads and full
+visible text byte-identical) were all re-run green after these fixes.
+
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
@@ -503,6 +641,10 @@ Standing Phase-1 caveats:
   scroll width).
 - The wallpaper's licence — see Design section below — if the project is
   ever distributed commercially.
+- **The `/design-preview` "Field Guide" study (U1, see above)** — hardened
+  and gated, but **U2/U3 (adopting it site-wide, replacing or removing the
+  production UI) are not authorised**; the user is evaluating the preview
+  before deciding whether/how to proceed.
 
 ### Phase 2 — Gens IV–IX, all games
 

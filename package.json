@@ -40,7 +40,8 @@
     "seed:mega-availability": "node scripts/seed-mega-availability.mjs",
     "verify:form-availability": "node scripts/verify-form-availability.mjs",
     "seed:exclusives": "node scripts/seed-exclusives.mjs",
-    "verify:exclusives": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-exclusives.mjs"
+    "verify:exclusives": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-exclusives.mjs",
+    "verify:preview": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-preview.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.102.8",

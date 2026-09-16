@@ -9,6 +9,7 @@ import {
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/Header";
+import { AppChrome } from "@/components/AppChrome";
 import { Providers } from "@/components/Providers";
 import "../globals.css";
 
@@ -56,9 +57,7 @@ export default async function LocaleLayout(
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>
           <Providers>
-            <Header />
-            <main className="flex-1">{props.children}</main>
-            <footer className="border-t border-line bg-surface py-6">
+            <AppChrome header={<Header />} footer={<footer className="border-t border-line bg-surface py-6">
               <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 text-xs text-ink-faint">
                 <p>{t("footer")}</p>
                 <p>
@@ -73,7 +72,9 @@ export default async function LocaleLayout(
                   </a>
                 </p>
               </div>
-            </footer>
+            </footer>}>
+              {props.children}
+            </AppChrome>
           </Providers>
         </NextIntlClientProvider>
       </body>

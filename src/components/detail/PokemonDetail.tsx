@@ -1,6 +1,7 @@
 "use client";
 
 import type { Game } from "@/lib/games";
+import type { PokedexId } from "@/lib/dex";
 import { EvolutionChainView } from "./EvolutionChainView";
 import { FlavorText } from "./FlavorText";
 import { MoveTable } from "./MoveTable";
@@ -17,15 +18,27 @@ import { MoveTable } from "./MoveTable";
 export function PokemonDetail({
   nationalId,
   game,
-  activeFormSlug
+  activeFormSlug,
+  detailBasePath = "/pokemon",
+  dex
 }: {
   nationalId: number;
   game: Game;
   activeFormSlug: string;
+  /** Base route used by links inside the detail record (production or preview). */
+  detailBasePath?: string;
+  /** Preserve the selected regional dex when following evolution links. */
+  dex?: PokedexId;
 }) {
   return (
     <>
-      <EvolutionChainView nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
+      <EvolutionChainView
+        nationalId={nationalId}
+        game={game}
+        activeFormSlug={activeFormSlug}
+        detailBasePath={detailBasePath}
+        dex={dex}
+      />
       <FlavorText nationalId={nationalId} game={game} />
       <MoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
     </>

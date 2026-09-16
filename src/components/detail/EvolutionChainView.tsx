@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
+import type { PokedexId } from "@/lib/dex";
 import { useSpecies, useEvolutionChain } from "@/lib/pokeapi/hooks";
 import { filterChainForGen, type EvoMethod } from "@/lib/evolution";
 // M18-3 (item A, Opus review round 2 fix 2): buildFormOverlay/
@@ -20,7 +22,7 @@ import { dexIdsForGame, buildFormOverlay, type OverlayStage } from "@/lib/evolut
 // battle.ts) and the Z-A learnset file (src/lib/forms/learnsets.ts)
 // that this component reads no field of. See src/lib/forms.ts's own
 // header comment for the full split.
-import { formSpriteForGame, formLabel } from "@/lib/forms/registry";
+import { formSpriteForGame, formLabel, formRegistryRow } from "@/lib/forms/registry";
 import type { Game } from "@/lib/games";
 import { Skeleton, ErrorRetry } from "./QueryState";
 
@@ -244,7 +246,10 @@ function StageCard({
   game,
   currentId,
   currentFormSlug,
-  locale
+  locale,
+  detailBasePath,
+  dex,
+  artwork
 }: {
   stage: OverlayStage;
   game: Game;
@@ -257,18 +262,31 @@ function StageCard({
   // link out, even though it shares the same `currentId` species id.
   currentFormSlug: string;
   locale: "en" | "pt";
+  detailBasePath: string;
+  dex?: PokedexId;
+  /** U1 review item 10: "official" (design-preview only) swaps the card
+   * image for official artwork (species id for a base stage, the
+   * stage's own form registry pokemonId otherwise), falling back to the
+   * same game sprite production always shows on any load error -- same
+   * onError-chain pattern as RecordArtwork.tsx. Production never passes
+   * this, so it always defaults to "sprite" (byte-identical to pre-U1). */
+  artwork: "sprite" | "official";
 }) {
   const isForm = stage.formSlug !== "base";
   const sprite = isForm ? (formSpriteForGame(stage.formSlug, game) ?? spriteUrl(stage.speciesId)) : spriteUrl(stage.speciesId);
+  const officialId = isForm ? (formRegistryRow(stage.formSlug)?.pokemonId ?? stage.speciesId) : stage.speciesId;
+  const official = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${officialId}.png`;
+  const [imgSrc, setImgSrc] = useState(artwork === "official" ? official : sprite);
   const content = (
     <div className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface p-3 shadow-sm">
       <div className="screen flex h-20 w-20 items-center justify-center rounded-xl">
         <Image
-          src={sprite}
+          src={imgSrc}
           alt={stage.name}
           width={64}
           height={64}
           className="h-16 w-16 object-contain"
+          onError={() => setImgSrc(sprite)}
         />
       </div>
       <span className="text-sm font-medium capitalize text-ink">
@@ -293,10 +311,10 @@ function StageCard({
   // -- `formSlug` for those is always "base" or the sole form a plain
   // form-gated pair resolves to, exactly the destination the card
   // already shows).
-  const href =
-    stage.formSlug !== "base"
-      ? `/pokemon/${stage.speciesId}?game=${game.id}&form=${stage.formSlug}`
-      : `/pokemon/${stage.speciesId}?game=${game.id}`;
+  const query = new URLSearchParams({ game: game.id });
+  if (dex) query.set("dex", dex);
+  if (stage.formSlug !== "base") query.set("form", stage.formSlug);
+  const href = `${detailBasePath}/${stage.speciesId}?${query.toString()}`;
 
   return (
     <Link href={href} className="rounded-xl transition-shadow hover:shadow-md">
@@ -308,7 +326,10 @@ function StageCard({
 export function EvolutionChainView({
   nationalId,
   game,
-  activeFormSlug
+  activeFormSlug,
+  detailBasePath = "/pokemon",
+  dex,
+  artwork = "sprite"
 }: {
   nationalId: number;
   game: Game;
@@ -317,6 +338,12 @@ export function EvolutionChainView({
    * modeled forms, or when the base form is what's displayed. Drives the
    * form-evolutions overlay's root form (see buildFormOverlay above). */
   activeFormSlug: string;
+  detailBasePath?: string;
+  dex?: PokedexId;
+  /** U1 review item 10: design-preview-only switch to official artwork
+   * cards (falls back to the game sprite on load error). Defaults to
+   * "sprite" -- production's pre-existing behaviour, unchanged. */
+  artwork?: "sprite" | "official";
 }) {
   const t = useTranslations("detail");
   const tMethod = useTranslations("evolutionMethods");
@@ -431,6 +458,9 @@ export function EvolutionChainView({
                     currentId={nationalId}
                     currentFormSlug={activeFormSlug}
                     locale={locale}
+                    detailBasePath={detailBasePath}
+                    dex={dex}
+                    artwork={artwork}
                   />
                 </div>
               ))}

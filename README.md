@@ -9,6 +9,17 @@ Gen VI.
 
 Live at **<https://definitive-dex.vercel.app>**.
 
+An **opt-in design study**, "Field Guide" (a red-shell/blue-lens Pokédex-device
+UI over the same generation-accurate data), lives at `/[locale]/design-preview`
+and its `/games`, `/game`, `/moves`, `/type-chart`, `/tms` and `/pokemon/[id]`
+sub-routes. It is reachable only by typing the URL directly — no link from the
+production site points to it — and every preview page is `noindex, nofollow`.
+It is hardened and gated (see `verify:preview` below) but **not adopted**:
+the production pages above remain the whole product, and the preview exists
+solely for the user to evaluate before deciding whether to proceed further.
+See `docs/UI-DRAFT.md` for the design rationale and `docs/HANDOFF.md`'s "U1"
+section for what changed and why.
+
 ## Scope
 
 **Generations I–IX, 38 games**, English + pt-BR:
@@ -83,7 +94,7 @@ citation trail.
 
 ```bash
 npm run dev             # development server
-npm run verify:all      # all 17 QA gates — run before every commit
+npm run verify:all      # all 18 QA gates — run before every commit
 npm run verify:offline  # same gates, network-dependent checks skipped
 npm run lint
 npx tsc --noEmit
@@ -102,7 +113,7 @@ trade-only species and forms, parsed from frozen Bulbapedia fixtures).
 per-region form-species caveat fixtures) was **removed** this
 milestone — superseded by `seed:forms`/`seed:dex-forms`.
 
-## The 17 QA gates
+## The 18 QA gates
 
 | Gate | Purpose |
 |---|---|
@@ -123,8 +134,9 @@ milestone — superseded by `seed:forms`/`seed:dex-forms`.
 | `verify:forms` | Form registry (270 rows: 58 regional / 2 partner / 77 alternate, 22 of them battle-only / 97 mega / 2 primal / 34 gigantamax) and per-generation form data (gens 3–9), independently re-derived against live PokeAPI/Showdown, Legends: Arceus/Z-A game-scoped overrides and Bulbapedia fixtures (new in M16, extended M16b) |
 | `verify:form-availability` | Per-dex form membership (390 modeled rows across all 24 Pokédexes), per-game availability exceptions, Mega/Primal/Gigantamax availability and the curated form-evolutions table (124 rows), each independently re-parsed from frozen Bulbapedia fixtures (new in M16, extended M16b) |
 | `verify:exclusives` | Per-game version-exclusive/trade-only species and forms (16 families, 879 dataset rows + 24 excluded + 4 adjudicated), independently re-parsed from frozen Bulbapedia/Serebii/PokeAPI-encounter fixtures, cross-checked against `existsInGame`, the mega-availability correction and the form registry (new in M17; extended M17c) |
+| `verify:preview` | The opt-in `/design-preview` study: `preview.*` i18n key parity between `messages/en.json`/`pt.json`; a leftover inline `pt ? …` ternary or `locale === "pt"` comparison (outside the typed locale-normalization idiom); a real TypeScript-parser AST sweep of every JSX text node and `aria-label`/`placeholder`/`alt`/`title` string-literal attribute under `design-preview/**` for hardcoded UI copy outside a small proper-noun/symbol allow-list (catches a translation call replaced by a literal string, not just the ternary shape); the client/server bundle-size boundary (no client component under `design-preview/` imports `@/lib/forms`, `@/lib/exclusives` or raw `src/data` JSON); the game-aware `primaryFormForDexInGame` call site; the Moves-tab route/wiring and its `EvolutionChainView` `artwork="official"` call site; the 38-game/51-dex-context contract (regional numbering, historical types, machine/move lookups, the four Gen V/VI Fairy-retype boundaries); and game-cover/device asset completeness (new in U1, replacing the ad-hoc `verify-preview-data.mjs`) |
 
-`verify:all` runs all 17 in order and prints a PASS/FAIL/SKIP summary;
+`verify:all` runs all 18 in order and prints a PASS/FAIL/SKIP summary;
 `verify:offline` forwards `--offline` so network-dependent checks are
 skipped rather than failed.
 

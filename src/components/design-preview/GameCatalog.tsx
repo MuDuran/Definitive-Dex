@@ -1,0 +1,33 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
+import { previewControl } from "./PreviewShell";
+
+export interface GameSummary { id: string; gen: number; region: string; dex: string; count: number; dexCount: number }
+
+function Cover({ id, fallback }: { id: string; fallback: string }) {
+  const [failed, setFailed] = useState(false);
+  const extension = ["emerald", "diamond", "pearl", "heartgold", "soulsilver"].includes(id) ? "jpg" : "png";
+  return failed ? <div className="flex h-full w-full items-center justify-center px-8 text-center font-mono text-xs text-ink-muted">{fallback}</div> : <Image src={`/game-covers/${id}.${extension}`} alt="" fill sizes="(min-width: 1280px) 360px, (min-width: 640px) 50vw, 100vw" className="object-contain p-4 transition-transform group-hover:scale-[1.03]" onError={() => setFailed(true)} />;
+}
+
+export function GameCatalog({ games }: { games: GameSummary[] }) {
+  const t = useTranslations("games");
+  const home = useTranslations("home");
+  const dexNames = useTranslations("dex.names");
+  const p = useTranslations("preview.games");
+  const [search, setSearch] = useState("");
+  const [gen, setGen] = useState(0);
+  const query = search.trim().toLocaleLowerCase();
+  const filtered = games.filter((game) => (!gen || game.gen === gen) && (!query || `${t(game.id)} ${home(`region.${game.region}`)}`.toLocaleLowerCase().includes(query)));
+  return <section>
+    <div className="mb-6 rounded-2xl border border-line bg-surface p-5 sm:p-6"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{p("eyebrow")}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{p("title")}</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{p("subtitle", { count: games.length })}</p></div>
+    <div className="mb-6 rounded-2xl border border-line bg-surface p-4"><label htmlFor="game-search" className="sr-only">{p("searchLabel")}</label><input id="game-search" type="search" placeholder={p("searchPlaceholder")} value={search} onChange={(event) => setSearch(event.target.value)} className={`${previewControl} w-full`} /><div className="mt-3 flex flex-wrap gap-2">{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((item) => <button key={item} aria-pressed={gen === item} onClick={() => setGen(item)} className={`min-h-11 rounded-full border px-3 text-xs font-semibold ${gen === item ? "border-bezel bg-bezel text-white" : "border-line bg-surface text-ink-muted"}`}>{item ? p("genLabel", { gen: item, count: games.filter((game) => game.gen === item).length }) : p("all")}</button>)}</div></div>
+    <p role="status" className="mb-4 text-sm text-ink-muted">{p("found", { count: filtered.length })}</p>
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{filtered.map((game) => <Link key={game.id} href={`/design-preview/game?game=${game.id}&dex=${game.dex}`} className="group overflow-hidden rounded-2xl border border-line bg-surface transition-shadow hover:border-guide-shell hover:shadow-md"><div className="screen relative flex h-64 items-center justify-center overflow-hidden px-5"><Cover id={game.id} fallback={p("coverUnavailable")} /></div><div className="p-5"><h2 className="text-xl font-semibold tracking-tight">{t(game.id)}</h2><p className="mt-2 text-xs text-ink-muted">{dexNames(game.dex)} · {game.count} Pokémon</p><div className="mt-5 flex items-center justify-between border-t border-line pt-4 text-xs"><span className="text-ink-muted">{game.dexCount > 1 ? p("availableDexes", { count: game.dexCount }) : p("regionalDex")}</span><span className="font-semibold text-guide-shell">{p("explore")} →</span></div></div></Link>)}</div>
+    {!filtered.length && <div className="rounded-2xl border border-line bg-surface p-10 text-center"><p>{p("notFound")}</p><button className={`${previewControl} mt-4`} onClick={() => { setSearch(""); setGen(0); }}>{p("reset")}</button></div>}
+  </section>;
+}

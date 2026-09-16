@@ -1,0 +1,464 @@
+// U1 gate for the opt-in design-preview routes (src/app/[locale]/design-preview/**
+// + src/components/design-preview/** + AppChrome.tsx). Replaces the ad-hoc
+// scripts/verify-preview-data.mjs (deleted): keeps its 38-game/51-dex-context
+// contract (check 4) and adds the i18n/bundle-boundary/correctness/asset
+// checks D6 requires. check()/report style matches verify-exclusives.mjs's
+// PART 9 UI-contract checks and verify-capabilities.mjs's structural-text
+// approach; fully offline (no network calls).
+//
+// The i18n sweep is two-layered: a couple of cheap regexes catch the
+// `pt ? "…" : "…"` ternary shape and a stray `locale === "pt"` comparison,
+// and a REAL TypeScript-parser (`typescript`, already a project dependency)
+// AST walk catches any other hardcoded JSX text node or aria-label/
+// placeholder/alt/title string-literal attribute containing letters outside
+// a small proper-noun/symbol allow-list -- this is what actually catches a
+// translation call swapped for a literal string (e.g. `{p("openSection")}`
+// replaced by a plain `Open section`), which the regex-only shape checks
+// cannot see (Opus review round 1, item 1).
+//
+// Run: node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-preview.mjs [--offline]
+import { readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = join(__dirname, "..");
+const OFFLINE = process.argv.includes("--offline") || process.env.VERIFY_OFFLINE === "1";
+
+let failures = 0;
+const report = [];
+function check(label, ok, detail = "") {
+  report.push(`${ok ? "PASS" : "FAIL"} ${label}${detail ? ` | ${detail}` : ""}`);
+  if (!ok) failures++;
+  return ok;
+}
+
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+try {
+  // =========================================================================
+  // Part 1: i18n -- every preview.* key exists in both catalogs with
+  // identical {placeholder} sets, and no inline `pt ?` ternary or
+  // hardcoded English UI string remains in the preview source tree.
+  // =========================================================================
+  const EN_MESSAGES = readJson(join(REPO_ROOT, "messages", "en.json"));
+  const PT_MESSAGES = readJson(join(REPO_ROOT, "messages", "pt.json"));
+
+  function placeholderSet(str) {
+    return new Set([...String(str).matchAll(/\{(\w+)\}/g)].map((m) => m[1]));
+  }
+  function setsEqual(a, b) {
+    if (a.size !== b.size) return false;
+    for (const v of a) if (!b.has(v)) return false;
+    return true;
+  }
+  function collectLeaves(obj, prefix, out) {
+    for (const [k, v] of Object.entries(obj)) {
+      const path = prefix ? `${prefix}.${k}` : k;
+      if (v && typeof v === "object" && !Array.isArray(v)) collectLeaves(v, path, out);
+      else out.push(path);
+    }
+  }
+
+  const enPreview = EN_MESSAGES.preview;
+  const ptPreview = PT_MESSAGES.preview;
+  check("en.messages has a top-level \"preview\" namespace", !!enPreview && typeof enPreview === "object");
+  check("pt.messages has a top-level \"preview\" namespace", !!ptPreview && typeof ptPreview === "object");
+
+  if (enPreview && ptPreview) {
+    const enKeys = [];
+    const ptKeys = [];
+    collectLeaves(enPreview, "preview", enKeys);
+    collectLeaves(ptPreview, "preview", ptKeys);
+    const enSet = new Set(enKeys);
+    const ptSet = new Set(ptKeys);
+    check("every preview.* key in en also exists in pt", [...enSet].every((k) => ptSet.has(k)), `en-only: ${[...enSet].filter((k) => !ptSet.has(k)).join(", ")}`);
+    check("every preview.* key in pt also exists in en", [...ptSet].every((k) => enSet.has(k)), `pt-only: ${[...ptSet].filter((k) => !enSet.has(k)).join(", ")}`);
+
+    function getPath(obj, path) {
+      return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
+    }
+    for (const key of enKeys) {
+      const enVal = getPath(EN_MESSAGES, key);
+      const ptVal = getPath(PT_MESSAGES, key);
+      const enOk = typeof enVal === "string" && enVal.trim().length > 0;
+      const ptOk = typeof ptVal === "string" && ptVal.trim().length > 0;
+      check(`"${key}" is non-empty in both catalogs`, enOk && ptOk, `en=${JSON.stringify(enVal)} pt=${JSON.stringify(ptVal)}`);
+      if (enOk && ptOk) {
+        check(`"${key}" carries identical {placeholder} sets in en/pt`, setsEqual(placeholderSet(enVal), placeholderSet(ptVal)));
+      }
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // No inline `pt ?` ternary and no `=== "pt"` locale comparison anywhere
+  // under the preview component/route tree, EXCEPT PreviewShell.tsx's own
+  // language switcher (`locale === lang`/`aria-current`), which compares
+  // against the `["en", "pt"]` link list, not a literal "pt" ternary.
+  // -----------------------------------------------------------------------
+  const COMPONENTS_DIR = join(REPO_ROOT, "src", "components", "design-preview");
+  const ROUTES_DIR = join(REPO_ROOT, "src", "app", "[locale]", "design-preview");
+
+  function walk(dir) {
+    const out = [];
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walk(full));
+      else if (entry.isFile() && /\.(tsx|ts)$/.test(entry.name)) out.push(full);
+    }
+    return out;
+  }
+
+  const previewFiles = [...walk(COMPONENTS_DIR), ...walk(ROUTES_DIR)];
+  const PT_TERNARY_RE = /pt\s*\?\s*["'`]/;
+  // Locale comparisons used to pick UI copy (`locale === "pt" ? <two
+  // strings> : ...`) are the violation D6 targets. The single idiom
+  // `locale === "pt" ? "pt" : "en"` -- normalizing next-intl's locale into
+  // the "en" | "pt" type several typed helpers (formLabel,
+  // ExclusivityBanner, BattleFormsSection) accept as a plain prop, not
+  // rendered UI text -- is legitimate plumbing, not a copy ternary, and is
+  // allowed everywhere (not just in PreviewShell's language switcher).
+  const LOCALE_NORMALIZE_RE = /locale\s*===\s*"pt"\s*\?\s*"pt"\s*:\s*"en"/g;
+  const LOCALE_PT_COMPARE_RE = /===\s*"pt"/;
+
+  for (const file of previewFiles) {
+    const rel = file.slice(REPO_ROOT.length + 1);
+    const src = readFileSync(file, "utf8");
+    check(`${rel}: no inline "pt ? ..." ternary`, !PT_TERNARY_RE.test(src));
+    const isShell = rel.endsWith(join("design-preview", "PreviewShell.tsx"));
+    if (!isShell) {
+      const withoutNormalization = src.replace(LOCALE_NORMALIZE_RE, "");
+      check(`${rel}: no locale === "pt" comparison outside the locale-normalization idiom or PreviewShell`, !LOCALE_PT_COMPARE_RE.test(withoutNormalization));
+    }
+  }
+
+  // -----------------------------------------------------------------------
+  // Opus review round 1, item 1: a real AST sweep for hardcoded UI copy --
+  // the regex-only checks above only ever caught the `pt ? "…" : "…"`
+  // ternary SHAPE. Replacing a call like `{p("openSection")} →` with a
+  // literal `Open section →` passed every check above (no "pt ?", no
+  // locale === "pt"), so it needs its own structural check: parse each
+  // file as TSX with the real TypeScript parser (already a project
+  // dependency, used for `tsc`) and walk every JsxText node and every
+  // aria-label / placeholder / alt / title attribute's plain string-literal
+  // value (a `{...}` expression attribute is a translation/prop call, out
+  // of scope) for a run of letters outside a small allow-list of proper
+  // nouns and symbols. A JSX EXPRESSION's own string arguments (e.g.
+  // `t("key")`, `p("key", {...})`) are never visited -- only literal text
+  // that would actually render un-translated.
+  // -----------------------------------------------------------------------
+  // Proper nouns and abbreviations allowed to appear as bare letters in JSX
+  // text/attributes -- checked per maximal letter-RUN token (so "Pokémon"
+  // matches inside "{count} Pokémon ·" and "TMs"/"HMs" each match inside
+  // "TMs / HMs"), not as a whole-string match, since real UI text mixes
+  // these nouns with symbols, numbers and translated expressions.
+  const ALLOWED_WORDS = new Set([
+    "Pokémon", "POKÉDEX", "Pokédex", "DLC", "TM", "TMs", "HMs",
+    "Nidoran", "Mr", "Mime", "EN", "PT"
+  ]);
+  const LETTER_RUN_RE = /\p{L}+/gu;
+  const CHECKED_ATTRS = new Set(["aria-label", "placeholder", "alt", "title"]);
+
+  function isHardcodedCopy(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return false; // whitespace-only JSX text between tags
+    const tokens = trimmed.match(LETTER_RUN_RE);
+    if (!tokens) return false; // pure symbols/numbers (#, →, ·, /, ×, ♀, ♂, digits, punctuation)
+    return !tokens.every((tok) => ALLOWED_WORDS.has(tok));
+  }
+
+  // Opus review round 3: a translation call swapped for a bare
+  // `{"literal"}` or `` {`literal`} `` JSX-expression child (rather than
+  // plain JsxText) passed the original sweep, and so did the same shape
+  // reintroduced in an attribute's `{...}` container instead of a plain
+  // string-literal initializer. Extracts the static text of a string/
+  // no-substitution-template/template-expression literal; returns each
+  // static segment of a template (the parts between `${...}` holes) so a
+  // template like `` `National #${n}` `` is still checked for the
+  // hardcoded "National #" segment even though the whole expression isn't
+  // a plain string.
+  function literalTextParts(expr) {
+    if (ts.isStringLiteral(expr) || ts.isNoSubstitutionTemplateLiteral(expr)) return [expr.text];
+    if (ts.isTemplateExpression(expr)) {
+      return [expr.head.text, ...expr.templateSpans.map((span) => span.literal.text)];
+    }
+    return null;
+  }
+
+  function sweepFileForHardcodedCopy(rel, src) {
+    const violations = [];
+    const sourceFile = ts.createSourceFile(rel, src, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    function checkParts(parts, describe) {
+      if (!parts) return;
+      for (const part of parts) if (isHardcodedCopy(part)) violations.push(describe(part));
+    }
+    // Follows an expression through the handful of operators that pick
+    // WHICH value renders (ternary, `&&`, parens) so a literal buried in
+    // `cond ? "..." : `template ${x}`` (the exact reintroduced-mutation
+    // shape a plain top-level check misses) is still found, while
+    // deliberately refusing to open up a CallExpression's arguments --
+    // that's where translation keys live (`t("games.red")`,
+    // `p("key", {...})`), never rendered UI copy directly. Nested JSX
+    // elements inside these branches (e.g. `cond && <span>...</span>`)
+    // are NOT handled here; they're still fully covered by the ordinary
+    // forEachChild walk in visit() below, which reaches their own JsxText/
+    // JsxAttribute nodes independently of this function.
+    function checkExpressionForLiterals(expr, describe) {
+      if (!expr) return;
+      const parts = literalTextParts(expr);
+      if (parts) {
+        checkParts(parts, describe);
+        return;
+      }
+      if (ts.isConditionalExpression(expr)) {
+        checkExpressionForLiterals(expr.whenTrue, describe);
+        checkExpressionForLiterals(expr.whenFalse, describe);
+      } else if (ts.isBinaryExpression(expr) && expr.operatorToken.kind === ts.SyntaxKind.AmpersandAmpersandToken) {
+        checkExpressionForLiterals(expr.right, describe);
+      } else if (ts.isParenthesizedExpression(expr)) {
+        checkExpressionForLiterals(expr.expression, describe);
+      }
+      // Anything else (CallExpression, Identifier, PropertyAccess,
+      // TemplateExpression already handled above, JsxElement, ...) is
+      // left alone here on purpose.
+    }
+    function visit(node) {
+      if (ts.isJsxText(node)) {
+        const text = node.getText(sourceFile);
+        if (isHardcodedCopy(text)) violations.push(`JSX text ${JSON.stringify(text.trim())}`);
+        return; // no children to recurse into
+      }
+      if (ts.isJsxAttribute(node)) {
+        // Attribute names outside CHECKED_ATTRS (className, href, src, key,
+        // onClick, etc.) are never inspected here -- their `{...}` values
+        // are routing/styling templates, not rendered UI copy, and would
+        // otherwise false-positive on any dynamic className/href template.
+        const attrName = node.name.getText(sourceFile);
+        if (CHECKED_ATTRS.has(attrName) && node.initializer) {
+          if (ts.isStringLiteral(node.initializer)) {
+            checkParts([node.initializer.text], (part) => `${attrName}="${part}"`);
+          } else if (ts.isJsxExpression(node.initializer) && node.initializer.expression) {
+            checkExpressionForLiterals(node.initializer.expression, (part) => `${attrName}={"${part}"}`);
+          }
+        }
+        return; // attribute internals fully handled above; nothing else to sweep inside one
+      }
+      if (ts.isJsxExpression(node) && node.expression) {
+        checkExpressionForLiterals(node.expression, (part) => `JSX expression ${JSON.stringify(part.trim())}`);
+        // fall through to forEachChild below: the expression may still
+        // contain nested JSX (e.g. a conditional rendering an element)
+        // that itself needs sweeping.
+      }
+      ts.forEachChild(node, visit);
+    }
+    visit(sourceFile);
+    return violations;
+  }
+
+  for (const file of previewFiles) {
+    const rel = file.slice(REPO_ROOT.length + 1);
+    const src = readFileSync(file, "utf8");
+    const violations = sweepFileForHardcodedCopy(rel, src);
+    check(`${rel}: no hardcoded UI text in JSX (letters outside the proper-noun/symbol allow-list)`, violations.length === 0, violations.join("; "));
+  }
+
+  // =========================================================================
+  // Part 2: bundle-size boundary -- no client component under
+  // design-preview/** imports @/lib/forms, @/lib/exclusives, or a raw
+  // src/data JSON file directly (same rule production's DexGrid/
+  // PokemonCard follow -- see verify-exclusives.mjs PART 9.2).
+  // =========================================================================
+  for (const file of previewFiles) {
+    const rel = file.slice(REPO_ROOT.length + 1);
+    const src = readFileSync(file, "utf8");
+    const isClient = /^\s*["']use client["'];?/.test(src);
+    if (!isClient) continue;
+    check(`${rel} (client component) does not import @/lib/forms`, !/@\/lib\/forms(\.ts)?["']/.test(src));
+    check(`${rel} (client component) does not import @/lib/exclusives`, !/@\/lib\/exclusives(\.ts)?["']/.test(src));
+    check(`${rel} (client component) does not import raw src/data JSON`, !/@\/data\/.*\.json["']/.test(src));
+  }
+
+  // =========================================================================
+  // Part 3: correctness -- the Pokédex page uses the game-aware
+  // primaryFormForDexInGame (M18-1), not the game-blind primaryFormForDex.
+  // =========================================================================
+  const DEX_PAGE_SRC = readFileSync(join(ROUTES_DIR, "page.tsx"), "utf8");
+  check(
+    "design-preview/page.tsx imports primaryFormForDexInGame from @/lib/forms",
+    /import\s*\{[^}]*primaryFormForDexInGame[^}]*\}\s*from\s*"@\/lib\/forms"/.test(DEX_PAGE_SRC)
+  );
+  check(
+    "design-preview/page.tsx calls primaryFormForDexInGame(entry.id, dex, game)",
+    /primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*dex\s*,\s*game\s*\)/.test(DEX_PAGE_SRC)
+  );
+  check(
+    "design-preview/page.tsx does not call the game-blind primaryFormForDex(",
+    !/[^n]primaryFormForDex\s*\(/.test(DEX_PAGE_SRC.replace(/primaryFormForDexInGame/g, ""))
+  );
+
+  // Record page: single exclusivity source (no duplicate trade box), and
+  // "Standard form" comes from detail.baseFormLabel, not a literal string.
+  const RECORD_PAGE_SRC = readFileSync(join(ROUTES_DIR, "pokemon", "[id]", "page.tsx"), "utf8");
+  check(
+    "record page renders ExclusivityBanner exactly once",
+    (RECORD_PAGE_SRC.match(/<ExclusivityBanner/g) ?? []).length === 1
+  );
+  check(
+    "record page has no second hardcoded trade-only banner",
+    !/requires a trade|exige troca/.test(RECORD_PAGE_SRC)
+  );
+  check(
+    "record page's base-form label comes from t(\"detail.baseFormLabel\")",
+    /t\(\s*"detail\.baseFormLabel"\s*\)/.test(RECORD_PAGE_SRC)
+  );
+  check(
+    "record page has no hardcoded \"Standard form\" string",
+    !/"Standard [Ff]orm"/.test(RECORD_PAGE_SRC)
+  );
+  check(
+    "record page's display name uses t(\"detail.nameWithForm\") rather than a hand-built string",
+    /t\(\s*"detail\.nameWithForm"\s*,/.test(RECORD_PAGE_SRC)
+  );
+  // Opus review round 1, item 10: the record page's reused evolution-chain
+  // cards must opt into official artwork (production's own default stays
+  // "sprite" -- see EvolutionChainView.tsx's own artwork prop default).
+  check(
+    "record page's <EvolutionChainView> passes artwork=\"official\"",
+    /<EvolutionChainView\b[^>]*\bartwork="official"/.test(RECORD_PAGE_SRC)
+  );
+
+  // Moves tab: route exists, is wired into PreviewShell's tab list, and a
+  // hub card also links to it (D5-d).
+  const SHELL_SRC = readFileSync(join(COMPONENTS_DIR, "PreviewShell.tsx"), "utf8");
+  const MOVES_PAGE_PATH = join(ROUTES_DIR, "moves", "page.tsx");
+  let MOVES_PAGE_SRC = "";
+  try {
+    MOVES_PAGE_SRC = readFileSync(MOVES_PAGE_PATH, "utf8");
+  } catch {
+    // checked as absent below
+  }
+  check("src/app/[locale]/design-preview/moves/page.tsx exists", MOVES_PAGE_SRC.length > 0);
+  check("moves page renders the production MoveCatalog component", /MoveCatalog/.test(MOVES_PAGE_SRC));
+  check("PreviewShell's tab list includes a /moves entry", /\["\/moves"/.test(SHELL_SRC));
+  const HUB_SRC = readFileSync(join(COMPONENTS_DIR, "GameHub.tsx"), "utf8");
+  check("GameHub links to /design-preview/moves", /design-preview\/moves/.test(HUB_SRC));
+
+  // =========================================================================
+  // Part 4: the 38-game / 51-dex-context contract (ported from the old
+  // verify-preview-data.mjs) -- routes resolve, first-entry numbering,
+  // types within the generation's type set, machine-to-move lookups, and
+  // the four Gen V/VI Fairy-retype boundaries (M17b).
+  // =========================================================================
+  const { GAMES } = await import("../src/lib/games.ts");
+  const { DEX_DATA, resolveDex } = await import("../src/lib/dex.ts");
+  const { pokemonTypesForGen } = await import("../src/lib/history.ts");
+  const { primaryFormForDexInGame, formData } = await import("../src/lib/forms.ts");
+  const { tmsForGame } = await import("../src/lib/tms.ts");
+  const { moveForGame, zaMoveForGame } = await import("../src/lib/moves.ts");
+  const { typesForGen } = await import("../src/lib/type-chart.ts");
+
+  check("38 registered games", GAMES.length === 38, `got ${GAMES.length}`);
+  check(
+    "games per generation matches [3,3,5,5,4,4,6,5,3]",
+    JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9].map((gen) => GAMES.filter((game) => game.gen === gen).length)) === JSON.stringify([3, 3, 5, 5, 4, 4, 6, 5, 3])
+  );
+
+  let contexts = 0;
+  for (const game of GAMES) {
+    for (const dex of game.pokedexes) {
+      check(`${game.id}/${dex}: resolveDex round-trips`, resolveDex(game, dex) === dex);
+      const entries = [...DEX_DATA[dex]].sort((a, b) => a.entryNumber - b.entryNumber);
+      check(`${game.id}/${dex}: has entries`, entries.length > 0);
+      if (entries.length > 0) {
+        const expectedFirst = dex.includes("unova") ? 0 : 1;
+        check(`${game.id}/${dex}: first entry numbered ${expectedFirst}`, entries[0].entryNumber === expectedFirst, `got ${entries[0].entryNumber}`);
+      }
+      for (const entry of entries) {
+        const slug = primaryFormForDexInGame(entry.id, dex, game);
+        const data = slug && slug !== "base" ? formData(slug, game) : null;
+        const types = data?.types ?? pokemonTypesForGen(entry.id, game.gen, entry.types);
+        check(
+          `${game.id}/${dex}/${entry.name}: types within generation ${game.gen}'s type set`,
+          types.every((type) => typesForGen(game.gen).includes(type)),
+          `types=${types}`
+        );
+      }
+      contexts++;
+    }
+    const machines = tmsForGame(game.id);
+    check(`${game.id}: has no machines iff Legends: Arceus`, (machines.length === 0) === (game.id === "legends-arceus"));
+    for (const machine of machines) {
+      const ok = game.moveSchema === "real-time" ? !!zaMoveForGame(machine.move, game) : !!moveForGame(machine.move, game);
+      check(`${game.id}/${machine.machine}: move lookup resolves`, ok, machine.move);
+    }
+  }
+  check("51 dex contexts", contexts === 51, `got ${contexts}`);
+
+  for (const [id, current, before] of [
+    [439, ["psychic", "fairy"], ["psychic"]],
+    [468, ["fairy", "flying"], ["normal", "flying"]],
+    [546, ["grass", "fairy"], ["grass"]],
+    [547, ["grass", "fairy"], ["grass"]]
+  ]) {
+    check(`species ${id}: Gen V retains pre-Fairy typing`, JSON.stringify(pokemonTypesForGen(id, 5, current)) === JSON.stringify(before));
+    check(`species ${id}: Gen VI+ has Fairy typing`, JSON.stringify(pokemonTypesForGen(id, 6, current)) === JSON.stringify(current));
+  }
+
+  // =========================================================================
+  // Part 5: assets -- every game has a cover file and a device mapping,
+  // and both manifests list exactly the files present on disk.
+  // =========================================================================
+  const COVERS_DIR = join(REPO_ROOT, "public", "game-covers");
+  const DEVICES_DIR = join(REPO_ROOT, "public", "pokedex-devices");
+  const COVERS_MANIFEST = readJson(join(COVERS_DIR, "manifest.json"));
+  const DEVICES_MANIFEST = readJson(join(DEVICES_DIR, "manifest.json"));
+  const JPG_EXT_GAMES = new Set(["emerald", "diamond", "pearl", "heartgold", "soulsilver"]);
+
+  const coverFiles = new Set(readdirSync(COVERS_DIR).filter((f) => f !== "manifest.json"));
+  const deviceFiles = new Set(readdirSync(DEVICES_DIR).filter((f) => f !== "manifest.json"));
+
+  for (const game of GAMES) {
+    const ext = JPG_EXT_GAMES.has(game.id) ? "jpg" : "png";
+    check(`${game.id}: cover file exists (${game.id}.${ext})`, coverFiles.has(`${game.id}.${ext}`));
+  }
+  const GAME_HUB_SRC = readFileSync(join(COMPONENTS_DIR, "GameHub.tsx"), "utf8");
+  const deviceMapMatch = GAME_HUB_SRC.match(/DEVICE_BY_GAME:\s*Record<string,\s*string>\s*=\s*\{([^}]*)\}/);
+  check("GameHub.tsx declares DEVICE_BY_GAME", !!deviceMapMatch);
+  const deviceMap = {};
+  if (deviceMapMatch) {
+    for (const m of deviceMapMatch[1].matchAll(/["']?([\w-]+)["']?\s*:\s*"([\w-]+)"/g)) deviceMap[m[1]] = m[2];
+  }
+  for (const game of GAMES) {
+    check(`${game.id}: has a device mapping`, Object.prototype.hasOwnProperty.call(deviceMap, game.id), `deviceMap keys: ${Object.keys(deviceMap).length}`);
+    if (deviceMap[game.id]) {
+      check(`${game.id}: mapped device file exists (${deviceMap[game.id]}.png)`, deviceFiles.has(`${deviceMap[game.id]}.png`));
+    }
+  }
+
+  check(
+    "game-covers manifest lists exactly the files present (minus manifest.json)",
+    JSON.stringify([...coverFiles].sort()) === JSON.stringify(COVERS_MANIFEST.map((e) => `${e.id}.${JPG_EXT_GAMES.has(e.id) ? "jpg" : "png"}`).sort()),
+    `manifest has ${COVERS_MANIFEST.length} entries, ${coverFiles.size} files on disk`
+  );
+  check(
+    "pokedex-devices manifest lists exactly the files present (minus manifest.json)",
+    JSON.stringify([...deviceFiles].sort()) === JSON.stringify(DEVICES_MANIFEST.map((e) => `${e.id}.png`).sort()),
+    `manifest has ${DEVICES_MANIFEST.length} entries, ${deviceFiles.size} files on disk`
+  );
+
+  if (OFFLINE) {
+    report.push("SKIP (offline: no network-dependent checks in this gate anyway)");
+  }
+} catch (err) {
+  failures++;
+  report.push(`FAIL uncaught exception during gate execution -- ${err && err.stack ? err.stack : err}`);
+}
+
+console.log(report.join("\n"));
+const checksRun = report.filter((l) => l.startsWith("PASS") || l.startsWith("FAIL")).length;
+console.log(`\n${checksRun} checks run${OFFLINE ? " (offline)" : ""}`);
+console.log(failures === 0 ? "\nALL CHECKS PASSED" : `\n${failures} CHECK(S) FAILED`);
+process.exit(failures === 0 ? 0 : 1);

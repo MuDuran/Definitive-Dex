@@ -1,0 +1,18 @@
+[
+  { "id": "gen1", "title": "File:Gen I Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:Gen_I_Pokédex.png" },
+  { "id": "gen2", "title": "File:Pokédex GSC.png", "source": "https://archives.bulbagarden.net/wiki/File:Pokédex_GSC.png" },
+  { "id": "gen3", "title": "File:RSE Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:RSE_Pokédex.png" },
+  { "id": "frlg", "title": "File:Pokédex FRLG.png", "source": "https://archives.bulbagarden.net/wiki/File:Pokédex_FRLG.png" },
+  { "id": "dp", "title": "File:DP Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:DP_Pokédex.png" },
+  { "id": "pt", "title": "File:Pt Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:Pt_Pokédex.png" },
+  { "id": "hgss", "title": "File:Pokédex HGSS m.png", "source": "https://archives.bulbagarden.net/wiki/File:Pokédex_HGSS_m.png" },
+  { "id": "bw", "title": "File:Pokédex BW art.png", "source": "https://archives.bulbagarden.net/wiki/File:Pokédex_BW_art.png" },
+  { "id": "xy", "title": "File:XY Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:XY_Pokédex.png" },
+  { "id": "oras", "title": "File:ORAS Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:ORAS_Pokédex.png" },
+  { "id": "rotom-dex", "title": "File:0479Rotom-Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:0479Rotom-Pokédex.png" },
+  { "id": "lgpe", "title": "File:LGPE Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:LGPE_Pokédex.png" },
+  { "id": "pla", "title": "File:LA Pokédex.png", "source": "https://archives.bulbagarden.net/wiki/File:LA_Pokédex.png" },
+  { "id": "rotom-phone", "title": "File:0479Rotom-Phone.png", "source": "https://archives.bulbagarden.net/wiki/File:0479Rotom-Phone.png" },
+  { "id": "sv", "title": "File:0479Rotom-Phone SV.png", "source": "https://archives.bulbagarden.net/wiki/File:0479Rotom-Phone_SV.png" },
+  { "id": "za", "title": "File:0479Rotom-Phone ZA.png", "source": "https://archives.bulbagarden.net/wiki/File:0479Rotom-Phone_ZA.png" }
+]
