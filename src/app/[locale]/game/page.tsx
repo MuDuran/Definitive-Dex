@@ -6,7 +6,7 @@ import { previewContext, type PreviewPageProps } from "@/components/design-previ
 export async function generateMetadata({ params }: PreviewPageProps) {
   setRequestLocale((await params).locale);
   const t = await getTranslations("preview.meta");
-  return { title: t("hubTitle"), robots: { index: false, follow: false } };
+  return { title: t("hubTitle") };
 }
 
 export default async function GameHubPage({ params, searchParams }: PreviewPageProps) {

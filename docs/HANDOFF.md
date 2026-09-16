@@ -162,6 +162,10 @@ in this deployment.
 
 ## U1 — design-preview hardening (opt-in preview, 2026-09-16)
 
+**Superseded by U2 (below):** the opt-in `/design-preview/**` routes this
+section describes no longer exist — U2 adopted them as the site's production
+routes and replaced the pre-existing pages. This section is kept as history.
+
 A separate "Field Guide" design study lives at `/[locale]/design-preview` (and
 its `/games`, `/game`, `/moves`, `/type-chart`, `/tms` and
 `/pokemon/[id]` sub-routes) — a red-shell/blue-lens Pokédex-device UI over the
@@ -297,6 +301,191 @@ nothing since the record page replaced the scanner) was removed from
 worktree comparison (`8cfc560`, `/en/gen/1?game=red` and
 `/en/pokemon/23?game=red` — `formInfo`/`exclusivity` payloads and full
 visible text byte-identical) were all re-run green after these fixes.
+
+## U2 — Field Guide adopted as production (2026-09-16)
+
+U2 adopted the U1 "Field Guide" preview as the site's production UI. The old
+home page, `/gen/[genId]` (and its `/moves`/`/type-chart` sub-routes) and the
+`/pokemon/[id]` detail page are gone; the preview's own pages now live at
+those production paths (the detail page replaced in place; everything else
+via `git mv`, history preserved).
+
+**Route map** (query contract `?game=<id>&dex=<pokedexId>[&form=<slug>]`
+unchanged throughout):
+
+| Production route | Was |
+|---|---|
+| `/` — game library | `design-preview/games` |
+| `/game` — game hub | `design-preview/game` |
+| `/pokedex` — Pokédex grid | `design-preview` (bare) |
+| `/moves` | `design-preview/moves` |
+| `/type-chart` | `design-preview/type-chart` |
+| `/tms` | `design-preview/tms` |
+| `/pokemon/[id]` — record page | `design-preview/pokemon/[id]` |
+
+**Redirects** (`next.config.ts`, all `permanent: true`, query preserved):
+`/:locale(en|pt)/design-preview` → `/:locale/pokedex`;
+`/:locale(en|pt)/design-preview/games` → `/:locale`;
+`/:locale(en|pt)/design-preview/:path*` → `/:locale/:path*`. The three old
+`/gen/[genId]` pages became thin redirect stubs: they validate `genId`,
+resolve the game/dex exactly as the old pages did, then call next-intl's
+`permanentRedirect` (now exported from `@/i18n/routing`) to the matching
+production route above. `/gen/[genId]`'s old `#tms` in-page anchor has no
+redirect target (a hash can't be expressed in `next.config.ts`'s
+`redirects()`) — that redirect lands on `/pokedex` without preserving the
+scroll position; documented, not fixed, per the plan.
+
+**Site chrome**: `PreviewShell` (not the root layout) is now the only chrome
+every route renders — layouts can't read `searchParams`, and every page needs
+the arriving `?game=`/`?dex=`. `src/app/[locale]/layout.tsx` dropped `Header`
+and `AppChrome`; `src/components/AppChrome.tsx` is deleted. The shell's footer
+now shows `common.footer` only — its `currentSite ↗` link and
+`preview.shell.currentSite` key are gone, and `preview.shell.footerNote` (a
+"design draft" note) is gone too: the `.design-preview` CSS scope paints an
+opaque `--color-guide-paper` background over `min-height: 100vh` on every
+page now, so the body's wallpaper/artwork-credit line is never visible
+anywhere in the app any more (the wallpaper asset itself is unused-but-not-
+deleted; U3's to remove).
+
+**Parity additions** (the only functional changes, D5 of the plan): (a) the
+Pokédex grid (`FieldGuide.tsx`) gained the version-exclusivity chip
+(`dex.chipExclusive`/`chipTradeOnly`, reusing the exact keys `DexGrid`
+already had) and the availability filter (`dex.availabilityFilter` +
+its four options), hidden when the active game/dex carries no exclusivity
+data at all (Legends games) — resolved server-side in the new
+`pokedex/page.tsx`'s `buildEntries` (factored out of the page body, same
+shape as the old `gen/[genId]/page.tsx`'s `buildFormInfo`) and handed down as
+a plain `exclusivity?: "exclusive" | "trade-only"` per entry, so `FieldGuide`
+still never imports the forms/exclusives data layers. Not independently
+observable by `curl` alone: the grid paginates at 12 and no dex has an
+exclusive-status species among its first 12 entries, so a raw HTML fetch of
+page 1 never shows a chip. Verified in the browser instead (Opus,
+`/en/pokedex?game=red&dex=kanto`): all 151 Kanto entries resolve, 18
+`"exclusive"`, 11 `"trade-only"`, 140 `"native"` (everything else); the
+rendered chips read "Pokémon Red only" / "Trade only"; changing the
+availability filter resets pagination back to page 1. (b) `MoveCatalog.tsx`'s
+filter inputs/selects and pagination buttons gained `min-h-11` (44px), the
+item U1 disclosed as out of its own scope.
+
+**Metadata**: all seven adopted pages dropped `robots: {index: false, follow:
+false}`; `preview.meta.*` titles were rewritten with no "draft"/"design"
+wording (English and pt-BR). The record page's title is now the species'
+own display name (`Ekans`, or `Ekans (Alolan Form)` via
+`detail.nameWithForm` for a non-base form) instead of the generic
+`preview.meta.recordTitle` — computed by a shared `loadRecord(props)` loader
+so `generateMetadata` and the page component can never resolve the species/
+game/dex/form differently. The home page returns no title override at all
+(falls back to the root layout's default "Pokédex").
+
+**Gates re-pointed** (`npm run verify:all -- --offline`, still 18/18):
+`verify-exclusives.mjs`'s `GEN_PAGE_SRC`/`DETAIL_PAGE_SRC` structural checks
+now read `pokedex/page.tsx` (parameter renamed `pokedex` → `dex`, function
+renamed `buildFormInfo` → `buildEntries`) and `pokemon/[id]/page.tsx` (the
+unavailable-form guard variable is `resolved`, not `resolvedForm` — the
+regexes were re-spelled to match, mutation-tested both directions again);
+`verify-capabilities.mjs`'s `buildFormInfo` extraction re-pointed to
+`buildEntries` in the same file. `verify-preview.mjs` now sweeps the whole
+`src/app/[locale]` tree (the `design-preview/**` tree is gone; `layout.tsx`
+and the `gen/**` stubs carry no JSX copy, so they pass trivially) and gained
+new U2 checks: no stray `/design-preview` route string anywhere under `src/`
+(the `.design-preview` CSS scope class and the `@/components/design-preview/`
+import path — that directory is untouched in U2 — are the only exceptions);
+no page keeps a `robots: {index: false}` override; `preview.meta.*` values
+contain none of `draft|design|rascunho|estudo|preview`; `next.config.ts`
+declares the three redirect sources with `permanent: true`; every `gen/**`
+stub imports `permanentRedirect` and contains no JSX; `FieldGuide.tsx`
+references the new dex chip/filter keys and still imports neither the forms
+nor exclusives data layers; `MoveCatalog.tsx`'s controls carry `min-h-11`.
+Re-pointed checks were mutation-tested in the U2 Opus review: the game-blind
+`primaryFormForDex` spelling (instead of `primaryFormForDexInGame`) flips
+`verify:exclusives`/`verify:capabilities`/`verify:preview` all to FAIL; a
+hardcoded mega/primal/gigantamax slug literal inside `buildEntries`'s body
+flips `verify:capabilities` to FAIL; re-adding the `isForm &&` prefix (or
+renaming `resolved` back to `resolvedForm`) on the record page's
+unavailable-form guard flips `verify:exclusives` to FAIL; re-adding
+`robots: {index: false}` to any page, reintroducing a `/design-preview`
+href, putting "draft" back into a `preview.meta.*` value, or flipping any
+`next.config.ts` redirect to `permanent: false` each flip `verify:preview`
+to FAIL — all confirmed, then reverted. The gate's own name
+(`verify:preview`) and script filename are unchanged for U2 — renaming them
+is a U3 item, alongside the identifiers/CSS scope they still share with the
+`design-preview` directory name.
+
+**Review round 2 (Opus, same day):** two blocking findings, both fixed live.
+(1) The record page's `loadRecord(props)` shared loader called `notFound()`
+directly, so an invalid id/entry/form threw from inside `generateMetadata`
+itself rather than from the page body. Split it into a discriminated
+`{ok: true, ...} | {ok: false, locale}` result: `generateMetadata` now
+returns a fallback (no title override -> the layout's default "Pokédex")
+for an invalid result instead of throwing, and only the page component's own
+body calls `notFound()` — same validation, no logic drift, just one throw
+site instead of two. (2) A genuinely UNMATCHED path (e.g. `/en/does-not-
+exist`, one that matches no page at all under `[locale]`) never reaches any
+page component, so it never gets a chance to call `notFound()` itself — Next
+routes it straight to the ROOT `app/not-found.tsx` (documented behavior:
+"the root app/not-found ... handle[s] any unmatched URLs for your whole
+application"), bypassing `[locale]/not-found.tsx`'s shell entirely. Verified
+on a clean production build (`next build` + `next start`) that this was the
+ONLY gap: a `notFound()` call thrown from an already-matched page under
+`[locale]` (`gen/[genId]`, `pokemon/[id]` for an invalid id/form) already
+rendered correctly inside `PreviewShell`, in both locales, before this fix.
+Closed the unmatched-path gap with a new lowest-priority catch-all,
+`src/app/[locale]/[...rest]/page.tsx`, whose body calls `notFound()` --
+turning "no route matched at all" into "a route matched, and its body
+decided this resource doesn't exist," which *does* correctly bubble to
+`[locale]/not-found.tsx`. Confirmed the build's route list is otherwise
+unchanged (the catch-all cannot shadow any real page: Next.js matches
+static/dynamic segments before a catch-all). Re-verified all five 404
+cases (`/en/does-not-exist`, `/pt/does-not-exist`, `/en/pokemon/99999`,
+`/en/gen/12`, `/en/pokemon/abc`) render the shell (`Field guide`/`Guia de
+campo` tagline present) with a real `404` status, on a fresh `next build` +
+`next start`. Caveat: this is a hydration-time result, not a streamed-HTML
+one — the initial HTML for every one of these 404s still carries the ROOT
+`src/app/not-found.tsx` fallback (English copy, no shell markup) in the
+actual DOM, with the localized shell subtree arriving only inside the RSC
+flight payload and painted in by client-side hydration; the HTTP status
+code is `404` either way, but a no-JS client or a crawler that doesn't
+execute the page's scripts sees the bare root fallback, not the shell.
+Also restored (non-blocking, cheap fix bundled with this
+round): the record page's game-number chip had dropped the old detail
+page's multi-dex `detail.dexNumberIn` composition ("#036 · Central Kalos
+Pokédex") for a bare "#036" whenever the active game has more than one
+pokedex; restored via `dexNumberForGame(game, parsed)`'s own `pokedex`
+field, same condition (`game.pokedexes.length > 1 && gameDex`) the old
+detail page used.
+
+Owned files for U2: the seven moved route files (now at their production
+paths) and the deleted `src/app/[locale]/design-preview/` tree;
+`src/app/[locale]/layout.tsx`, `src/app/[locale]/not-found.tsx` (renders
+inside `PreviewShell` with the default game/dex context — reached by any
+`notFound()` call from a page already matched under `[locale]`); a new
+`src/app/[locale]/[...rest]/page.tsx` catch-all (calls `notFound()`, so a
+genuinely unmatched path also reaches the shell 404); the three
+`gen/[genId]/**` redirect stubs; `src/components/AppChrome.tsx` (deleted);
+`src/i18n/routing.ts` (now also exports `permanentRedirect`);
+`next.config.ts` (new `redirects()`); `src/components/design-preview/
+{PreviewShell,FieldGuide,GameHub,GameCatalog,MachineCatalog}.tsx` (route
+paths + D5a parity); `src/components/gen/MoveCatalog.tsx` (D5b sizing);
+`scripts/{verify-exclusives,verify-capabilities,verify-preview}.mjs`;
+`messages/{en,pt}.json` (`preview.shell`/`preview.meta` edits, no new keys);
+and this doc plus `README.md`/`docs/UI-DRAFT.md`/`docs/GAME-COVERS.md`.
+`src/lib/**` and `src/data/**` were not touched. Old components
+(`Header`/`GenNav`/`GameSelector`/`DexTabs`/`LocaleSwitcher`/`DexGrid`/
+`PokemonCard`/`TmList`/`use-game-context`, and — newly orphaned by U2 —
+`src/components/detail/PokemonDetail.tsx`, which only the old detail page
+ever rendered) stay on disk, unused by any production route — U3's to
+remove, along with `EvolutionChainView`'s now-pointless `detailBasePath`
+prop (every remaining caller either omits it or passes the literal default
+`"/pokemon"` — safe to drop the prop and inline the literal), their
+now-orphaned message keys (`home.title`/`subtitle`/`desc`/`explore`,
+`nav.*`, `genPage.*`, `movesPage.*`, `typeChart.title`/`note`,
+`common.artworkCredit`), the `preview`/`design-preview` identifiers and CSS
+scope class rename, the wallpaper asset + its now-dead credit line (U3
+perf win too: `body::before` in `globals.css` still downloads
+`background-wallpaper.{jpg,webp}` on every single page even though the
+`.design-preview` scope's opaque background means it is never visible
+anywhere any more — pure wasted bytes until the asset and rule are
+removed), and the pt-BR `0,5 ×` type-multiplier number formatting.
 
 ## What this project is
 
@@ -640,11 +829,14 @@ Standing Phase-1 caveats:
   viewport the header's control cluster can slightly overflow (~427px
   scroll width).
 - The wallpaper's licence — see Design section below — if the project is
-  ever distributed commercially.
-- **The `/design-preview` "Field Guide" study (U1, see above)** — hardened
-  and gated, but **U2/U3 (adopting it site-wide, replacing or removing the
-  production UI) are not authorised**; the user is evaluating the preview
-  before deciding whether/how to proceed.
+  ever distributed commercially. It is currently unused on every page (the
+  Field Guide shell paints an opaque background over it site-wide as of U2)
+  but the asset itself is not yet deleted — a U3 item.
+- **U2 adopted "Field Guide" as the production UI (see above)** — `npm run
+  verify:all -- --offline` is green across **18/18 gates**, live re-run
+  2026-09-16. **U3 (deleting the old components/hook, their now-orphaned
+  message keys, and renaming the `preview`/`design-preview`
+  identifiers/CSS-scope/gate) is not yet done.**
 
 ### Phase 2 — Gens IV–IX, all games
 

@@ -10,5 +10,5 @@ export const routing = defineRouting({
 export type Locale = (typeof routing.locales)[number];
 
 // Navigation helpers that keep the locale prefix in sync with the URL.
-export const { Link, redirect, usePathname, useRouter } =
+export const { Link, redirect, permanentRedirect, usePathname, useRouter } =
   createNavigation(routing);

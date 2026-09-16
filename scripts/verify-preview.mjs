@@ -100,7 +100,13 @@ try {
   // against the `["en", "pt"]` link list, not a literal "pt" ternary.
   // -----------------------------------------------------------------------
   const COMPONENTS_DIR = join(REPO_ROOT, "src", "components", "design-preview");
-  const ROUTES_DIR = join(REPO_ROOT, "src", "app", "[locale]", "design-preview");
+  // U2 D7: the design-preview route tree is gone -- its pages are now
+  // production routes spread across src/app/[locale] (page.tsx, game/,
+  // pokedex/, moves/, type-chart/, tms/, pokemon/[id]/, not-found.tsx).
+  // Simplest re-point: sweep the WHOLE [locale] app tree (layout.tsx and
+  // the gen/** redirect stubs carry no JSX copy/ternaries anyway, so they
+  // pass every check below trivially).
+  const ROUTES_DIR = join(REPO_ROOT, "src", "app", "[locale]");
 
   function walk(dir) {
     const out = [];
@@ -285,17 +291,17 @@ try {
   // Part 3: correctness -- the Pokédex page uses the game-aware
   // primaryFormForDexInGame (M18-1), not the game-blind primaryFormForDex.
   // =========================================================================
-  const DEX_PAGE_SRC = readFileSync(join(ROUTES_DIR, "page.tsx"), "utf8");
+  const DEX_PAGE_SRC = readFileSync(join(ROUTES_DIR, "pokedex", "page.tsx"), "utf8");
   check(
-    "design-preview/page.tsx imports primaryFormForDexInGame from @/lib/forms",
+    "pokedex/page.tsx imports primaryFormForDexInGame from @/lib/forms",
     /import\s*\{[^}]*primaryFormForDexInGame[^}]*\}\s*from\s*"@\/lib\/forms"/.test(DEX_PAGE_SRC)
   );
   check(
-    "design-preview/page.tsx calls primaryFormForDexInGame(entry.id, dex, game)",
+    "pokedex/page.tsx calls primaryFormForDexInGame(entry.id, dex, game)",
     /primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*dex\s*,\s*game\s*\)/.test(DEX_PAGE_SRC)
   );
   check(
-    "design-preview/page.tsx does not call the game-blind primaryFormForDex(",
+    "pokedex/page.tsx does not call the game-blind primaryFormForDex(",
     !/[^n]primaryFormForDex\s*\(/.test(DEX_PAGE_SRC.replace(/primaryFormForDexInGame/g, ""))
   );
 
@@ -344,7 +350,7 @@ try {
   check("moves page renders the production MoveCatalog component", /MoveCatalog/.test(MOVES_PAGE_SRC));
   check("PreviewShell's tab list includes a /moves entry", /\["\/moves"/.test(SHELL_SRC));
   const HUB_SRC = readFileSync(join(COMPONENTS_DIR, "GameHub.tsx"), "utf8");
-  check("GameHub links to /design-preview/moves", /design-preview\/moves/.test(HUB_SRC));
+  check("GameHub links to /moves", /href:\s*`\/moves\?/.test(HUB_SRC));
 
   // =========================================================================
   // Part 4: the 38-game / 51-dex-context contract (ported from the old
@@ -448,6 +454,118 @@ try {
     JSON.stringify([...deviceFiles].sort()) === JSON.stringify(DEVICES_MANIFEST.map((e) => `${e.id}.png`).sort()),
     `manifest has ${DEVICES_MANIFEST.length} entries, ${deviceFiles.size} files on disk`
   );
+
+  // =========================================================================
+  // Part 6 (U2 D7): the design-preview -> production adoption itself --
+  // no stray "/design-preview" string left in source (the CSS scope class
+  // name and comments are the sole exceptions, renamed in U3), no
+  // `robots: { index: false }` left on any app route, preview.meta.* titles
+  // carry no draft/design wording, next.config.ts's three redirects exist,
+  // every gen/** stub is a real permanentRedirect (no JSX), FieldGuide.tsx
+  // carries the D5a availability/chip parity without importing the heavy
+  // data modules, and MoveCatalog.tsx's controls meet the touch-target rule
+  // (D5b).
+  // =========================================================================
+  function walkAll(dir) {
+    const out = [];
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walkAll(full));
+      else if (entry.isFile() && /\.(tsx|ts|css)$/.test(entry.name)) out.push(full);
+    }
+    return out;
+  }
+  // The src/components/design-preview/** DIRECTORY (and every
+  // `@/components/design-preview/...` import specifier that names it)
+  // stays as-is in U2 -- renaming it is explicitly a U3 item. This sweep
+  // only targets a ROUTE string (an href/pathname literal like
+  // "/design-preview?..." or "/design-preview/pokemon/..."), which is what
+  // U2 was supposed to eliminate; it excludes the CSS scope class name,
+  // ordinary comments, and any line that is itself importing from the
+  // design-preview components directory.
+  const SRC_DIR = join(REPO_ROOT, "src");
+  for (const file of walkAll(SRC_DIR)) {
+    const rel = file.slice(REPO_ROOT.length + 1);
+    const src = readFileSync(file, "utf8");
+    const withoutNoise = src
+      .replace(/\.design-preview\b/g, "") // the CSS scope class selector/usage
+      .split("\n")
+      .filter((line) => !/["']@\/components\/design-preview\//.test(line)) // import specifiers
+      .join("\n")
+      .replace(/\/\/.*$/gm, "")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+    check(`${rel}: no stray "/design-preview" route string left (CSS scope class, design-preview/** imports and comments excepted)`, !/\/design-preview/.test(withoutNoise));
+  }
+
+  for (const file of walkAll(join(REPO_ROOT, "src", "app"))) {
+    const rel = file.slice(REPO_ROOT.length + 1);
+    if (!/page\.tsx$/.test(file)) continue;
+    const src = readFileSync(file, "utf8");
+    check(`${rel}: no robots: { index: false } left on a production route`, !/robots\s*:\s*\{[^}]*index\s*:\s*false/.test(src));
+  }
+
+  {
+    const enMeta = EN_MESSAGES.preview?.meta ?? {};
+    const ptMeta = PT_MESSAGES.preview?.meta ?? {};
+    const BANNED_WORDS = /draft|design|rascunho|estudo|preview/i;
+    for (const [key, value] of Object.entries(enMeta)) {
+      check(`preview.meta.${key} (en) carries no draft/design wording`, !BANNED_WORDS.test(String(value)), String(value));
+    }
+    for (const [key, value] of Object.entries(ptMeta)) {
+      check(`preview.meta.${key} (pt) carries no draft/design wording`, !BANNED_WORDS.test(String(value)), String(value));
+    }
+  }
+
+  {
+    const NEXT_CONFIG_SRC = readFileSync(join(REPO_ROOT, "next.config.ts"), "utf8");
+    for (const source of ["/:locale(en|pt)/design-preview\"", "/:locale(en|pt)/design-preview/games\"", "/:locale(en|pt)/design-preview/:path*\""]) {
+      check(`next.config.ts redirects() declares source ${source}`, NEXT_CONFIG_SRC.includes(source));
+    }
+    const redirectsBlockMatch = NEXT_CONFIG_SRC.match(/async redirects\(\)[\s\S]*?\n  \}/);
+    check(
+      "next.config.ts's redirects() block uses permanent: true throughout",
+      !!redirectsBlockMatch && /permanent:\s*true/.test(redirectsBlockMatch[0]) && !/permanent:\s*false/.test(redirectsBlockMatch[0])
+    );
+  }
+
+  {
+    const GEN_STUB_PATHS = [
+      join(REPO_ROOT, "src", "app", "[locale]", "gen", "[genId]", "page.tsx"),
+      join(REPO_ROOT, "src", "app", "[locale]", "gen", "[genId]", "moves", "page.tsx"),
+      join(REPO_ROOT, "src", "app", "[locale]", "gen", "[genId]", "type-chart", "page.tsx")
+    ];
+    for (const stubPath of GEN_STUB_PATHS) {
+      const rel = stubPath.slice(REPO_ROOT.length + 1);
+      const src = readFileSync(stubPath, "utf8");
+      check(`${rel} imports permanentRedirect from @/i18n/routing`, /import\s*\{[^}]*permanentRedirect[^}]*\}\s*from\s*"@\/i18n\/routing"/.test(src));
+      check(`${rel} contains no JSX (a redirect stub renders nothing)`, !/<[A-Za-z]/.test(src));
+    }
+  }
+
+  {
+    const FIELD_GUIDE_SRC = readFileSync(join(COMPONENTS_DIR, "FieldGuide.tsx"), "utf8");
+    check("FieldGuide.tsx references dex.chipExclusive (chipExclusive)", /chipExclusive/.test(FIELD_GUIDE_SRC));
+    check("FieldGuide.tsx references dex.chipTradeOnly (chipTradeOnly)", /chipTradeOnly/.test(FIELD_GUIDE_SRC));
+    check("FieldGuide.tsx references dex.availabilityFilter (availabilityFilter)", /availabilityFilter/.test(FIELD_GUIDE_SRC));
+    check("FieldGuide.tsx does not import @/lib/exclusives", !/@\/lib\/exclusives/.test(FIELD_GUIDE_SRC));
+    check("FieldGuide.tsx does not import @/lib/forms", !/@\/lib\/forms/.test(FIELD_GUIDE_SRC));
+  }
+
+  {
+    const MOVE_CATALOG_SRC = readFileSync(join(REPO_ROOT, "src", "components", "gen", "MoveCatalog.tsx"), "utf8");
+    check("MoveCatalog.tsx's shared filter-control class carries min-h-11", /const fieldCls =\s*\n\s*"min-h-11\b/.test(MOVE_CATALOG_SRC));
+    // Matches each pagination button's own className string literal
+    // (prev/next and the page-number ternary's two branches, across both
+    // the turn-based and Z-A catalogs) directly -- independent of whether
+    // it sits in a plain `className="..."` or a multi-line ternary
+    // `className={ cond ? "..." : "..." }`.
+    const paginationButtons = MOVE_CATALOG_SRC.match(/"[^"]*rounded-full[^"]*(?:px-4 py-1\.5|px-3\.5 py-1\.5)[^"]*text-sm[^"]*"/g) ?? [];
+    check(
+      "MoveCatalog.tsx's pagination buttons all carry min-h-11",
+      paginationButtons.length > 0 && paginationButtons.every((m) => /min-h-11/.test(m)),
+      `found ${paginationButtons.length} pagination button class strings`
+    );
+  }
 
   if (OFFLINE) {
     report.push("SKIP (offline: no network-dependent checks in this gate anyway)");

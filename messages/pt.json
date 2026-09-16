@@ -473,9 +473,7 @@
       "tabDex": "Pokédex",
       "tabMoves": "Movimentos",
       "tabWeaknesses": "Fraquezas",
-      "tabMachines": "TMs / HMs",
-      "footerNote": "Rascunho de design interativo. Dados e arte via PokéAPI; capas e dispositivos via Bulbagarden Archives. Sem afiliação com Nintendo ou Game Freak.",
-      "currentSite": "Site atual"
+      "tabMachines": "TMs / HMs"
     },
     "games": {
       "eyebrow": "BIBLIOTECA DE JOGOS",
@@ -576,13 +574,13 @@
       "chartNote": "Linhas atacam, colunas defendem. Deslize a tabela horizontalmente em telas pequenas."
     },
     "meta": {
-      "dexTitle": "Guia de Campo Pokédex — rascunho de design",
-      "gamesTitle": "Biblioteca de jogos — rascunho de design",
-      "hubTitle": "Central do jogo — rascunho de design",
-      "movesTitle": "Movimentos — rascunho de design",
-      "machinesTitle": "Máquinas de movimento — rascunho de design",
-      "weaknessTitle": "Fraquezas de tipo — rascunho de design",
-      "recordTitle": "Registro Pokémon — rascunho de design"
+      "dexTitle": "Guia de Campo Pokédex",
+      "gamesTitle": "Biblioteca de jogos",
+      "hubTitle": "Central do jogo",
+      "movesTitle": "Movimentos",
+      "machinesTitle": "Máquinas de movimento",
+      "weaknessTitle": "Fraquezas de tipo",
+      "recordTitle": "Registro Pokémon"
     },
     "record": {
       "sections": "Seções do registro",

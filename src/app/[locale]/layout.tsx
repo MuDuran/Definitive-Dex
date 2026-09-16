@@ -3,13 +3,10 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import {
   getMessages,
-  getTranslations,
   setRequestLocale
 } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { Header } from "@/components/Header";
-import { AppChrome } from "@/components/AppChrome";
 import { Providers } from "@/components/Providers";
 import "../globals.css";
 
@@ -47,7 +44,6 @@ export default async function LocaleLayout(
   setRequestLocale(locale);
 
   const messages = await getMessages();
-  const t = await getTranslations("common");
 
   return (
     <html
@@ -57,24 +53,7 @@ export default async function LocaleLayout(
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>
           <Providers>
-            <AppChrome header={<Header />} footer={<footer className="border-t border-line bg-surface py-6">
-              <div className="mx-auto flex w-full max-w-6xl flex-col gap-1 px-4 text-xs text-ink-faint">
-                <p>{t("footer")}</p>
-                <p>
-                  {t("artworkCredit", { artist: "温負" })}{" "}
-                  <a
-                    href="https://alphacoders.com/author/view/62057"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-accent underline-offset-2 hover:text-accent-deep hover:underline"
-                  >
-                    Alpha Coders
-                  </a>
-                </p>
-              </div>
-            </footer>}>
-              {props.children}
-            </AppChrome>
+            <main className="flex-1">{props.children}</main>
           </Providers>
         </NextIntlClientProvider>
       </body>

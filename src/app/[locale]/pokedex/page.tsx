@@ -1,0 +1,96 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Link } from "@/i18n/routing";
+import { DEX_DATA, type PokedexId } from "@/lib/dex";
+import { pokemonTypesForGen } from "@/lib/history";
+import { primaryFormForDexInGame, formData, formLabel, formSpriteForGame, formRegistryRow } from "@/lib/forms";
+import { exclusivityForGame } from "@/lib/exclusives";
+import type { Game } from "@/lib/games";
+import { FieldGuide } from "@/components/design-preview/FieldGuide";
+import { PreviewShell } from "@/components/design-preview/PreviewShell";
+import { previewContext, type PreviewPageProps } from "@/components/design-preview/context";
+import { TradeRequirements, type TradeEntry } from "@/components/design-preview/GameHub";
+
+export async function generateMetadata({ params }: PreviewPageProps) {
+  setRequestLocale((await params).locale);
+  const t = await getTranslations("preview.meta");
+  return { title: t("dexTitle") };
+}
+
+// Review round 3, item 2 (decision 1: official artwork EVERYWHERE): every
+// card -- base or non-base form -- leads with official artwork, resolved
+// server-side (never importing @/lib/forms or @/lib/exclusives into a
+// client component, per the bundle-size boundary) so the client-side
+// <Artwork> fallback chain in FieldGuide.tsx only ever swaps between two
+// already-resolved URLs on an onError.
+//
+// D7 (verify-capabilities.mjs's re-pointed structural check): factored out
+// of the page body as its own named function -- mirrors the old gen page's
+// buildFormInfo -- so the gate can extract this function's body and assert
+// it derives `formSlug` from a real primaryFormForDexInGame(...) call, with
+// no hardcoded battle-form slug literal anywhere inside it.
+function buildEntries(dex: PokedexId, game: Game, locale: string) {
+  return DEX_DATA[dex]
+    .map((entry) => {
+      const formSlug = primaryFormForDexInGame(entry.id, dex, game) ?? "base";
+      const form = formSlug !== "base" ? formData(formSlug, game) : null;
+      const officialId = form ? (formRegistryRow(formSlug)?.pokemonId ?? entry.id) : entry.id;
+      const spriteFallback = form ? formSpriteForGame(formSlug, game) : null;
+      // D5a: species-level exclusivity status for THIS entry's own primary
+      // form (per-entry, not species-wide) -- same resolution the record
+      // page's ExclusivityBanner performs, reused here so the grid card can
+      // show the same chip. Legends games carry no exclusives family, so
+      // this is always undefined there (FieldGuide hides the availability
+      // filter when nothing in the dex carries a status).
+      const exclusivity = exclusivityForGame(entry.id, game, formSlug)?.status;
+      return {
+        ...entry,
+        formSlug,
+        label: form ? formLabel(formSlug, locale === "pt" ? "pt" : "en", game.id) : "",
+        types: form?.types ?? pokemonTypesForGen(entry.id, game.gen, entry.types),
+        artwork: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${officialId}.png`,
+        spriteFallback,
+        exclusivity
+      };
+    })
+    .sort((a, b) => a.entryNumber - b.entryNumber);
+}
+
+export default async function PokedexPage({ params, searchParams }: PreviewPageProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { game, dex } = previewContext(await searchParams);
+  const t = await getTranslations();
+  const entries = buildEntries(dex, game, locale);
+  const tradeEntries: TradeEntry[] = entries.flatMap((entry) => {
+    const status = exclusivityForGame(entry.id, game, entry.formSlug);
+    if (status?.status !== "trade-only") return [];
+    return [{ ...entry, obtainableIn: status.obtainableIn.map((id) => t(`games.${id}`)) }];
+  });
+  return (
+    <PreviewShell game={game} dex={dex}>
+      {game.pokedexes.length > 1 && (
+        <nav aria-label={t("dex.dexTabsLabel")} className="mb-6 flex flex-wrap gap-2">
+          {game.pokedexes.map((id) => (
+            <Link
+              key={id}
+              href={`/pokedex?game=${game.id}&dex=${id}`}
+              aria-current={id === dex ? "page" : undefined}
+              className={`flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold ${id === dex ? "border-guide-shell bg-guide-shell text-white" : "border-line bg-surface text-ink"}`}
+            >
+              {t(`dex.names.${id}`)}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {tradeEntries.length > 0 && <TradeRequirements game={game} dex={dex} entries={tradeEntries} />}
+      <FieldGuide
+        key={`${game.id}-${dex}`}
+        entries={entries}
+        gameId={game.id}
+        dex={dex}
+        gameName={t(`games.${game.id}`)}
+        region={t(`home.region.${game.region}`)}
+      />
+    </PreviewShell>
+  );
+}

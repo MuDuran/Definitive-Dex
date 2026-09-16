@@ -1189,7 +1189,10 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
     // import exclusivityForGame directly instead (checked below against
     // the concatenation, which is just DETAIL_PAGE_SRC in that case).
   }
-  const GEN_PAGE_SRC = readFileSync(join(REPO_ROOT, "src", "app", "[locale]", "gen", "[genId]", "page.tsx"), "utf8");
+  // U2 D7: the regional dex grid moved from gen/[genId]/page.tsx to
+  // pokedex/page.tsx (buildEntries replaces buildFormInfo; the per-dex
+  // parameter is now named `dex`, not `pokedex`) -- re-pointed here.
+  const GEN_PAGE_SRC = readFileSync(join(REPO_ROOT, "src", "app", "[locale]", "pokedex", "page.tsx"), "utf8");
 
   check("DexGrid.tsx does not import @/lib/exclusives", !/@\/lib\/exclusives/.test(DEX_GRID_SRC));
   check("DexGrid.tsx does not import version-exclusives.json", !/version-exclusives\.json/.test(DEX_GRID_SRC));
@@ -1209,7 +1212,7 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
     /exclusivityForGame/.test(detailSurfaceSrc) && /from\s*"@\/lib\/exclusives"/.test(detailSurfaceSrc)
   );
   check(
-    "gen page imports exclusivityForGame from @/lib/exclusives",
+    "pokedex page imports exclusivityForGame from @/lib/exclusives",
     /import\s*\{\s*exclusivityForGame\s*\}\s*from\s*"@\/lib\/exclusives"/.test(GEN_PAGE_SRC)
   );
 
@@ -1227,27 +1230,30 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
   // actually reads the file rather than trusting a cached assumption.
   // -----------------------------------------------------------------------
   {
-    const usesGameAwareHelper = /primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*pokedex\s*,\s*game\s*\)/.test(GEN_PAGE_SRC);
-    const usesBareHelperOnly = /\bprimaryFormForDex\s*\(\s*entry\.id\s*,\s*pokedex\s*\)/.test(GEN_PAGE_SRC);
+    // U2: the pokedex page's buildEntries names its per-dex parameter
+    // `dex` (not the old gen page's `pokedex`) -- same call shape,
+    // updated spelling.
+    const usesGameAwareHelper = /primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*dex\s*,\s*game\s*\)/.test(GEN_PAGE_SRC);
+    const usesBareHelperOnly = /\bprimaryFormForDex\s*\(\s*entry\.id\s*,\s*dex\s*\)/.test(GEN_PAGE_SRC);
     check(
-      "gen page's buildFormInfo calls the game-aware primaryFormForDexInGame(entry.id, pokedex, game), not the plain primaryFormForDex",
+      "pokedex page's buildEntries calls the game-aware primaryFormForDexInGame(entry.id, dex, game), not the plain primaryFormForDex",
       usesGameAwareHelper && !usesBareHelperOnly
     );
     // Mutation direction 1: the pre-fix call site text (what this file
     // looked like before M18-1's grid fix) must NOT satisfy the
     // game-aware regex above -- if it did, the check above would pass
     // vacuously regardless of which function the page actually calls.
-    const preFixSpelling = 'const formSlug = primaryFormForDex(entry.id, pokedex) ?? "base";';
+    const preFixSpelling = 'const formSlug = primaryFormForDex(entry.id, dex) ?? "base";';
     check(
       "mutation: the pre-M18-1 call site spelling (bare primaryFormForDex) fails the game-aware-helper check above (direction 1: false-negative catch)",
-      !/primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*pokedex\s*,\s*game\s*\)/.test(preFixSpelling)
+      !/primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*dex\s*,\s*game\s*\)/.test(preFixSpelling)
     );
     // Mutation direction 2: the CURRENT file's own call-site line does
     // satisfy it (no false positive from the mutation harness itself).
     const currentCallSiteLine = GEN_PAGE_SRC.split("\n").find((l) => /primaryFormForDexInGame\s*\(\s*entry\.id/.test(l)) ?? "";
     check(
-      "mutation: the gen page's actual current call-site line satisfies the game-aware-helper check (direction 2: no false positive)",
-      /primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*pokedex\s*,\s*game\s*\)/.test(currentCallSiteLine)
+      "mutation: the pokedex page's actual current call-site line satisfies the game-aware-helper check (direction 2: no false positive)",
+      /primaryFormForDexInGame\s*\(\s*entry\.id\s*,\s*dex\s*,\s*game\s*\)/.test(currentCallSiteLine)
     );
   }
 
@@ -1308,26 +1314,26 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
     // least one line must match this pattern at all, AND every line that
     // matches it must be clean (no `isForm &&` prefix) -- a single
     // violator anywhere fails the whole check, decoy or not.
-    const guardLines = DETAIL_PAGE_SRC.split("\n").filter((l) => /^\s*if\s*\([^)]*!resolvedForm\.available/.test(l));
+    const guardLines = DETAIL_PAGE_SRC.split("\n").filter((l) => /^\s*if\s*\([^)]*!resolved\.available/.test(l));
     check(
-      "detail page's unavailable-form guard reads `!resolvedForm.available` with no `isForm &&` prefix (M18-1 Opus fix 1 -- base must not be swallowed)",
-      guardLines.length > 0 && guardLines.every((l) => !/isForm\s*&&\s*!resolvedForm\.available/.test(l)),
+      "detail page's unavailable-form guard reads `!resolved.available` with no `isForm &&` prefix (M18-1 Opus fix 1 -- base must not be swallowed)",
+      guardLines.length > 0 && guardLines.every((l) => !/isForm\s*&&\s*!resolved\.available/.test(l)),
       guardLines.join(" || ")
     );
     // Mutation direction 1: the pre-fix spelling (what this line looked
     // like before the fix) must fail the check above -- if it didn't,
     // the check would pass vacuously regardless of which guard the page
     // actually has.
-    const preFixGuardLine = "  if (isForm && !resolvedForm.available) {";
+    const preFixGuardLine = "  if (isForm && !resolved.available) {";
     check(
-      "mutation: the pre-M18-1 guard spelling (`isForm && !resolvedForm.available`) fails the guard check above (direction 1: false-negative catch)",
-      preFixGuardLine.length > 0 && /isForm\s*&&\s*!resolvedForm\.available/.test(preFixGuardLine)
+      "mutation: the pre-M18-1 guard spelling (`isForm && !resolved.available`) fails the guard check above (direction 1: false-negative catch)",
+      preFixGuardLine.length > 0 && /isForm\s*&&\s*!resolved\.available/.test(preFixGuardLine)
     );
     // Mutation direction 2: the current file's own guard line(s) pass (no
     // false positive from the mutation harness itself).
     check(
       "mutation: the detail page's actual current guard line(s) pass the check above (direction 2: no false positive)",
-      guardLines.length > 0 && guardLines.every((l) => !/isForm\s*&&\s*!resolvedForm\.available/.test(l))
+      guardLines.length > 0 && guardLines.every((l) => !/isForm\s*&&\s*!resolved\.available/.test(l))
     );
     // Behavioral pin: the exact resolver fact the guard depends on.
     const ultraMoonGame = getGame("ultra-moon");
@@ -1345,8 +1351,8 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
     !!exclusivityBannerElementMatch
   );
   check(
-    "detail page's <ExclusivityBanner> element passes the active form slug (activeFormSlug), not a literal",
-    !!exclusivityBannerElementMatch && /formSlug=\{activeFormSlug\}/.test(exclusivityBannerElementMatch[0])
+    "detail page's <ExclusivityBanner> element passes the active form slug (resolved.slug), not a literal",
+    !!exclusivityBannerElementMatch && /formSlug=\{resolved\.slug\}/.test(exclusivityBannerElementMatch[0])
   );
   if (EXCLUSIVITY_BANNER_SRC) {
     check(
@@ -1355,7 +1361,7 @@ pin("Clamperl@platinum trade-only, scope species (unchanged)", 366, "platinum", 
     );
   }
   check(
-    "gen page computes per-entry exclusivity using each entry's own primary form slug (C2), not a species-wide default",
+    "pokedex page computes per-entry exclusivity using each entry's own primary form slug (C2), not a species-wide default",
     /exclusivityForGame\(\s*entry\.id\s*,\s*game\s*,\s*formSlug\s*\)/.test(GEN_PAGE_SRC)
   );
 

@@ -1,365 +1,477 @@
-import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
+import { PreviewShell } from "@/components/design-preview/PreviewShell";
+import {
+  previewContext,
+  type PreviewPageProps,
+} from "@/components/design-preview/context";
 import { TypeBadge } from "@/components/TypeBadge";
 import { StatBlock } from "@/components/detail/StatBlock";
 import { AbilityList } from "@/components/detail/AbilityList";
 import { HeaderDetails } from "@/components/detail/HeaderDetails";
-import { PokemonDetail } from "@/components/detail/PokemonDetail";
-import { BattleFormsSection } from "@/components/detail/BattleFormsSection";
 import { ExclusivityBanner } from "@/components/detail/ExclusivityBanner";
-import { nationalEntry, dexMembershipsForGame, dexNumberForGame, highlightedDexMembershipsForGame, resolveDex } from "@/lib/dex";
-import { getGame, getDefaultGame, gameHasAbilities, gameQuery } from "@/lib/games";
+import { BattleFormsSection } from "@/components/detail/BattleFormsSection";
+import { EvolutionChainView } from "@/components/detail/EvolutionChainView";
+import { FlavorText } from "@/components/detail/FlavorText";
+import { MoveTable } from "@/components/detail/MoveTable";
+import {
+  nationalEntry,
+  dexNumberForGame,
+  dexMembershipsForGame,
+  highlightedDexMembershipsForGame,
+} from "@/lib/dex";
 import { GEN_MAX_SPECIES } from "@/lib/gen-mechanics";
 import { existsInGame } from "@/lib/availability";
 import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
+import { effectiveness, typesForGen } from "@/lib/type-chart";
+import { gameHasAbilities, gameQuery } from "@/lib/games";
 import {
-  resolveForm,
-  formsForGame,
   formData,
-  formSpriteForGame,
   formLabel,
   formRegistryRow,
-  dlcTagForForm,
-  speciesStatsOverrideForGame,
+  formSpriteForGame,
+  formsForGame,
+  resolveForm,
   battleFormsForGame,
-  battleOnlyFormsForGame
+  battleOnlyFormsForGame,
+  speciesStatsOverrideForGame,
+  dlcTagForForm,
 } from "@/lib/forms";
+import { RecordArtwork } from "@/components/design-preview/RecordArtwork";
 
-// Pokémon detail page. Handles id validation, game-context resolution and
-// the "doesn't exist in this game" fork; renders the generation-accurate
-// header, stats and abilities server-side from the seeded per-gen data
-// (see lib/gen-data.ts), and hands off to the client PokemonDetail
-// subtree (evolution, flavor text, moves, plus the height/weight/genus
-// header details) for the parts that come from the live PokeAPI.
+type RecordPageProps = PreviewPageProps & {
+  params: Promise<{ locale: string; id: string }>;
+};
 
-function capitalize(name: string): string {
-  return name
-    .replace(/-/g, " ")
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-}
+const MAX_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
+const nameOf = (name: string) =>
+  name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
-// Highest national id seeded across every generation's data, used to
-// bound the id param below. NOT a fixed literal: it tracks
-// GEN_MAX_SPECIES (src/lib/gen-mechanics.ts) so a future generation
-// widens this automatically once its entry is added there.
-const MAX_SEEDED_NATIONAL_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
+// D4 (Opus review fix): shared by generateMetadata and the page component --
+// id validation, species/game/dex/form resolution happen exactly once, so
+// the browser tab/history title and the rendered page can never disagree
+// about which record this is. Returns a discriminated result instead of
+// calling notFound() itself: generateMetadata runs as its own, separate
+// rendering pass, and an invalid id/entry/form there should fall back to a
+// generic title rather than throw -- only the PAGE BODY (below) actually
+// calls notFound(), which is what correctly renders inside
+// [locale]/not-found.tsx's shell.
+type RecordResult =
+  | {
+      ok: true;
+      locale: string;
+      parsed: number;
+      entry: NonNullable<ReturnType<typeof nationalEntry>>;
+      game: ReturnType<typeof previewContext>["game"];
+      dex: ReturnType<typeof previewContext>["dex"];
+      query: Record<string, string | string[] | undefined>;
+      resolved: NonNullable<ReturnType<typeof resolveForm>>;
+      isForm: boolean;
+      data: ReturnType<typeof formData>;
+    }
+  | { ok: false; locale: string };
 
-function resolveGame(search: Record<string, string | string[] | undefined>) {
-  const raw = search.game;
-  const gameParam = Array.isArray(raw) ? raw[0] : raw;
-  return getGame(gameParam) ?? getDefaultGame(1);
-}
-
-async function loadPageData(props: PageProps<"/[locale]/pokemon/[id]">) {
-  const { id } = await props.params;
-  const parsedId = Number(id);
-  if (!Number.isInteger(parsedId) || parsedId < 1 || parsedId > MAX_SEEDED_NATIONAL_ID) {
-    notFound();
+async function loadRecord(props: RecordPageProps): Promise<RecordResult> {
+  const { locale, id } = await props.params;
+  const query = await props.searchParams;
+  const parsed = Number(id);
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > MAX_ID) {
+    return { ok: false, locale };
   }
-
-  const entry = nationalEntry(parsedId);
-  if (!entry) {
-    notFound();
-  }
-
-  const search = await props.searchParams;
-  const game = resolveGame(search);
-  const dex = resolveDex(game, search.dex);
-  const rawForm = Array.isArray(search.form) ? search.form[0] : search.form;
-
-  return { nationalId: parsedId, entry, game, dex, rawDex: search.dex, rawForm };
+  const entry = nationalEntry(parsed);
+  if (!entry) return { ok: false, locale };
+  const { game, dex } = previewContext(query);
+  const rawForm = Array.isArray(query.form) ? query.form[0] : query.form;
+  const resolved = resolveForm(parsed, game, rawForm, dex);
+  if (!resolved) return { ok: false, locale };
+  const isForm = resolved.slug !== "base";
+  const data = isForm ? formData(resolved.slug, game) : null;
+  return { ok: true, locale, parsed, entry, game, dex, query, resolved, isForm, data };
 }
 
-export async function generateMetadata(props: PageProps<"/[locale]/pokemon/[id]">) {
-  const { entry } = await loadPageData(props);
-  return { title: capitalize(entry.name) };
-}
-
-export default async function PokemonPage(props: PageProps<"/[locale]/pokemon/[id]">) {
-  const { locale } = await props.params;
-  setRequestLocale(locale);
-
-  const { nationalId, entry, game, dex, rawDex, rawForm } = await loadPageData(props);
+export async function generateMetadata(props: RecordPageProps) {
+  const result = await loadRecord(props);
+  setRequestLocale(result.locale);
+  if (!result.ok) return {};
+  const { entry, game, resolved, data } = result;
   const t = await getTranslations("detail");
-  const tGames = await getTranslations("games");
-  const tDex = await getTranslations("dex");
-  const tForms = await getTranslations("forms");
-  // Carries the arriving ?dex= (or its resolved fallback) back to the
-  // regional dex page, so following the back link from a
-  // ?dex=kalos-coastal detail page returns to the Coastal tab rather
-  // than resetting to the game's default dex.
-  const backHref = `/gen/${game.gen}${gameQuery(game, dex)}#dex`;
+  const title = data
+    ? t("nameWithForm", {
+        name: nameOf(entry.name),
+        form: formLabel(resolved.slug, result.locale === "pt" ? "pt" : "en", game.id),
+      })
+    : nameOf(entry.name);
+  return { title };
+}
 
-  if (!existsInGame(nationalId, game)) {
+export default async function PreviewPokemonPage(props: RecordPageProps) {
+  const result = await loadRecord(props);
+  if (!result.ok) notFound();
+  const { locale, parsed, entry, game, dex, query, resolved, isForm, data } = result;
+  setRequestLocale(locale);
+  const t = await getTranslations();
+  const back = `/pokedex?game=${game.id}&dex=${dex}`;
+  if (!existsInGame(parsed, game)) {
     return (
-      <div className="mx-auto w-full max-w-2xl px-4 py-14 text-center">
-        <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
-          <p className="text-ink-muted">
-            {t("notInGame", {
-              name: capitalize(entry.name),
-              game: tGames(game.id)
+      <PreviewShell game={game} dex={dex} activeFormSlug={resolved.slug}>
+        <div className="rounded-2xl border border-line bg-surface p-10 text-center">
+          <h1 className="text-2xl font-semibold">{nameOf(entry.name)}</h1>
+          <p className="mt-3 text-ink-muted">
+            {t("detail.notInGame", {
+              name: nameOf(entry.name),
+              game: t(`games.${game.id}`),
             })}
           </p>
           <Link
-            href={backHref}
-            className="mt-6 inline-block text-sm font-semibold text-accent hover:text-accent-deep"
+            className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-brand px-4 font-semibold text-white"
+            href={back}
           >
-            ← {t("backToDex")}
+            ← {t("detail.backToDex")}
           </Link>
         </div>
-      </div>
+      </PreviewShell>
     );
   }
-
-  // Only set when the species is actually part of one of the active
-  // game's own pokédexes (a returning species like Onix is missing from
-  // Hoenn's, even though it exists in Gen 3 -- existsInGame above already
-  // confirmed that). Undefined here means the species exists in this
-  // game but isn't part of any of this game's regional dexes (the
-  // Sinnoh-excluded species, e.g. Arceus in Platinum) -- rendered
-  // with the National number and a banner below instead of a game number.
-  //
-  // NOTE: dexNumberForGame always picks the FIRST pokedex (in
-  // game.pokedexes order) that contains this species, regardless of the
-  // page's own resolved `dex` (the arriving ?dex= tab) -- e.g. a species
-  // present in both Central and Coastal Kalos always reports its Central
-  // number here even when arriving via ?dex=kalos-coastal. This mirrors
-  // the existing single-dex behavior and keeps the detail page's own
-  // "#NNN" number stable regardless of which dex tab the user arrived
-  // from.
-  const gameDex = dexNumberForGame(game, nationalId);
-  const memberships = dexMembershipsForGame(game, nationalId);
-  const highlightedMemberships = highlightedDexMembershipsForGame(game, nationalId, rawDex);
-  const highlightedPokedexes = new Set(highlightedMemberships.map((membership) => membership.pokedex));
-  const gameDexNumber = gameDex?.entryNumber;
-
-  // M16-C: which form of this species the player actually has in this
-  // game (?form=<slug>, defaulting to the arriving/resolved ?dex='s own
-  // primary form -- see src/lib/forms.ts's resolveForm). An unknown slug
-  // (belongs to no registered form, or to a different species) 404s;
-  // a known slug this game doesn't have renders the existing
-  // "not in this game" panel below with a form-specific message instead
-  // of the ordinary species-level one.
-  const resolvedForm = resolveForm(nationalId, game, rawForm, dex);
-  if (!resolvedForm) {
-    notFound();
-  }
-  const activeFormSlug = resolvedForm.slug;
-  const isForm = activeFormSlug !== "base";
-  const activeFormData = isForm ? formData(activeFormSlug, game) : null;
-
-  // M18-1 (Opus review fix 1): this guard used to read `isForm &&
-  // !resolvedForm.available`, which silently skipped the panel whenever
-  // the resolved slug was "base" -- exactly the new case fx-061
-  // introduces (resolveForm(550, ultra-moon, "base") correctly returns
-  // {slug: "base", available: false}, but the page rendered the full
-  // Red-Striped Basculin page under ?game=ultra-moon&form=base instead
-  // of this panel). Dropped `isForm &&` entirely: ANY unavailable
-  // resolved form -- "base" included -- must render this panel.
-  // `formLabel("base", ...)` always returns "" (registry.ts's formLabel:
-  // "Returns '' for 'base'"), so the base case names the form via the
-  // existing `detail.baseFormLabel` ("Standard Form"/"Forma Padrão",
-  // already used the same way at this file's own form-switch renderer
-  // below) instead of an empty string.
-  if (!resolvedForm.available) {
+  if (!resolved.available) {
+    const form =
+      resolved.slug === "base"
+        ? t("detail.baseFormLabel")
+        : formLabel(resolved.slug, locale === "pt" ? "pt" : "en", game.id);
     return (
-      <div className="mx-auto w-full max-w-2xl px-4 py-14 text-center">
-        <div className="rounded-2xl border border-line bg-surface p-8 shadow-sm">
-          <p className="text-ink-muted">
-            {t("formNotInGame", {
-              form: isForm ? formLabel(activeFormSlug, locale as "en" | "pt", game.id) : t("baseFormLabel"),
-              game: tGames(game.id)
-            })}
+      <PreviewShell game={game} dex={dex} activeFormSlug={resolved.slug}>
+        <div className="rounded-2xl border border-line bg-surface p-10 text-center">
+          <h1 className="text-2xl font-semibold">{nameOf(entry.name)}</h1>
+          <p className="mt-3 text-ink-muted">
+            {t("detail.formNotInGame", { form, game: t(`games.${game.id}`) })}
           </p>
           <Link
-            href={backHref}
-            className="mt-6 inline-block text-sm font-semibold text-accent hover:text-accent-deep"
+            className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-brand px-4 font-semibold text-white"
+            href={back}
           >
-            ← {t("backToDex")}
+            ← {t("detail.backToDex")}
           </Link>
         </div>
-      </div>
+      </PreviewShell>
     );
   }
-
-  const types = activeFormData ? activeFormData.types : pokemonTypesForGen(nationalId, game.gen, entry.types);
-  const sprite = isForm ? (formSpriteForGame(activeFormSlug, game) ?? spriteForGame(nationalId, game)) : spriteForGame(nationalId, game);
-  const activeFormLabel = isForm ? formLabel(activeFormSlug, locale as "en" | "pt", game.id) : "";
-  const displayName = activeFormLabel ? t("nameWithForm", { name: capitalize(entry.name), form: activeFormLabel }) : capitalize(entry.name);
-
-  const availableForms = formsForGame(nationalId, game);
-  const battleForms = battleFormsForGame(nationalId, game, activeFormSlug);
-  const battleOnlyForms = battleOnlyFormsForGame(nationalId, game);
-
+  const types =
+    data?.types ?? pokemonTypesForGen(parsed, game.gen, entry.types);
+  const sprite =
+    (isForm ? formSpriteForGame(resolved.slug, game) : null) ??
+    spriteForGame(parsed, game);
+  const artworkId = isForm
+    ? (formRegistryRow(resolved.slug)?.pokemonId ?? parsed)
+    : parsed;
+  const artwork = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${artworkId}.png`;
+  const displayName = data
+    ? t("detail.nameWithForm", {
+        name: nameOf(entry.name),
+        form: formLabel(resolved.slug, locale === "pt" ? "pt" : "en", game.id),
+      })
+    : nameOf(entry.name);
+  const gameDex = dexNumberForGame(game, parsed);
+  const gameNumber = gameDex?.entryNumber;
+  const stats =
+    data?.stats ??
+    speciesStatsOverrideForGame(parsed, game) ??
+    (game.gen === 1 ? statsForGen(parsed, 1) : statsForGen(parsed, game.gen));
+  const abilities = data?.abilities ?? abilitiesForGen(parsed, game.gen);
+  const battle = battleFormsForGame(parsed, game, resolved.slug);
+  const matchups = typesForGen(game.gen).map((type) => ({
+    type,
+    multiplier: types.reduce(
+      (m, defender) => m * effectiveness(type, defender, game.gen),
+      1,
+    ),
+  }));
+  const weaknesses = matchups
+    .filter((item) => item.multiplier > 1)
+    .sort((a, b) => b.multiplier - a.multiplier);
+  const resistances = matchups
+    .filter((item) => item.multiplier > 0 && item.multiplier < 1)
+    .sort((a, b) => a.multiplier - b.multiplier);
+  const immunities = matchups.filter((item) => item.multiplier === 0);
+  const availableForms = formsForGame(parsed, game);
+  const battleOnly = battleOnlyFormsForGame(parsed, game);
+  const hasFormsSection =
+    availableForms.length >= 2 ||
+    battle.megas.length > 0 ||
+    battle.gigantamax.length > 0 ||
+    battleOnly.length > 0;
+  const memberships = dexMembershipsForGame(game, parsed);
+  const highlighted = new Set(
+    highlightedDexMembershipsForGame(game, parsed, query.dex).map(
+      (item) => item.pokedex,
+    ),
+  );
+  const r = await getTranslations("preview.record");
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-14">
+    <PreviewShell game={game} dex={dex} activeFormSlug={resolved.slug}>
       <Link
-        href={backHref}
-        className="inline-flex rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-accent hover:text-accent-deep"
+        href={back}
+        className="mb-5 inline-flex min-h-11 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-semibold text-guide-shell"
       >
-        ← {t("backToDex")}
+        ← {t("detail.backToDex")}
       </Link>
-
-      <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl border border-line bg-surface p-8 shadow-sm">
-        <span className="font-mono text-sm text-ink-faint">
-          {gameDexNumber !== undefined
-            ? game.pokedexes.length > 1 && gameDex
-              ? t("dexNumberIn", {
-                  number: `#${String(gameDexNumber).padStart(3, "0")}`,
-                  dex: tDex(`names.${gameDex.pokedex}`)
-                })
-              : `#${String(gameDexNumber).padStart(3, "0")}`
-            : `${t("nationalNumber")} #${String(nationalId).padStart(3, "0")}`}
-        </span>
-
-        <div className="screen flex h-44 w-44 items-center justify-center rounded-2xl">
-          {sprite ? (
-            <Image
-              src={sprite}
-              alt={entry.name}
-              width={160}
-              height={160}
-              className="h-40 w-40 object-contain"
-            />
-          ) : (
-            <div className="h-40 w-40 rounded-full bg-sunken" />
-          )}
-        </div>
-
-        <h1 className="text-2xl font-bold text-ink">{displayName}</h1>
-
-        <div className="flex flex-wrap justify-center gap-1.5">
-          {types.map((type) => (
-            <TypeBadge key={type} type={type} variant="solid" />
-          ))}
-        </div>
-
-        <HeaderDetails nationalId={nationalId} formSlug={activeFormSlug} />
-
-        {availableForms.length >= 2 && (
-          <div className="mt-2 flex flex-wrap justify-center gap-1.5">
-            {availableForms.map((slug) => {
-              const active = slug === activeFormSlug;
-              const href = `/pokemon/${nationalId}${gameQuery(game, dex)}${slug !== "base" ? `&form=${slug}` : ""}`;
-              // M16b-C review round 2 (F1): a switchable form can also
-              // carry a `dlc` tag (basculin-white-striped's the-teal-mask
-              // under scarlet/violet is the one real case today) -- the
-              // form switch has no other channel for this fact, so it's
-              // read directly per-chip via the same dlcTagForForm()
-              // parallel lookup BattleFormsSection uses for battle-only/
-              // mega rows, rather than changing formsForGame's return
-              // shape away from a plain string[] (every other caller,
-              // including scripts/verify-*.mjs, relies on that shape).
-              const dlc = slug !== "base" ? dlcTagForForm(slug, game) : undefined;
-              return (
-                <Link
-                  key={slug}
-                  href={href}
-                  aria-current={active ? "page" : undefined}
-                  className={active
-                    ? "rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white"
-                    : "rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-muted hover:border-line-strong"}
-                >
-                  {slug === "base" ? t("baseFormLabel") : formLabel(slug, locale as "en" | "pt", game.id)}
-                  {dlc && (
-                    <span className="ml-1 text-[9px] font-semibold uppercase opacity-80">
-                      · {tForms.has(`dlcBadge.${dlc}`) ? tForms(`dlcBadge.${dlc}` as never) : dlc}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
+      <nav
+        aria-label={r("sections")}
+        className="sticky top-2 z-10 mb-6 flex gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-2 shadow-sm"
+      >
+        {[
+          ["overview", r("overview")],
+          ["evolution", t("detail.evolutionTitle")],
+          ...(hasFormsSection ? [["forms", r("forms")]] : []),
+          ["moves", r("moves")],
+        ].map(([anchor, label]) => (
+          <a
+            key={anchor}
+            href={`#${anchor}`}
+            className="min-h-11 shrink-0 rounded-lg px-4 py-2.5 text-sm font-semibold text-ink-muted hover:bg-sunken"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <section className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(340px,.75fr)]">
+        <div className="min-w-0 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <div className="flex items-center gap-3 text-xs font-mono text-ink-muted">
+            <span>
+              {gameNumber !== undefined
+                ? game.pokedexes.length > 1 && gameDex
+                  ? t("detail.dexNumberIn", {
+                      number: `#${String(gameNumber).padStart(3, "0")}`,
+                      dex: t(`dex.names.${gameDex.pokedex}`),
+                    })
+                  : `#${String(gameNumber).padStart(3, "0")}`
+                : r("nationalNumberShort", {
+                    number: String(parsed).padStart(3, "0"),
+                  })}
+            </span>
+            <span>·</span>
+            <span>{t(`games.${game.id}`)}</span>
           </div>
-        )}
-        {/* M16b-C: a `visuallyIdentical` registry row (greninja-battle-
-            bond, rockruff-own-tempo) is a real, documented in-game fact
-            with nothing to SEE -- disclose that instead of letting the
-            switch imply a visual/stat difference that isn't there. */}
-        {isForm && formRegistryRow(activeFormSlug)?.visuallyIdentical && (
-          <p className="mt-2 text-center text-xs text-ink-faint">{t("visuallyIdenticalHint")}</p>
-        )}
-      </div>
-
-      {memberships.length > 0 && (
-        <div className="mt-4 rounded-xl border border-line bg-surface p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{t("dexMemberships")}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {memberships.map((membership) => {
-              const active = highlightedPokedexes.has(membership.pokedex);
-              return (
-                <Link
-                  key={membership.pokedex}
-                  href={`/gen/${game.gen}${gameQuery(game, membership.pokedex)}#dex`}
-                  aria-current={active ? "page" : undefined}
-                  className={active
-                    ? "rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white"
-                    : "rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink-muted hover:border-line-strong"}
-                >
-                  {tDex(`names.${membership.pokedex}`)} #{String(membership.entryNumber).padStart(3, "0")}
-                </Link>
-              );
-            })}
+          <div className="mt-5 grid min-w-0 items-center gap-6 sm:grid-cols-[220px_minmax(0,1fr)]">
+            <div className="screen flex h-56 items-center justify-center rounded-2xl">
+              <RecordArtwork
+                artwork={artwork}
+                sprite={sprite}
+                alt={displayName}
+                unavailableText={r("artworkUnavailable")}
+              />
+            </div>
+            <div className="min-w-0">
+              <h1 className="break-words text-4xl font-black tracking-tight sm:text-5xl">
+                {displayName}
+              </h1>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {types.map((type) => (
+                  <TypeBadge key={type} type={type} variant="solid" />
+                ))}
+              </div>
+              <p className="mt-5 text-sm leading-6 text-ink-muted">
+                {t(`home.gen.${game.gen}`)} · {t(`home.region.${game.region}`)}
+              </p>
+              <HeaderDetails nationalId={parsed} formSlug={resolved.slug} />
+            </div>
           </div>
         </div>
-      )}
-
-      {gameDexNumber === undefined && (
-        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {t("notInGameDex", {
-            name: capitalize(entry.name),
-            game: tGames(game.id)
-          })}
+        <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-lg font-semibold">{r("coreStats")}</h2>
+          {stats && <StatBlock stats={stats} gen={game.gen} compact />}
+          <div className="mt-5 border-t border-line pt-5">
+            <h3 className="text-sm font-semibold text-ink-muted">
+              {r("weaknesses")}
+            </h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {weaknesses.length ? (
+                weaknesses.map(({ type, multiplier }) => (
+                  <span
+                    key={type}
+                    className="inline-flex items-center gap-1 rounded-lg bg-sunken px-2 py-1 text-xs font-semibold"
+                  >
+                    <TypeBadge type={type} /> {multiplier}×
+                  </span>
+                ))
+              ) : (
+                <span className="text-sm text-ink-muted">
+                  {r("noWeaknesses")}
+                </span>
+              )}
+            </div>
+            <h3 className="mt-5 text-sm font-semibold text-ink-muted">
+              {r("resistances")}
+            </h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {resistances.length ? (
+                resistances.map(({ type, multiplier }) => (
+                  <span
+                    key={type}
+                    className="inline-flex items-center gap-1 rounded-lg bg-sunken px-2 py-1 text-xs font-semibold"
+                  >
+                    <TypeBadge type={type} /> {multiplier}×
+                  </span>
+                ))
+              ) : (
+                <span className="text-sm text-ink-muted">
+                  {r("noResistances")}
+                </span>
+              )}
+            </div>
+            <h3 className="mt-5 text-sm font-semibold text-ink-muted">
+              {r("immunities")}
+            </h3>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {immunities.length ? (
+                immunities.map(({ type }) => (
+                  <span
+                    key={type}
+                    className="inline-flex items-center rounded-lg bg-sunken px-2 py-1 text-xs font-semibold"
+                  >
+                    <TypeBadge type={type} />
+                  </span>
+                ))
+              ) : (
+                <span className="text-sm text-ink-muted">
+                  {r("noImmunities")}
+                </span>
+              )}
+            </div>
+            <p className="mt-4 text-xs text-ink-faint">{r("typeOnlyNote")}</p>
+          </div>
         </div>
-      )}
-
+      </section>
       <ExclusivityBanner
-        nationalId={nationalId}
+        nationalId={parsed}
         game={game}
-        formSlug={activeFormSlug}
+        formSlug={resolved.slug}
         displayName={displayName}
-        locale={locale as "en" | "pt"}
+        locale={locale === "pt" ? "pt" : "en"}
       />
-
-      {(() => {
-        // M16-C: a non-base active form's own per-gen stats (Z-A Mega/
-        // Primal overrides already folded in by formData); the base
-        // form uses the ordinary species-level statsForGen, overlaid by
-        // speciesStatsOverrideForGame for the two Z-A base-species
-        // overrides (Medicham/Meditite, +Attack for losing Pure Power).
-        if (activeFormData) {
-          return <StatBlock stats={activeFormData.stats} gen={game.gen} />;
-        }
-        const baseOverride = speciesStatsOverrideForGame(nationalId, game);
-        const stats = baseOverride ?? (game.gen === 1 ? statsForGen(nationalId, 1) : statsForGen(nationalId, game.gen));
-        return stats ? <StatBlock stats={stats} gen={game.gen} /> : null;
-      })()}
-
-      {(() => {
-        if (!gameHasAbilities(game)) return null;
-        const abilities = activeFormData ? activeFormData.abilities : abilitiesForGen(nationalId, game.gen);
-        return abilities && abilities.length > 0 ? <AbilityList abilities={abilities} /> : null;
-      })()}
-
-      {activeFormData && activeFormData.abilities?.length === 0 && game.id === "legends-za" && (
-        <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm text-ink-muted">
-          {t("zaNoAbilities")}
+      <section
+        id="overview"
+        className="scroll-mt-24 mt-5 grid gap-5 lg:grid-cols-2"
+      >
+        <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
+          <h2 className="text-xl font-semibold">{r("overview")}</h2>
+          {memberships.length === 0 && (
+            <p className="mt-3 text-sm leading-6 text-ink-muted">
+              {t("detail.notInGameDex", {
+                name: nameOf(entry.name),
+                game: t(`games.${game.id}`),
+              })}
+            </p>
+          )}
+          <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
+            <div className="rounded-lg bg-sunken p-3">
+              <span className="block text-xs text-ink-muted">
+                {r("nationalNumber")}
+              </span>
+              <strong>#{String(parsed).padStart(3, "0")}</strong>
+            </div>
+            {memberships.length > 0 && (
+              <div className="rounded-lg bg-sunken p-3 sm:col-span-2">
+                <span className="block text-xs text-ink-muted">
+                  {t("detail.dexMemberships")}
+                </span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {memberships.map((membership) => (
+                    <Link
+                      key={membership.pokedex}
+                      href={`/pokedex?game=${game.id}&dex=${membership.pokedex}`}
+                      aria-current={
+                        highlighted.has(membership.pokedex) ? "page" : undefined
+                      }
+                      className={`max-w-full rounded-full px-3 py-1 text-xs font-semibold ${highlighted.has(membership.pokedex) ? "bg-brand text-white" : "border border-line text-ink-muted"}`}
+                    >
+                      {t(`dex.names.${membership.pokedex}`)} #
+                      {String(membership.entryNumber).padStart(3, "0")}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
+        {gameHasAbilities(game) && abilities && abilities.length > 0 && (
+          <AbilityList abilities={abilities} />
+        )}
+        {game.id === "legends-za" && data?.abilities?.length === 0 && (
+          <div className="rounded-2xl border border-line bg-surface p-6 text-sm text-ink-muted">
+            {t("detail.zaNoAbilities")}
+          </div>
+        )}
+        <FlavorText nationalId={parsed} game={game} />
+      </section>
+      <div id="evolution" className="scroll-mt-24">
+        <EvolutionChainView
+          nationalId={parsed}
+          game={game}
+          activeFormSlug={resolved.slug}
+          dex={dex}
+          artwork="official"
+        />
+      </div>
+      {hasFormsSection && (
+        <section id="forms" className="scroll-mt-24">
+          {availableForms.length >= 2 && (
+            <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
+              <h2 className="text-xl font-semibold">{r("forms")}</h2>
+              <div className="mt-4 flex min-w-0 flex-wrap gap-2">
+                {availableForms.map((slug) => {
+                  const dlc =
+                    slug !== "base" ? dlcTagForForm(slug, game) : undefined;
+                  return (
+                    <Link
+                      key={slug}
+                      href={`/pokemon/${parsed}${gameQuery(game, dex)}${slug === "base" ? "&form=base" : `&form=${slug}`}`}
+                      className={`flex min-h-11 min-w-0 max-w-full flex-wrap items-center rounded-lg border px-3 py-2 text-sm ${slug === resolved.slug ? "border-guide-shell bg-guide-shell text-white" : "border-line text-ink-muted"}`}
+                    >
+                      {slug === "base"
+                        ? t("detail.baseFormLabel")
+                        : formLabel(
+                            slug,
+                            locale === "pt" ? "pt" : "en",
+                            game.id,
+                          )}
+                      {dlc && (
+                        <span className="ml-1 text-[10px] uppercase opacity-80">
+                          ·{" "}
+                          {t.has(`forms.dlcBadge.${dlc}`)
+                            ? t(`forms.dlcBadge.${dlc}` as never)
+                            : dlc}
+                        </span>
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+              {isForm && formRegistryRow(resolved.slug)?.visuallyIdentical && (
+                <p className="mt-3 text-xs text-ink-faint">
+                  {t("detail.visuallyIdenticalHint")}
+                </p>
+              )}
+            </div>
+          )}
+          <BattleFormsSection
+            megas={battle.megas}
+            gigantamax={battle.gigantamax}
+            battleOnly={battleOnly}
+            gameId={game.id}
+            hasAbilities={gameHasAbilities(game)}
+            locale={locale === "pt" ? "pt" : "en"}
+          />
+        </section>
       )}
-
-      <BattleFormsSection
-        megas={battleForms.megas}
-        gigantamax={battleForms.gigantamax}
-        battleOnly={battleOnlyForms}
-        gameId={game.id}
-        hasAbilities={gameHasAbilities(game)}
-        locale={locale as "en" | "pt"}
-      />
-
-      <PokemonDetail nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
-    </div>
+      <section id="moves" className="scroll-mt-24">
+        <MoveTable
+          nationalId={parsed}
+          game={game}
+          activeFormSlug={resolved.slug}
+        />
+      </section>
+    </PreviewShell>
   );
 }

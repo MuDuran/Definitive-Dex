@@ -473,9 +473,7 @@
       "tabDex": "Pokédex",
       "tabMoves": "Moves",
       "tabWeaknesses": "Weaknesses",
-      "tabMachines": "TMs / HMs",
-      "footerNote": "An interactive design draft. Data & artwork via PokéAPI; covers and devices via Bulbagarden Archives. Unaffiliated with Nintendo or Game Freak.",
-      "currentSite": "Current site"
+      "tabMachines": "TMs / HMs"
     },
     "games": {
       "eyebrow": "GAME LIBRARY",
@@ -576,13 +574,13 @@
       "chartNote": "Rows attack, columns defend. Scroll the table horizontally on smaller screens."
     },
     "meta": {
-      "dexTitle": "Pokédex Field Guide — design preview",
-      "gamesTitle": "Game library — design preview",
-      "hubTitle": "Game hub — design preview",
-      "movesTitle": "Moves — design preview",
-      "machinesTitle": "Move machines — design preview",
-      "weaknessTitle": "Type weaknesses — design preview",
-      "recordTitle": "Pokémon record — design preview"
+      "dexTitle": "Pokédex Field Guide",
+      "gamesTitle": "Game library",
+      "hubTitle": "Game hub",
+      "movesTitle": "Moves",
+      "machinesTitle": "Move machines",
+      "weaknessTitle": "Type weaknesses",
+      "recordTitle": "Pokémon record"
     },
     "record": {
       "sections": "Record sections",

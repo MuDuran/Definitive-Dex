@@ -13,3 +13,6 @@ U1 (2026-09-16): the user reviewed this asset and chose to keep the box-art
 covers in the preview as-is (decision 2) rather than replace them with
 official artwork, alongside the separate decision to use official artwork
 everywhere else in the preview (see `docs/UI-DRAFT.md`).
+
+U2 (2026-09-16): these same covers now render on the production home page
+(`/[locale]`, the game library) under the same no-licence caveat above.

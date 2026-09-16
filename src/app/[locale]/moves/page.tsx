@@ -6,7 +6,7 @@ import { previewContext, type PreviewPageProps } from "@/components/design-previ
 export async function generateMetadata({ params }: PreviewPageProps) {
   setRequestLocale((await params).locale);
   const t = await getTranslations("preview.meta");
-  return { title: t("movesTitle"), robots: { index: false, follow: false } };
+  return { title: t("movesTitle") };
 }
 
 // D5-d: reuses the production per-generation move catalogue (the same

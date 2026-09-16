@@ -29,13 +29,13 @@ export function PreviewShell({
   const pathname = usePathname();
   const router = useRouter();
   const isDexPage =
-    pathname === "/design-preview" ||
-    pathname.includes("/design-preview/pokemon/");
+    pathname === "/pokedex" ||
+    pathname.startsWith("/pokemon/");
   const query = `?game=${game.id}&dex=${dex}${activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : ""}`;
-  const tabs = [
-    ["/games", p("tabGames")],
+  const tabs: [string, string][] = [
+    ["/", p("tabGames")],
     ["/game", p("tabHub")],
-    ["", p("tabDex")],
+    ["/pokedex", p("tabDex")],
     ["/moves", p("tabMoves")],
     ["/type-chart", p("tabWeaknesses")],
     ["/tms", p("tabMachines")],
@@ -54,7 +54,7 @@ export function PreviewShell({
           </span>
           <div>
             <Link
-              href={`/design-preview/games${query}`}
+              href={`/${query}`}
               className="text-2xl font-black tracking-tight"
             >
               POKÉDEX<span className="text-accent-soft">.</span>
@@ -92,13 +92,13 @@ export function PreviewShell({
             <nav aria-label={p("fieldGuide")} className="flex flex-wrap gap-1">
               {tabs.map(([path, label]) => {
                 const active =
-                  path === ""
+                  path === "/pokedex"
                     ? isDexPage
-                    : pathname === `/design-preview${path}`;
+                    : pathname === path;
                 return (
                   <Link
                     key={path}
-                    href={`/design-preview${path}${query}`}
+                    href={`${path}${query}`}
                     aria-current={active ? "page" : undefined}
                     className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
                   >
@@ -140,14 +140,8 @@ export function PreviewShell({
           </p>
         </div>
         {children}
-        <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line py-5 text-xs leading-5 text-ink-muted">
-          <p>{p("footerNote")}</p>
-          <Link
-            href="/"
-            className="flex min-h-11 items-center font-semibold text-guide-shell"
-          >
-            {p("currentSite")} ↗
-          </Link>
+        <footer className="mt-10 border-t border-line py-5 text-xs leading-5 text-ink-muted">
+          <p>{common("footer")}</p>
         </footer>
       </div>
     </div>

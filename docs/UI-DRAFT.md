@@ -1,5 +1,11 @@
 # Pokédex Field Guide — interactive design study
 
+**Adopted in U2:** this design is now the production UI. The routes below
+are described as they were during the U1 opt-in preview (kept for history,
+not rewritten); see `docs/HANDOFF.md`'s "U2" section for the current
+production route map (`/`, `/game`, `/pokedex`, `/moves`, `/type-chart`,
+`/tms`, `/pokemon/[id]`) and what changed to get there.
+
 Preview routes: `/en/design-preview` (and `/pt/design-preview`) and its seven
 sub-routes — the Pokédex at the root, `/games`, `/game` (hub), `/moves`,
 `/type-chart`, `/tms`, and `/pokemon/[id]` (record). This is a reviewable

@@ -8,7 +8,7 @@ import { previewContext, type PreviewPageProps } from "@/components/design-previ
 export async function generateMetadata({ params }: PreviewPageProps) {
   setRequestLocale((await params).locale);
   const t = await getTranslations("preview.meta");
-  return { title: t("machinesTitle"), robots: { index: false, follow: false } };
+  return { title: t("machinesTitle") };
 }
 export default async function MachinesPage({ params, searchParams }: PreviewPageProps) {
   setRequestLocale((await params).locale);

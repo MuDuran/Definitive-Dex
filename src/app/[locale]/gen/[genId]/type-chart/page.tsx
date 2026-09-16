@@ -1,15 +1,10 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Link } from "@/i18n/routing";
-import { TypeChart } from "@/components/gen/TypeChart";
-import { typesForGen } from "@/lib/type-chart";
-import { GENERATIONS, resolveGame, gameQuery, type Generation } from "@/lib/games";
+import { permanentRedirect } from "@/i18n/routing";
+import { GENERATIONS, resolveGame, type Generation } from "@/lib/games";
+import { resolveDex } from "@/lib/dex";
 
-// Type chart subpage: the full attacker x defender effectiveness table for
-// a generation, backed by the committed per-gen chart in
-// lib/type-chart.ts. No client state needed -- the table itself is a
-// server component.
-export default async function TypeChartPage(
+// U2 D1: /gen/[genId]/type-chart is retired -- redirects to /type-chart.
+export default async function GenTypeChartRedirect(
   props: PageProps<"/[locale]/gen/[genId]/type-chart">
 ) {
   const { locale, genId } = await props.params;
@@ -18,33 +13,11 @@ export default async function TypeChartPage(
     notFound();
   }
   const gen = parsedGen as Generation;
-  setRequestLocale(locale);
-
   const search = await props.searchParams;
-  const activeGame = resolveGame(gen, search.game);
-
-  const t = await getTranslations();
-  const typeCount = typesForGen(gen).length;
-
-  return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-14">
-      <Link
-        href={`/gen/${gen}${gameQuery(activeGame)}`}
-        className="inline-flex rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-accent hover:text-accent-deep"
-      >
-        ← {t("detail.backToDex")}
-      </Link>
-
-      <div className="mt-6 rounded-2xl border border-line bg-surface p-5 shadow-sm">
-        <h1 className="text-2xl font-bold tracking-tight text-ink">
-          {t("typeChart.title")}
-        </h1>
-        <p className="mt-2 text-ink-muted">
-          {t("typeChart.note", { gen, count: typeCount })}
-        </p>
-      </div>
-
-      <TypeChart gen={gen} />
-    </div>
-  );
+  const game = resolveGame(gen, search.game);
+  const dex = resolveDex(game, search.dex);
+  permanentRedirect({
+    href: { pathname: "/type-chart", query: { game: game.id, dex } },
+    locale
+  });
 }

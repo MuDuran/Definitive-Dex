@@ -9,7 +9,7 @@ import type { Game } from "@/lib/games";
 const PAGE_SIZE = 50;
 
 const fieldCls =
-  "rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink outline-none placeholder:text-ink-faint";
+  "min-h-11 rounded-lg border border-line-strong bg-surface px-3 py-2 text-sm text-ink outline-none placeholder:text-ink-faint";
 
 function prettify(name: string): string {
   return name
@@ -206,7 +206,7 @@ function TurnBasedMoveCatalog({ game }: { game: Game }) {
             type="button"
             disabled={safePage === 1}
             onClick={() => setPage(safePage - 1)}
-            className="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition-colors hover:border-line-strong disabled:opacity-40"
+            className="min-h-11 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition-colors hover:border-line-strong disabled:opacity-40"
           >
             {t("dex.prev")}
           </button>
@@ -218,8 +218,8 @@ function TurnBasedMoveCatalog({ game }: { game: Game }) {
               aria-current={p === safePage ? "page" : undefined}
               className={
                 p === safePage
-                  ? "rounded-full bg-brand px-3.5 py-1.5 text-sm font-semibold text-white"
-                  : "rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-line-strong"
+                  ? "min-h-11 rounded-full bg-brand px-3.5 py-1.5 text-sm font-semibold text-white"
+                  : "min-h-11 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-line-strong"
               }
             >
               {p}
@@ -229,7 +229,7 @@ function TurnBasedMoveCatalog({ game }: { game: Game }) {
             type="button"
             disabled={safePage === pages}
             onClick={() => setPage(safePage + 1)}
-            className="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition-colors hover:border-line-strong disabled:opacity-40"
+            className="min-h-11 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition-colors hover:border-line-strong disabled:opacity-40"
           >
             {t("dex.next")}
           </button>
@@ -407,7 +407,7 @@ function ZaMoveCatalog({ game }: { game: Game }) {
             type="button"
             disabled={safePage === 1}
             onClick={() => setPage(safePage - 1)}
-            className="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition-colors hover:border-line-strong disabled:opacity-40"
+            className="min-h-11 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition-colors hover:border-line-strong disabled:opacity-40"
           >
             {t("dex.prev")}
           </button>
@@ -419,8 +419,8 @@ function ZaMoveCatalog({ game }: { game: Game }) {
               aria-current={p === safePage ? "page" : undefined}
               className={
                 p === safePage
-                  ? "rounded-full bg-brand px-3.5 py-1.5 text-sm font-semibold text-white"
-                  : "rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-line-strong"
+                  ? "min-h-11 rounded-full bg-brand px-3.5 py-1.5 text-sm font-semibold text-white"
+                  : "min-h-11 rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-line-strong"
               }
             >
               {p}
@@ -430,7 +430,7 @@ function ZaMoveCatalog({ game }: { game: Game }) {
             type="button"
             disabled={safePage === pages}
             onClick={() => setPage(safePage + 1)}
-            className="rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition-colors hover:border-line-strong disabled:opacity-40"
+            className="min-h-11 rounded-full border border-line bg-surface px-4 py-1.5 text-sm text-ink transition-colors hover:border-line-strong disabled:opacity-40"
           >
             {t("dex.next")}
           </button>

@@ -1322,22 +1322,27 @@ if (regionMatch) {
     //       reach, it must never return a battle-form slug -- a real
     //       assertion against the exact function the grid's data flows
     //       through, not just formsForGame's independent resolver.
+    // U2 D7: the gen page (and its buildFormInfo helper) was replaced by
+    // src/app/[locale]/pokedex/page.tsx's buildEntries -- same shape, same
+    // resolver, re-pointed here so the structural + behavioral pair below
+    // still exercises the real call site the production grid's data flows
+    // through.
     const genPageSource = readFileSync(
-      join(__dirname, "..", "src", "app", "[locale]", "gen", "[genId]", "page.tsx"),
+      join(__dirname, "..", "src", "app", "[locale]", "pokedex", "page.tsx"),
       "utf8"
     );
     const buildFormInfoMatch = genPageSource.match(
-      /function buildFormInfo\([^)]*\)[^{]*\{([\s\S]*?)\n\}/
+      /function buildEntries\([^)]*\)[^{]*\{([\s\S]*?)\n\}/
     );
-    check("gen/[genId]/page.tsx's buildFormInfo function found", !!buildFormInfoMatch);
+    check("pokedex/page.tsx's buildEntries function found", !!buildFormInfoMatch);
     const buildFormInfoBody = buildFormInfoMatch ? buildFormInfoMatch[1] : "";
     check(
-      "buildFormInfo derives formSlug from a real primaryFormForDexInGame(...) call, not a literal (M18-1: game-aware, was primaryFormForDex)",
+      "buildEntries derives formSlug from a real primaryFormForDexInGame(...) call, not a literal (M18-1: game-aware, was primaryFormForDex)",
       /const\s+formSlug\s*=\s*primaryFormForDexInGame\(/.test(buildFormInfoBody)
     );
     const hardcodedBattleSlugMatch = buildFormInfoBody.match(/"[a-z0-9-]*-(?:mega(?:-x|-y|-z)?|primal|gmax)"/);
     check(
-      "buildFormInfo's body contains no hardcoded mega/primal/gigantamax slug literal (the exact M16-C R2 reviewer mutation)",
+      "buildEntries's body contains no hardcoded mega/primal/gigantamax slug literal (the exact M16-C R2 reviewer mutation)",
       !hardcodedBattleSlugMatch,
       hardcodedBattleSlugMatch ? `found: ${hardcodedBattleSlugMatch[0]}` : undefined
     );
