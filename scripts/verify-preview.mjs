@@ -549,6 +549,41 @@ try {
     check("FieldGuide.tsx references dex.availabilityFilter (availabilityFilter)", /availabilityFilter/.test(FIELD_GUIDE_SRC));
     check("FieldGuide.tsx does not import @/lib/exclusives", !/@\/lib\/exclusives/.test(FIELD_GUIDE_SRC));
     check("FieldGuide.tsx does not import @/lib/forms", !/@\/lib\/forms/.test(FIELD_GUIDE_SRC));
+
+    // U2b D4: the "Trade requirements" panel moved from above <FieldGuide>
+    // into a beforeGrid slot rendered between the results row and the card
+    // grid, rather than the page rendering <TradeRequirements> directly.
+    // Both checks below run on COMMENT-STRIPPED source (same `//` and
+    // `/* */` stripping the "/design-preview" route sweep uses above) so a
+    // commented-out `{/* {beforeGrid} */}` or a commented-out beforeGrid
+    // prop can't satisfy a check that's only supposed to pass on real,
+    // live wiring.
+    const stripComments = (src) => src.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    const DEX_PAGE_SRC_FOR_ORDER = readFileSync(join(ROUTES_DIR, "pokedex", "page.tsx"), "utf8");
+    const DEX_PAGE_SRC_FOR_ORDER_LIVE = stripComments(DEX_PAGE_SRC_FOR_ORDER);
+    const FIELD_GUIDE_SRC_LIVE = stripComments(FIELD_GUIDE_SRC);
+    check(
+      "pokedex/page.tsx passes beforeGrid={...TradeRequirements...} to <FieldGuide>",
+      /beforeGrid=\{[^}]*TradeRequirements[^}]*\}/.test(DEX_PAGE_SRC_FOR_ORDER_LIVE)
+    );
+    // The <TradeRequirements> element crosses the server-component ->
+    // client-component prop boundary (it's created in the async
+    // PokedexPage server component, passed as FieldGuide's beforeGrid
+    // prop), which requires a stable `key` to avoid React's dev-mode
+    // "Each child in a list should have a unique key prop" warning -- see
+    // the comment at pokedex/page.tsx's beforeGrid line for the full
+    // explanation. This check makes sure the key isn't dropped again.
+    check(
+      "pokedex/page.tsx's <TradeRequirements> (in beforeGrid) carries a key",
+      /beforeGrid=\{[^}]*<TradeRequirements\s+key=/.test(DEX_PAGE_SRC_FOR_ORDER_LIVE)
+    );
+    const resultsRowIdx = FIELD_GUIDE_SRC_LIVE.indexOf('role="status"');
+    const beforeGridIdx = FIELD_GUIDE_SRC_LIVE.indexOf("{beforeGrid}");
+    const gridIdx = FIELD_GUIDE_SRC_LIVE.indexOf("visible.length ?");
+    check(
+      "FieldGuide.tsx renders {beforeGrid} after the results row and before the card grid",
+      resultsRowIdx !== -1 && beforeGridIdx !== -1 && gridIdx !== -1 && resultsRowIdx < beforeGridIdx && beforeGridIdx < gridIdx
+    );
   }
 
   {

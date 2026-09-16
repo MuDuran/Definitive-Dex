@@ -82,7 +82,6 @@ export default async function PokedexPage({ params, searchParams }: PreviewPageP
           ))}
         </nav>
       )}
-      {tradeEntries.length > 0 && <TradeRequirements game={game} dex={dex} entries={tradeEntries} />}
       <FieldGuide
         key={`${game.id}-${dex}`}
         entries={entries}
@@ -90,6 +89,12 @@ export default async function PokedexPage({ params, searchParams }: PreviewPageP
         dex={dex}
         gameName={t(`games.${game.id}`)}
         region={t(`home.region.${game.region}`)}
+        // The key is required: this element is created here in the server
+        // component and crosses into FieldGuide (a client component) as a
+        // prop, not as JSX children -- without a stable key, React's dev
+        // mode warns "Each child in a list should have a unique key prop"
+        // once it resolves on the client.
+        beforeGrid={tradeEntries.length > 0 && <TradeRequirements key="trade-requirements" game={game} dex={dex} entries={tradeEntries} />}
       />
     </PreviewShell>
   );

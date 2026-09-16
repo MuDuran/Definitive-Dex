@@ -487,6 +487,12 @@ perf win too: `body::before` in `globals.css` still downloads
 anywhere any more — pure wasted bytes until the asset and rule are
 removed), and the pt-BR `0,5 ×` type-multiplier number formatting.
 
+**U2b (2026-09-16):** the "Trade requirements" panel moved from above
+`FieldGuide` into a new optional `beforeGrid` slot rendered inside it,
+between the filter/results row and the card grid, so the trade-only caveat
+reads immediately above the grid it pertains to instead of above the whole
+page; `verify:preview` gained a structural check for the new slot wiring.
+
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you

@@ -177,7 +177,12 @@ not a Pokémon.
 The Pokédex (root) supports each registered regional and DLC dex, sorts by
 regional number and searches both regional and national numbers. Primary
 regional form types, labels and artwork are prepared on the server; the form
-registry is not imported by client components.
+registry is not imported by client components. Section order (U2b): dex
+tabs, then the header panel and filter/results row, then the trade
+requirements panel (when the dex has any trade-only entries), then the card
+grid — the trade panel sits inside `FieldGuide`'s own layout via an optional
+`beforeGrid` slot rather than above it, since it is a caveat about the dex
+the grid below is about to show.
 
 The Moves tab (`/moves`) reuses the production per-generation move catalogue
 (same component `/gen/[genId]/moves` renders) inside the preview shell,
