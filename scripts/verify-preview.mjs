@@ -602,6 +602,151 @@ try {
     );
   }
 
+  // =========================================================================
+  // Part 7 (U4 UI feedback pass): paired-game grouping (feedback item 3),
+  // the version toggle, the visible sort label (item 4), the TM/HM
+  // Category column (item 5), the home-card href (item 6), the record
+  // page's embedded Pokédex entry (item 7) and the "weakness" -> "type
+  // chart" rename (item 1) + the finished type-icon draft.
+  // =========================================================================
+  {
+    const { GAME_GROUPS } = await import("../src/lib/game-pairs.ts");
+    check("GAME_GROUPS has 22 groups", GAME_GROUPS.length === 22, `got ${GAME_GROUPS.length}`);
+    const pairGroups = GAME_GROUPS.filter((group) => group.games.length === 2);
+    check("16 of GAME_GROUPS' 22 groups have 2 games", pairGroups.length === 16, `got ${pairGroups.length}`);
+    for (const group of GAME_GROUPS) {
+      const gens = new Set(group.games.map((game) => game.gen));
+      const regions = new Set(group.games.map((game) => game.region));
+      const pokedexShapes = new Set(group.games.map((game) => JSON.stringify(game.pokedexes)));
+      check(
+        `game group "${group.id}": every game shares gen, region and pokedexes`,
+        gens.size === 1 && regions.size === 1 && pokedexShapes.size === 1,
+        `gens=${[...gens]} regions=${[...regions]} pokedexes=${[...pokedexShapes]}`
+      );
+    }
+
+    const GAME_CATALOG_SRC = readFileSync(join(COMPONENTS_DIR, "GameCatalog.tsx"), "utf8");
+    check("GameCatalog.tsx builds its card href from /pokedex?", GAME_CATALOG_SRC.includes("href={`/pokedex?game="));
+    check("GameCatalog.tsx has no /game? card href left", !GAME_CATALOG_SRC.includes("/game?"));
+
+    const enPairKeys = new Set(Object.keys(EN_MESSAGES.preview?.games?.pair ?? {}));
+    const ptPairKeys = new Set(Object.keys(PT_MESSAGES.preview?.games?.pair ?? {}));
+    const enShortKeys = new Set(Object.keys(EN_MESSAGES.preview?.shell?.short ?? {}));
+    const ptShortKeys = new Set(Object.keys(PT_MESSAGES.preview?.shell?.short ?? {}));
+    for (const group of pairGroups) {
+      check(`preview.games.pair.${group.id} exists (en)`, enPairKeys.has(group.id));
+      check(`preview.games.pair.${group.id} exists (pt)`, ptPairKeys.has(group.id));
+      for (const game of group.games) {
+        check(`preview.shell.short.${game.id} exists (en)`, enShortKeys.has(game.id));
+        check(`preview.shell.short.${game.id} exists (pt)`, ptShortKeys.has(game.id));
+      }
+    }
+
+    check(
+      "PreviewShell.tsx imports pairSiblingsOf from @/lib/game-pairs",
+      /import\s*\{[^}]*pairSiblingsOf[^}]*\}\s*from\s*"@\/lib\/game-pairs"/.test(SHELL_SRC)
+    );
+    check(
+      "PreviewShell.tsx's version-toggle href guards its &form= suffix with !== \"base\"",
+      /const formSuffix\s*=\s*activeFormSlug\s*&&\s*activeFormSlug\s*!==\s*"base"/.test(SHELL_SRC) &&
+        SHELL_SRC.includes("${sibling.id}&dex=${siblingDex}${formSuffix}")
+    );
+    check(
+      "PreviewShell.tsx's version-toggle condition excludes the home page",
+      /\{siblings\.length === 2 && pathname !== "\/" && \(/.test(SHELL_SRC)
+    );
+
+    const FIELD_GUIDE_SRC_U4 = readFileSync(join(COMPONENTS_DIR, "FieldGuide.tsx"), "utf8");
+    const guideSortLabelMatch = FIELD_GUIDE_SRC_U4.match(/<label[^>]*htmlFor="guide-sort"[^>]*>/);
+    check("FieldGuide.tsx's guide-sort label exists", !!guideSortLabelMatch);
+    check(
+      "FieldGuide.tsx's guide-sort label is not sr-only",
+      !!guideSortLabelMatch && !/sr-only/.test(guideSortLabelMatch[0])
+    );
+
+    const MACHINE_CATALOG_SRC = readFileSync(join(COMPONENTS_DIR, "MachineCatalog.tsx"), "utf8");
+    check("MachineCatalog.tsx references columnCategory", /columnCategory/.test(MACHINE_CATALOG_SRC));
+    check(
+      "MachineCatalog.tsx's Category cell renders row.damageClass via d()",
+      /\{row\.damageClass \? d\(row\.damageClass\) : "—"\}/.test(MACHINE_CATALOG_SRC)
+    );
+
+    // Header/cell parity: the header row is built by mapping over an array
+    // literal (fixed columns + a realtime/turn-based ternary spread) and the
+    // body row is a fixed JSX template (fixed cells + a matching ternary).
+    // Deleting a cell's <td> without also removing its header (or vice
+    // versa) leaves every regex above green but renders N headers over
+    // N-1 cells -- so count both sides structurally and assert they match
+    // for each branch.
+    const countOccurrences = (str, re) => (str.match(re) ?? []).length;
+    const theadMatch = MACHINE_CATALOG_SRC.match(/<thead[\s\S]*?<\/thead>/);
+    check("MachineCatalog.tsx has a <thead> block", !!theadMatch);
+    const theadSrc = theadMatch?.[0] ?? "";
+    const headerBaseMatch = theadSrc.match(/<tr>\{\[([\s\S]*?)\.\.\.\(realtime/);
+    const headerTernaryMatch = theadSrc.match(/\.\.\.\(realtime \? (\[[\s\S]*?\]) : (\[[\s\S]*?\])\)/);
+    check("MachineCatalog.tsx header array has a realtime/turn-based ternary spread", !!headerBaseMatch && !!headerTernaryMatch);
+    const headerBaseCount = countOccurrences(headerBaseMatch?.[1] ?? "", /p\(/g);
+    const headerRealtimeExtra = countOccurrences(headerTernaryMatch?.[1] ?? "", /p\(/g);
+    const headerTurnBasedExtra = countOccurrences(headerTernaryMatch?.[2] ?? "", /p\(/g);
+
+    const tbodyMatch = MACHINE_CATALOG_SRC.match(/<tbody[\s\S]*?<\/tbody>/);
+    check("MachineCatalog.tsx has a <tbody> block", !!tbodyMatch);
+    const tbodySrc = tbodyMatch?.[0] ?? "";
+    const rowBaseMatch = tbodySrc.match(/<tr key=\{row\.machine\}[^>]*>([\s\S]*?)\{realtime \?/);
+    const rowTernaryMatch = tbodySrc.match(/\{realtime \? <>([\s\S]*?)<\/> : <>([\s\S]*?)<\/>\}/);
+    check("MachineCatalog.tsx row template has a realtime/turn-based ternary cell group", !!rowBaseMatch && !!rowTernaryMatch);
+    const rowBaseCells =
+      countOccurrences(rowBaseMatch?.[1] ?? "", /<th scope="row"/g) + countOccurrences(rowBaseMatch?.[1] ?? "", /<td\b/g);
+    const rowRealtimeExtra = countOccurrences(rowTernaryMatch?.[1] ?? "", /<td\b/g);
+    const rowTurnBasedExtra = countOccurrences(rowTernaryMatch?.[2] ?? "", /<td\b/g);
+
+    check(
+      "MachineCatalog.tsx header/cell count matches for the turn-based branch",
+      headerBaseCount + headerTurnBasedExtra === rowBaseCells + rowTurnBasedExtra,
+      `headers=${headerBaseCount + headerTurnBasedExtra} cells=${rowBaseCells + rowTurnBasedExtra}`
+    );
+    check(
+      "MachineCatalog.tsx header/cell count matches for the real-time (Z-A) branch",
+      headerBaseCount + headerRealtimeExtra === rowBaseCells + rowRealtimeExtra,
+      `headers=${headerBaseCount + headerRealtimeExtra} cells=${rowBaseCells + rowRealtimeExtra}`
+    );
+
+    const TMS_PAGE_SRC = readFileSync(join(ROUTES_DIR, "tms", "page.tsx"), "utf8");
+    check(
+      "tms/page.tsx maps damageClass in the turn-based branch",
+      /damageClass:\s*move\?\.damageClass\s*\?\?\s*null/.test(TMS_PAGE_SRC)
+    );
+    check(
+      "tms/page.tsx maps damageClass in the real-time (Z-A) branch",
+      /const damageClass\s*=\s*move\s*\?\s*\(move\.category\.toLowerCase\(\)/.test(TMS_PAGE_SRC)
+    );
+
+    check("record page contains exactly one <FlavorText", (RECORD_PAGE_SRC.match(/<FlavorText\b/g) ?? []).length === 1);
+    check("record page's <FlavorText> carries embedded", /<FlavorText\b[^>]*\bembedded\b/.test(RECORD_PAGE_SRC));
+    const flavorTextIdx = RECORD_PAGE_SRC.indexOf("<FlavorText");
+    const exclusivityBannerIdx = RECORD_PAGE_SRC.indexOf("<ExclusivityBanner");
+    check(
+      "record page's <FlavorText> sits before <ExclusivityBanner> in source order",
+      flavorTextIdx !== -1 && exclusivityBannerIdx !== -1 && flavorTextIdx < exclusivityBannerIdx
+    );
+
+    const WEAKNESS_GUIDE_SRC = readFileSync(join(COMPONENTS_DIR, "WeaknessGuide.tsx"), "utf8");
+    check(
+      "WeaknessGuide.tsx contains exactly two <TypeIcon occurrences",
+      (WEAKNESS_GUIDE_SRC.match(/<TypeIcon\b/g) ?? []).length === 2
+    );
+
+    const RENAMED_WEAKNESS_KEYS = [
+      ["preview.shell.tabWeaknesses", EN_MESSAGES.preview?.shell?.tabWeaknesses, PT_MESSAGES.preview?.shell?.tabWeaknesses],
+      ["preview.hub.typesTitle", EN_MESSAGES.preview?.hub?.typesTitle, PT_MESSAGES.preview?.hub?.typesTitle],
+      ["preview.meta.weaknessTitle", EN_MESSAGES.preview?.meta?.weaknessTitle, PT_MESSAGES.preview?.meta?.weaknessTitle]
+    ];
+    for (const [key, enVal, ptVal] of RENAMED_WEAKNESS_KEYS) {
+      check(`${key} (en) contains no "weakness"`, !/weakness/i.test(String(enVal)), String(enVal));
+      check(`${key} (pt) contains no "fraquez"`, !/fraquez/i.test(String(ptVal)), String(ptVal));
+    }
+  }
+
   if (OFFLINE) {
     report.push("SKIP (offline: no network-dependent checks in this gate anyway)");
   }

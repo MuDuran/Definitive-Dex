@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { GAMES, type Game } from "@/lib/games";
+import { pairSiblingsOf } from "@/lib/game-pairs";
 import type { PokedexId } from "@/lib/dex";
 
 export const previewControl =
@@ -32,6 +33,12 @@ export function PreviewShell({
     pathname === "/pokedex" ||
     pathname.startsWith("/pokemon/");
   const query = `?game=${game.id}&dex=${dex}${activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : ""}`;
+  // U4 (feedback item 3): a paired game (e.g. Red) gets a Red | Blue
+  // version toggle next to the game select; a single (e.g. Yellow) gets
+  // none. `siblings` includes the active game itself so its own tab can
+  // carry aria-current.
+  const siblings = pairSiblingsOf(game);
+  const formSuffix = activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : "";
   const tabs: [string, string][] = [
     ["/", p("tabGames")],
     ["/game", p("tabHub")],
@@ -107,6 +114,30 @@ export function PreviewShell({
                 );
               })}
             </nav>
+            {siblings.length === 2 && pathname !== "/" && (
+              <div
+                role="group"
+                aria-label={p("version")}
+                className="flex gap-1 rounded-lg border border-line-strong bg-surface p-1"
+              >
+                {siblings.map((sibling) => {
+                  const active = sibling.id === game.id;
+                  const siblingDex = sibling.pokedexes.includes(dex)
+                    ? dex
+                    : sibling.pokedexes[0];
+                  return (
+                    <Link
+                      key={sibling.id}
+                      href={`${pathname}?game=${sibling.id}&dex=${siblingDex}${formSuffix}`}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex min-h-11 items-center rounded-md px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
+                    >
+                      {p(`short.${sibling.id}`)}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
             <label className="flex min-w-0 items-center gap-3 text-xs font-semibold text-ink-muted">
               {common("game")}
               <select

@@ -29,30 +29,42 @@ function cleanFlavorText(text: string): string {
     .trim();
 }
 
-export function FlavorText({ nationalId, game }: { nationalId: number; game: Game }) {
+// U4 (feedback item 7): the record page now embeds this section inside its
+// header card instead of leaving a big empty space below the artwork --
+// `embedded` drops the section/card chrome (border, background, shadow,
+// top margin) in favor of a plain top-border divider that fits inside an
+// existing card, and shrinks the heading to match the header card's other
+// sub-headings (e.g. "Core stats"'s weaknesses/resistances/immunities
+// labels). The default (non-embedded) output -- still used by the
+// orphaned PokemonDetail.tsx -- is byte-identical to before this change.
+export function FlavorText({ nationalId, game, embedded = false }: { nationalId: number; game: Game; embedded?: boolean }) {
   const t = useTranslations("detail");
   const tGames = useTranslations("games");
   const locale = useLocale();
   const speciesQuery = useSpecies(nationalId);
 
+  const Wrapper: "div" | "section" = embedded ? "div" : "section";
+  const wrapperClass = embedded ? "mt-6 border-t border-line pt-5" : "mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm";
+  const headingClass = embedded ? "text-sm font-semibold text-ink-muted" : "text-lg font-semibold text-ink";
+
   if (speciesQuery.isPending) {
     return (
-      <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-ink">{t("flavorTitle")}</h2>
+      <Wrapper className={wrapperClass}>
+        <h2 className={headingClass}>{t("flavorTitle")}</h2>
         <div className="mt-4 space-y-2">
           <Skeleton className="h-4 w-full" />
           <Skeleton className="h-4 w-3/4" />
         </div>
-      </section>
+      </Wrapper>
     );
   }
 
   if (speciesQuery.isError) {
     return (
-      <section className="mt-8">
-        <h2 className="mb-4 text-lg font-semibold text-ink">{t("flavorTitle")}</h2>
+      <Wrapper className={embedded ? wrapperClass : "mt-8"}>
+        <h2 className={embedded ? headingClass : "mb-4 text-lg font-semibold text-ink"}>{t("flavorTitle")}</h2>
         <ErrorRetry onRetry={() => speciesQuery.refetch()} />
-      </section>
+      </Wrapper>
     );
   }
 
@@ -86,8 +98,8 @@ export function FlavorText({ nationalId, game }: { nationalId: number; game: Gam
   const fallbackVersionLabel = fallbackGame ? tGames(fallbackGame.id) : prettifyVersionName(entry.version.name);
 
   return (
-    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-ink">{t("flavorTitle")}</h2>
+    <Wrapper className={wrapperClass}>
+      <h2 className={headingClass}>{t("flavorTitle")}</h2>
       <div className="screen mt-4 rounded-xl p-4">
         <p className="text-sm leading-relaxed text-ink">{text}</p>
       </div>
@@ -99,6 +111,6 @@ export function FlavorText({ nationalId, game }: { nationalId: number; game: Gam
       {locale === "pt" && (
         <p className="mt-2 text-xs text-ink-faint">{t("flavorEnglishOnly")}</p>
       )}
-    </section>
+    </Wrapper>
   );
 }

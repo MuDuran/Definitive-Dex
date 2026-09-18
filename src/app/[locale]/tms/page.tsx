@@ -17,10 +17,11 @@ export default async function MachinesPage({ params, searchParams }: PreviewPage
   const rows: MachineRow[] = tmsForGame(game.id).map((machine) => {
     if (realtime) {
       const move = zaMoveForGame(machine.move, game);
-      return { ...machine, type: move?.type ?? "unknown", power: move?.power ?? null, cooldown: move?.cooldown, windup: move?.frames.windUp, multiHit: move?.multiHit };
+      const damageClass = move ? (move.category.toLowerCase() as MachineRow["damageClass"]) : null;
+      return { ...machine, type: move?.type ?? "unknown", damageClass, power: move?.power ?? null, cooldown: move?.cooldown, windup: move?.frames.windUp, multiHit: move?.multiHit };
     }
     const move = moveForGame(machine.move, game);
-    return { ...machine, type: move?.type ?? "unknown", power: move?.power ?? null, accuracy: move?.accuracy, pp: move?.pp };
+    return { ...machine, type: move?.type ?? "unknown", damageClass: move?.damageClass ?? null, power: move?.power ?? null, accuracy: move?.accuracy, pp: move?.pp };
   });
   return <PreviewShell game={game} dex={dex}><MachineCatalog key={game.id} rows={rows} realtime={realtime} gameId={game.id} dex={dex} /></PreviewShell>;
 }

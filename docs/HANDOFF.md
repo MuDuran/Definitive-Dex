@@ -127,7 +127,15 @@ correctly — the fix is that a *future* re-seed no longer regresses either.
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
 alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
-complete. Next: the UI revamp** (see "Remaining work" below).
+complete. The UI revamp is in progress** — U1, U2, U2b and U4 have
+shipped; U3 (deleting the old components/hook, their now-orphaned message
+keys, and renaming the `preview`/`design-preview` identifiers/CSS-scope/
+gate) is still open (see "Remaining work" below). U4's eight-item feedback
+pass (paired-game grouping/toggle, "Type chart" rename, the TM/HM Category
+column, the record page's embedded Pokédex entry, and finishing the
+type-icon draft) is above. **Next: U5 (move → Pokémon index) — planned,
+not authorised; needs the user's go-ahead** (see "U5 (planned, not
+authorised) — move → Pokémon index" under "Remaining work" below).
 
 **Note on production verification:** the first spot-check after a push can
 hit the *previous* deployment with `Age: 0` and no cache header to give it
@@ -493,6 +501,114 @@ between the filter/results row and the card grid, so the trade-only caveat
 reads immediately above the grid it pertains to instead of above the whole
 page; `verify:preview` gained a structural check for the new slot wiring.
 
+**U4 — UI feedback pass (2026-09-18):** eight user-reported feedback items,
+plus finishing an unreviewed draft another session had left in the tree
+(`WeaknessGuide.tsx`/`TypeIcon.tsx`). (1) "Weakness chart" read as if it
+only showed weaknesses; `preview.shell.tabWeaknesses`, `preview.hub.
+typesTitle` and `preview.meta.weaknessTitle` are now "Type chart"/"Tabela
+de tipos" in both catalogs (key names unchanged, the `/type-chart` route
+unchanged). (2) The home page's gen chips read "Gen 1 · 3" — ambiguous
+next to a Pokémon count elsewhere on the same page; `preview.games.
+genLabel` now spells out "Gen {gen} · {count} games"/"Ger. {gen} · {count}
+jogos". (3) Paired games (Red/Blue, Sun/Moon, ...) showed as two separate
+home cards and had no way to switch versions once inside a game — new
+`src/lib/game-pairs.ts` groups the 38 `GAMES` by `versionGroupName`
+(`GAME_GROUPS`: 22 groups, 16 pairs + 6 singles; `groupForGame`,
+`pairSiblingsOf`, the latter returning every game in the group INCLUDING
+the one passed in, so `PreviewShell` can render one tab per member with
+`aria-current` on the active one). `GameCatalog.tsx` now renders one card
+per group (`GameSummary` gained `gameIds: string[]`; a pair's card shows
+both box-art covers side by side, each in its own half-width box); its
+href always resolves to `/pokedex?game=<first id>&dex=<dex>` (the `/game`
+hub href is gone from this file). `PreviewShell.tsx` renders a `Red |
+Blue`-style segmented toggle immediately before the 38-game `<select>`
+whenever the active game's group has 2 members; the toggle's href keeps
+`&dex=` valid for the sibling (falls back to the sibling's own first dex
+if the current one isn't shared) and only carries `&form=<slug>` when the
+active slug is non-base (same `!== "base"` convention `query` already
+used elsewhere in this file) — verified live: `/pokemon/19?game=sun&
+dex=original-alola&form=rattata-alola` → the Moon tab links to
+`?game=moon&dex=original-alola&form=rattata-alola`; Yellow (a single)
+renders no toggle at all. (4) The number/name sort `<select>` sat right
+next to the search box with only a screen-reader label, reading like a
+search-scope control; `FieldGuide.tsx` now puts the search input alone on
+its own row and moves sort into a right-aligned, VISIBLE-label control
+(`{c("sort")}` + `<select id="guide-sort">`) on the filter row, keeping
+every existing key/slot (`chipExclusive`/`chipTradeOnly`/
+`availabilityFilter`/`beforeGrid`) untouched. (5) The TM/HM table had no
+way to tell a move's damage class; `MachineCatalog.tsx`'s `MachineRow`
+gained `damageClass: "physical" | "special" | "status" | null`, a new
+Category column (`preview.machines.columnCategory`, reusing the existing
+`damageClass.*` catalog) right after Type, and `tms/page.tsx` populates it
+from `GenMove.damageClass` for turn-based games or `ZaMove.category.
+toLowerCase()` for Legends: Z-A — verified live against Gen I (Psychic
+the move → Special), a Gen IV+ game (Focus Punch → Physical, Water Pulse
+→ Special, Calm Mind → Status) and Z-A (Headbutt → Physical, Psyshock →
+Special, Roar → Status). (6) A game card on the home page linked to the
+hub (`/game`), an extra click before reaching the actual Pokédex; card
+hrefs now go straight to `/pokedex` (see item 3) — the Hub tab itself is
+unchanged and still reachable from the shell nav. (7) The record page had
+a large empty gap below the artwork with the Pokédex entry (flavor text)
+stranded down in the Overview grid; `FlavorText.tsx` gained an `embedded`
+prop (drops the card/section chrome for a plain top-border divider,
+shrinks the heading to match the header card's other sub-headings; the
+default, non-embedded output is byte-identical to before) and `pokemon/
+[id]/page.tsx` now renders `<FlavorText ... embedded />` inside the header
+card, right after the artwork/name grid, removing the old
+non-embedded call from the Overview section — verified live: the
+"Pokédex entry" heading and text render inside the header card, and the
+Overview section no longer repeats it. (8) "Click a move to see which
+Pokémon learn it" is explicitly deferred — see "U5 (planned, not
+authorised) — move → Pokémon index" under "Remaining work" below; not
+started, not authorised.
+
+Owned files: `src/lib/game-pairs.ts` (new); `src/components/design-preview/
+{GameCatalog,PreviewShell,FieldGuide,MachineCatalog,WeaknessGuide}.tsx`;
+`src/components/TypeIcon.tsx` (finished the draft: the stray `<TypeIcon>`
+sitting outside the `pointer-events-none absolute` overlay span on the
+primary-type select is gone — exactly two `<TypeIcon` remain, both inside
+overlay spans — and a pre-existing parse error on the psychic icon's two
+sibling SVG children, caught by `npm run lint`, is fixed with a fragment);
+`src/components/detail/FlavorText.tsx`; `src/app/[locale]/{page,tms/page,
+pokemon/[id]/page}.tsx`; `messages/{en,pt}.json` (value edits to the three
+renamed keys and to `genLabel`; new keys `preview.shell.version`,
+`preview.shell.short.*` (32 paired game ids), `preview.games.pair.*` (16
+version groups), `preview.machines.columnCategory`); `scripts/
+verify-preview.mjs`. `src/lib/games.ts`, `src/data/**` and every other
+`scripts/verify-*.mjs` untouched, per the plan.
+
+`verify-preview.mjs` gained a new check block (Part 7): `GAME_GROUPS` has
+22 groups, 16 of size 2, and every group's games share `gen`/`region`/
+`pokedexes`; `GameCatalog.tsx` builds its card href from `/pokedex?` and
+has no `/game?` href left; a `preview.games.pair.*` key exists for every
+2-game group and a `preview.shell.short.*` key for every paired game id
+(en and pt, 16 + 32 checks each); `PreviewShell.tsx` imports
+`pairSiblingsOf` and its toggle href guards `&form=` with `!== "base"`;
+`FieldGuide.tsx`'s `guide-sort` label exists and is not `sr-only`;
+`MachineCatalog.tsx` references `columnCategory`; its Category cell
+renders `row.damageClass` via the `{row.damageClass ? d(row.damageClass)
+: "—"}` expression; its header and cell counts are checked structurally
+(not just by regex) and match for both the turn-based (7/7) and the
+real-time Z-A (8/8) branches; `tms/page.tsx` maps `damageClass` in both
+the turn-based and real-time branches; the record page contains exactly
+one `<FlavorText`, carrying `embedded`, before `<ExclusivityBanner` in
+source order; `WeaknessGuide.
+tsx` contains exactly two `<TypeIcon` occurrences; the three renamed keys'
+en/pt values contain no `weakness`/`fraquez`. Every one of these checks
+was mutation-tested both directions (introduce the defect, confirm FAIL,
+revert, confirm PASS) during this milestone's implementation. `npm run
+verify:preview` runs **16,045 checks**, `npm run verify:offline` stays
+**18/18 gates** green; `npm run lint`, `npx tsc --noEmit`, `npm run build`
+and `git diff --check` all re-run clean. Browser-verified in both locales
+(fresh tab per console check, no errors/warnings): the home library shows
+22 cards (16 double-cover pairs, 6 singles) and gen chips read "N games"/
+"N jogos"; a pair card's href resolves to `/pokedex?game=<first id>&dex=
+<dex>`; the shell's version-toggle condition excludes the home page
+(`pathname !== "/"`) and otherwise appears only for a paired game,
+correctly preserving a non-base `&form=`; the TMs/HMs Category column and
+the record page's embedded Pokédex entry render as described above in
+both `/en` and `/pt`; the type-chart selects show exactly one icon each.
+
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
@@ -843,6 +959,30 @@ Standing Phase-1 caveats:
   2026-09-16. **U3 (deleting the old components/hook, their now-orphaned
   message keys, and renaming the `preview`/`design-preview`
   identifiers/CSS-scope/gate) is not yet done.**
+
+### U5 (planned, not authorised) — move → Pokémon index
+
+Sketched by Fable during U4 planning; **awaits the user's go-ahead before
+any work starts.** "Click a move to see which Pokémon learn it" (U4
+feedback item 8) is deferred to this milestone.
+
+- Seed `src/data/learnsets/by-move/<versionGroup>.json` from the local
+  PokeAPI cache: walk `/pokemon/{id}` for all ~3,610 species + varieties,
+  filter each `version_group_details` entry per version group; forms are
+  their own rows, keyed by registry slug where one exists.
+- Legends: Z-A comes from `src/data/learnsets/legends-za.json` instead
+  (no PokeAPI coverage); Legends: Arceus honours the existing overrides.
+- New route `/moves/[move]?game=&dex=` — a server component, per-game,
+  grouping learn methods (level-up / machine / egg / tutor, with levels
+  where applicable); forms labelled; species not obtainable in that game
+  excluded via the existing `existsInGame` check.
+- Add links from `MoveCatalog` rows, `MachineCatalog` move cells, and the
+  record page's `MoveTable`.
+- New gate `verify:learnset-index` — coverage vs. each dex's species
+  union, spot re-derivation against live PokeAPI, and an offline
+  structural check.
+- Needs its own plan file (Fable) before implementation starts; not part
+  of U4's scope or files.
 
 ### Phase 2 — Gens IV–IX, all games
 

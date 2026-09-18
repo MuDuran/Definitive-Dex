@@ -277,6 +277,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
               <HeaderDetails nationalId={parsed} formSlug={resolved.slug} />
             </div>
           </div>
+          <FlavorText nationalId={parsed} game={game} embedded />
         </div>
         <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
           <h2 className="text-lg font-semibold">{r("coreStats")}</h2>
@@ -403,7 +404,6 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
             {t("detail.zaNoAbilities")}
           </div>
         )}
-        <FlavorText nationalId={parsed} game={game} />
       </section>
       <div id="evolution" className="scroll-mt-24">
         <EvolutionChainView
