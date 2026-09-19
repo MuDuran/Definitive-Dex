@@ -470,6 +470,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           nationalId={parsed}
           game={game}
           activeFormSlug={resolved.slug}
+          dex={dex}
         />
       </section>
     </PreviewShell>

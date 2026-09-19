@@ -1,0 +1,348 @@
+{
+  "capturedAt": "2026-09-18",
+  "versionGroups": [
+    "red-blue",
+    "yellow",
+    "gold-silver",
+    "crystal",
+    "ruby-sapphire",
+    "emerald",
+    "firered-leafgreen",
+    "diamond-pearl",
+    "platinum",
+    "heartgold-soulsilver",
+    "black-white",
+    "black-2-white-2",
+    "x-y",
+    "omega-ruby-alpha-sapphire",
+    "sun-moon",
+    "ultra-sun-ultra-moon",
+    "lets-go-pikachu-lets-go-eevee",
+    "sword-shield",
+    "brilliant-diamond-shining-pearl",
+    "legends-arceus",
+    "scarlet-violet"
+  ],
+  "speciesScanned": 1025,
+  "varietiesScanned": 269,
+  "perVersionGroup": {
+    "red-blue": {
+      "moves": 163,
+      "rows": 4127,
+      "byMethod": {
+        "level-up": 1090,
+        "machine": 3037,
+        "tutor": 0,
+        "egg": 0
+      },
+      "forms": 0,
+      "droppedMethods": {
+        "stadium-surfing-pikachu": 1
+      },
+      "droppedMoveNames": []
+    },
+    "yellow": {
+      "moves": 164,
+      "rows": 4151,
+      "byMethod": {
+        "level-up": 1108,
+        "machine": 3043,
+        "tutor": 0,
+        "egg": 0
+      },
+      "forms": 0,
+      "droppedMethods": {
+        "stadium-surfing-pikachu": 1
+      },
+      "droppedMoveNames": []
+    },
+    "gold-silver": {
+      "moves": 250,
+      "rows": 9056,
+      "byMethod": {
+        "level-up": 2206,
+        "machine": 6372,
+        "tutor": 0,
+        "egg": 478
+      },
+      "forms": 0,
+      "droppedMethods": {},
+      "droppedMoveNames": []
+    },
+    "crystal": {
+      "moves": 250,
+      "rows": 9286,
+      "byMethod": {
+        "level-up": 2214,
+        "machine": 6372,
+        "tutor": 220,
+        "egg": 480
+      },
+      "forms": 0,
+      "droppedMethods": {},
+      "droppedMoveNames": []
+    },
+    "ruby-sapphire": {
+      "moves": 348,
+      "rows": 13955,
+      "byMethod": {
+        "level-up": 3971,
+        "machine": 9005,
+        "tutor": 0,
+        "egg": 979
+      },
+      "forms": 108,
+      "droppedMethods": {},
+      "droppedMoveNames": []
+    },
+    "emerald": {
+      "moves": 348,
+      "rows": 19303,
+      "byMethod": {
+        "level-up": 3971,
+        "machine": 9005,
+        "tutor": 5348,
+        "egg": 979
+      },
+      "forms": 218,
+      "droppedMethods": {
+        "light-ball-egg": 1
+      },
+      "droppedMoveNames": []
+    },
+    "firered-leafgreen": {
+      "moves": 352,
+      "rows": 16486,
+      "byMethod": {
+        "level-up": 4049,
+        "machine": 9041,
+        "tutor": 2417,
+        "egg": 979
+      },
+      "forms": 243,
+      "droppedMethods": {},
+      "droppedMoveNames": []
+    },
+    "diamond-pearl": {
+      "moves": 465,
+      "rows": 26300,
+      "byMethod": {
+        "level-up": 6619,
+        "machine": 17920,
+        "tutor": 32,
+        "egg": 1729
+      },
+      "forms": 455,
+      "droppedMethods": {
+        "light-ball-egg": 1
+      },
+      "droppedMoveNames": []
+    },
+    "platinum": {
+      "moves": 465,
+      "rows": 30890,
+      "byMethod": {
+        "level-up": 6775,
+        "machine": 18151,
+        "tutor": 4235,
+        "egg": 1729
+      },
+      "forms": 892,
+      "droppedMethods": {
+        "form-change": 6,
+        "light-ball-egg": 1
+      },
+      "droppedMoveNames": []
+    },
+    "heartgold-soulsilver": {
+      "moves": 464,
+      "rows": 32209,
+      "byMethod": {
+        "level-up": 6786,
+        "machine": 18207,
+        "tutor": 5352,
+        "egg": 1864
+      },
+      "forms": 926,
+      "droppedMethods": {
+        "form-change": 6,
+        "light-ball-egg": 1
+      },
+      "droppedMoveNames": []
+    },
+    "black-white": {
+      "moves": 554,
+      "rows": 33749,
+      "byMethod": {
+        "level-up": 9709,
+        "machine": 21145,
+        "tutor": 94,
+        "egg": 2801
+      },
+      "forms": 904,
+      "droppedMethods": {
+        "form-change": 6,
+        "light-ball-egg": 1
+      },
+      "droppedMoveNames": []
+    },
+    "black-2-white-2": {
+      "moves": 556,
+      "rows": 41477,
+      "byMethod": {
+        "level-up": 9935,
+        "machine": 21350,
+        "tutor": 7391,
+        "egg": 2801
+      },
+      "forms": 1451,
+      "droppedMethods": {
+        "form-change": 6,
+        "light-ball-egg": 1
+      },
+      "droppedMoveNames": []
+    },
+    "x-y": {
+      "moves": 608,
+      "rows": 42828,
+      "byMethod": {
+        "level-up": 12330,
+        "machine": 27143,
+        "tutor": 130,
+        "egg": 3225
+      },
+      "forms": 3770,
+      "droppedMethods": {
+        "form-change": 6,
+        "light-ball-egg": 1
+      },
+      "droppedMoveNames": []
+    },
+    "omega-ruby-alpha-sapphire": {
+      "moves": 612,
+      "rows": 53958,
+      "byMethod": {
+        "level-up": 12893,
+        "machine": 28928,
+        "tutor": 8887,
+        "egg": 3250
+      },
+      "forms": 6229,
+      "droppedMethods": {
+        "form-change": 6,
+        "light-ball-egg": 1
+      },
+      "droppedMoveNames": []
+    },
+    "sun-moon": {
+      "moves": 663,
+      "rows": 47975,
+      "byMethod": {
+        "level-up": 15053,
+        "machine": 29231,
+        "tutor": 172,
+        "egg": 3519
+      },
+      "forms": 6395,
+      "droppedMethods": {
+        "form-change": 6,
+        "light-ball-egg": 1,
+        "zygarde-cube": 15
+      },
+      "droppedMoveNames": []
+    },
+    "ultra-sun-ultra-moon": {
+      "moves": 666,
+      "rows": 59777,
+      "byMethod": {
+        "level-up": 15243,
+        "machine": 29556,
+        "tutor": 11338,
+        "egg": 3640
+      },
+      "forms": 8348,
+      "droppedMethods": {
+        "form-change": 6,
+        "light-ball-egg": 1,
+        "zygarde-cube": 15
+      },
+      "droppedMoveNames": []
+    },
+    "lets-go-pikachu-lets-go-eevee": {
+      "moves": 223,
+      "rows": 5776,
+      "byMethod": {
+        "level-up": 2258,
+        "machine": 3507,
+        "tutor": 11,
+        "egg": 0
+      },
+      "forms": 1207,
+      "droppedMethods": {},
+      "droppedMoveNames": []
+    },
+    "sword-shield": {
+      "moves": 637,
+      "rows": 43320,
+      "byMethod": {
+        "level-up": 11342,
+        "machine": 29373,
+        "tutor": 1146,
+        "egg": 1459
+      },
+      "forms": 4638,
+      "droppedMethods": {
+        "form-change": 6
+      },
+      "droppedMoveNames": []
+    },
+    "brilliant-diamond-shining-pearl": {
+      "moves": 506,
+      "rows": 24797,
+      "byMethod": {
+        "level-up": 7851,
+        "machine": 14945,
+        "tutor": 32,
+        "egg": 1969
+      },
+      "forms": 157,
+      "droppedMethods": {},
+      "droppedMoveNames": []
+    },
+    "legends-arceus": {
+      "moves": 175,
+      "rows": 2230,
+      "byMethod": {
+        "level-up": 1901,
+        "machine": 0,
+        "tutor": 329,
+        "egg": 0
+      },
+      "forms": 448,
+      "droppedMethods": {},
+      "droppedMoveNames": []
+    },
+    "scarlet-violet": {
+      "moves": 679,
+      "rows": 52467,
+      "byMethod": {
+        "level-up": 12281,
+        "machine": 37533,
+        "tutor": 4,
+        "egg": 2649
+      },
+      "forms": 6498,
+      "droppedMethods": {
+        "form-change": 5
+      },
+      "droppedMoveNames": []
+    }
+  },
+  "droppedMethods": {
+    "form-change": 59,
+    "light-ball-egg": 10,
+    "stadium-surfing-pikachu": 2,
+    "zygarde-cube": 30
+  },
+  "droppedMoveNames": []
+}

@@ -747,6 +747,148 @@ try {
     }
   }
 
+  // =========================================================================
+  // Part 8 (U5 Part B): the move -> Pokémon learners index
+  // (/moves/[move]?game=&dex=) -- link wiring from the three catalogs that
+  // name a move, the new route's own contract (server-only data import,
+  // notFound() on an unusable move, never `form=base`, no client component
+  // anywhere pulling in the server-only learnset-index module), and the
+  // three wording leftovers Opus raised in U4 (weakness -> type chart
+  // rename completed on preview.weakness.title itself, the pt games
+  // subtitle, and preview.games.found's new card-counting semantics).
+  // =========================================================================
+  {
+    const MOVE_CATALOG_SRC_U5 = readFileSync(join(REPO_ROOT, "src", "components", "gen", "MoveCatalog.tsx"), "utf8");
+    const moveCatalogLinks = (MOVE_CATALOG_SRC_U5.match(/href=\{`\/moves\/\$\{[^}]*\}\?game=/g) ?? []).length;
+    check(
+      "MoveCatalog.tsx links a move name to /moves/${...} in both the turn-based and Z-A branches",
+      moveCatalogLinks === 2,
+      `found ${moveCatalogLinks} /moves/\${...} hrefs`
+    );
+
+    const MACHINE_CATALOG_SRC_U5 = readFileSync(join(COMPONENTS_DIR, "MachineCatalog.tsx"), "utf8");
+    check(
+      "MachineCatalog.tsx links its move cell to /moves/${row.move}?game=",
+      /href=\{`\/moves\/\$\{row\.move\}\?game=/.test(MACHINE_CATALOG_SRC_U5)
+    );
+
+    const MOVE_TABLE_SRC_U5 = readFileSync(join(REPO_ROOT, "src", "components", "detail", "MoveTable.tsx"), "utf8");
+    const moveTableLinks = (MOVE_TABLE_SRC_U5.match(/href=\{`\/moves\/\$\{[^}]*\}\?game=/g) ?? []).length;
+    check(
+      "MoveTable.tsx links a move name to /moves/${...} in both the turn-based and Z-A (level-up + machine) branches",
+      moveTableLinks === 3,
+      `found ${moveTableLinks} /moves/\${...} hrefs`
+    );
+
+    const MOVE_PAGE_PATH = join(ROUTES_DIR, "moves", "[move]", "page.tsx");
+    const MOVE_PAGE_SRC = readFileSync(MOVE_PAGE_PATH, "utf8");
+    // Comment-stripped view for the three checks below: a comment merely
+    // MENTIONING "notFound()" or "form=base" (this file's own header
+    // comments do, describing the contract) must never satisfy a check
+    // that is supposed to confirm the real, live code -- same reasoning
+    // Part 6's own `stripComments` helper exists for above (that one is
+    // block-scoped to its own `{}` and not reachable here, hence this
+    // local copy).
+    const stripCommentsU5 = (src) => src.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    const MOVE_PAGE_SRC_LIVE = stripCommentsU5(MOVE_PAGE_SRC);
+    check(
+      "moves/[move]/page.tsx imports learnersForMove from @/lib/learnset-index",
+      /import\s*\{[^}]*learnersForMove[^}]*\}\s*from\s*"@\/lib\/learnset-index"/.test(MOVE_PAGE_SRC_LIVE)
+    );
+    check("moves/[move]/page.tsx calls notFound() (live code, not merely mentioned in a comment)", /\bnotFound\(\)/.test(MOVE_PAGE_SRC_LIVE));
+    check('moves/[move]/page.tsx contains no "form=base" literal (live code, not merely mentioned in a comment)', !/form=base/.test(MOVE_PAGE_SRC_LIVE));
+    // Post-Opus-review addition (N2's own gate coverage, previously
+    // missing entirely -- reverting the N2 fix to `dexNumberForGame`
+    // alone left this whole gate green, since nothing here asserted the
+    // SELECTED dex was ever consulted). `dexNumberForGame` alone always
+    // returns the number from the FIRST dex in `game.pokedexes`,
+    // regardless of which dex the user actually selected -- wrong for any
+    // multi-dex game (X/Y, Sword/Shield, Scarlet/Violet, Legends: Z-A)
+    // whenever the selected dex isn't that first one. The fix calls
+    // `dexEntry(dex, ...)` (the SELECTED dex) first and only falls back to
+    // `dexNumberForGame` when the species isn't a member of it. This check
+    // is a live-code (comment-stripped) ordering assertion, not a full
+    // behavioral re-derivation: `dexEntry(dex,` must appear, and it must
+    // appear BEFORE `dexNumberForGame(` is called, anchoring the fallback
+    // shape without re-implementing the dex-resolution logic here.
+    {
+      const dexEntryIdx = MOVE_PAGE_SRC_LIVE.indexOf("dexEntry(dex,");
+      const dexNumberForGameCallIdx = MOVE_PAGE_SRC_LIVE.indexOf(
+        "dexNumberForGame(",
+        dexEntryIdx >= 0 ? dexEntryIdx : 0
+      );
+      check(
+        "moves/[move]/page.tsx calls dexEntry(dex, ...) (the SELECTED dex) before falling back to dexNumberForGame(...) for a row's dex number (live code, not merely mentioned in a comment)",
+        dexEntryIdx !== -1 && dexNumberForGameCallIdx !== -1 && dexEntryIdx < dexNumberForGameCallIdx,
+        `dexEntry(dex, at index ${dexEntryIdx}, dexNumberForGame( at index ${dexNumberForGameCallIdx}`
+      );
+    }
+    // Post-Opus-review addition: `<tr key={...}>`'s expression -- directly,
+    // or via its own `const <name> = ...` definition when the JSX uses a
+    // bare identifier (the live code does: `const rowKey = ...; <tr
+    // key={rowKey}>`) -- must reference `row.level`. A key built only from
+    // method/speciesId/slug collides whenever a species relearns the SAME
+    // move at two different levels (a real, data-driven case -- e.g. Absol
+    // learns "leer" at both Lv. 1 and Lv. 4 under Pokemon Sun), which is
+    // exactly the React "two children with the same key" warning found
+    // live in the browser during U5 review, before this project's own
+    // `verify:preview` gate had any check that would have caught it.
+    {
+      const trKeyMatch = MOVE_PAGE_SRC_LIVE.match(/<tr\s+key=\{([^}]+)\}/);
+      check("moves/[move]/page.tsx: the learners table has a <tr key={...}> row key", !!trKeyMatch);
+      let rowKeyExpr = trKeyMatch ? trKeyMatch[1].trim() : "";
+      if (trKeyMatch && /^[A-Za-z_$][\w$]*$/.test(rowKeyExpr)) {
+        // Bare identifier -- resolve it to its own `const <name> = ...`
+        // definition elsewhere in the file (comment-stripped source), so
+        // this check still confirms the LIVE expression even though the
+        // JSX itself only names a variable.
+        const defMatch = MOVE_PAGE_SRC_LIVE.match(new RegExp(`(?:const|let)\\s+${rowKeyExpr}\\s*=\\s*([^;]+);`));
+        rowKeyExpr = defMatch ? defMatch[1] : rowKeyExpr;
+      }
+      check(
+        "moves/[move]/page.tsx: the row key expression references row.level (mutation-tested: removing it fails this check)",
+        /row\.level/.test(rowKeyExpr),
+        rowKeyExpr || "(no <tr key={...}> found to resolve)"
+      );
+    }
+    check(
+      "moves/[move]/page.tsx is swept by the hardcoded-JSX-text/i18n-parity checks above (route dir inside the walked glob)",
+      previewFiles.includes(MOVE_PAGE_PATH)
+    );
+
+    // Bundle-size boundary, U5-specific: @/lib/learnset-index is
+    // `import "server-only"` (enforced at build time), but that only fires
+    // when a client bundle actually tries to include it -- this static
+    // source sweep catches the mistake earlier, at gate time, the same way
+    // Part 2 above catches @/lib/forms/@/lib/exclusives/raw JSON imports.
+    for (const file of walkAll(SRC_DIR)) {
+      if (!/\.(tsx|ts)$/.test(file)) continue;
+      const rel = file.slice(REPO_ROOT.length + 1);
+      const src = readFileSync(file, "utf8");
+      const isClient = /^\s*["']use client["'];?/.test(src);
+      if (!isClient) continue;
+      check(`${rel} (client component) does not import @/lib/learnset-index`, !/@\/lib\/learnset-index(\.ts)?["']/.test(src));
+    }
+
+    // Wording leftovers (Opus's three U4 items, closed here).
+    const weaknessTitleEn = EN_MESSAGES.preview?.weakness?.title;
+    const weaknessTitlePt = PT_MESSAGES.preview?.weakness?.title;
+    check("preview.weakness.title (en) contains no \"weakness\"", !/weakness/i.test(String(weaknessTitleEn)), String(weaknessTitleEn));
+    check("preview.weakness.title (pt) contains no \"fraquez\"", !/fraquez/i.test(String(weaknessTitlePt)), String(weaknessTitlePt));
+    const gamesSubtitlePt = PT_MESSAGES.preview?.games?.subtitle;
+    check("preview.games.subtitle (pt) contains no \"fraquez\"", !/fraquez/i.test(String(gamesSubtitlePt)), String(gamesSubtitlePt));
+
+    const GAME_CATALOG_SRC_U5 = readFileSync(join(COMPONENTS_DIR, "GameCatalog.tsx"), "utf8");
+    check(
+      "GameCatalog.tsx passes filtered.length (card count) to preview.games.found's {count}",
+      /p\(\s*"found"\s*,\s*\{\s*count:\s*filtered\.length\s*\}\s*\)/.test(GAME_CATALOG_SRC_U5)
+    );
+    check(
+      "GameCatalog.tsx no longer sums gameIds.length (per-version count) into \"found\"",
+      !/found",\s*\{\s*count:\s*foundVersions/.test(GAME_CATALOG_SRC_U5)
+    );
+  }
+
   if (OFFLINE) {
     report.push("SKIP (offline: no network-dependent checks in this gate anyway)");
   }

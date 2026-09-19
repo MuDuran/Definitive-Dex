@@ -518,7 +518,7 @@
       "searchPlaceholder": "Search game or region",
       "all": "All",
       "genLabel": "Gen {gen} · {count} games",
-      "found": "{count} games found",
+      "found": "Results: {count}",
       "notFound": "No games found.",
       "reset": "Reset filters",
       "availableDexes": "{count} available Pokédexes",
@@ -615,7 +615,7 @@
     },
     "weakness": {
       "eyebrow": "TYPE ANALYSIS",
-      "title": "Know your weaknesses.",
+      "title": "Know the type chart.",
       "subtitle": "Choose the defending types. Multipliers follow the selected game's generation and account for types only, without abilities, items or battle effects.",
       "primaryType": "Primary type",
       "secondaryType": "Secondary type",
@@ -652,6 +652,15 @@
       "nationalNumber": "National number",
       "nationalNumberShort": "National #{number}",
       "artworkUnavailable": "Artwork unavailable"
+    },
+    "move": {
+      "eyebrow": "MOVE LEARNERS",
+      "learners": "Every Pokémon that learns {move} in {game}.",
+      "back": "Back to moves",
+      "none": "No Pokémon learn this move in {game}.",
+      "count": "{count} Pokémon",
+      "columnPokemon": "Pokémon",
+      "columnNumber": "#"
     }
   }
 }

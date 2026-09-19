@@ -29,6 +29,6 @@ export default async function PreviewMovesPage({ params, searchParams }: Preview
       <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">{p("title")}</h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{p("subtitle", { game: t(`games.${game.id}`) })}</p>
     </div>
-    <MoveCatalog key={game.id} game={game} />
+    <MoveCatalog key={game.id} game={game} dex={dex} />
   </PreviewShell>;
 }

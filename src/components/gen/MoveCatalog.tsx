@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
 import { TypeBadge } from "@/components/TypeBadge";
 import { movesForGame, zaMovesForGame, type GenMove, type ZaMove } from "@/lib/moves";
 import type { Game } from "@/lib/games";
@@ -30,16 +31,21 @@ function cell(value: number | null | undefined): ReactNode {
 // source (zaMovesForGame) and its own real-time columns (M15-B4) --
 // GenMove's power/accuracy/PP shape cannot represent Z-A's moves (see
 // lib/moves.ts's ZaMove doc comment).
-export function MoveCatalog({ game }: { game: Game }) {
+// U5 Part B: `dex` is threaded through to every move name cell so it can
+// link to `/moves/${name}?game=&dex=` (the new per-move learners index) --
+// never `form=` here (this catalog has no active form of its own), and
+// never `&dex=` omitted (unlike gameQuery's default-dex elision, every
+// preview route link in this project always carries an explicit `dex`).
+export function MoveCatalog({ game, dex }: { game: Game; dex: string }) {
   // Dispatch only -- no hooks in this wrapper itself (Rules of Hooks:
   // TurnBasedMoveCatalog/ZaMoveCatalog below are separate components,
   // each unconditionally calling its own hooks, so switching `game`
   // between a turn-based and a real-time game across a render never
   // changes any single component instance's hook call count).
-  return game.moveSchema === "real-time" ? <ZaMoveCatalog game={game} /> : <TurnBasedMoveCatalog game={game} />;
+  return game.moveSchema === "real-time" ? <ZaMoveCatalog game={game} dex={dex} /> : <TurnBasedMoveCatalog game={game} dex={dex} />;
 }
 
-function TurnBasedMoveCatalog({ game }: { game: Game }) {
+function TurnBasedMoveCatalog({ game, dex }: { game: Game; dex: string }) {
   const t = useTranslations();
   const tTypes = useTranslations("types");
 
@@ -172,7 +178,11 @@ function TurnBasedMoveCatalog({ game }: { game: Game }) {
                   <td className="py-2 pl-4 pr-4 font-mono tabular-nums text-ink-muted">
                     {m.id}
                   </td>
-                  <td className="py-2 pr-4">{prettify(m.name)}</td>
+                  <td className="py-2 pr-4">
+                    <Link href={`/moves/${m.name}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
+                      {prettify(m.name)}
+                    </Link>
+                  </td>
                   <td className="py-2 pr-4">
                     <TypeBadge type={m.type} />
                   </td>
@@ -248,7 +258,7 @@ function TurnBasedMoveCatalog({ game }: { game: Game }) {
 // with the turn-based branch above -- entirely separate component/data
 // source, not just a separate render branch of the same hooks, so the
 // two never risk cross-contaminating each other's filter state).
-function ZaMoveCatalog({ game }: { game: Game }) {
+function ZaMoveCatalog({ game, dex }: { game: Game; dex: string }) {
   const t = useTranslations();
   const tTypes = useTranslations("types");
   const moves: ZaMove[] = useMemo(() => zaMovesForGame(game), [game]);
@@ -372,7 +382,11 @@ function ZaMoveCatalog({ game }: { game: Game }) {
               {slice.map((m) => (
                 <tr key={m.id} className="text-ink">
                   <td className="py-2 pl-4 pr-4 font-mono tabular-nums text-ink-muted">{m.id}</td>
-                  <td className="py-2 pr-4">{m.displayName}</td>
+                  <td className="py-2 pr-4">
+                    <Link href={`/moves/${m.name}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
+                      {m.displayName}
+                    </Link>
+                  </td>
                   <td className="py-2 pr-4">
                     <TypeBadge type={m.type} />
                   </td>

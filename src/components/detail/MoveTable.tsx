@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/routing";
 import { TypeBadge } from "@/components/TypeBadge";
 import { usePokemon } from "@/lib/pokeapi/hooks";
 import { moveForGame, zaMoveForGame, type GenMove } from "@/lib/moves";
@@ -71,20 +72,24 @@ function buildGroups(
   return groups;
 }
 
-export function MoveTable({ nationalId, game, activeFormSlug }: { nationalId: number; game: Game; activeFormSlug: string }) {
+// U5 Part B: `dex` (the currently selected regional dex, a plain string --
+// same relaxed typing MachineCatalog's own `dex` prop already uses) is
+// threaded through to every move-name cell so it can link to
+// `/moves/${name}?game=&dex=` (the new per-move learners index).
+export function MoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: number; game: Game; activeFormSlug: string; dex: string }) {
   // Dispatch only -- no hooks in this wrapper (Rules of Hooks): the two
   // branches are separate components, each unconditionally calling its
   // own hooks (ZaMoveTable calls none of the PokeAPI query hooks at all
   // -- see its own comment for why no usePokemon call is needed for
   // Z-A).
   return game.moveSchema === "real-time" ? (
-    <ZaMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
+    <ZaMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} dex={dex} />
   ) : (
-    <TurnBasedMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
+    <TurnBasedMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} dex={dex} />
   );
 }
 
-function TurnBasedMoveTable({ nationalId, game, activeFormSlug }: { nationalId: number; game: Game; activeFormSlug: string }) {
+function TurnBasedMoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: number; game: Game; activeFormSlug: string; dex: string }) {
   const t = useTranslations("detail");
   const tGames = useTranslations("games");
   const tMethods = useTranslations("learnMethods");
@@ -225,7 +230,9 @@ function TurnBasedMoveTable({ nationalId, game, activeFormSlug }: { nationalId: 
                                   </span>
                                 ) : null;
                               })()}
-                            {prettify(entry.name)}
+                            <Link href={`/moves/${entry.name}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
+                              {prettify(entry.name)}
+                            </Link>
                           </td>
                           {entry.data ? (
                             <>
@@ -297,7 +304,7 @@ function versionFromNote(note: string | undefined): string | null {
 // the PokeAPI query hooks (usePokemon included) -- both this component's
 // data sources are static, seeded JSON, same "instant, no loading state"
 // shape as MoveCatalog/TmList.
-function ZaMoveTable({ nationalId, game, activeFormSlug }: { nationalId: number; game: Game; activeFormSlug: string }) {
+function ZaMoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: number; game: Game; activeFormSlug: string; dex: string }) {
   const t = useTranslations("detail");
   const tGames = useTranslations("games");
   const tMethods = useTranslations("learnMethods");
@@ -372,7 +379,15 @@ function ZaMoveTable({ nationalId, game, activeFormSlug }: { nationalId: number;
                         <td className="py-2 pr-4 font-mono tabular-nums text-ink-muted">
                           {entry.plus ?? emDash}
                         </td>
-                        <td className="py-2 pr-4">{data ? data.displayName : prettify(entry.move)}</td>
+                        <td className="py-2 pr-4">
+                          {data ? (
+                            <Link href={`/moves/${entry.move}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
+                              {data.displayName}
+                            </Link>
+                          ) : (
+                            prettify(entry.move)
+                          )}
+                        </td>
                         {data ? (
                           <>
                             <td className="py-2 pr-4">
@@ -433,7 +448,15 @@ function ZaMoveTable({ nationalId, game, activeFormSlug }: { nationalId: number;
                           <span className="mr-2 inline-block rounded-full bg-sunken px-2 py-0.5 font-mono text-xs font-semibold uppercase text-ink-muted">
                             {machine}
                           </span>
-                          {data ? data.displayName : tmEntry ? prettify(tmEntry.move) : emDash}
+                          {data ? (
+                            <Link href={`/moves/${tmEntry!.move}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
+                              {data.displayName}
+                            </Link>
+                          ) : tmEntry ? (
+                            prettify(tmEntry.move)
+                          ) : (
+                            emDash
+                          )}
                         </td>
                         {data ? (
                           <>

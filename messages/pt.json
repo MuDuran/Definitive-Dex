@@ -513,12 +513,12 @@
     "games": {
       "eyebrow": "BIBLIOTECA DE JOGOS",
       "title": "Sua jornada começa aqui.",
-      "subtitle": "{count} jogos, nove gerações. Escolha sua aventura para explorar a Pokédex, as fraquezas e as máquinas daquele jogo.",
+      "subtitle": "{count} jogos, nove gerações. Escolha sua aventura para explorar a Pokédex, a tabela de tipos e as máquinas daquele jogo.",
       "searchLabel": "Buscar jogos",
       "searchPlaceholder": "Buscar jogo ou região",
       "all": "Todas",
       "genLabel": "Ger. {gen} · {count} jogos",
-      "found": "{count} jogos encontrados",
+      "found": "Resultados: {count}",
       "notFound": "Nenhum jogo encontrado.",
       "reset": "Limpar filtros",
       "availableDexes": "{count} Pokédex disponíveis",
@@ -615,7 +615,7 @@
     },
     "weakness": {
       "eyebrow": "ANÁLISE DE TIPOS",
-      "title": "Conheça suas fraquezas.",
+      "title": "Conheça a tabela de tipos.",
       "subtitle": "Escolha os tipos do defensor. Os multiplicadores seguem a geração do jogo selecionado e consideram apenas tipos, sem habilidades, itens ou efeitos de batalha.",
       "primaryType": "Tipo principal",
       "secondaryType": "Segundo tipo",
@@ -652,6 +652,15 @@
       "nationalNumber": "Número nacional",
       "nationalNumberShort": "Nacional nº{number}",
       "artworkUnavailable": "Arte indisponível"
+    },
+    "move": {
+      "eyebrow": "APRENDIZES DO MOVIMENTO",
+      "learners": "Todos os Pokémon que aprendem {move} em {game}.",
+      "back": "Voltar aos movimentos",
+      "none": "Nenhum Pokémon aprende este movimento em {game}.",
+      "count": "{count} Pokémon",
+      "columnPokemon": "Pokémon",
+      "columnNumber": "#"
     }
   }
 }

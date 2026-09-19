@@ -11,8 +11,10 @@ Live at **<https://definitive-dex.vercel.app>**.
 
 The production UI is "Field Guide" (a red-shell/blue-lens Pokédex-device look
 over the same generation-accurate data): `/[locale]` (game library), `/game`
-(game hub), `/pokedex` (regional dex grid), `/moves`, `/type-chart`, `/tms`
-and `/pokemon/[id]` (record page). The pre-U2 routes (`/gen/[genId]` and its
+(game hub), `/pokedex` (regional dex grid), `/moves` (and `/moves/[move]` —
+click any move to see every Pokémon that learns it in the selected game),
+`/type-chart`, `/tms` and `/pokemon/[id]` (record page). The pre-U2 routes
+(`/gen/[genId]` and its
 `/moves`/`/type-chart` sub-routes, and the old opt-in `/design-preview/**`
 study) permanently redirect (308) to their production equivalents above,
 query string preserved — see `next.config.ts`'s `redirects()` and
@@ -93,7 +95,7 @@ citation trail.
 
 ```bash
 npm run dev             # development server
-npm run verify:all      # all 18 QA gates — run before every commit
+npm run verify:all      # all 19 QA gates — run before every commit
 npm run verify:offline  # same gates, network-dependent checks skipped
 npm run lint
 npx tsc --noEmit
@@ -111,8 +113,10 @@ trade-only species and forms, parsed from frozen Bulbapedia fixtures).
 `seed:form-species` (the M14/M15
 per-region form-species caveat fixtures) was **removed** this
 milestone — superseded by `seed:forms`/`seed:dex-forms`.
+`seed:learnset-index` (U5 move→Pokémon index, 21 by-move files, one per
+turn-based version group).
 
-## The 18 QA gates
+## The 19 QA gates
 
 | Gate | Purpose |
 |---|---|
@@ -123,6 +127,7 @@ milestone — superseded by `seed:forms`/`seed:dex-forms`.
 | `verify:abilities` | Per-generation ability sets, hidden-ability debut gen, audited slot additions |
 | `verify:moves` | Move power/accuracy/PP/type/category per generation and per version group, plus Legends: Z-A's real-time move fields |
 | `verify:learnsets` | Legends: Z-A's per-species level-up and TM learnsets, cross-checked against a live re-fetch (new in M15) |
+| `verify:learnset-index` | The move→Pokémon index (`src/data/learnsets/by-move/<vg>.json`, 21 files): structural/domain checks, pinned per-VG totals, fixture-manifest equality, a fixed-sample consistency oracle (online: independently re-derived from a live PokeAPI `/pokemon/{id}` fetch; offline: compared against a frozen snapshot the seeder itself wrote — a drift detector, not an independent oracle), and a runtime unit-drive of `learnersForMove` (new in U5) |
 | `verify:evolution` | Evolution method selection per game/version group, all modelled method kinds |
 | `verify:tms` | TM/HM/TR rosters per game, cross-checked against a second and third source |
 | `verify:type-chart` | Per-generation type-effectiveness matrices |
@@ -135,7 +140,7 @@ milestone — superseded by `seed:forms`/`seed:dex-forms`.
 | `verify:exclusives` | Per-game version-exclusive/trade-only species and forms (16 families, 879 dataset rows + 24 excluded + 4 adjudicated), independently re-parsed from frozen Bulbapedia/Serebii/PokeAPI-encounter fixtures, cross-checked against `existsInGame`, the mega-availability correction and the form registry (new in M17; extended M17c) |
 | `verify:preview` | The production Field Guide shell (`src/app/[locale]/**`, `src/components/design-preview/**`): `preview.*` i18n key parity between `messages/en.json`/`pt.json`; a leftover inline `pt ? …` ternary or `locale === "pt"` comparison (outside the typed locale-normalization idiom); a real TypeScript-parser AST sweep of every JSX text node and `aria-label`/`placeholder`/`alt`/`title` string-literal attribute for hardcoded UI copy outside a small proper-noun/symbol allow-list (catches a translation call replaced by a literal string, not just the ternary shape); the client/server bundle-size boundary (no client component imports `@/lib/forms`, `@/lib/exclusives` or raw `src/data` JSON); the game-aware `primaryFormForDexInGame` call site; the Moves-tab route/wiring and its `EvolutionChainView` `artwork="official"` call site; the 38-game/51-dex-context contract (regional numbering, historical types, machine/move lookups, the four Gen V/VI Fairy-retype boundaries); game-cover/device asset completeness; and (U2) a sweep of the whole `src/app/[locale]` tree (including the `[...rest]` catch-all) for no stray `/design-preview` route string, no `robots: index:false` left on a route, `preview.meta.*` free of draft/design wording, `next.config.ts`'s three redirects, the `gen/**` redirect stubs, and the D5 parity additions (dex availability filter/chips on `FieldGuide`, `MoveCatalog`'s `min-h-11` controls) |
 
-`verify:all` runs all 18 in order and prints a PASS/FAIL/SKIP summary;
+`verify:all` runs all 19 in order and prints a PASS/FAIL/SKIP summary;
 `verify:offline` forwards `--offline` so network-dependent checks are
 skipped rather than failed.
 

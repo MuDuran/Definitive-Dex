@@ -3668,3 +3668,320 @@ checks run, 0 failed." rather than a skip count — 8 informational
 `form-availability` 219 (4), `exclusives` 211 (4). These supersede the
 M18-3/M18-4 counts above for every gate (a full live re-run was done for
 this refresh, not just the gates this milestone touched).
+
+## U5 — Move → Pokémon index (2026-09-18, Part A / data layer)
+
+`src/data/learnsets/by-move/<version-group>.json` (21 files) is the
+inverted index `/moves/[move]` (U5 Part B) reads: for each of the 21
+turn-based version groups a registered game uses (derived live from
+`GAMES`, never hardcoded a second time — see the note below on the
+plan's own miscount), "which Pokémon (and which of their registry-listed
+alternate forms) learn this move, by which method, at what level" —
+exactly the data `MoveTable.tsx`'s `buildGroups` already renders per
+species, inverted and committed instead of recomputed per request.
+
+**Source**: the SAME local PokeAPI cache every other seeder in this
+project reads (`scripts/lib/cache.mjs`'s `CACHE_DIR`,
+`%TEMP%/pokedex-pokeapi-cache`) — each cached `/pokemon/{id}` record's
+`moves[].version_group_details[]`. Seeding is fully offline: all 1,351
+ids this task needs (1,025 species + every one of the 269 non-`formId`
+registry rows' own `pokemonId` — cherrim-sunshine, the one `formId` row,
+is a PokeAPI pokemon-*form*, not its own "pokemon" resource, per
+`formLearnsetVariety`'s own doc comment) were already cached by prior
+seed runs; `scripts/seed-learnset-index.mjs --dry-run` exits 0 with no
+network.
+
+**Shape** (minified JSON, LF, trailing newline; moves sorted by name;
+entries sorted by `(speciesId, slug, level)` — "" sorts before any real
+slug, so a species' own base-form rows lead its group):
+```
+{ "source": "PokeAPI /pokemon/{id} version_group_details (local cache …, captured 2026-09-18)",
+  "capturedAt": "2026-09-18", "versionGroup": "red-blue",
+  "moves": { "thunderbolt": { "level-up": [[26,26]], "machine": [[19],[20],[25],[26],…] } } }
+```
+`[speciesId, level, slug?]` for `level-up`; `[speciesId, slug?]`
+otherwise; `slug` omitted for a species' base form. Form rows come from
+every registry slug whose `formLearnsetVariety(slug) !== null` (i.e.
+every registry row except `cherrim-sunshine`), read from that row's own
+`pokemonId` record — NOT from every PokeAPI variety the local cache
+happens to hold (see "raw-cache vs. in-scope row counts" below for why
+that distinction matters and how big the gap actually is).
+
+**Drop rules**: only `level-up`/`machine`/`tutor`/`egg` rows are kept —
+every other PokeAPI learn method found live in the cache
+(`stadium-surfing-pikachu`, `light-ball-egg`, `form-change`,
+`zygarde-cube`; `train`/`colosseum`/`xd`/`champions`/`red-green-japan`/
+`blue-japan` version groups are ignored outright, not counted as
+"dropped", since they were never this task's data to begin with) is
+dropped and counted per version group in the fixture manifest
+(`scripts/fixtures/learnset-index-2026-09-18.json`). Totals across all
+21 files: `form-change` 59, `light-ball-egg` 10,
+`stadium-surfing-pikachu` 2, `zygarde-cube` 30 — **101 rows dropped
+total**, every one a genuine non-standard PokeAPI learn tag (Stadium's
+mail-order Surfing Pikachu move, the Gen II Light Ball Pichu egg-move
+quirk, Rotom/Giratina/Shaymin/Hoopa/Zygarde form-locked moves, Zygarde's
+Core-only Thousand Arrows/Waves), never a data-quality problem. A move
+name that fails `moveForGen(name, gen)` is separately dropped and
+recorded in `droppedMoveNames` — **investigated, count is 0 across every
+one of the 21 files** (no PokeAPI move name in this cache's
+`version_group_details` failed to resolve against this project's own
+curated per-generation move data).
+
+### Dataset numbers per version group (rows = kept entries only; forms = entries carrying a non-base slug)
+
+| version group | moves | rows | level-up | machine | tutor | egg | form rows |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| red-blue | 163 | 4,127 | 1,090 | 3,037 | 0 | 0 | 0 |
+| yellow | 164 | 4,151 | 1,108 | 3,043 | 0 | 0 | 0 |
+| gold-silver | 250 | 9,056 | 2,206 | 6,372 | 0 | 478 | 0 |
+| crystal | 250 | 9,286 | 2,214 | 6,372 | 220 | 480 | 0 |
+| ruby-sapphire | 348 | 13,955 | 3,971 | 9,005 | 0 | 979 | 108 |
+| emerald | 348 | 19,303 | 3,971 | 9,005 | 5,348 | 979 | 218 |
+| firered-leafgreen | 352 | 16,486 | 4,049 | 9,041 | 2,417 | 979 | 243 |
+| diamond-pearl | 465 | 26,300 | 6,619 | 17,920 | 32 | 1,729 | 455 |
+| platinum | 465 | 30,890 | 6,775 | 18,151 | 4,235 | 1,729 | 892 |
+| heartgold-soulsilver | 464 | 32,209 | 6,786 | 18,207 | 5,352 | 1,864 | 926 |
+| black-white | 554 | 33,749 | 9,709 | 21,145 | 94 | 2,801 | 904 |
+| black-2-white-2 | 556 | 41,477 | 9,935 | 21,350 | 7,391 | 2,801 | 1,451 |
+| x-y | 608 | 42,828 | 12,330 | 27,143 | 130 | 3,225 | 3,770 |
+| omega-ruby-alpha-sapphire | 612 | 53,958 | 12,893 | 28,928 | 8,887 | 3,250 | 6,229 |
+| sun-moon | 663 | 47,975 | 15,053 | 29,231 | 172 | 3,519 | 6,395 |
+| ultra-sun-ultra-moon | 666 | 59,777 | 15,243 | 29,556 | 11,338 | 3,640 | 8,348 |
+| lets-go-pikachu-lets-go-eevee | 223 | 5,776 | 2,258 | 3,507 | 11 | 0 | 1,207 |
+| sword-shield | 637 | 43,320 | 11,342 | 29,373 | 1,146 | 1,459 | 4,638 |
+| brilliant-diamond-shining-pearl | 506 | 24,797 | 7,851 | 14,945 | 32 | 1,969 | 157 |
+| legends-arceus | 175 | 2,230 | 1,901 | 0 | 329 | 0 | 448 |
+| scarlet-violet | 679 | 52,467 | 12,281 | 37,533 | 4 | 2,649 | 6,498 |
+
+Legends: Arceus's `machine` column is 0 by design (`capabilities.hasTms:
+false` — see `PLA_CAPS`'s own citation elsewhere in this document); its
+`tutor` column (329) is PokeAPI's move-shop tag, the same thin coverage
+`caveats.plaStyles` already discloses for the ordinary move table (only
+20 of 242 Hisui species have any tutor-move data at all, per this
+project's own prior finding — unchanged here, simply inherited by this
+index).
+
+### Raw-cache vs. in-scope row counts (a discrepancy worth recording)
+
+The U5 plan's own "FACTS" section quotes a per-version-group
+`version_group_details` row count measured directly from the cache
+(e.g. "scarlet-violet 54,658"). Re-measured here on the *committed,
+in-scope* dataset: scarlet-violet is 52,467 kept rows (+5 dropped
+`form-change` rows = 52,472 raw — still short of 54,658 by 2,186). The
+gap is NOT a bug: the local cache holds **326** cached PokeAPI varieties
+total, but this project's own form registry
+(`src/data/forms/registry.json`) models only **269** of them as
+first-class, dex-visible rows — the other **57** are cached incidentally
+(fetched as a side effect of some other seeder's own needs) and are
+every one of them a cosmetic/battle-state PokeAPI variety this project
+has *already*, independently decided not to model as its own row:
+event/promotional Pikachu costumes (cap/cosplay formes), Totem-sized
+Pokémon (`README.md`'s own "Known limitations": "a cosmetic size
+variant, not a species/form fact"), Minior's 11 extra
+color/meteor-vs-core varieties (only `minior-red` is a registry row,
+carrying the other six colors via `cosmeticVariants`, per
+`FormRegistryRow`'s own doc comment), Zygarde's Power Construct ability
+duplicates, Magearna Original color, Eternatus Eternamax (explicitly
+"no data changes… same treatment as Terastal" per `README.md`), Zarude
+Dada, Dudunsparce Three-Segment / Maushold Family-of-Three / Tatsugiri
+Droopy-Stretchy rarity cosmetics, Squawkabilly's plumage colors (this
+species has NO registry row at all — not modeled as forms in this
+project at any milestone), and Koraidon/Miraidon's battle-state
+build/mode formes. Confirmed by directly diffing the cache's variety id
+set against `registry.json`'s `pokemonId` set (57 extra ids, every one
+individually identified and check against the cached record's own
+`name` field) rather than assumed. This dataset's row counts are the
+*correct, in-scope* figures — consistent with every other form-aware
+dataset this project ships, none of which model these 57 varieties
+either — not a shortfall against the plan's raw-cache figure.
+
+Separately, the plan's own prose lists "20" turn-based version groups
+but its own enumerated list, read literally, already names **21**
+(scarlet-violet is the 21st) — `scripts/seed-learnset-index.mjs` derives
+this list live from `GAMES` rather than hardcoding either number, so
+this is a labeling correction, not a functional gap.
+
+### `learnersForMove` API (`src/lib/learnset-index.ts`)
+
+```ts
+export type LearnMethod = "level-up" | "machine" | "tutor" | "egg";
+export interface LearnerRow {
+  speciesId: number;
+  slug: string; // "base" | a registry slug
+  method: LearnMethod;
+  level: number | null; // level-up only; null for every Legends: Z-A row too (see `za`)
+  za?: { learn: number | "Evo." | "Rem."; plus?: number; note?: string; machine?: string };
+}
+export async function learnersForMove(move: string, game: Game): Promise<LearnerRow[]>;
+```
+Mirrors `MoveTable.tsx`'s own filtering in effect, not merely in intent:
+`moveForGame`/`zaMoveForGame` returning null short-circuits to `[]`
+(same "caller 404s" contract the plan specifies); every row is additionally
+gated by `existsInGame(speciesId, game)` AND
+`formsForGame(speciesId, game).includes(slug)` — proven live by a real,
+version-exclusive case (`tauros-paldea-blaze-breed`'s `body-press` row
+is present under Scarlet, absent under Violet, despite both games
+sharing one `scarlet-violet.json` file); `egg` rows are dropped when
+`game.gen === 1` (today vacuous — no Gen I version group has any `egg`
+row to begin with, disclosed rather than overclaimed). Legends: Z-A
+(`game.moveSchema === "real-time"`) is derived entirely at runtime from
+`src/data/learnsets/legends-za.json` (`zaLearnsetForSpecies` +
+`zaFormLearnset`, the same two functions `MoveTable`'s own Z-A branch
+calls) plus `tmsForGame("legends-za")` for machine rows — it has no
+by-move file of its own (PokeAPI carries zero Z-A learnsets, per M15-B).
+
+**Deviation from the plan's own sketch, disclosed**: the plan proposed
+an explicit per-version-group *dynamic* `import()` loader map "so Next
+code-splits per version group". Tried first, then reverted: confirmed
+empirically (`npm run verify:seeders`) that check 2/3's own regex
+(`/from\s+"@\/data\/([^"]+\.json)"/`) recognizes only static `import x
+from "@/data/....json"` declarations, never a dynamic `import(...)`
+call — a dynamic loader left all 21 files reporting "no importer found"
+against a gate this task is not permitted to edit
+(`scripts/verify-seeders.mjs`). `learnset-index.ts` uses 21 genuine
+static imports instead, the same pattern this project's own
+`src/lib/tms.ts` (21 files) and `src/lib/moves.ts` (9 files) already use
+for a comparably-sized per-version-group/per-generation data cluster —
+consistent with the codebase's established convention, at the cost of
+the per-request code-splitting the plan originally wanted (every request
+that imports `learnset-index.ts` now loads all ~4.55 MiB across the 21
+files, not just the requested game's own file).
+
+**Named-case corrections** (looked up in the committed data first, both
+found to disagree with the plan's own proposed pairing): raging-fury
+under Legends: Arceus is learned by `arcanine-hisui` (level 29), not
+`growlithe-hisui` (Growlithe-Hisui's own evolution, Arcanine-Hisui,
+carries the signature-tier move — growlithe-hisui itself has no
+raging-fury row at all, though it does have >=1 row under
+legends-arceus.json for other moves, e.g. bite/crunch/aerial-ace,
+satisfying the *separate*, move-unspecific structural spot-check
+elsewhere in this milestone). "Weedle excluded from tackle's Sword list"
+does not hold either — Weedle has no `tackle` entry in ANY version
+group's raw PokeAPI movepool at all (confirmed against the raw cache
+directly), so it never exercised the `existsInGame`/`formsForGame`
+filter to begin with; a live scan of every base-form species with a raw
+`sword-shield.json` row found **zero** rows for a species absent from
+`src/data/species/sword-shield-availability.json`'s curated set — this
+project's curated Sword/Shield availability set and PokeAPI's own
+`sword-shield`-tagged movepool already agree exactly at the base-species
+level, so no exclusion case exists to demonstrate there. The verified
+substitute (`tauros-paldea-blaze-breed`/`body-press`, Scarlet vs.
+Violet) is used instead by `scripts/verify-learnset-index.mjs`'s own
+runtime unit-drive.
+
+### Gate: `verify:learnset-index` (the 8th gate, after `learnsets`)
+
+6 check groups: (1) structural (file count/names, sort order, method
+domain, level domain, species-range, slug-registry-membership,
+move-name resolution, three spot checks); (2) pinned per-VG totals
+(moves/rows/form-rows); (3) fixture-manifest equality; (4) a fixed-sample
+consistency oracle (8 species + 5 forms, across all 21 files) whose two
+branches are NOT equally independent, disclosed rather than blurred
+together: ONLINE, it re-derives (move, method, level) independently from
+a LIVE `/pokemon/{id}` fetch (own extractor, under a cache key distinct
+from the seeder's own); OFFLINE, it compares against the FROZEN
+`scripts/fixtures/learnset-index-oracle-2026-09-18.json` snapshot —
+which `scripts/seed-learnset-index.mjs` itself wrote, from its own
+`extractRows`, at seed time — so offline is a drift detector against the
+seeder's own prior output, not an independent oracle, and will
+faithfully reproduce any bug the seeder's extractor has rather than
+catch it (see `scripts/verify-learnset-index.mjs`'s own header comment,
+item 4, for the full disclosure); (5) a runtime unit-drive of
+`learnersForMove` itself (dynamic
+import through the alias-hook) with 6 named cases, two of them corrected
+from the plan's own proposal per the finding above; (6) LF-only + single
+trailing newline on every generated file (the stage-independent
+equivalent of `git diff --check` for files this task deliberately never
+stages). **370 checks run, 1 skipped, offline; 369 checks run, 0
+skipped, online** (the frozen-fixture branch and the live-fetch branch
+trade one summary line for the other — see the gate's own "SKIPPED
+(offline)" line; up from the original 354/353 after a post-review fix:
+an Opus U5 review found `compareRows` and the Z-A inline sort comparator
+in src/lib/learnset-index.ts were not total orderings — level only ever
+decided a pair when both rows were level-up, so a level-up row could
+land on the wrong side of an unrelated machine/tutor/egg row during
+`Array.prototype.sort`, rendering some level-up sections out of level
+order — fixed by comparing method priority first, unconditionally, then
+level, then speciesId, then slug; check 5 gained 4 new named-case
+level-order assertions (`scratch`/scarlet, `leer`/sun, `thunderbolt`/
+legends-za, `body-slam`/red) plus their `GAMES has` guard checks, 4
+checks per case = 16 more. Mutation-tested: reverting to the old,
+non-total comparators reproduced the bug and failed the `scratch`/
+scarlet, `leer`/sun, and `thunderbolt`/legends-za level-order checks
+with their actual out-of-order level lists in the FAIL detail (the
+`body-slam`/red Gen I case's small array happened to stay correctly
+ordered under both the broken and fixed comparator for this specific
+data — disclosed rather than omitted — so it doesn't independently
+discriminate the bug, though it remains a valid true assertion of the
+fixed code's behavior); restoring the fixed comparators returned the
+gate to all-green with no by-move/fixture file changes). Separately,
+mutation-tested by hand: deleting Pikachu's
+`red-blue.json` thunderbolt-machine row failed 4 checks with meaningful
+labels (a pinned total, the fixture-manifest equality, the species-25
+oracle row, and the Pikachu-in-Red named case); changing a level value
+in `heartgold-soulsilver.json` (row count unchanged, content corrupted)
+failed only the oracle check, as expected — the pinned/fixture checks
+only catch count drift, not value drift, which is exactly what check 4
+exists to additionally cover; restoring via a fresh `npm run
+seed:learnset-index` (reading the untouched local cache, not a saved
+backup) reproduced every one of the 21 files **byte-for-byte identical**
+(`git hash-object --no-filters`, confirmed against a hash snapshot taken
+before the mutation), and the gate returned to all-green.
+
+### Gate ordinals and counts, refreshed 2026-09-18 (U5)
+
+`verify:all` now runs **19** gates (`verify:learnset-index` added after
+`verify:learnsets`, before `verify:evolution`). `npm run verify:offline`
+(the gate whose full run this milestone actually completed — a full
+`verify:all` online run currently stops early at the pre-existing
+`sprites` gate, which fails on 11 unrelated live 404s against
+`raw.githubusercontent.com`'s `ultra-sun-ultra-moon` sprite bucket; this
+task did not touch anything sprite-related and this failure reproduces
+identically on a clean checkout with no U5 changes present, so it is
+recorded here as a pre-existing, disclosed blocker rather than papered
+over): **20,609 checks run, offline** (re-measured directly from `npm
+run verify:offline`'s own per-gate output, each gate's own "N checks
+run" line summed by hand, not copied from a prior pass — the 16,046
+figure this paragraph originally carried was wrong on two counts at
+once: it was actually just the `preview` gate's own count mis-typed
+into the aggregate slot, AND `preview`'s own count was itself wrong at
+16,046 — see below; the very first re-measurement gave 20,606/16,102,
+bumped to 20,608/16,104 by 2 more checks in a second post-review pass,
+then to 20,609/16,105 by 1 more check in a THIRD post-review pass — see
+the parenthetical on `preview`'s own count below for the full history),
+across `history` 2 (4 skipped),
+`dex` 201 (27), `sprites` 139 (4), `stats` 54 (11), `abilities` 19 (7),
+`moves` 224 (2), `learnsets` 69 (2), **`learnset-index` 370 (1)** (up
+from 354 — see the mutation-tested `compareRows`/Z-A-comparator fix
+described above, in this same U5 section, for why), `evolution`
+28 (8), `tms` 417 (6), `type-chart` 234 (0), `capabilities` 772 (0),
+`dex-routing` 1005 (0), `availability` 138 (0 — this gate has no
+offline/online skip split, per the M18-5 note above), `seeders` 335
+(0 — up from M18-5's 292: `learnset-index.mjs`'s own `--dry-run` smoke
+check plus the 21 new `by-move/*.json` files' own importer/resolver
+checks), `forms` 67 (0 tallied by that gate's own "N checks run, 0
+failed." format), `form-availability` 219 (4), `exclusives` 211 (4),
+**`preview` 16,105** (0 — its own AST sweep of every JSX text node
+across the whole `src/app/[locale]` tree; corrected from a previously
+recorded 16,046, re-measured at 16,102 in the first post-review pass,
+then 16,104 after a SECOND post-review pass added 2 checks confirming
+`src/app/[locale]/moves/[move]/page.tsx`'s learners-table `<tr
+key={...}>` expression references `row.level` — a missing `row.level`
+in that key caused a real React "two children with the same key"
+warning whenever a species relearns one move at two different levels
+(e.g. Absol/`leer`/Sun at Lv. 1 and Lv. 4), fixed by rebuilding the key
+from method/speciesId/slug/level(or `za.learn`)/`za.machine`/array-index
+— then 16,105 after a THIRD post-review pass added 1 check confirming
+that same file calls `dexEntry(dex, ...)` (the SELECTED dex) before
+falling back to `dexNumberForGame(...)`, closing a gap where the N2 fix
+(showing a species' number in the dex the user actually selected,
+instead of always the first dex in `game.pokedexes`) had no gate
+coverage at all — reverting it left `verify:preview` green — re-measured
+with `npm run verify:preview` directly, which prints `16105 checks run`
+on its own last line). These 19-gate totals supersede
+the 17-gate M18-5 figures above for every gate except `learnset-index`
+(new this milestone) and `preview` (added by a later,
+undocumented-in-this-file milestone between M18-5 and U5 — its own
+count is recorded here for the first time). `learnset-index` alone, run
+standalone both ways: **370 checks, 1 skipped, offline** and **369
+checks, 0 skipped, online** (see the gate's own section above).

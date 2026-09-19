@@ -40,7 +40,13 @@ export function PokemonDetail({
         dex={dex}
       />
       <FlavorText nationalId={nationalId} game={game} />
-      <MoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} />
+      {/* U5 Part B: MoveTable gained a required `dex` prop (its move-name
+          cells now link to /moves/[move]?game=&dex=) -- this component is
+          itself orphaned (no route imports it, see FlavorText.tsx's own
+          comment), so there is no real caller-supplied dex to thread
+          through; falling back to the game's own primary dex keeps this
+          file type-checking without inventing a load-bearing default. */}
+      <MoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} dex={dex ?? game.pokedexes[0]} />
     </>
   );
 }

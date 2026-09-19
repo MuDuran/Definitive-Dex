@@ -133,9 +133,12 @@ keys, and renaming the `preview`/`design-preview` identifiers/CSS-scope/
 gate) is still open (see "Remaining work" below). U4's eight-item feedback
 pass (paired-game grouping/toggle, "Type chart" rename, the TM/HM Category
 column, the record page's embedded Pokédex entry, and finishing the
-type-icon draft) is above. **Next: U5 (move → Pokémon index) — planned,
-not authorised; needs the user's go-ahead** (see "U5 (planned, not
-authorised) — move → Pokémon index" under "Remaining work" below).
+type-icon draft) is above. **U5 (move → Pokémon index) has shipped**
+(2026-09-18, Fable-planned, Part A data layer + Part B UI — see the "U5 —
+Move → Pokémon index" section below); U3 (deleting the old components/
+hook, their now-orphaned message keys, and renaming the `preview`/
+`design-preview` identifiers/CSS-scope/gate) remains the next open item
+(see "Remaining work" below).
 
 **Note on production verification:** the first spot-check after a push can
 hit the *previous* deployment with `Age: 0` and no cache header to give it
@@ -609,6 +612,335 @@ correctly preserving a non-base `&form=`; the TMs/HMs Category column and
 the record page's embedded Pokédex entry render as described above in
 both `/en` and `/pt`; the type-chart selects show exactly one icon each.
 
+## U5 — Move → Pokémon index (2026-09-18)
+
+"Click a move to see which Pokémon learn it" (U4 feedback item 8), Fable-
+planned, built in two handoffs under the Fable → Sonnet → Opus workflow:
+**Part A (data layer)** then **Part B (UI)**, reviewed together by Opus
+before this section was finalized. `/moves/[move]?game=&dex=` now lists,
+per game, every Pokémon (and form) that learns the clicked move, grouped
+by learn method, generation-accurate.
+
+**Part A — data layer.** New `src/data/learnsets/by-move/<version-group>.json`
+(21 files, one per turn-based version group a registered game actually
+uses — the plan's own prose said "20"; its own enumerated list, read
+literally, already names 21, so this is a labeling correction in the plan,
+not a functional gap) inverts the SAME PokeAPI `version_group_details`
+rows `MoveTable.tsx`'s `buildGroups` already renders per Pokémon, into
+"which Pokémon learn this move," seeded offline from the local PokeAPI
+cache by new `scripts/seed-learnset-index.mjs`. Legends: Z-A has no
+PokeAPI learnsets at all (per M15-B) and is instead derived at runtime
+from the existing `src/data/learnsets/legends-za.json` via
+`zaLearnsetForSpecies`/`zaFormLearnset` plus `tmsForGame("legends-za")`.
+New `src/lib/learnset-index.ts` (`import "server-only"`) is the module
+`/moves/[move]/page.tsx` reads: `learnersForMove(move, game)` mirrors
+`MoveTable`'s own filtering byte-for-byte in effect (`moveForGame`/
+`zaMoveForGame` null → `[]`, `existsInGame` + `formsForGame(...).includes(slug)`
+gates every row, `egg` dropped for `game.gen === 1`). It uses 21 genuine
+static `@/data/learnsets/by-move/*.json` imports rather than the plan's
+originally-sketched per-version-group dynamic `import()` loader — tried
+first, reverted after confirming live that `scripts/verify-seeders.mjs`'s
+own regex only recognizes a static `from "@/data/....json"` import, never
+a dynamic call, and that gate was out of scope to edit; static imports
+are the same pattern `src/lib/tms.ts`/`src/lib/moves.ts` already use for
+a comparably-sized file cluster, at the cost of the per-request code-
+splitting the plan wanted (every request that imports `learnset-index.ts`
+loads all ~4.55 MiB across the 21 files, not just the requested game's
+own). `scripts/lib/alias-resolver.mjs` gained the `server-only` shim
+this module's own dynamic-import-through-the-alias-hook gate needs;
+`scripts/seed-learnset-index.mjs` self-reexecs (same pattern this
+project's other seeders use) so `--dry-run` stays genuinely network-free.
+New `scripts/verify-learnset-index.mjs` (6 check groups: structural,
+pinned per-VG totals, fixture-manifest equality, a fixed-sample
+consistency oracle re-derived independently from raw PokeAPI records, a
+runtime unit-drive of `learnersForMove` itself, LF/trailing-newline) is
+gate 8 of 19 (after `verify:learnsets`, before `verify:evolution`) —
+**370 checks, 1 skipped, offline; 369 checks, 0 skipped, online** (up
+from the original 354/353 after post-review fixes added 4 new
+level-order assertions to check 5 — see this doc's own post-review
+paragraph below for why). Two
+named cases from the plan's own proposal were corrected after being
+looked up in the real data first: raging-fury under Legends: Arceus is
+learned by `arcanine-hisui` (level 29), not `growlithe-hisui`; and
+"Weedle excluded from tackle's Sword list" doesn't hold at all (Weedle
+has no `tackle` row in ANY version group's raw PokeAPI movepool to begin
+with, so it never exercised the exclusion filter) — the gate uses the
+verified substitute instead (`tauros-paldea-blaze-breed`/`body-press`,
+present under Scarlet, absent under Violet). Full detail, including the
+raw-cache-vs-in-scope-row discrepancy (57 cached PokeAPI varieties this
+project has already, independently decided never to model — event
+Pikachu costumes, Totem sizes, Minior's extra colors, and the like) and
+the per-version-group dataset table, is in `docs/DATA-SOURCES.md`'s own
+"U5 — Move → Pokémon index" section.
+
+**Part B — UI.** New `src/app/[locale]/moves/[move]/page.tsx`: a server
+component sharing `pokemon/[id]/page.tsx`'s own `loadRecord`-style shared-
+loader pattern (`loadMove`, called once each by `generateMetadata` and the
+page body; only the page body calls `notFound()`). An unknown or unusable
+move (`moveForGame`/`zaMoveForGame` returning null) 404s inside the shell,
+same as every other route. The header card shows the move's type/category/
+power plus accuracy+PP (turn-based) or cooldown+wind-up (Z-A, per the plan's
+explicit reduced column set) and a machine chip — `machineForMove` resolves
+Legends: Z-A exactly like every turn-based game (its `versionGroupName` has
+its own `src/lib/tms.ts` entry), so no `isRealtime` branch was needed for
+that lookup specifically. One section per learn method present, in
+`LEARN_METHOD_ORDER`, headed by the SAME labels `MoveTable.tsx` uses
+(including the hasHms/hasTrs machine label and the Legends: Arceus "Move
+shop" tutor override — verified live: Thunderbolt under Legends: Arceus
+renders "Move shop (4 Pokémon)", no machine section at all since that
+game has no TMs). Rows: official artwork (species id for a base row, the
+form's own registry `pokemonId` otherwise — the same rule
+`pokemon/[id]/page.tsx`'s own `artworkId` and `pokedex/page.tsx`'s
+`buildEntries` already use), the species name (reusing FieldGuide.tsx/
+GameHub.tsx's own nidoran-f/m gender-glyph and Mr. Mime special-casing,
+duplicated locally since neither source is a shared module), a
+`formLabel` chip for a non-base row, the current-dex number when a
+member, and either "Lv. N" or (Z-A) learn/plus/version-note mirroring
+`ZaMoveTable`'s own presentation — Z-A's `za.learn` machine-row
+placeholder (`0`, Part A's own documented sentinel) is never read for a
+machine row, structurally: the per-row detail column only renders at all
+inside a `method === "level-up"` section. Every outgoing Pokémon link is
+`/pokemon/${id}?game=&dex=${slug !== "base" ? "&form=" + slug : ""}` —
+never `&form=base` (mutation-tested, see below). `MoveCatalog.tsx`
+(both the turn-based and Z-A branches), `MachineCatalog.tsx`'s move cell,
+and `MoveTable.tsx` (turn-based, and both of Z-A's level-up/machine
+branches) now link their move name to `/moves/${name}?game=&dex=`; a new
+`dex` prop threads this through from `moves/page.tsx`, `tms/page.tsx`
+(already had it) and `pokemon/[id]/page.tsx`. The orphaned (no route
+imports it — see `FlavorText.tsx`'s own comment) `PokemonDetail.tsx`
+needed a one-line `dex={dex ?? game.pokedexes[0]}` fallback to keep
+type-checking against `MoveTable`'s new required prop; it is otherwise
+untouched and still unreachable from any route (a pre-existing U3 cleanup
+item, not created by this milestone).
+
+New `preview.move.*` i18n namespace (`eyebrow`, `learners` with
+`{move}`/`{game}`, `back`, `none` with `{game}`, `count` with `{count}`,
+`columnPokemon`, `columnNumber` — 7 leaf keys, en + pt, natural pt-BR).
+The three wording leftovers Opus raised in U4 are closed: en
+`preview.weakness.title` → "Know the type chart."; pt → "Conheça a
+tabela de tipos."; pt `preview.games.subtitle` → "…explorar a Pokédex, a
+tabela de tipos e as máquinas daquele jogo."; `preview.games.found` now
+reads "{count} results"/"{count} resultados" and counts CARDS
+(`GameCatalog.tsx`'s `filtered.length` — one per pair/single game group)
+instead of the old `foundVersions` (summing `gameIds.length`, which
+double-counted every paired game); the gen-filter chip stays "N games"
+(unchanged, per the plan). A plain "{count} results"/"{count} resultados"
+was used rather than an ICU plural form: `verify-preview.mjs`'s own
+placeholder-set regex (`/\{(\w+)\}/g`, Part 1) requires a literal
+`{word}` — an ICU string like `{count, plural, one {# result} other
+{# results}}` never matches it at all (the comma/space after `count`
+breaks the match, and `{# result}`'s leading `#` isn't a word character
+either), so that check would have silently stopped verifying this key's
+placeholder parity rather than actually validating an ICU form; the
+plan's own primary wording (plain `{count}`) was used instead, which the
+existing gate genuinely does check.
+
+`scripts/verify-preview.mjs` gained a new "Part 8" section (mutation-
+tested by hand for every check, defect → FAIL → byte-exact restore →
+PASS, confirmed live): the three link sources (`MoveCatalog.tsx` both
+branches, `MachineCatalog.tsx`, `MoveTable.tsx` all three link sites)
+each contain the expected `/moves/${...}` href count; the move page
+imports `learnersForMove`, calls a real (comment-stripped) `notFound()`,
+and contains no real `form=base` literal (a defect hidden inside a
+comment would have slipped past a naive text search — confirmed live,
+then closed with a local comment-stripping helper before any of these
+three checks were trusted); no `"use client"` file anywhere under `src/`
+imports `@/lib/learnset-index` (swept structurally, same shape as the
+pre-existing `@/lib/forms`/`@/lib/exclusives`/raw-JSON bundle-boundary
+checks); `preview.weakness.title` en/pt contain no "weakness"/"fraquez";
+pt `preview.games.subtitle` contains no "fraquez"; `GameCatalog.tsx`
+passes `filtered.length` to `found` and no longer sums `gameIds.length`
+into it. `npm run verify:preview` runs **16,105 checks** (up from U4's
+16,045 — 60 new: the learnset-index client-boundary sweep against every
+"use client" file in `src/`, the link/route/wording checks, one more
+hardcoded-text/i18n-parity pass over the new route file the existing AST
+sweep already covers automatically, 2 post-Opus-review checks that the
+learners table's `<tr key={...}>` expression references `row.level`, and
+1 more post-Opus-review check that the same file calls `dexEntry(dex,
+...)` before falling back to `dexNumberForGame(...)` — see this
+section's own post-review paragraph below for why), `npm run
+verify:offline` stays
+**19/19 gates** green (gate 8, `learnset-index`, added by Part A); `npm
+run lint`, `npx tsc --noEmit`, `npm run build` and `git diff --check` all
+re-run clean (the build's route table lists `ƒ /[locale]/moves/[move]`
+as a new dynamic route).
+
+Browser-verified in both locales (fresh tab per console check, no app
+errors/React warnings — only expected dev-server HMR websocket noise):
+`/en/moves?game=red&dex=kanto` → typing "thunderbolt" into the filter and
+clicking it lands on `/en/moves/thunderbolt?game=red&dex=kanto`, whose
+title tab reads "Thunderbolt | Pokédex"; **checked against
+`src/data/learnsets/by-move/red-blue.json` before asserting** (per this
+task's own instruction, since the plan's "Pikachu at Lv. 26" claim does
+NOT hold for Red — Red/Blue's `thunderbolt` entry has no `level-up` key
+at all, only `machine`; Lv. 26 is Yellow's own fact, Yellow's Pikachu
+having an expanded, anime-accurate movepool) — the rendered page
+correctly shows no level-up section, a single "By TM/HM (50 Pokémon)"
+section with a TM24 chip in the header and Pikachu #025 among the 50
+rows, and no egg section (Gen I); `/en/moves/hyper-fang?game=sun&dex=
+original-alola` shows an "Alolan Form" Rattata row whose link ends
+`&form=rattata-alola`; `/en/moves/body-press?game=scarlet&dex=paldea`
+lists Tauros' Blaze Breed + Combat Breed, `?game=violet` lists Aqua Breed
++ Combat Breed instead (no Blaze Breed) — Part A's own per-game evidence,
+confirmed live; `/en/moves/thunderbolt?game=legends-za&dex=lumiose-city`
+renders Z-A's Power/Cooldown/Wind-up header stats, a TM67 chip, a "By
+level (15 Pokémon)" section with real Level/Plus Level values (Pikachu
+Lv. 25/28, no bogus "Lv. 0") and a "By TM (115 Pokémon)" section;
+`/en/moves/does-not-exist?game=red&dex=kanto` renders the shell 404;
+`/en/moves/thunderbolt?game=legends-arceus&dex=hisui` — Thunderbolt IS
+usable in Legends: Arceus (id 85 is in that game's move roster, confirmed
+in the data first), so this renders the real learners list rather than a
+404: "By level (15 Pokémon)" plus a "Move shop (4 Pokémon)" section (the
+PLA tutor-label override), no machine section at all (PLA has no TMs);
+`/en/tms?game=red&dex=kanto` and `/en/pokemon/25?game=red&dex=kanto` both
+have a working `thunderbolt` link to the new route; `/en/type-chart?
+game=red&dex=kanto` H1 reads "Know the type chart."; `/pt` (the home/
+games page) subtitle reads "…explorar a Pokédex, a tabela de tipos e as
+máquinas daquele jogo." (no "fraquezas") and its results line reads
+"Resultados: 22" (cards, matching `GAME_GROUPS`' own 22); `/en` searching
+"blue" reads "Results: 1" (post-Opus-review fix: the plan's originally
+accepted plain-wording fallback, `"{count} results"`, was grammatically
+wrong at count=1 — "1 results" — so `preview.games.found` was reworded
+to the plan's own stated fallback, `"Results: {count}"` / pt
+`"Resultados: {count}"`, which sidesteps English plural agreement
+entirely and needed no `verify-preview.mjs` check changes since none of
+that gate's checks pin the literal wording, only the `filtered.length`
+wiring).
+
+**Server-render timing, production build** (post-Opus-review follow-up
+to the dev-server number this section originally carried — that number
+is superseded below, not merged with it, since `next dev`/Turbopack
+unminified with no persistent production module cache is known to run
+substantially slower than a production build for this kind of
+synchronous per-request work and the two are not comparable): `npm run
+build && npx next start -p 3210`, then `curl -s -o /dev/null -w
+"%{time_total}\n"` three times against each of the three URLs the task
+specified, server stopped afterward. Results:
+- `/en/moves/protect?game=scarlet&dex=paldea` (Protect, 877 raw rows in
+  `scarlet-violet.json` before the existsInGame/formsForGame filter, the
+  largest move tested): **0.257s, 0.107s, 0.125s** (first request pays a
+  one-time lazy-compilation/module-init cost even in production;
+  subsequent requests settle around ~0.1–0.13s).
+- `/en/moves/protect?game=ultra-moon&dex=updated-alola` (same move, a
+  smaller `ultra-sun-ultra-moon.json` roster): **0.108s, 0.104s,
+  0.102s** — flat across all three runs, no first-request spike (a
+  different route had already warmed the shared chunk).
+- `/en/moves/thunderbolt?game=red&dex=kanto` (Thunderbolt, 50 rows,
+  `red-blue.json`, the smallest move/game pair tested): **0.015s,
+  0.013s, 0.014s** — roughly an order of magnitude faster than the two
+  Protect runs, consistent with the dev-server finding that render time
+  scales with row count, not a fixed per-request floor.
+
+These are ~30–150x faster than the dev-server figures this section
+previously reported for the same route shape (~3.5–3.8s for Protect/
+Scarlet, ~0.28s for Thunderbolt/Red) — confirming the earlier dev-server
+numbers were dominated by Turbopack's unminified/no-persistent-cache dev
+overhead, not a real production concern; no further optimization of this
+route is indicated by these numbers.
+
+**by-move data chunk boundary** (confirmed by reading `.next/server`
+directly after the production build above, not assumed): the by-move
+JSON data lands in exactly one server chunk,
+`.next/server/chunks/ssr/_0c3d41z._.js` (4.6MB, the largest chunk in the
+build), and `grep -rl "0c3d41z" .next/server --include="*.js"` outside
+that file itself matches only
+`.next/server/app/[locale]/moves/[move]/page.js` — no other route's
+`page.js` references it. This confirms `src/lib/learnset-index.ts`'s own
+header-comment claim (the ~4.6MB of by-move data never reaches a client
+bundle and is scoped to the one server route that needs it) against the
+actual build output, not just the `import "server-only"` guard and the
+static-import convention that produces it.
+
+**Known gap: the move-learners page's artwork has no fallback for 3
+forms with no official-artwork file** (post-Opus-review addition to this
+doc). `/moves/[move]/page.tsx`'s `rowArtworkId` builds each row's
+`https://raw.githubusercontent.com/.../official-artwork/{id}.png` URL
+and renders it through a plain `<Image>` with no `onError` handler,
+unlike the record/detail page's `RecordArtwork.tsx` (see this section's
+own paragraph above: artwork → game sprite → "Artwork unavailable"
+text). The same 3 registry `pokemonId`s that 404 against official
+artwork there — `mimikyu-busted` (10143), `tatsugiri-curly-mega`
+(10322), `tatsugiri-droopy-mega` (10323) — would 404 with a broken
+`<img>` icon here too, EXCEPT that none of the three is reachable from
+this page today: none is a member of any game's `formsForGame(...)`
+result (confirmed by grepping `src/lib/forms/registry.ts`'s
+`VERSION_EXCLUSIVE_FORMS`/`formsForGame` gating — `mimikyu-busted` is
+`battleOnly: true` and Tatsugiri's two Mega slugs aren't wired into any
+game's roster), so `learnersForMove`'s own `formsForGame(...).includes(
+slug)` filter (see `src/lib/learnset-index.ts`'s `learnersForTurnBasedGame`/
+`pushZaBlock`) drops every row that would reference one of these three
+slugs before this page ever renders it — this is a real, currently-latent
+gap, not a live bug. A future registry addition that makes any of these
+three forms reachable through `formsForGame` for some game will need a
+`RecordArtwork`-style `onError` fallback added to this page's row
+`<Image>` at the same time, or it will regress into a live broken-image
+bug the day that form becomes reachable.
+
+Owned files (Part B): NEW `src/app/[locale]/moves/[move]/page.tsx`;
+`src/components/gen/MoveCatalog.tsx`, `src/components/design-preview/
+MachineCatalog.tsx`, `src/components/detail/MoveTable.tsx` (link wiring +
+new `dex` prop), `src/app/[locale]/moves/page.tsx`, `src/app/[locale]/
+pokemon/[id]/page.tsx` (pass `dex`), `src/components/design-preview/
+GameCatalog.tsx` (the `found` wording fix), `src/components/detail/
+PokemonDetail.tsx` (one-line type-check fix, orphaned file), `messages/
+{en,pt}.json` (`preview.move.*` + the three wording fixes),
+`scripts/verify-preview.mjs` (new Part 8), this doc, and `README.md`'s
+feature line. Part A's own files (`src/lib/learnset-index.ts`,
+`scripts/seed-learnset-index.mjs`, `scripts/verify-learnset-index.mjs`,
+`docs/DATA-SOURCES.md`) were read but not edited in the initial U5 pass.
+**Post-Opus-review, findings landed against both Part A's and Part B's
+own files, in two follow-up passes** (fixed after the original
+implementation, not part of it): (1) `src/lib/learnset-index.ts`'s `compareRows` and the
+Z-A inline sort comparator were not total (strict weak) orderings —
+level only decided a pair when both rows were level-up, so a level-up
+row could land on the wrong side of an unrelated machine/tutor/egg row
+during `Array.prototype.sort`, and some level-up sections rendered out
+of level order (e.g. `/en/moves/scratch?game=scarlet&dex=paldea` had a
+Lv. 4 row between Lv. 1 rows) — fixed by comparing method priority
+first, unconditionally, then level, then speciesId, then slug; see
+`docs/DATA-SOURCES.md`'s own U5 gate-counts section for the mutation-test
+evidence and `scripts/verify-learnset-index.mjs`'s new level-order
+assertions (check 5). (2) The exact documentation slip flagged below
+(the previously-recorded 16,046 aggregate/`preview`-count collision) was
+confirmed real and fixed: `docs/DATA-SOURCES.md`'s own U5 gate-counts
+paragraph listed `preview 16,046 (0 — ...)` as if the `preview` gate
+alone ran 16,046 checks, immediately after stating the SAME number as
+the grand total across all 19 gates combined — those two numbers being
+identical for both "one gate" and "every gate combined" was indeed a
+copy/paste slip, not a real number: `preview`'s own count was **16,102**
+at that point (`npm run verify:preview` — confirmed by direct re-run)
+and the true 19-gate offline aggregate, summed by hand from each gate's
+own printed "N checks run" line, was **20,606** (`learnset-index`'s own
+count also moved, 354 → 370, from the level-order checks added in fix
+(1) above). (3) A SEPARATE, later Opus review pass on Part B's own
+`src/app/[locale]/moves/[move]/page.tsx` found the learners table's
+`<tr key={...}>` used only `${method}-${row.speciesId}-${row.slug}` —
+missing `row.level` (and, for Z-A rows, `row.za.learn`/`row.za.machine`)
+— which collides and logs React's "two children with the same key"
+warning whenever a species relearns the SAME move at two different
+levels (a real, data-driven case: Absol learns `leer` at both Lv. 1 and
+Lv. 4 under Pokemon Sun). Fixed by building the key from method,
+speciesId, slug, level (or `za.learn`), `za.machine`, and the row's own
+array index as a final safety net; `scripts/verify-preview.mjs` gained 2
+new checks confirming the row key expression references `row.level`
+(mutation-tested: removing it from the key template failed the check,
+restoring it passed). This moved `preview`'s own count again, to
+16,104, and the true 19-gate offline aggregate to 20,608. (4) A THIRD
+Opus review pass found the N2 fix itself (showing a species' number in
+the SELECTED dex, via `dexEntry(dex, ...)`, instead of always the first
+dex in `game.pokedexes` via `dexNumberForGame` alone) had **no gate
+coverage** — reverting the fix left `verify:preview` fully green.
+`scripts/verify-preview.mjs` gained 1 more check confirming
+`dexEntry(dex,` appears, and appears BEFORE `dexNumberForGame(`, in the
+move page's live (comment-stripped) source (mutation-tested: reverting
+the fix in the page failed the check with `dexEntry(dex, at index -1`;
+restoring it passed). This moved `preview`'s own count to **16,105** and
+the true 19-gate offline aggregate to **20,609** — both numbers current
+as of this paragraph; re-run `npm run verify:preview`/`npm run
+verify:offline` yourself rather than trusting a number in this doc to
+stay accurate across a future change. Both numbers are kept current in
+`docs/DATA-SOURCES.md`'s U5 gate-counts section directly.
+
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
@@ -960,11 +1292,13 @@ Standing Phase-1 caveats:
   message keys, and renaming the `preview`/`design-preview`
   identifiers/CSS-scope/gate) is not yet done.**
 
-### U5 (planned, not authorised) — move → Pokémon index
+### U5 — shipped (2026-09-18) — see "U5 — Move → Pokémon index" below
 
-Sketched by Fable during U4 planning; **awaits the user's go-ahead before
-any work starts.** "Click a move to see which Pokémon learn it" (U4
-feedback item 8) is deferred to this milestone.
+**Superseded by the shipped U5 section below.** This block is kept as
+history of the original Fable sketch from U4 planning; the bullets below
+describe what was PROPOSED, not necessarily what shipped byte-for-byte
+(see the real section for the actual shape, file list and gate). "Click a
+move to see which Pokémon learn it" (U4 feedback item 8) is now live.
 
 - Seed `src/data/learnsets/by-move/<versionGroup>.json` from the local
   PokeAPI cache: walk `/pokemon/{id}` for all ~3,610 species + varieties,
