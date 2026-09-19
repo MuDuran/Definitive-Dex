@@ -332,6 +332,7 @@
     "allClasses": "Todas as categorias",
     "results": "{shown} de {total} golpes",
     "noResults": "Nenhum golpe encontrado.",
+    "pagination": "Paginação",
     "columns": {
       "id": "#",
       "move": "Golpe"
@@ -475,6 +476,8 @@
       "tabWeaknesses": "Tabela de tipos",
       "tabMachines": "TMs / HMs",
       "version": "Versão",
+      "changeGame": "Trocar de jogo",
+      "selectedGame": "Jogo selecionado: {game}",
       "short": {
         "red": "Red",
         "blue": "Blue",
@@ -661,6 +664,14 @@
       "count": "{count} Pokémon",
       "columnPokemon": "Pokémon",
       "columnNumber": "#"
+    },
+    "tooltip": {
+      "textFrom": "Texto de {game}",
+      "englishOnly": "Esta descrição está disponível apenas em inglês.",
+      "open": "Mostrar descrição de {name}"
+    },
+    "typeSelect": {
+      "label": "Opções de tipo"
     }
   }
 }

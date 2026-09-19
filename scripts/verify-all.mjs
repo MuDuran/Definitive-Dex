@@ -26,6 +26,7 @@ const GATES = [
   "moves",
   "learnsets",
   "learnset-index",
+  "descriptions",
   "evolution",
   "tms",
   "type-chart",
@@ -74,6 +75,14 @@ const GATE_NODE_ARGS = {
   // tms.ts) for its own structural checks and runtime unit-drive of
   // `learnersForMove` -- same reason as the gates above.
   "learnset-index": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  // U6: dynamically imports src/lib/descriptions.ts (itself "@/..."-
+  // aliased, plus games.ts/version-groups.ts/moves.ts for its coverage
+  // check) -- same reason as the gates above.
+  descriptions: [
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href

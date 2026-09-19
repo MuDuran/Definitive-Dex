@@ -4,6 +4,9 @@ import { useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { TypeBadge } from "@/components/TypeBadge";
+import { TypeSelect, type TypeSelectOption } from "@/components/TypeSelect";
+import { CategoryBadge } from "@/components/CategoryBadge";
+import { Tooltip, type TooltipText } from "@/components/Tooltip";
 import { movesForGame, zaMovesForGame, type GenMove, type ZaMove } from "@/lib/moves";
 import type { Game } from "@/lib/games";
 
@@ -36,16 +39,34 @@ function cell(value: number | null | undefined): ReactNode {
 // never `form=` here (this catalog has no active form of its own), and
 // never `&dex=` omitted (unlike gameQuery's default-dex elision, every
 // preview route link in this project always carries an explicit `dex`).
-export function MoveCatalog({ game, dex }: { game: Game; dex: string }) {
+// U6 item 6: `descriptions` is computed server-side by moves/page.tsx
+// (moveDescriptionsForGame(game), resolved through src/lib/tooltip-text.ts
+// into plain TooltipText values) and passed down as a lookup by move name --
+// this client component never imports the server-only descriptions module.
+export function MoveCatalog({ game, dex, descriptions }: { game: Game; dex: string; descriptions: Record<string, TooltipText> }) {
   // Dispatch only -- no hooks in this wrapper itself (Rules of Hooks:
   // TurnBasedMoveCatalog/ZaMoveCatalog below are separate components,
   // each unconditionally calling its own hooks, so switching `game`
   // between a turn-based and a real-time game across a render never
   // changes any single component instance's hook call count).
-  return game.moveSchema === "real-time" ? <ZaMoveCatalog game={game} dex={dex} /> : <TurnBasedMoveCatalog game={game} dex={dex} />;
+  return game.moveSchema === "real-time" ? <ZaMoveCatalog game={game} dex={dex} descriptions={descriptions} /> : <TurnBasedMoveCatalog game={game} dex={dex} descriptions={descriptions} />;
 }
 
-function TurnBasedMoveCatalog({ game, dex }: { game: Game; dex: string }) {
+function MoveNameLink({ href, name, description }: { href: string; name: string; description: TooltipText | undefined }) {
+  const link = (
+    <Link href={href} className="font-semibold text-ink hover:text-guide-shell">
+      {name}
+    </Link>
+  );
+  if (!description) return link;
+  return (
+    <Tooltip content={description} variant="icon" name={name}>
+      {link}
+    </Tooltip>
+  );
+}
+
+function TurnBasedMoveCatalog({ game, dex, descriptions }: { game: Game; dex: string; descriptions: Record<string, TooltipText> }) {
   const t = useTranslations();
   const tTypes = useTranslations("types");
 
@@ -61,6 +82,10 @@ function TurnBasedMoveCatalog({ game, dex }: { game: Game; dex: string }) {
     for (const m of moves) set.add(m.type);
     return [...set].sort();
   }, [moves]);
+  const typeOptions: TypeSelectOption[] = useMemo(
+    () => [{ value: "all", label: t("dex.allTypes") }, ...presentTypes.map((ty) => ({ value: ty, label: tTypes.has(ty) ? tTypes(ty) : "???", type: ty }))],
+    [presentTypes, t, tTypes]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -118,19 +143,13 @@ function TurnBasedMoveCatalog({ game, dex }: { game: Game; dex: string }) {
           className={`${fieldCls} w-full max-w-xs`}
           aria-label={t("dex.searchPlaceholder")}
         />
-        <select
+        <TypeSelect
           value={type}
-          onChange={(e) => onType(e.target.value)}
-          className={fieldCls}
-          aria-label={t("dex.filterType")}
-        >
-          <option value="all">{t("dex.allTypes")}</option>
-          {presentTypes.map((ty) => (
-            <option key={ty} value={ty}>
-              {tTypes.has(ty) ? tTypes(ty) : "???"}
-            </option>
-          ))}
-        </select>
+          options={typeOptions}
+          ariaLabel={t("dex.filterType")}
+          className={`${fieldCls} flex items-center gap-2`}
+          onChange={onType}
+        />
         <select
           value={damageClass}
           onChange={(e) => onDamageClass(e.target.value)}
@@ -179,14 +198,12 @@ function TurnBasedMoveCatalog({ game, dex }: { game: Game; dex: string }) {
                     {m.id}
                   </td>
                   <td className="py-2 pr-4">
-                    <Link href={`/moves/${m.name}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
-                      {prettify(m.name)}
-                    </Link>
+                    <MoveNameLink href={`/moves/${m.name}?game=${game.id}&dex=${dex}`} name={prettify(m.name)} description={descriptions[m.name]} />
                   </td>
                   <td className="py-2 pr-4">
                     <TypeBadge type={m.type} />
                   </td>
-                  <td className="py-2 pr-4">{t(`damageClass.${m.damageClass}`)}</td>
+                  <td className="py-2 pr-4"><CategoryBadge damageClass={m.damageClass} /></td>
                   <td className="py-2 pr-4 text-right font-mono tabular-nums">
                     {m.power ?? <span className="text-ink-faint">—</span>}
                   </td>
@@ -210,7 +227,7 @@ function TurnBasedMoveCatalog({ game, dex }: { game: Game; dex: string }) {
       {pages > 1 && (
         <nav
           className="mt-6 flex flex-wrap items-center justify-center gap-2"
-          aria-label="Pagination"
+          aria-label={t("movesPage.pagination")}
         >
           <button
             type="button"
@@ -258,7 +275,7 @@ function TurnBasedMoveCatalog({ game, dex }: { game: Game; dex: string }) {
 // with the turn-based branch above -- entirely separate component/data
 // source, not just a separate render branch of the same hooks, so the
 // two never risk cross-contaminating each other's filter state).
-function ZaMoveCatalog({ game, dex }: { game: Game; dex: string }) {
+function ZaMoveCatalog({ game, dex, descriptions }: { game: Game; dex: string; descriptions: Record<string, TooltipText> }) {
   const t = useTranslations();
   const tTypes = useTranslations("types");
   const moves: ZaMove[] = useMemo(() => zaMovesForGame(game), [game]);
@@ -273,6 +290,10 @@ function ZaMoveCatalog({ game, dex }: { game: Game; dex: string }) {
     for (const m of moves) set.add(m.type);
     return [...set].sort();
   }, [moves]);
+  const typeOptions: TypeSelectOption[] = useMemo(
+    () => [{ value: "all", label: t("dex.allTypes") }, ...presentTypes.map((ty) => ({ value: ty, label: tTypes.has(ty) ? tTypes(ty) : "???", type: ty }))],
+    [presentTypes, t, tTypes]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -324,14 +345,13 @@ function ZaMoveCatalog({ game, dex }: { game: Game; dex: string }) {
           className={`${fieldCls} w-full max-w-xs`}
           aria-label={t("dex.searchPlaceholder")}
         />
-        <select value={type} onChange={(e) => onType(e.target.value)} className={fieldCls} aria-label={t("dex.filterType")}>
-          <option value="all">{t("dex.allTypes")}</option>
-          {presentTypes.map((ty) => (
-            <option key={ty} value={ty}>
-              {tTypes.has(ty) ? tTypes(ty) : "???"}
-            </option>
-          ))}
-        </select>
+        <TypeSelect
+          value={type}
+          options={typeOptions}
+          ariaLabel={t("dex.filterType")}
+          className={`${fieldCls} flex items-center gap-2`}
+          onChange={onType}
+        />
         <select
           value={category}
           onChange={(e) => onCategory(e.target.value)}
@@ -383,14 +403,12 @@ function ZaMoveCatalog({ game, dex }: { game: Game; dex: string }) {
                 <tr key={m.id} className="text-ink">
                   <td className="py-2 pl-4 pr-4 font-mono tabular-nums text-ink-muted">{m.id}</td>
                   <td className="py-2 pr-4">
-                    <Link href={`/moves/${m.name}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
-                      {m.displayName}
-                    </Link>
+                    <MoveNameLink href={`/moves/${m.name}?game=${game.id}&dex=${dex}`} name={m.displayName} description={descriptions[m.name]} />
                   </td>
                   <td className="py-2 pr-4">
                     <TypeBadge type={m.type} />
                   </td>
-                  <td className="py-2 pr-4">{t(`damageClass.${m.category.toLowerCase()}`)}</td>
+                  <td className="py-2 pr-4"><CategoryBadge damageClass={m.category.toLowerCase() as "physical" | "special" | "status"} /></td>
                   <td className="py-2 pr-4 text-right font-mono tabular-nums">
                     {m.power === null ? (
                       emDash
@@ -416,7 +434,7 @@ function ZaMoveCatalog({ game, dex }: { game: Game; dex: string }) {
       )}
 
       {pages > 1 && (
-        <nav className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Pagination">
+        <nav className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label={t("movesPage.pagination")}>
           <button
             type="button"
             disabled={safePage === 1}

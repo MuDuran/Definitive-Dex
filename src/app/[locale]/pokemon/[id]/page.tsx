@@ -41,6 +41,9 @@ import {
   dlcTagForForm,
 } from "@/lib/forms";
 import { RecordArtwork } from "@/components/design-preview/RecordArtwork";
+// server-only: see moves/page.tsx's own comment on this import.
+import { abilityDescriptionsForGame, moveDescriptionsForGame } from "@/lib/descriptions";
+import { tooltipTextMap } from "@/lib/tooltip-text";
 
 type RecordPageProps = PreviewPageProps & {
   params: Promise<{ locale: string; id: string }>;
@@ -208,6 +211,31 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
     ),
   );
   const r = await getTranslations("preview.record");
+  // U6 item 6: computed here (server-only lib), handed down as plain data --
+  // AbilityList/BattleFormsSection/MoveTable never import descriptions.ts
+  // themselves. abilityDescriptionsForGame already returns {} for a game
+  // without abilities (gameHasAbilities(game) === false), so no extra gate
+  // is needed before passing it to AbilityList/BattleFormsSection below.
+  //
+  // Post-review fix: filtered down to only the ability names actually
+  // rendered on THIS page -- species abilities (`abilities`) plus
+  // mega/primal and battle-only form abilities (`battle.megas`/
+  // `battleOnly`'s own `.data.abilities`; Gigantamax never carries
+  // abilities, per BattleFormsSection.tsx) -- rather than handing every
+  // ability description for the whole game down to the client. The move
+  // map below is intentionally left unfiltered: MoveTable's rows come
+  // from a client-side PokeAPI fetch, so the server can't know ahead of
+  // time which moves it will render.
+  const renderedAbilityNames = new Set<string>();
+  for (const a of abilities ?? []) renderedAbilityNames.add(a.name);
+  for (const mega of battle.megas) for (const a of mega.data?.abilities ?? []) renderedAbilityNames.add(a.name);
+  for (const form of battleOnly) for (const a of form.data?.abilities ?? []) renderedAbilityNames.add(a.name);
+  const abilityDescriptions = Object.fromEntries(
+    Object.entries(
+      tooltipTextMap(abilityDescriptionsForGame(game), game, locale, (id) => t(`games.${id}`))
+    ).filter(([name]) => renderedAbilityNames.has(name))
+  );
+  const moveDescriptions = tooltipTextMap(moveDescriptionsForGame(game), game, locale, (id) => t(`games.${id}`));
   return (
     <PreviewShell game={game} dex={dex} activeFormSlug={resolved.slug}>
       <Link
@@ -397,7 +425,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           </div>
         </div>
         {gameHasAbilities(game) && abilities && abilities.length > 0 && (
-          <AbilityList abilities={abilities} />
+          <AbilityList abilities={abilities} descriptions={abilityDescriptions} />
         )}
         {game.id === "legends-za" && data?.abilities?.length === 0 && (
           <div className="rounded-2xl border border-line bg-surface p-6 text-sm text-ink-muted">
@@ -462,6 +490,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
             gameId={game.id}
             hasAbilities={gameHasAbilities(game)}
             locale={locale === "pt" ? "pt" : "en"}
+            descriptions={abilityDescriptions}
           />
         </section>
       )}
@@ -471,6 +500,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           game={game}
           activeFormSlug={resolved.slug}
           dex={dex}
+          descriptions={moveDescriptions}
         />
       </section>
     </PreviewShell>

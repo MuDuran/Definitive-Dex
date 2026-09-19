@@ -2,6 +2,12 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { MoveCatalog } from "@/components/gen/MoveCatalog";
 import { PreviewShell } from "@/components/design-preview/PreviewShell";
 import { previewContext, type PreviewPageProps } from "@/components/design-preview/context";
+// server-only: never import this module from a client component (see its
+// own header comment) -- this page and moveDescriptionsForGame's other
+// three callers (tms/page.tsx, pokemon/[id]/page.tsx, moves/[move]/page.tsx)
+// are the sole Part B consumers.
+import { moveDescriptionsForGame } from "@/lib/descriptions";
+import { tooltipTextMap } from "@/lib/tooltip-text";
 
 export async function generateMetadata({ params }: PreviewPageProps) {
   setRequestLocale((await params).locale);
@@ -22,13 +28,15 @@ export default async function PreviewMovesPage({ params, searchParams }: Preview
   setRequestLocale(locale);
   const { game, dex } = previewContext(await searchParams);
   const t = await getTranslations();
+  const tGames = await getTranslations("games");
   const p = await getTranslations("preview.moves");
+  const descriptions = tooltipTextMap(moveDescriptionsForGame(game), game, locale, (id) => tGames(id));
   return <PreviewShell game={game} dex={dex}>
     <div className="mb-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
       <p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{p("eyebrow")}</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">{p("title")}</h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{p("subtitle", { game: t(`games.${game.id}`) })}</p>
     </div>
-    <MoveCatalog key={game.id} game={game} dex={dex} />
+    <MoveCatalog key={game.id} game={game} dex={dex} descriptions={descriptions} />
   </PreviewShell>;
 }

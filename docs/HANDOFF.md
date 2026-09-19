@@ -941,6 +941,232 @@ verify:offline` yourself rather than trusting a number in this doc to
 stay accurate across a future change. Both numbers are kept current in
 `docs/DATA-SOURCES.md`'s U5 gate-counts section directly.
 
+## U6 — Game badge, official icons, ability/move tooltips (2026-09-19)
+
+Fable-planned from live user feedback on U4/U5's shipped UI (screenshots:
+the shell's game `<select>` sitting next to a redundant version toggle;
+type dropdowns rendering no icons; nothing showing an ability's or move's
+own description). Built in two handoffs under the Fable → Sonnet 5 →
+Opus 5 workflow: **Part A (data + assets)** then **Part B (UI)**.
+
+**Part A — data + assets.** New `src/lib/descriptions.ts`
+(`import "server-only"`) exposes `moveDescriptionsForGame(game)`,
+`abilityDescriptionsForGame(game)`, `moveDescription(name, game)` and
+`abilityDescription(name, game)`, each returning `{ text, from }` —
+`from` is the version group the text actually came from (equal to the
+requested game's own `versionGroupName` when native, a different one when
+the seeder fell back to a neighboring generation, `"legends-za"` for
+Z-A's own Bulbapedia text), the same truthful-fallback shape
+`FlavorText.tsx`'s `flavorVersionFallback` already established for
+Pokédex entries. Source data: `src/data/descriptions/moves/<vg>.json` (21
+turn-based version groups + `legends-za.json`, seeded from the local
+PokeAPI cache by `scripts/seed-descriptions.mjs` and from Bulbapedia by
+`scripts/seed-za-move-descriptions.mjs`) and
+`src/data/descriptions/abilities/<vg>.json` (15 version groups whose
+games have abilities). New `scripts/fetch-official-icons.mjs` pulled 21
+PNGs from Bulbapedia Archives — 18 type icons (60×60, colored tile +
+white symbol) to `public/type-icons/`, 3 category glyphs (50×40,
+white-on-transparent) to `public/category-icons/` — with provenance in
+`public/official-icons-manifest.json` and `docs/OFFICIAL-ICONS.md`. New
+gate `verify:descriptions` is the 20th (`npm run verify:all` is
+**20/20 gates** as of this milestone). Z-A's move-description fixtures
+are a compact per-page matched-lines fixture,
+`scripts/fixtures/za-move-descriptions-pages-2026-09-19.json`
+(340/340 moves, complete); see `docs/DATA-SOURCES.md`'s own
+"U6" section and `src/lib/descriptions.ts`'s header comment for the exact
+resolution rules and dataset shape — every number in this paragraph was
+read from Part A's own doc/code, not re-derived here.
+
+**Part B — UI.** Six changes, all in `src/components/design-preview/**`,
+`src/components/{TypeBadge,TypeSelect,CategoryBadge,Tooltip}.tsx`,
+`src/components/detail/{AbilityChip,AbilityList,BattleFormsSection,
+MoveTable}.tsx`, `src/components/gen/MoveCatalog.tsx`, five server pages
+and `scripts/verify-preview.mjs`:
+
+1. **Game badge.** `PreviewShell.tsx`'s old `<select>` (all 38 games) plus
+   its standalone Red/Blue-style version toggle are gone, replaced by one
+   `GameBadge` component: a cover thumbnail (same extension rule
+   `GameCatalog.tsx`'s own `Cover` uses, onError fallback to the game
+   name), the translated name, a generation line, version pills for a
+   paired game (`pairSiblingsOf`, unchanged `aria-current` and
+   `!== "base"` form-preserving href logic), and a `Link` back to `/`
+   (`preview.shell.changeGame`) — the library card IS the chooser now
+   (item 2 below). Hidden on `/` itself.
+2. **Library → Hub.** `GameCatalog.tsx`'s card `href` reverted from
+   `/pokedex?game=&dex=` (U4) to `/game?game=&dex=` — clicking a game now
+   opens the Hub, not the Pokédex grid directly, per the same-day
+   feedback. The inverted checks (`/game?` present, no `/pokedex?` card
+   href) replace the U4 originals in `verify-preview.mjs`.
+3. **Official type icons.** `TypeBadge.tsx` renders
+   `/type-icons/<type>.png` at 16px before the translated label (no icon
+   for the `???`-type). New `TypeSelect.tsx` is a from-scratch ARIA
+   listbox (button + `role="listbox"` popup, `aria-activedescendant`,
+   full keyboard support — arrows, Home/End, Enter/Escape, type-ahead —
+   outside-click close) with an icon on every real option, replacing
+   every native type `<select>`: both of `WeaknessGuide.tsx`'s pickers,
+   and the type filter in `FieldGuide.tsx`, `MachineCatalog.tsx` and both
+   branches of `MoveCatalog.tsx`. The old hand-drawn `TypeIcon.tsx` draft
+   is deleted.
+4. **Category icons.** New `CategoryBadge.tsx` — a pill colored from one
+   of three new `--color-cat-{physical,special,status}` tokens
+   (`globals.css`), carrying the white Physical/Special/Status glyph plus
+   the translated `damageClass.<class>` text — replaces every plain-text
+   category cell: `MoveCatalog.tsx` (both tables), `MoveTable.tsx`
+   (turn-based + both Z-A tables), `MachineCatalog.tsx`, and the
+   `moves/[move]` header.
+5. **Tooltip.** New `Tooltip.tsx` (client): a `role="tooltip"` popup that
+   opens on hover/focus, toggles on click/tap, closes on Escape/outside-
+   click/blur, flips below near the top of the viewport and clamps
+   horizontally so it never causes mobile overflow, with a module-level
+   singleton ensuring only one is ever open. Two render shapes: wrapping
+   an ability chip directly as its own trigger button (`AbilityList.tsx`,
+   `BattleFormsSection.tsx`'s mega/form ability chips — both stay server
+   components, handing each chip to a small new client child,
+   `AbilityChip.tsx`, which is the only place that touches Tooltip's
+   hooks), or, for a move name that's already a `Link`
+   (`MoveTable.tsx`, `MoveCatalog.tsx`, `MachineCatalog.tsx`), leaving the
+   Link untouched and adding an adjacent small ⓘ toggle button for touch
+   users, with hover/focus on the Link itself also opening the popup. The
+   footer note reads `preview.tooltip.textFrom` ("{game} text") whenever
+   the shown text's `from` differs from the game being viewed — naming
+   the SOURCE game, e.g. viewing Thunderbolt under Pokémon Red shows the
+   Pokémon Crystal text (red-blue's `from` resolves same-generation,
+   later-version-group-first, landing on crystal, not gold) with a
+   "Pokémon Crystal text" note — plus
+   `preview.tooltip.englishOnly` on the pt locale (PokeAPI/Bulbapedia
+   have no Portuguese ability/move text, same gap `FlavorText.tsx`
+   already discloses). `moves/[move]/page.tsx` shows its move's own
+   description inline in the header card instead (not a tooltip — the
+   page already exists to show one move's detail), reusing the same two
+   note keys.
+
+   Two implementation-time bugs surfaced live, both fixed before this
+   milestone was reported done. (1) `Tooltip.tsx`'s popup first rendered
+   `position: absolute` inside its own trigger's DOM position — clicking a
+   move's ⓘ inside `MoveTable.tsx`/`MoveCatalog.tsx`/`MachineCatalog.tsx`'s
+   `overflow-x-auto` table wrapper showed nothing at all. Per the CSS
+   overflow spec, setting `overflow-x` to anything but `visible` silently
+   forces the OTHER axis to compute as `auto` too, even when never set
+   explicitly — the wrapper was clipping the popup the instant it grew
+   past its own box. Fixed by portaling the popup into `document.body`
+   (`react-dom`'s `createPortal`) and positioning it `fixed` at
+   coordinates read from the trigger's own `getBoundingClientRect()`,
+   confirmed working afterward on every affected table. (2) The anchor-
+   measuring effect briefly caused "Maximum update depth exceeded":
+   `useIsOpen`'s returned setter was a new arrow function on every
+   render, and it sat in that effect's own dependency array, so the
+   effect re-ran on every render and called `setAnchor(<new object>)`
+   unconditionally whenever the popup was open — each call forcing
+   another render, forcing another effect run. Fixed with `useCallback`
+   (keyed on the stable per-instance `id` from `useId()`). Confirmed live
+   afterward, in a fresh tab, that the console stays clean while opening/
+   closing a tooltip repeatedly. A third, more minor fix: a mouse click on
+   the ⓘ/chip trigger also fires `onMouseEnter` first (the cursor has to
+   arrive before it can click), which already opened the popup via hover
+   by the time the click handler ran — a plain toggle there closed a
+   tooltip the SAME gesture had just opened, and it then stayed closed
+   until the mouse fully left and re-entered. Fixed by tracking hover
+   state in a ref and only letting the click handler actually toggle when
+   the input path wasn't already hover-driven (touch and keyboard both
+   still toggle normally; a mouse click while hovering is now a harmless
+   no-op, since hover/mouseleave already own open/close for that input).
+6. **Wiring.** New `src/lib/tooltip-text.ts` (`tooltipText`/
+   `tooltipTextMap`) turns a `Description` plus the current game/locale
+   into the plain `{ text, fromGame?, englishOnly? }` shape `Tooltip.tsx`
+   renders — resolving the source game via
+   `GAMES.find(g => g.versionGroupName === from)`, the same pattern
+   `FlavorText.tsx` already uses for its own fallback note. Every server
+   page computes its own map (`moveDescriptionsForGame`/
+   `abilityDescriptionsForGame`, or a single `moveDescription`/
+   `abilityDescription` lookup) and passes plain data down — no client
+   component anywhere imports `@/lib/descriptions` itself, gated by a new
+   `verify-preview.mjs` sweep exactly mirroring U5's own
+   `@/lib/learnset-index` sweep. Ability tooltips are wired only where
+   `gameHasAbilities(game)` — `abilityDescriptionsForGame` already
+   returns `{}` otherwise, so no extra guard was needed at the call
+   sites.
+
+`scripts/verify-preview.mjs` gained the full item-8 sweep from the plan:
+shell has no `<select`, the game badge links to `/` and is hidden on `/`,
+the inverted `GameCatalog` href checks, no `TypeIcon` import anywhere
+under `src/`, `TypeBadge` references `/type-icons/`, `CategoryBadge`
+referenced by `MoveCatalog` (≥2×), `MoveTable` (≥3×), `MachineCatalog`
+and the move page, `Tooltip` referenced (directly or via `AbilityChip`)
+by `AbilityList`, `BattleFormsSection`, `MoveTable`, `MoveCatalog` and
+`MachineCatalog`, no `"use client"` file importing `@/lib/descriptions`,
+and all 21 official icon files present on disk. Every new check was
+mutation-tested (introduce the defect, confirm FAIL, restore the byte-
+exact original, confirm PASS) during this milestone's implementation —
+including two pre-existing gaps the new sweep surfaced and fixed along
+the way: `MoveCatalog.tsx`'s two pagination `<nav>`s carried a hardcoded
+English `aria-label="Pagination"` (never checked before, since
+`MoveCatalog.tsx` lives outside the sweep's original `design-preview/**`
++ route-tree glob — now translated via a new `movesPage.pagination` key),
+and Part 2's `@/lib/forms`/`@/lib/exclusives`/raw-JSON import sweep read
+raw, non-comment-stripped source, so `MoveTable.tsx`'s own header comment
+explaining why it imports `@/lib/forms/registry` instead of `@/lib/forms`
+itself (in quotes, for readability) false-positived the moment that file
+joined the swept set — fixed by comment-stripping Part 2's source before
+testing, the same way Parts 6 and 8 already did for their own sweeps.
+`npm run verify:preview` runs **16,326 checks** (re-measured after a
+second Opus re-review round: up from 16,325 — the first round's N2–N9
+fixes and the `typeSelect.none` key removal, then a second-round fix,
+C1, that also added one new check — see below), `npm run verify:offline`
+stays **20/20 gates** green (**21,322 checks run**, summed from each
+gate's own line — see `docs/DATA-SOURCES.md`'s "Gate ordinals and
+counts" section); `npm run lint`, `npx tsc --noEmit`, `npm run build`
+and `git diff --check` all re-run clean.
+
+**Second Opus re-review round, post this milestone's first pass.** C1
+(blocking): the N9 `activeIndex`-reset fix above originally joined
+`options`' values with `"\u0000"` as an unambiguous separator, but the
+literal 6-character JS escape sequence never made it into
+`TypeSelect.tsx` — the file-editing tool interpreted `\u0000` as an
+actual NUL (0x00) code point and wrote that single raw byte into the
+source instead, which made git treat the whole file as a binary blob
+(`git diff --stat` printed `Bin` rather than a line count). Fixed by
+replacing the join with `JSON.stringify(options.map((o) => o.value))`
+(unambiguous without relying on any separator character at all).
+Verified with `git diff --no-index --stat /dev/null
+src/components/TypeSelect.tsx` (now a normal text diff) and a
+whole-repo scan confirming no text file (`.ts`/`.tsx`/`.md`/`.mjs`/
+`.json`/`.css`) contains a raw NUL byte anywhere. `verify-preview.mjs`
+gained a new permanent check for this class of bug: every `.ts`/`.tsx`/
+`.css`/`.json` file under `src/**` is read as a raw byte buffer and
+checked for any byte below 0x20 other than tab/LF/CR; mutation-tested
+by inserting a NUL byte into `TypeSelect.tsx` (FAIL, with the exact
+file/offset/byte value reported) and restoring it byte-exact from a
+sha256 backup (PASS). The same tool-encoding mistake recurred three
+more times while writing this fix up in PROSE (each time the escape
+sequence was spelled out in backticks to describe the bug): once in
+`scripts/verify-preview.mjs`'s own new header comment for this check
+(three separate NUL bytes), once in `docs/DATA-SOURCES.md`'s "Gate
+ordinals and counts" paragraph (one NUL byte), and once in this very
+paragraph's own first draft (three NUL bytes) — all outside `src/**`,
+so none were caught by the new gate check itself; a dedicated
+whole-repo scan (every `.md`/`.mjs`/`.ts`/`.tsx`/`.json`/`.css` file,
+not just `src/**`) found and fixed all of them byte-for-byte before
+this work was reported done.
+
+Browser-verified in both locales (fresh tab per console check, no
+React warnings/app errors): the badge (cover + name + version pills +
+"Change game", no `<select>`) renders on `/pokedex`, `/game`, `/moves`,
+`/type-chart`, `/tms` and `/pokemon/25`, and is absent on `/`; a library
+card opens `/game?…`; `/type-chart`'s two listboxes show an icon per
+option, are fully keyboard-operable, and choosing Grass updates the
+chart live; type pills show their icon everywhere; category pills show
+icon + text on `/moves`, `/tms`, `/pokemon/25`'s move table and
+`/moves/thunderbolt`; hovering "Intimidate" on
+`/pokemon/58?game=heartgold&dex=updated-johto` shows the HGSS text;
+hovering Thunderbolt under `/pokemon/25?game=red&dex=kanto` shows the
+Pokémon Crystal text with the "Pokémon Crystal text" note (the rendered
+string, per `preview.tooltip.textFrom`'s `"{game} text"` template — not
+"text from Pokémon Crystal"); the same move
+under `/pokemon/25?game=legends-za&dex=lumiose-city` shows the Bulbapedia
+Z-A text; Tab opens a trigger, Escape closes it; at a mobile viewport,
+tapping the ⓘ toggles the popup with no horizontal overflow; the pt
+locale shows the English-only note on every ability/move tooltip.
+
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
@@ -1317,6 +1543,16 @@ move to see which Pokémon learn it" (U4 feedback item 8) is now live.
   structural check.
 - Needs its own plan file (Fable) before implementation starts; not part
   of U4's scope or files.
+
+### U6 — shipped (2026-09-19) — see "U6 — Game badge, official icons, ability/move tooltips" below
+
+Planned directly into its own Fable plan file (not sketched in this doc
+under an earlier milestone's "Remaining work" bullets the way U5 was).
+User feedback on U4/U5's shipped UI (the game `<select>` sitting next to
+a redundant version toggle; type dropdowns with no icons; no way to see
+an ability's or move's description without leaving the page) drove six
+decisions, all live now: **Next** — U7 has no plan file yet as of this
+writing.
 
 ### Phase 2 — Gens IV–IX, all games
 

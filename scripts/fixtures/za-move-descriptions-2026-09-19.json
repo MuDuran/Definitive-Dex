@@ -1,0 +1,2730 @@
+{
+  "source": "Bulbapedia per-move page Description sections, MediaWiki API action=query prop=revisions, fetched 2026-09-19",
+  "fetchedAt": "2026-09-19",
+  "totalBaseMoves": 340,
+  "found": 340,
+  "missing": 0,
+  "missingMoves": [],
+  "entries": [
+    {
+      "name": "comet-punch",
+      "displayName": "Comet Punch",
+      "pageTitle": "Comet Punch (move)",
+      "revid": 4631943,
+      "found": true,
+      "text": "The user attacks with a flurry of five punches, one after the other."
+    },
+    {
+      "name": "pay-day",
+      "displayName": "Pay Day",
+      "pageTitle": "Pay Day (move)",
+      "revid": 4623162,
+      "found": true,
+      "text": "The user attacks by hurling coins at targets. If a target is successfully struck, you will earn money."
+    },
+    {
+      "name": "fire-punch",
+      "displayName": "Fire Punch",
+      "pageTitle": "Fire Punch (move)",
+      "revid": 4628157,
+      "found": true,
+      "text": "The user attacks with a fiery punch. This may also leave targets with a burn."
+    },
+    {
+      "name": "ice-punch",
+      "displayName": "Ice Punch",
+      "pageTitle": "Ice Punch (move)",
+      "revid": 4631355,
+      "found": true,
+      "text": "The user attacks with an icy punch. This may also leave targets frozen."
+    },
+    {
+      "name": "thunder-punch",
+      "displayName": "Thunder Punch",
+      "pageTitle": "Thunder Punch (move)",
+      "revid": 4628620,
+      "found": true,
+      "text": "The user attacks with an electrified punch. This may also leave targets paralyzed."
+    },
+    {
+      "name": "razor-wind",
+      "displayName": "Razor Wind",
+      "pageTitle": "Razor Wind (move)",
+      "revid": 4617071,
+      "found": true,
+      "text": "The user attacks with numerous blades of wind. This move has a heightened chance of landing a critical hit, but it takes some time to carry out."
+    },
+    {
+      "name": "swords-dance",
+      "displayName": "Swords Dance",
+      "pageTitle": "Swords Dance (move)",
+      "revid": 4628577,
+      "found": true,
+      "text": "The user boosts its Attack stat for a while by performing a frenetic dance."
+    },
+    {
+      "name": "gust",
+      "displayName": "Gust",
+      "pageTitle": "Gust (move)",
+      "revid": 4623072,
+      "found": true,
+      "text": "The user attacks by using its wings to whip up a gust of wind to launch at targets."
+    },
+    {
+      "name": "wing-attack",
+      "displayName": "Wing Attack",
+      "pageTitle": "Wing Attack (move)",
+      "revid": 4622865,
+      "found": true,
+      "text": "The user attacks by spreading its imposing wings wide and slamming them into targets."
+    },
+    {
+      "name": "whirlwind",
+      "displayName": "Whirlwind",
+      "pageTitle": "Whirlwind (move)",
+      "revid": 4630656,
+      "found": true,
+      "text": "The user creates a strong wind to drive targets back a good distance."
+    },
+    {
+      "name": "fly",
+      "displayName": "Fly",
+      "pageTitle": "Fly (move)",
+      "revid": 4630661,
+      "found": true,
+      "text": "The user attacks by disappearing high into the sky for a short time, then swooping back down."
+    },
+    {
+      "name": "vine-whip",
+      "displayName": "Vine Whip",
+      "pageTitle": "Vine Whip (move)",
+      "revid": 4622899,
+      "found": true,
+      "text": "The user attacks by striking targets with slender, whiplike vines."
+    },
+    {
+      "name": "headbutt",
+      "displayName": "Headbutt",
+      "pageTitle": "Headbutt (move)",
+      "revid": 4624065,
+      "found": true,
+      "text": "The user attacks by leaning forward and charging headfirst into targets. This may also make targets flinch."
+    },
+    {
+      "name": "tackle",
+      "displayName": "Tackle",
+      "pageTitle": "Tackle (move)",
+      "revid": 4623174,
+      "found": true,
+      "text": "The user attacks by charging forward and slamming into targets with its whole body."
+    },
+    {
+      "name": "body-slam",
+      "displayName": "Body Slam",
+      "pageTitle": "Body Slam (move)",
+      "revid": 4628025,
+      "found": true,
+      "text": "The user attacks by dropping onto targets with its full body weight. This may also leave targets paralyzed."
+    },
+    {
+      "name": "take-down",
+      "displayName": "Take Down",
+      "pageTitle": "Take Down (move)",
+      "revid": 4630116,
+      "found": true,
+      "text": "The user attacks by slamming into targets in an all-out charge. The user will also take some damage."
+    },
+    {
+      "name": "double-edge",
+      "displayName": "Double-Edge",
+      "pageTitle": "Double-Edge (move)",
+      "revid": 4628116,
+      "found": true,
+      "text": "The user attacks with a reckless, all-out charge. The user will also take some damage."
+    },
+    {
+      "name": "tail-whip",
+      "displayName": "Tail Whip",
+      "pageTitle": "Tail Whip (move)",
+      "revid": 4623025,
+      "found": true,
+      "text": "The user wags its tail cutely to make targets less wary, which lowers their Defense stats for a short time."
+    },
+    {
+      "name": "poison-sting",
+      "displayName": "Poison Sting",
+      "pageTitle": "Poison Sting (move)",
+      "revid": 4614766,
+      "found": true,
+      "text": "The user attacks by stabbing targets with a poisonous stinger. This may also leave targets poisoned."
+    },
+    {
+      "name": "pin-missile",
+      "displayName": "Pin Missile",
+      "pageTitle": "Pin Missile (move)",
+      "revid": 4628373,
+      "found": true,
+      "text": "The user attacks by shooting out five sharp spikes, one after the other."
+    },
+    {
+      "name": "leer",
+      "displayName": "Leer",
+      "pageTitle": "Leer (move)",
+      "revid": 4623919,
+      "found": true,
+      "text": "The user frightens targets with an intimidating leer, which lowers their Defense stats for a short time."
+    },
+    {
+      "name": "bite",
+      "displayName": "Bite",
+      "pageTitle": "Bite (move)",
+      "revid": 4629858,
+      "found": true,
+      "text": "The user attacks by biting targets with viciously sharp fangs. This may also make targets flinch."
+    },
+    {
+      "name": "growl",
+      "displayName": "Growl",
+      "pageTitle": "Growl (move)",
+      "revid": 4623000,
+      "found": true,
+      "text": "The user growls endearingly to make targets less wary, which lowers their Attack stats for a short time."
+    },
+    {
+      "name": "roar",
+      "displayName": "Roar",
+      "pageTitle": "Roar (move)",
+      "revid": 4628438,
+      "found": true,
+      "text": "The user lets out a mighty roar, which startles targets and drives them back a good distance."
+    },
+    {
+      "name": "sing",
+      "displayName": "Sing",
+      "pageTitle": "Sing (move)",
+      "revid": 4629063,
+      "found": true,
+      "text": "The user sings with a beautiful, soothing voice to make targets drowsy."
+    },
+    {
+      "name": "supersonic",
+      "displayName": "Supersonic",
+      "pageTitle": "Supersonic (move)",
+      "revid": 4540966,
+      "found": true,
+      "text": "The user generates peculiar sound waves that will leave targets confused."
+    },
+    {
+      "name": "ember",
+      "displayName": "Ember",
+      "pageTitle": "Ember (move)",
+      "revid": 4632673,
+      "found": true,
+      "text": "The user attacks by shooting out small flames. This may also leave targets with a burn."
+    },
+    {
+      "name": "flamethrower",
+      "displayName": "Flamethrower",
+      "pageTitle": "Flamethrower (move)",
+      "revid": 4628163,
+      "found": true,
+      "text": "The user attacks with a stream of fierce flames. This may also leave targets with a burn."
+    },
+    {
+      "name": "mist",
+      "displayName": "Mist",
+      "pageTitle": "Mist (move)",
+      "revid": 4626016,
+      "found": true,
+      "text": "The user cloaks the area in a white mist. Pokémon within the mist cannot have their stats lowered by opponents."
+    },
+    {
+      "name": "water-gun",
+      "displayName": "Water Gun",
+      "pageTitle": "Water Gun (move)",
+      "revid": 4622919,
+      "found": true,
+      "text": "The user attacks by blasting targets with a forceful shot of water."
+    },
+    {
+      "name": "hydro-pump",
+      "displayName": "Hydro Pump",
+      "pageTitle": "Hydro Pump (move)",
+      "revid": 4628250,
+      "found": true,
+      "text": "The user attacks by blasting targets with a huge volume of water launched under great pressure."
+    },
+    {
+      "name": "surf",
+      "displayName": "Surf",
+      "pageTitle": "Surf (move)",
+      "revid": 4628571,
+      "found": true,
+      "text": "The user attacks by swamping a wide area with a giant wave."
+    },
+    {
+      "name": "ice-beam",
+      "displayName": "Ice Beam",
+      "pageTitle": "Ice Beam (move)",
+      "revid": 4628279,
+      "found": true,
+      "text": "The user attacks by shooting out a beam of icy-cold energy. This may also leave targets frozen."
+    },
+    {
+      "name": "blizzard",
+      "displayName": "Blizzard",
+      "pageTitle": "Blizzard (move)",
+      "revid": 4627954,
+      "found": true,
+      "text": "The user attacks by blasting targets with a howling blizzard. This may also leave targets frozen."
+    },
+    {
+      "name": "psybeam",
+      "displayName": "Psybeam",
+      "pageTitle": "Psybeam (move)",
+      "revid": 4623023,
+      "found": true,
+      "text": "The user attacks by shooting targets with a peculiar ray. This may also leave targets confused."
+    },
+    {
+      "name": "bubble-beam",
+      "displayName": "Bubble Beam",
+      "pageTitle": "Bubble Beam (move)",
+      "revid": 4624383,
+      "found": true,
+      "text": "The user attacks by shooting out a blast of bubbles. This may also make targets move more slowly."
+    },
+    {
+      "name": "hyper-beam",
+      "displayName": "Hyper Beam",
+      "pageTitle": "Hyper Beam (move)",
+      "revid": 4628275,
+      "found": true,
+      "text": "The user attacks by shooting a powerful beam at targets. The recoil will leave the user unable to move for a short time."
+    },
+    {
+      "name": "peck",
+      "displayName": "Peck",
+      "pageTitle": "Peck (move)",
+      "revid": 4623111,
+      "found": true,
+      "text": "The user attacks by jabbing targets with a sharply pointed beak or horn."
+    },
+    {
+      "name": "absorb",
+      "displayName": "Absorb",
+      "pageTitle": "Absorb (move)",
+      "revid": 4620914,
+      "found": true,
+      "text": "The user attacks by draining targets of their nutrients. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "leech-seed",
+      "displayName": "Leech Seed",
+      "pageTitle": "Leech Seed (move)",
+      "revid": 4628309,
+      "found": true,
+      "text": "The user plants seeds that will slowly but continually absorb HP from targets and restore the user's HP."
+    },
+    {
+      "name": "growth",
+      "displayName": "Growth",
+      "pageTitle": "Growth (move)",
+      "revid": 4632394,
+      "found": true,
+      "text": "The user boosts its Attack and Sp. Atk stats for a short time by prompting its body to grow all at once."
+    },
+    {
+      "name": "razor-leaf",
+      "displayName": "Razor Leaf",
+      "pageTitle": "Razor Leaf (move)",
+      "revid": 4622855,
+      "found": true,
+      "text": "The user attacks by launching leaves to slice up targets. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "solar-beam",
+      "displayName": "Solar Beam",
+      "pageTitle": "Solar Beam (move)",
+      "revid": 4631698,
+      "found": true,
+      "text": "The user attacks by gathering a great deal of light and then shooting it at targets. This move takes some time to carry out."
+    },
+    {
+      "name": "poison-powder",
+      "displayName": "Poison Powder",
+      "pageTitle": "Poison Powder (move)",
+      "revid": 4625922,
+      "found": true,
+      "text": "The user scatters a cloud of poisonous powder that leaves targets poisoned."
+    },
+    {
+      "name": "stun-spore",
+      "displayName": "Stun Spore",
+      "pageTitle": "Stun Spore (move)",
+      "revid": 4626046,
+      "found": true,
+      "text": "The user scatters a cloud of numbing powder that leaves targets paralyzed."
+    },
+    {
+      "name": "sleep-powder",
+      "displayName": "Sleep Powder",
+      "pageTitle": "Sleep Powder (move)",
+      "revid": 4625924,
+      "found": true,
+      "text": "The user scatters a cloud of soporific powder that leaves targets drowsy."
+    },
+    {
+      "name": "petal-dance",
+      "displayName": "Petal Dance",
+      "pageTitle": "Petal Dance (move)",
+      "revid": 4628372,
+      "found": true,
+      "text": "The user attacks by scattering petals in three waves, one after another. The user then becomes confused."
+    },
+    {
+      "name": "string-shot",
+      "displayName": "String Shot",
+      "pageTitle": "String Shot (move)",
+      "revid": 4590698,
+      "found": true,
+      "text": "The user spits out strings of silk, which wrap around targets and make them move more slowly for a short time."
+    },
+    {
+      "name": "fire-spin",
+      "displayName": "Fire Spin",
+      "pageTitle": "Fire Spin (move)",
+      "revid": 4628158,
+      "found": true,
+      "text": "The user summons a fierce vortex of fire to surround targets. Opponents within the vortex will take continual damage."
+    },
+    {
+      "name": "thunder-shock",
+      "displayName": "Thunder Shock",
+      "pageTitle": "Thunder Shock (move)",
+      "revid": 4623816,
+      "found": true,
+      "text": "The user attacks with a jolt of electricity. This may also leave targets paralyzed."
+    },
+    {
+      "name": "thunderbolt",
+      "displayName": "Thunderbolt",
+      "pageTitle": "Thunderbolt (move)",
+      "revid": 4628623,
+      "found": true,
+      "text": "The user attacks with a strong electric blast. This may also leave targets paralyzed."
+    },
+    {
+      "name": "thunder-wave",
+      "displayName": "Thunder Wave",
+      "pageTitle": "Thunder Wave (move)",
+      "revid": 4628621,
+      "found": true,
+      "text": "The user launches a weak jolt of electricity to leave targets paralyzed."
+    },
+    {
+      "name": "thunder",
+      "displayName": "Thunder",
+      "pageTitle": "Thunder (move)",
+      "revid": 4632496,
+      "found": true,
+      "text": "The user attacks by dropping a wicked thunderbolt. This may also leave targets paralyzed."
+    },
+    {
+      "name": "rock-throw",
+      "displayName": "Rock Throw",
+      "pageTitle": "Rock Throw (move)",
+      "revid": 4614385,
+      "found": true,
+      "text": "The user attacks by picking up a small rock and throwing it at targets."
+    },
+    {
+      "name": "earthquake",
+      "displayName": "Earthquake",
+      "pageTitle": "Earthquake (move)",
+      "revid": 4628131,
+      "found": true,
+      "text": "The user attacks by setting off an earthquake that strikes a wide area."
+    },
+    {
+      "name": "fissure",
+      "displayName": "Fissure",
+      "pageTitle": "Fissure (move)",
+      "revid": 4614529,
+      "found": true,
+      "text": "The user attacks by opening up a large fissure in the ground and dropping targets in. This move takes a great deal of time to carry out."
+    },
+    {
+      "name": "dig",
+      "displayName": "Dig",
+      "pageTitle": "Dig (move)",
+      "revid": 4630594,
+      "found": true,
+      "text": "The user attacks by disappearing underground for a short time, then surfacing to strike targets."
+    },
+    {
+      "name": "toxic",
+      "displayName": "Toxic",
+      "pageTitle": "Toxic (move)",
+      "revid": 4631298,
+      "found": true,
+      "text": "The user badly poisons targets. The poison's damage worsens over time."
+    },
+    {
+      "name": "confusion",
+      "displayName": "Confusion",
+      "pageTitle": "Confusion (move)",
+      "revid": 4622974,
+      "found": true,
+      "text": "The user attacks by directing a weak telekinetic force toward targets. This may also leave targets confused."
+    },
+    {
+      "name": "psychic",
+      "displayName": "Psychic",
+      "pageTitle": "Psychic (move)",
+      "revid": 4628388,
+      "found": true,
+      "text": "The user attacks by directing a strong telekinetic force toward targets. This may also lower targets' Sp. Def stats."
+    },
+    {
+      "name": "hypnosis",
+      "displayName": "Hypnosis",
+      "pageTitle": "Hypnosis (move)",
+      "revid": 4630591,
+      "found": true,
+      "text": "The user employs hypnotic suggestion to make targets drowsy."
+    },
+    {
+      "name": "agility",
+      "displayName": "Agility",
+      "pageTitle": "Agility (move)",
+      "revid": 4627972,
+      "found": true,
+      "text": "The user relaxes its muscles to make its body feel lighter, increasing the user's movement speed for a short time."
+    },
+    {
+      "name": "quick-attack",
+      "displayName": "Quick Attack",
+      "pageTitle": "Quick Attack (move)",
+      "revid": 4628396,
+      "found": true,
+      "text": "The user attacks by lunging toward targets with blinding speed."
+    },
+    {
+      "name": "teleport",
+      "displayName": "Teleport",
+      "pageTitle": "Teleport (move)",
+      "revid": 4623084,
+      "found": true,
+      "text": "The user teleports back to its Trainer."
+    },
+    {
+      "name": "mimic",
+      "displayName": "Mimic",
+      "pageTitle": "Mimic (move)",
+      "revid": 4624131,
+      "found": true,
+      "text": "The user attacks by mimicking the last move that a target used, unleashing that same move back upon it."
+    },
+    {
+      "name": "screech",
+      "displayName": "Screech",
+      "pageTitle": "Screech (move)",
+      "revid": 4628448,
+      "found": true,
+      "text": "The user emits a horrible screech that makes targets reflexively want to cover their ears. This lowers their Defense stats for a while."
+    },
+    {
+      "name": "double-team",
+      "displayName": "Double Team",
+      "pageTitle": "Double Team (move)",
+      "revid": 4627440,
+      "found": true,
+      "text": "The user moves so quickly that it creates illusory copies of itself, allowing the user to evade incoming attacks."
+    },
+    {
+      "name": "recover",
+      "displayName": "Recover",
+      "pageTitle": "Recover (move)",
+      "revid": 4628424,
+      "found": true,
+      "text": "The user restores its own HP through cellular regeneration."
+    },
+    {
+      "name": "harden",
+      "displayName": "Harden",
+      "pageTitle": "Harden (move)",
+      "revid": 4628069,
+      "found": true,
+      "text": "The user boosts its Defense stat for a short time by tensing its muscles to stiffen its body."
+    },
+    {
+      "name": "smokescreen",
+      "displayName": "Smokescreen",
+      "pageTitle": "Smokescreen (move)",
+      "revid": 4623007,
+      "found": true,
+      "text": "The user cloaks the area in a cloud of smoke or ink. Those within the cloud will be undetectable to wild Pokémon."
+    },
+    {
+      "name": "confuse-ray",
+      "displayName": "Confuse Ray",
+      "pageTitle": "Confuse Ray (move)",
+      "revid": 4628084,
+      "found": true,
+      "text": "The user shines a sinister ray at targets, leaving them confused."
+    },
+    {
+      "name": "light-screen",
+      "displayName": "Light Screen",
+      "pageTitle": "Light Screen (move)",
+      "revid": 4628310,
+      "found": true,
+      "text": "The user constructs a wondrous wall of light that will reduce damage taken from special moves for a while. This effect continues even if the user is switched out."
+    },
+    {
+      "name": "haze",
+      "displayName": "Haze",
+      "pageTitle": "Haze (move)",
+      "revid": 4629202,
+      "found": true,
+      "text": "The user cloaks the area in a dark haze. Pokémon touched by the haze will have their stat changes reverted."
+    },
+    {
+      "name": "reflect",
+      "displayName": "Reflect",
+      "pageTitle": "Reflect (move)",
+      "revid": 4628431,
+      "found": true,
+      "text": "The user constructs a wondrous wall of light that will reduce damage taken from physical moves for a while. This effect continues even if the user is switched out."
+    },
+    {
+      "name": "focus-energy",
+      "displayName": "Focus Energy",
+      "pageTitle": "Focus Energy (move)",
+      "revid": 4628185,
+      "found": true,
+      "text": "The user takes a deep breath and focuses, increasing the chance of its attacks landing critical hits for a while."
+    },
+    {
+      "name": "metronome",
+      "displayName": "Metronome",
+      "pageTitle": "Metronome (move)",
+      "revid": 4630616,
+      "found": true,
+      "text": "The user waggles a finger and stimulates its brain to unleash a random move from among the many moves that exist."
+    },
+    {
+      "name": "self-destruct",
+      "displayName": "Self-Destruct",
+      "pageTitle": "Self-Destruct (move)",
+      "revid": 4628465,
+      "found": true,
+      "text": "The user emits explosive force, causing damage across a wide area. The user faints after using this move."
+    },
+    {
+      "name": "lick",
+      "displayName": "Lick",
+      "pageTitle": "Lick (move)",
+      "revid": 4623069,
+      "found": true,
+      "text": "The user attacks by licking targets with a long tongue. This may also leave targets paralyzed."
+    },
+    {
+      "name": "fire-blast",
+      "displayName": "Fire Blast",
+      "pageTitle": "Fire Blast (move)",
+      "revid": 4628153,
+      "found": true,
+      "text": "The user attacks with an intense blast of all-consuming fire. This may also leave targets with a burn."
+    },
+    {
+      "name": "waterfall",
+      "displayName": "Waterfall",
+      "pageTitle": "Waterfall (move)",
+      "revid": 4628605,
+      "found": true,
+      "text": "The user attacks by charging at targets with incredible momentum. This may also make targets flinch."
+    },
+    {
+      "name": "swift",
+      "displayName": "Swift",
+      "pageTitle": "Swift (move)",
+      "revid": 4631295,
+      "found": true,
+      "text": "The user attacks by firing star-shaped rays at targets."
+    },
+    {
+      "name": "skull-bash",
+      "displayName": "Skull Bash",
+      "pageTitle": "Skull Bash (move)",
+      "revid": 4624074,
+      "found": true,
+      "text": "The user boosts its Defense stat for a short time by tucking its head in, then attacks by ramming into targets. This move takes some time to carry out."
+    },
+    {
+      "name": "amnesia",
+      "displayName": "Amnesia",
+      "pageTitle": "Amnesia (move)",
+      "revid": 4627976,
+      "found": true,
+      "text": "The user boosts its Sp. Def stat for a while by temporarily emptying its mind to forget all concerns."
+    },
+    {
+      "name": "glare",
+      "displayName": "Glare",
+      "pageTitle": "Glare (move)",
+      "revid": 4614691,
+      "found": true,
+      "text": "The user intimidates targets with a frightful glare that will leave them paralyzed."
+    },
+    {
+      "name": "dream-eater",
+      "displayName": "Dream Eater",
+      "pageTitle": "Dream Eater (move)",
+      "revid": 4627224,
+      "found": true,
+      "text": "The user attacks by eating the dreams of drowsy targets. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "leech-life",
+      "displayName": "Leech Life",
+      "pageTitle": "Leech Life (move)",
+      "revid": 4628308,
+      "found": true,
+      "text": "The user attacks by draining targets of their blood. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "sky-attack",
+      "displayName": "Sky Attack",
+      "pageTitle": "Sky Attack (move)",
+      "revid": 4628488,
+      "found": true,
+      "text": "The user attacks with a powered-up dive. This move has a heightened chance of landing a critical hit and may also make targets flinch, but it takes some time to carry out."
+    },
+    {
+      "name": "spore",
+      "displayName": "Spore",
+      "pageTitle": "Spore (move)",
+      "revid": 4625925,
+      "found": true,
+      "text": "The user scatters bursts of sleep-inducing spores around itself to make targets drowsy."
+    },
+    {
+      "name": "splash",
+      "displayName": "Splash",
+      "pageTitle": "Splash (move)",
+      "revid": 4623175,
+      "found": true,
+      "text": "The user flops around instead of attacking. This move has no effect at all..."
+    },
+    {
+      "name": "acid-armor",
+      "displayName": "Acid Armor",
+      "pageTitle": "Acid Armor (move)",
+      "revid": 4627966,
+      "found": true,
+      "text": "The user boosts its Defense stat for a while by altering its cellular structure to become liquefied."
+    },
+    {
+      "name": "explosion",
+      "displayName": "Explosion",
+      "pageTitle": "Explosion (move)",
+      "revid": 4628013,
+      "found": true,
+      "text": "The user emits tremendous explosive force, causing damage across a wide area. The user faints after using this move."
+    },
+    {
+      "name": "bonemerang",
+      "displayName": "Bonemerang",
+      "pageTitle": "Bonemerang (move)",
+      "revid": 4608932,
+      "found": true,
+      "text": "The user attacks by throwing the bone it holds two times, one after the other."
+    },
+    {
+      "name": "rock-slide",
+      "displayName": "Rock Slide",
+      "pageTitle": "Rock Slide (move)",
+      "revid": 4630702,
+      "found": true,
+      "text": "The user attacks by hurling large boulders. This may also make targets flinch."
+    },
+    {
+      "name": "conversion",
+      "displayName": "Conversion",
+      "pageTitle": "Conversion (move)",
+      "revid": 4616234,
+      "found": true,
+      "text": "The user changes its type to become the same type as the move at the top of the list of moves it knows."
+    },
+    {
+      "name": "tri-attack",
+      "displayName": "Tri Attack",
+      "pageTitle": "Tri Attack (move)",
+      "revid": 4628598,
+      "found": true,
+      "text": "The user attacks with three beams. This may also leave targets burned, frozen, or paralyzed."
+    },
+    {
+      "name": "super-fang",
+      "displayName": "Super Fang",
+      "pageTitle": "Super Fang (move)",
+      "revid": 4628566,
+      "found": true,
+      "text": "The user attacks by chomping down on targets with its sharp incisors or front fangs. The damage dealt by this move depends on targets' HP."
+    },
+    {
+      "name": "slash",
+      "displayName": "Slash",
+      "pageTitle": "Slash (move)",
+      "revid": 4627918,
+      "found": true,
+      "text": "The user attacks by slashing with claws, scythes, or the like. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "substitute",
+      "displayName": "Substitute",
+      "pageTitle": "Substitute (move)",
+      "revid": 4625930,
+      "found": true,
+      "text": "The user sacrifices a small amount of HP to create a substitute for itself."
+    },
+    {
+      "name": "flame-wheel",
+      "displayName": "Flame Wheel",
+      "pageTitle": "Flame Wheel (move)",
+      "revid": 4623089,
+      "found": true,
+      "text": "The user attacks by charging forward while wrapped in flames. This may also leave targets with a burn."
+    },
+    {
+      "name": "curse",
+      "displayName": "Curse",
+      "pageTitle": "Curse (move)",
+      "revid": 4632446,
+      "found": true,
+      "text": "The user boosts its Attack and Defense stats in exchange for lowering its movement speed for a short time. When Ghost types use this move, the effect is different."
+    },
+    {
+      "name": "conversion-2",
+      "displayName": "Conversion 2",
+      "pageTitle": "Conversion 2 (move)",
+      "revid": 4605665,
+      "found": true,
+      "text": "The user changes its type to make itself resistant to the type of the move its target used last."
+    },
+    {
+      "name": "protect",
+      "displayName": "Protect",
+      "pageTitle": "Protect (move)",
+      "revid": 4630610,
+      "found": true,
+      "text": "The user takes on a protective stance that prevents incoming attacks from landing."
+    },
+    {
+      "name": "mach-punch",
+      "displayName": "Mach Punch",
+      "pageTitle": "Mach Punch (move)",
+      "revid": 4628326,
+      "found": true,
+      "text": "The user attacks by throwing a punch with blinding speed."
+    },
+    {
+      "name": "sludge-bomb",
+      "displayName": "Sludge Bomb",
+      "pageTitle": "Sludge Bomb (move)",
+      "revid": 4628493,
+      "found": true,
+      "text": "The user attacks by hurling unsanitary sludge at targets. This may also leave targets poisoned."
+    },
+    {
+      "name": "spikes",
+      "displayName": "Spikes",
+      "pageTitle": "Spikes (move)",
+      "revid": 4630619,
+      "found": true,
+      "text": "The user lays a trap of sharp spikes in front of itself. The spikes will damage susceptible opposing Pokémon that make contact with them."
+    },
+    {
+      "name": "zap-cannon",
+      "displayName": "Zap Cannon",
+      "pageTitle": "Zap Cannon (move)",
+      "revid": 4628420,
+      "found": true,
+      "text": "The user attacks by firing an electric blast like a cannon. This also leaves targets paralyzed without fail."
+    },
+    {
+      "name": "perish-song",
+      "displayName": "Perish Song",
+      "pageTitle": "Perish Song (move)",
+      "revid": 4628369,
+      "found": true,
+      "text": "Any Pokémon that hears this song will faint after a while, unless they switch out of battle."
+    },
+    {
+      "name": "icy-wind",
+      "displayName": "Icy Wind",
+      "pageTitle": "Icy Wind (move)",
+      "revid": 4628290,
+      "found": true,
+      "text": "The user attacks with a gust of chilled air. This also makes targets move more slowly for a short time."
+    },
+    {
+      "name": "detect",
+      "displayName": "Detect",
+      "pageTitle": "Detect (move)",
+      "revid": 4628101,
+      "found": true,
+      "text": "The user takes on a protective stance that prevents incoming attacks from landing."
+    },
+    {
+      "name": "outrage",
+      "displayName": "Outrage",
+      "pageTitle": "Outrage (move)",
+      "revid": 4628364,
+      "found": true,
+      "text": "The user attacks in a furious rampage, then becomes confused."
+    },
+    {
+      "name": "giga-drain",
+      "displayName": "Giga Drain",
+      "pageTitle": "Giga Drain (move)",
+      "revid": 4628195,
+      "found": true,
+      "text": "The user attacks by draining targets of their nutrients. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "endure",
+      "displayName": "Endure",
+      "pageTitle": "Endure (move)",
+      "revid": 4582150,
+      "found": true,
+      "text": "The user takes a ready stance to endure any attack. While in this stance, the user will be able to take a hit and be left with at least 1 HP without fail."
+    },
+    {
+      "name": "charm",
+      "displayName": "Charm",
+      "pageTitle": "Charm (move)",
+      "revid": 4628061,
+      "found": true,
+      "text": "The user gazes charmingly at targets to make them less wary, which lowers their Attack stats for a while."
+    },
+    {
+      "name": "rollout",
+      "displayName": "Rollout",
+      "pageTitle": "Rollout (move)",
+      "revid": 4622857,
+      "found": true,
+      "text": "The user attacks by rolling into targets like a giant boulder."
+    },
+    {
+      "name": "false-swipe",
+      "displayName": "False Swipe",
+      "pageTitle": "False Swipe (move)",
+      "revid": 4605667,
+      "found": true,
+      "text": "The user attacks with restraint to ensure that targets are left with at least 1 HP."
+    },
+    {
+      "name": "swagger",
+      "displayName": "Swagger",
+      "pageTitle": "Swagger (move)",
+      "revid": 4627492,
+      "found": true,
+      "text": "The user enrages targets, leaving them confused but boosting their Attack stats for a while."
+    },
+    {
+      "name": "spark",
+      "displayName": "Spark",
+      "pageTitle": "Spark (move)",
+      "revid": 4623817,
+      "found": true,
+      "text": "The user attacks by charging into targets while cloaked in electricity. This may also leave targets paralyzed."
+    },
+    {
+      "name": "steel-wing",
+      "displayName": "Steel Wing",
+      "pageTitle": "Steel Wing (move)",
+      "revid": 4628548,
+      "found": true,
+      "text": "The user attacks by bashing targets with hard wings. This may also boost the user's Defense stat."
+    },
+    {
+      "name": "safeguard",
+      "displayName": "Safeguard",
+      "pageTitle": "Safeguard (move)",
+      "revid": 4628444,
+      "found": true,
+      "text": "The user creates a peculiar field that prevents status conditions for a while. This effect continues even if the user is switched out."
+    },
+    {
+      "name": "dynamic-punch",
+      "displayName": "Dynamic Punch",
+      "pageTitle": "Dynamic Punch (move)",
+      "revid": 4627442,
+      "found": true,
+      "text": "The user attacks by punching targets with full concentrated power. This also leaves targets confused without fail."
+    },
+    {
+      "name": "megahorn",
+      "displayName": "Megahorn",
+      "pageTitle": "Megahorn (move)",
+      "revid": 4628338,
+      "found": true,
+      "text": "The user attacks with a tough and impressive horn, ramming into targets with all-out force."
+    },
+    {
+      "name": "dragon-breath",
+      "displayName": "Dragon Breath",
+      "pageTitle": "Dragon Breath (move)",
+      "revid": 4630180,
+      "found": true,
+      "text": "The user attacks by exhaling a mighty gust of breath. This may also leave targets paralyzed."
+    },
+    {
+      "name": "iron-tail",
+      "displayName": "Iron Tail",
+      "pageTitle": "Iron Tail (move)",
+      "revid": 4628299,
+      "found": true,
+      "text": "The user attacks by slamming its hard tail into targets. This may also lower targets' Defense stats."
+    },
+    {
+      "name": "metal-claw",
+      "displayName": "Metal Claw",
+      "pageTitle": "Metal Claw (move)",
+      "revid": 4626024,
+      "found": true,
+      "text": "The user attacks by raking targets with steel claws. This may also boost the user's Attack stat."
+    },
+    {
+      "name": "morning-sun",
+      "displayName": "Morning Sun",
+      "pageTitle": "Morning Sun (move)",
+      "revid": 4614975,
+      "found": true,
+      "text": "The user restores some HP by bathing in the pleasant rays of the sun."
+    },
+    {
+      "name": "synthesis",
+      "displayName": "Synthesis",
+      "pageTitle": "Synthesis (move)",
+      "revid": 4628578,
+      "found": true,
+      "text": "The user restores some HP by producing energy through photosynthesis."
+    },
+    {
+      "name": "moonlight",
+      "displayName": "Moonlight",
+      "pageTitle": "Moonlight (move)",
+      "revid": 4627468,
+      "found": true,
+      "text": "The user restores some HP by bathing in the soothing light of the moon."
+    },
+    {
+      "name": "twister",
+      "displayName": "Twister",
+      "pageTitle": "Twister (move)",
+      "revid": 4622917,
+      "found": true,
+      "text": "The user attacks by whipping up a vicious tornado to tear at targets. This may also make targets flinch."
+    },
+    {
+      "name": "crunch",
+      "displayName": "Crunch",
+      "pageTitle": "Crunch (move)",
+      "revid": 4628095,
+      "found": true,
+      "text": "The user attacks by crunching targets up with sharp fangs. This may also lower targets' Defense stats."
+    },
+    {
+      "name": "extreme-speed",
+      "displayName": "Extreme Speed",
+      "pageTitle": "Extreme Speed (move)",
+      "revid": 4626464,
+      "found": true,
+      "text": "The user attacks by charging into targets with blinding speed."
+    },
+    {
+      "name": "ancient-power",
+      "displayName": "Ancient Power",
+      "pageTitle": "Ancient Power (move)",
+      "revid": 4623012,
+      "found": true,
+      "text": "The user attacks with a prehistoric power. This may also boost all the user's stats at once."
+    },
+    {
+      "name": "shadow-ball",
+      "displayName": "Shadow Ball",
+      "pageTitle": "Shadow Ball (move)",
+      "revid": 4628470,
+      "found": true,
+      "text": "The user attacks by hurling a shadowy blob. This may also lower targets' Sp. Def stats."
+    },
+    {
+      "name": "future-sight",
+      "displayName": "Future Sight",
+      "pageTitle": "Future Sight (move)",
+      "revid": 4630639,
+      "found": true,
+      "text": "A short time after this move is used, a blast of psychic energy will strike the spot where the target was."
+    },
+    {
+      "name": "rock-smash",
+      "displayName": "Rock Smash",
+      "pageTitle": "Rock Smash (move)",
+      "revid": 4622936,
+      "found": true,
+      "text": "The user attacks with a punch. This may also lower targets' Defense stats."
+    },
+    {
+      "name": "whirlpool",
+      "displayName": "Whirlpool",
+      "pageTitle": "Whirlpool (move)",
+      "revid": 4630655,
+      "found": true,
+      "text": "The user summons a violent, swirling whirlpool to surround targets. Opponents within the whirlpool will take continual damage."
+    },
+    {
+      "name": "fake-out",
+      "displayName": "Fake Out",
+      "pageTitle": "Fake Out (move)",
+      "revid": 4628422,
+      "found": true,
+      "text": "The user attacks first to make targets flinch. This move only succeeds if it is used first thing upon the user entering a battle."
+    },
+    {
+      "name": "heat-wave",
+      "displayName": "Heat Wave",
+      "pageTitle": "Heat Wave (move)",
+      "revid": 4628449,
+      "found": true,
+      "text": "The user attacks by exhaling hot breath. This may also leave targets with a burn."
+    },
+    {
+      "name": "torment",
+      "displayName": "Torment",
+      "pageTitle": "Torment (move)",
+      "revid": 4628591,
+      "found": true,
+      "text": "The user torments and enrages the target, making it harder for the same move to be used in quick succession."
+    },
+    {
+      "name": "will-o-wisp",
+      "displayName": "Will-O-Wisp",
+      "pageTitle": "Will-O-Wisp (move)",
+      "revid": 4628859,
+      "found": true,
+      "text": "The user shoots a sinister flame to inflict a burn on targets."
+    },
+    {
+      "name": "facade",
+      "displayName": "Facade",
+      "pageTitle": "Facade (move)",
+      "revid": 4628454,
+      "found": true,
+      "text": "The user attacks with a power that is doubled if the user is poisoned, paralyzed, burned, or drowsy."
+    },
+    {
+      "name": "charge",
+      "displayName": "Charge",
+      "pageTitle": "Charge (move)",
+      "revid": 4628835,
+      "found": true,
+      "text": "The user charges up to boost the power of the next Electric-type move it uses. This also boosts the user's Sp. Def stat for a short time."
+    },
+    {
+      "name": "taunt",
+      "displayName": "Taunt",
+      "pageTitle": "Taunt (move)",
+      "revid": 4628817,
+      "found": true,
+      "text": "The user taunts targets, sending them into a rage that will allow them to use only damage-dealing moves for a short time."
+    },
+    {
+      "name": "wish",
+      "displayName": "Wish",
+      "pageTitle": "Wish (move)",
+      "revid": 4629837,
+      "found": true,
+      "text": "A short time after this move is used, HP will be restored either to the user or to the Pokémon that was switched into battle in the user's place."
+    },
+    {
+      "name": "brick-break",
+      "displayName": "Brick Break",
+      "pageTitle": "Brick Break (move)",
+      "revid": 4632468,
+      "found": true,
+      "text": "The user attacks with a swift chop. This move can also break barriers such as Light Screen and Reflect."
+    },
+    {
+      "name": "knock-off",
+      "displayName": "Knock Off",
+      "pageTitle": "Knock Off (move)",
+      "revid": 4632426,
+      "found": true,
+      "text": "The user attacks by slapping targets' held items away, making the items unusable for the rest of the battle. This move does more damage to targets holding items."
+    },
+    {
+      "name": "luster-purge",
+      "displayName": "Luster Purge",
+      "pageTitle": "Luster Purge (move)",
+      "revid": 4632493,
+      "found": true,
+      "text": "The user attacks by unleashing a blinding light. This may also lower targets' Sp. Def stats."
+    },
+    {
+      "name": "mist-ball",
+      "displayName": "Mist Ball",
+      "pageTitle": "Mist Ball (move)",
+      "revid": 4632494,
+      "found": true,
+      "text": "The user attacks with a ball packed with mist-like down. This may also lower targets' Sp. Atk stats."
+    },
+    {
+      "name": "feather-dance",
+      "displayName": "Feather Dance",
+      "pageTitle": "Feather Dance (move)",
+      "revid": 4632495,
+      "found": true,
+      "text": "The user buries targets in a mass of down, which lowers targets' Attack stats for a while."
+    },
+    {
+      "name": "blaze-kick",
+      "displayName": "Blaze Kick",
+      "pageTitle": "Blaze Kick (move)",
+      "revid": 4632527,
+      "found": true,
+      "text": "The user attacks with a kick that may also leave targets with a burn. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "hyper-voice",
+      "displayName": "Hyper Voice",
+      "pageTitle": "Hyper Voice (move)",
+      "revid": 4632570,
+      "found": true,
+      "text": "The user attacks by unleashing horribly loud, resounding vibrations."
+    },
+    {
+      "name": "poison-fang",
+      "displayName": "Poison Fang",
+      "pageTitle": "Poison Fang (move)",
+      "revid": 4632572,
+      "found": true,
+      "text": "The user attacks by biting targets with toxic fangs. This may also leave targets badly poisoned."
+    },
+    {
+      "name": "blast-burn",
+      "displayName": "Blast Burn",
+      "pageTitle": "Blast Burn (move)",
+      "revid": 4632584,
+      "found": true,
+      "text": "The user attacks by razing targets with a fiery explosion. The recoil will leave the user unable to move for a short time."
+    },
+    {
+      "name": "hydro-cannon",
+      "displayName": "Hydro Cannon",
+      "pageTitle": "Hydro Cannon (move)",
+      "revid": 4632594,
+      "found": true,
+      "text": "The user attacks by hitting targets with a cannon blast of water. The recoil will leave the user unable to move for a short time."
+    },
+    {
+      "name": "fake-tears",
+      "displayName": "Fake Tears",
+      "pageTitle": "Fake Tears (move)",
+      "revid": 4632648,
+      "found": true,
+      "text": "The user feigns crying to fluster targets, which lowers their Sp. Def stats for a while."
+    },
+    {
+      "name": "overheat",
+      "displayName": "Overheat",
+      "pageTitle": "Overheat (move)",
+      "revid": 4628365,
+      "found": true,
+      "text": "The user attacks with all the power it can muster. The recoil will lower the user's Sp. Atk stat for a while."
+    },
+    {
+      "name": "rock-tomb",
+      "displayName": "Rock Tomb",
+      "pageTitle": "Rock Tomb (move)",
+      "revid": 4628440,
+      "found": true,
+      "text": "The user attacks by hurling a boulder. Boulders that hit will also make targets move more slowly. Boulders that miss will remain on the battlefield."
+    },
+    {
+      "name": "silver-wind",
+      "displayName": "Silver Wind",
+      "pageTitle": "Silver Wind (move)",
+      "revid": 4614897,
+      "found": true,
+      "text": "The user attacks targets by scattering powdery scales on the wind. This may also boost all the user's stats at once."
+    },
+    {
+      "name": "metal-sound",
+      "displayName": "Metal Sound",
+      "pageTitle": "Metal Sound (move)",
+      "revid": 4632656,
+      "found": true,
+      "text": "The user emits a horrible sound like screeching metal, which lowers targets' Sp. Def stats for a while."
+    },
+    {
+      "name": "shadow-punch",
+      "displayName": "Shadow Punch",
+      "pageTitle": "Shadow Punch (move)",
+      "revid": 4614461,
+      "found": true,
+      "text": "The user attacks by hiding in shadows and then throwing out a quick punch."
+    },
+    {
+      "name": "sand-tomb",
+      "displayName": "Sand Tomb",
+      "pageTitle": "Sand Tomb (move)",
+      "revid": 4623100,
+      "found": true,
+      "text": "The user summons a raging sandstorm to surround targets. Opponents within the sandstorm will take continual damage."
+    },
+    {
+      "name": "sheer-cold",
+      "displayName": "Sheer Cold",
+      "pageTitle": "Sheer Cold (move)",
+      "revid": 4627486,
+      "found": true,
+      "text": "The user attacks targets with an absolute-zero chill. This also leaves targets frozen, but this move takes a great deal of time to carry out."
+    },
+    {
+      "name": "muddy-water",
+      "displayName": "Muddy Water",
+      "pageTitle": "Muddy Water (move)",
+      "revid": 4628353,
+      "found": true,
+      "text": "The user attacks by shooting muddy water at targets. This also makes targets move more slowly for a short time."
+    },
+    {
+      "name": "bullet-seed",
+      "displayName": "Bullet Seed",
+      "pageTitle": "Bullet Seed (move)",
+      "revid": 4628053,
+      "found": true,
+      "text": "The user attacks by forcefully shooting out five seeds, one after the other."
+    },
+    {
+      "name": "aerial-ace",
+      "displayName": "Aerial Ace",
+      "pageTitle": "Aerial Ace (move)",
+      "revid": 4627949,
+      "found": true,
+      "text": "The user attacks by confounding targets with swift movements before slashing."
+    },
+    {
+      "name": "icicle-spear",
+      "displayName": "Icicle Spear",
+      "pageTitle": "Icicle Spear (move)",
+      "revid": 4628285,
+      "found": true,
+      "text": "The user attacks by launching five sharp icicles in a single volley at targets."
+    },
+    {
+      "name": "iron-defense",
+      "displayName": "Iron Defense",
+      "pageTitle": "Iron Defense (move)",
+      "revid": 4628294,
+      "found": true,
+      "text": "The user boosts its Defense stat for a while by hardening the surface of its body until it becomes like iron."
+    },
+    {
+      "name": "dragon-claw",
+      "displayName": "Dragon Claw",
+      "pageTitle": "Dragon Claw (move)",
+      "revid": 4628119,
+      "found": true,
+      "text": "The user attacks by slicing targets with huge, sharp claws."
+    },
+    {
+      "name": "frenzy-plant",
+      "displayName": "Frenzy Plant",
+      "pageTitle": "Frenzy Plant (move)",
+      "revid": 4628192,
+      "found": true,
+      "text": "The user attacks by slamming targets with the roots of an enormous tree. The recoil will leave the user unable to move for a short time."
+    },
+    {
+      "name": "bulk-up",
+      "displayName": "Bulk Up",
+      "pageTitle": "Bulk Up (move)",
+      "revid": 4628044,
+      "found": true,
+      "text": "The user boosts its Attack and Defense stats for a short time by tensing its muscles to bulk up its body."
+    },
+    {
+      "name": "bounce",
+      "displayName": "Bounce",
+      "pageTitle": "Bounce (move)",
+      "revid": 4630658,
+      "found": true,
+      "text": "The user attacks by bouncing up and disappearing into the sky for a short time, then dropping down onto targets. This may also leave targets paralyzed."
+    },
+    {
+      "name": "mud-shot",
+      "displayName": "Mud Shot",
+      "pageTitle": "Mud Shot (move)",
+      "revid": 4628352,
+      "found": true,
+      "text": "The user attacks by hurling a blob of mud at targets. This also makes targets move more slowly for a short time."
+    },
+    {
+      "name": "volt-tackle",
+      "displayName": "Volt Tackle",
+      "pageTitle": "Volt Tackle (move)",
+      "revid": 4622986,
+      "found": true,
+      "text": "The user attacks by charging forward while cloaked in electricity. This may leave targets paralyzed. The user will also take some damage."
+    },
+    {
+      "name": "magical-leaf",
+      "displayName": "Magical Leaf",
+      "pageTitle": "Magical Leaf (move)",
+      "revid": 4629138,
+      "found": true,
+      "text": "The user attacks by scattering curious leaves that can chase targets down."
+    },
+    {
+      "name": "calm-mind",
+      "displayName": "Calm Mind",
+      "pageTitle": "Calm Mind (move)",
+      "revid": 4628058,
+      "found": true,
+      "text": "The user boosts its Sp. Atk and Sp. Def stats for a short time by quietly focusing its mind and calming its spirit."
+    },
+    {
+      "name": "leaf-blade",
+      "displayName": "Leaf Blade",
+      "pageTitle": "Leaf Blade (move)",
+      "revid": 4628306,
+      "found": true,
+      "text": "The user attacks by using a leaf like a sword to slice targets. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "rock-blast",
+      "displayName": "Rock Blast",
+      "pageTitle": "Rock Blast (move)",
+      "revid": 4580046,
+      "found": true,
+      "text": "The user attacks by shooting out five hard rocks, one after the other."
+    },
+    {
+      "name": "water-pulse",
+      "displayName": "Water Pulse",
+      "pageTitle": "Water Pulse (move)",
+      "revid": 4628629,
+      "found": true,
+      "text": "The user attacks by shooting a pulsing blast of water. This may also leave targets confused."
+    },
+    {
+      "name": "u-turn",
+      "displayName": "U-turn",
+      "pageTitle": "U-turn (move)",
+      "revid": 4628702,
+      "found": true,
+      "text": "The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed."
+    },
+    {
+      "name": "close-combat",
+      "displayName": "Close Combat",
+      "pageTitle": "Close Combat (move)",
+      "revid": 4628076,
+      "found": true,
+      "text": "The user attacks by abandoning defense and charging in close to targets. This lowers the user's Defense and Sp. Def stats for a short time."
+    },
+    {
+      "name": "heal-block",
+      "displayName": "Heal Block",
+      "pageTitle": "Heal Block (move)",
+      "revid": 4622371,
+      "found": true,
+      "text": "The user prevents targets from recovering HP through moves or items for a while."
+    },
+    {
+      "name": "toxic-spikes",
+      "displayName": "Toxic Spikes",
+      "pageTitle": "Toxic Spikes (move)",
+      "revid": 4628592,
+      "found": true,
+      "text": "The user lays a trap of poison spikes in front of itself. The spikes will poison susceptible opposing Pokémon that make contact with them."
+    },
+    {
+      "name": "aqua-ring",
+      "displayName": "Aqua Ring",
+      "pageTitle": "Aqua Ring (move)",
+      "revid": 4627978,
+      "found": true,
+      "text": "The user summons a ring of water that will gradually restore its HP."
+    },
+    {
+      "name": "flare-blitz",
+      "displayName": "Flare Blitz",
+      "pageTitle": "Flare Blitz (move)",
+      "revid": 4628162,
+      "found": true,
+      "text": "The user attacks by charging forward while cloaked in flames. This may leave targets with a burn. The user will also take some damage."
+    },
+    {
+      "name": "aura-sphere",
+      "displayName": "Aura Sphere",
+      "pageTitle": "Aura Sphere (move)",
+      "revid": 4624815,
+      "found": true,
+      "text": "The user attacks by letting loose a pulse of aura power from within its body."
+    },
+    {
+      "name": "poison-jab",
+      "displayName": "Poison Jab",
+      "pageTitle": "Poison Jab (move)",
+      "revid": 4628376,
+      "found": true,
+      "text": "The user attacks by stabbing targets with a poison- soaked tentacle, arm, or the like. This may also leave targets poisoned."
+    },
+    {
+      "name": "dark-pulse",
+      "displayName": "Dark Pulse",
+      "pageTitle": "Dark Pulse (move)",
+      "revid": 4628097,
+      "found": true,
+      "text": "The user attacks by releasing a horrible aura rife with ill intent. This may also make targets flinch."
+    },
+    {
+      "name": "night-slash",
+      "displayName": "Night Slash",
+      "pageTitle": "Night Slash (move)",
+      "revid": 4628358,
+      "found": true,
+      "text": "The user attacks by slashing the instant an opportunity arises. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "seed-bomb",
+      "displayName": "Seed Bomb",
+      "pageTitle": "Seed Bomb (move)",
+      "revid": 4628456,
+      "found": true,
+      "text": "The user attacks by slamming a barrage of large, hard-shelled seeds down on targets from above."
+    },
+    {
+      "name": "air-slash",
+      "displayName": "Air Slash",
+      "pageTitle": "Air Slash (move)",
+      "revid": 4627974,
+      "found": true,
+      "text": "The user attacks with a blade of air that slices even the sky. This may also make targets flinch."
+    },
+    {
+      "name": "x-scissor",
+      "displayName": "X-Scissor",
+      "pageTitle": "X-Scissor (move)",
+      "revid": 4629725,
+      "found": true,
+      "text": "The user attacks using scythes, claws, or the like as if they were a pair of scissors."
+    },
+    {
+      "name": "bug-buzz",
+      "displayName": "Bug Buzz",
+      "pageTitle": "Bug Buzz (move)",
+      "revid": 4628041,
+      "found": true,
+      "text": "The user attacks with damaging sound waves created by vibration. This may also lower targets' Sp. Def stats."
+    },
+    {
+      "name": "dragon-pulse",
+      "displayName": "Dragon Pulse",
+      "pageTitle": "Dragon Pulse (move)",
+      "revid": 4629205,
+      "found": true,
+      "text": "The user attacks by blasting targets with a shock wave emitted from its gaping mouth."
+    },
+    {
+      "name": "dragon-rush",
+      "displayName": "Dragon Rush",
+      "pageTitle": "Dragon Rush (move)",
+      "revid": 4628122,
+      "found": true,
+      "text": "The user attacks by tackling targets while exhibiting overwhelming menace. This may also make targets flinch."
+    },
+    {
+      "name": "power-gem",
+      "displayName": "Power Gem",
+      "pageTitle": "Power Gem (move)",
+      "revid": 4628379,
+      "found": true,
+      "text": "The user attacks with a ray of light that sparkles as if it were made of gemstones."
+    },
+    {
+      "name": "drain-punch",
+      "displayName": "Drain Punch",
+      "pageTitle": "Drain Punch (move)",
+      "revid": 4628124,
+      "found": true,
+      "text": "The user attacks with an energy-draining punch. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "vacuum-wave",
+      "displayName": "Vacuum Wave",
+      "pageTitle": "Vacuum Wave (move)",
+      "revid": 4631300,
+      "found": true,
+      "text": "The user attacks swiftly by whirling its fists to create a wave of pure vacuum that it sends flying at targets."
+    },
+    {
+      "name": "focus-blast",
+      "displayName": "Focus Blast",
+      "pageTitle": "Focus Blast (move)",
+      "revid": 4628184,
+      "found": true,
+      "text": "The user attacks by heightening its mental focus to unleash its power. This may also lower targets' Sp. Def stats."
+    },
+    {
+      "name": "energy-ball",
+      "displayName": "Energy Ball",
+      "pageTitle": "Energy Ball (move)",
+      "revid": 4628142,
+      "found": true,
+      "text": "The user attacks by drawing power from nature and firing it at targets. This may also lower targets' Sp. Def stats."
+    },
+    {
+      "name": "brave-bird",
+      "displayName": "Brave Bird",
+      "pageTitle": "Brave Bird (move)",
+      "revid": 4632485,
+      "found": true,
+      "text": "The user attacks by tucking its wings and charging at targets from a low altitude. The user will also take some damage."
+    },
+    {
+      "name": "earth-power",
+      "displayName": "Earth Power",
+      "pageTitle": "Earth Power (move)",
+      "revid": 4628130,
+      "found": true,
+      "text": "The user attacks by making the ground under targets erupt with power. This may also lower targets' Sp. Def stats."
+    },
+    {
+      "name": "giga-impact",
+      "displayName": "Giga Impact",
+      "pageTitle": "Giga Impact (move)",
+      "revid": 4628736,
+      "found": true,
+      "text": "The user attacks by charging into targets using every bit of its power. The recoil will leave the user unable to move for a short time."
+    },
+    {
+      "name": "nasty-plot",
+      "displayName": "Nasty Plot",
+      "pageTitle": "Nasty Plot (move)",
+      "revid": 4628357,
+      "found": true,
+      "text": "The user boosts its Sp. Atk stat for a while by thinking bad thoughts to stimulate its brain."
+    },
+    {
+      "name": "bullet-punch",
+      "displayName": "Bullet Punch",
+      "pageTitle": "Bullet Punch (move)",
+      "revid": 4627424,
+      "found": true,
+      "text": "The user attacks with a flurry of tough punches as fast as bullets."
+    },
+    {
+      "name": "ice-shard",
+      "displayName": "Ice Shard",
+      "pageTitle": "Ice Shard (move)",
+      "revid": 4628282,
+      "found": true,
+      "text": "The user attacks by flash-freezing chunks of ice and hurling them at targets."
+    },
+    {
+      "name": "shadow-claw",
+      "displayName": "Shadow Claw",
+      "pageTitle": "Shadow Claw (move)",
+      "revid": 4628474,
+      "found": true,
+      "text": "The user attacks by slashing with a sharp claw made from shadows. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "thunder-fang",
+      "displayName": "Thunder Fang",
+      "pageTitle": "Thunder Fang (move)",
+      "revid": 4632492,
+      "found": true,
+      "text": "The user attacks by biting targets with electrified fangs. This may also make targets flinch or leave them paralyzed."
+    },
+    {
+      "name": "ice-fang",
+      "displayName": "Ice Fang",
+      "pageTitle": "Ice Fang (move)",
+      "revid": 4628281,
+      "found": true,
+      "text": "The user attacks by biting targets with cold-infused fangs. This may also make targets flinch or leave them frozen."
+    },
+    {
+      "name": "fire-fang",
+      "displayName": "Fire Fang",
+      "pageTitle": "Fire Fang (move)",
+      "revid": 4628155,
+      "found": true,
+      "text": "The user attacks by biting targets with flame-cloaked fangs. This may also make targets flinch or leave them with a burn."
+    },
+    {
+      "name": "shadow-sneak",
+      "displayName": "Shadow Sneak",
+      "pageTitle": "Shadow Sneak (move)",
+      "revid": 4624497,
+      "found": true,
+      "text": "The user attacks by stretching out a shadow to strike targets from behind."
+    },
+    {
+      "name": "psycho-cut",
+      "displayName": "Psycho Cut",
+      "pageTitle": "Psycho Cut (move)",
+      "revid": 4630598,
+      "found": true,
+      "text": "The user attacks by tearing at targets with blades formed from psychic power. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "zen-headbutt",
+      "displayName": "Zen Headbutt",
+      "pageTitle": "Zen Headbutt (move)",
+      "revid": 4629988,
+      "found": true,
+      "text": "The user attacks by focusing all its willpower into a fierce headbutt. This may also make targets flinch."
+    },
+    {
+      "name": "flash-cannon",
+      "displayName": "Flash Cannon",
+      "pageTitle": "Flash Cannon (move)",
+      "revid": 4628164,
+      "found": true,
+      "text": "The user attacks by gathering its internal light energy and releasing it all at once. This may also lower the targets' Sp. Def stats."
+    },
+    {
+      "name": "draco-meteor",
+      "displayName": "Draco Meteor",
+      "pageTitle": "Draco Meteor (move)",
+      "revid": 4628117,
+      "found": true,
+      "text": "The user attacks by summoning comets to rain down from the sky. The recoil will lower the user's Sp. Atk stat for a while."
+    },
+    {
+      "name": "discharge",
+      "displayName": "Discharge",
+      "pageTitle": "Discharge (move)",
+      "revid": 4628110,
+      "found": true,
+      "text": "The user attacks by letting loose a flare of electricity across a wide area. This may also leave those hit paralyzed."
+    },
+    {
+      "name": "lava-plume",
+      "displayName": "Lava Plume",
+      "pageTitle": "Lava Plume (move)",
+      "revid": 4627618,
+      "found": true,
+      "text": "The user attacks by unleashing an inferno of scarlet flames across a wide area. This may also leave those hit with a burn."
+    },
+    {
+      "name": "leaf-storm",
+      "displayName": "Leaf Storm",
+      "pageTitle": "Leaf Storm (move)",
+      "revid": 4628307,
+      "found": true,
+      "text": "The user attacks by whipping up a storm of sharp leaves around targets. The recoil will lower the user's Sp. Atk stat for a while."
+    },
+    {
+      "name": "power-whip",
+      "displayName": "Power Whip",
+      "pageTitle": "Power Whip (move)",
+      "revid": 4627625,
+      "found": true,
+      "text": "The user attacks by violently lashing targets with vines, tentacles, or the like."
+    },
+    {
+      "name": "gunk-shot",
+      "displayName": "Gunk Shot",
+      "pageTitle": "Gunk Shot (move)",
+      "revid": 4628226,
+      "found": true,
+      "text": "The user attacks by shooting out filthy garbage. This may also leave targets poisoned."
+    },
+    {
+      "name": "iron-head",
+      "displayName": "Iron Head",
+      "pageTitle": "Iron Head (move)",
+      "revid": 4628435,
+      "found": true,
+      "text": "The user attacks by slamming its steel-hard head into targets. This may also make targets flinch."
+    },
+    {
+      "name": "magnet-bomb",
+      "displayName": "Magnet Bomb",
+      "pageTitle": "Magnet Bomb (move)",
+      "revid": 4627636,
+      "found": true,
+      "text": "The user attacks by launching steel bombs that stick to targets."
+    },
+    {
+      "name": "stone-edge",
+      "displayName": "Stone Edge",
+      "pageTitle": "Stone Edge (move)",
+      "revid": 4628412,
+      "found": true,
+      "text": "The user attacks by stabbing targets with sharpened stones. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "stealth-rock",
+      "displayName": "Stealth Rock",
+      "pageTitle": "Stealth Rock (move)",
+      "revid": 4628547,
+      "found": true,
+      "text": "The user lays a trap of levitating stones in front of itself. The stones will damage opposing Pokémon that touch them."
+    },
+    {
+      "name": "charge-beam",
+      "displayName": "Charge Beam",
+      "pageTitle": "Charge Beam (move)",
+      "revid": 4632639,
+      "found": true,
+      "text": "The user attacks targets with an electric charge. The residual electricity may also boost the user's Sp. Atk stat."
+    },
+    {
+      "name": "wood-hammer",
+      "displayName": "Wood Hammer",
+      "pageTitle": "Wood Hammer (move)",
+      "revid": 4628421,
+      "found": true,
+      "text": "The user attacks by slamming into targets with its rugged body. The user will also take some damage."
+    },
+    {
+      "name": "aqua-jet",
+      "displayName": "Aqua Jet",
+      "pageTitle": "Aqua Jet (move)",
+      "revid": 4627977,
+      "found": true,
+      "text": "The user attacks by lunging toward targets with blinding speed."
+    },
+    {
+      "name": "head-smash",
+      "displayName": "Head Smash",
+      "pageTitle": "Head Smash (move)",
+      "revid": 4628293,
+      "found": true,
+      "text": "The user attacks by slamming into targets with a reckless, full-power headbutt. The user will also take some damage."
+    },
+    {
+      "name": "double-hit",
+      "displayName": "Double Hit",
+      "pageTitle": "Double Hit (move)",
+      "revid": 4628112,
+      "found": true,
+      "text": "The user attacks with two strikes dealt with a tail or the like, one after the other."
+    },
+    {
+      "name": "magma-storm",
+      "displayName": "Magma Storm",
+      "pageTitle": "Magma Storm (move)",
+      "revid": 4628199,
+      "found": true,
+      "text": "The user whips up a fiercely burning firestorm at targets' feet. Opponents within the storm will take continual damage."
+    },
+    {
+      "name": "dark-void",
+      "displayName": "Dark Void",
+      "pageTitle": "Dark Void (move)",
+      "revid": 4628239,
+      "found": true,
+      "text": "The user inflicts drowsiness through total darkness. This deals extra damage to already drowsy targets. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "ominous-wind",
+      "displayName": "Ominous Wind",
+      "pageTitle": "Ominous Wind (move)",
+      "revid": 4628238,
+      "found": true,
+      "text": "The user attacks with a gust of horrible wind that makes targets' skin crawl. This may also boost all the user's stats at once."
+    },
+    {
+      "name": "psyshock",
+      "displayName": "Psyshock",
+      "pageTitle": "Psyshock (move)",
+      "revid": 4628392,
+      "found": true,
+      "text": "The user attacks by materializing a mysterious psychic wave. This move deals physical damage."
+    },
+    {
+      "name": "storm-throw",
+      "displayName": "Storm Throw",
+      "pageTitle": "Storm Throw (move)",
+      "revid": 4628411,
+      "found": true,
+      "text": "The user attacks by striking targets with a powerful blow. This move always lands a critical hit."
+    },
+    {
+      "name": "sludge-wave",
+      "displayName": "Sludge Wave",
+      "pageTitle": "Sludge Wave (move)",
+      "revid": 4628495,
+      "found": true,
+      "text": "The user attacks by sending a giant wave of sludge across a wide area. This may also leave those hit poisoned."
+    },
+    {
+      "name": "heavy-slam",
+      "displayName": "Heavy Slam",
+      "pageTitle": "Heavy Slam (move)",
+      "revid": 4628237,
+      "found": true,
+      "text": "The user attacks by slamming its heavy body into targets. The more the user outweighs the target, the greater this move's power."
+    },
+    {
+      "name": "flame-charge",
+      "displayName": "Flame Charge",
+      "pageTitle": "Flame Charge (move)",
+      "revid": 4628161,
+      "found": true,
+      "text": "The user attacks after cloaking itself in flame. This also increases the user's movement speed for a short time."
+    },
+    {
+      "name": "low-sweep",
+      "displayName": "Low Sweep",
+      "pageTitle": "Low Sweep (move)",
+      "revid": 4628323,
+      "found": true,
+      "text": "The user attacks targets with a swift move aimed at their legs. This also makes targets move more slowly for a short time."
+    },
+    {
+      "name": "acid-spray",
+      "displayName": "Acid Spray",
+      "pageTitle": "Acid Spray (move)",
+      "revid": 4627967,
+      "found": true,
+      "text": "The user attacks by spitting caustic fluid at targets. This also lowers their Sp. Def stats for a while."
+    },
+    {
+      "name": "scald",
+      "displayName": "Scald",
+      "pageTitle": "Scald (move)",
+      "revid": 4628445,
+      "found": true,
+      "text": "The user attacks by shooting boiling hot water at targets. This may also leave targets with a burn."
+    },
+    {
+      "name": "circle-throw",
+      "displayName": "Circle Throw",
+      "pageTitle": "Circle Throw (move)",
+      "revid": 4628063,
+      "found": true,
+      "text": "The user attacks by hurling targets far away from itself. This may also lower targets' Defense stats."
+    },
+    {
+      "name": "volt-switch",
+      "displayName": "Volt Switch",
+      "pageTitle": "Volt Switch (move)",
+      "revid": 4628604,
+      "found": true,
+      "text": "The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed."
+    },
+    {
+      "name": "bulldoze",
+      "displayName": "Bulldoze",
+      "pageTitle": "Bulldoze (move)",
+      "revid": 4628045,
+      "found": true,
+      "text": "The user attacks targets by stomping on the ground. This also makes targets move more slowly for a short time."
+    },
+    {
+      "name": "frost-breath",
+      "displayName": "Frost Breath",
+      "pageTitle": "Frost Breath (move)",
+      "revid": 4628191,
+      "found": true,
+      "text": "The user attacks by blowing its cold breath on targets. This move always lands a critical hit."
+    },
+    {
+      "name": "work-up",
+      "displayName": "Work Up",
+      "pageTitle": "Work Up (move)",
+      "revid": 4621595,
+      "found": true,
+      "text": "The user boosts its Attack and Sp. Atk stats for a short time by getting worked up."
+    },
+    {
+      "name": "electroweb",
+      "displayName": "Electroweb",
+      "pageTitle": "Electroweb (move)",
+      "revid": 4628137,
+      "found": true,
+      "text": "The user attacks by catching targets in an electrified net. This also makes targets move more slowly for a short time."
+    },
+    {
+      "name": "wild-charge",
+      "displayName": "Wild Charge",
+      "pageTitle": "Wild Charge (move)",
+      "revid": 4628630,
+      "found": true,
+      "text": "The user attacks by charging forward while cloaked in electricity. The user will also take some damage."
+    },
+    {
+      "name": "drill-run",
+      "displayName": "Drill Run",
+      "pageTitle": "Drill Run (move)",
+      "revid": 4632642,
+      "found": true,
+      "text": "The user attacks by crashing into targets while rotating like a drill. This move has a heightened chance of landing a critical hit."
+    },
+    {
+      "name": "dual-chop",
+      "displayName": "Dual Chop",
+      "pageTitle": "Dual Chop (move)",
+      "revid": 4621596,
+      "found": true,
+      "text": "The user attacks with two strikes dealt with a tough part of its body, one after the other."
+    },
+    {
+      "name": "horn-leech",
+      "displayName": "Horn Leech",
+      "pageTitle": "Horn Leech (move)",
+      "revid": 4628244,
+      "found": true,
+      "text": "The user attacks by using its horns to drain targets of their energy. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "sacred-sword",
+      "displayName": "Sacred Sword",
+      "pageTitle": "Sacred Sword (move)",
+      "revid": 4623080,
+      "found": true,
+      "text": "The user attacks by slicing targets with a sword. This move ignores any stat changes affecting its targets."
+    },
+    {
+      "name": "heat-crash",
+      "displayName": "Heat Crash",
+      "pageTitle": "Heat Crash (move)",
+      "revid": 4621607,
+      "found": true,
+      "text": "The user attacks by slamming its burning body into targets. The more the user outweighs the target, the greater this move's power."
+    },
+    {
+      "name": "cotton-guard",
+      "displayName": "Cotton Guard",
+      "pageTitle": "Cotton Guard (move)",
+      "revid": 4623049,
+      "found": true,
+      "text": "The user boosts its Defense stat for a long while by wrapping its body in soft cotton."
+    },
+    {
+      "name": "psystrike",
+      "displayName": "Psystrike",
+      "pageTitle": "Psystrike (move)",
+      "revid": 4623990,
+      "found": true,
+      "text": "The user attacks by materializing a mysterious psychic wave. This move deals physical damage."
+    },
+    {
+      "name": "hurricane",
+      "displayName": "Hurricane",
+      "pageTitle": "Hurricane (move)",
+      "revid": 4630621,
+      "found": true,
+      "text": "The user attacks by wrapping targets in a fierce wind. This may also leave targets confused."
+    },
+    {
+      "name": "techno-blast",
+      "displayName": "Techno Blast",
+      "pageTitle": "Techno Blast (move)",
+      "revid": 4624900,
+      "found": true,
+      "text": "The user attacks by firing a beam of light at targets. This move's type changes depending on the kind of drive held by the user."
+    },
+    {
+      "name": "relic-song",
+      "displayName": "Relic Song",
+      "pageTitle": "Relic Song (move)",
+      "revid": 4621615,
+      "found": true,
+      "text": "The user attacks with an ancient song that strikes the hearts of its targets as it charmingly dances out of the way of attacks. This may also make targets drowsy."
+    },
+    {
+      "name": "secret-sword",
+      "displayName": "Secret Sword",
+      "pageTitle": "Secret Sword (move)",
+      "revid": 4624816,
+      "found": true,
+      "text": "The user attacks by slashing targets with its long horn. The odd power contained in the horn deals physical damage to targets."
+    },
+    {
+      "name": "snarl",
+      "displayName": "Snarl",
+      "pageTitle": "Snarl (move)",
+      "revid": 4628501,
+      "found": true,
+      "text": "The user snarls incessantly at targets to lower their Sp. Atk stats for a short time."
+    },
+    {
+      "name": "icicle-crash",
+      "displayName": "Icicle Crash",
+      "pageTitle": "Icicle Crash (move)",
+      "revid": 4631989,
+      "found": true,
+      "text": "The user attacks by crashing large icicles down upon targets. This may also make targets flinch."
+    },
+    {
+      "name": "flying-press",
+      "displayName": "Flying Press",
+      "pageTitle": "Flying Press (move)",
+      "revid": 4621635,
+      "found": true,
+      "text": "The user attacks by diving down onto targets from the sky. This move is both Fighting and Flying type simultaneously."
+    },
+    {
+      "name": "sticky-web",
+      "displayName": "Sticky Web",
+      "pageTitle": "Sticky Web (move)",
+      "revid": 4621634,
+      "found": true,
+      "text": "The user lays sticky webbing at targets' feet. The webbing slows the movements of susceptible opposing Pokémon that make contact with it."
+    },
+    {
+      "name": "phantom-force",
+      "displayName": "Phantom Force",
+      "pageTitle": "Phantom Force (move)",
+      "revid": 4622870,
+      "found": true,
+      "text": "The user attacks by disappearing into the shadows for a short time, then surfacing to strike targets. This attack can hit targets using moves such as Protect or Detect."
+    },
+    {
+      "name": "trick-or-treat",
+      "displayName": "Trick-or-Treat",
+      "pageTitle": "Trick-or-Treat (move)",
+      "revid": 4629109,
+      "found": true,
+      "text": "The user invites targets to go trick-or-treating. This adds the Ghost type to targets."
+    },
+    {
+      "name": "parabolic-charge",
+      "displayName": "Parabolic Charge",
+      "pageTitle": "Parabolic Charge (move)",
+      "revid": 4628668,
+      "found": true,
+      "text": "The user attacks by unleashing a wave of electricity. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "forests-curse",
+      "displayName": "Forest's Curse",
+      "pageTitle": "Forest's Curse (move)",
+      "revid": 4629108,
+      "found": true,
+      "text": "The user places the curse of the forest on targets. This adds the Grass type to targets."
+    },
+    {
+      "name": "freeze-dry",
+      "displayName": "Freeze-Dry",
+      "pageTitle": "Freeze-Dry (move)",
+      "revid": 4628190,
+      "found": true,
+      "text": "The user attacks by rapidly lowering targets' temperature. This move is super effective on Water-type Pokémon, and it may also leave targets frozen."
+    },
+    {
+      "name": "disarming-voice",
+      "displayName": "Disarming Voice",
+      "pageTitle": "Disarming Voice (move)",
+      "revid": 4623034,
+      "found": true,
+      "text": "The user attacks by letting out a charming cry that causes emotional damage."
+    },
+    {
+      "name": "parting-shot",
+      "displayName": "Parting Shot",
+      "pageTitle": "Parting Shot (move)",
+      "revid": 4628368,
+      "found": true,
+      "text": "The user intimidates targets with a parting threat before rushing back to its Trainer. This lowers targets' Attack and Sp. Atk stats for a short time."
+    },
+    {
+      "name": "topsy-turvy",
+      "displayName": "Topsy-Turvy",
+      "pageTitle": "Topsy-Turvy (move)",
+      "revid": 4628415,
+      "found": true,
+      "text": "The user turns all the stat changes affecting targets topsy-turvy so that they become the opposite of what they were."
+    },
+    {
+      "name": "draining-kiss",
+      "displayName": "Draining Kiss",
+      "pageTitle": "Draining Kiss (move)",
+      "revid": 4628126,
+      "found": true,
+      "text": "The user attacks with a draining kiss that steals HP from targets to restore the user's own HP."
+    },
+    {
+      "name": "play-rough",
+      "displayName": "Play Rough",
+      "pageTitle": "Play Rough (move)",
+      "revid": 4630644,
+      "found": true,
+      "text": "The user attacks by playing rough. This may also lower targets' Attack stats."
+    },
+    {
+      "name": "fairy-wind",
+      "displayName": "Fairy Wind",
+      "pageTitle": "Fairy Wind (move)",
+      "revid": 4622904,
+      "found": true,
+      "text": "The user attacks by stirring up a fairy wind to strike targets."
+    },
+    {
+      "name": "moonblast",
+      "displayName": "Moonblast",
+      "pageTitle": "Moonblast (move)",
+      "revid": 4628350,
+      "found": true,
+      "text": "The user attacks by using the power of the moon. This may also lower targets' Sp. Atk stats."
+    },
+    {
+      "name": "boomburst",
+      "displayName": "Boomburst",
+      "pageTitle": "Boomburst (move)",
+      "revid": 4628027,
+      "found": true,
+      "text": "The user attacks by unleashing the destructive power of a terrible explosive sound across a wide area."
+    },
+    {
+      "name": "kings-shield",
+      "displayName": "King's Shield",
+      "pageTitle": "King's Shield (move)",
+      "revid": 4621654,
+      "found": true,
+      "text": "The user takes on a defensive stance and shields itself from incoming attacks. The shield lowers the Attack stats of attackers that make direct contact."
+    },
+    {
+      "name": "diamond-storm",
+      "displayName": "Diamond Storm",
+      "pageTitle": "Diamond Storm (move)",
+      "revid": 4621666,
+      "found": true,
+      "text": "The user attacks by engulfing targets in a storm of diamonds. This may also boost the user's Defense stat."
+    },
+    {
+      "name": "steam-eruption",
+      "displayName": "Steam Eruption",
+      "pageTitle": "Steam Eruption (move)",
+      "revid": 4621659,
+      "found": true,
+      "text": "The user attacks by immersing targets in superheated steam. This may also leave targets with a burn."
+    },
+    {
+      "name": "hyperspace-hole",
+      "displayName": "Hyperspace Hole",
+      "pageTitle": "Hyperspace Hole (move)",
+      "revid": 4622922,
+      "found": true,
+      "text": "The user attacks by using a hyperspace hole to appear right near targets without warning. This attack can hit targets using moves such as Protect or Detect."
+    },
+    {
+      "name": "water-shuriken",
+      "displayName": "Water Shuriken",
+      "pageTitle": "Water Shuriken (move)",
+      "revid": 4623899,
+      "found": true,
+      "text": "The user attacks with five throwing stars formed from mucus, launched one after the other."
+    },
+    {
+      "name": "mystical-fire",
+      "displayName": "Mystical Fire",
+      "pageTitle": "Mystical Fire (move)",
+      "revid": 4628355,
+      "found": true,
+      "text": "The user attacks by breathing a special kind of searing flame. This also lowers targets' Sp. Atk stats for a short time."
+    },
+    {
+      "name": "spiky-shield",
+      "displayName": "Spiky Shield",
+      "pageTitle": "Spiky Shield (move)",
+      "revid": 4621660,
+      "found": true,
+      "text": "The user prevents incoming attacks from landing while also dealing damage to any attackers that make direct contact."
+    },
+    {
+      "name": "eerie-impulse",
+      "displayName": "Eerie Impulse",
+      "pageTitle": "Eerie Impulse (move)",
+      "revid": 4628132,
+      "found": true,
+      "text": "The user generates an eerie impulse from its body, which lowers targets' Sp. Atk stats for a while."
+    },
+    {
+      "name": "geomancy",
+      "displayName": "Geomancy",
+      "pageTitle": "Geomancy (move)",
+      "revid": 4621676,
+      "found": true,
+      "text": "The user absorbs energy to boost its Sp. Atk and Sp. Def stats and increase its movement speed for a while. This move takes some time to carry out."
+    },
+    {
+      "name": "dazzling-gleam",
+      "displayName": "Dazzling Gleam",
+      "pageTitle": "Dazzling Gleam (move)",
+      "revid": 4628098,
+      "found": true,
+      "text": "The user attacks with a powerful flash of light."
+    },
+    {
+      "name": "nuzzle",
+      "displayName": "Nuzzle",
+      "pageTitle": "Nuzzle (move)",
+      "revid": 4628361,
+      "found": true,
+      "text": "The user attacks by nuzzling targets with its electrified cheeks. This leaves targets paralyzed."
+    },
+    {
+      "name": "infestation",
+      "displayName": "Infestation",
+      "pageTitle": "Infestation (move)",
+      "revid": 4629749,
+      "found": true,
+      "text": "The user infests targets so that they take continual damage for a while. Targets cannot be switched out of battle during this time."
+    },
+    {
+      "name": "power-up-punch",
+      "displayName": "Power-Up Punch",
+      "pageTitle": "Power-Up Punch (move)",
+      "revid": 4623098,
+      "found": true,
+      "text": "The user attacks targets with a punch that will make its own fist tougher. This boosts the user's Attack stat for a short time."
+    },
+    {
+      "name": "oblivion-wing",
+      "displayName": "Oblivion Wing",
+      "pageTitle": "Oblivion Wing (move)",
+      "revid": 4622858,
+      "found": true,
+      "text": "The user unleashes a wave of destruction to absorb HP from targets and restore the user's own HP."
+    },
+    {
+      "name": "thousand-arrows",
+      "displayName": "Thousand Arrows",
+      "pageTitle": "Thousand Arrows (move)",
+      "revid": 4580087,
+      "found": true,
+      "text": "The user attacks by generating countless arrows from its internal energy and raining them down upon targets. Even Flying-type Pokémon will be hit by this move."
+    },
+    {
+      "name": "thousand-waves",
+      "displayName": "Thousand Waves",
+      "pageTitle": "Thousand Waves (move)",
+      "revid": 4614513,
+      "found": true,
+      "text": "The user attacks by unleashing a wave that crawls along the ground. Any Pokémon hit by the wave cannot be switched out of battle."
+    },
+    {
+      "name": "lands-wrath",
+      "displayName": "Land's Wrath",
+      "pageTitle": "Land's Wrath (move)",
+      "revid": 4621677,
+      "found": true,
+      "text": "The user attacks by gathering energy from the land and focusing that power on targets."
+    },
+    {
+      "name": "light-of-ruin",
+      "displayName": "Light of Ruin",
+      "pageTitle": "Light of Ruin (move)",
+      "revid": 4613187,
+      "found": true,
+      "text": "The user attacks by drawing power from the Eternal Flower to fire off a powerful beam of light. The user will also take some damage."
+    },
+    {
+      "name": "origin-pulse",
+      "displayName": "Origin Pulse",
+      "pageTitle": "Origin Pulse (move)",
+      "revid": 4621682,
+      "found": true,
+      "text": "The user attacks targets with countless beams of light that glow a bluish white."
+    },
+    {
+      "name": "precipice-blades",
+      "displayName": "Precipice Blades",
+      "pageTitle": "Precipice Blades (move)",
+      "revid": 4621683,
+      "found": true,
+      "text": "The user attacks targets by manifesting the power of the land into blades."
+    },
+    {
+      "name": "dragon-ascent",
+      "displayName": "Dragon Ascent",
+      "pageTitle": "Dragon Ascent (move)",
+      "revid": 4621684,
+      "found": true,
+      "text": "The user attacks targets by dropping out of the sky at high speed. This also lowers the user's Defense and Sp. Def stats for a short time."
+    },
+    {
+      "name": "hyperspace-fury",
+      "displayName": "Hyperspace Fury",
+      "pageTitle": "Hyperspace Fury (move)",
+      "revid": 4623065,
+      "found": true,
+      "text": "The user attacks with a barrage from multiple arms. This attack ignores moves such as Protect or Detect, but it also lowers the user's Defense stat for a short time."
+    },
+    {
+      "name": "shore-up",
+      "displayName": "Shore Up",
+      "pageTitle": "Shore Up (move)",
+      "revid": 4605041,
+      "found": true,
+      "text": "The user restores some HP by kicking up a cloud of sand from its surroundings, then absorbing the sand into itself."
+    },
+    {
+      "name": "first-impression",
+      "displayName": "First Impression",
+      "pageTitle": "First Impression (move)",
+      "revid": 4628159,
+      "found": true,
+      "text": "The user attacks with tremendous power, but this move only succeeds if it is used first thing upon the user entering a battle."
+    },
+    {
+      "name": "ice-hammer",
+      "displayName": "Ice Hammer",
+      "pageTitle": "Ice Hammer (move)",
+      "revid": 4627457,
+      "found": true,
+      "text": "The user attacks by swinging its strong, heavy fist at targets to inflict damage. This also lowers the user's movement speed for a short time."
+    },
+    {
+      "name": "solar-blade",
+      "displayName": "Solar Blade",
+      "pageTitle": "Solar Blade (move)",
+      "revid": 4631697,
+      "found": true,
+      "text": "The user attacks by gathering a great deal of light, then funneling it into a huge blade to swing at its targets. This move takes some time to carry out."
+    },
+    {
+      "name": "leafage",
+      "displayName": "Leafage",
+      "pageTitle": "Leafage (move)",
+      "revid": 4622987,
+      "found": true,
+      "text": "The user attacks by pelting targets with leaves."
+    },
+    {
+      "name": "lunge",
+      "displayName": "Lunge",
+      "pageTitle": "Lunge (move)",
+      "revid": 4628325,
+      "found": true,
+      "text": "The user attacks by lunging toward targets with full force. This also lowers targets' Attack stats for a short time."
+    },
+    {
+      "name": "core-enforcer",
+      "displayName": "Core Enforcer",
+      "pageTitle": "Core Enforcer (move)",
+      "revid": 4614870,
+      "found": true,
+      "text": "The user attacks by firing off a powerful beam that scorches across the battlefield as if carving out the letter Z."
+    },
+    {
+      "name": "brutal-swing",
+      "displayName": "Brutal Swing",
+      "pageTitle": "Brutal Swing (move)",
+      "revid": 4628039,
+      "found": true,
+      "text": "The user attacks everything nearby by swinging about violently."
+    },
+    {
+      "name": "fleur-cannon",
+      "displayName": "Fleur Cannon",
+      "pageTitle": "Fleur Cannon (move)",
+      "revid": 4621879,
+      "found": true,
+      "text": "The user attacks by unleashing a strong beam. The recoil will lower the user's Sp. Atk stat for a while."
+    },
+    {
+      "name": "psychic-fangs",
+      "displayName": "Psychic Fangs",
+      "pageTitle": "Psychic Fangs (move)",
+      "revid": 4628389,
+      "found": true,
+      "text": "The user attacks by biting targets using psychic power. This move can also break barriers such as Light Screen and Reflect."
+    },
+    {
+      "name": "shadow-bone",
+      "displayName": "Shadow Bone",
+      "pageTitle": "Shadow Bone (move)",
+      "revid": 4632561,
+      "found": true,
+      "text": "The user attacks by beating targets with a bone in which a spirit resides. This may also lower targets' Defense stats."
+    },
+    {
+      "name": "liquidation",
+      "displayName": "Liquidation",
+      "pageTitle": "Liquidation (move)",
+      "revid": 4628311,
+      "found": true,
+      "text": "The user attacks by slamming into targets using a full-force blast of water. This may also lower targets' Defense stats."
+    },
+    {
+      "name": "spectral-thief",
+      "displayName": "Spectral Thief",
+      "pageTitle": "Spectral Thief (move)",
+      "revid": 4628594,
+      "found": true,
+      "text": "The user attacks by hiding itself in a target's shadow, stealing any stat boosts the target has, and then striking."
+    },
+    {
+      "name": "plasma-fists",
+      "displayName": "Plasma Fists",
+      "pageTitle": "Plasma Fists (move)",
+      "revid": 4621911,
+      "found": true,
+      "text": "The user attacks with electrically charged fists. This move has a heightened chance of landing a critical hit and may also make targets flinch."
+    },
+    {
+      "name": "double-iron-bash",
+      "displayName": "Double Iron Bash",
+      "pageTitle": "Double Iron Bash (move)",
+      "revid": 4629911,
+      "found": true,
+      "text": "The user attacks by spinning itself around the hex nut in its chest, striking targets twice with its arms, one after another. This may also make targets flinch."
+    },
+    {
+      "name": "no-retreat",
+      "displayName": "No Retreat",
+      "pageTitle": "No Retreat (move)",
+      "revid": 4622966,
+      "found": true,
+      "text": "The user puts everything on the line and boosts all its stats for a short time. In exchange, the user temporarily loses the ability to switch out of battle."
+    },
+    {
+      "name": "octolock",
+      "displayName": "Octolock",
+      "pageTitle": "Octolock (move)",
+      "revid": 4628633,
+      "found": true,
+      "text": "The user locks targets in and prevents them from fleeing. This move also continually lowers the targets' Defense and Sp. Def stats for a while."
+    },
+    {
+      "name": "aura-wheel",
+      "displayName": "Aura Wheel",
+      "pageTitle": "Aura Wheel (move)",
+      "revid": 4631991,
+      "found": true,
+      "text": "The user attacks with energy from its cheeks, increasing its movement speed and boosting its Attack stat for a short time. This move's type changes based on Morpeko's form."
+    },
+    {
+      "name": "breaking-swipe",
+      "displayName": "Breaking Swipe",
+      "pageTitle": "Breaking Swipe (move)",
+      "revid": 4628034,
+      "found": true,
+      "text": "The user attacks by wildly swinging its tough tail. This also lowers targets' Attack stats for a short time."
+    },
+    {
+      "name": "overdrive",
+      "displayName": "Overdrive",
+      "pageTitle": "Overdrive (move)",
+      "revid": 4629692,
+      "found": true,
+      "text": "The user attacks targets by twanging a guitar or bass guitar, causing a huge echo and strong vibration."
+    },
+    {
+      "name": "meteor-assault",
+      "displayName": "Meteor Assault",
+      "pageTitle": "Meteor Assault (move)",
+      "revid": 4629782,
+      "found": true,
+      "text": "The user attacks wildly with its thick leek. However, this also makes the user stagger, leaving it unable to move for a short time."
+    },
+    {
+      "name": "steel-beam",
+      "displayName": "Steel Beam",
+      "pageTitle": "Steel Beam (move)",
+      "revid": 4628406,
+      "found": true,
+      "text": "The user attacks by firing off a fierce beam of steel that has been collected from its entire body. The user will also take some damage."
+    },
+    {
+      "name": "scale-shot",
+      "displayName": "Scale Shot",
+      "pageTitle": "Scale Shot (move)",
+      "revid": 4628446,
+      "found": true,
+      "text": "The user attacks by shooting out five volleys of scales, one after the other. This increases the user's movement speed but also lowers its Defense stat for a short time."
+    },
+    {
+      "name": "meteor-beam",
+      "displayName": "Meteor Beam",
+      "pageTitle": "Meteor Beam (move)",
+      "revid": 4621929,
+      "found": true,
+      "text": "The user attacks with energy gathered from space. This boosts the user's Sp. Atk stat for a while. This move takes some time to carry out."
+    },
+    {
+      "name": "flip-turn",
+      "displayName": "Flip Turn",
+      "pageTitle": "Flip Turn (move)",
+      "revid": 4628166,
+      "found": true,
+      "text": "The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed."
+    },
+    {
+      "name": "triple-axel",
+      "displayName": "Triple Axel",
+      "pageTitle": "Triple Axel (move)",
+      "revid": 4630705,
+      "found": true,
+      "text": "The user attacks with three kicks, one after the other. The range of these attacks grow wider each time the user jumps up to unleash a kick."
+    },
+    {
+      "name": "dual-wingbeat",
+      "displayName": "Dual Wingbeat",
+      "pageTitle": "Dual Wingbeat (move)",
+      "revid": 4628129,
+      "found": true,
+      "text": "The user attacks by slamming targets with its wings to deal two strikes, one after the other."
+    },
+    {
+      "name": "scorching-sands",
+      "displayName": "Scorching Sands",
+      "pageTitle": "Scorching Sands (move)",
+      "revid": 4628402,
+      "found": true,
+      "text": "The user attacks by throwing scorching sand at targets. This may also leave targets with a burn."
+    },
+    {
+      "name": "stone-axe",
+      "displayName": "Stone Axe",
+      "pageTitle": "Stone Axe (move)",
+      "revid": 4578322,
+      "found": true,
+      "text": "The user attacks by swinging its stone axes at targets. Stone splinters left behind by this attack float around the targets."
+    },
+    {
+      "name": "barb-barrage",
+      "displayName": "Barb Barrage",
+      "pageTitle": "Barb Barrage (move)",
+      "revid": 4593160,
+      "found": true,
+      "text": "The user attacks by launching countless toxic barbs, which may also poison targets. This move's power is doubled if a target is already poisoned."
+    },
+    {
+      "name": "last-respects",
+      "displayName": "Last Respects",
+      "pageTitle": "Last Respects (move)",
+      "revid": 4614671,
+      "found": true,
+      "text": "The user attacks to avenge its allies. The more defeated allies there are in the user's party, the greater the move's power."
+    },
+    {
+      "name": "order-up",
+      "displayName": "Order Up",
+      "pageTitle": "Order Up (move)",
+      "revid": 4622559,
+      "found": true,
+      "text": "The user attacks with roguish poise. If the user has a in its mouth, this move boosts one of the user's stats based on the Tatsugiri's form."
+    },
+    {
+      "name": "spicy-extract",
+      "displayName": "Spicy Extract",
+      "pageTitle": "Spicy Extract (move)",
+      "revid": 4587177,
+      "found": true,
+      "text": "The user emits an incredibly spicy extract, which boosts targets' Attack stats but also lowers their Defense stats for a while."
+    },
+    {
+      "name": "glaive-rush",
+      "displayName": "Glaive Rush",
+      "pageTitle": "Glaive Rush (move)",
+      "revid": 4628387,
+      "found": true,
+      "text": "The user attacks by throwing its entire body into a reckless charge. However, the user is left wide open and unable to move for a short time."
+    },
+    {
+      "name": "salt-cure",
+      "displayName": "Salt Cure",
+      "pageTitle": "Salt Cure (move)",
+      "revid": 4578256,
+      "found": true,
+      "text": "The user attacks by salt-curing targets to inflict continual damage. Water and Steel types are more strongly affected by this move."
+    },
+    {
+      "name": "mortal-spin",
+      "displayName": "Mortal Spin",
+      "pageTitle": "Mortal Spin (move)",
+      "revid": 4631936,
+      "found": true,
+      "text": "The user attacks by spinning about. This leaves targets poisoned and also increases the user's movement speed for a short time."
+    },
+    {
+      "name": "make-it-rain",
+      "displayName": "Make It Rain",
+      "pageTitle": "Make It Rain (move)",
+      "revid": 4620155,
+      "found": true,
+      "text": "The user attacks by throwing out a mass of coins. This also lowers the user's Sp. Atk stat for a short time. If a target is successfully struck, you will earn money."
+    },
+    {
+      "name": "shed-tail",
+      "displayName": "Shed Tail",
+      "pageTitle": "Shed Tail (move)",
+      "revid": 4578277,
+      "found": true,
+      "text": "The user creates a substitute for itself using its own HP before rushing back to its Trainer. This also increases the user's movement speed for a while."
+    },
+    {
+      "name": "trailblaze",
+      "displayName": "Trailblaze",
+      "pageTitle": "Trailblaze (move)",
+      "revid": 4628625,
+      "found": true,
+      "text": "The user attacks suddenly as if leaping out from tall grass. The user's nimble footwork also increases its movement speed for a short time."
+    },
+    {
+      "name": "chilling-water",
+      "displayName": "Chilling Water",
+      "pageTitle": "Chilling Water (move)",
+      "revid": 4628062,
+      "found": true,
+      "text": "The user attacks targets by showering them with water that's so cold it saps their power. This also lowers targets' Attack stats for a short time."
+    },
+    {
+      "name": "rage-fist",
+      "displayName": "Rage Fist",
+      "pageTitle": "Rage Fist (move)",
+      "revid": 4630698,
+      "found": true,
+      "text": "The user attacks by converting its rage into energy. The more times the user has been hit by attacks, the greater the move's power."
+    },
+    {
+      "name": "armor-cannon",
+      "displayName": "Armor Cannon",
+      "pageTitle": "Armor Cannon (move)",
+      "revid": 4632428,
+      "found": true,
+      "text": "The user attacks by shooting off its own armor as blazing projectiles. This also lowers the user's Defense and Sp. Def stats for a short time."
+    },
+    {
+      "name": "bitter-blade",
+      "displayName": "Bitter Blade",
+      "pageTitle": "Bitter Blade (move)",
+      "revid": 4622928,
+      "found": true,
+      "text": "The user attacks by focusing all its bitter feelings toward this world into the tip of its blade. The user's HP will be restored by a portion of the damage dealt."
+    },
+    {
+      "name": "gigaton-hammer",
+      "displayName": "Gigaton Hammer",
+      "pageTitle": "Gigaton Hammer (move)",
+      "revid": 4623056,
+      "found": true,
+      "text": "The user attacks by swinging its whole body around to attack with its huge hammer. This move cannot be used again for a short time after the blow is dealt."
+    },
+    {
+      "name": "nihil-light",
+      "displayName": "Nihil Light",
+      "pageTitle": "Nihil Light (move)",
+      "revid": 4632459,
+      "found": true,
+      "text": "The user attacks by unleashing a powerful light that defies all laws of nature, striking even Fairy types and ignoring any stat changes affecting its targets."
+    }
+  ]
+}

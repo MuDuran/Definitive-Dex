@@ -332,6 +332,7 @@
     "allClasses": "All categories",
     "results": "{shown} of {total} moves",
     "noResults": "No moves found.",
+    "pagination": "Pagination",
     "columns": {
       "id": "#",
       "move": "Move"
@@ -475,6 +476,8 @@
       "tabWeaknesses": "Type chart",
       "tabMachines": "TMs / HMs",
       "version": "Version",
+      "changeGame": "Change game",
+      "selectedGame": "Selected game: {game}",
       "short": {
         "red": "Red",
         "blue": "Blue",
@@ -661,6 +664,14 @@
       "count": "{count} Pokémon",
       "columnPokemon": "Pokémon",
       "columnNumber": "#"
+    },
+    "tooltip": {
+      "textFrom": "{game} text",
+      "englishOnly": "This description is only available in English.",
+      "open": "Show description for {name}"
+    },
+    "typeSelect": {
+      "label": "Type options"
     }
   }
 }

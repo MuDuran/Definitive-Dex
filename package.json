@@ -43,7 +43,11 @@
     "verify:form-availability": "node scripts/verify-form-availability.mjs",
     "seed:exclusives": "node scripts/seed-exclusives.mjs",
     "verify:exclusives": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-exclusives.mjs",
-    "verify:preview": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-preview.mjs"
+    "verify:preview": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-preview.mjs",
+    "fetch:official-icons": "node scripts/fetch-official-icons.mjs",
+    "seed:descriptions": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/seed-descriptions.mjs",
+    "seed:za-move-descriptions": "node scripts/seed-za-move-descriptions.mjs",
+    "verify:descriptions": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-descriptions.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.102.8",

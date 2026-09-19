@@ -1,8 +1,10 @@
 import { getTranslations } from "next-intl/server";
 import { TypeBadge } from "@/components/TypeBadge";
+import { AbilityChip } from "./AbilityChip";
 import type { BattleFormEntry, BattleOnlyFormEntry } from "@/lib/forms";
 import { formLabel } from "@/lib/forms";
 import type { GameId } from "@/lib/games";
+import type { TooltipText } from "@/lib/tooltip-text";
 
 // M16-C: Mega Evolution/Primal Reversion + Gigantamax section, resolved
 // per-game by src/lib/forms.ts's battleFormsForGame. Battle forms never
@@ -51,7 +53,8 @@ export async function BattleFormsSection({
   battleOnly,
   gameId,
   hasAbilities,
-  locale
+  locale,
+  descriptions
 }: {
   megas: BattleFormEntry[];
   gigantamax: BattleFormEntry[];
@@ -73,6 +76,10 @@ export async function BattleFormsSection({
    * form) does, so both sections now gate on this instead. */
   hasAbilities: boolean;
   locale: "en" | "pt";
+  /** U6 item 6: abilityDescriptionsForGame(game), resolved server-side
+   * (pokemon/[id]/page.tsx) into plain TooltipText values keyed by
+   * ability name -- {} whenever `hasAbilities` is false. */
+  descriptions: Record<string, TooltipText>;
 }) {
   if (megas.length === 0 && gigantamax.length === 0 && battleOnly.length === 0) return null;
   const t = await getTranslations("forms");
@@ -137,17 +144,14 @@ export async function BattleFormsSection({
                         mega.data.abilities.length > 0 && (
                           <div className="flex flex-wrap gap-1.5">
                             {mega.data.abilities.map((a) => (
-                              <span
+                              <AbilityChip
                                 key={a.name}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-0.5 text-xs text-ink"
-                              >
-                                {prettifyAbilityName(a.name)}
-                                {a.isHidden && (
-                                  <span className="rounded-full bg-sunken px-1.5 py-0.5 text-[9px] font-semibold uppercase text-ink-muted">
-                                    {tDetail("hiddenAbility")}
-                                  </span>
-                                )}
-                              </span>
+                                label={prettifyAbilityName(a.name)}
+                                hiddenLabel={tDetail("hiddenAbility")}
+                                isHidden={a.isHidden}
+                                description={descriptions[a.name] ?? null}
+                                compact
+                              />
                             ))}
                           </div>
                         )
@@ -241,17 +245,14 @@ export async function BattleFormsSection({
                           form.data.abilities.length > 0 && (
                             <div className="flex flex-wrap gap-1.5">
                               {form.data.abilities.map((a) => (
-                                <span
+                                <AbilityChip
                                   key={a.name}
-                                  className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-0.5 text-xs text-ink"
-                                >
-                                  {prettifyAbilityName(a.name)}
-                                  {a.isHidden && (
-                                    <span className="rounded-full bg-sunken px-1.5 py-0.5 text-[9px] font-semibold uppercase text-ink-muted">
-                                      {tDetail("hiddenAbility")}
-                                    </span>
-                                  )}
-                                </span>
+                                  label={prettifyAbilityName(a.name)}
+                                  hiddenLabel={tDetail("hiddenAbility")}
+                                  isHidden={a.isHidden}
+                                  description={descriptions[a.name] ?? null}
+                                  compact
+                                />
                               ))}
                             </div>
                           )

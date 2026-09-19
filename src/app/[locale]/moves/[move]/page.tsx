@@ -8,6 +8,7 @@ import {
   type PreviewPageProps,
 } from "@/components/design-preview/context";
 import { TypeBadge } from "@/components/TypeBadge";
+import { CategoryBadge } from "@/components/CategoryBadge";
 // server-only: never import this module from a client component (see its
 // own header comment) -- this page is the sole Part B consumer.
 import {
@@ -20,6 +21,9 @@ import { moveForGame, zaMoveForGame, type GenMove, type ZaMove } from "@/lib/mov
 import { machineForMove } from "@/lib/tms";
 import { nationalEntry, dexNumberForGame, dexEntry } from "@/lib/dex";
 import { formLabel, formRegistryRow } from "@/lib/forms";
+// server-only: see moves/page.tsx's own comment on this import.
+import { moveDescription } from "@/lib/descriptions";
+import { tooltipText } from "@/lib/tooltip-text";
 
 type MovePageProps = PreviewPageProps & {
   params: Promise<{ locale: string; move: string }>;
@@ -107,8 +111,13 @@ export default async function MoveLearnersPage(props: MovePageProps) {
   const t = await getTranslations();
   const p = await getTranslations("preview.move");
   const tMethods = await getTranslations("learnMethods");
-  const tClass = await getTranslations("damageClass");
+  const tTooltip = await getTranslations("preview.tooltip");
   const localeArg = locale === "pt" ? "pt" : "en";
+  // U6 item 6: shown inline in the header card below (not a tooltip -- this
+  // page already exists to show one move's own detail), reusing the same
+  // preview.tooltip.{textFrom,englishOnly} copy every other U6 description
+  // note uses.
+  const description = tooltipText(moveDescription(move, game), game, locale, (id) => t(`games.${id}`));
 
   const rows = await learnersForMove(move, game);
   const grouped = new Map<LearnMethod, LearnerRow[]>();
@@ -152,15 +161,25 @@ export default async function MoveLearnersPage(props: MovePageProps) {
         <p className="mt-3 text-sm leading-6 text-ink-muted">{p("learners", { move: title, game: gameName })}</p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <TypeBadge type={isRealtime ? zaMove!.type : genMove!.type} variant="solid" />
-          <span className="rounded-full bg-sunken px-2.5 py-0.5 text-xs font-semibold text-ink-muted">
-            {isRealtime ? tClass(zaMove!.category.toLowerCase() as "physical" | "special" | "status") : tClass(genMove!.damageClass)}
-          </span>
+          <CategoryBadge damageClass={isRealtime ? (zaMove!.category.toLowerCase() as "physical" | "special" | "status") : genMove!.damageClass} />
           {machine && (
             <span className="rounded-full bg-sunken px-2.5 py-0.5 font-mono text-xs font-semibold uppercase text-ink-muted">
               {machine.machine}
             </span>
           )}
         </div>
+        {description && (
+          <div className="mt-4 rounded-xl border border-line bg-sunken p-3 text-sm leading-6 text-ink">
+            <p>{description.text}</p>
+            {(description.fromGame || description.englishOnly) && (
+              <p className="mt-1.5 text-xs text-ink-faint">
+                {description.fromGame && tTooltip("textFrom", { game: description.fromGame })}
+                {description.fromGame && description.englishOnly && " · "}
+                {description.englishOnly && tTooltip("englishOnly")}
+              </p>
+            )}
+          </div>
+        )}
         <dl className="mt-5 grid max-w-md grid-cols-3 gap-3 text-sm">
           {isRealtime ? (
             <>

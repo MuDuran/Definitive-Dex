@@ -17,7 +17,7 @@
 // cannot see (Opus review round 1, item 1).
 //
 // Run: node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-preview.mjs [--offline]
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
@@ -118,7 +118,28 @@ try {
     return out;
   }
 
-  const previewFiles = [...walk(COMPONENTS_DIR), ...walk(ROUTES_DIR)];
+  // U6: the icon/tooltip/listbox components live outside src/components/
+  // design-preview/** (TypeBadge.tsx, TypeSelect.tsx and CategoryBadge.tsx
+  // sit at src/components/ top level so TypeBadge stays reusable outside
+  // the preview shell; Tooltip.tsx and AbilityChip.tsx the same; MoveTable
+  // .tsx/AbilityList.tsx/BattleFormsSection.tsx are src/components/detail/**,
+  // MoveCatalog.tsx is src/components/gen/** -- production components the
+  // preview pages reuse, same as before U6). None of that is under
+  // COMPONENTS_DIR or ROUTES_DIR, so the i18n-parity/hardcoded-copy/
+  // client-boundary sweeps below would silently skip every one of them
+  // without this explicit addition.
+  const U6_EXTRA_FILES = [
+    join(REPO_ROOT, "src", "components", "TypeBadge.tsx"),
+    join(REPO_ROOT, "src", "components", "TypeSelect.tsx"),
+    join(REPO_ROOT, "src", "components", "CategoryBadge.tsx"),
+    join(REPO_ROOT, "src", "components", "Tooltip.tsx"),
+    join(REPO_ROOT, "src", "components", "detail", "AbilityChip.tsx"),
+    join(REPO_ROOT, "src", "components", "detail", "AbilityList.tsx"),
+    join(REPO_ROOT, "src", "components", "detail", "BattleFormsSection.tsx"),
+    join(REPO_ROOT, "src", "components", "detail", "MoveTable.tsx"),
+    join(REPO_ROOT, "src", "components", "gen", "MoveCatalog.tsx")
+  ];
+  const previewFiles = [...walk(COMPONENTS_DIR), ...walk(ROUTES_DIR), ...U6_EXTRA_FILES];
   const PT_TERNARY_RE = /pt\s*\?\s*["'`]/;
   // Locale comparisons used to pick UI copy (`locale === "pt" ? <two
   // strings> : ...`) are the violation D6 targets. The single idiom
@@ -282,9 +303,17 @@ try {
     const src = readFileSync(file, "utf8");
     const isClient = /^\s*["']use client["'];?/.test(src);
     if (!isClient) continue;
-    check(`${rel} (client component) does not import @/lib/forms`, !/@\/lib\/forms(\.ts)?["']/.test(src));
-    check(`${rel} (client component) does not import @/lib/exclusives`, !/@\/lib\/exclusives(\.ts)?["']/.test(src));
-    check(`${rel} (client component) does not import raw src/data JSON`, !/@\/data\/.*\.json["']/.test(src));
+    // Comment-stripped for the three import checks below (not for the
+    // isClient sniff above, which must see the real first line) -- a
+    // comment merely NAMING a module in quotes, e.g. MoveTable.tsx's own
+    // header explaining why it imports "@/lib/forms/registry" instead of
+    // "@/lib/forms" itself, must never satisfy a check that's supposed to
+    // confirm a real, live import statement. Same reasoning as the
+    // several other stripComments helpers in this file (Part 6, Part 8).
+    const srcNoComments = src.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    check(`${rel} (client component) does not import @/lib/forms`, !/@\/lib\/forms(\.ts)?["']/.test(srcNoComments));
+    check(`${rel} (client component) does not import @/lib/exclusives`, !/@\/lib\/exclusives(\.ts)?["']/.test(srcNoComments));
+    check(`${rel} (client component) does not import raw src/data JSON`, !/@\/data\/.*\.json["']/.test(srcNoComments));
   }
 
   // =========================================================================
@@ -626,8 +655,10 @@ try {
     }
 
     const GAME_CATALOG_SRC = readFileSync(join(COMPONENTS_DIR, "GameCatalog.tsx"), "utf8");
-    check("GameCatalog.tsx builds its card href from /pokedex?", GAME_CATALOG_SRC.includes("href={`/pokedex?game="));
-    check("GameCatalog.tsx has no /game? card href left", !GAME_CATALOG_SRC.includes("/game?"));
+    // U6 item 2 (feedback item 1: clicking a game should open the Hub, not
+    // the Pokédex -- reverts this U4 check's own polarity).
+    check("GameCatalog.tsx builds its card href from /game?", GAME_CATALOG_SRC.includes("href={`/game?game="));
+    check("GameCatalog.tsx has no /pokedex? card href left", !GAME_CATALOG_SRC.includes("/pokedex?"));
 
     const enPairKeys = new Set(Object.keys(EN_MESSAGES.preview?.games?.pair ?? {}));
     const ptPairKeys = new Set(Object.keys(PT_MESSAGES.preview?.games?.pair ?? {}));
@@ -651,9 +682,15 @@ try {
       /const formSuffix\s*=\s*activeFormSlug\s*&&\s*activeFormSlug\s*!==\s*"base"/.test(SHELL_SRC) &&
         SHELL_SRC.includes("${sibling.id}&dex=${siblingDex}${formSuffix}")
     );
+    // U6 item 1: the standalone version toggle's own home-page exclusion
+    // moved to the OUTER GameBadge gate (`pathname !== "/"`, checked in
+    // Part 9 below, alongside "badge links to /") -- the pills themselves
+    // are now gated on siblings.length === 2 alone, same requirement
+    // (never shown for a single-version game) minus the now-redundant
+    // pathname re-check GameBadge's own caller already applies.
     check(
-      "PreviewShell.tsx's version-toggle condition excludes the home page",
-      /\{siblings\.length === 2 && pathname !== "\/" && \(/.test(SHELL_SRC)
+      "PreviewShell.tsx's version pills render only for a paired game (siblings.length === 2)",
+      /\{siblings\.length === 2 && \(/.test(SHELL_SRC)
     );
 
     const FIELD_GUIDE_SRC_U4 = readFileSync(join(COMPONENTS_DIR, "FieldGuide.tsx"), "utf8");
@@ -666,9 +703,11 @@ try {
 
     const MACHINE_CATALOG_SRC = readFileSync(join(COMPONENTS_DIR, "MachineCatalog.tsx"), "utf8");
     check("MachineCatalog.tsx references columnCategory", /columnCategory/.test(MACHINE_CATALOG_SRC));
+    // U6 item 4: the plain d(row.damageClass) text cell became the official
+    // category icon + text pill.
     check(
-      "MachineCatalog.tsx's Category cell renders row.damageClass via d()",
-      /\{row\.damageClass \? d\(row\.damageClass\) : "—"\}/.test(MACHINE_CATALOG_SRC)
+      "MachineCatalog.tsx's Category cell renders row.damageClass via <CategoryBadge>",
+      /\{row\.damageClass \? <CategoryBadge damageClass=\{row\.damageClass\} \/> : "—"\}/.test(MACHINE_CATALOG_SRC)
     );
 
     // Header/cell parity: the header row is built by mapping over an array
@@ -730,11 +769,10 @@ try {
       flavorTextIdx !== -1 && exclusivityBannerIdx !== -1 && flavorTextIdx < exclusivityBannerIdx
     );
 
-    const WEAKNESS_GUIDE_SRC = readFileSync(join(COMPONENTS_DIR, "WeaknessGuide.tsx"), "utf8");
-    check(
-      "WeaknessGuide.tsx contains exactly two <TypeIcon occurrences",
-      (WEAKNESS_GUIDE_SRC.match(/<TypeIcon\b/g) ?? []).length === 2
-    );
+    // U6 item 3: the hand-drawn TypeIcon draft is gone, superseded by the
+    // official type-icon PNGs (TypeBadge) and the TypeSelect listbox --
+    // see the U6-specific checks further below for the full sweep (no
+    // TypeIcon import anywhere, WeaknessGuide uses TypeSelect twice).
 
     const RENAMED_WEAKNESS_KEYS = [
       ["preview.shell.tabWeaknesses", EN_MESSAGES.preview?.shell?.tabWeaknesses, PT_MESSAGES.preview?.shell?.tabWeaknesses],
@@ -886,6 +924,160 @@ try {
     check(
       "GameCatalog.tsx no longer sums gameIds.length (per-version count) into \"found\"",
       !/found",\s*\{\s*count:\s*foundVersions/.test(GAME_CATALOG_SRC_U5)
+    );
+  }
+
+  // =========================================================================
+  // Part 9 (U6 Part B): the game badge (item 1), official type/category
+  // icons + the custom TypeSelect listbox (items 3-4), and the
+  // ability/move description Tooltip (items 5-6). GameCatalog's inverted
+  // /game? href (item 2) is checked above, in Part 7's own block (same
+  // spot the U4 check it replaces used to live).
+  // =========================================================================
+  {
+    // Comment-stripped: the file's own U6 header comment (above GameBadge)
+    // mentions the OLD "<select>" markup it replaced, in prose -- a real,
+    // live <select> element is what this check must catch, not a comment
+    // describing the refactor.
+    const SHELL_SRC_U6 = readFileSync(join(COMPONENTS_DIR, "PreviewShell.tsx"), "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    check("PreviewShell.tsx (shell) has no <select", !/<select/.test(SHELL_SRC_U6));
+    check(
+      "PreviewShell.tsx's game badge links to / (preview.shell.changeGame)",
+      /href="\/"[\s\S]{0,200}?changeGame/.test(SHELL_SRC_U6)
+    );
+    check(
+      "PreviewShell.tsx's game badge is hidden on the home page",
+      /\{pathname !== "\/" && \(\s*<GameBadge\b/.test(SHELL_SRC_U6)
+    );
+
+    // No TypeIcon import survives anywhere under src/ (the hand-drawn draft
+    // is deleted), and the file itself is gone.
+    check("src/components/TypeIcon.tsx is deleted", !existsSync(join(REPO_ROOT, "src", "components", "TypeIcon.tsx")));
+    for (const file of walkAll(SRC_DIR)) {
+      if (!/\.(tsx|ts)$/.test(file)) continue;
+      const rel = file.slice(REPO_ROOT.length + 1);
+      const src = readFileSync(file, "utf8");
+      check(`${rel}: no TypeIcon import`, !/from\s*"@\/components\/TypeIcon"/.test(src));
+    }
+
+    const TYPE_BADGE_SRC = readFileSync(join(REPO_ROOT, "src", "components", "TypeBadge.tsx"), "utf8");
+    check("TypeBadge.tsx references /type-icons/", /\/type-icons\//.test(TYPE_BADGE_SRC));
+
+    const WEAKNESS_GUIDE_SRC_U6 = readFileSync(join(COMPONENTS_DIR, "WeaknessGuide.tsx"), "utf8");
+    check(
+      "WeaknessGuide.tsx uses TypeSelect exactly twice (primary + secondary type)",
+      (WEAKNESS_GUIDE_SRC_U6.match(/<TypeSelect\b/g) ?? []).length === 2
+    );
+    const TYPE_SELECT_SRC = readFileSync(join(REPO_ROOT, "src", "components", "TypeSelect.tsx"), "utf8");
+    check("TypeSelect.tsx renders a role=\"listbox\" popup", /role="listbox"/.test(TYPE_SELECT_SRC));
+    check("TypeSelect.tsx handles ArrowDown/ArrowUp/Home/End/Enter/Escape", ["ArrowDown", "ArrowUp", "Home", "End", "Enter", "Escape"].every((key) => TYPE_SELECT_SRC.includes(`"${key}"`)));
+
+    // Category icons: CategoryBadge referenced by every site the plan
+    // names (MoveCatalog twice -- turn-based + Z-A tables; MoveTable three
+    // times -- turn-based + both Z-A tables; MachineCatalog once; the move
+    // detail header once).
+    const CATEGORY_BADGE_SRC = readFileSync(join(REPO_ROOT, "src", "components", "CategoryBadge.tsx"), "utf8");
+    check("CategoryBadge.tsx references /category-icons/", /\/category-icons\//.test(CATEGORY_BADGE_SRC));
+    const MOVE_CATALOG_SRC_U6 = readFileSync(join(REPO_ROOT, "src", "components", "gen", "MoveCatalog.tsx"), "utf8");
+    check(
+      "MoveCatalog.tsx renders <CategoryBadge at least twice (turn-based + Z-A tables)",
+      (MOVE_CATALOG_SRC_U6.match(/<CategoryBadge\b/g) ?? []).length >= 2
+    );
+    const MOVE_TABLE_SRC_U6 = readFileSync(join(REPO_ROOT, "src", "components", "detail", "MoveTable.tsx"), "utf8");
+    check(
+      "MoveTable.tsx renders <CategoryBadge at least three times (turn-based + Z-A level-up + Z-A machine tables)",
+      (MOVE_TABLE_SRC_U6.match(/<CategoryBadge\b/g) ?? []).length >= 3
+    );
+    const MACHINE_CATALOG_SRC_U6 = readFileSync(join(COMPONENTS_DIR, "MachineCatalog.tsx"), "utf8");
+    check("MachineCatalog.tsx renders <CategoryBadge", /<CategoryBadge\b/.test(MACHINE_CATALOG_SRC_U6));
+    const MOVE_PAGE_SRC_U6 = readFileSync(join(ROUTES_DIR, "moves", "[move]", "page.tsx"), "utf8");
+    check("moves/[move]/page.tsx renders <CategoryBadge", /<CategoryBadge\b/.test(MOVE_PAGE_SRC_U6));
+
+    // Tooltip: referenced (directly or via AbilityChip.tsx, its small
+    // client child) by every site the plan names.
+    const TOOLTIP_SRC = readFileSync(join(REPO_ROOT, "src", "components", "Tooltip.tsx"), "utf8");
+    check("Tooltip.tsx renders a role=\"tooltip\" popup", /role="tooltip"/.test(TOOLTIP_SRC));
+    const ABILITY_CHIP_SRC = readFileSync(join(REPO_ROOT, "src", "components", "detail", "AbilityChip.tsx"), "utf8");
+    check("AbilityChip.tsx (AbilityList/BattleFormsSection's client child) references <Tooltip", /<Tooltip\b/.test(ABILITY_CHIP_SRC));
+    const ABILITY_LIST_SRC_U6 = readFileSync(join(REPO_ROOT, "src", "components", "detail", "AbilityList.tsx"), "utf8");
+    check("AbilityList.tsx renders <AbilityChip (its Tooltip-wrapping client child)", /<AbilityChip\b/.test(ABILITY_LIST_SRC_U6));
+    const BATTLE_FORMS_SRC_U6 = readFileSync(join(REPO_ROOT, "src", "components", "detail", "BattleFormsSection.tsx"), "utf8");
+    check("BattleFormsSection.tsx renders <AbilityChip (its Tooltip-wrapping client child)", /<AbilityChip\b/.test(BATTLE_FORMS_SRC_U6));
+    check("MoveTable.tsx references <Tooltip", /<Tooltip\b/.test(MOVE_TABLE_SRC_U6));
+    check("MoveCatalog.tsx references <Tooltip", /<Tooltip\b/.test(MOVE_CATALOG_SRC_U6));
+    check("MachineCatalog.tsx references <Tooltip", /<Tooltip\b/.test(MACHINE_CATALOG_SRC_U6));
+
+    // Bundle-size boundary, U6-specific: src/lib/descriptions.ts is
+    // `import "server-only"` (enforced at build time), but that only fires
+    // when a client bundle actually tries to include it -- this static
+    // source sweep catches the mistake earlier, at gate time, the same way
+    // Part 2 and U5's own learnset-index sweep do for their own
+    // server-only modules.
+    for (const file of walkAll(SRC_DIR)) {
+      if (!/\.(tsx|ts)$/.test(file)) continue;
+      const rel = file.slice(REPO_ROOT.length + 1);
+      const src = readFileSync(file, "utf8");
+      const isClient = /^\s*["']use client["'];?/.test(src);
+      if (!isClient) continue;
+      check(`${rel} (client component) does not import @/lib/descriptions`, !/@\/lib\/descriptions(\.ts)?["']/.test(src));
+    }
+
+    // Every official icon the U6 components reference actually exists on
+    // disk (Part A's own asset delivery, cross-checked from Part B's side).
+    const TYPE_ICONS_DIR = join(REPO_ROOT, "public", "type-icons");
+    const CATEGORY_ICONS_DIR = join(REPO_ROOT, "public", "category-icons");
+    for (const type of ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"]) {
+      check(`public/type-icons/${type}.png exists`, existsSync(join(TYPE_ICONS_DIR, `${type}.png`)));
+    }
+    for (const cls of ["physical", "special", "status"]) {
+      check(`public/category-icons/${cls}.png exists`, existsSync(join(CATEGORY_ICONS_DIR, `${cls}.png`)));
+    }
+  }
+
+  // =========================================================================
+  // Part 10: source hygiene -- no file under src/** (ts/tsx/css/json) may
+  // contain a NUL byte or other C0 control byte (tab \t, LF \n and CR \r
+  // are the only bytes below 0x20 allowed). Added post-review (Opus
+  // re-review, C1): the N9 TypeSelect.tsx fix originally wrote a LITERAL
+  // 0x00 byte into the .tsx source -- a mis-encoded "\u0000" escape
+  // sequence handed to the file-editing tool as a JSON string, which
+  // interprets \u0000 as an actual NUL code point rather than leaving the
+  // 6 literal characters `\u0000` in the file the way real JS source
+  // needs -- which made git treat the whole file as a binary blob
+  // (`git diff --stat` printed `Bin` instead of a line-count diff) and
+  // was invisible to every text-based check in this gate until now. Reads
+  // each file as a raw byte Buffer (not decoded as UTF-8 text first), so
+  // a stray NUL can't be silently absorbed or substituted by a decoder
+  // before this check ever sees it.
+  // =========================================================================
+  function walkByExt(dir, exts) {
+    const out = [];
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isDirectory()) out.push(...walkByExt(full, exts));
+      else if (entry.isFile() && exts.some((ext) => entry.name.endsWith(ext))) out.push(full);
+    }
+    return out;
+  }
+  {
+    let filesWithControlBytes = 0;
+    const controlByteDetails = [];
+    for (const file of walkByExt(SRC_DIR, [".ts", ".tsx", ".css", ".json"])) {
+      const rel = file.slice(REPO_ROOT.length + 1);
+      const buf = readFileSync(file);
+      for (let i = 0; i < buf.length; i++) {
+        const b = buf[i];
+        if (b < 0x20 && b !== 0x09 && b !== 0x0a && b !== 0x0d) {
+          filesWithControlBytes++;
+          controlByteDetails.push(`${rel}: byte 0x${b.toString(16).padStart(2, "0")} at offset ${i}`);
+          break;
+        }
+      }
+    }
+    check(
+      "no .ts/.tsx/.css/.json file under src/** contains a NUL or other C0 control byte (tab/LF/CR excluded)",
+      filesWithControlBytes === 0,
+      controlByteDetails.slice(0, 10).join("; ")
     );
   }
 

@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/routing";
 import { TypeBadge } from "@/components/TypeBadge";
+import { CategoryBadge } from "@/components/CategoryBadge";
+import { Tooltip, type TooltipText } from "@/components/Tooltip";
 import { usePokemon } from "@/lib/pokeapi/hooks";
 import { moveForGame, zaMoveForGame, type GenMove } from "@/lib/moves";
 import { machineForMove, tmsForGame, type TmEntry } from "@/lib/tms";
@@ -24,6 +26,24 @@ function prettify(name: string): string {
   return name
     .replace(/-/g, " ")
     .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+// U6 item 5/6: keeps the existing move-name <Link> exactly as-is and adds
+// an adjacent ⓘ toggle button next to it when a description is available
+// for this move -- see Tooltip.tsx's own "icon" variant comment for why
+// (touch users can't hover a link).
+function MoveNameCell({ href, name, description }: { href: string; name: string; description: TooltipText | undefined }) {
+  const link = (
+    <Link href={href} className="font-semibold text-ink hover:text-guide-shell">
+      {name}
+    </Link>
+  );
+  if (!description) return link;
+  return (
+    <Tooltip content={description} variant="icon" name={name}>
+      {link}
+    </Tooltip>
+  );
 }
 
 const LEARN_METHOD_ORDER = ["level-up", "machine", "tutor", "egg"] as const;
@@ -76,24 +96,30 @@ function buildGroups(
 // same relaxed typing MachineCatalog's own `dex` prop already uses) is
 // threaded through to every move-name cell so it can link to
 // `/moves/${name}?game=&dex=` (the new per-move learners index).
-export function MoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: number; game: Game; activeFormSlug: string; dex: string }) {
+// U6 item 6: `descriptions` is computed server-side by pokemon/[id]/page.tsx
+// (moveDescriptionsForGame(game), resolved through
+// src/lib/tooltip-text.ts into plain TooltipText values) and passed down
+// as a lookup by move name. Optional (defaults to {}, i.e. no tooltips) so
+// the orphaned PokemonDetail.tsx (FlavorText.tsx's own comment already
+// flags it as dead code, unrouted, never rendered) doesn't need updating
+// just to keep compiling.
+export function MoveTable({ nationalId, game, activeFormSlug, dex, descriptions = {} }: { nationalId: number; game: Game; activeFormSlug: string; dex: string; descriptions?: Record<string, TooltipText> }) {
   // Dispatch only -- no hooks in this wrapper (Rules of Hooks): the two
   // branches are separate components, each unconditionally calling its
   // own hooks (ZaMoveTable calls none of the PokeAPI query hooks at all
   // -- see its own comment for why no usePokemon call is needed for
   // Z-A).
   return game.moveSchema === "real-time" ? (
-    <ZaMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} dex={dex} />
+    <ZaMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} dex={dex} descriptions={descriptions} />
   ) : (
-    <TurnBasedMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} dex={dex} />
+    <TurnBasedMoveTable nationalId={nationalId} game={game} activeFormSlug={activeFormSlug} dex={dex} descriptions={descriptions} />
   );
 }
 
-function TurnBasedMoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: number; game: Game; activeFormSlug: string; dex: string }) {
+function TurnBasedMoveTable({ nationalId, game, activeFormSlug, dex, descriptions }: { nationalId: number; game: Game; activeFormSlug: string; dex: string; descriptions: Record<string, TooltipText> }) {
   const t = useTranslations("detail");
   const tGames = useTranslations("games");
   const tMethods = useTranslations("learnMethods");
-  const tClass = useTranslations("damageClass");
   const tCaveats = useTranslations("caveats");
 
   // M16-C (item 4): for a non-base active form, query PokeAPI by the
@@ -230,9 +256,7 @@ function TurnBasedMoveTable({ nationalId, game, activeFormSlug, dex }: { nationa
                                   </span>
                                 ) : null;
                               })()}
-                            <Link href={`/moves/${entry.name}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
-                              {prettify(entry.name)}
-                            </Link>
+                            <MoveNameCell href={`/moves/${entry.name}?game=${game.id}&dex=${dex}`} name={prettify(entry.name)} description={descriptions[entry.name]} />
                           </td>
                           {entry.data ? (
                             <>
@@ -240,7 +264,7 @@ function TurnBasedMoveTable({ nationalId, game, activeFormSlug, dex }: { nationa
                                 <TypeBadge type={entry.data.type} />
                               </td>
                               <td className="py-2 pr-4">
-                                {tClass(entry.data.damageClass)}
+                                <CategoryBadge damageClass={entry.data.damageClass} />
                               </td>
                               <td className="py-2 pr-4 text-right font-mono tabular-nums">
                                 {entry.data.power ?? (
@@ -304,11 +328,10 @@ function versionFromNote(note: string | undefined): string | null {
 // the PokeAPI query hooks (usePokemon included) -- both this component's
 // data sources are static, seeded JSON, same "instant, no loading state"
 // shape as MoveCatalog/TmList.
-function ZaMoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: number; game: Game; activeFormSlug: string; dex: string }) {
+function ZaMoveTable({ nationalId, game, activeFormSlug, dex, descriptions }: { nationalId: number; game: Game; activeFormSlug: string; dex: string; descriptions: Record<string, TooltipText> }) {
   const t = useTranslations("detail");
   const tGames = useTranslations("games");
   const tMethods = useTranslations("learnMethods");
-  const tClass = useTranslations("damageClass");
   const tCaveats = useTranslations("caveats");
 
   // M16-C (item 4) / M16b-C: for one of the 26 forms captured under Z-A
@@ -381,9 +404,7 @@ function ZaMoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: nu
                         </td>
                         <td className="py-2 pr-4">
                           {data ? (
-                            <Link href={`/moves/${entry.move}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
-                              {data.displayName}
-                            </Link>
+                            <MoveNameCell href={`/moves/${entry.move}?game=${game.id}&dex=${dex}`} name={data.displayName} description={descriptions[entry.move]} />
                           ) : (
                             prettify(entry.move)
                           )}
@@ -393,7 +414,7 @@ function ZaMoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: nu
                             <td className="py-2 pr-4">
                               <TypeBadge type={data.type} />
                             </td>
-                            <td className="py-2 pr-4">{tClass(data.category.toLowerCase() as "physical" | "special" | "status")}</td>
+                            <td className="py-2 pr-4"><CategoryBadge damageClass={data.category.toLowerCase() as "physical" | "special" | "status"} /></td>
                             <td className="py-2 pr-4 text-right font-mono tabular-nums">
                               {data.power === null ? (
                                 emDash
@@ -449,9 +470,7 @@ function ZaMoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: nu
                             {machine}
                           </span>
                           {data ? (
-                            <Link href={`/moves/${tmEntry!.move}?game=${game.id}&dex=${dex}`} className="font-semibold text-ink hover:text-guide-shell">
-                              {data.displayName}
-                            </Link>
+                            <MoveNameCell href={`/moves/${tmEntry!.move}?game=${game.id}&dex=${dex}`} name={data.displayName} description={descriptions[tmEntry!.move]} />
                           ) : tmEntry ? (
                             prettify(tmEntry.move)
                           ) : (
@@ -463,7 +482,7 @@ function ZaMoveTable({ nationalId, game, activeFormSlug, dex }: { nationalId: nu
                             <td className="py-2 pr-4">
                               <TypeBadge type={data.type} />
                             </td>
-                            <td className="py-2 pr-4">{tClass(data.category.toLowerCase() as "physical" | "special" | "status")}</td>
+                            <td className="py-2 pr-4"><CategoryBadge damageClass={data.category.toLowerCase() as "physical" | "special" | "status"} /></td>
                             <td className="py-2 pr-4 text-right font-mono tabular-nums">
                               {data.power === null ? (
                                 emDash

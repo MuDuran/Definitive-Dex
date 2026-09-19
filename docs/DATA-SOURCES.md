@@ -3985,3 +3985,301 @@ undocumented-in-this-file milestone between M18-5 and U5 — its own
 count is recorded here for the first time). `learnset-index` alone, run
 standalone both ways: **370 checks, 1 skipped, offline** and **369
 checks, 0 skipped, online** (see the gate's own section above).
+
+## U6 — Ability/move descriptions, official type/category icons (2026-09-19, Part A / data layer)
+
+Baseline: `main` at `31ff7f5` (U5). Fable's plan:
+`C:\Users\muril\.claude\plans\pokedex-u6-icons-tooltips-game-badge.md`. This
+section covers Part A only (data + assets) — Part B (UI wiring: tooltips,
+`TypeSelect`, `CategoryBadge`, the game badge) is a separate task against
+this same milestone and is not documented here.
+
+### Official type/category icons
+
+Source: Bulbapedia Archives (`archives.bulbagarden.net`), the official
+Scarlet/Violet in-game type symbols (`File:<Type>_icon_SV.png`, 18 files,
+60×60, colored tile + white glyph) and move-category glyphs
+(`File:{Physical,Special,Status}IC_SV.png`, 3 files, 50×40, white glyph on
+transparent) — chosen over PokeAPI's own
+`sprites/types/generation-ix/scarlet-violet/<id>.png` bucket, which is a
+200×40 ENGLISH TEXT label (e.g. "GRASS"), unusable for a Portuguese UI.
+File URLs are resolved live through the MediaWiki API's `imageinfo`
+endpoint (`action=query&titles=File:...&prop=imageinfo&iiprop=url|size|sha1`),
+not hardcoded upload paths — `scripts/fetch-official-icons.mjs`, fetched
+2026-09-19. All 21 files downloaded and verified at their expected pixel
+size on the first live run; no size deviation found. Provenance (title,
+source URL, pixel size, sha256, fetch date) recorded in
+`public/official-icons-manifest.json`; credits and the same
+no-license-asserted caveat as `docs/GAME-COVERS.md` recorded in
+`docs/OFFICIAL-ICONS.md`. Total: 21 PNG files, 19,474 bytes.
+
+### Ability/move description dataset
+
+Source: the local PokeAPI cache (`scripts/lib/cache.mjs`'s `CACHE_DIR`) —
+**284** `ability-<name>.json` and **919** `move-<id>.json` records, all
+already present from prior seed runs (measured 2026-09-19, matching the
+plan's own facts exactly). `scripts/seed-descriptions.mjs` builds one file
+per turn-based version group registered in `src/lib/games.ts`'s `GAMES`
+(the same 21-vg derivation `scripts/seed-learnset-index.mjs` uses) under
+`src/data/descriptions/moves/<vg>.json`, and one file per version group
+whose games have abilities (`gameHasAbilities`, **15** of the 21 — every
+vg except `red-blue`/`yellow`/`gold-silver`/`crystal`/
+`lets-go-pikachu-lets-go-eevee`/`legends-arceus`, all of whose games have
+`capabilities.hasAbilities: false`) under
+`src/data/descriptions/abilities/<vg>.json`.
+
+**Fallback resolution**, for a (name, vg) pair that lacks the vg's own
+English flavor text: search the SAME tracked vg list (21 for moves, 15 for
+abilities — never a PokeAPI version group outside this project's own
+registered set, so `Description.from` always holds a value the type
+contract permits), in three buckets — (1) same generation, (2) earlier
+generations (latest first), (3) later generations (earliest first). The
+plan's prose only states a within-generation tiebreak ("later vg first")
+for bucket 1; this task applies that SAME tiebreak uniformly to all three
+buckets (a decision made here, not specified verbatim by the plan) as the
+natural extension of "prefer more recent, generation-accurate text".
+Abilities with no flavor text in ANY tracked vg fall back to
+`effect_entries[en].short_effect`, with `from` set to the requesting vg
+itself (treated as native, not borrowed — a decision made here). Text is
+cleaned identically to `FlavorText.tsx`'s `cleanFlavorText` (form-feed/
+newline/soft-hyphen → space, collapse whitespace, trim).
+
+**Upstream data gap found and disclosed, not papered over**: five gen9
+moves — `blazing-torque`, `combat-torque`, `magical-torque`,
+`noxious-torque`, `wicked-torque` (Scarlet/Violet's The Indigo Disk DLC
+Paradox-signature moves) — have **zero** `flavor_text_entries` AND zero
+`effect_entries` in ANY language, confirmed both from the local cache and
+a live re-fetch of `blazing-torque` (id 896) during this task
+(`GET https://pokeapi.co/api/v2/move/896/` still returns
+`flavor_text_entries: []`, `effect_entries: []`, checked 2026-09-19). These
+five are omitted from `entries` entirely (never given fabricated text) and
+listed by name in the fixture manifest's `movesWithNoUpstreamText`. This
+turns out not to be a coverage gap in practice: none of these five moves
+are in Scarlet/Violet's own `usableMoveIds` roster
+(`src/data/moves/rosters/scarlet-violet.json`) or in Legends: Z-A's
+separate 340-move roster, so `moveForGame`/`zaMoveForGame` never resolve
+them for any registered game — `verify:descriptions` asserts this fact
+explicitly rather than leaving it an unstated assumption.
+
+Per-file entry counts (moves: 165–919 depending on generation; abilities:
+76–284) and native-vs-fallback histograms are recorded in
+`scripts/fixtures/descriptions-2026-09-19.json`. Two illustrative,
+looked-up-not-assumed examples: `red-blue` has **zero** native move flavor
+text (matches the plan's own measured fact) — every one of its 165 moves
+falls back, all to `crystal` (not `gold-silver` — "later vg first" within
+Gen II prefers Crystal); `brilliant-diamond-shining-pearl` has **zero**
+native ability flavor text (also matches the plan's fact) — all 248
+abilities fall back to `sword-shield` (Legends: Arceus is Gen VIII too but
+is excluded from the 15 ability-tracked version groups, since
+`PLA_CAPS.hasAbilities` is `false`).
+
+Total: 22 move-description files (21 turn-based version groups +
+`legends-za.json`) + 15 ability-description files = 37 files,
+1,884,763 bytes.
+
+### Legends: Z-A move descriptions (Bulbapedia)
+
+**Spike finding** (done first, per the plan): fetched "Thunderbolt
+(move)"'s wikitext (revid 4628623, 2026-09-19). Its `==Description==`
+section is a `{{movedesc|<type>}}` header followed by one
+`{{movedescentry|<gameabbrev tokens>|<text>}}` row per game/era grouping.
+Legends: Z-A gets its own dedicated row tagged with the game-abbreviation
+token `{{gameabbrev9|ZA}}` — e.g. Thunderbolt's Z-A row:
+"The user attacks with a strong electric blast. This may also leave
+targets paralyzed." Cross-checked against the same page's own TM infobox
+fields (`|tmza=yes|tm#za=067`), confirming "ZA" is this wiki's
+project-wide abbreviation for the game, not a one-page coincidence.
+
+**Coverage, first pass**: 339/340 base moves resolved; "Power Gem" was
+missing. **Investigated, not left as a gap**: Power Gem's row uses a
+COMBINED abbreviation token `{{gameabbrev9|SVZA}}` (Scarlet/Violet AND
+Z-A sharing identical text, concatenated into one template value rather
+than two separate `{{gameabbrevN|X}}` templates joined by `<br>`) — the
+first-pass regex only matched an exact `ZA` value. Fixed by matching any
+gameabbrev value ENDING in "ZA" (Z-A, the newest game, is always appended
+last when Bulbapedia concatenates codes) instead of an exact match.
+**Coverage after the fix: 340/340 (100%)** — no move needed to be
+invented or omitted. Parsing used a balanced-brace scanner (not a naive
+"split on `|`") for both the outer `{{movedescentry|...}}` block and the
+inner split between the game-abbreviation prefix and the description
+text, since nested `{{gameabbrevN|XXX}}` templates each contribute their
+own "|"/"{{"/"}}".
+
+Fetched sequentially, one Bulbapedia page per move (200ms delay between
+requests), via `scripts/seed-za-move-descriptions.mjs`. Output:
+`src/data/descriptions/moves/legends-za.json` (340 entries, all
+`from: "legends-za"`); an aggregate summary fixture at
+`scripts/fixtures/za-move-descriptions-2026-09-19.json` (per-move page
+title/revid/found/text, 340 rows, 96,931 bytes).
+
+**Provenance fixture, revised post-review (2026-09-19)**: this task
+originally froze each page's FULL wikitext under a dated fixture
+directory (`scripts/fixtures/bulba-pages-2026-09-19/<slug>.json`, 340
+files, ~12.2 MB — disclosed at the time as "larger than any other
+fixture this project has committed before"). Opus review flagged that as
+too heavy for what it actually proves: the only wikitext that matters is
+the one (rarely two) line(s) containing the matched
+`{{movedescentry|...ZA...}}` template. **Replaced** with ONE compact
+fixture, `scripts/fixtures/za-move-descriptions-pages-2026-09-19.json`
+(155,153 bytes — a **~99% reduction**, 12,216,030 → 155,153 bytes), keyed
+by move name, each entry `{title, revid, fetchedAt, matchedLines, zaText,
+found}` — `matchedLines` is the byte-verbatim wikitext line(s) (split on
+`"\n"`, never trimmed/modified) spanning the matched template; that IS
+the provenance now. The old `bulba-pages-2026-09-19/` directory was
+deleted. This fixture doubles as `scripts/seed-za-move-descriptions.mjs`'s
+own primary "already have this" check: when it already covers a move (and
+`--refresh` is not passed), that move's `{title, revid, matchedLines,
+zaText, found}` is reused verbatim with ZERO network access — so a normal
+re-run over an existing, complete fixture is unconditionally network-free
+regardless of `--dry-run`. `--refresh` forces every move to be re-fetched
+(through `scripts/lib/cache.mjs`'s `CACHE_DIR` as before, itself still
+honoring `--dry-run`). Re-run twice (once with a warm compact fixture,
+once with `--refresh` forcing a full re-derivation from the still-warm
+`CACHE_DIR`) — `src/data/descriptions/moves/legends-za.json` was
+byte-identical (sha256-verified) across both runs and the original.
+
+`verify:descriptions` no longer merely diffs the fixture's own
+pre-computed text against the committed file (a drift check only) — it
+re-parses every one of the 340 rows' `matchedLines` with its OWN,
+independently-written parser (a token-array walk over
+`split(/(\{\{|\}\}|\|)/)`, genuinely different code from the seeder's
+raw-index brace scanner) and cross-checks the result against BOTH the
+fixture's own `zaText` and the committed `legends-za.json` text — see the
+gate section below and the mutation table.
+
+### `src/lib/descriptions.ts`
+
+`import "server-only"` + static literal `@/data/...` imports (37 files:
+21 move + `legends-za` + 15 ability), same convention and the same
+`verify:seeders`-regex reasoning as `src/lib/learnset-index.ts`.
+`moveDescriptionsForGame`/`moveDescription` gate on
+`moveForGame`/`zaMoveForGame` (per `game.moveSchema`);
+`abilityDescriptionsForGame`/`abilityDescription` gate on
+`gameHasAbilities`, returning `{}`/`null` for a game without abilities.
+
+### `verify:descriptions` gate (20th gate, registered after
+`learnset-index`, before `evolution`)
+
+415 checks, structural (file existence/shape/sorted-keys/LF-only),
+coverage (every usable move/ability of every registered game resolves to
+a non-null description, driven through the real `src/lib/descriptions.ts`
+functions, not by re-reading JSON directly), pinned per-file counts,
+fixture-manifest equality (both the PokeAPI-derived and the Z-A
+Bulbapedia-derived fixtures), a consistency oracle for a fixed named
+sample (moves: `tackle`, `thunderbolt`, `curse`, `hidden-power`,
+`raging-fury`, `body-press`; abilities: `intimidate`, `shed-skin`,
+`levitate`, `protosynthesis`) across several version groups including two
+real fallback cases found by looking the data up first (`tackle`/
+`red-blue` → `crystal`; `intimidate`/`brilliant-diamond-shining-pearl` →
+`sword-shield`) — online: independently re-derived from a live re-fetch
+under a cache key distinct from the seeder's own; offline: compared
+against the seeder's own local cache (a drift detector, not an
+independent oracle, disclosed as such, same distinction
+`verify-learnset-index.mjs` draws) — icon manifest/sha256/PNG-IHDR
+dimension checks, and (post-review addition) an independent re-parse of
+all 340 Z-A `matchedLines` rows against the committed `legends-za.json`
+text. Post-review addition: a full offline drift check (5b) re-derives
+EVERY entry in every move/ability description file (except legends-za)
+from the seeder's own local cache via this gate's own `resolveOracle`
+and compares `{text, from}` exactly, closing the gap where an edited
+text outside the 10 named oracle cases went undetected offline — see the
+mutation table below. Run standalone: **415 checks, 0 skipped, online**;
+**416 checks, 1 skipped, offline** (the extra check is 5b). 5b is
+OFFLINE-ONLY, not a redundant restatement of the online branch: the
+online branch only independently re-fetches the 10 NAMED oracle cases
+(MOVE_CASES/ABILITY_CASES), not every entry in every file — a text edit
+outside those 10 cases is invisible to the online run either way. 5b is
+what actually re-derives every entry, and it only runs under
+`--offline`, so that edit is caught by `npm run verify:offline` (the
+suite this repo treats as its pre-commit gate) but NOT by a plain
+`npm run verify:descriptions` (online) run on its own.
+
+**Mutation table** (run post-review, each mutation applied to the real
+committed file, gate re-run, then restored byte-exact via a pre-mutation
+sha256 backup and re-verified):
+
+| # | Mutation | Result |
+|---|---|---|
+| 1 | Removed `tackle` from `src/data/descriptions/moves/red-blue.json`'s `entries` | FAIL — coverage (`red/tackle`, `blue/tackle`), pinned count (165→164), fixture-manifest equality, AND the online oracle (a bonus: `tackle` is also a named oracle case) |
+| 2 | Edited `tackle`'s `text` in `red-blue.json` to `"MUTATED TEXT FOR TESTING"` (**pre-5b** — run before the 5b full offline drift check existed) | FAIL — only the online oracle check (`expected "A full-body charge attack." got "MUTATED TEXT FOR TESTING"`); coverage/pinned/fixture stayed PASS (entry still present, count unchanged). Note: `tackle`/`red-blue` is itself one of the 10 named oracle cases, so re-run TODAY (post-5b) this same mutation would ALSO fail offline via 5b — it's row 6 below (`thunderbolt`/`red-blue`, deliberately NOT a named case) that proves 5b catches an edit the named-case oracle alone would miss |
+| 3 | Flipped one byte (offset 100, inside pixel data) of `public/type-icons/grass.png` | FAIL — only the manifest sha256 check for that file (`manifest=14fa771b… disk=ac29374c…`) |
+| 4 | Edited `thunderbolt`'s `matchedLines` in `za-move-descriptions-pages-2026-09-19.json` to a fabricated line | FAIL — only the new independent-re-parse cross-check (`gate re-parse "MUTATED wikitext line for testing." !== fixture's own zaText …` and `!== committed legends-za.json text …`) |
+| 5 | Restored all three files byte-exact from pre-mutation sha256 backups | PASS — full gate back to 415/415, 0 failures |
+| 6 | Edited `thunderbolt`'s `text` in `src/data/descriptions/moves/red-blue.json` to `"MUTATED TEXT FOR DRIFT TEST"` (offline, post-review, after 5b was added) | FAIL — only the new full offline drift check (`move thunderbolt/red-blue: expected {"text":"An attack that may cause paralysis.","from":"crystal"}, got {"text":"MUTATED TEXT FOR DRIFT TEST","from":"crystal"}`); pinned count, fixture-manifest equality and the 10 named-case oracles all stayed PASS (`thunderbolt`/`red-blue` is not one of the named cases — only `thunderbolt`/`legends-arceus` is) — this is exactly the "edited text outside the 10 named oracle cases" gap 5b closes |
+| 7 | Restored `red-blue.json` byte-exact from a pre-mutation sha256 backup | PASS — full gate back to 416/416, 0 failures |
+
+Each mutation produced EXACTLY the expected, isolated failure signal (no
+unrelated checks flipped), and restoration returned the gate to fully
+green — confirming both the failure detectors and the restore path work
+as intended.
+
+### Gate ordinals and counts, refreshed 2026-09-19 (U6)
+
+`verify:all`/`verify:offline` now run **20** gates
+(`verify:descriptions` added immediately after `verify:learnset-index`,
+before `verify:evolution`). `npm run verify:offline`, re-measured
+2026-09-19 after a second Opus re-review round (C1's `TypeSelect.tsx`
+NUL-byte fix plus its new `verify-preview.mjs` control-byte sweep landed
+after the first round's 5b/N2–N9/`typeSelect.none` fixes): **21,322
+checks run, offline** (summed by hand from each gate's own "N checks
+run" line, this exact `npm run verify:offline` run), across `history` 2
+(4 skipped), `dex` 201 (27), `sprites` 139 (4), `stats` 54 (11),
+`abilities` 19 (7), `moves` 224 (2), `learnsets` 69 (2),
+`learnset-index` 370 (1), **`descriptions` 416 (1 — up from 415: the
+post-review 5b full offline drift check, see the mutation table
+above)**, `evolution` 28 (8), `tms` 417 (6), `type-chart` 234 (0),
+`capabilities` 772 (0), `dex-routing` 1005 (0), `availability` 138 (0),
+`seeders` 411 (0 — up from U5's 335: the new
+`seed-descriptions.mjs`/`seed-za-move-descriptions.mjs`/
+`fetch-official-icons.mjs` scripts' own `--dry-run` smoke checks plus
+every new `src/data/descriptions/**.json` file's own importer/resolver
+cross-checks), `forms` 67 (0 failed), `form-availability` 219 (4),
+`exclusives` 211 (4), **`preview` 16,326 (0 — up from 16,325: the
+second-round C1 fix added one new check, "no .ts/.tsx/.css/.json file
+under src/** contains a NUL or other C0 control byte (tab/LF/CR
+excluded)" — a sweep added after Opus found a literal 0x00 byte the N9
+fix had written into `TypeSelect.tsx` (a mis-encoded `"\u0000"` escape,
+interpreted as a real NUL code point by the file-editing tool rather
+than left as the 6-character JS escape sequence), which made git treat
+that file as a binary blob; 16,325 itself was up from an
+earlier-recorded 16,113 via the first round's UI fixes (N2's
+ability-description filtering, N4's `MachineCatalog` `w-full`, N5's
+dead `sr-only` span/key removal, N6's Tooltip scroll/resize
+re-measure, N7's `WeaknessGuide` label/id association, N9's
+`activeIndex` reset))**. `verify:all` (online) stops early at the
+pre-existing `sprites` gate
+failure (11 unrelated live 404s against `raw.githubusercontent.com`'s
+`ultra-sun-ultra-moon` sprite bucket, reproducing identically on a clean
+checkout with no U6 changes present — the SAME disclosed, pre-existing
+blocker the U5 section above already recorded); this task's own gate
+(`verify:descriptions`) was independently confirmed to pass online by
+running it standalone (see above), since `verify:all`'s online run
+never reaches it.
+
+### Bytes added (measured 2026-09-19)
+
+- `public/type-icons/`: 16,601 bytes (18 PNGs)
+- `public/category-icons/`: 2,873 bytes (3 PNGs)
+- `public/official-icons-manifest.json`: 10,013 bytes
+- `docs/OFFICIAL-ICONS.md`: 4,549 bytes
+- `src/data/descriptions/`: 1,884,763 bytes (37 JSON files)
+- `src/lib/descriptions.ts`: 10,712 bytes
+- `scripts/fetch-official-icons.mjs`: 10,844 bytes
+- `scripts/seed-descriptions.mjs`: 18,788 bytes
+- `scripts/seed-za-move-descriptions.mjs`: 19,613 bytes (revised
+  post-review: --refresh flag, compact-fixture-first reuse path)
+- `scripts/verify-descriptions.mjs`: 42,561 bytes (revised post-review:
+  independent matchedLines re-parser, then the 5b full offline drift
+  check)
+- `scripts/fixtures/descriptions-2026-09-19.json`: 7,950 bytes
+- `scripts/fixtures/za-move-descriptions-2026-09-19.json`: 96,931 bytes
+- `scripts/fixtures/za-move-descriptions-pages-2026-09-19.json`: 155,153
+  bytes (**replaces** the earlier `scripts/fixtures/bulba-pages-2026-09-19/`
+  directory, 340 full-page files, 12,216,030 bytes — deleted; see the
+  revised provenance-fixture note above)
+
+Total: **2,281,351 bytes (~2.18 MB)** — down from the original ~14.3 MB
+draft, an **~84% reduction**, after replacing the 12.2 MB per-page
+wikitext dump with the 155 KB compact `matchedLines` fixture. (Grew
+from an intermediate 2,275,498 to this figure after `verify-
+descriptions.mjs` picked up the 5b full offline drift check.)

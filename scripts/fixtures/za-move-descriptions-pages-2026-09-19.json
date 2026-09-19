@@ -1,0 +1,3407 @@
+{
+  "source": "Bulbapedia per-move page Description sections -- compact provenance (verbatim matched wikitext line(s) only, NOT the full page) for every one of the 340 base moves, fetched 2026-09-19. Replaces the earlier scripts/fixtures/bulba-pages-2026-09-19/ directory (340 full-page dumps, ~12.2 MB) per Opus review -- the matched line(s) are the provenance that actually matters.",
+  "fetchedAt": "2026-09-19",
+  "count": 340,
+  "moves": {
+    "absorb": {
+      "title": "Absorb (move)",
+      "revid": 4620914,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by draining targets of their nutrients. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user attacks by draining targets of their nutrients. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "acid-armor": {
+      "title": "Acid Armor (move)",
+      "revid": 4627966,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Defense stat for a while by altering its cellular structure to become liquefied.}}"
+      ],
+      "zaText": "The user boosts its Defense stat for a while by altering its cellular structure to become liquefied.",
+      "found": true
+    },
+    "acid-spray": {
+      "title": "Acid Spray (move)",
+      "revid": 4627967,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by spitting caustic fluid at targets. This also lowers their Sp. Def stats for a while.}}"
+      ],
+      "zaText": "The user attacks by spitting caustic fluid at targets. This also lowers their Sp. Def stats for a while.",
+      "found": true
+    },
+    "aerial-ace": {
+      "title": "Aerial Ace (move)",
+      "revid": 4627949,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by confounding targets with swift movements before slashing.}}"
+      ],
+      "zaText": "The user attacks by confounding targets with swift movements before slashing.",
+      "found": true
+    },
+    "agility": {
+      "title": "Agility (move)",
+      "revid": 4627972,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user relaxes its muscles to make its body feel lighter, increasing the user's movement speed for a short time.}}"
+      ],
+      "zaText": "The user relaxes its muscles to make its body feel lighter, increasing the user's movement speed for a short time.",
+      "found": true
+    },
+    "air-slash": {
+      "title": "Air Slash (move)",
+      "revid": 4627974,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a blade of air that slices even the sky. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks with a blade of air that slices even the sky. This may also make targets flinch.",
+      "found": true
+    },
+    "amnesia": {
+      "title": "Amnesia (move)",
+      "revid": 4627976,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Sp. Def stat for a while by temporarily emptying its mind to forget all concerns.}}"
+      ],
+      "zaText": "The user boosts its Sp. Def stat for a while by temporarily emptying its mind to forget all concerns.",
+      "found": true
+    },
+    "ancient-power": {
+      "title": "Ancient Power (move)",
+      "revid": 4623012,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|SV}}{{gameabbrev9|ZA}}|The user attacks with a prehistoric power. This may also boost all the user's stats at once.}}"
+      ],
+      "zaText": "The user attacks with a prehistoric power. This may also boost all the user's stats at once.",
+      "found": true
+    },
+    "aqua-jet": {
+      "title": "Aqua Jet (move)",
+      "revid": 4627977,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by lunging toward targets with blinding speed.}}"
+      ],
+      "zaText": "The user attacks by lunging toward targets with blinding speed.",
+      "found": true
+    },
+    "aqua-ring": {
+      "title": "Aqua Ring (move)",
+      "revid": 4627978,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user summons a ring of water that will gradually restore its HP.}}"
+      ],
+      "zaText": "The user summons a ring of water that will gradually restore its HP.",
+      "found": true
+    },
+    "armor-cannon": {
+      "title": "Armor Cannon (move)",
+      "revid": 4632428,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting off its own armor as blazing projectiles. This also lowers the user's Defense and Sp. Def stats for a short time.}}"
+      ],
+      "zaText": "The user attacks by shooting off its own armor as blazing projectiles. This also lowers the user's Defense and Sp. Def stats for a short time.",
+      "found": true
+    },
+    "aura-sphere": {
+      "title": "Aura Sphere (move)",
+      "revid": 4624815,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by letting loose a pulse of aura power from within its body.}}"
+      ],
+      "zaText": "The user attacks by letting loose a pulse of aura power from within its body.",
+      "found": true
+    },
+    "aura-wheel": {
+      "title": "Aura Wheel (move)",
+      "revid": 4631991,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with energy from its cheeks, increasing its movement speed and boosting its Attack stat for a short time. This move's type changes based on Morpeko's form.}}"
+      ],
+      "zaText": "The user attacks with energy from its cheeks, increasing its movement speed and boosting its Attack stat for a short time. This move's type changes based on Morpeko's form.",
+      "found": true
+    },
+    "barb-barrage": {
+      "title": "Barb Barrage (move)",
+      "revid": 4593160,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by launching countless toxic barbs, which may also poison targets. This move's power is doubled if a target is already poisoned.}}"
+      ],
+      "zaText": "The user attacks by launching countless toxic barbs, which may also poison targets. This move's power is doubled if a target is already poisoned.",
+      "found": true
+    },
+    "bite": {
+      "title": "Bite (move)",
+      "revid": 4629858,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by biting targets with viciously sharp fangs. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by biting targets with viciously sharp fangs. This may also make targets flinch.",
+      "found": true
+    },
+    "bitter-blade": {
+      "title": "Bitter Blade (move)",
+      "revid": 4622928,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by focusing all its bitter feelings toward this world into the tip of its blade. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user attacks by focusing all its bitter feelings toward this world into the tip of its blade. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "blast-burn": {
+      "title": "Blast Burn (move)",
+      "revid": 4632584,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by razing targets with a fiery explosion. The recoil will leave the user unable to move for a short time.}}"
+      ],
+      "zaText": "The user attacks by razing targets with a fiery explosion. The recoil will leave the user unable to move for a short time.",
+      "found": true
+    },
+    "blaze-kick": {
+      "title": "Blaze Kick (move)",
+      "revid": 4632527,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a kick that may also leave targets with a burn. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks with a kick that may also leave targets with a burn. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "blizzard": {
+      "title": "Blizzard (move)",
+      "revid": 4627954,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by blasting targets with a howling blizzard. This may also leave targets frozen.}}"
+      ],
+      "zaText": "The user attacks by blasting targets with a howling blizzard. This may also leave targets frozen.",
+      "found": true
+    },
+    "body-slam": {
+      "title": "Body Slam (move)",
+      "revid": 4628025,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by dropping onto targets with its full body weight. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks by dropping onto targets with its full body weight. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "bonemerang": {
+      "title": "Bonemerang (move)",
+      "revid": 4608932,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by throwing the bone it holds two times, one after the other.}}"
+      ],
+      "zaText": "The user attacks by throwing the bone it holds two times, one after the other.",
+      "found": true
+    },
+    "boomburst": {
+      "title": "Boomburst (move)",
+      "revid": 4628027,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by unleashing the destructive power of a terrible explosive sound across a wide area.}}"
+      ],
+      "zaText": "The user attacks by unleashing the destructive power of a terrible explosive sound across a wide area.",
+      "found": true
+    },
+    "bounce": {
+      "title": "Bounce (move)",
+      "revid": 4630658,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by bouncing up and disappearing into the sky for a short time, then dropping down onto targets. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks by bouncing up and disappearing into the sky for a short time, then dropping down onto targets. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "brave-bird": {
+      "title": "Brave Bird (move)",
+      "revid": 4632485,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by tucking its wings and charging at targets from a low altitude. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by tucking its wings and charging at targets from a low altitude. The user will also take some damage.",
+      "found": true
+    },
+    "breaking-swipe": {
+      "title": "Breaking Swipe (move)",
+      "revid": 4628034,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by wildly swinging its tough tail. This also lowers targets' Attack stats for a short time.}}"
+      ],
+      "zaText": "The user attacks by wildly swinging its tough tail. This also lowers targets' Attack stats for a short time.",
+      "found": true
+    },
+    "brick-break": {
+      "title": "Brick Break (move)",
+      "revid": 4632468,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a swift chop. This move can also break barriers such as Light Screen and Reflect.}}"
+      ],
+      "zaText": "The user attacks with a swift chop. This move can also break barriers such as Light Screen and Reflect.",
+      "found": true
+    },
+    "brutal-swing": {
+      "title": "Brutal Swing (move)",
+      "revid": 4628039,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks everything nearby by swinging about violently.}}"
+      ],
+      "zaText": "The user attacks everything nearby by swinging about violently.",
+      "found": true
+    },
+    "bubble-beam": {
+      "title": "Bubble Beam (move)",
+      "revid": 4624383,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting out a blast of bubbles. This may also make targets move more slowly.}}"
+      ],
+      "zaText": "The user attacks by shooting out a blast of bubbles. This may also make targets move more slowly.",
+      "found": true
+    },
+    "bug-buzz": {
+      "title": "Bug Buzz (move)",
+      "revid": 4628041,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with damaging sound waves created by vibration. This may also lower targets' Sp. Def stats.}}"
+      ],
+      "zaText": "The user attacks with damaging sound waves created by vibration. This may also lower targets' Sp. Def stats.",
+      "found": true
+    },
+    "bulk-up": {
+      "title": "Bulk Up (move)",
+      "revid": 4628044,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Attack and Defense stats for a short time by tensing its muscles to bulk up its body.}}"
+      ],
+      "zaText": "The user boosts its Attack and Defense stats for a short time by tensing its muscles to bulk up its body.",
+      "found": true
+    },
+    "bulldoze": {
+      "title": "Bulldoze (move)",
+      "revid": 4628045,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets by stomping on the ground. This also makes targets move more slowly for a short time.}}"
+      ],
+      "zaText": "The user attacks targets by stomping on the ground. This also makes targets move more slowly for a short time.",
+      "found": true
+    },
+    "bullet-punch": {
+      "title": "Bullet Punch (move)",
+      "revid": 4627424,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a flurry of tough punches as fast as bullets.}}"
+      ],
+      "zaText": "The user attacks with a flurry of tough punches as fast as bullets.",
+      "found": true
+    },
+    "bullet-seed": {
+      "title": "Bullet Seed (move)",
+      "revid": 4628053,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by forcefully shooting out five seeds, one after the other.}}"
+      ],
+      "zaText": "The user attacks by forcefully shooting out five seeds, one after the other.",
+      "found": true
+    },
+    "calm-mind": {
+      "title": "Calm Mind (move)",
+      "revid": 4628058,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Sp. Atk and Sp. Def stats for a short time by quietly focusing its mind and calming its spirit.}}"
+      ],
+      "zaText": "The user boosts its Sp. Atk and Sp. Def stats for a short time by quietly focusing its mind and calming its spirit.",
+      "found": true
+    },
+    "charge": {
+      "title": "Charge (move)",
+      "revid": 4628835,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user charges up to boost the power of the next Electric-type move it uses. This also boosts the user's Sp. Def stat for a short time.}}"
+      ],
+      "zaText": "The user charges up to boost the power of the next Electric-type move it uses. This also boosts the user's Sp. Def stat for a short time.",
+      "found": true
+    },
+    "charge-beam": {
+      "title": "Charge Beam (move)",
+      "revid": 4632639,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets with an electric charge. The residual electricity may also boost the user's Sp. Atk stat.}}"
+      ],
+      "zaText": "The user attacks targets with an electric charge. The residual electricity may also boost the user's Sp. Atk stat.",
+      "found": true
+    },
+    "charm": {
+      "title": "Charm (move)",
+      "revid": 4628061,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user gazes charmingly at targets to make them less wary, which lowers their Attack stats for a while.}}"
+      ],
+      "zaText": "The user gazes charmingly at targets to make them less wary, which lowers their Attack stats for a while.",
+      "found": true
+    },
+    "chilling-water": {
+      "title": "Chilling Water (move)",
+      "revid": 4628062,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets by showering them with water that's so cold it saps their power. This also lowers targets' Attack stats for a short time.}}"
+      ],
+      "zaText": "The user attacks targets by showering them with water that's so cold it saps their power. This also lowers targets' Attack stats for a short time.",
+      "found": true
+    },
+    "circle-throw": {
+      "title": "Circle Throw (move)",
+      "revid": 4628063,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hurling targets far away from itself. This may also lower targets' Defense stats.}}"
+      ],
+      "zaText": "The user attacks by hurling targets far away from itself. This may also lower targets' Defense stats.",
+      "found": true
+    },
+    "close-combat": {
+      "title": "Close Combat (move)",
+      "revid": 4628076,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by abandoning defense and charging in close to targets. This lowers the user's Defense and Sp. Def stats for a short time.}}"
+      ],
+      "zaText": "The user attacks by abandoning defense and charging in close to targets. This lowers the user's Defense and Sp. Def stats for a short time.",
+      "found": true
+    },
+    "comet-punch": {
+      "title": "Comet Punch (move)",
+      "revid": 4631943,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a flurry of five punches, one after the other.}}"
+      ],
+      "zaText": "The user attacks with a flurry of five punches, one after the other.",
+      "found": true
+    },
+    "confuse-ray": {
+      "title": "Confuse Ray (move)",
+      "revid": 4628084,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user shines a sinister ray at targets, leaving them confused.}}"
+      ],
+      "zaText": "The user shines a sinister ray at targets, leaving them confused.",
+      "found": true
+    },
+    "confusion": {
+      "title": "Confusion (move)",
+      "revid": 4622974,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by directing a weak telekinetic force toward targets. This may also leave targets confused.}}"
+      ],
+      "zaText": "The user attacks by directing a weak telekinetic force toward targets. This may also leave targets confused.",
+      "found": true
+    },
+    "conversion": {
+      "title": "Conversion (move)",
+      "revid": 4616234,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev6|XYORAS}}<br>{{gameabbrev7|SMUSUMPE}}<br>{{gameabbrev8|SwShBDSPLA}}<br>{{gameabbrev9|SV}}{{gameabbrev9|ZA}}|The user changes its type to become the same type as the move at the top of the list of moves it knows.}}"
+      ],
+      "zaText": "The user changes its type to become the same type as the move at the top of the list of moves it knows.",
+      "found": true
+    },
+    "conversion-2": {
+      "title": "Conversion 2 (move)",
+      "revid": 4605665,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user changes its type to make itself resistant to the type of the move its target used last.}}"
+      ],
+      "zaText": "The user changes its type to make itself resistant to the type of the move its target used last.",
+      "found": true
+    },
+    "core-enforcer": {
+      "title": "Core Enforcer (move)",
+      "revid": 4614870,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by firing off a powerful beam that scorches across the battlefield as if carving out the letter Z.}}"
+      ],
+      "zaText": "The user attacks by firing off a powerful beam that scorches across the battlefield as if carving out the letter Z.",
+      "found": true
+    },
+    "cotton-guard": {
+      "title": "Cotton Guard (move)",
+      "revid": 4623049,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Defense stat for a long while by wrapping its body in soft cotton.}}"
+      ],
+      "zaText": "The user boosts its Defense stat for a long while by wrapping its body in soft cotton.",
+      "found": true
+    },
+    "crunch": {
+      "title": "Crunch (move)",
+      "revid": 4628095,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by crunching targets up with sharp fangs. This may also lower targets' Defense stats.}}"
+      ],
+      "zaText": "The user attacks by crunching targets up with sharp fangs. This may also lower targets' Defense stats.",
+      "found": true
+    },
+    "curse": {
+      "title": "Curse (move)",
+      "revid": 4632446,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Attack and Defense stats in exchange for lowering its movement speed for a short time. When Ghost types use this move, the effect is different.}}"
+      ],
+      "zaText": "The user boosts its Attack and Defense stats in exchange for lowering its movement speed for a short time. When Ghost types use this move, the effect is different.",
+      "found": true
+    },
+    "dark-pulse": {
+      "title": "Dark Pulse (move)",
+      "revid": 4628097,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by releasing a horrible aura rife with ill intent. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by releasing a horrible aura rife with ill intent. This may also make targets flinch.",
+      "found": true
+    },
+    "dark-void": {
+      "title": "Dark Void (move)",
+      "revid": 4628239,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user inflicts drowsiness through total darkness. This deals extra damage to already drowsy targets. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user inflicts drowsiness through total darkness. This deals extra damage to already drowsy targets. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "dazzling-gleam": {
+      "title": "Dazzling Gleam (move)",
+      "revid": 4628098,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a powerful flash of light.}}"
+      ],
+      "zaText": "The user attacks with a powerful flash of light.",
+      "found": true
+    },
+    "detect": {
+      "title": "Detect (move)",
+      "revid": 4628101,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user takes on a protective stance that prevents incoming attacks from landing.}}"
+      ],
+      "zaText": "The user takes on a protective stance that prevents incoming attacks from landing.",
+      "found": true
+    },
+    "diamond-storm": {
+      "title": "Diamond Storm (move)",
+      "revid": 4621666,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by engulfing targets in a storm of diamonds. This may also boost the user's Defense stat.}}"
+      ],
+      "zaText": "The user attacks by engulfing targets in a storm of diamonds. This may also boost the user's Defense stat.",
+      "found": true
+    },
+    "dig": {
+      "title": "Dig (move)",
+      "revid": 4630594,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by disappearing underground for a short time, then surfacing to strike targets.}}"
+      ],
+      "zaText": "The user attacks by disappearing underground for a short time, then surfacing to strike targets.",
+      "found": true
+    },
+    "disarming-voice": {
+      "title": "Disarming Voice (move)",
+      "revid": 4623034,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by letting out a charming cry that causes emotional damage.}}"
+      ],
+      "zaText": "The user attacks by letting out a charming cry that causes emotional damage.",
+      "found": true
+    },
+    "discharge": {
+      "title": "Discharge (move)",
+      "revid": 4628110,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by letting loose a flare of electricity across a wide area. This may also leave those hit paralyzed.}}"
+      ],
+      "zaText": "The user attacks by letting loose a flare of electricity across a wide area. This may also leave those hit paralyzed.",
+      "found": true
+    },
+    "double-edge": {
+      "title": "Double-Edge (move)",
+      "revid": 4628116,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a reckless, all-out charge. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks with a reckless, all-out charge. The user will also take some damage.",
+      "found": true
+    },
+    "double-hit": {
+      "title": "Double Hit (move)",
+      "revid": 4628112,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with two strikes dealt with a tail or the like, one after the other.}}"
+      ],
+      "zaText": "The user attacks with two strikes dealt with a tail or the like, one after the other.",
+      "found": true
+    },
+    "double-iron-bash": {
+      "title": "Double Iron Bash (move)",
+      "revid": 4629911,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by spinning itself around the hex nut in its chest, striking targets twice with its arms, one after another. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by spinning itself around the hex nut in its chest, striking targets twice with its arms, one after another. This may also make targets flinch.",
+      "found": true
+    },
+    "double-team": {
+      "title": "Double Team (move)",
+      "revid": 4627440,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user moves so quickly that it creates illusory copies of itself, allowing the user to evade incoming attacks.}}"
+      ],
+      "zaText": "The user moves so quickly that it creates illusory copies of itself, allowing the user to evade incoming attacks.",
+      "found": true
+    },
+    "draco-meteor": {
+      "title": "Draco Meteor (move)",
+      "revid": 4628117,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by summoning comets to rain down from the sky. The recoil will lower the user's Sp. Atk stat for a while.}}"
+      ],
+      "zaText": "The user attacks by summoning comets to rain down from the sky. The recoil will lower the user's Sp. Atk stat for a while.",
+      "found": true
+    },
+    "dragon-ascent": {
+      "title": "Dragon Ascent (move)",
+      "revid": 4621684,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets by dropping out of the sky at high speed. This also lowers the user's Defense and Sp. Def stats for a short time.}}"
+      ],
+      "zaText": "The user attacks targets by dropping out of the sky at high speed. This also lowers the user's Defense and Sp. Def stats for a short time.",
+      "found": true
+    },
+    "dragon-breath": {
+      "title": "Dragon Breath (move)",
+      "revid": 4630180,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by exhaling a mighty gust of breath. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks by exhaling a mighty gust of breath. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "dragon-claw": {
+      "title": "Dragon Claw (move)",
+      "revid": 4628119,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slicing targets with huge, sharp claws.}}"
+      ],
+      "zaText": "The user attacks by slicing targets with huge, sharp claws.",
+      "found": true
+    },
+    "dragon-pulse": {
+      "title": "Dragon Pulse (move)",
+      "revid": 4629205,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by blasting targets with a shock wave emitted from its gaping mouth.}}"
+      ],
+      "zaText": "The user attacks by blasting targets with a shock wave emitted from its gaping mouth.",
+      "found": true
+    },
+    "dragon-rush": {
+      "title": "Dragon Rush (move)",
+      "revid": 4628122,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by tackling targets while exhibiting overwhelming menace. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by tackling targets while exhibiting overwhelming menace. This may also make targets flinch.",
+      "found": true
+    },
+    "drain-punch": {
+      "title": "Drain Punch (move)",
+      "revid": 4628124,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with an energy-draining punch. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user attacks with an energy-draining punch. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "draining-kiss": {
+      "title": "Draining Kiss (move)",
+      "revid": 4628126,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a draining kiss that steals HP from targets to restore the user's own HP.}}"
+      ],
+      "zaText": "The user attacks with a draining kiss that steals HP from targets to restore the user's own HP.",
+      "found": true
+    },
+    "dream-eater": {
+      "title": "Dream Eater (move)",
+      "revid": 4627224,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by eating the dreams of drowsy targets. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user attacks by eating the dreams of drowsy targets. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "drill-run": {
+      "title": "Drill Run (move)",
+      "revid": 4632642,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by crashing into targets while rotating like a drill. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks by crashing into targets while rotating like a drill. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "dual-chop": {
+      "title": "Dual Chop (move)",
+      "revid": 4621596,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with two strikes dealt with a tough part of its body, one after the other.}}"
+      ],
+      "zaText": "The user attacks with two strikes dealt with a tough part of its body, one after the other.",
+      "found": true
+    },
+    "dual-wingbeat": {
+      "title": "Dual Wingbeat (move)",
+      "revid": 4628129,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming targets with its wings to deal two strikes, one after the other.}}"
+      ],
+      "zaText": "The user attacks by slamming targets with its wings to deal two strikes, one after the other.",
+      "found": true
+    },
+    "dynamic-punch": {
+      "title": "Dynamic Punch (move)",
+      "revid": 4627442,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by punching targets with full concentrated power. This also leaves targets confused without fail.}}"
+      ],
+      "zaText": "The user attacks by punching targets with full concentrated power. This also leaves targets confused without fail.",
+      "found": true
+    },
+    "earth-power": {
+      "title": "Earth Power (move)",
+      "revid": 4628130,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by making the ground under targets erupt with power. This may also lower targets' Sp. Def stats.}}"
+      ],
+      "zaText": "The user attacks by making the ground under targets erupt with power. This may also lower targets' Sp. Def stats.",
+      "found": true
+    },
+    "earthquake": {
+      "title": "Earthquake (move)",
+      "revid": 4628131,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by setting off an earthquake that strikes a wide area.}}"
+      ],
+      "zaText": "The user attacks by setting off an earthquake that strikes a wide area.",
+      "found": true
+    },
+    "eerie-impulse": {
+      "title": "Eerie Impulse (move)",
+      "revid": 4628132,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user generates an eerie impulse from its body, which lowers targets' Sp. Atk stats for a while.}}"
+      ],
+      "zaText": "The user generates an eerie impulse from its body, which lowers targets' Sp. Atk stats for a while.",
+      "found": true
+    },
+    "electroweb": {
+      "title": "Electroweb (move)",
+      "revid": 4628137,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by catching targets in an electrified net. This also makes targets move more slowly for a short time.}}"
+      ],
+      "zaText": "The user attacks by catching targets in an electrified net. This also makes targets move more slowly for a short time.",
+      "found": true
+    },
+    "ember": {
+      "title": "Ember (move)",
+      "revid": 4632673,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting out small flames. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks by shooting out small flames. This may also leave targets with a burn.",
+      "found": true
+    },
+    "endure": {
+      "title": "Endure (move)",
+      "revid": 4582150,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user takes a ready stance to endure any attack. While in this stance, the user will be able to take a hit and be left with at least 1 HP without fail.}}"
+      ],
+      "zaText": "The user takes a ready stance to endure any attack. While in this stance, the user will be able to take a hit and be left with at least 1 HP without fail.",
+      "found": true
+    },
+    "energy-ball": {
+      "title": "Energy Ball (move)",
+      "revid": 4628142,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by drawing power from nature and firing it at targets. This may also lower targets' Sp. Def stats.}}"
+      ],
+      "zaText": "The user attacks by drawing power from nature and firing it at targets. This may also lower targets' Sp. Def stats.",
+      "found": true
+    },
+    "explosion": {
+      "title": "Explosion (move)",
+      "revid": 4628013,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user emits tremendous explosive force, causing damage across a wide area. The user faints after using this move.}}"
+      ],
+      "zaText": "The user emits tremendous explosive force, causing damage across a wide area. The user faints after using this move.",
+      "found": true
+    },
+    "extreme-speed": {
+      "title": "Extreme Speed (move)",
+      "revid": 4626464,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging into targets with blinding speed.}}"
+      ],
+      "zaText": "The user attacks by charging into targets with blinding speed.",
+      "found": true
+    },
+    "facade": {
+      "title": "Facade (move)",
+      "revid": 4628454,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a power that is doubled if the user is poisoned, paralyzed, burned, or drowsy.}}"
+      ],
+      "zaText": "The user attacks with a power that is doubled if the user is poisoned, paralyzed, burned, or drowsy.",
+      "found": true
+    },
+    "fairy-wind": {
+      "title": "Fairy Wind (move)",
+      "revid": 4622904,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by stirring up a fairy wind to strike targets.}}"
+      ],
+      "zaText": "The user attacks by stirring up a fairy wind to strike targets.",
+      "found": true
+    },
+    "fake-out": {
+      "title": "Fake Out (move)",
+      "revid": 4628422,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks first to make targets flinch. This move only succeeds if it is used first thing upon the user entering a battle.}}"
+      ],
+      "zaText": "The user attacks first to make targets flinch. This move only succeeds if it is used first thing upon the user entering a battle.",
+      "found": true
+    },
+    "fake-tears": {
+      "title": "Fake Tears (move)",
+      "revid": 4632648,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user feigns crying to fluster targets, which lowers their Sp. Def stats for a while.}}"
+      ],
+      "zaText": "The user feigns crying to fluster targets, which lowers their Sp. Def stats for a while.",
+      "found": true
+    },
+    "false-swipe": {
+      "title": "False Swipe (move)",
+      "revid": 4605667,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with restraint to ensure that targets are left with at least 1 HP.}}"
+      ],
+      "zaText": "The user attacks with restraint to ensure that targets are left with at least 1 HP.",
+      "found": true
+    },
+    "feather-dance": {
+      "title": "Feather Dance (move)",
+      "revid": 4632495,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user buries targets in a mass of down, which lowers targets' Attack stats for a while.}}"
+      ],
+      "zaText": "The user buries targets in a mass of down, which lowers targets' Attack stats for a while.",
+      "found": true
+    },
+    "fire-blast": {
+      "title": "Fire Blast (move)",
+      "revid": 4628153,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with an intense blast of all-consuming fire. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks with an intense blast of all-consuming fire. This may also leave targets with a burn.",
+      "found": true
+    },
+    "fire-fang": {
+      "title": "Fire Fang (move)",
+      "revid": 4628155,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by biting targets with flame-cloaked fangs. This may also make targets flinch or leave them with a burn.}}"
+      ],
+      "zaText": "The user attacks by biting targets with flame-cloaked fangs. This may also make targets flinch or leave them with a burn.",
+      "found": true
+    },
+    "fire-punch": {
+      "title": "Fire Punch (move)",
+      "revid": 4628157,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a fiery punch. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks with a fiery punch. This may also leave targets with a burn.",
+      "found": true
+    },
+    "fire-spin": {
+      "title": "Fire Spin (move)",
+      "revid": 4628158,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user summons a fierce vortex of fire to surround targets. Opponents within the vortex will take continual damage.}}"
+      ],
+      "zaText": "The user summons a fierce vortex of fire to surround targets. Opponents within the vortex will take continual damage.",
+      "found": true
+    },
+    "first-impression": {
+      "title": "First Impression (move)",
+      "revid": 4628159,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with tremendous power, but this move only succeeds if it is used first thing upon the user entering a battle.}}"
+      ],
+      "zaText": "The user attacks with tremendous power, but this move only succeeds if it is used first thing upon the user entering a battle.",
+      "found": true
+    },
+    "fissure": {
+      "title": "Fissure (move)",
+      "revid": 4614529,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by opening up a large fissure in the ground and dropping targets in. This move takes a great deal of time to carry out.}}"
+      ],
+      "zaText": "The user attacks by opening up a large fissure in the ground and dropping targets in. This move takes a great deal of time to carry out.",
+      "found": true
+    },
+    "flame-charge": {
+      "title": "Flame Charge (move)",
+      "revid": 4628161,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks after cloaking itself in flame. This also increases the user's movement speed for a short time.}}"
+      ],
+      "zaText": "The user attacks after cloaking itself in flame. This also increases the user's movement speed for a short time.",
+      "found": true
+    },
+    "flame-wheel": {
+      "title": "Flame Wheel (move)",
+      "revid": 4623089,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging forward while wrapped in flames. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks by charging forward while wrapped in flames. This may also leave targets with a burn.",
+      "found": true
+    },
+    "flamethrower": {
+      "title": "Flamethrower (move)",
+      "revid": 4628163,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a stream of fierce flames. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks with a stream of fierce flames. This may also leave targets with a burn.",
+      "found": true
+    },
+    "flare-blitz": {
+      "title": "Flare Blitz (move)",
+      "revid": 4628162,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging forward while cloaked in flames. This may leave targets with a burn. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by charging forward while cloaked in flames. This may leave targets with a burn. The user will also take some damage.",
+      "found": true
+    },
+    "flash-cannon": {
+      "title": "Flash Cannon (move)",
+      "revid": 4628164,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by gathering its internal light energy and releasing it all at once. This may also lower the targets' Sp. Def stats.}}"
+      ],
+      "zaText": "The user attacks by gathering its internal light energy and releasing it all at once. This may also lower the targets' Sp. Def stats.",
+      "found": true
+    },
+    "fleur-cannon": {
+      "title": "Fleur Cannon (move)",
+      "revid": 4621879,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by unleashing a strong beam. The recoil will lower the user's Sp. Atk stat for a while.}}"
+      ],
+      "zaText": "The user attacks by unleashing a strong beam. The recoil will lower the user's Sp. Atk stat for a while.",
+      "found": true
+    },
+    "flip-turn": {
+      "title": "Flip Turn (move)",
+      "revid": 4628166,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed.}}"
+      ],
+      "zaText": "The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed.",
+      "found": true
+    },
+    "fly": {
+      "title": "Fly (move)",
+      "revid": 4630661,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by disappearing high into the sky for a short time, then swooping back down.}}"
+      ],
+      "zaText": "The user attacks by disappearing high into the sky for a short time, then swooping back down.",
+      "found": true
+    },
+    "flying-press": {
+      "title": "Flying Press (move)",
+      "revid": 4621635,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by diving down onto targets from the sky. This move is both Fighting and Flying type simultaneously.}}"
+      ],
+      "zaText": "The user attacks by diving down onto targets from the sky. This move is both Fighting and Flying type simultaneously.",
+      "found": true
+    },
+    "focus-blast": {
+      "title": "Focus Blast (move)",
+      "revid": 4628184,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by heightening its mental focus to unleash its power. This may also lower targets' Sp. Def stats.}}"
+      ],
+      "zaText": "The user attacks by heightening its mental focus to unleash its power. This may also lower targets' Sp. Def stats.",
+      "found": true
+    },
+    "focus-energy": {
+      "title": "Focus Energy (move)",
+      "revid": 4628185,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user takes a deep breath and focuses, increasing the chance of its attacks landing critical hits for a while.}}"
+      ],
+      "zaText": "The user takes a deep breath and focuses, increasing the chance of its attacks landing critical hits for a while.",
+      "found": true
+    },
+    "forests-curse": {
+      "title": "Forest's Curse (move)",
+      "revid": 4629108,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user places the curse of the forest on targets. This adds the Grass type to targets.}}"
+      ],
+      "zaText": "The user places the curse of the forest on targets. This adds the Grass type to targets.",
+      "found": true
+    },
+    "freeze-dry": {
+      "title": "Freeze-Dry (move)",
+      "revid": 4628190,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by rapidly lowering targets' temperature. This move is super effective on Water-type Pokémon, and it may also leave targets frozen.}}"
+      ],
+      "zaText": "The user attacks by rapidly lowering targets' temperature. This move is super effective on Water-type Pokémon, and it may also leave targets frozen.",
+      "found": true
+    },
+    "frenzy-plant": {
+      "title": "Frenzy Plant (move)",
+      "revid": 4628192,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming targets with the roots of an enormous tree. The recoil will leave the user unable to move for a short time.}}"
+      ],
+      "zaText": "The user attacks by slamming targets with the roots of an enormous tree. The recoil will leave the user unable to move for a short time.",
+      "found": true
+    },
+    "frost-breath": {
+      "title": "Frost Breath (move)",
+      "revid": 4628191,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by blowing its cold breath on targets. This move always lands a critical hit.}}"
+      ],
+      "zaText": "The user attacks by blowing its cold breath on targets. This move always lands a critical hit.",
+      "found": true
+    },
+    "future-sight": {
+      "title": "Future Sight (move)",
+      "revid": 4630639,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|A short time after this move is used, a blast of psychic energy will strike the spot where the target was.}}"
+      ],
+      "zaText": "A short time after this move is used, a blast of psychic energy will strike the spot where the target was.",
+      "found": true
+    },
+    "geomancy": {
+      "title": "Geomancy (move)",
+      "revid": 4621676,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user absorbs energy to boost its Sp. Atk and Sp. Def stats and increase its movement speed for a while. This move takes some time to carry out.}}"
+      ],
+      "zaText": "The user absorbs energy to boost its Sp. Atk and Sp. Def stats and increase its movement speed for a while. This move takes some time to carry out.",
+      "found": true
+    },
+    "giga-drain": {
+      "title": "Giga Drain (move)",
+      "revid": 4628195,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by draining targets of their nutrients. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user attacks by draining targets of their nutrients. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "giga-impact": {
+      "title": "Giga Impact (move)",
+      "revid": 4628736,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging into targets using every bit of its power. The recoil will leave the user unable to move for a short time.}}"
+      ],
+      "zaText": "The user attacks by charging into targets using every bit of its power. The recoil will leave the user unable to move for a short time.",
+      "found": true
+    },
+    "gigaton-hammer": {
+      "title": "Gigaton Hammer (move)",
+      "revid": 4623056,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by swinging its whole body around to attack with its huge hammer. This move cannot be used again for a short time after the blow is dealt.}}"
+      ],
+      "zaText": "The user attacks by swinging its whole body around to attack with its huge hammer. This move cannot be used again for a short time after the blow is dealt.",
+      "found": true
+    },
+    "glaive-rush": {
+      "title": "Glaive Rush (move)",
+      "revid": 4628387,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by throwing its entire body into a reckless charge. However, the user is left wide open and unable to move for a short time.}}"
+      ],
+      "zaText": "The user attacks by throwing its entire body into a reckless charge. However, the user is left wide open and unable to move for a short time.",
+      "found": true
+    },
+    "glare": {
+      "title": "Glare (move)",
+      "revid": 4614691,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user intimidates targets with a frightful glare that will leave them paralyzed.}}"
+      ],
+      "zaText": "The user intimidates targets with a frightful glare that will leave them paralyzed.",
+      "found": true
+    },
+    "growl": {
+      "title": "Growl (move)",
+      "revid": 4623000,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user growls endearingly to make targets less wary, which lowers their Attack stats for a short time.}}"
+      ],
+      "zaText": "The user growls endearingly to make targets less wary, which lowers their Attack stats for a short time.",
+      "found": true
+    },
+    "growth": {
+      "title": "Growth (move)",
+      "revid": 4632394,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Attack and Sp. Atk stats for a short time by prompting its body to grow all at once.}}"
+      ],
+      "zaText": "The user boosts its Attack and Sp. Atk stats for a short time by prompting its body to grow all at once.",
+      "found": true
+    },
+    "gunk-shot": {
+      "title": "Gunk Shot (move)",
+      "revid": 4628226,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting out filthy garbage. This may also leave targets poisoned.}}"
+      ],
+      "zaText": "The user attacks by shooting out filthy garbage. This may also leave targets poisoned.",
+      "found": true
+    },
+    "gust": {
+      "title": "Gust (move)",
+      "revid": 4623072,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by using its wings to whip up a gust of wind to launch at targets.}}"
+      ],
+      "zaText": "The user attacks by using its wings to whip up a gust of wind to launch at targets.",
+      "found": true
+    },
+    "harden": {
+      "title": "Harden (move)",
+      "revid": 4628069,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Defense stat for a short time by tensing its muscles to stiffen its body.}}"
+      ],
+      "zaText": "The user boosts its Defense stat for a short time by tensing its muscles to stiffen its body.",
+      "found": true
+    },
+    "haze": {
+      "title": "Haze (move)",
+      "revid": 4629202,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user cloaks the area in a dark haze. Pokémon touched by the haze will have their stat changes reverted.}}"
+      ],
+      "zaText": "The user cloaks the area in a dark haze. Pokémon touched by the haze will have their stat changes reverted.",
+      "found": true
+    },
+    "head-smash": {
+      "title": "Head Smash (move)",
+      "revid": 4628293,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming into targets with a reckless, full-power headbutt. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by slamming into targets with a reckless, full-power headbutt. The user will also take some damage.",
+      "found": true
+    },
+    "headbutt": {
+      "title": "Headbutt (move)",
+      "revid": 4624065,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by leaning forward and charging headfirst into targets. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by leaning forward and charging headfirst into targets. This may also make targets flinch.",
+      "found": true
+    },
+    "heal-block": {
+      "title": "Heal Block (move)",
+      "revid": 4622371,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user prevents targets from recovering HP through moves or items for a while.}}"
+      ],
+      "zaText": "The user prevents targets from recovering HP through moves or items for a while.",
+      "found": true
+    },
+    "heat-crash": {
+      "title": "Heat Crash (move)",
+      "revid": 4621607,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming its burning body into targets. The more the user outweighs the target, the greater this move's power.}}"
+      ],
+      "zaText": "The user attacks by slamming its burning body into targets. The more the user outweighs the target, the greater this move's power.",
+      "found": true
+    },
+    "heat-wave": {
+      "title": "Heat Wave (move)",
+      "revid": 4628449,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by exhaling hot breath. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks by exhaling hot breath. This may also leave targets with a burn.",
+      "found": true
+    },
+    "heavy-slam": {
+      "title": "Heavy Slam (move)",
+      "revid": 4628237,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming its heavy body into targets. The more the user outweighs the target, the greater this move's power.}}"
+      ],
+      "zaText": "The user attacks by slamming its heavy body into targets. The more the user outweighs the target, the greater this move's power.",
+      "found": true
+    },
+    "horn-leech": {
+      "title": "Horn Leech (move)",
+      "revid": 4628244,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by using its horns to drain targets of their energy. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user attacks by using its horns to drain targets of their energy. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "hurricane": {
+      "title": "Hurricane (move)",
+      "revid": 4630621,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by wrapping targets in a fierce wind. This may also leave targets confused.}}"
+      ],
+      "zaText": "The user attacks by wrapping targets in a fierce wind. This may also leave targets confused.",
+      "found": true
+    },
+    "hydro-cannon": {
+      "title": "Hydro Cannon (move)",
+      "revid": 4632594,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hitting targets with a cannon blast of water. The recoil will leave the user unable to move for a short time.}}"
+      ],
+      "zaText": "The user attacks by hitting targets with a cannon blast of water. The recoil will leave the user unable to move for a short time.",
+      "found": true
+    },
+    "hydro-pump": {
+      "title": "Hydro Pump (move)",
+      "revid": 4628250,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by blasting targets with a huge volume of water launched under great pressure.}}"
+      ],
+      "zaText": "The user attacks by blasting targets with a huge volume of water launched under great pressure.",
+      "found": true
+    },
+    "hyper-beam": {
+      "title": "Hyper Beam (move)",
+      "revid": 4628275,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting a powerful beam at targets. The recoil will leave the user unable to move for a short time.}}"
+      ],
+      "zaText": "The user attacks by shooting a powerful beam at targets. The recoil will leave the user unable to move for a short time.",
+      "found": true
+    },
+    "hyper-voice": {
+      "title": "Hyper Voice (move)",
+      "revid": 4632570,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by unleashing horribly loud, resounding vibrations.}}"
+      ],
+      "zaText": "The user attacks by unleashing horribly loud, resounding vibrations.",
+      "found": true
+    },
+    "hyperspace-fury": {
+      "title": "Hyperspace Fury (move)",
+      "revid": 4623065,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a barrage from multiple arms. This attack ignores moves such as Protect or Detect, but it also lowers the user's Defense stat for a short time.}}"
+      ],
+      "zaText": "The user attacks with a barrage from multiple arms. This attack ignores moves such as Protect or Detect, but it also lowers the user's Defense stat for a short time.",
+      "found": true
+    },
+    "hyperspace-hole": {
+      "title": "Hyperspace Hole (move)",
+      "revid": 4622922,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by using a hyperspace hole to appear right near targets without warning. This attack can hit targets using moves such as Protect or Detect.}}"
+      ],
+      "zaText": "The user attacks by using a hyperspace hole to appear right near targets without warning. This attack can hit targets using moves such as Protect or Detect.",
+      "found": true
+    },
+    "hypnosis": {
+      "title": "Hypnosis (move)",
+      "revid": 4630591,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user employs hypnotic suggestion to make targets drowsy.}}"
+      ],
+      "zaText": "The user employs hypnotic suggestion to make targets drowsy.",
+      "found": true
+    },
+    "ice-beam": {
+      "title": "Ice Beam (move)",
+      "revid": 4628279,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting out a beam of icy-cold energy. This may also leave targets frozen.}}"
+      ],
+      "zaText": "The user attacks by shooting out a beam of icy-cold energy. This may also leave targets frozen.",
+      "found": true
+    },
+    "ice-fang": {
+      "title": "Ice Fang (move)",
+      "revid": 4628281,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by biting targets with cold-infused fangs. This may also make targets flinch or leave them frozen.}}"
+      ],
+      "zaText": "The user attacks by biting targets with cold-infused fangs. This may also make targets flinch or leave them frozen.",
+      "found": true
+    },
+    "ice-hammer": {
+      "title": "Ice Hammer (move)",
+      "revid": 4627457,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by swinging its strong, heavy fist at targets to inflict damage. This also lowers the user's movement speed for a short time.}}"
+      ],
+      "zaText": "The user attacks by swinging its strong, heavy fist at targets to inflict damage. This also lowers the user's movement speed for a short time.",
+      "found": true
+    },
+    "ice-punch": {
+      "title": "Ice Punch (move)",
+      "revid": 4631355,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with an icy punch. This may also leave targets frozen.}}"
+      ],
+      "zaText": "The user attacks with an icy punch. This may also leave targets frozen.",
+      "found": true
+    },
+    "ice-shard": {
+      "title": "Ice Shard (move)",
+      "revid": 4628282,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by flash-freezing chunks of ice and hurling them at targets.}}"
+      ],
+      "zaText": "The user attacks by flash-freezing chunks of ice and hurling them at targets.",
+      "found": true
+    },
+    "icicle-crash": {
+      "title": "Icicle Crash (move)",
+      "revid": 4631989,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by crashing large icicles down upon targets. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by crashing large icicles down upon targets. This may also make targets flinch.",
+      "found": true
+    },
+    "icicle-spear": {
+      "title": "Icicle Spear (move)",
+      "revid": 4628285,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by launching five sharp icicles in a single volley at targets.}}"
+      ],
+      "zaText": "The user attacks by launching five sharp icicles in a single volley at targets.",
+      "found": true
+    },
+    "icy-wind": {
+      "title": "Icy Wind (move)",
+      "revid": 4628290,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a gust of chilled air. This also makes targets move more slowly for a short time.}}"
+      ],
+      "zaText": "The user attacks with a gust of chilled air. This also makes targets move more slowly for a short time.",
+      "found": true
+    },
+    "infestation": {
+      "title": "Infestation (move)",
+      "revid": 4629749,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user infests targets so that they take continual damage for a while. Targets cannot be switched out of battle during this time.}}"
+      ],
+      "zaText": "The user infests targets so that they take continual damage for a while. Targets cannot be switched out of battle during this time.",
+      "found": true
+    },
+    "iron-defense": {
+      "title": "Iron Defense (move)",
+      "revid": 4628294,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Defense stat for a while by hardening the surface of its body until it becomes like iron.}}"
+      ],
+      "zaText": "The user boosts its Defense stat for a while by hardening the surface of its body until it becomes like iron.",
+      "found": true
+    },
+    "iron-head": {
+      "title": "Iron Head (move)",
+      "revid": 4628435,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming its steel-hard head into targets. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by slamming its steel-hard head into targets. This may also make targets flinch.",
+      "found": true
+    },
+    "iron-tail": {
+      "title": "Iron Tail (move)",
+      "revid": 4628299,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming its hard tail into targets. This may also lower targets' Defense stats.}}"
+      ],
+      "zaText": "The user attacks by slamming its hard tail into targets. This may also lower targets' Defense stats.",
+      "found": true
+    },
+    "kings-shield": {
+      "title": "King's Shield (move)",
+      "revid": 4621654,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user takes on a defensive stance and shields itself from incoming attacks. The shield lowers the Attack stats of attackers that make direct contact.}}"
+      ],
+      "zaText": "The user takes on a defensive stance and shields itself from incoming attacks. The shield lowers the Attack stats of attackers that make direct contact.",
+      "found": true
+    },
+    "knock-off": {
+      "title": "Knock Off (move)",
+      "revid": 4632426,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slapping targets' held items away, making the items unusable for the rest of the battle. This move does more damage to targets holding items.}}"
+      ],
+      "zaText": "The user attacks by slapping targets' held items away, making the items unusable for the rest of the battle. This move does more damage to targets holding items.",
+      "found": true
+    },
+    "lands-wrath": {
+      "title": "Land's Wrath (move)",
+      "revid": 4621677,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by gathering energy from the land and focusing that power on targets.}}"
+      ],
+      "zaText": "The user attacks by gathering energy from the land and focusing that power on targets.",
+      "found": true
+    },
+    "last-respects": {
+      "title": "Last Respects (move)",
+      "revid": 4614671,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|SV}}{{gameabbrev9|ZA}}|The user attacks to avenge its allies. The more defeated allies there are in the user's party, the greater the move's power.}}"
+      ],
+      "zaText": "The user attacks to avenge its allies. The more defeated allies there are in the user's party, the greater the move's power.",
+      "found": true
+    },
+    "lava-plume": {
+      "title": "Lava Plume (move)",
+      "revid": 4627618,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by unleashing an inferno of scarlet flames across a wide area. This may also leave those hit with a burn.}}"
+      ],
+      "zaText": "The user attacks by unleashing an inferno of scarlet flames across a wide area. This may also leave those hit with a burn.",
+      "found": true
+    },
+    "leaf-blade": {
+      "title": "Leaf Blade (move)",
+      "revid": 4628306,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by using a leaf like a sword to slice targets. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks by using a leaf like a sword to slice targets. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "leaf-storm": {
+      "title": "Leaf Storm (move)",
+      "revid": 4628307,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by whipping up a storm of sharp leaves around targets. The recoil will lower the user's Sp. Atk stat for a while.}}"
+      ],
+      "zaText": "The user attacks by whipping up a storm of sharp leaves around targets. The recoil will lower the user's Sp. Atk stat for a while.",
+      "found": true
+    },
+    "leafage": {
+      "title": "Leafage (move)",
+      "revid": 4622987,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by pelting targets with leaves.}}"
+      ],
+      "zaText": "The user attacks by pelting targets with leaves.",
+      "found": true
+    },
+    "leech-life": {
+      "title": "Leech Life (move)",
+      "revid": 4628308,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by draining targets of their blood. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user attacks by draining targets of their blood. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "leech-seed": {
+      "title": "Leech Seed (move)",
+      "revid": 4628309,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user plants seeds that will slowly but continually absorb HP from targets and restore the user's HP.}}"
+      ],
+      "zaText": "The user plants seeds that will slowly but continually absorb HP from targets and restore the user's HP.",
+      "found": true
+    },
+    "leer": {
+      "title": "Leer (move)",
+      "revid": 4623919,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user frightens targets with an intimidating leer, which lowers their Defense stats for a short time.}}"
+      ],
+      "zaText": "The user frightens targets with an intimidating leer, which lowers their Defense stats for a short time.",
+      "found": true
+    },
+    "lick": {
+      "title": "Lick (move)",
+      "revid": 4623069,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by licking targets with a long tongue. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks by licking targets with a long tongue. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "light-of-ruin": {
+      "title": "Light of Ruin (move)",
+      "revid": 4613187,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by drawing power from the Eternal Flower to fire off a powerful beam of light. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by drawing power from the Eternal Flower to fire off a powerful beam of light. The user will also take some damage.",
+      "found": true
+    },
+    "light-screen": {
+      "title": "Light Screen (move)",
+      "revid": 4628310,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user constructs a wondrous wall of light that will reduce damage taken from special moves for a while. This effect continues even if the user is switched out.}}"
+      ],
+      "zaText": "The user constructs a wondrous wall of light that will reduce damage taken from special moves for a while. This effect continues even if the user is switched out.",
+      "found": true
+    },
+    "liquidation": {
+      "title": "Liquidation (move)",
+      "revid": 4628311,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming into targets using a full-force blast of water. This may also lower targets' Defense stats.}}"
+      ],
+      "zaText": "The user attacks by slamming into targets using a full-force blast of water. This may also lower targets' Defense stats.",
+      "found": true
+    },
+    "low-sweep": {
+      "title": "Low Sweep (move)",
+      "revid": 4628323,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets with a swift move aimed at their legs. This also makes targets move more slowly for a short time.}}"
+      ],
+      "zaText": "The user attacks targets with a swift move aimed at their legs. This also makes targets move more slowly for a short time.",
+      "found": true
+    },
+    "lunge": {
+      "title": "Lunge (move)",
+      "revid": 4628325,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by lunging toward targets with full force. This also lowers targets' Attack stats for a short time.}}"
+      ],
+      "zaText": "The user attacks by lunging toward targets with full force. This also lowers targets' Attack stats for a short time.",
+      "found": true
+    },
+    "luster-purge": {
+      "title": "Luster Purge (move)",
+      "revid": 4632493,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by unleashing a blinding light. This may also lower targets' Sp. Def stats.}}"
+      ],
+      "zaText": "The user attacks by unleashing a blinding light. This may also lower targets' Sp. Def stats.",
+      "found": true
+    },
+    "mach-punch": {
+      "title": "Mach Punch (move)",
+      "revid": 4628326,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by throwing a punch with blinding speed.}}"
+      ],
+      "zaText": "The user attacks by throwing a punch with blinding speed.",
+      "found": true
+    },
+    "magical-leaf": {
+      "title": "Magical Leaf (move)",
+      "revid": 4629138,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by scattering curious leaves that can chase targets down.}}"
+      ],
+      "zaText": "The user attacks by scattering curious leaves that can chase targets down.",
+      "found": true
+    },
+    "magma-storm": {
+      "title": "Magma Storm (move)",
+      "revid": 4628199,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user whips up a fiercely burning firestorm at targets' feet. Opponents within the storm will take continual damage.}}"
+      ],
+      "zaText": "The user whips up a fiercely burning firestorm at targets' feet. Opponents within the storm will take continual damage.",
+      "found": true
+    },
+    "magnet-bomb": {
+      "title": "Magnet Bomb (move)",
+      "revid": 4627636,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by launching steel bombs that stick to targets.}}"
+      ],
+      "zaText": "The user attacks by launching steel bombs that stick to targets.",
+      "found": true
+    },
+    "make-it-rain": {
+      "title": "Make It Rain (move)",
+      "revid": 4620155,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by throwing out a mass of coins. This also lowers the user's Sp. Atk stat for a short time. If a target is successfully struck, you will earn money.}}"
+      ],
+      "zaText": "The user attacks by throwing out a mass of coins. This also lowers the user's Sp. Atk stat for a short time. If a target is successfully struck, you will earn money.",
+      "found": true
+    },
+    "megahorn": {
+      "title": "Megahorn (move)",
+      "revid": 4628338,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a tough and impressive horn, ramming into targets with all-out force.}}"
+      ],
+      "zaText": "The user attacks with a tough and impressive horn, ramming into targets with all-out force.",
+      "found": true
+    },
+    "metal-claw": {
+      "title": "Metal Claw (move)",
+      "revid": 4626024,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by raking targets with steel claws. This may also boost the user's Attack stat.}}"
+      ],
+      "zaText": "The user attacks by raking targets with steel claws. This may also boost the user's Attack stat.",
+      "found": true
+    },
+    "metal-sound": {
+      "title": "Metal Sound (move)",
+      "revid": 4632656,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user emits a horrible sound like screeching metal, which lowers targets' Sp. Def stats for a while.}}"
+      ],
+      "zaText": "The user emits a horrible sound like screeching metal, which lowers targets' Sp. Def stats for a while.",
+      "found": true
+    },
+    "meteor-assault": {
+      "title": "Meteor Assault (move)",
+      "revid": 4629782,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks wildly with its thick leek. However, this also makes the user stagger, leaving it unable to move for a short time.}}"
+      ],
+      "zaText": "The user attacks wildly with its thick leek. However, this also makes the user stagger, leaving it unable to move for a short time.",
+      "found": true
+    },
+    "meteor-beam": {
+      "title": "Meteor Beam (move)",
+      "revid": 4621929,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with energy gathered from space. This boosts the user's Sp. Atk stat for a while. This move takes some time to carry out.}}"
+      ],
+      "zaText": "The user attacks with energy gathered from space. This boosts the user's Sp. Atk stat for a while. This move takes some time to carry out.",
+      "found": true
+    },
+    "metronome": {
+      "title": "Metronome (move)",
+      "revid": 4630616,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user waggles a finger and stimulates its brain to unleash a random move from among the many moves that exist.}}"
+      ],
+      "zaText": "The user waggles a finger and stimulates its brain to unleash a random move from among the many moves that exist.",
+      "found": true
+    },
+    "mimic": {
+      "title": "Mimic (move)",
+      "revid": 4624131,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by mimicking the last move that a target used, unleashing that same move back upon it.}}"
+      ],
+      "zaText": "The user attacks by mimicking the last move that a target used, unleashing that same move back upon it.",
+      "found": true
+    },
+    "mist": {
+      "title": "Mist (move)",
+      "revid": 4626016,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user cloaks the area in a white mist. Pokémon within the mist cannot have their stats lowered by opponents.}}"
+      ],
+      "zaText": "The user cloaks the area in a white mist. Pokémon within the mist cannot have their stats lowered by opponents.",
+      "found": true
+    },
+    "mist-ball": {
+      "title": "Mist Ball (move)",
+      "revid": 4632494,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a ball packed with mist-like down. This may also lower targets' Sp. Atk stats.}}"
+      ],
+      "zaText": "The user attacks with a ball packed with mist-like down. This may also lower targets' Sp. Atk stats.",
+      "found": true
+    },
+    "moonblast": {
+      "title": "Moonblast (move)",
+      "revid": 4628350,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by using the power of the moon. This may also lower targets' Sp. Atk stats.}}"
+      ],
+      "zaText": "The user attacks by using the power of the moon. This may also lower targets' Sp. Atk stats.",
+      "found": true
+    },
+    "moonlight": {
+      "title": "Moonlight (move)",
+      "revid": 4627468,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user restores some HP by bathing in the soothing light of the moon.}}"
+      ],
+      "zaText": "The user restores some HP by bathing in the soothing light of the moon.",
+      "found": true
+    },
+    "morning-sun": {
+      "title": "Morning Sun (move)",
+      "revid": 4614975,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user restores some HP by bathing in the pleasant rays of the sun.}}"
+      ],
+      "zaText": "The user restores some HP by bathing in the pleasant rays of the sun.",
+      "found": true
+    },
+    "mortal-spin": {
+      "title": "Mortal Spin (move)",
+      "revid": 4631936,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by spinning about. This leaves targets poisoned and also increases the user's movement speed for a short time.}}"
+      ],
+      "zaText": "The user attacks by spinning about. This leaves targets poisoned and also increases the user's movement speed for a short time.",
+      "found": true
+    },
+    "mud-shot": {
+      "title": "Mud Shot (move)",
+      "revid": 4628352,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hurling a blob of mud at targets. This also makes targets move more slowly for a short time.}}"
+      ],
+      "zaText": "The user attacks by hurling a blob of mud at targets. This also makes targets move more slowly for a short time.",
+      "found": true
+    },
+    "muddy-water": {
+      "title": "Muddy Water (move)",
+      "revid": 4628353,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting muddy water at targets. This also makes targets move more slowly for a short time.}}"
+      ],
+      "zaText": "The user attacks by shooting muddy water at targets. This also makes targets move more slowly for a short time.",
+      "found": true
+    },
+    "mystical-fire": {
+      "title": "Mystical Fire (move)",
+      "revid": 4628355,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by breathing a special kind of searing flame. This also lowers targets' Sp. Atk stats for a short time.}}"
+      ],
+      "zaText": "The user attacks by breathing a special kind of searing flame. This also lowers targets' Sp. Atk stats for a short time.",
+      "found": true
+    },
+    "nasty-plot": {
+      "title": "Nasty Plot (move)",
+      "revid": 4628357,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Sp. Atk stat for a while by thinking bad thoughts to stimulate its brain.}}"
+      ],
+      "zaText": "The user boosts its Sp. Atk stat for a while by thinking bad thoughts to stimulate its brain.",
+      "found": true
+    },
+    "night-slash": {
+      "title": "Night Slash (move)",
+      "revid": 4628358,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slashing the instant an opportunity arises. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks by slashing the instant an opportunity arises. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "nihil-light": {
+      "title": "Nihil Light (move)",
+      "revid": 4632459,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by unleashing a powerful light that defies all laws of nature, striking even Fairy types and ignoring any stat changes affecting its targets.}}"
+      ],
+      "zaText": "The user attacks by unleashing a powerful light that defies all laws of nature, striking even Fairy types and ignoring any stat changes affecting its targets.",
+      "found": true
+    },
+    "no-retreat": {
+      "title": "No Retreat (move)",
+      "revid": 4622966,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user puts everything on the line and boosts all its stats for a short time. In exchange, the user temporarily loses the ability to switch out of battle.}}"
+      ],
+      "zaText": "The user puts everything on the line and boosts all its stats for a short time. In exchange, the user temporarily loses the ability to switch out of battle.",
+      "found": true
+    },
+    "nuzzle": {
+      "title": "Nuzzle (move)",
+      "revid": 4628361,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by nuzzling targets with its electrified cheeks. This leaves targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks by nuzzling targets with its electrified cheeks. This leaves targets paralyzed.",
+      "found": true
+    },
+    "oblivion-wing": {
+      "title": "Oblivion Wing (move)",
+      "revid": 4622858,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user unleashes a wave of destruction to absorb HP from targets and restore the user's own HP.}}"
+      ],
+      "zaText": "The user unleashes a wave of destruction to absorb HP from targets and restore the user's own HP.",
+      "found": true
+    },
+    "octolock": {
+      "title": "Octolock (move)",
+      "revid": 4628633,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user locks targets in and prevents them from fleeing. This move also continually lowers the targets' Defense and Sp. Def stats for a while.}}"
+      ],
+      "zaText": "The user locks targets in and prevents them from fleeing. This move also continually lowers the targets' Defense and Sp. Def stats for a while.",
+      "found": true
+    },
+    "ominous-wind": {
+      "title": "Ominous Wind (move)",
+      "revid": 4628238,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a gust of horrible wind that makes targets' skin crawl. This may also boost all the user's stats at once.}}"
+      ],
+      "zaText": "The user attacks with a gust of horrible wind that makes targets' skin crawl. This may also boost all the user's stats at once.",
+      "found": true
+    },
+    "order-up": {
+      "title": "Order Up (move)",
+      "revid": 4622559,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with roguish poise. If the user has a {{p|Tatsugiri}} in its mouth, this move boosts one of the user's stats based on the Tatsugiri's form.}}"
+      ],
+      "zaText": "The user attacks with roguish poise. If the user has a in its mouth, this move boosts one of the user's stats based on the Tatsugiri's form.",
+      "found": true
+    },
+    "origin-pulse": {
+      "title": "Origin Pulse (move)",
+      "revid": 4621682,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets with countless beams of light that glow a bluish white.}}"
+      ],
+      "zaText": "The user attacks targets with countless beams of light that glow a bluish white.",
+      "found": true
+    },
+    "outrage": {
+      "title": "Outrage (move)",
+      "revid": 4628364,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks in a furious rampage, then becomes confused.}}"
+      ],
+      "zaText": "The user attacks in a furious rampage, then becomes confused.",
+      "found": true
+    },
+    "overdrive": {
+      "title": "Overdrive (move)",
+      "revid": 4629692,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets by twanging a guitar or bass guitar, causing a huge echo and strong vibration.}}"
+      ],
+      "zaText": "The user attacks targets by twanging a guitar or bass guitar, causing a huge echo and strong vibration.",
+      "found": true
+    },
+    "overheat": {
+      "title": "Overheat (move)",
+      "revid": 4628365,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with all the power it can muster. The recoil will lower the user's Sp. Atk stat for a while.}}"
+      ],
+      "zaText": "The user attacks with all the power it can muster. The recoil will lower the user's Sp. Atk stat for a while.",
+      "found": true
+    },
+    "parabolic-charge": {
+      "title": "Parabolic Charge (move)",
+      "revid": 4628668,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by unleashing a wave of electricity. The user's HP will be restored by a portion of the damage dealt.}}"
+      ],
+      "zaText": "The user attacks by unleashing a wave of electricity. The user's HP will be restored by a portion of the damage dealt.",
+      "found": true
+    },
+    "parting-shot": {
+      "title": "Parting Shot (move)",
+      "revid": 4628368,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user intimidates targets with a parting threat before rushing back to its Trainer. This lowers targets' Attack and Sp. Atk stats for a short time.}}"
+      ],
+      "zaText": "The user intimidates targets with a parting threat before rushing back to its Trainer. This lowers targets' Attack and Sp. Atk stats for a short time.",
+      "found": true
+    },
+    "pay-day": {
+      "title": "Pay Day (move)",
+      "revid": 4623162,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hurling coins at targets. If a target is successfully struck, you will earn money.}}"
+      ],
+      "zaText": "The user attacks by hurling coins at targets. If a target is successfully struck, you will earn money.",
+      "found": true
+    },
+    "peck": {
+      "title": "Peck (move)",
+      "revid": 4623111,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by jabbing targets with a sharply pointed beak or horn.}}"
+      ],
+      "zaText": "The user attacks by jabbing targets with a sharply pointed beak or horn.",
+      "found": true
+    },
+    "perish-song": {
+      "title": "Perish Song (move)",
+      "revid": 4628369,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|Any Pokémon that hears this song will faint after a while, unless they switch out of battle.}}"
+      ],
+      "zaText": "Any Pokémon that hears this song will faint after a while, unless they switch out of battle.",
+      "found": true
+    },
+    "petal-dance": {
+      "title": "Petal Dance (move)",
+      "revid": 4628372,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by scattering petals in three waves, one after another. The user then becomes confused.}}"
+      ],
+      "zaText": "The user attacks by scattering petals in three waves, one after another. The user then becomes confused.",
+      "found": true
+    },
+    "phantom-force": {
+      "title": "Phantom Force (move)",
+      "revid": 4622870,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by disappearing into the shadows for a short time, then surfacing to strike targets. This attack can hit targets using moves such as Protect or Detect.}}"
+      ],
+      "zaText": "The user attacks by disappearing into the shadows for a short time, then surfacing to strike targets. This attack can hit targets using moves such as Protect or Detect.",
+      "found": true
+    },
+    "pin-missile": {
+      "title": "Pin Missile (move)",
+      "revid": 4628373,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting out five sharp spikes, one after the other.}}"
+      ],
+      "zaText": "The user attacks by shooting out five sharp spikes, one after the other.",
+      "found": true
+    },
+    "plasma-fists": {
+      "title": "Plasma Fists (move)",
+      "revid": 4621911,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with electrically charged fists. This move has a heightened chance of landing a critical hit and may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks with electrically charged fists. This move has a heightened chance of landing a critical hit and may also make targets flinch.",
+      "found": true
+    },
+    "play-rough": {
+      "title": "Play Rough (move)",
+      "revid": 4630644,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by playing rough. This may also lower targets' Attack stats.}}"
+      ],
+      "zaText": "The user attacks by playing rough. This may also lower targets' Attack stats.",
+      "found": true
+    },
+    "poison-fang": {
+      "title": "Poison Fang (move)",
+      "revid": 4632572,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by biting targets with toxic fangs. This may also leave targets badly poisoned.}}"
+      ],
+      "zaText": "The user attacks by biting targets with toxic fangs. This may also leave targets badly poisoned.",
+      "found": true
+    },
+    "poison-jab": {
+      "title": "Poison Jab (move)",
+      "revid": 4628376,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by stabbing targets with a poison- soaked tentacle, arm, or the like. This may also leave targets poisoned.}}"
+      ],
+      "zaText": "The user attacks by stabbing targets with a poison- soaked tentacle, arm, or the like. This may also leave targets poisoned.",
+      "found": true
+    },
+    "poison-powder": {
+      "title": "Poison Powder (move)",
+      "revid": 4625922,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user scatters a cloud of poisonous powder that leaves targets poisoned.}}"
+      ],
+      "zaText": "The user scatters a cloud of poisonous powder that leaves targets poisoned.",
+      "found": true
+    },
+    "poison-sting": {
+      "title": "Poison Sting (move)",
+      "revid": 4614766,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by stabbing targets with a poisonous stinger. This may also leave targets poisoned.}}"
+      ],
+      "zaText": "The user attacks by stabbing targets with a poisonous stinger. This may also leave targets poisoned.",
+      "found": true
+    },
+    "power-gem": {
+      "title": "Power Gem (move)",
+      "revid": 4628379,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev4|DPPtHGSS}}{{gameabbrevss|PBR}}<br>{{gameabbrev5|BWB2W2}}<br>{{gameabbrev6|XYORAS}}<br>{{gameabbrev7|SMUSUMPE}}<br>{{gameabbrev8|SwShBDSPLA}}<br>{{gameabbrev9|SVZA}}|The user attacks with a ray of light that sparkles as if it were made of gemstones.}}"
+      ],
+      "zaText": "The user attacks with a ray of light that sparkles as if it were made of gemstones.",
+      "found": true
+    },
+    "power-up-punch": {
+      "title": "Power-Up Punch (move)",
+      "revid": 4623098,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets with a punch that will make its own fist tougher. This boosts the user's Attack stat for a short time.}}"
+      ],
+      "zaText": "The user attacks targets with a punch that will make its own fist tougher. This boosts the user's Attack stat for a short time.",
+      "found": true
+    },
+    "power-whip": {
+      "title": "Power Whip (move)",
+      "revid": 4627625,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by violently lashing targets with vines, tentacles, or the like.}}"
+      ],
+      "zaText": "The user attacks by violently lashing targets with vines, tentacles, or the like.",
+      "found": true
+    },
+    "precipice-blades": {
+      "title": "Precipice Blades (move)",
+      "revid": 4621683,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets by manifesting the power of the land into blades.}}"
+      ],
+      "zaText": "The user attacks targets by manifesting the power of the land into blades.",
+      "found": true
+    },
+    "protect": {
+      "title": "Protect (move)",
+      "revid": 4630610,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user takes on a protective stance that prevents incoming attacks from landing.}}"
+      ],
+      "zaText": "The user takes on a protective stance that prevents incoming attacks from landing.",
+      "found": true
+    },
+    "psybeam": {
+      "title": "Psybeam (move)",
+      "revid": 4623023,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting targets with a peculiar ray. This may also leave targets confused.}}"
+      ],
+      "zaText": "The user attacks by shooting targets with a peculiar ray. This may also leave targets confused.",
+      "found": true
+    },
+    "psychic": {
+      "title": "Psychic (move)",
+      "revid": 4628388,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by directing a strong telekinetic force toward targets. This may also lower targets' Sp. Def stats.}}"
+      ],
+      "zaText": "The user attacks by directing a strong telekinetic force toward targets. This may also lower targets' Sp. Def stats.",
+      "found": true
+    },
+    "psychic-fangs": {
+      "title": "Psychic Fangs (move)",
+      "revid": 4628389,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by biting targets using psychic power. This move can also break barriers such as Light Screen and Reflect.}}"
+      ],
+      "zaText": "The user attacks by biting targets using psychic power. This move can also break barriers such as Light Screen and Reflect.",
+      "found": true
+    },
+    "psycho-cut": {
+      "title": "Psycho Cut (move)",
+      "revid": 4630598,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by tearing at targets with blades formed from psychic power. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks by tearing at targets with blades formed from psychic power. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "psyshock": {
+      "title": "Psyshock (move)",
+      "revid": 4628392,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by materializing a mysterious psychic wave. This move deals physical damage.}}"
+      ],
+      "zaText": "The user attacks by materializing a mysterious psychic wave. This move deals physical damage.",
+      "found": true
+    },
+    "psystrike": {
+      "title": "Psystrike (move)",
+      "revid": 4623990,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by materializing a mysterious psychic wave. This move deals physical damage.}}"
+      ],
+      "zaText": "The user attacks by materializing a mysterious psychic wave. This move deals physical damage.",
+      "found": true
+    },
+    "quick-attack": {
+      "title": "Quick Attack (move)",
+      "revid": 4628396,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by lunging toward targets with blinding speed.}}"
+      ],
+      "zaText": "The user attacks by lunging toward targets with blinding speed.",
+      "found": true
+    },
+    "rage-fist": {
+      "title": "Rage Fist (move)",
+      "revid": 4630698,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by converting its rage into energy. The more times the user has been hit by attacks, the greater the move's power.}}"
+      ],
+      "zaText": "The user attacks by converting its rage into energy. The more times the user has been hit by attacks, the greater the move's power.",
+      "found": true
+    },
+    "razor-leaf": {
+      "title": "Razor Leaf (move)",
+      "revid": 4622855,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by launching leaves to slice up targets. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks by launching leaves to slice up targets. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "razor-wind": {
+      "title": "Razor Wind (move)",
+      "revid": 4617071,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with numerous blades of wind. This move has a heightened chance of landing a critical hit, but it takes some time to carry out.}}"
+      ],
+      "zaText": "The user attacks with numerous blades of wind. This move has a heightened chance of landing a critical hit, but it takes some time to carry out.",
+      "found": true
+    },
+    "recover": {
+      "title": "Recover (move)",
+      "revid": 4628424,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user restores its own HP through cellular regeneration.}}"
+      ],
+      "zaText": "The user restores its own HP through cellular regeneration.",
+      "found": true
+    },
+    "reflect": {
+      "title": "Reflect (move)",
+      "revid": 4628431,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user constructs a wondrous wall of light that will reduce damage taken from physical moves for a while. This effect continues even if the user is switched out.}}"
+      ],
+      "zaText": "The user constructs a wondrous wall of light that will reduce damage taken from physical moves for a while. This effect continues even if the user is switched out.",
+      "found": true
+    },
+    "relic-song": {
+      "title": "Relic Song (move)",
+      "revid": 4621615,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with an ancient song that strikes the hearts of its targets as it charmingly dances out of the way of attacks. This may also make targets drowsy.}}"
+      ],
+      "zaText": "The user attacks with an ancient song that strikes the hearts of its targets as it charmingly dances out of the way of attacks. This may also make targets drowsy.",
+      "found": true
+    },
+    "roar": {
+      "title": "Roar (move)",
+      "revid": 4628438,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user lets out a mighty roar, which startles targets and drives them back a good distance.}}"
+      ],
+      "zaText": "The user lets out a mighty roar, which startles targets and drives them back a good distance.",
+      "found": true
+    },
+    "rock-blast": {
+      "title": "Rock Blast (move)",
+      "revid": 4580046,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting out five hard rocks, one after the other.}}"
+      ],
+      "zaText": "The user attacks by shooting out five hard rocks, one after the other.",
+      "found": true
+    },
+    "rock-slide": {
+      "title": "Rock Slide (move)",
+      "revid": 4630702,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hurling large boulders. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by hurling large boulders. This may also make targets flinch.",
+      "found": true
+    },
+    "rock-smash": {
+      "title": "Rock Smash (move)",
+      "revid": 4622936,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a punch. This may also lower targets' Defense stats.}}"
+      ],
+      "zaText": "The user attacks with a punch. This may also lower targets' Defense stats.",
+      "found": true
+    },
+    "rock-throw": {
+      "title": "Rock Throw (move)",
+      "revid": 4614385,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by picking up a small rock and throwing it at targets.}}"
+      ],
+      "zaText": "The user attacks by picking up a small rock and throwing it at targets.",
+      "found": true
+    },
+    "rock-tomb": {
+      "title": "Rock Tomb (move)",
+      "revid": 4628440,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hurling a boulder. Boulders that hit will also make targets move more slowly. Boulders that miss will remain on the battlefield.}}"
+      ],
+      "zaText": "The user attacks by hurling a boulder. Boulders that hit will also make targets move more slowly. Boulders that miss will remain on the battlefield.",
+      "found": true
+    },
+    "rollout": {
+      "title": "Rollout (move)",
+      "revid": 4622857,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by rolling into targets like a giant boulder.}}"
+      ],
+      "zaText": "The user attacks by rolling into targets like a giant boulder.",
+      "found": true
+    },
+    "sacred-sword": {
+      "title": "Sacred Sword (move)",
+      "revid": 4623080,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slicing targets with a sword. This move ignores any stat changes affecting its targets.}}"
+      ],
+      "zaText": "The user attacks by slicing targets with a sword. This move ignores any stat changes affecting its targets.",
+      "found": true
+    },
+    "safeguard": {
+      "title": "Safeguard (move)",
+      "revid": 4628444,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user creates a peculiar field that prevents status conditions for a while. This effect continues even if the user is switched out.}}"
+      ],
+      "zaText": "The user creates a peculiar field that prevents status conditions for a while. This effect continues even if the user is switched out.",
+      "found": true
+    },
+    "salt-cure": {
+      "title": "Salt Cure (move)",
+      "revid": 4578256,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by salt-curing targets to inflict continual damage. Water and Steel types are more strongly affected by this move.}}"
+      ],
+      "zaText": "The user attacks by salt-curing targets to inflict continual damage. Water and Steel types are more strongly affected by this move.",
+      "found": true
+    },
+    "sand-tomb": {
+      "title": "Sand Tomb (move)",
+      "revid": 4623100,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user summons a raging sandstorm to surround targets. Opponents within the sandstorm will take continual damage.}}"
+      ],
+      "zaText": "The user summons a raging sandstorm to surround targets. Opponents within the sandstorm will take continual damage.",
+      "found": true
+    },
+    "scald": {
+      "title": "Scald (move)",
+      "revid": 4628445,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting boiling hot water at targets. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks by shooting boiling hot water at targets. This may also leave targets with a burn.",
+      "found": true
+    },
+    "scale-shot": {
+      "title": "Scale Shot (move)",
+      "revid": 4628446,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting out five volleys of scales, one after the other. This increases the user's movement speed but also lowers its Defense stat for a short time.}}"
+      ],
+      "zaText": "The user attacks by shooting out five volleys of scales, one after the other. This increases the user's movement speed but also lowers its Defense stat for a short time.",
+      "found": true
+    },
+    "scorching-sands": {
+      "title": "Scorching Sands (move)",
+      "revid": 4628402,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by throwing scorching sand at targets. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks by throwing scorching sand at targets. This may also leave targets with a burn.",
+      "found": true
+    },
+    "screech": {
+      "title": "Screech (move)",
+      "revid": 4628448,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user emits a horrible screech that makes targets reflexively want to cover their ears. This lowers their Defense stats for a while.}}"
+      ],
+      "zaText": "The user emits a horrible screech that makes targets reflexively want to cover their ears. This lowers their Defense stats for a while.",
+      "found": true
+    },
+    "secret-sword": {
+      "title": "Secret Sword (move)",
+      "revid": 4624816,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slashing targets with its long horn. The odd power contained in the horn deals physical damage to targets.}}"
+      ],
+      "zaText": "The user attacks by slashing targets with its long horn. The odd power contained in the horn deals physical damage to targets.",
+      "found": true
+    },
+    "seed-bomb": {
+      "title": "Seed Bomb (move)",
+      "revid": 4628456,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming a barrage of large, hard-shelled seeds down on targets from above.}}"
+      ],
+      "zaText": "The user attacks by slamming a barrage of large, hard-shelled seeds down on targets from above.",
+      "found": true
+    },
+    "self-destruct": {
+      "title": "Self-Destruct (move)",
+      "revid": 4628465,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user emits explosive force, causing damage across a wide area. The user faints after using this move.}}"
+      ],
+      "zaText": "The user emits explosive force, causing damage across a wide area. The user faints after using this move.",
+      "found": true
+    },
+    "shadow-ball": {
+      "title": "Shadow Ball (move)",
+      "revid": 4628470,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hurling a shadowy blob. This may also lower targets' Sp. Def stats.}}"
+      ],
+      "zaText": "The user attacks by hurling a shadowy blob. This may also lower targets' Sp. Def stats.",
+      "found": true
+    },
+    "shadow-bone": {
+      "title": "Shadow Bone (move)",
+      "revid": 4632561,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by beating targets with a bone in which a spirit resides. This may also lower targets' Defense stats.}}"
+      ],
+      "zaText": "The user attacks by beating targets with a bone in which a spirit resides. This may also lower targets' Defense stats.",
+      "found": true
+    },
+    "shadow-claw": {
+      "title": "Shadow Claw (move)",
+      "revid": 4628474,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slashing with a sharp claw made from shadows. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks by slashing with a sharp claw made from shadows. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "shadow-punch": {
+      "title": "Shadow Punch (move)",
+      "revid": 4614461,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hiding in shadows and then throwing out a quick punch.}}"
+      ],
+      "zaText": "The user attacks by hiding in shadows and then throwing out a quick punch.",
+      "found": true
+    },
+    "shadow-sneak": {
+      "title": "Shadow Sneak (move)",
+      "revid": 4624497,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by stretching out a shadow to strike targets from behind.}}"
+      ],
+      "zaText": "The user attacks by stretching out a shadow to strike targets from behind.",
+      "found": true
+    },
+    "shed-tail": {
+      "title": "Shed Tail (move)",
+      "revid": 4578277,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user creates a substitute for itself using its own HP before rushing back to its Trainer. This also increases the user's movement speed for a while.}}"
+      ],
+      "zaText": "The user creates a substitute for itself using its own HP before rushing back to its Trainer. This also increases the user's movement speed for a while.",
+      "found": true
+    },
+    "sheer-cold": {
+      "title": "Sheer Cold (move)",
+      "revid": 4627486,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets with an absolute-zero chill. This also leaves targets frozen, but this move takes a great deal of time to carry out.}}"
+      ],
+      "zaText": "The user attacks targets with an absolute-zero chill. This also leaves targets frozen, but this move takes a great deal of time to carry out.",
+      "found": true
+    },
+    "shore-up": {
+      "title": "Shore Up (move)",
+      "revid": 4605041,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user restores some HP by kicking up a cloud of sand from its surroundings, then absorbing the sand into itself.}}"
+      ],
+      "zaText": "The user restores some HP by kicking up a cloud of sand from its surroundings, then absorbing the sand into itself.",
+      "found": true
+    },
+    "silver-wind": {
+      "title": "Silver Wind (move)",
+      "revid": 4614897,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks targets by scattering powdery scales on the wind. This may also boost all the user's stats at once.}}"
+      ],
+      "zaText": "The user attacks targets by scattering powdery scales on the wind. This may also boost all the user's stats at once.",
+      "found": true
+    },
+    "sing": {
+      "title": "Sing (move)",
+      "revid": 4629063,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user sings with a beautiful, soothing voice to make targets drowsy.}}"
+      ],
+      "zaText": "The user sings with a beautiful, soothing voice to make targets drowsy.",
+      "found": true
+    },
+    "skull-bash": {
+      "title": "Skull Bash (move)",
+      "revid": 4624074,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Defense stat for a short time by tucking its head in, then attacks by ramming into targets. This move takes some time to carry out.}}"
+      ],
+      "zaText": "The user boosts its Defense stat for a short time by tucking its head in, then attacks by ramming into targets. This move takes some time to carry out.",
+      "found": true
+    },
+    "sky-attack": {
+      "title": "Sky Attack (move)",
+      "revid": 4628488,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a powered-up dive. This move has a heightened chance of landing a critical hit and may also make targets flinch, but it takes some time to carry out.}}"
+      ],
+      "zaText": "The user attacks with a powered-up dive. This move has a heightened chance of landing a critical hit and may also make targets flinch, but it takes some time to carry out.",
+      "found": true
+    },
+    "slash": {
+      "title": "Slash (move)",
+      "revid": 4627918,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slashing with claws, scythes, or the like. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks by slashing with claws, scythes, or the like. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "sleep-powder": {
+      "title": "Sleep Powder (move)",
+      "revid": 4625924,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user scatters a cloud of soporific powder that leaves targets drowsy.}}"
+      ],
+      "zaText": "The user scatters a cloud of soporific powder that leaves targets drowsy.",
+      "found": true
+    },
+    "sludge-bomb": {
+      "title": "Sludge Bomb (move)",
+      "revid": 4628493,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hurling unsanitary sludge at targets. This may also leave targets poisoned.}}"
+      ],
+      "zaText": "The user attacks by hurling unsanitary sludge at targets. This may also leave targets poisoned.",
+      "found": true
+    },
+    "sludge-wave": {
+      "title": "Sludge Wave (move)",
+      "revid": 4628495,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by sending a giant wave of sludge across a wide area. This may also leave those hit poisoned.}}"
+      ],
+      "zaText": "The user attacks by sending a giant wave of sludge across a wide area. This may also leave those hit poisoned.",
+      "found": true
+    },
+    "smokescreen": {
+      "title": "Smokescreen (move)",
+      "revid": 4623007,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user cloaks the area in a cloud of smoke or ink. Those within the cloud will be undetectable to wild Pokémon.}}"
+      ],
+      "zaText": "The user cloaks the area in a cloud of smoke or ink. Those within the cloud will be undetectable to wild Pokémon.",
+      "found": true
+    },
+    "snarl": {
+      "title": "Snarl (move)",
+      "revid": 4628501,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user snarls incessantly at targets to lower their Sp. Atk stats for a short time.}}"
+      ],
+      "zaText": "The user snarls incessantly at targets to lower their Sp. Atk stats for a short time.",
+      "found": true
+    },
+    "solar-beam": {
+      "title": "Solar Beam (move)",
+      "revid": 4631698,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by gathering a great deal of light and then shooting it at targets. This move takes some time to carry out.}}"
+      ],
+      "zaText": "The user attacks by gathering a great deal of light and then shooting it at targets. This move takes some time to carry out.",
+      "found": true
+    },
+    "solar-blade": {
+      "title": "Solar Blade (move)",
+      "revid": 4631697,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by gathering a great deal of light, then funneling it into a huge blade to swing at its targets. This move takes some time to carry out.}}"
+      ],
+      "zaText": "The user attacks by gathering a great deal of light, then funneling it into a huge blade to swing at its targets. This move takes some time to carry out.",
+      "found": true
+    },
+    "spark": {
+      "title": "Spark (move)",
+      "revid": 4623817,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging into targets while cloaked in electricity. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks by charging into targets while cloaked in electricity. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "spectral-thief": {
+      "title": "Spectral Thief (move)",
+      "revid": 4628594,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by hiding itself in a target's shadow, stealing any stat boosts the target has, and then striking.}}"
+      ],
+      "zaText": "The user attacks by hiding itself in a target's shadow, stealing any stat boosts the target has, and then striking.",
+      "found": true
+    },
+    "spicy-extract": {
+      "title": "Spicy Extract (move)",
+      "revid": 4587177,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user emits an incredibly spicy extract, which boosts targets' Attack stats but also lowers their Defense stats for a while.}}"
+      ],
+      "zaText": "The user emits an incredibly spicy extract, which boosts targets' Attack stats but also lowers their Defense stats for a while.",
+      "found": true
+    },
+    "spikes": {
+      "title": "Spikes (move)",
+      "revid": 4630619,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user lays a trap of sharp spikes in front of itself. The spikes will damage susceptible opposing Pokémon that make contact with them.}}"
+      ],
+      "zaText": "The user lays a trap of sharp spikes in front of itself. The spikes will damage susceptible opposing Pokémon that make contact with them.",
+      "found": true
+    },
+    "spiky-shield": {
+      "title": "Spiky Shield (move)",
+      "revid": 4621660,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user prevents incoming attacks from landing while also dealing damage to any attackers that make direct contact.}}"
+      ],
+      "zaText": "The user prevents incoming attacks from landing while also dealing damage to any attackers that make direct contact.",
+      "found": true
+    },
+    "splash": {
+      "title": "Splash (move)",
+      "revid": 4623175,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user flops around instead of attacking. This move has no effect at all...}}"
+      ],
+      "zaText": "The user flops around instead of attacking. This move has no effect at all...",
+      "found": true
+    },
+    "spore": {
+      "title": "Spore (move)",
+      "revid": 4625925,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user scatters bursts of sleep-inducing spores around itself to make targets drowsy.}}"
+      ],
+      "zaText": "The user scatters bursts of sleep-inducing spores around itself to make targets drowsy.",
+      "found": true
+    },
+    "stealth-rock": {
+      "title": "Stealth Rock (move)",
+      "revid": 4628547,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user lays a trap of levitating stones in front of itself. The stones will damage opposing Pokémon that touch them.}}"
+      ],
+      "zaText": "The user lays a trap of levitating stones in front of itself. The stones will damage opposing Pokémon that touch them.",
+      "found": true
+    },
+    "steam-eruption": {
+      "title": "Steam Eruption (move)",
+      "revid": 4621659,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by immersing targets in superheated steam. This may also leave targets with a burn.}}"
+      ],
+      "zaText": "The user attacks by immersing targets in superheated steam. This may also leave targets with a burn.",
+      "found": true
+    },
+    "steel-beam": {
+      "title": "Steel Beam (move)",
+      "revid": 4628406,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by firing off a fierce beam of steel that has been collected from its entire body. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by firing off a fierce beam of steel that has been collected from its entire body. The user will also take some damage.",
+      "found": true
+    },
+    "steel-wing": {
+      "title": "Steel Wing (move)",
+      "revid": 4628548,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by bashing targets with hard wings. This may also boost the user's Defense stat.}}"
+      ],
+      "zaText": "The user attacks by bashing targets with hard wings. This may also boost the user's Defense stat.",
+      "found": true
+    },
+    "sticky-web": {
+      "title": "Sticky Web (move)",
+      "revid": 4621634,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user lays sticky webbing at targets' feet. The webbing slows the movements of susceptible opposing Pokémon that make contact with it.}}"
+      ],
+      "zaText": "The user lays sticky webbing at targets' feet. The webbing slows the movements of susceptible opposing Pokémon that make contact with it.",
+      "found": true
+    },
+    "stone-axe": {
+      "title": "Stone Axe (move)",
+      "revid": 4578322,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by swinging its stone axes at targets. Stone splinters left behind by this attack float around the targets.}}"
+      ],
+      "zaText": "The user attacks by swinging its stone axes at targets. Stone splinters left behind by this attack float around the targets.",
+      "found": true
+    },
+    "stone-edge": {
+      "title": "Stone Edge (move)",
+      "revid": 4628412,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by stabbing targets with sharpened stones. This move has a heightened chance of landing a critical hit.}}"
+      ],
+      "zaText": "The user attacks by stabbing targets with sharpened stones. This move has a heightened chance of landing a critical hit.",
+      "found": true
+    },
+    "storm-throw": {
+      "title": "Storm Throw (move)",
+      "revid": 4628411,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by striking targets with a powerful blow. This move always lands a critical hit.}}"
+      ],
+      "zaText": "The user attacks by striking targets with a powerful blow. This move always lands a critical hit.",
+      "found": true
+    },
+    "string-shot": {
+      "title": "String Shot (move)",
+      "revid": 4590698,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user spits out strings of silk, which wrap around targets and make them move more slowly for a short time.}}"
+      ],
+      "zaText": "The user spits out strings of silk, which wrap around targets and make them move more slowly for a short time.",
+      "found": true
+    },
+    "stun-spore": {
+      "title": "Stun Spore (move)",
+      "revid": 4626046,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user scatters a cloud of numbing powder that leaves targets paralyzed.}}"
+      ],
+      "zaText": "The user scatters a cloud of numbing powder that leaves targets paralyzed.",
+      "found": true
+    },
+    "substitute": {
+      "title": "Substitute (move)",
+      "revid": 4625930,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user sacrifices a small amount of HP to create a substitute for itself.}}"
+      ],
+      "zaText": "The user sacrifices a small amount of HP to create a substitute for itself.",
+      "found": true
+    },
+    "super-fang": {
+      "title": "Super Fang (move)",
+      "revid": 4628566,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by chomping down on targets with its sharp incisors or front fangs. The damage dealt by this move depends on targets' HP.}}"
+      ],
+      "zaText": "The user attacks by chomping down on targets with its sharp incisors or front fangs. The damage dealt by this move depends on targets' HP.",
+      "found": true
+    },
+    "supersonic": {
+      "title": "Supersonic (move)",
+      "revid": 4540966,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user generates peculiar sound waves that will leave targets confused.}}"
+      ],
+      "zaText": "The user generates peculiar sound waves that will leave targets confused.",
+      "found": true
+    },
+    "surf": {
+      "title": "Surf (move)",
+      "revid": 4628571,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by swamping a wide area with a giant wave.}}"
+      ],
+      "zaText": "The user attacks by swamping a wide area with a giant wave.",
+      "found": true
+    },
+    "swagger": {
+      "title": "Swagger (move)",
+      "revid": 4627492,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user enrages targets, leaving them confused but boosting their Attack stats for a while.}}"
+      ],
+      "zaText": "The user enrages targets, leaving them confused but boosting their Attack stats for a while.",
+      "found": true
+    },
+    "swift": {
+      "title": "Swift (move)",
+      "revid": 4631295,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by firing star-shaped rays at targets.}}"
+      ],
+      "zaText": "The user attacks by firing star-shaped rays at targets.",
+      "found": true
+    },
+    "swords-dance": {
+      "title": "Swords Dance (move)",
+      "revid": 4628577,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Attack stat for a while by performing a frenetic dance.}}"
+      ],
+      "zaText": "The user boosts its Attack stat for a while by performing a frenetic dance.",
+      "found": true
+    },
+    "synthesis": {
+      "title": "Synthesis (move)",
+      "revid": 4628578,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user restores some HP by producing energy through photosynthesis.}}"
+      ],
+      "zaText": "The user restores some HP by producing energy through photosynthesis.",
+      "found": true
+    },
+    "tackle": {
+      "title": "Tackle (move)",
+      "revid": 4623174,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging forward and slamming into targets with its whole body.}}"
+      ],
+      "zaText": "The user attacks by charging forward and slamming into targets with its whole body.",
+      "found": true
+    },
+    "tail-whip": {
+      "title": "Tail Whip (move)",
+      "revid": 4623025,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user wags its tail cutely to make targets less wary, which lowers their Defense stats for a short time.}}"
+      ],
+      "zaText": "The user wags its tail cutely to make targets less wary, which lowers their Defense stats for a short time.",
+      "found": true
+    },
+    "take-down": {
+      "title": "Take Down (move)",
+      "revid": 4630116,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming into targets in an all-out charge. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by slamming into targets in an all-out charge. The user will also take some damage.",
+      "found": true
+    },
+    "taunt": {
+      "title": "Taunt (move)",
+      "revid": 4628817,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user taunts targets, sending them into a rage that will allow them to use only damage-dealing moves for a short time.}}"
+      ],
+      "zaText": "The user taunts targets, sending them into a rage that will allow them to use only damage-dealing moves for a short time.",
+      "found": true
+    },
+    "techno-blast": {
+      "title": "Techno Blast (move)",
+      "revid": 4624900,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by firing a beam of light at targets. This move's type changes depending on the kind of drive held by the user.}}"
+      ],
+      "zaText": "The user attacks by firing a beam of light at targets. This move's type changes depending on the kind of drive held by the user.",
+      "found": true
+    },
+    "teleport": {
+      "title": "Teleport (move)",
+      "revid": 4623084,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user teleports back to its Trainer.}}"
+      ],
+      "zaText": "The user teleports back to its Trainer.",
+      "found": true
+    },
+    "thousand-arrows": {
+      "title": "Thousand Arrows (move)",
+      "revid": 4580087,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by generating countless arrows from its internal energy and raining them down upon targets. Even Flying-type Pokémon will be hit by this move.}}"
+      ],
+      "zaText": "The user attacks by generating countless arrows from its internal energy and raining them down upon targets. Even Flying-type Pokémon will be hit by this move.",
+      "found": true
+    },
+    "thousand-waves": {
+      "title": "Thousand Waves (move)",
+      "revid": 4614513,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by unleashing a wave that crawls along the ground. Any Pokémon hit by the wave cannot be switched out of battle.}}"
+      ],
+      "zaText": "The user attacks by unleashing a wave that crawls along the ground. Any Pokémon hit by the wave cannot be switched out of battle.",
+      "found": true
+    },
+    "thunder": {
+      "title": "Thunder (move)",
+      "revid": 4632496,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by dropping a wicked thunderbolt. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks by dropping a wicked thunderbolt. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "thunder-fang": {
+      "title": "Thunder Fang (move)",
+      "revid": 4632492,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by biting targets with electrified fangs. This may also make targets flinch or leave them paralyzed.}}"
+      ],
+      "zaText": "The user attacks by biting targets with electrified fangs. This may also make targets flinch or leave them paralyzed.",
+      "found": true
+    },
+    "thunder-punch": {
+      "title": "Thunder Punch (move)",
+      "revid": 4628620,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with an electrified punch. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks with an electrified punch. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "thunder-shock": {
+      "title": "Thunder Shock (move)",
+      "revid": 4623816,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a jolt of electricity. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks with a jolt of electricity. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "thunder-wave": {
+      "title": "Thunder Wave (move)",
+      "revid": 4628621,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user launches a weak jolt of electricity to leave targets paralyzed.}}"
+      ],
+      "zaText": "The user launches a weak jolt of electricity to leave targets paralyzed.",
+      "found": true
+    },
+    "thunderbolt": {
+      "title": "Thunderbolt (move)",
+      "revid": 4628623,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with a strong electric blast. This may also leave targets paralyzed.}}"
+      ],
+      "zaText": "The user attacks with a strong electric blast. This may also leave targets paralyzed.",
+      "found": true
+    },
+    "topsy-turvy": {
+      "title": "Topsy-Turvy (move)",
+      "revid": 4628415,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user turns all the stat changes affecting targets topsy-turvy so that they become the opposite of what they were.}}"
+      ],
+      "zaText": "The user turns all the stat changes affecting targets topsy-turvy so that they become the opposite of what they were.",
+      "found": true
+    },
+    "torment": {
+      "title": "Torment (move)",
+      "revid": 4628591,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user torments and enrages the target, making it harder for the same move to be used in quick succession.}}"
+      ],
+      "zaText": "The user torments and enrages the target, making it harder for the same move to be used in quick succession.",
+      "found": true
+    },
+    "toxic": {
+      "title": "Toxic (move)",
+      "revid": 4631298,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user badly poisons targets. The poison's damage worsens over time.}}"
+      ],
+      "zaText": "The user badly poisons targets. The poison's damage worsens over time.",
+      "found": true
+    },
+    "toxic-spikes": {
+      "title": "Toxic Spikes (move)",
+      "revid": 4628592,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user lays a trap of poison spikes in front of itself. The spikes will poison susceptible opposing Pokémon that make contact with them.}}"
+      ],
+      "zaText": "The user lays a trap of poison spikes in front of itself. The spikes will poison susceptible opposing Pokémon that make contact with them.",
+      "found": true
+    },
+    "trailblaze": {
+      "title": "Trailblaze (move)",
+      "revid": 4628625,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks suddenly as if leaping out from tall grass. The user's nimble footwork also increases its movement speed for a short time.}}"
+      ],
+      "zaText": "The user attacks suddenly as if leaping out from tall grass. The user's nimble footwork also increases its movement speed for a short time.",
+      "found": true
+    },
+    "tri-attack": {
+      "title": "Tri Attack (move)",
+      "revid": 4628598,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with three beams. This may also leave targets burned, frozen, or paralyzed.}}"
+      ],
+      "zaText": "The user attacks with three beams. This may also leave targets burned, frozen, or paralyzed.",
+      "found": true
+    },
+    "trick-or-treat": {
+      "title": "Trick-or-Treat (move)",
+      "revid": 4629109,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user invites targets to go trick-or-treating. This adds the Ghost type to targets.}}"
+      ],
+      "zaText": "The user invites targets to go trick-or-treating. This adds the Ghost type to targets.",
+      "found": true
+    },
+    "triple-axel": {
+      "title": "Triple Axel (move)",
+      "revid": 4630705,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with three kicks, one after the other. The range of these attacks grow wider each time the user jumps up to unleash a kick.}}"
+      ],
+      "zaText": "The user attacks with three kicks, one after the other. The range of these attacks grow wider each time the user jumps up to unleash a kick.",
+      "found": true
+    },
+    "twister": {
+      "title": "Twister (move)",
+      "revid": 4622917,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by whipping up a vicious tornado to tear at targets. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by whipping up a vicious tornado to tear at targets. This may also make targets flinch.",
+      "found": true
+    },
+    "u-turn": {
+      "title": "U-turn (move)",
+      "revid": 4628702,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed.}}"
+      ],
+      "zaText": "The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed.",
+      "found": true
+    },
+    "vacuum-wave": {
+      "title": "Vacuum Wave (move)",
+      "revid": 4631300,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks swiftly by whirling its fists to create a wave of pure vacuum that it sends flying at targets.}}"
+      ],
+      "zaText": "The user attacks swiftly by whirling its fists to create a wave of pure vacuum that it sends flying at targets.",
+      "found": true
+    },
+    "vine-whip": {
+      "title": "Vine Whip (move)",
+      "revid": 4622899,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by striking targets with slender, whiplike vines.}}"
+      ],
+      "zaText": "The user attacks by striking targets with slender, whiplike vines.",
+      "found": true
+    },
+    "volt-switch": {
+      "title": "Volt Switch (move)",
+      "revid": 4628604,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed.}}"
+      ],
+      "zaText": "The user attacks by dishing out a quick blow, then rushes back to its Trainer with incredible speed.",
+      "found": true
+    },
+    "volt-tackle": {
+      "title": "Volt Tackle (move)",
+      "revid": 4622986,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging forward while cloaked in electricity. This may leave targets paralyzed. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by charging forward while cloaked in electricity. This may leave targets paralyzed. The user will also take some damage.",
+      "found": true
+    },
+    "water-gun": {
+      "title": "Water Gun (move)",
+      "revid": 4622919,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by blasting targets with a forceful shot of water.}}"
+      ],
+      "zaText": "The user attacks by blasting targets with a forceful shot of water.",
+      "found": true
+    },
+    "water-pulse": {
+      "title": "Water Pulse (move)",
+      "revid": 4628629,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by shooting a pulsing blast of water. This may also leave targets confused.}}"
+      ],
+      "zaText": "The user attacks by shooting a pulsing blast of water. This may also leave targets confused.",
+      "found": true
+    },
+    "water-shuriken": {
+      "title": "Water Shuriken (move)",
+      "revid": 4623899,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks with five throwing stars formed from mucus, launched one after the other.}}"
+      ],
+      "zaText": "The user attacks with five throwing stars formed from mucus, launched one after the other.",
+      "found": true
+    },
+    "waterfall": {
+      "title": "Waterfall (move)",
+      "revid": 4628605,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging at targets with incredible momentum. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by charging at targets with incredible momentum. This may also make targets flinch.",
+      "found": true
+    },
+    "whirlpool": {
+      "title": "Whirlpool (move)",
+      "revid": 4630655,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user summons a violent, swirling whirlpool to surround targets. Opponents within the whirlpool will take continual damage.}}"
+      ],
+      "zaText": "The user summons a violent, swirling whirlpool to surround targets. Opponents within the whirlpool will take continual damage.",
+      "found": true
+    },
+    "whirlwind": {
+      "title": "Whirlwind (move)",
+      "revid": 4630656,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user creates a strong wind to drive targets back a good distance.}}"
+      ],
+      "zaText": "The user creates a strong wind to drive targets back a good distance.",
+      "found": true
+    },
+    "wild-charge": {
+      "title": "Wild Charge (move)",
+      "revid": 4628630,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by charging forward while cloaked in electricity. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by charging forward while cloaked in electricity. The user will also take some damage.",
+      "found": true
+    },
+    "will-o-wisp": {
+      "title": "Will-O-Wisp (move)",
+      "revid": 4628859,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user shoots a sinister flame to inflict a burn on targets.}}"
+      ],
+      "zaText": "The user shoots a sinister flame to inflict a burn on targets.",
+      "found": true
+    },
+    "wing-attack": {
+      "title": "Wing Attack (move)",
+      "revid": 4622865,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by spreading its imposing wings wide and slamming them into targets.}}"
+      ],
+      "zaText": "The user attacks by spreading its imposing wings wide and slamming them into targets.",
+      "found": true
+    },
+    "wish": {
+      "title": "Wish (move)",
+      "revid": 4629837,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|A short time after this move is used, HP will be restored either to the user or to the Pokémon that was switched into battle in the user's place.}}"
+      ],
+      "zaText": "A short time after this move is used, HP will be restored either to the user or to the Pokémon that was switched into battle in the user's place.",
+      "found": true
+    },
+    "wood-hammer": {
+      "title": "Wood Hammer (move)",
+      "revid": 4628421,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by slamming into targets with its rugged body. The user will also take some damage.}}"
+      ],
+      "zaText": "The user attacks by slamming into targets with its rugged body. The user will also take some damage.",
+      "found": true
+    },
+    "work-up": {
+      "title": "Work Up (move)",
+      "revid": 4621595,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user boosts its Attack and Sp. Atk stats for a short time by getting worked up.}}"
+      ],
+      "zaText": "The user boosts its Attack and Sp. Atk stats for a short time by getting worked up.",
+      "found": true
+    },
+    "x-scissor": {
+      "title": "X-Scissor (move)",
+      "revid": 4629725,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks using scythes, claws, or the like as if they were a pair of scissors.}}"
+      ],
+      "zaText": "The user attacks using scythes, claws, or the like as if they were a pair of scissors.",
+      "found": true
+    },
+    "zap-cannon": {
+      "title": "Zap Cannon (move)",
+      "revid": 4628420,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by firing an electric blast like a cannon. This also leaves targets paralyzed without fail.}}"
+      ],
+      "zaText": "The user attacks by firing an electric blast like a cannon. This also leaves targets paralyzed without fail.",
+      "found": true
+    },
+    "zen-headbutt": {
+      "title": "Zen Headbutt (move)",
+      "revid": 4629988,
+      "fetchedAt": "2026-09-19",
+      "matchedLines": [
+        "{{movedescentry|{{gameabbrev9|ZA}}|The user attacks by focusing all its willpower into a fierce headbutt. This may also make targets flinch.}}"
+      ],
+      "zaText": "The user attacks by focusing all its willpower into a fierce headbutt. This may also make targets flinch.",
+      "found": true
+    }
+  }
+}

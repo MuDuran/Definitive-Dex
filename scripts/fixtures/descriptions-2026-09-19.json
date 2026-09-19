@@ -1,0 +1,367 @@
+{
+  "capturedAt": "2026-09-19",
+  "moveVersionGroups": [
+    "red-blue",
+    "yellow",
+    "gold-silver",
+    "crystal",
+    "ruby-sapphire",
+    "emerald",
+    "firered-leafgreen",
+    "diamond-pearl",
+    "platinum",
+    "heartgold-soulsilver",
+    "black-white",
+    "black-2-white-2",
+    "x-y",
+    "omega-ruby-alpha-sapphire",
+    "sun-moon",
+    "ultra-sun-ultra-moon",
+    "lets-go-pikachu-lets-go-eevee",
+    "sword-shield",
+    "brilliant-diamond-shining-pearl",
+    "legends-arceus",
+    "scarlet-violet"
+  ],
+  "abilityVersionGroups": [
+    "ruby-sapphire",
+    "emerald",
+    "firered-leafgreen",
+    "diamond-pearl",
+    "platinum",
+    "heartgold-soulsilver",
+    "black-white",
+    "black-2-white-2",
+    "x-y",
+    "omega-ruby-alpha-sapphire",
+    "sun-moon",
+    "ultra-sun-ultra-moon",
+    "sword-shield",
+    "brilliant-diamond-shining-pearl",
+    "scarlet-violet"
+  ],
+  "moves": {
+    "red-blue": {
+      "count": 165,
+      "native": 0,
+      "fallback": 165,
+      "fallbackHistogram": {
+        "crystal": 165
+      },
+      "noTextMoveNames": []
+    },
+    "yellow": {
+      "count": 165,
+      "native": 0,
+      "fallback": 165,
+      "fallbackHistogram": {
+        "crystal": 165
+      },
+      "noTextMoveNames": []
+    },
+    "gold-silver": {
+      "count": 251,
+      "native": 251,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "crystal": {
+      "count": 251,
+      "native": 251,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "ruby-sapphire": {
+      "count": 354,
+      "native": 354,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "emerald": {
+      "count": 354,
+      "native": 354,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "firered-leafgreen": {
+      "count": 354,
+      "native": 354,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "diamond-pearl": {
+      "count": 467,
+      "native": 467,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "platinum": {
+      "count": 467,
+      "native": 467,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "heartgold-soulsilver": {
+      "count": 467,
+      "native": 467,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "black-white": {
+      "count": 559,
+      "native": 559,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "black-2-white-2": {
+      "count": 559,
+      "native": 559,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "x-y": {
+      "count": 621,
+      "native": 617,
+      "fallback": 4,
+      "fallbackHistogram": {
+        "omega-ruby-alpha-sapphire": 4
+      },
+      "noTextMoveNames": []
+    },
+    "omega-ruby-alpha-sapphire": {
+      "count": 621,
+      "native": 621,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "sun-moon": {
+      "count": 742,
+      "native": 719,
+      "fallback": 23,
+      "fallbackHistogram": {
+        "lets-go-pikachu-lets-go-eevee": 23
+      },
+      "noTextMoveNames": []
+    },
+    "ultra-sun-ultra-moon": {
+      "count": 742,
+      "native": 728,
+      "fallback": 14,
+      "fallbackHistogram": {
+        "lets-go-pikachu-lets-go-eevee": 14
+      },
+      "noTextMoveNames": []
+    },
+    "lets-go-pikachu-lets-go-eevee": {
+      "count": 742,
+      "native": 742,
+      "fallback": 0,
+      "fallbackHistogram": {},
+      "noTextMoveNames": []
+    },
+    "sword-shield": {
+      "count": 850,
+      "native": 826,
+      "fallback": 24,
+      "fallbackHistogram": {
+        "legends-arceus": 24
+      },
+      "noTextMoveNames": []
+    },
+    "brilliant-diamond-shining-pearl": {
+      "count": 850,
+      "native": 0,
+      "fallback": 850,
+      "fallbackHistogram": {
+        "legends-arceus": 614,
+        "sword-shield": 236
+      },
+      "noTextMoveNames": []
+    },
+    "legends-arceus": {
+      "count": 850,
+      "native": 614,
+      "fallback": 236,
+      "fallbackHistogram": {
+        "sword-shield": 236
+      },
+      "noTextMoveNames": []
+    },
+    "scarlet-violet": {
+      "count": 919,
+      "native": 681,
+      "fallback": 233,
+      "fallbackHistogram": {
+        "sword-shield": 233
+      },
+      "noTextMoveNames": [
+        "blazing-torque",
+        "wicked-torque",
+        "noxious-torque",
+        "combat-torque",
+        "magical-torque"
+      ]
+    }
+  },
+  "abilities": {
+    "ruby-sapphire": {
+      "count": 76,
+      "native": 76,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "emerald": {
+      "count": 76,
+      "native": 76,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "firered-leafgreen": {
+      "count": 76,
+      "native": 76,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "diamond-pearl": {
+      "count": 123,
+      "native": 123,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "platinum": {
+      "count": 123,
+      "native": 123,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "heartgold-soulsilver": {
+      "count": 123,
+      "native": 123,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "black-white": {
+      "count": 164,
+      "native": 164,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "black-2-white-2": {
+      "count": 164,
+      "native": 164,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "x-y": {
+      "count": 186,
+      "native": 186,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "omega-ruby-alpha-sapphire": {
+      "count": 186,
+      "native": 186,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "sun-moon": {
+      "count": 221,
+      "native": 221,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "ultra-sun-ultra-moon": {
+      "count": 221,
+      "native": 221,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "sword-shield": {
+      "count": 248,
+      "native": 248,
+      "fallback": 0,
+      "effectFallback": 0,
+      "fallbackHistogram": {},
+      "effectFallbackNames": []
+    },
+    "brilliant-diamond-shining-pearl": {
+      "count": 248,
+      "native": 0,
+      "fallback": 248,
+      "effectFallback": 0,
+      "fallbackHistogram": {
+        "sword-shield": 248
+      },
+      "effectFallbackNames": []
+    },
+    "scarlet-violet": {
+      "count": 284,
+      "native": 229,
+      "fallback": 50,
+      "effectFallback": 5,
+      "fallbackHistogram": {
+        "sword-shield": 50
+      },
+      "effectFallbackNames": [
+        "hospitality",
+        "poison-puppeteer",
+        "supersweet-syrup",
+        "tera-shift",
+        "toxic-chain"
+      ]
+    }
+  },
+  "abilitiesFellBackToEffect": {
+    "scarlet-violet": [
+      "hospitality",
+      "poison-puppeteer",
+      "supersweet-syrup",
+      "tera-shift",
+      "toxic-chain"
+    ]
+  },
+  "movesWithNoUpstreamText": {
+    "scarlet-violet": [
+      "blazing-torque",
+      "wicked-torque",
+      "noxious-torque",
+      "combat-torque",
+      "magical-torque"
+    ]
+  }
+}

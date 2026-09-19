@@ -1,14 +1,102 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Link, usePathname, useRouter } from "@/i18n/routing";
-import { GAMES, type Game } from "@/lib/games";
+import { Link, usePathname } from "@/i18n/routing";
+import type { Game } from "@/lib/games";
 import { pairSiblingsOf } from "@/lib/game-pairs";
 import type { PokedexId } from "@/lib/dex";
 
 export const previewControl =
   "min-h-11 rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink";
+
+// Same extension rule GameCatalog.tsx's own Cover uses (duplicated, not
+// shared -- a five-entry Set literal isn't worth a module for two
+// call sites, matching this project's existing tolerance for this exact
+// kind of small duplication, e.g. speciesDisplayName/displayName across
+// several detail/preview components).
+const JPG_COVER_GAMES = new Set(["emerald", "diamond", "pearl", "heartgold", "soulsilver"]);
+
+// U6 item 1 (feedback items 1-2): the game badge that replaces the old
+// <select> + standalone version toggle -- one compact unit naming the
+// selected game (cover thumbnail + name + generation line), its version
+// pills when it's part of a pair (same pairSiblingsOf + `!== "base"`
+// form-preserving href logic and aria-current the old toggle used), and a
+// link back to the library (the actual game CHOOSER now, per feedback
+// item 1 -- see GameCatalog.tsx's card href).
+function GameBadge({
+  game,
+  dex,
+  activeFormSlug,
+  pathname
+}: {
+  game: Game;
+  dex: PokedexId;
+  activeFormSlug?: string;
+  pathname: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  const games = useTranslations("games");
+  const home = useTranslations("home");
+  const p = useTranslations("preview.shell");
+  const siblings = pairSiblingsOf(game);
+  const formSuffix = activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : "";
+  const extension = JPG_COVER_GAMES.has(game.id) ? "jpg" : "png";
+
+  return (
+    <div
+      role="group"
+      aria-label={p("selectedGame", { game: games(game.id) })}
+      className="flex min-w-0 flex-1 items-center gap-3 rounded-xl border border-line-strong bg-surface p-2 lg:flex-none"
+    >
+      <div className="screen relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
+        {failed ? (
+          <span aria-hidden="true" className="flex h-full w-full items-center justify-center px-1 text-center text-[8px] text-ink-muted">
+            {games(game.id)}
+          </span>
+        ) : (
+          <Image
+            src={`/game-covers/${game.id}.${extension}`}
+            alt=""
+            fill
+            sizes="48px"
+            className="object-contain p-1"
+            onError={() => setFailed(true)}
+          />
+        )}
+      </div>
+      <div className="min-w-0">
+        <p className="truncate text-sm font-semibold text-ink">{games(game.id)}</p>
+        <p className="text-[10px] uppercase tracking-wide text-ink-muted">{home(`gen.${game.gen}`)}</p>
+      </div>
+      {siblings.length === 2 && (
+        <div role="group" aria-label={p("version")} className="flex gap-1 rounded-lg border border-line-strong bg-surface p-1">
+          {siblings.map((sibling) => {
+            const active = sibling.id === game.id;
+            const siblingDex = sibling.pokedexes.includes(dex) ? dex : sibling.pokedexes[0];
+            return (
+              <Link
+                key={sibling.id}
+                href={`${pathname}?game=${sibling.id}&dex=${siblingDex}${formSuffix}`}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-11 items-center rounded-md px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
+              >
+                {p(`short.${sibling.id}`)}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+      <Link
+        href="/"
+        className="ml-auto flex min-h-11 shrink-0 items-center rounded-lg border border-line-strong px-3 text-xs font-semibold text-guide-shell hover:bg-sunken"
+      >
+        {p("changeGame")}
+      </Link>
+    </div>
+  );
+}
 
 export function PreviewShell({
   game,
@@ -22,23 +110,15 @@ export function PreviewShell({
   children: ReactNode;
 }) {
   const locale = useLocale();
-  const games = useTranslations("games");
   const home = useTranslations("home");
   const dexNames = useTranslations("dex");
   const common = useTranslations("common");
   const p = useTranslations("preview.shell");
   const pathname = usePathname();
-  const router = useRouter();
   const isDexPage =
     pathname === "/pokedex" ||
     pathname.startsWith("/pokemon/");
   const query = `?game=${game.id}&dex=${dex}${activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : ""}`;
-  // U4 (feedback item 3): a paired game (e.g. Red) gets a Red | Blue
-  // version toggle next to the game select; a single (e.g. Yellow) gets
-  // none. `siblings` includes the active game itself so its own tab can
-  // carry aria-current.
-  const siblings = pairSiblingsOf(game);
-  const formSuffix = activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : "";
   const tabs: [string, string][] = [
     ["/", p("tabGames")],
     ["/game", p("tabHub")],
@@ -114,55 +194,9 @@ export function PreviewShell({
                 );
               })}
             </nav>
-            {siblings.length === 2 && pathname !== "/" && (
-              <div
-                role="group"
-                aria-label={p("version")}
-                className="flex gap-1 rounded-lg border border-line-strong bg-surface p-1"
-              >
-                {siblings.map((sibling) => {
-                  const active = sibling.id === game.id;
-                  const siblingDex = sibling.pokedexes.includes(dex)
-                    ? dex
-                    : sibling.pokedexes[0];
-                  return (
-                    <Link
-                      key={sibling.id}
-                      href={`${pathname}?game=${sibling.id}&dex=${siblingDex}${formSuffix}`}
-                      aria-current={active ? "page" : undefined}
-                      className={`flex min-h-11 items-center rounded-md px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
-                    >
-                      {p(`short.${sibling.id}`)}
-                    </Link>
-                  );
-                })}
-              </div>
+            {pathname !== "/" && (
+              <GameBadge game={game} dex={dex} activeFormSlug={activeFormSlug} pathname={pathname} />
             )}
-            <label className="flex min-w-0 items-center gap-3 text-xs font-semibold text-ink-muted">
-              {common("game")}
-              <select
-                aria-label={common("game")}
-                value={game.id}
-                className={`${previewControl} min-w-0 flex-1 lg:w-72`}
-                onChange={(event) => {
-                  const next = GAMES.find(
-                    (item) => item.id === event.target.value,
-                  )!;
-                  const nextDex = next.pokedexes.includes(dex)
-                    ? dex
-                    : next.pokedexes[0];
-                  router.push(
-                    `${pathname}?game=${next.id}&dex=${nextDex}`,
-                  );
-                }}
-              >
-                {GAMES.map((item) => (
-                  <option key={item.id} value={item.id}>
-                    {games(item.id)}
-                  </option>
-                ))}
-              </select>
-            </label>
           </div>
           <p className="mt-3 border-t border-line px-2 pt-3 text-xs text-ink-muted">
             {home(`gen.${game.gen}`)} <span className="mx-2">/</span>{" "}

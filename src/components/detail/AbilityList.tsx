@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { GenAbility } from "@/lib/gen-data";
+import { AbilityChip } from "./AbilityChip";
+import type { TooltipText } from "@/lib/tooltip-text";
 
 // Abilities didn't exist before Generation 3, so the caller only renders
 // this when lib/gen-data's abilitiesForGen returns a non-null list.
@@ -15,7 +17,19 @@ function prettify(name: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-export async function AbilityList({ abilities }: { abilities: GenAbility[] }) {
+// U6 item 6: `descriptions` is computed server-side by pokemon/[id]/page.tsx
+// (abilityDescriptionsForGame(game), resolved through
+// src/lib/tooltip-text.ts into plain TooltipText values) and passed down
+// as a lookup by ability name -- this stays a server component; each chip
+// is handed off to the small client child AbilityChip.tsx, which is the
+// only place that actually needs Tooltip.tsx's hover/focus/click hooks.
+export async function AbilityList({
+  abilities,
+  descriptions
+}: {
+  abilities: GenAbility[];
+  descriptions: Record<string, TooltipText>;
+}) {
   const t = await getTranslations("detail");
 
   return (
@@ -25,17 +39,13 @@ export async function AbilityList({ abilities }: { abilities: GenAbility[] }) {
       </h2>
       <div className="mt-4 flex flex-wrap gap-2">
         {abilities.map((ability) => (
-          <span
+          <AbilityChip
             key={ability.name}
-            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-sunken px-3 py-1 text-sm text-ink"
-          >
-            {prettify(ability.name)}
-            {ability.isHidden && (
-              <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-semibold uppercase text-ink-muted">
-                {t("hiddenAbility")}
-              </span>
-            )}
-          </span>
+            label={prettify(ability.name)}
+            hiddenLabel={t("hiddenAbility")}
+            isHidden={ability.isHidden}
+            description={descriptions[ability.name] ?? null}
+          />
         ))}
       </div>
     </section>

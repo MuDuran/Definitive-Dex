@@ -21,6 +21,19 @@ query string preserved — see `next.config.ts`'s `redirects()` and
 `docs/HANDOFF.md`'s "U2" section for the full route map. See
 `docs/UI-DRAFT.md` for the design rationale.
 
+**U6 — game badge, official icons, tooltips.** The shell's old game
+`<select>` + version toggle is one compact badge (cover thumbnail, name,
+generation line, version pills for a paired game, a "Change game" link
+back to the library); every type appears with its official Scarlet/Violet
+in-game icon (a custom `TypeSelect` listbox replaces every native type
+`<select>`, since a plain `<option>` can't render an image) and every move's
+damage class shows as a colored, icon-carrying pill. Hovering (or, on
+touch, tapping the small ⓘ next to a move name) an ability or move name
+opens a tooltip with its generation-accurate PokeAPI description (Legends:
+Z-A's own moves from Bulbapedia), English-only with a note on the pt
+locale, and a "text from {game}" note whenever the shown text is a
+fallback from a different version group.
+
 ## Scope
 
 **Generations I–IX, 38 games**, English + pt-BR:
@@ -95,7 +108,7 @@ citation trail.
 
 ```bash
 npm run dev             # development server
-npm run verify:all      # all 19 QA gates — run before every commit
+npm run verify:all      # all 20 QA gates — run before every commit
 npm run verify:offline  # same gates, network-dependent checks skipped
 npm run lint
 npx tsc --noEmit
@@ -114,9 +127,13 @@ trade-only species and forms, parsed from frozen Bulbapedia fixtures).
 per-region form-species caveat fixtures) was **removed** this
 milestone — superseded by `seed:forms`/`seed:dex-forms`.
 `seed:learnset-index` (U5 move→Pokémon index, 21 by-move files, one per
-turn-based version group).
+turn-based version group). `fetch:official-icons` (U6 Bulbapedia Archives
+type/category icons, 21 PNGs), `seed:descriptions` (U6 ability/move
+tooltip text from the local PokeAPI cache, 21 move + 15 ability files),
+`seed:za-move-descriptions` (U6 Legends: Z-A move descriptions from
+Bulbapedia, 340 entries).
 
-## The 19 QA gates
+## The 20 QA gates
 
 | Gate | Purpose |
 |---|---|
@@ -128,6 +145,7 @@ turn-based version group).
 | `verify:moves` | Move power/accuracy/PP/type/category per generation and per version group, plus Legends: Z-A's real-time move fields |
 | `verify:learnsets` | Legends: Z-A's per-species level-up and TM learnsets, cross-checked against a live re-fetch (new in M15) |
 | `verify:learnset-index` | The move→Pokémon index (`src/data/learnsets/by-move/<vg>.json`, 21 files): structural/domain checks, pinned per-VG totals, fixture-manifest equality, a fixed-sample consistency oracle (online: independently re-derived from a live PokeAPI `/pokemon/{id}` fetch; offline: compared against a frozen snapshot the seeder itself wrote — a drift detector, not an independent oracle), and a runtime unit-drive of `learnersForMove` (new in U5) |
+| `verify:descriptions` | Ability/move tooltip text (`src/data/descriptions/{moves,abilities}/<vg>.json`, 21 move + 15 ability files, plus `src/data/descriptions/moves/legends-za.json` from Bulbapedia): structural/domain checks, coverage of every usable move/ability of every game driven through `src/lib/descriptions.ts`, pinned per-file counts, fixture-manifest equality, a fixed-sample consistency oracle (online: independent live re-fetch under a distinct cache key; offline: compared against the seeder's own local cache — a drift detector), and official type/category icon manifest/sha256/PNG-dimension checks (new in U6) |
 | `verify:evolution` | Evolution method selection per game/version group, all modelled method kinds |
 | `verify:tms` | TM/HM/TR rosters per game, cross-checked against a second and third source |
 | `verify:type-chart` | Per-generation type-effectiveness matrices |
@@ -140,9 +158,19 @@ turn-based version group).
 | `verify:exclusives` | Per-game version-exclusive/trade-only species and forms (16 families, 879 dataset rows + 24 excluded + 4 adjudicated), independently re-parsed from frozen Bulbapedia/Serebii/PokeAPI-encounter fixtures, cross-checked against `existsInGame`, the mega-availability correction and the form registry (new in M17; extended M17c) |
 | `verify:preview` | The production Field Guide shell (`src/app/[locale]/**`, `src/components/design-preview/**`): `preview.*` i18n key parity between `messages/en.json`/`pt.json`; a leftover inline `pt ? …` ternary or `locale === "pt"` comparison (outside the typed locale-normalization idiom); a real TypeScript-parser AST sweep of every JSX text node and `aria-label`/`placeholder`/`alt`/`title` string-literal attribute for hardcoded UI copy outside a small proper-noun/symbol allow-list (catches a translation call replaced by a literal string, not just the ternary shape); the client/server bundle-size boundary (no client component imports `@/lib/forms`, `@/lib/exclusives` or raw `src/data` JSON); the game-aware `primaryFormForDexInGame` call site; the Moves-tab route/wiring and its `EvolutionChainView` `artwork="official"` call site; the 38-game/51-dex-context contract (regional numbering, historical types, machine/move lookups, the four Gen V/VI Fairy-retype boundaries); game-cover/device asset completeness; and (U2) a sweep of the whole `src/app/[locale]` tree (including the `[...rest]` catch-all) for no stray `/design-preview` route string, no `robots: index:false` left on a route, `preview.meta.*` free of draft/design wording, `next.config.ts`'s three redirects, the `gen/**` redirect stubs, and the D5 parity additions (dex availability filter/chips on `FieldGuide`, `MoveCatalog`'s `min-h-11` controls) |
 
-`verify:all` runs all 19 in order and prints a PASS/FAIL/SKIP summary;
+`verify:all` runs all 20 in order and prints a PASS/FAIL/SKIP summary;
 `verify:offline` forwards `--offline` so network-dependent checks are
 skipped rather than failed.
+
+## Hosted assets
+
+Besides `public/game-covers/` (see `docs/GAME-COVERS.md`), the type picker
+and move-category badges use 21 official Bulbapedia Archives icons —
+18 Scarlet/Violet in-game type symbols and 3 move-category glyphs — hosted
+locally under `public/type-icons/`/`public/category-icons/` with full
+provenance recorded in `public/official-icons-manifest.json` and
+`docs/OFFICIAL-ICONS.md` (same no-license-asserted caveat as the game
+covers).
 
 ## Known limitations
 

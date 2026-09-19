@@ -61,6 +61,22 @@
   --color-type-fairy: #d685ad;
   --color-type-unknown: #5f8f80;
 
+  /* Move category pills (U6 item 4): official SV Physical/Special/Status
+   * glyphs are white-on-transparent, so the pill itself carries the
+   * color -- the glyph sits directly on it, same "solid" contrast model
+   * as .type-badge-solid below.
+   *
+   * WCAG AA contrast against white text, measured with the standard
+   * relative-luminance formula (post-review fix -- the original
+   * #8c888c status grey was only 3.49:1, failing AA's 4.5:1 minimum for
+   * normal text):
+   *   physical #c92112 -> 5.66:1 (PASS)
+   *   special  #4f5870 -> 7.09:1 (PASS)
+   *   status   #6d6a6d -> 5.34:1 (PASS; was #8c888c at 3.49:1, FAIL) */
+  --color-cat-physical: #c92112;
+  --color-cat-special: #4f5870;
+  --color-cat-status: #6d6a6d;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -151,6 +167,27 @@ body::after {
   color: white;
   border: 1px solid color-mix(in srgb, var(--t) 80%, black);
   text-shadow: 0 1px 1px color-mix(in srgb, var(--t) 60%, black);
+}
+
+/* Move category pill (U6 item 4). `--c` is set inline by CategoryBadge
+ * from one of the --color-cat-* tokens above -- same "--var set inline,
+ * consumed by a class rule" shape .type-badge/.type-badge-solid already
+ * use for --t. The official glyph PNG is white-on-transparent, so it
+ * reads fine directly on the solid pill background. */
+.category-badge {
+  background: var(--c);
+  color: white;
+  border: 1px solid color-mix(in srgb, var(--c) 78%, black);
+  text-shadow: 0 1px 1px color-mix(in srgb, var(--c) 60%, black);
+}
+
+/* Custom type listbox (U6 item 3): TypeSelect's own option highlight --
+ * plain Tailwind utility classes cover everything else about it. */
+.type-select-option[aria-selected="true"] {
+  background: var(--color-sunken);
+}
+.type-select-option[data-active="true"] {
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface-solid));
 }
 
 /* The device screen: pale plate that retro sprites sit on. */
