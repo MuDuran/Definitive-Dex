@@ -11,5 +11,5 @@ export async function generateMetadata({ params }: PreviewPageProps) {
 export default async function WeaknessPage({ params, searchParams }: PreviewPageProps) {
   setRequestLocale((await params).locale);
   const { game, dex } = previewContext(await searchParams);
-  return <PreviewShell game={game} dex={dex}><WeaknessGuide key={game.id} gen={game.gen} /></PreviewShell>;
+  return <PreviewShell game={game} dex={dex}><WeaknessGuide key={game.id} game={game} dex={dex} gen={game.gen} /></PreviewShell>;
 }

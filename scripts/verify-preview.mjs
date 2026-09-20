@@ -673,24 +673,39 @@ try {
       }
     }
 
+    // U7: the badge (and the version-toggle logic living inside it) moved
+    // out of PreviewShell.tsx into its own GameBadge.tsx component -- these
+    // three checks move with it (re-pointed, not deleted; see Part 9 below
+    // for PreviewShell.tsx's own new "does NOT carry this anymore" checks).
+    // existsSync-guarded (unlike this file's other, pre-existing readFileSync
+    // calls on files that have always been part of the tree): GameBadge.tsx
+    // is brand new in U7, so a check here has to survive it being missing
+    // rather than throwing an uncaught exception that would abort every
+    // later check in this whole script before "GameBadge.tsx exists"
+    // (Part 9, below) ever got a chance to report it cleanly.
+    const GAME_BADGE_PATH_U7 = join(COMPONENTS_DIR, "GameBadge.tsx");
+    check("GameBadge.tsx exists", existsSync(GAME_BADGE_PATH_U7));
+    const GAME_BADGE_SRC_U7 = existsSync(GAME_BADGE_PATH_U7) ? readFileSync(GAME_BADGE_PATH_U7, "utf8") : "";
     check(
-      "PreviewShell.tsx imports pairSiblingsOf from @/lib/game-pairs",
-      /import\s*\{[^}]*pairSiblingsOf[^}]*\}\s*from\s*"@\/lib\/game-pairs"/.test(SHELL_SRC)
+      "GameBadge.tsx imports pairSiblingsOf from @/lib/game-pairs",
+      /import\s*\{[^}]*pairSiblingsOf[^}]*\}\s*from\s*"@\/lib\/game-pairs"/.test(GAME_BADGE_SRC_U7)
     );
     check(
-      "PreviewShell.tsx's version-toggle href guards its &form= suffix with !== \"base\"",
-      /const formSuffix\s*=\s*activeFormSlug\s*&&\s*activeFormSlug\s*!==\s*"base"/.test(SHELL_SRC) &&
-        SHELL_SRC.includes("${sibling.id}&dex=${siblingDex}${formSuffix}")
+      "GameBadge.tsx's version-toggle href guards its &form= suffix with !== \"base\"",
+      /const formSuffix\s*=\s*activeFormSlug\s*&&\s*activeFormSlug\s*!==\s*"base"/.test(GAME_BADGE_SRC_U7) &&
+        GAME_BADGE_SRC_U7.includes("${sibling.id}&dex=${siblingDex}${formSuffix}")
     );
     // U6 item 1: the standalone version toggle's own home-page exclusion
-    // moved to the OUTER GameBadge gate (`pathname !== "/"`, checked in
-    // Part 9 below, alongside "badge links to /") -- the pills themselves
-    // are now gated on siblings.length === 2 alone, same requirement
-    // (never shown for a single-version game) minus the now-redundant
-    // pathname re-check GameBadge's own caller already applies.
+    // used to live on the OUTER GameBadge gate in PreviewShell.tsx; U7
+    // moved the badge itself into every page's own header card instead, so
+    // there's no longer a single shell-level `pathname !== "/"` gate around
+    // it (see Part 9's new PreviewShell.tsx checks for the breadcrumb's OWN
+    // -- unrelated -- pathname guard). The pills themselves are still gated
+    // on siblings.length === 2 alone, same requirement as before (never
+    // shown for a single-version game).
     check(
-      "PreviewShell.tsx's version pills render only for a paired game (siblings.length === 2)",
-      /\{siblings\.length === 2 && \(/.test(SHELL_SRC)
+      "GameBadge.tsx's version pills render only for a paired game (siblings.length === 2)",
+      /\{siblings\.length === 2 && \(/.test(GAME_BADGE_SRC_U7)
     );
 
     const FIELD_GUIDE_SRC_U4 = readFileSync(join(COMPONENTS_DIR, "FieldGuide.tsx"), "utf8");
@@ -933,22 +948,78 @@ try {
   // ability/move description Tooltip (items 5-6). GameCatalog's inverted
   // /game? href (item 2) is checked above, in Part 7's own block (same
   // spot the U4 check it replaces used to live).
+  //
+  // U7 re-point: the badge itself moved out of PreviewShell.tsx's tab row
+  // and into every page's own header card (Hub, Pokédex, Moves, Type
+  // chart, TMs, the move page, and the record page's dex-number row + both
+  // not-in-game panels) -- see the new GameBadge.tsx checks and the
+  // per-surface "renders <GameBadge" sweep below. The library bug fix
+  // (breadcrumb staying stuck on the last-opened game/dex on "/") gets its
+  // own check here too.
   // =========================================================================
   {
-    // Comment-stripped: the file's own U6 header comment (above GameBadge)
-    // mentions the OLD "<select>" markup it replaced, in prose -- a real,
-    // live <select> element is what this check must catch, not a comment
-    // describing the refactor.
+    // "GameBadge.tsx exists" itself is checked in Part 7 above (before this
+    // file's own source is first read there) -- existsSync-guarded again
+    // here for the same reason.
+    const GAME_BADGE_PATH = join(COMPONENTS_DIR, "GameBadge.tsx");
+    // Comment-stripped: a comment merely NAMING "changeGame"/"selectedGame"
+    // (e.g. in a header explaining the extraction) must never satisfy a
+    // check that's supposed to confirm the real, live JSX/markup.
+    const GAME_BADGE_SRC_U6 = existsSync(GAME_BADGE_PATH)
+      ? readFileSync(GAME_BADGE_PATH, "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "")
+      : "";
+    check(
+      "GameBadge.tsx links to / (preview.shell.changeGame)",
+      /href="\/"[\s\S]{0,200}?changeGame/.test(GAME_BADGE_SRC_U6)
+    );
+    check("GameBadge.tsx references selectedGame (role=\"group\" aria-label)", /selectedGame/.test(GAME_BADGE_SRC_U6));
+
+    // Comment-stripped: the file's own U6 header comment (above the old
+    // GameBadge, now U7's own extraction comment) mentions the OLD
+    // "<select>" markup it replaced, in prose -- a real, live <select>
+    // element is what this check must catch, not a comment describing the
+    // refactor.
     const SHELL_SRC_U6 = readFileSync(join(COMPONENTS_DIR, "PreviewShell.tsx"), "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
     check("PreviewShell.tsx (shell) has no <select", !/<select/.test(SHELL_SRC_U6));
+    check("PreviewShell.tsx (U7) does not import pairSiblingsOf (moved to GameBadge.tsx)", !/pairSiblingsOf/.test(SHELL_SRC_U6));
+    check("PreviewShell.tsx (U7) does not reference <GameBadge (the badge moved into every page's own header card)", !/<GameBadge\b/.test(SHELL_SRC_U6));
     check(
-      "PreviewShell.tsx's game badge links to / (preview.shell.changeGame)",
-      /href="\/"[\s\S]{0,200}?changeGame/.test(SHELL_SRC_U6)
+      "PreviewShell.tsx's breadcrumb <p> is guarded by pathname !== \"/\" (U7 library-bug fix: it used to render unconditionally, so \"/\" kept showing the last-opened game's gen/region/dex)",
+      /\{pathname !== "\/" && \(/.test(SHELL_SRC_U6)
     );
+
+    // Every surface the U7 plan names renders the badge inline in its own
+    // header card (not the shell's tab row anymore).
+    for (const [label, path] of [
+      ["GameHub.tsx", join(COMPONENTS_DIR, "GameHub.tsx")],
+      ["pokedex/page.tsx", join(ROUTES_DIR, "pokedex", "page.tsx")],
+      ["moves/page.tsx", join(ROUTES_DIR, "moves", "page.tsx")],
+      ["WeaknessGuide.tsx", join(COMPONENTS_DIR, "WeaknessGuide.tsx")],
+      ["MachineCatalog.tsx", join(COMPONENTS_DIR, "MachineCatalog.tsx")],
+      ["moves/[move]/page.tsx", join(ROUTES_DIR, "moves", "[move]", "page.tsx")],
+      ["pokemon/[id]/page.tsx", join(ROUTES_DIR, "pokemon", "[id]", "page.tsx")]
+    ]) {
+      const src = readFileSync(path, "utf8");
+      check(`${label} renders <GameBadge`, /<GameBadge\b/.test(src));
+    }
+    // The record page renders it three times: the top card's dex-number
+    // row plus both not-in-game panels (existsInGame false, and
+    // resolved.available false) -- a single occurrence would mean one of
+    // the three was dropped silently.
+    const RECORD_PAGE_SRC_U7 = readFileSync(join(ROUTES_DIR, "pokemon", "[id]", "page.tsx"), "utf8");
     check(
-      "PreviewShell.tsx's game badge is hidden on the home page",
-      /\{pathname !== "\/" && \(\s*<GameBadge\b/.test(SHELL_SRC_U6)
+      "pokemon/[id]/page.tsx renders <GameBadge at least 3 times (top card + both not-in-game panels)",
+      (RECORD_PAGE_SRC_U7.match(/<GameBadge\b/g) ?? []).length >= 3
     );
+
+    // FieldGuide.tsx no longer renders its own "catalog / title / gameName
+    // · N Pokémon · region" header card (replaced by the page's own badge
+    // card) -- preview.guide.title is now an orphan key, removed from both
+    // catalogs.
+    const FIELD_GUIDE_SRC_U7 = readFileSync(join(COMPONENTS_DIR, "FieldGuide.tsx"), "utf8");
+    check("FieldGuide.tsx no longer references c(\"title\")", !/c\(\s*"title"\s*\)/.test(FIELD_GUIDE_SRC_U7));
+    check("preview.guide.title is absent from en.json", EN_MESSAGES.preview?.guide?.title === undefined);
+    check("preview.guide.title is absent from pt.json", PT_MESSAGES.preview?.guide?.title === undefined);
 
     // No TypeIcon import survives anywhere under src/ (the hand-drawn draft
     // is deleted), and the file itself is gone.

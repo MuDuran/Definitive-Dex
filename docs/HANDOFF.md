@@ -1167,6 +1167,275 @@ Z-A text; Tab opens a trigger, Escape closes it; at a mobile viewport,
 tapping the ⓘ toggles the popup with no horizontal overflow; the pt
 locale shows the English-only note on every ability/move tooltip.
 
+## U7 — Game badge in page headers; breadcrumb bug fix (2026-09-19)
+
+Fable-planned from live user feedback (screenshots) on U6's shipped
+badge: (a) the shell's breadcrumb line ("Generation I / Kanto / Kanto")
+stayed visible on the Games library, carrying whatever game/dex the user
+had last opened — a real bug, since the library is the one page with no
+selected game at all; (b) the badge itself, tucked into the tab row's
+top-right corner, was still too easy to miss. Two decisions: the badge
+leaves the shell entirely and moves into every page's OWN header card
+(right-aligned on the Hub/Moves/Type chart/TMs/move-page headers, next to
+the record page's dex-number line and both "not obtainable" panels; a
+new full-width, left-aligned card of its own atop the Pokédex, replacing
+the old "Pokémon index / A world to discover." header); the shell shows
+no badge anywhere, and its breadcrumb line is now hidden on the library
+(`pathname !== "/"`, the same guard the badge itself always had).
+
+**What changed.** New `src/components/design-preview/GameBadge.tsx`
+("use client") — `PreviewShell.tsx`'s old private `GameBadge` extracted
+verbatim in behaviour (cover thumbnail with the same jpg/png rule and
+onError fallback, `games.<id>` name, `home.gen.<gen>` line, version pills
+via `pairSiblingsOf` with `aria-current` and the `!== "base"`
+form-preserving href suffix, a `Link` to `/` labelled
+`preview.shell.changeGame`, `role="group"` + `preview.shell.selectedGame`)
+— now reading `usePathname()` itself (every call site needs the CURRENT
+route for its own pills, not the shell's), with new `game`/`dex`/
+`activeFormSlug?`/`align?: "start" | "end"`/`className?` props; `align`
+only ever adds `lg:ml-auto` to the wrapper. No key churn — everything
+stays under `preview.shell.*`. `PreviewShell.tsx` lost the badge, its
+`Image`/`useState`/`pairSiblingsOf`/`JPG_COVER_GAMES` imports, and the
+now-unnecessary flex wrapper around the tab `<nav>` (tabs are the row's
+only content again); its breadcrumb `<p>` is now wrapped in
+`{pathname !== "/" && (...)}` — the actual library-bug fix.
+
+Every consuming surface got its badge inline: `GameHub.tsx`'s header card
+is now `flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between`
+(badge right, `align="end"`, wraps below `lg`); `moves/page.tsx`'s header
+card, having no other content, got the identical treatment directly;
+`WeaknessGuide.tsx`, `MachineCatalog.tsx` and `moves/[move]/page.tsx`
+each keep their existing header card but gained an inner flex wrapper
+around just the eyebrow/title/subtitle-plus-badge portion, since all
+three cards also hold OTHER content below (the type pickers, the
+realtime note, the type/category/description block) that a bare
+whole-card flex row would have misplaced. `WeaknessGuide.tsx` gained
+`game`/`dex` props (it previously took only `gen`); `MachineCatalog.tsx`
+gained a `game: Game` prop passed straight through from `tms/page.tsx`
+(which already resolves `game` itself — no `getGame` lookup needed, and
+no client component here ever imports the `GAMES` data array, only the
+`Game`/`PokedexId` *types*, exactly as `WeaknessGuide.tsx` already did for
+`Generation`). `FieldGuide.tsx` lost its own "catalog / title / gameName ·
+N Pokémon · region" header card (the `c("title")` line); its `gameName`
+prop stays (still used by the exclusivity chip's `chipExclusive` copy)
+but is no longer read for a header. `pokedex/page.tsx` renders a new
+`mb-6 rounded-2xl border border-line bg-surface p-3` card holding
+`<GameBadge game dex />` (left-aligned — no `align` prop) above the
+multi-dex tab nav and `<FieldGuide>`, so Sword's Galar/Isle of Armor/
+Crown Tundra tabs still render, now below the badge card instead of
+above a title card. `pokemon/[id]/page.tsx`'s top card's dex-number row
+is now `flex flex-wrap items-center justify-between gap-3` (the number/
+game-name text kept its own `text-xs font-mono text-ink-muted` on an
+inner wrapper, so the badge doesn't inherit stray monospace styling);
+both not-in-game panels (`existsInGame` false, `resolved.available`
+false) gained a centered `<GameBadge ... className="max-w-sm" />` between
+their `<h1>` and their message, so a reader can switch version right from
+the panel that told them their current one doesn't have this Pokémon/form.
+
+`preview.guide.title` is removed from `en.json` and `pt.json` (orphaned
+by FieldGuide's header card going away); no other key changed.
+
+`scripts/verify-preview.mjs`: the three pairSiblingsOf/form-suffix/
+siblings-length checks that used to read `PreviewShell.tsx` now read the
+new `GameBadge.tsx` instead (re-pointed, not deleted). New checks: a
+guarded `GameBadge.tsx exists` (added in Part 7, before that section's
+own first read of the file, so a missing file fails cleanly there rather
+than throwing an uncaught exception that silently swallows every later
+check in the whole gate — the bug an actual mutation test caught during
+this milestone, see below); `GameBadge.tsx` links to `/` and references
+`selectedGame`; `PreviewShell.tsx` no longer imports `pairSiblingsOf` or
+references `<GameBadge`, still has no `<select`, and its breadcrumb `<p>`
+is guarded by `pathname !== "/"` (replacing the old "badge hidden on
+home" check); each of `GameHub.tsx`, `pokedex/page.tsx`, `moves/page.tsx`,
+`WeaknessGuide.tsx`, `MachineCatalog.tsx`, `moves/[move]/page.tsx` and
+`pokemon/[id]/page.tsx` renders `<GameBadge` (the record page checked
+separately for **at least 3** occurrences — top card plus both panels, so
+silently dropping one of the three still fails the gate); `FieldGuide.tsx`
+no longer references `c("title")`; `preview.guide.title` is absent from
+both catalogs. `npm run verify:preview` runs **16,349 checks** (up from
+U6's 16,326 — +23, all in this milestone's own re-pointed/new checks);
+`npm run verify:offline` stays **20/20 gates** green (**21,345 checks
+run**, +23 over U6's 21,322 — the exact same delta, confirming `preview`
+is the only gate this milestone touched). Every new/re-pointed check was
+mutation-tested (introduce the defect, confirm FAIL, restore the byte-
+exact original, confirm PASS) via a scripted harness covering all 20 of
+them individually, plus a final full clean run — `git diff --stat`
+confirmed byte-exact restoration throughout (no `.bak` files, no stray
+diffs beyond this milestone's own intended edits). One harness bug
+surfaced and was fixed mid-verification, not a gate bug: the mutation
+script's own `execSync` call used Node's default 1MB `maxBuffer`, which
+silently truncated the ~1.1MB report from 16k+ checks and made every
+single mutation look like it produced no matching report line at all;
+raising `maxBuffer` fixed the harness, not `verify-preview.mjs`.
+
+`npm run lint`, `npx tsc --noEmit`, `npm run verify:offline` (20/20
+gates), `npm run build` and `git diff --check` all run clean. A dedicated
+raw-byte scan of every file this milestone touched (the same class of
+mutation-tool bug M18-3/U6 already hit once, writing a literal NUL byte
+through a backslash-u-zero-zero-zero-zero escape) found zero control
+bytes below 0x20 other than tab/LF/CR, and zero CRLF line endings, in all
+17 changed/new files (16 modified + `GameBadge.tsx` itself).
+
+Browser-verified in both locales (fresh tab per console check, no React
+warnings or app errors — the dev server's own Fast-Refresh/HMR log lines
+from the mutation-testing churn were cleared by restarting it before this
+pass): `/en?game=sword&dex=galar` shows neither the badge nor the
+breadcrumb line (the library bug, confirmed fixed); `/en/game?game=
+red&dex=kanto`'s header card shows "Pokémon Red" on the left and the
+badge (cover, Red/Blue pills, "Change game") on the right; `/en/pokedex?
+game=sword&dex=galar`'s first card is the badge card (Sword/Shield pills),
+"A world to discover" is gone, and the Galar/Isle of Armor/Crown Tundra
+dex tabs still render below it; `/en/pokemon/19?game=sun&dex=
+original-alola&form=rattata-alola`'s Moon pill links to `…&form=
+rattata-alola` (form preserved); `/en/pokemon/152?game=red&dex=kanto`
+(Chikorita, Gen II — doesn't exist in Gen I) shows the badge above "does
+not exist in Pokémon Red"; `/en/pokemon/6?game=red&dex=kanto&form=
+charizard-mega-x` (a form absent from Red) shows the badge above "Mega
+Charizard X does not exist in Pokémon Red" — confirming BOTH not-in-game
+panels; `/en/moves`, `/en/type-chart`, `/en/tms` and `/en/moves/
+thunderbolt` (all `?game=red&dex=kanto`) each carry the badge on the
+right with working Red/Blue pills; the tab row itself never shows a badge
+on any of the above; a 375px viewport wraps the badge below the title
+with no horizontal overflow (superseded by the full multi-game measured
+table below, from the Opus follow-up review); `/pt/pokedex?game=sword&dex=
+galar` renders fully translated ("Trocar de jogo", "Geração", etc.) with
+a clean console.
+
+**Decided directly, not asked (first pass):** the `WeaknessGuide.tsx`/
+`MachineCatalog.tsx`/`moves/[move]/page.tsx` header cards use a nested
+flex wrapper around just the title-plus-badge portion rather than making
+the whole card a flex row (GameHub's own literal shape), since all three
+cards hold further content below that a whole-card flex row would
+misplace as a third flex item instead of leaving it full-width
+underneath.
+
+### U7 follow-up — Opus review fixes (B1/B2/N1–N3) (2026-09-19)
+
+Opus's first-pass review of U7 failed on two layout items (B1, B2) and
+raised three nits (N1–N3). All five addressed, re-verified, documented
+here.
+
+**B1 — not-in-game panels' badge was truncated.**
+`pokemon/[id]/page.tsx` ~127 and ~155: `<GameBadge ... className="max-w-sm" />`
+capped the badge at a fixed width inside its centering `flex justify-center`
+wrapper, which — combined with the B2 bug below — squeezed the name column
+down to ~59px ("Pokém…" for every paired game). Fix: dropped `max-w-sm`
+entirely; the centering wrapper now sizes the badge by its own content
+instead of an arbitrary cap. Re-measured live for red, sword,
+brilliant-diamond and lets-go-pikachu on `/en/pokemon/152` (see the B2
+table below, which covers this panel) — name and generation line fully
+visible, untruncated, for all four.
+
+**B2 — the badge never wrapped, overflowing narrow header cards.**
+Root cause was NOT a missing `flex-wrap` alone — three separate bugs
+stacked, found one at a time by live 375px measurement in the browser
+(`document.documentElement.scrollWidth - clientWidth`, plus each
+`.truncate` element's own `scrollWidth > clientWidth`) rather than by
+inspection:
+
+1. `GameBadge.tsx`'s root gained `flex-wrap`, and the cover+name pair was
+   grouped into its own nested `flex min-w-0 flex-auto items-center
+   gap-3` div, with the pills+"Change game" link grouped into a sibling
+   `flex flex-wrap items-center gap-2 sm:ml-auto` div — the shape Opus
+   asked for. Visually this also moves `ml-auto` from the "Change game"
+   link itself onto this new pills+link group (now `sm:ml-auto`), so the
+   version pills and "Change game" sit together at the right instead of
+   only "Change game" being pushed right on its own.
+2. **First bug (live-measured, not assumed):** using `flex-1`
+   (`flex-basis: 0%`) on the cover+name group, as the review's own
+   phrasing suggested, is exactly wrong for a `flex-wrap` container — a
+   0%-basis item contributes ZERO to the browser's line-fitting
+   calculation, so the wrap never actually triggered; instead the second
+   group (pills+link, real content-based size) took the whole line and
+   the cover+name group was starved to whatever was left (measured: 32px
+   — cover-thumbnail-only, name collapsed to 0 width, "Pokémon Red"
+   invisible despite rendering with `overflow: 0` at the page level).
+   Fixed by using `flex-auto` (`flex-basis: auto`, real content size)
+   instead — this is what actually makes a flex-wrap container wrap.
+3. **Second bug (live-measured):** the SAME 0%-vs-auto-basis issue exists
+   one level up wherever `GameBadge` itself is a flex item inside another
+   `flex-wrap` row — which is exactly `pokemon/[id]/page.tsx`'s
+   dex-number row (`flex flex-wrap items-center justify-between gap-3`,
+   the only call site that is a row at every width rather than a
+   `flex-col`-on-mobile header card). The badge root's own `flex-1`
+   caused the identical starvation one level up (measured live with
+   Scarlet: badge squeezed to 106px, name truncated to "Po…", page
+   overflow +123px). Fixed by changing the root's own class from
+   `flex-1` to `flex-auto` too — a no-op everywhere else (every other
+   call site is `flex-col` on mobile, or the badge is alone in a card, so
+   there's no line-wrap decision being made at that level).
+4. **Third bug (live-measured):** the pills+link group's `shrink-0`
+   (added to stop it sharing line 1 with cover+name) also blocked it from
+   shrinking to fit its OWN line once correctly wrapped there alone —
+   irrelevant for the wrap decision itself (browsers use each item's
+   *unshrunk* hypothetical size for line-packing regardless of
+   `flex-shrink`), but fatal once it's alone on a line narrower than its
+   own content. Surfaced by Let's Go Pikachu's long pill labels ("Let's
+   Go, Pikachu!" + "Let's Go, Eevee!" + "Change game" = 396px against a
+   ~291px line): with `shrink-0`, the group rendered at full width
+   regardless, overflowing the badge root by +113px. Fixed by removing
+   `shrink-0`; the group's own `flex-wrap` now lets its children (the
+   pill pair, then "Change game") drop to further sub-lines when needed.
+
+**Measured 375px table** (fresh navigation per cell, `documentElement.
+scrollWidth − clientWidth`, and every `.truncate` element's own
+`scrollWidth > clientWidth` checked for ellipsis — "0 / no" means clean):
+
+| game | `/en/game` | `/en/pokedex` | `/en/type-chart` | `/en/pokemon/152`† |
+|---|---|---|---|---|
+| red | 0 / no | 0 / no | 0 / no | 0 / no |
+| sword | 0 / no | 0 / no | 0 / no | 0 / no |
+| scarlet | 0 / no | 0 / no | 0 / no | 0 / no |
+| lets-go-pikachu | 0 / no | 0 / no | 0 / no | 0 / no |
+| omega-ruby | 0 / no | 0 / no | 0 / no | 0 / no |
+| brilliant-diamond | 0 / no | 0 / no | 0 / no | 0 / no |
+| firered | 0 / no | 0 / no | 0 / no | 0 / no |
+| heartgold | 0 / no | 0 / no | 0 / no | 0 / no |
+
+† `/en/pokemon/152` is the `existsInGame`-false panel for red and sword;
+for the other six it renders the full record page's dex-number row — so
+the column covers both code paths. That second code path is exactly the
+scenario bug 3 above was found and fixed against (this is the ONLY
+reason bug 3 was ever discovered: the review's own test matrix, run
+literally, exercised a code path its authors likely didn't intend for
+most of these cells — and it happened to be broken there). Every cell
+above was re-checked after all three GameBadge.tsx fixes landed,
+including a full re-check of red/sword/scarlet after the later fixes
+(the shared component changed twice more after they first passed).
+
+**N1 — `/pokedex` lost its only `<h1>`.** `pokedex/page.tsx`: added
+`<h1 className="sr-only">{t("preview.guide.catalog")}</h1>` inside the
+new badge card, reusing the existing `preview.guide.catalog` key ("Pokémon
+index" / "Índice Pokémon") rather than the removed `title` key. Confirmed
+live: `document.querySelector("h1")` on `/en/pokedex?game=sword&dex=galar`
+returns the sr-only element with that text.
+
+**N2 — file count.** This section's own control-byte-scan paragraph
+above previously said "15 changed/new files"; corrected to 17 (16
+modified + `GameBadge.tsx`), matching the actual file list every gate run
+in this milestone scanned.
+
+**N3 — record top card printed the game name twice.** `pokemon/[id]/page.tsx`'s
+dex-number row rendered `#025 · Pokémon Red` immediately next to the
+badge's own `Pokémon Red`. Removed the `<span>·</span><span>{t(\`games.
+${game.id}\`)}</span>` pair, keeping only the dex-number span (the
+multi-dex `dexNumberIn` format, e.g. "#173 · Blueberry Pokédex", already
+names its OWN dex, not the game, and is unaffected). No `verify-preview.mjs`
+check was pinned to the removed text (checked; none referenced the
+`games.${game.id}` call in this specific row). Confirmed live on
+`/en/pokemon/25?game=red&dex=kanto`: the row now shows only `#025`
+beside the badge, no duplicated name.
+
+Re-verified after all five fixes: `npm run lint` and `npx tsc --noEmit`
+clean; `npm run verify:preview` unchanged at **16,349 checks, ALL
+PASSED** (none of these fixes touched gate-checked structural markers);
+`npm run verify:offline` unchanged at **20/20 gates**, **21,345 checks**
+total; `npm run build` compiles clean; `git diff --check` clean; the
+raw-byte/CRLF scan re-run on all 17 touched files, all clean. Browser
+re-verified fresh-tab in both locales with the measured table above, plus
+`/en/pokedex?game=sword&dex=galar` (h1 present), `/en/pokemon/25?game=
+red&dex=kanto` (N3, no duplicated name) — consoles clean throughout.
+
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
@@ -1551,8 +1820,17 @@ under an earlier milestone's "Remaining work" bullets the way U5 was).
 User feedback on U4/U5's shipped UI (the game `<select>` sitting next to
 a redundant version toggle; type dropdowns with no icons; no way to see
 an ability's or move's description without leaving the page) drove six
-decisions, all live now: **Next** — U7 has no plan file yet as of this
-writing.
+decisions, all live now.
+
+### U7 — shipped (2026-09-19) — see "U7 — Game badge in page headers; breadcrumb bug fix" below
+
+Planned directly into its own Fable plan file. Live user feedback on
+U6's shipped badge (screenshots: the shell's breadcrumb line stayed
+visible on the Games library, carrying the last-opened game; the badge
+itself, tucked into the tab row's top-right corner, was still too easy
+to miss) moved the badge out of the shell entirely, into every page's
+own header card, and fixed the breadcrumb bug. **Next** — U8 has no plan
+file yet as of this writing.
 
 ### Phase 2 — Gens IV–IX, all games
 

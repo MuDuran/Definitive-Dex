@@ -29,5 +29,5 @@ export default async function MachinesPage({ params, searchParams }: PreviewPage
     const move = moveForGame(machine.move, game);
     return { ...machine, type: move?.type ?? "unknown", damageClass: move?.damageClass ?? null, power: move?.power ?? null, accuracy: move?.accuracy, pp: move?.pp, description };
   });
-  return <PreviewShell game={game} dex={dex}><MachineCatalog key={game.id} rows={rows} realtime={realtime} gameId={game.id} dex={dex} /></PreviewShell>;
+  return <PreviewShell game={game} dex={dex}><MachineCatalog key={game.id} rows={rows} realtime={realtime} game={game} gameId={game.id} dex={dex} /></PreviewShell>;
 }

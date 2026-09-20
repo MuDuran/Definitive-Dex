@@ -21,7 +21,7 @@ query string preserved — see `next.config.ts`'s `redirects()` and
 `docs/HANDOFF.md`'s "U2" section for the full route map. See
 `docs/UI-DRAFT.md` for the design rationale.
 
-**U6 — game badge, official icons, tooltips.** The shell's old game
+**U6/U7 — game badge, official icons, tooltips.** The shell's old game
 `<select>` + version toggle is one compact badge (cover thumbnail, name,
 generation line, version pills for a paired game, a "Change game" link
 back to the library); every type appears with its official Scarlet/Violet
@@ -32,7 +32,14 @@ touch, tapping the small ⓘ next to a move name) an ability or move name
 opens a tooltip with its generation-accurate PokeAPI description (Legends:
 Z-A's own moves from Bulbapedia), English-only with a note on the pt
 locale, and a "text from {game}" note whenever the shown text is a
-fallback from a different version group.
+fallback from a different version group. U7 moved the badge itself out of
+the shell (where it sat, easy to miss, in the tab row's corner) into each
+page's own header card — right-aligned on the Hub/Moves/Type chart/TMs/
+move-page headers, left-aligned as its own full-width card atop the
+Pokédex, and beside the record page's dex-number line and both
+"not obtainable" panels — and fixed a bug where the shell's breadcrumb
+line kept showing the last-opened game's generation/region/dex on the
+Games library itself.
 
 ## Scope
 

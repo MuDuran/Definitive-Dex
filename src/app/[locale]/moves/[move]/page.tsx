@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { PreviewShell } from "@/components/design-preview/PreviewShell";
+import { GameBadge } from "@/components/design-preview/GameBadge";
 import {
   previewContext,
   type PreviewPageProps,
@@ -156,9 +157,14 @@ export default async function MoveLearnersPage(props: MovePageProps) {
         ← {p("back")}
       </Link>
       <div className="mb-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{p("eyebrow")}</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
-        <p className="mt-3 text-sm leading-6 text-ink-muted">{p("learners", { move: title, game: gameName })}</p>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{p("eyebrow")}</p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+            <p className="mt-3 text-sm leading-6 text-ink-muted">{p("learners", { move: title, game: gameName })}</p>
+          </div>
+          <GameBadge game={game} dex={dex} align="end" />
+        </div>
         <div className="mt-4 flex flex-wrap items-center gap-2">
           <TypeBadge type={isRealtime ? zaMove!.type : genMove!.type} variant="solid" />
           <CategoryBadge damageClass={isRealtime ? (zaMove!.category.toLowerCase() as "physical" | "special" | "status") : genMove!.damageClass} />

@@ -7,6 +7,7 @@ import { exclusivityForGame } from "@/lib/exclusives";
 import type { Game } from "@/lib/games";
 import { FieldGuide } from "@/components/design-preview/FieldGuide";
 import { PreviewShell } from "@/components/design-preview/PreviewShell";
+import { GameBadge } from "@/components/design-preview/GameBadge";
 import { previewContext, type PreviewPageProps } from "@/components/design-preview/context";
 import { TradeRequirements, type TradeEntry } from "@/components/design-preview/GameHub";
 
@@ -68,6 +69,15 @@ export default async function PokedexPage({ params, searchParams }: PreviewPageP
   });
   return (
     <PreviewShell game={game} dex={dex}>
+      <div className="mb-6 rounded-2xl border border-line bg-surface p-3">
+        {/* N1 (Opus review, U7 follow-up): the removed "Pokémon index / A
+            world to discover." hero card was this page's only <h1> --
+            without it, the page has no heading at all. A visually-hidden
+            one restores a real heading without bringing back the hero
+            card the user asked to remove. */}
+        <h1 className="sr-only">{t("preview.guide.catalog")}</h1>
+        <GameBadge game={game} dex={dex} />
+      </div>
       {game.pokedexes.length > 1 && (
         <nav aria-label={t("dex.dexTabsLabel")} className="mb-6 flex flex-wrap gap-2">
           {game.pokedexes.map((id) => (
