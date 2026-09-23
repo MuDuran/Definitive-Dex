@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Chakra_Petch, Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import {
   getMessages,
@@ -20,10 +20,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"]
 });
 
+const chakraPetch = Chakra_Petch({
+  variable: "--font-chakra-petch",
+  weight: "700",
+  subsets: ["latin"]
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Pokédex",
-    template: "%s | Pokédex"
+    default: "Primedex",
+    template: "%s | Primedex"
   },
   description:
     "A Pokédex for Pokémon games — dex, moves, TMs, HMs and type weaknesses per game."
@@ -48,7 +54,7 @@ export default async function LocaleLayout(
   return (
     <html
       lang={locale}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${chakraPetch.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>

@@ -62,7 +62,7 @@ export function GameBadge({
       // OTHER call site places this component inside a `flex-col`
       // container (column main axis on mobile, wrap math doesn't apply)
       // or alone in a card, so this change is a no-op for them.
-      className={`flex min-w-0 flex-auto flex-wrap items-center gap-3 rounded-xl border border-line-strong bg-surface p-2 lg:flex-none ${align === "end" ? "lg:ml-auto" : ""} ${className}`}
+      className={`flex min-w-0 flex-auto flex-wrap items-center gap-3 rounded-xl border border-guide-shell/40 bg-brand-soft/60 p-3 shadow-sm lg:flex-none ${align === "end" ? "lg:ml-auto" : ""} ${className}`}
     >
       {/* B2 (Opus review, U7 follow-up): cover + name stay together as
           their own nested flex group so this is the piece that keeps its
@@ -94,6 +94,7 @@ export function GameBadge({
           )}
         </div>
         <div className="min-w-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-guide-shell">{p("currentGame")}</p>
           <p className="truncate text-sm font-semibold text-ink">{games(game.id)}</p>
           <p className="text-[10px] uppercase tracking-wide text-ink-muted">{home(`gen.${game.gen}`)}</p>
         </div>
@@ -116,7 +117,7 @@ export function GameBadge({
           root wider than its content on mobile. */}
       <div className="flex flex-wrap items-center gap-2 sm:ml-auto">
         {siblings.length === 2 && (
-          <div role="group" aria-label={p("version")} className="flex gap-1 rounded-lg border border-line-strong bg-surface p-1">
+          <div role="group" aria-label={p("version")} className="flex min-w-0 max-w-full flex-wrap items-center gap-1 rounded-lg border border-line-strong bg-surface-solid p-1">
             {siblings.map((sibling) => {
               const active = sibling.id === game.id;
               const siblingDex = sibling.pokedexes.includes(dex) ? dex : sibling.pokedexes[0];
@@ -135,7 +136,7 @@ export function GameBadge({
         )}
         <Link
           href="/"
-          className="flex min-h-11 shrink-0 items-center rounded-lg border border-line-strong px-3 text-xs font-semibold text-guide-shell hover:bg-sunken"
+          className="flex min-h-11 shrink-0 items-center rounded-lg border border-guide-shell bg-guide-shell px-4 text-sm font-bold text-white shadow-sm hover:bg-guide-shell-dark"
         >
           {p("changeGame")}
         </Link>

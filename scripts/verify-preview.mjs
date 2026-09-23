@@ -970,7 +970,7 @@ try {
       : "";
     check(
       "GameBadge.tsx links to / (preview.shell.changeGame)",
-      /href="\/"[\s\S]{0,200}?changeGame/.test(GAME_BADGE_SRC_U6)
+      /<Link\s+href="\/"[\s\S]{0,1000}?\{p\("changeGame"\)\}[\s\S]{0,100}?<\/Link>/.test(GAME_BADGE_SRC_U6)
     );
     check("GameBadge.tsx references selectedGame (role=\"group\" aria-label)", /selectedGame/.test(GAME_BADGE_SRC_U6));
 

@@ -1,6 +1,6 @@
 {
   "common": {
-    "brand": "Pokédex",
+    "brand": "Primedex",
     "tagline": "O companheiro dos jogos de Pokémon",
     "generation": "Ger.",
     "game": "Jogo",
@@ -468,6 +468,7 @@
   "preview": {
     "shell": {
       "fieldGuide": "Guia de campo",
+      "currentGame": "Jogo atual",
       "language": "Idioma",
       "tabGames": "Jogos",
       "tabHub": "Central",

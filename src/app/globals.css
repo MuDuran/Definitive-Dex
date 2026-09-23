@@ -91,6 +91,12 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+.brand-wordmark {
+  font-family: var(--font-chakra-petch), var(--font-geist-sans), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
 /* Wallpaper (artwork by 温負 - see the footer credit and README).
  * Two fixed layers behind everything: the blurred art, then a canvas scrim
  * that buys back the contrast the light UI needs. The art is only ever seen

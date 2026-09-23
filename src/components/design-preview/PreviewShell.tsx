@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode } from "react";
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import type { Game } from "@/lib/games";
@@ -41,30 +42,35 @@ export function PreviewShell({
   return (
     <div className="design-preview text-ink">
       <header className="border-b-8 border-guide-shell-dark bg-guide-shell text-white">
-        <div className="mx-auto flex max-w-[1600px] items-center gap-4 px-5 py-5 sm:px-8 lg:px-10">
-          <span
-            aria-hidden="true"
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[5px] border-surface-solid bg-accent-deep shadow-sm"
-          >
-            <span className="h-8 w-8 rounded-full border-2 border-accent-soft bg-accent">
-              <span className="ml-1 mt-1 block h-2 w-2 rounded-full bg-surface-solid" />
-            </span>
+        <div className="mx-auto flex max-w-[1600px] items-center gap-2 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5 lg:px-10">
+          <span aria-hidden="true" className="relative block h-16 w-16 shrink-0 sm:h-[4.5rem] sm:w-[4.5rem]">
+            <Image
+              src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png"
+              alt=""
+              width={475}
+              height={475}
+              sizes="(max-width: 639px) 56px, 64px"
+              className="absolute bottom-0 left-0 h-14 w-14 object-contain sm:h-16 sm:w-16"
+            />
+            <Image
+              src="/pokedex-devices/frlg.png"
+              alt=""
+              width={500}
+              height={532}
+              sizes="(max-width: 639px) 28px, 32px"
+              className="absolute bottom-0 right-0 z-10 h-7 w-7 object-contain sm:h-8 sm:w-8"
+            />
           </span>
           <div>
             <Link
               href={`/${query}`}
-              className="text-2xl font-black tracking-tight"
+              className="brand-wordmark whitespace-nowrap text-[1.3rem] sm:text-2xl"
             >
-              POKÉDEX<span className="text-accent-soft">.</span>
+              {common("brand")}
             </Link>
-            <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.2em]">
+            <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.16em] sm:text-[10px] sm:tracking-[0.2em]">
               {p("fieldGuide")}
             </p>
-          </div>
-          <div aria-hidden="true" className="ml-3 hidden gap-2 sm:flex">
-            <span className="h-2.5 w-2.5 rounded-full bg-brand-soft" />
-            <span className="h-2.5 w-2.5 rounded-full bg-type-electric" />
-            <span className="h-2.5 w-2.5 rounded-full bg-type-grass" />
           </div>
           <nav
             aria-label={p("language")}
