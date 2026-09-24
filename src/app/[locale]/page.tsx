@@ -1,19 +1,101 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/routing";
 import type { PreviewPageProps } from "@/components/design-preview/context";
+import { HomeMasthead } from "@/components/home/HomeMasthead";
+import { SpecimenScreen } from "@/components/home/SpecimenScreen";
+import { ToolPanel } from "@/components/home/ToolPanel";
+import type { ToolDiagramKind } from "@/components/home/ToolDiagram";
+
+/**
+ * The Primedex Field Console (see docs/PRIMEDEX-HOME-REVAMP-PLAN.md).
+ *
+ * Server-rendered end to end; the only client code on the page is the tiny
+ * SpecimenArtwork wrapper, which exists solely so the remote Primeape artwork
+ * can fall back to a drawn plate on error.
+ *
+ * The four destinations are fixed and permanent -- no carousel, no rotation,
+ * nothing hidden behind state -- so every tool is one activation away at any
+ * width. `.home-console` scopes this page's ornament/motion CSS (globals.css)
+ * so no other screen's rendering changes; `.design-preview` is kept because it
+ * is what makes the page the opaque cream device the rest of the site uses.
+ */
+
+const TOOLS: {
+  key: "pokemon" | "games" | "moves" | "weakness";
+  href: string;
+  kind: ToolDiagramKind;
+}[] = [
+  { key: "pokemon", href: "/pokedex", kind: "pokemon" },
+  { key: "games", href: "/games", kind: "games" },
+  { key: "moves", href: "/moves", kind: "moves" },
+  { key: "weakness", href: "/type-chart?gen=9", kind: "weakness" }
+];
 
 export default async function HomePage({ params }: PreviewPageProps) {
-  setRequestLocale((await params).locale);
+  const { locale } = await params;
+  setRequestLocale(locale);
   const p = await getTranslations("preview.homeHub");
+  const shell = await getTranslations("preview.shell");
   const common = await getTranslations("common");
-  const cards = [
-    { key: "pokemon", href: "/pokedex", mark: "№" },
-    { key: "games", href: "/games", mark: "◈" },
-    { key: "moves", href: "/moves", mark: "✦" },
-    { key: "weakness", href: "/type-chart?gen=9", mark: "◉" },
-  ] as const;
-  return <main className="design-preview min-h-[70vh] text-ink"><section className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-16">
-    <div className="mb-8 rounded-3xl border border-line bg-surface p-7 sm:p-10"><p className="text-xs font-bold uppercase tracking-[0.2em] text-guide-shell">{common("brand")}</p><h1 className="mt-3 text-4xl font-black tracking-tight sm:text-6xl">{p("title")}</h1><p className="mt-4 max-w-2xl text-base leading-7 text-ink-muted">{p("subtitle")}</p></div>
-    <div className="grid gap-4 sm:grid-cols-2">{cards.map((card) => <Link key={card.key} href={card.href} className="group flex min-h-48 items-center gap-6 rounded-2xl border border-line bg-surface p-6 transition hover:border-guide-shell hover:shadow-lg sm:min-h-56 sm:p-8"><span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-sunken text-3xl font-black text-guide-shell sm:h-20 sm:w-20 sm:text-4xl">{card.mark}</span><span><span className="block text-2xl font-bold tracking-tight sm:text-3xl">{p(`${card.key}.title`)}</span><span className="mt-2 block text-sm leading-6 text-ink-muted">{p(`${card.key}.description`)}</span><span className="mt-4 block text-sm font-semibold text-guide-shell">{p("open")} →</span></span></Link>)}</div>
-  </section></main>;
+
+  return (
+    <div className="home-console design-preview text-ink">
+      <HomeMasthead
+        locale={locale}
+        brand={common("brand")}
+        eyebrow={shell("fieldGuide")}
+        languageLabel={shell("language")}
+      />
+
+      <div className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-10">
+        {/* Hero: the promise on the left, the specimen display on the right.
+            Single column until lg so the tool deck stays high on the page. */}
+        <section className="grid items-center gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+          <div>
+            {/* The masthead already carries an eyebrow; at phone widths this
+                second one only pushes the tool deck down, so it starts at sm. */}
+            <p className="hidden text-[0.65rem] font-bold uppercase tracking-[0.22em] text-guide-shell sm:block sm:text-xs">
+              {common("tagline")}
+            </p>
+            <h1 className="mt-3 text-balance text-3xl font-black leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+              {p("title")}
+            </h1>
+            <p className="mt-4 max-w-xl text-pretty text-base leading-7 text-ink-muted">
+              {p("subtitle")}
+            </p>
+            <span
+              aria-hidden="true"
+              className="home-vents mt-6 hidden h-4 w-28 opacity-50 sm:block"
+            />
+          </div>
+          <SpecimenScreen
+            specimenLabel={p("specimenLabel")}
+            specimenName={p("specimenName")}
+          />
+        </section>
+
+        <nav aria-label={p("toolsLabel")} className="mt-7 sm:mt-12">
+          <ul className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+            {TOOLS.map((tool, i) => (
+              <li key={tool.key} className="flex">
+                <ToolPanel
+                  href={tool.href}
+                  kind={tool.kind}
+                  title={p(`${tool.key}.title`)}
+                  description={p(`${tool.key}.description`)}
+                  open={p("open")}
+                  index={i + 1}
+                  emphasis={tool.key === "pokemon"}
+                  badge={tool.key === "pokemon" ? p("startHere") : undefined}
+                />
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <footer className="mt-10 border-t border-line pt-5 text-xs leading-5 text-ink-muted">
+          <p>{common("footer")}</p>
+        </footer>
+      </div>
+    </div>
+  );
 }

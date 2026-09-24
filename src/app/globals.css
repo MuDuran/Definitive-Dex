@@ -228,3 +228,164 @@ body::after {
     scroll-behavior: auto !important;
   }
 }
+
+/* =========================================================================
+ * Primedex Field Console -- the localized home page ONLY.
+ *
+ * Everything below is scoped under `.home-console`, the class the home page
+ * root carries (src/app/[locale]/page.tsx). No other route renders that
+ * class, so no other screen's presentation can change. The page also keeps
+ * `.design-preview` (the opaque cream device surface used site-wide); these
+ * rules only add the console's ornament and its short, purposeful motion.
+ * ========================================================================= */
+
+/* Ornament: vent lines and inset seams. Flat, low-contrast, and never shaped
+ * like a control -- no border, no fill, no pointer events. */
+.home-console .home-vents {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-line-strong) 0 2px,
+    transparent 2px 7px
+  );
+  border-radius: 1px;
+}
+
+.home-console .home-seam {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-line-strong) 22%,
+    var(--color-line-strong) 78%,
+    transparent
+  );
+}
+
+.home-console .home-shell {
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.5) inset,
+    0 10px 24px -18px rgb(11 12 14 / 0.65);
+}
+
+/* The blue lens. Decorative hardware, inert by construction. */
+.home-console .home-lens {
+  background: radial-gradient(
+    circle at 34% 30%,
+    #8fbcf5 0%,
+    var(--color-accent) 45%,
+    var(--color-accent-deep) 100%
+  );
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.32),
+    inset 0 -2px 4px rgb(0 58 112 / 0.6);
+}
+
+.home-console .home-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgb(255 255 255 / 0.9) 0%,
+    rgb(255 255 255 / 0) 62%
+  );
+  opacity: 0;
+  animation: home-lens-wake 900ms ease-out 200ms 1 both;
+}
+
+/* First arrival only (`both` + a single iteration): Primeape settles up ~7px
+ * over 300ms. Nothing here gates content -- the markup is fully rendered and
+ * every link is clickable from the first paint; only the artwork moves. */
+.home-console .home-specimen {
+  animation: home-settle 300ms cubic-bezier(0.22, 0.75, 0.3, 1) 1 both;
+}
+
+@keyframes home-settle {
+  from {
+    transform: translateY(7px);
+    opacity: 0.55;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes home-lens-wake {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.18;
+  }
+}
+
+/* Hover / focus / press. Navigation is never delayed: the transitions are on
+ * the panel's own paint, and activating the link starts the route change
+ * immediately regardless of where the 120ms compression has got to. */
+.home-console .home-panel {
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease,
+    transform 120ms ease;
+}
+
+.home-console .home-panel:hover,
+.home-console .home-panel:focus-visible {
+  border-color: var(--color-guide-shell);
+  box-shadow: 0 6px 18px -12px rgb(11 12 14 / 0.55);
+}
+
+.home-console .home-panel-mark,
+.home-console .home-panel-arrow {
+  transition: transform 140ms ease;
+}
+
+.home-console .home-panel:hover .home-panel-mark,
+.home-console .home-panel:focus-visible .home-panel-mark {
+  transform: translateY(-2px);
+}
+
+.home-console .home-panel:hover .home-panel-arrow,
+.home-console .home-panel:focus-visible .home-panel-arrow {
+  transform: translateX(2px);
+}
+
+.home-console .home-panel:active {
+  transform: scale(0.985);
+  transition-duration: 110ms;
+}
+
+/* Reduced motion: no translation, no scale, no arrival animation. Targeted
+ * rather than a blanket `transform: none`, so nothing that uses a transform
+ * for LAYOUT could ever be broken by this block. */
+@media (prefers-reduced-motion: reduce) {
+  .home-console .home-specimen {
+    animation: none !important;
+    opacity: 1;
+  }
+
+  /* The lens keeps its resting highlight (the animation's end state), it
+     just never plays the wake-up flash. */
+  .home-console .home-lens::after {
+    animation: none !important;
+    opacity: 0.18;
+  }
+
+  .home-console .home-panel,
+  .home-console .home-panel-mark,
+  .home-console .home-panel-arrow {
+    transition: none !important;
+  }
+
+  .home-console .home-panel:active,
+  .home-console .home-panel:hover .home-panel-mark,
+  .home-console .home-panel:focus-visible .home-panel-mark,
+  .home-console .home-panel:hover .home-panel-arrow,
+  .home-console .home-panel:focus-visible .home-panel-arrow {
+    transform: none !important;
+  }
+}
