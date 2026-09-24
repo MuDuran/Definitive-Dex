@@ -30,6 +30,7 @@
     "verify:capabilities": "node scripts/verify-capabilities.mjs",
     "verify:availability": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-availability.mjs",
     "verify:dex-routing": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-dex-routing.mjs",
+    "verify:dex-views": "node --experimental-strip-types --import ./scripts/lib/alias-hook.mjs scripts/verify-dex-views.mjs",
     "verify:seeders": "node scripts/verify-seeders.mjs",
     "verify:all": "node scripts/verify-all.mjs",
     "verify:offline": "node scripts/verify-all.mjs --offline",

@@ -54,6 +54,41 @@ Standing source hierarchy for this project, in order of authority:
 corresponding `npm run verify:*` gate, and that gate (or this doc) must
 cite which of the sources above were cross-checked against it.
 
+## Title-level game Pokédex views (Phase 0/5)
+
+`docs/GAME-DEX-SOURCES.md` is the per-title evidence matrix and
+`src/lib/dex-views.ts` is its executable contract. Every registered game
+has explicit regional IDs/counts and a National status of `present`,
+`absent`, or `unverified`. Only evidence-backed National modes are exposed:
+Generation III–VI titles expose their official numbered National catalogs
+(386/493/649/721); Platinum and Brilliant Diamond/Shining Pearl use exactly
+1–493; Gold/Silver/Crystal use the separately labeled Old Pokédex order.
+National membership means the numbered catalog, not catchability or
+compatibility in an individual title. Generation I presents its single
+Kanto list without a duplicate National tab. Unverified statuses remain
+explicit.
+
+Compatible is a separate view with an explicit release boundary. It means
+the title's supported species roster and carries no capture/obtainability
+claim. The source matrix records URL, page section, check date and release
+boundary. Current supported corrections include Let's Go's 153-species
+set and Sun/Moon 802 / Ultra Sun/Ultra Moon 807 ceilings. Sword/Shield and
+Scarlet/Violet use their frozen unavailable-species snapshots through
+Crown Tundra and The Indigo Disk respectively. No regional or compatibility
+fact is used to infer catchability.
+
+`npm run verify:dex-views` is the curated-data gate. It checks title
+coverage of the manifest, regional row counts, exact contiguous National
+ranges per enabled title, Gen II's legacy ordering,
+named Platinum/BDSP regional membership, Unova #000, Let's Go and Alola
+boundaries, and unsupported National mode decisions. The gate is part of
+`verify:all` and `verify:offline`. Regional membership inputs originate
+from PokeAPI's per-dex endpoints and are independently cross-checked in
+`verify:dex`; official-mode presence and title boundaries are adjudicated
+against the cited Bulbapedia sections under the source policy above. Each
+range check validates catalog numbering only; it does not assert in-game
+availability or acquisition.
+
 ## Sources
 
 | Data | Source | Validation |

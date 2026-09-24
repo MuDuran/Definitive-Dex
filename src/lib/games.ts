@@ -683,6 +683,7 @@ export const GAMES: Game[] = [
     region: "alola",
     pokedexes: ["original-alola"],
     capabilities: ALOLA_CAPS,
+    availability: { kind: "national-cap", max: 802 },
     versionGroupId: 17,
     versionGroupName: "sun-moon",
     flavorVersions: ["sun"]
@@ -693,6 +694,7 @@ export const GAMES: Game[] = [
     region: "alola",
     pokedexes: ["original-alola"],
     capabilities: ALOLA_CAPS,
+    availability: { kind: "national-cap", max: 802 },
     versionGroupId: 17,
     versionGroupName: "sun-moon",
     flavorVersions: ["moon"]
@@ -703,6 +705,7 @@ export const GAMES: Game[] = [
     region: "alola",
     pokedexes: ["updated-alola"],
     capabilities: ALOLA_CAPS,
+    availability: { kind: "national-cap", max: 807 },
     versionGroupId: 18,
     versionGroupName: "ultra-sun-ultra-moon",
     flavorVersions: ["ultra-sun"]
@@ -713,6 +716,7 @@ export const GAMES: Game[] = [
     region: "alola",
     pokedexes: ["updated-alola"],
     capabilities: ALOLA_CAPS,
+    availability: { kind: "national-cap", max: 807 },
     versionGroupId: 18,
     versionGroupName: "ultra-sun-ultra-moon",
     flavorVersions: ["ultra-moon"]

@@ -118,6 +118,20 @@
     "prev": "Previous",
     "next": "Next",
     "dexTabsLabel": "Regional Pokédex",
+    "viewsLabel": "Pokédex views",
+    "viewRegional": "Regional",
+    "viewNational": "National Pokédex",
+    "viewOldOrder": "Old Pokédex order",
+    "viewCompatible": "Compatible species",
+    "viewRequiresGame": "Choose a game to use a game Pokédex view. The all-species catalog is shown below.",
+    "invalidGame": "This game selection is invalid. Choose one game to open its Pokédex.",
+    "nationalAbsent": "This game does not include an official National Pokédex.",
+    "nationalUnverified": "Official National Pokédex support for this title is not verified yet.",
+    "compatibleUnverified": "The compatible species boundary for this title has not been verified yet.",
+    "invalidView": "The requested Pokédex view is not recognized.",
+    "regionalShownInstead": "Showing the regional view instead.",
+    "viewOverridesDex": "The selected National or Compatible view takes precedence over the regional dex parameter.",
+    "invalidDexShown": "The requested regional dex “{dex}” does not belong to this game. Showing its default regional dex.",
     "headingNamed": "{name} Pokédex",
     "headingRegion": "{region} Pokédex",
     "names": {
@@ -183,6 +197,7 @@
     "noEvolution": "Does not evolve in this game.",
     "movesTitle": "Moves",
     "movesGameNote": "Moves as learned in {game}",
+    "generationMoveTableLabel": "Representative moves · {game} version group ({versionGroup})",
     "flavorTitle": "Pokédex entry",
     "flavorEnglishOnly": "Official Pokédex text for this game exists only in English.",
     "flavorVersionFallback": "No {game} Pokédex entry exists in PokeAPI for this species; showing the {version} entry.",
@@ -466,6 +481,30 @@
     "quirky": "Quirky"
   },
   "preview": {
+    "homeHub": {
+      "title": "Your Pokémon field guide",
+      "subtitle": "Explore the species, games, moves, and type matchups that shape every adventure.",
+      "open": "Explore",
+      "pokemon": { "title": "All Pokémon", "description": "Browse every supported species in national-number order." },
+      "games": { "title": "Games", "description": "Choose a game and explore its Pokédex and tools." },
+      "moves": { "title": "Moves", "description": "Search moves and the Pokémon that learn them." },
+      "weakness": { "title": "Weakness Chart", "description": "Compare defensive type matchups by generation." }
+    },
+    "moveDirectory": {
+      "eyebrow": "MOVE DIRECTORY",
+      "title": "Explore moves",
+      "gameSubtitle": "Move data and learners for {game}.",
+      "generationSubtitle": "Generation {gen} represented by {versionGroup}; move data stays within this version group.",
+      "context": "Move context and method filters",
+      "generation": "Generation",
+      "game": "Game / version group",
+      "representativeGame": "Representative game for this generation",
+      "generationOption": "Generation {gen}",
+      "method": "Learn method",
+      "active": "Active version group: {versionGroup} ({context})",
+      "representativeActive": "Representative version group: {versionGroup} (using {context})",
+      "methods": { "all": "All methods", "level-up": "Level-up", "machine": "Machine", "tutor": "Tutor", "egg": "Egg moves" }
+    },
     "shell": {
       "fieldGuide": "Field guide",
       "currentGame": "Current game",
@@ -573,6 +612,28 @@
       "note": "They stay in the full regional Pokédex so you can track every entry. Some entries can instead be completed by evolving a traded pre-evolution.",
       "tradeFrom": "Trade from"
     },
+    "allSpecies": {
+      "eyebrow": "NATIONAL SPECIES INDEX",
+      "title": "Every Pokémon, one catalog.",
+      "description": "Browse the supported species in national-number order, independently of any one game’s regional Pokédex.",
+      "search": "Search by name or national number",
+      "type": "Filter by type",
+      "allTypes": "All types",
+      "count": "{count} species",
+      "empty": "No species match those filters.",
+      "view": "View",
+      "pagination": "Catalog pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages}",
+      "context": "Pokémon context",
+      "generation": "Generation or game",
+      "game": "Game/version group",
+      "representative": "Representative game (generation context)",
+        "generationOption": "Generation {gen} (representative game)",
+        "activeContext": "Active context: {context}",
+        "nationalViewUnavailable": "A national Pokédex view for {game} is not available yet. Showing the all-species index instead."
+    },
     "guide": {
       "catalog": "Pokémon index",
       "search": "Search by name or number",
@@ -619,7 +680,10 @@
     "weakness": {
       "eyebrow": "TYPE ANALYSIS",
       "title": "Know the type chart.",
-      "subtitle": "Choose the defending types. Multipliers follow the selected game's generation and account for types only, without abilities, items or battle effects.",
+      "subtitle": "Choose the defending types. Multipliers follow the selected generation or the active game's generation and account for types only, without abilities, items or battle effects.",
+      "generationLabel": "Chart generation",
+      "generationOption": "Generation {gen}",
+      "generationContext": "Standalone chart · Generation {gen}",
       "primaryType": "Primary type",
       "secondaryType": "Secondary type",
       "none": "None",
@@ -654,7 +718,9 @@
       "moves": "Moves",
       "nationalNumber": "National number",
       "nationalNumberShort": "National #{number}",
-      "artworkUnavailable": "Artwork unavailable"
+      "artworkUnavailable": "Artwork unavailable",
+      "generationRepresentativeLabel": "Generation {gen} · Representative game: {game}",
+      "generationUnavailable": "No supported game in Generation {gen} includes this Pokémon. This page shows only its generation-level type and stat facts."
     },
     "move": {
       "eyebrow": "MOVE LEARNERS",

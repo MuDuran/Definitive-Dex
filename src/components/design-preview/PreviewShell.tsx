@@ -3,6 +3,7 @@
 import { type ReactNode } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/routing";
 import type { Game } from "@/lib/games";
 import type { PokedexId } from "@/lib/dex";
@@ -14,11 +15,15 @@ export function PreviewShell({
   game,
   dex,
   activeFormSlug,
+  view,
+  preserveQuery,
   children,
 }: {
-  game: Game;
-  dex: PokedexId;
+  game?: Game;
+  dex?: PokedexId;
   activeFormSlug?: string;
+  view?: "regional" | "national" | "compatible";
+  preserveQuery?: string;
   children: ReactNode;
 }) {
   const locale = useLocale();
@@ -27,18 +32,36 @@ export function PreviewShell({
   const common = useTranslations("common");
   const p = useTranslations("preview.shell");
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const isDexPage =
     pathname === "/pokedex" ||
     pathname.startsWith("/pokemon/");
-  const query = `?game=${game.id}&dex=${dex}${activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : ""}`;
-  const tabs: [string, string][] = [
-    ["/", p("tabGames")],
-    ["/game", p("tabHub")],
-    ["/pokedex", p("tabDex")],
-    ["/moves", p("tabMoves")],
-    ["/type-chart", p("tabWeaknesses")],
-    ["/tms", p("tabMachines")],
-  ];
+  const query = game && dex ? `?game=${game.id}${view === "national" ? "" : `&dex=${dex}`}${view && view !== "regional" ? `&view=${view}` : ""}${activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : ""}` : "";
+  const gameDexFormQuery = game && dex ? `?game=${game.id}${view === "national" ? "" : `&dex=${dex}`}${activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : ""}` : "";
+  const catalogQuery = !game && pathname === "/pokedex" ? searchParams.toString() : "";
+  const routeQuery = preserveQuery ?? (query || (catalogQuery ? `?${catalogQuery}` : ""));
+  const tabs: [string, string][] = game && dex
+    ? [
+        ["/games", p("tabGames")],
+        ["/game", p("tabHub")],
+        ["/pokedex", p("tabDex")],
+        ["/moves", p("tabMoves")],
+        ["/type-chart", p("tabWeaknesses")],
+        ["/tms", p("tabMachines")],
+      ]
+    : pathname === "/moves" && searchParams.has("gen")
+    ? [
+        ["/games", p("tabGames")],
+        ["/moves", p("tabMoves")],
+        ["/type-chart", p("tabWeaknesses")],
+      ]
+    : [
+        ["/games", p("tabGames")],
+        ["/", p("tabHub")],
+        ["/moves", p("tabMoves")],
+        ["/pokedex", p("tabDex")],
+        ["/type-chart", p("tabWeaknesses")],
+      ];
   return (
     <div className="design-preview text-ink">
       <header className="border-b-8 border-guide-shell-dark bg-guide-shell text-white">
@@ -63,7 +86,7 @@ export function PreviewShell({
           </span>
           <div>
             <Link
-              href={`/${query}`}
+              href="/games"
               className="brand-wordmark whitespace-nowrap text-[1.3rem] sm:text-2xl"
             >
               {common("brand")}
@@ -79,7 +102,7 @@ export function PreviewShell({
             {["en", "pt"].map((lang) => (
               <Link
                 key={lang}
-                href={`${pathname}${query}`}
+                href={`${pathname}${routeQuery}`}
                 locale={lang}
                 aria-current={locale === lang ? "page" : undefined}
                 className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg ${locale === lang ? "bg-surface-solid text-guide-shell" : "hover:bg-guide-shell-dark"}`}
@@ -101,7 +124,7 @@ export function PreviewShell({
               return (
                 <Link
                   key={path}
-                  href={`${path}${query}`}
+                  href={`${path}${game && dex && path !== "/games" ? (path === "/pokedex" ? query : path === "/moves" && preserveQuery ? preserveQuery : gameDexFormQuery) : !game && (path === "/moves" || path === "/type-chart") ? preserveQuery ?? "" : !game && path === "/pokedex" && pathname === "/pokedex" ? routeQuery : ""}`}
                   aria-current={active ? "page" : undefined}
                   className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
                 >
@@ -115,7 +138,7 @@ export function PreviewShell({
               user had open (stale gen/region/dex text with no game context
               on the very page that's supposed to offer a fresh pick).
               Guarded the same way the game badge itself always was. */}
-          {pathname !== "/" && (
+          {game && dex && pathname !== "/" && pathname !== "/games" && (
             <p className="mt-3 border-t border-line px-2 pt-3 text-xs text-ink-muted">
               {home(`gen.${game.gen}`)} <span className="mx-2">/</span>{" "}
               {home(`region.${game.region}`)} <span className="mx-2">/</span>{" "}

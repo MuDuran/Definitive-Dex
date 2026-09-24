@@ -1338,7 +1338,7 @@ if (regionMatch) {
     const buildFormInfoBody = buildFormInfoMatch ? buildFormInfoMatch[1] : "";
     check(
       "buildEntries derives formSlug from a real primaryFormForDexInGame(...) call, not a literal (M18-1: game-aware, was primaryFormForDex)",
-      /const\s+formSlug\s*=\s*primaryFormForDexInGame\(/.test(buildFormInfoBody)
+      /const\s+formSlug\s*=\s*\(view\s*===\s*"regional"\s*\?\s*primaryFormForDexInGame\([^;]+:\s*primaryFormForGame\(/.test(buildFormInfoBody)
     );
     const hardcodedBattleSlugMatch = buildFormInfoBody.match(/"[a-z0-9-]*-(?:mega(?:-x|-y|-z)?|primal|gmax)"/);
     check(

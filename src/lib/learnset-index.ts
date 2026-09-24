@@ -38,7 +38,7 @@ import type { Game } from "@/lib/games";
 // verify:*/seed:* gate that dynamically imports this file -- see
 // src/lib/moves.ts's own `import { GAMES } from "@/lib/games.ts";` for
 // the precedent this mirrors).
-import { moveForGame, zaMoveForGame } from "@/lib/moves.ts";
+import { moveForGame, zaMoveForGame, zaMovesForGame } from "@/lib/moves.ts";
 import { existsInGame } from "@/lib/availability.ts";
 import { formsForGame } from "@/lib/forms/registry.ts";
 import { zaLearnsetForSpecies, type ZaLevelUpEntry } from "@/lib/learnsets.ts";
@@ -358,4 +358,30 @@ async function learnersForZaGame(move: string, game: Game): Promise<LearnerRow[]
  */
 export async function learnersForMove(move: string, game: Game): Promise<LearnerRow[]> {
   return game.moveSchema === "real-time" ? learnersForZaGame(move, game) : learnersForTurnBasedGame(move, game);
+}
+
+/** Move slugs with at least one learner for a method in this game's version group. */
+export async function movesForMethod(game: Game, method: LearnMethod): Promise<string[]> {
+  if (method === "egg" && game.gen === 1) return [];
+  if (game.moveSchema === "real-time") {
+    const candidates = zaMovesForGame(game);
+    const rows = await Promise.all(candidates.map(async (move) => ({ name: move.name, learners: await learnersForZaGame(move.name, game) })));
+    return rows.filter(({ learners }) => learners.some((row) => row.method === method)).map(({ name }) => name);
+  }
+  const file = FILES_BY_VERSION_GROUP[game.versionGroupName];
+  if (!file) return [];
+  const availableForms = new Map<number, Set<string>>();
+  const canLearn = (entry: (number | string)[]): boolean => {
+    const { speciesId, slug } = parseEntry(method, entry);
+    let forms = availableForms.get(speciesId);
+    if (!forms) {
+      forms = existsInGame(speciesId, game) ? new Set(formsForGame(speciesId, game)) : new Set();
+      availableForms.set(speciesId, forms);
+    }
+    return forms.has(slug);
+  };
+  return Object.entries(file.moves).flatMap(([name, methods]) => {
+    if (!methods[method]?.some(canLearn) || !moveForGame(name, game)) return [];
+    return [name];
+  });
 }

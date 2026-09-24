@@ -692,8 +692,10 @@ try {
     );
     check(
       "GameBadge.tsx's version-toggle href guards its &form= suffix with !== \"base\"",
-      /const formSuffix\s*=\s*activeFormSlug\s*&&\s*activeFormSlug\s*!==\s*"base"/.test(GAME_BADGE_SRC_U7) &&
-        GAME_BADGE_SRC_U7.includes("${sibling.id}&dex=${siblingDex}${formSuffix}")
+      /const formSuffix\s*=\s*activeFormSlug\s*&&\s*activeFormSlug\s*!==\s*"base"\s*\?\s*`&form=\$\{activeFormSlug\}`\s*:\s*""/.test(GAME_BADGE_SRC_U7) &&
+        GAME_BADGE_SRC_U7.includes("${sibling.id}${dexQuery}") &&
+        /const dexQuery\s*=\s*view\s*===\s*"national"\s*\?\s*""/.test(GAME_BADGE_SRC_U7) &&
+        GAME_BADGE_SRC_U7.includes("${formSuffix}")
     );
     // U6 item 1: the standalone version toggle's own home-page exclusion
     // used to live on the OUTER GameBadge gate in PreviewShell.tsx; U7
@@ -969,8 +971,8 @@ try {
       ? readFileSync(GAME_BADGE_PATH, "utf8").replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "")
       : "";
     check(
-      "GameBadge.tsx links to / (preview.shell.changeGame)",
-      /<Link\s+href="\/"[\s\S]{0,1000}?\{p\("changeGame"\)\}[\s\S]{0,100}?<\/Link>/.test(GAME_BADGE_SRC_U6)
+      "GameBadge.tsx links to /games (preview.shell.changeGame)",
+      /<Link\s+href="\/games"[\s\S]{0,1000}?\{p\("changeGame"\)\}[\s\S]{0,100}?<\/Link>/.test(GAME_BADGE_SRC_U6)
     );
     check("GameBadge.tsx references selectedGame (role=\"group\" aria-label)", /selectedGame/.test(GAME_BADGE_SRC_U6));
 
@@ -984,8 +986,8 @@ try {
     check("PreviewShell.tsx (U7) does not import pairSiblingsOf (moved to GameBadge.tsx)", !/pairSiblingsOf/.test(SHELL_SRC_U6));
     check("PreviewShell.tsx (U7) does not reference <GameBadge (the badge moved into every page's own header card)", !/<GameBadge\b/.test(SHELL_SRC_U6));
     check(
-      "PreviewShell.tsx's breadcrumb <p> is guarded by pathname !== \"/\" (U7 library-bug fix: it used to render unconditionally, so \"/\" kept showing the last-opened game's gen/region/dex)",
-      /\{pathname !== "\/" && \(/.test(SHELL_SRC_U6)
+      "PreviewShell.tsx's breadcrumb is limited to game-context routes and hidden on the root and /games library routes",
+      /\{game && dex && pathname !== "\/" && pathname !== "\/games" && \(/.test(SHELL_SRC_U6)
     );
 
     // Every surface the U7 plan names renders the badge inline in its own

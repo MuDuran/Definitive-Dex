@@ -43,13 +43,13 @@ function cell(value: number | null | undefined): ReactNode {
 // (moveDescriptionsForGame(game), resolved through src/lib/tooltip-text.ts
 // into plain TooltipText values) and passed down as a lookup by move name --
 // this client component never imports the server-only descriptions module.
-export function MoveCatalog({ game, dex, descriptions }: { game: Game; dex: string; descriptions: Record<string, TooltipText> }) {
+export function MoveCatalog({ game, dex, descriptions, method = "all", allowedMoves }: { game: Game; dex: string; descriptions: Record<string, TooltipText>; method?: string; allowedMoves?: string[] }) {
   // Dispatch only -- no hooks in this wrapper itself (Rules of Hooks:
   // TurnBasedMoveCatalog/ZaMoveCatalog below are separate components,
   // each unconditionally calling its own hooks, so switching `game`
   // between a turn-based and a real-time game across a render never
   // changes any single component instance's hook call count).
-  return game.moveSchema === "real-time" ? <ZaMoveCatalog game={game} dex={dex} descriptions={descriptions} /> : <TurnBasedMoveCatalog game={game} dex={dex} descriptions={descriptions} />;
+  return game.moveSchema === "real-time" ? <ZaMoveCatalog game={game} dex={dex} descriptions={descriptions} method={method} allowedMoves={allowedMoves} /> : <TurnBasedMoveCatalog game={game} dex={dex} descriptions={descriptions} method={method} allowedMoves={allowedMoves} />;
 }
 
 function MoveNameLink({ href, name, description }: { href: string; name: string; description: TooltipText | undefined }) {
@@ -66,11 +66,11 @@ function MoveNameLink({ href, name, description }: { href: string; name: string;
   );
 }
 
-function TurnBasedMoveCatalog({ game, dex, descriptions }: { game: Game; dex: string; descriptions: Record<string, TooltipText> }) {
+function TurnBasedMoveCatalog({ game, dex, descriptions, method, allowedMoves }: { game: Game; dex: string; descriptions: Record<string, TooltipText>; method: string; allowedMoves?: string[] }) {
   const t = useTranslations();
   const tTypes = useTranslations("types");
 
-  const moves: GenMove[] = useMemo(() => movesForGame(game), [game]);
+  const moves: GenMove[] = useMemo(() => { const all = movesForGame(game); return allowedMoves ? all.filter((move) => allowedMoves.includes(move.name)) : all; }, [game, allowedMoves]);
 
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
@@ -198,7 +198,7 @@ function TurnBasedMoveCatalog({ game, dex, descriptions }: { game: Game; dex: st
                     {m.id}
                   </td>
                   <td className="py-2 pr-4">
-                    <MoveNameLink href={`/moves/${m.name}?game=${game.id}&dex=${dex}`} name={prettify(m.name)} description={descriptions[m.name]} />
+                    <MoveNameLink href={`/moves/${m.name}?game=${game.id}&dex=${dex}&method=${method}`} name={prettify(m.name)} description={descriptions[m.name]} />
                   </td>
                   <td className="py-2 pr-4">
                     <TypeBadge type={m.type} />
@@ -275,10 +275,10 @@ function TurnBasedMoveCatalog({ game, dex, descriptions }: { game: Game; dex: st
 // with the turn-based branch above -- entirely separate component/data
 // source, not just a separate render branch of the same hooks, so the
 // two never risk cross-contaminating each other's filter state).
-function ZaMoveCatalog({ game, dex, descriptions }: { game: Game; dex: string; descriptions: Record<string, TooltipText> }) {
+function ZaMoveCatalog({ game, dex, descriptions, method, allowedMoves }: { game: Game; dex: string; descriptions: Record<string, TooltipText>; method: string; allowedMoves?: string[] }) {
   const t = useTranslations();
   const tTypes = useTranslations("types");
-  const moves: ZaMove[] = useMemo(() => zaMovesForGame(game), [game]);
+  const moves: ZaMove[] = useMemo(() => { const all = zaMovesForGame(game); return allowedMoves ? all.filter((move) => allowedMoves.includes(move.name)) : all; }, [game, allowedMoves]);
 
   const [query, setQuery] = useState("");
   const [type, setType] = useState("all");
@@ -403,7 +403,7 @@ function ZaMoveCatalog({ game, dex, descriptions }: { game: Game; dex: string; d
                 <tr key={m.id} className="text-ink">
                   <td className="py-2 pl-4 pr-4 font-mono tabular-nums text-ink-muted">{m.id}</td>
                   <td className="py-2 pr-4">
-                    <MoveNameLink href={`/moves/${m.name}?game=${game.id}&dex=${dex}`} name={m.displayName} description={descriptions[m.name]} />
+                    <MoveNameLink href={`/moves/${m.name}?game=${game.id}&dex=${dex}&method=${method}`} name={m.displayName} description={descriptions[m.name]} />
                   </td>
                   <td className="py-2 pr-4">
                     <TypeBadge type={m.type} />

@@ -1747,11 +1747,11 @@ if (OFFLINE) {
     check("resolver pin: formsForGame(550, ultra-sun) == [\"base\"]",
       ultraSun && JSON.stringify(formsForGameLive(550, ultraSun)) === JSON.stringify(["base"]),
       JSON.stringify(ultraSun ? formsForGameLive(550, ultraSun) : null));
-    check("resolver pin: formsForGame(550, sun) unchanged == [\"base\",\"basculin-blue-striped\"]",
-      sunGame && JSON.stringify(formsForGameLive(550, sunGame)) === JSON.stringify(["base", "basculin-blue-striped"]),
+    check("resolver pin: formsForGame(550, sun) == [\"base\"] (blue-striped is Ultra-exclusive)",
+      sunGame && JSON.stringify(formsForGameLive(550, sunGame)) === JSON.stringify(["base"]),
       JSON.stringify(sunGame ? formsForGameLive(550, sunGame) : null));
-    check("resolver pin: formsForGame(550, moon) unchanged == [\"base\",\"basculin-blue-striped\"]",
-      moonGame && JSON.stringify(formsForGameLive(550, moonGame)) === JSON.stringify(["base", "basculin-blue-striped"]),
+    check("resolver pin: formsForGame(550, moon) == [\"base\"] (blue-striped is Ultra-exclusive)",
+      moonGame && JSON.stringify(formsForGameLive(550, moonGame)) === JSON.stringify(["base"]),
       JSON.stringify(moonGame ? formsForGameLive(550, moonGame) : null));
     check("resolver pin: primaryFormForGame(550, ultra-moon) == \"basculin-blue-striped\"",
       ultraMoon && primaryFormForGameLive(550, ultraMoon) === "basculin-blue-striped",
@@ -1761,12 +1761,11 @@ if (OFFLINE) {
       ultraSun ? primaryFormForGameLive(550, ultraSun) : null);
   }
 
-  // Full-matrix snapshot regression check: every (species, game) pair the
-  // 2026-09-15 snapshot recorded (taken from HEAD e0e4c83, BEFORE this
-  // milestone's resolver change) must still resolve identically, with the
-  // single explicit exception of the one pair fx-061 exists to fix.
+  // Full-matrix snapshot regression check. The fixture captures the
+  // evidence-backed Let’s Go roster and Basculin Sun/Moon corrections;
+  // every recorded species/game pair, including those boundaries, is
+  // pinned and compared without a broad exception list.
   {
-    const SNAPSHOT_ALLOWED_CHANGED_KEYS = new Set(["550@ultra-moon"]);
     const snapshotPath = join(REPO_ROOT, "scripts", "fixtures", "forms-for-game-snapshot-2026-09-15.json");
     if (!existsSync(snapshotPath)) {
       skip("M18-1 full-matrix snapshot regression check", "scripts/fixtures/forms-for-game-snapshot-2026-09-15.json not found");
@@ -1774,7 +1773,6 @@ if (OFFLINE) {
       const snapshot = readJson(snapshotPath);
       let pairsChecked = 0;
       const unexpectedDiffs = [];
-      const expectedKeysNotActuallyDifferent = [];
       for (const [sidStr, byGame] of Object.entries(snapshot.entries ?? {})) {
         const sid = Number(sidStr);
         for (const [gameId, expected] of Object.entries(byGame)) {
@@ -1785,25 +1783,26 @@ if (OFFLINE) {
           const forms = formsForGameLive(sid, game);
           const primary = primaryFormForGameLive(sid, game);
           const same = JSON.stringify(forms) === JSON.stringify(expected.forms) && primary === expected.primary;
-          if (SNAPSHOT_ALLOWED_CHANGED_KEYS.has(key)) {
-            if (same) expectedKeysNotActuallyDifferent.push(key);
-            continue;
-          }
           if (!same) {
             unexpectedDiffs.push(`${key}: snapshot forms=${JSON.stringify(expected.forms)} primary=${expected.primary} | now forms=${JSON.stringify(forms)} primary=${primary}`);
           }
         }
       }
       check(
-        `M18-1 full-matrix snapshot regression check: ${pairsChecked} (species, game) pairs from the 2026-09-15 snapshot are UNCHANGED except the allowlisted key(s) {${[...SNAPSHOT_ALLOWED_CHANGED_KEYS].join(", ")}}`,
+        `full-matrix formsForGame regression check: ${pairsChecked} (species, game) pairs match the evidence-updated fixture`,
         unexpectedDiffs.length === 0,
         unexpectedDiffs.slice(0, 20).join(" || ") + (unexpectedDiffs.length > 20 ? ` … +${unexpectedDiffs.length - 20} more` : "")
       );
-      check(
-        `M18-1: every allowlisted snapshot key actually DID change (not a stale/vacuous allowlist entry)`,
-        expectedKeysNotActuallyDifferent.length === 0,
-        expectedKeysNotActuallyDifferent.join(", ")
-      );
+      const letsGoRoster = new Set(readJson(join(REPO_ROOT, "src", "data", "dex", "letsgo-kanto.json")).map((row) => row.id));
+      const allSpecies = new Set(Object.keys(snapshot.entries ?? {}).map(Number));
+      const outOfRoster = [...allSpecies].filter((sid) => !letsGoRoster.has(sid));
+      const games = [LIVE_GAMES_FA.find((g) => g.id === "lets-go-pikachu"), LIVE_GAMES_FA.find((g) => g.id === "lets-go-eevee")];
+      const leaked = outOfRoster.flatMap((sid) => games.filter(Boolean).filter((game) => formsForGameLive(sid, game).length > 0).map((game) => `${sid}@${game.id}`));
+      check("Let’s Go roster boundary: fixture roster has exactly 153 species (1–151, 808, 809)",
+        letsGoRoster.size === 153 && [1, 151, 808, 809].every((sid) => letsGoRoster.has(sid)) && !letsGoRoster.has(152) && !letsGoRoster.has(807),
+        `got ${letsGoRoster.size}`);
+      check("Let’s Go compatibility: no out-of-roster species resolves to a form in either title",
+        leaked.length === 0, leaked.slice(0, 20).join(", "));
     }
   }
 

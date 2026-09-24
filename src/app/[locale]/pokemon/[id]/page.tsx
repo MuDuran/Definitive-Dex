@@ -28,7 +28,7 @@ import { statsForGen, abilitiesForGen } from "@/lib/gen-data";
 import { pokemonTypesForGen } from "@/lib/history";
 import { spriteForGame } from "@/lib/sprites";
 import { effectiveness, typesForGen } from "@/lib/type-chart";
-import { gameHasAbilities, gameQuery } from "@/lib/games";
+import { gameHasAbilities, gameQuery, getGamesByGen, getGame, GAMES, type Generation } from "@/lib/games";
 import {
   formData,
   formLabel,
@@ -45,6 +45,8 @@ import { RecordArtwork } from "@/components/design-preview/RecordArtwork";
 // server-only: see moves/page.tsx's own comment on this import.
 import { abilityDescriptionsForGame, moveDescriptionsForGame } from "@/lib/descriptions";
 import { tooltipTextMap } from "@/lib/tooltip-text";
+import { PokemonContextSelector } from "@/components/detail/PokemonContextSelector";
+import type { DexView } from "@/lib/dex-views";
 
 type RecordPageProps = PreviewPageProps & {
   params: Promise<{ locale: string; id: string }>;
@@ -53,6 +55,8 @@ type RecordPageProps = PreviewPageProps & {
 const MAX_ID = Math.max(...Object.values(GEN_MAX_SPECIES));
 const nameOf = (name: string) =>
   name.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const queryStringValue = (value: string | string[] | undefined) =>
+  Array.isArray(value) ? (value.length === 1 ? value[0] : undefined) : value;
 
 // D4 (Opus review fix): shared by generateMetadata and the page component --
 // id validation, species/game/dex/form resolution happen exactly once, so
@@ -66,6 +70,7 @@ const nameOf = (name: string) =>
 type RecordResult =
   | {
       ok: true;
+      unavailable: false;
       locale: string;
       parsed: number;
       entry: NonNullable<ReturnType<typeof nationalEntry>>;
@@ -75,7 +80,9 @@ type RecordResult =
       resolved: NonNullable<ReturnType<typeof resolveForm>>;
       isForm: boolean;
       data: ReturnType<typeof formData>;
+      generationContext: boolean;
     }
+  | { ok: true; unavailable: true; locale: string; parsed: number; entry: NonNullable<ReturnType<typeof nationalEntry>>; generation: Generation; rawForm?: string }
   | { ok: false; locale: string };
 
 async function loadRecord(props: RecordPageProps): Promise<RecordResult> {
@@ -87,19 +94,29 @@ async function loadRecord(props: RecordPageProps): Promise<RecordResult> {
   }
   const entry = nationalEntry(parsed);
   if (!entry) return { ok: false, locale };
-  const { game, dex } = previewContext(query);
-  const rawForm = Array.isArray(query.form) ? query.form[0] : query.form;
+  const rawGame = queryStringValue(query.game);
+  const rawGen = queryStringValue(query.gen);
+  const rawForm = queryStringValue(query.form);
+  const parsedGen = rawGen && /^[1-9]$/.test(rawGen) ? Number(rawGen) as Generation : 9;
+  const generationContext = !rawGame || !getGame(rawGame);
+  const game = generationContext
+    ? getGamesByGen(parsedGen).find((candidate) => existsInGame(parsed, candidate))
+    : getGame(rawGame);
+  if (!game && generationContext) return { ok: true, unavailable: true, locale, parsed, entry, generation: parsedGen, rawForm };
+  if (!game) return { ok: false, locale };
+  const dex = previewContext({ game: game.id, dex: query.dex }).dex;
   const resolved = resolveForm(parsed, game, rawForm, dex);
   if (!resolved) return { ok: false, locale };
   const isForm = resolved.slug !== "base";
   const data = isForm ? formData(resolved.slug, game) : null;
-  return { ok: true, locale, parsed, entry, game, dex, query, resolved, isForm, data };
+  return { ok: true, unavailable: false, locale, parsed, entry, game, dex, query, resolved, isForm, data, generationContext };
 }
 
 export async function generateMetadata(props: RecordPageProps) {
   const result = await loadRecord(props);
   setRequestLocale(result.locale);
   if (!result.ok) return {};
+  if (result.unavailable) return { title: nameOf(result.entry.name) };
   const { entry, game, resolved, data } = result;
   const t = await getTranslations("detail");
   const title = data
@@ -114,17 +131,45 @@ export async function generateMetadata(props: RecordPageProps) {
 export default async function PreviewPokemonPage(props: RecordPageProps) {
   const result = await loadRecord(props);
   if (!result.ok) notFound();
-  const { locale, parsed, entry, game, dex, query, resolved, isForm, data } = result;
+  const { locale, parsed, entry } = result;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const back = `/pokedex?game=${game.id}&dex=${dex}`;
-  if (!existsInGame(parsed, game)) {
+  if (result.unavailable) {
+    const r = await getTranslations("preview.record");
+    const games = await getTranslations("games");
+    const types = pokemonTypesForGen(parsed, result.generation, entry.types);
+    const stats = result.generation === 1 ? statsForGen(parsed, 1) : statsForGen(parsed, result.generation);
     return (
-      <PreviewShell game={game} dex={dex} activeFormSlug={resolved.slug}>
+      <PreviewShell preserveQuery={`?gen=${result.generation}`}>
+        <section className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <PokemonContextSelector generation={result.generation} games={GAMES.map(({ id, gen }) => ({ id, gen, name: games(id) }))} contextLabel={t(`home.gen.${result.generation}`)} formQuery={result.rawForm} />
+          <p className="text-sm font-semibold text-guide-shell">{t(`home.gen.${result.generation}`)}</p>
+          <h1 className="mt-2 text-3xl font-black">{nameOf(entry.name)}</h1>
+          <p role="status" className="mt-4 max-w-2xl text-sm leading-6 text-ink-muted">{r("generationUnavailable", { gen: result.generation })}</p>
+          <p className="mt-5 font-mono text-xs text-ink-muted">{r("nationalNumberShort", { number: String(parsed).padStart(3, "0") })}</p>
+          <div className="mt-4 flex flex-wrap gap-2">{types.map((type) => <TypeBadge key={type} type={type} variant="solid" />)}</div>
+          <div className="mt-6 max-w-xl rounded-xl border border-line p-4">
+            <h2 className="mb-3 font-semibold">{r("coreStats")}</h2>
+            {stats && <StatBlock stats={stats} gen={result.generation} compact />}
+          </div>
+          <Link className="mt-6 inline-flex min-h-11 items-center rounded-lg bg-brand px-4 font-semibold text-white" href="/pokedex">← {t("detail.backToDex")}</Link>
+        </section>
+      </PreviewShell>
+    );
+  }
+  const { game, dex, query, resolved, isForm, data, generationContext } = result;
+  const rawView = queryStringValue(query.view);
+  const selectedView: DexView | undefined = rawView === "national" || rawView === "compatible" || rawView === "regional" ? rawView : undefined;
+  const viewQuery = selectedView === "national" || selectedView === "compatible" ? `&view=${selectedView}` : "";
+  const back = generationContext ? "/pokedex" : `/pokedex?game=${game.id}${selectedView === "national" ? "" : `&dex=${dex}`}${viewQuery}`;
+  if (!generationContext && !existsInGame(parsed, game)) {
+    return (
+      <PreviewShell game={game} dex={dex} view={selectedView === "national" || selectedView === "compatible" ? selectedView : "regional"} activeFormSlug={resolved.slug}>
+        <PokemonContextSelector generation={game.gen} gameId={game.id} games={GAMES.map(({ id, gen }) => ({ id, gen, name: t(`games.${id}`) }))} contextLabel={t(`games.${game.id}`)} formQuery={queryStringValue(query.form)} />
         <div className="rounded-2xl border border-line bg-surface p-10 text-center">
           <h1 className="text-2xl font-semibold">{nameOf(entry.name)}</h1>
           <div className="mt-4 flex justify-center">
-            <GameBadge game={game} dex={dex} activeFormSlug={resolved.slug} />
+            <GameBadge game={game} dex={dex} view={selectedView} activeFormSlug={resolved.slug} />
           </div>
           <p className="mt-3 text-ink-muted">
             {t("detail.notInGame", {
@@ -148,11 +193,12 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
         ? t("detail.baseFormLabel")
         : formLabel(resolved.slug, locale === "pt" ? "pt" : "en", game.id);
     return (
-      <PreviewShell game={game} dex={dex} activeFormSlug={resolved.slug}>
+      <PreviewShell game={game} dex={dex} view={selectedView === "national" || selectedView === "compatible" ? selectedView : "regional"} activeFormSlug={resolved.slug}>
+        <PokemonContextSelector generation={game.gen} gameId={game.id} games={GAMES.map(({ id, gen }) => ({ id, gen, name: t(`games.${id}`) }))} contextLabel={t(`games.${game.id}`)} formQuery={queryStringValue(query.form)} />
         <div className="rounded-2xl border border-line bg-surface p-10 text-center">
           <h1 className="text-2xl font-semibold">{nameOf(entry.name)}</h1>
           <div className="mt-4 flex justify-center">
-            <GameBadge game={game} dex={dex} activeFormSlug={resolved.slug} />
+            <GameBadge game={game} dex={dex} view={selectedView} activeFormSlug={resolved.slug} />
           </div>
           <p className="mt-3 text-ink-muted">
             {t("detail.formNotInGame", { form, game: t(`games.${game.id}`) })}
@@ -183,10 +229,10 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
       })
     : nameOf(entry.name);
   const gameDex = dexNumberForGame(game, parsed);
-  const gameNumber = gameDex?.entryNumber;
+  const gameNumber = generationContext ? undefined : gameDex?.entryNumber;
   const stats =
     data?.stats ??
-    speciesStatsOverrideForGame(parsed, game) ??
+    (!generationContext ? speciesStatsOverrideForGame(parsed, game) : null) ??
     (game.gen === 1 ? statsForGen(parsed, 1) : statsForGen(parsed, game.gen));
   const abilities = data?.abilities ?? abilitiesForGen(parsed, game.gen);
   const battle = battleFormsForGame(parsed, game, resolved.slug);
@@ -218,6 +264,9 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
     ),
   );
   const r = await getTranslations("preview.record");
+  const contextLabel = generationContext
+    ? r("generationRepresentativeLabel", { gen: game.gen, game: t(`games.${game.id}`) })
+    : t(`games.${game.id}`);
   // U6 item 6: computed here (server-only lib), handed down as plain data --
   // AbilityList/BattleFormsSection/MoveTable never import descriptions.ts
   // themselves. abilityDescriptionsForGame already returns {} for a game
@@ -244,7 +293,8 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
   );
   const moveDescriptions = tooltipTextMap(moveDescriptionsForGame(game), game, locale, (id) => t(`games.${id}`));
   return (
-    <PreviewShell game={game} dex={dex} activeFormSlug={resolved.slug}>
+    <PreviewShell game={generationContext ? undefined : game} dex={generationContext ? undefined : dex} view={selectedView === "national" || selectedView === "compatible" ? selectedView : "regional"} activeFormSlug={resolved.slug} preserveQuery={generationContext ? `?gen=${game.gen}` : undefined}>
+      <PokemonContextSelector generation={game.gen} gameId={generationContext ? undefined : game.id} games={GAMES.map(({ id, gen }) => ({ id, gen, name: t(`games.${id}`) }))} contextLabel={contextLabel} formQuery={queryStringValue(query.form)} />
       <Link
         href={back}
         className="mb-5 inline-flex min-h-11 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-semibold text-guide-shell"
@@ -257,9 +307,9 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
       >
         {[
           ["overview", r("overview")],
-          ["evolution", t("detail.evolutionTitle")],
-          ...(hasFormsSection ? [["forms", r("forms")]] : []),
-          ["moves", r("moves")],
+          ...(!generationContext ? [["evolution", t("detail.evolutionTitle")]] : []),
+          ...(!generationContext && hasFormsSection ? [["forms", r("forms")]] : []),
+          ...(!generationContext ? [["moves", r("moves")]] : []),
         ].map(([anchor, label]) => (
           <a
             key={anchor}
@@ -287,7 +337,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
                     })}
               </span>
             </div>
-            <GameBadge game={game} dex={dex} activeFormSlug={resolved.slug} align="end" />
+            {generationContext ? <span className="text-sm font-semibold text-ink-muted">{contextLabel}</span> : <GameBadge game={game} dex={dex} view={selectedView} activeFormSlug={resolved.slug} align="end" />}
           </div>
           <div className="mt-5 grid min-w-0 items-center gap-6 sm:grid-cols-[220px_minmax(0,1fr)]">
             <div className="screen flex h-56 items-center justify-center rounded-2xl">
@@ -308,12 +358,12 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
                 ))}
               </div>
               <p className="mt-5 text-sm leading-6 text-ink-muted">
-                {t(`home.gen.${game.gen}`)} · {t(`home.region.${game.region}`)}
+                {generationContext ? t(`home.gen.${game.gen}`) : <>{t(`home.gen.${game.gen}`)} · {t(`home.region.${game.region}`)}</>}
               </p>
               <HeaderDetails nationalId={parsed} formSlug={resolved.slug} />
             </div>
           </div>
-          <FlavorText nationalId={parsed} game={game} embedded />
+          {!generationContext && <FlavorText nationalId={parsed} game={game} embedded />}
         </div>
         <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
           <h2 className="text-lg font-semibold">{r("coreStats")}</h2>
@@ -380,20 +430,20 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           </div>
         </div>
       </section>
-      <ExclusivityBanner
+      {!generationContext && <ExclusivityBanner
         nationalId={parsed}
         game={game}
         formSlug={resolved.slug}
         displayName={displayName}
         locale={locale === "pt" ? "pt" : "en"}
-      />
+      />}
       <section
         id="overview"
         className="scroll-mt-24 mt-5 grid gap-5 lg:grid-cols-2"
       >
         <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
           <h2 className="text-xl font-semibold">{r("overview")}</h2>
-          {memberships.length === 0 && (
+          {!generationContext && memberships.length === 0 && (
             <p className="mt-3 text-sm leading-6 text-ink-muted">
               {t("detail.notInGameDex", {
                 name: nameOf(entry.name),
@@ -408,7 +458,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
               </span>
               <strong>#{String(parsed).padStart(3, "0")}</strong>
             </div>
-            {memberships.length > 0 && (
+            {!generationContext && memberships.length > 0 && (
               <div className="rounded-lg bg-sunken p-3 sm:col-span-2">
                 <span className="block text-xs text-ink-muted">
                   {t("detail.dexMemberships")}
@@ -417,7 +467,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
                   {memberships.map((membership) => (
                     <Link
                       key={membership.pokedex}
-                      href={`/pokedex?game=${game.id}&dex=${membership.pokedex}`}
+                      href={`/pokedex?game=${game.id}${selectedView === "national" ? "" : `&dex=${membership.pokedex}`}${viewQuery}`}
                       aria-current={
                         highlighted.has(membership.pokedex) ? "page" : undefined
                       }
@@ -441,16 +491,18 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           </div>
         )}
       </section>
-      <div id="evolution" className="scroll-mt-24">
+      {!generationContext && <div id="evolution" className="scroll-mt-24">
         <EvolutionChainView
           nationalId={parsed}
           game={game}
           activeFormSlug={resolved.slug}
           dex={dex}
+          view={selectedView === "national" || selectedView === "compatible" ? selectedView : undefined}
+          generationContext={generationContext ? game.gen : undefined}
           artwork="official"
         />
-      </div>
-      {hasFormsSection && (
+      </div>}
+      {!generationContext && hasFormsSection && (
         <section id="forms" className="scroll-mt-24">
           {availableForms.length >= 2 && (
             <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
@@ -462,7 +514,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
                   return (
                     <Link
                       key={slug}
-                      href={`/pokemon/${parsed}${gameQuery(game, dex)}${slug === "base" ? "&form=base" : `&form=${slug}`}`}
+                      href={`/pokemon/${parsed}${generationContext ? `?gen=${game.gen}` : `${selectedView === "national" ? `?game=${game.id}` : gameQuery(game, dex)}${viewQuery}`}${slug === "base" ? "&form=base" : `&form=${slug}`}`}
                       className={`flex min-h-11 min-w-0 max-w-full flex-wrap items-center rounded-lg border px-3 py-2 text-sm ${slug === resolved.slug ? "border-guide-shell bg-guide-shell text-white" : "border-line text-ink-muted"}`}
                     >
                       {slug === "base"
@@ -502,7 +554,8 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           />
         </section>
       )}
-      <section id="moves" className="scroll-mt-24">
+      {(!generationContext || existsInGame(parsed, game)) && <section id="moves" className="scroll-mt-24">
+        {generationContext && <p className="mb-3 text-sm font-semibold text-ink-muted">{t("detail.generationMoveTableLabel", { game: t(`games.${game.id}`), versionGroup: game.versionGroupName })}</p>}
         <MoveTable
           nationalId={parsed}
           game={game}
@@ -510,7 +563,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           dex={dex}
           descriptions={moveDescriptions}
         />
-      </section>
+      </section>}
     </PreviewShell>
   );
 }

@@ -1,15 +1,19 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
-import { DEX_DATA, type PokedexId } from "@/lib/dex";
+import type { PokedexId } from "@/lib/dex";
 import { pokemonTypesForGen } from "@/lib/history";
-import { primaryFormForDexInGame, formData, formLabel, formSpriteForGame, formRegistryRow } from "@/lib/forms";
+import { primaryFormForDexInGame, primaryFormForGame, formData, formLabel, formSpriteForGame, formRegistryRow } from "@/lib/forms";
 import { exclusivityForGame } from "@/lib/exclusives";
-import type { Game } from "@/lib/games";
+import { getGame } from "@/lib/games";
 import { FieldGuide } from "@/components/design-preview/FieldGuide";
 import { PreviewShell } from "@/components/design-preview/PreviewShell";
 import { GameBadge } from "@/components/design-preview/GameBadge";
 import { previewContext, type PreviewPageProps } from "@/components/design-preview/context";
 import { TradeRequirements, type TradeEntry } from "@/components/design-preview/GameHub";
+import { NATIONAL } from "@/lib/dex";
+import { AllSpeciesCatalog } from "@/components/design-preview/AllSpeciesCatalog";
+import { canonicalDexUrl, entriesForDexView, GAME_DEX_VIEWS, resolveDexView, supportsDexView, type DexView } from "@/lib/dex-views";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({ params }: PreviewPageProps) {
   setRequestLocale((await params).locale);
@@ -29,10 +33,10 @@ export async function generateMetadata({ params }: PreviewPageProps) {
 // buildFormInfo -- so the gate can extract this function's body and assert
 // it derives `formSlug` from a real primaryFormForDexInGame(...) call, with
 // no hardcoded battle-form slug literal anywhere inside it.
-function buildEntries(dex: PokedexId, game: Game, locale: string) {
-  return DEX_DATA[dex]
+function buildEntries(dex: PokedexId, game: import("@/lib/games").Game, locale: string, view: DexView = "regional") {
+  return entriesForDexView(game, view, dex)
     .map((entry) => {
-      const formSlug = primaryFormForDexInGame(entry.id, dex, game) ?? "base";
+      const formSlug = (view === "regional" ? primaryFormForDexInGame(entry.id, dex, game) : primaryFormForGame(entry.id, game)) ?? "base";
       const form = formSlug !== "base" ? formData(formSlug, game) : null;
       const officialId = form ? (formRegistryRow(formSlug)?.pokemonId ?? entry.id) : entry.id;
       const spriteFallback = form ? formSpriteForGame(formSlug, game) : null;
@@ -59,16 +63,51 @@ function buildEntries(dex: PokedexId, game: Game, locale: string) {
 export default async function PokedexPage({ params, searchParams }: PreviewPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { game, dex } = previewContext(await searchParams);
+  const query = await searchParams;
+  const hasGameContext = query.game !== undefined;
+  if (!hasGameContext) {
+    const hasViewWithoutGame = query.view !== undefined || query.dex !== undefined;
+    const t = await getTranslations("dex");
+    return <PreviewShell><AllSpeciesCatalog entries={NATIONAL} notice={hasViewWithoutGame ? t("viewRequiresGame") : undefined} /></PreviewShell>;
+  }
+  const gameId = typeof query.game === "string" ? query.game : undefined;
+  if (Array.isArray(query.game)) {
+    const t = await getTranslations("dex");
+    return <PreviewShell><p role="alert" className="rounded-xl border border-line bg-surface p-6">{t("invalidGame")}</p></PreviewShell>;
+  }
+  const game = getGame(gameId);
+  if (!game) {
+    const t = await getTranslations("dex");
+    return <PreviewShell><p role="alert" className="rounded-xl border border-line bg-surface p-6">{t("invalidGame")}</p></PreviewShell>;
+  }
+  const { dex: resolvedDex } = previewContext(query);
+  const dex = game.pokedexes.includes(resolvedDex) ? resolvedDex : game.pokedexes[0];
+  const resolution = resolveDexView(game, query.view, query.dex);
+  if (resolution.conflict || resolution.invalidDex) {
+    const correction = resolution.conflict ? "view-dex" : "dex";
+    redirect(canonicalDexUrl(locale, {
+      ...query,
+      correction,
+      ...(resolution.invalidDex ? { correctionDex: Array.isArray(query.dex) ? query.dex.join(", ") : query.dex ?? "" } : {}),
+    }, true));
+  }
+  const { view } = resolution;
+  const correction = typeof query.correction === "string" ? query.correction : undefined;
+  const contract = GAME_DEX_VIEWS[game.id];
+  const oldOrderView = contract.national.status === "present" && contract.national.kind === "old-order";
   const t = await getTranslations();
-  const entries = buildEntries(dex, game, locale);
-  const tradeEntries: TradeEntry[] = entries.flatMap((entry) => {
+  const viewNoticeKey = resolution.warning === "unsupported-national"
+    ? contract.national.status === "absent" ? "nationalAbsent" : "nationalUnverified"
+    : resolution.warning === "unsupported-compatible" ? "compatibleUnverified"
+      : resolution.warning === "invalid-view" ? "invalidView" : undefined;
+  const entries = buildEntries(dex, game, locale, view);
+  const tradeEntries: TradeEntry[] = view === "regional" ? entries.flatMap((entry) => {
     const status = exclusivityForGame(entry.id, game, entry.formSlug);
     if (status?.status !== "trade-only") return [];
     return [{ ...entry, obtainableIn: status.obtainableIn.map((id) => t(`games.${id}`)) }];
-  });
+  }) : [];
   return (
-    <PreviewShell game={game} dex={dex}>
+    <PreviewShell game={game} dex={dex} view={view}>
       <div className="mb-6 rounded-2xl border border-line bg-surface p-3">
         {/* N1 (Opus review, U7 follow-up): the removed "Pokémon index / A
             world to discover." hero card was this page's only <h1> --
@@ -76,9 +115,18 @@ export default async function PokedexPage({ params, searchParams }: PreviewPageP
             one restores a real heading without bringing back the hero
             card the user asked to remove. */}
         <h1 className="sr-only">{t("preview.guide.catalog")}</h1>
-        <GameBadge game={game} dex={dex} />
+        <GameBadge game={game} dex={dex} view={view} />
       </div>
-      {game.pokedexes.length > 1 && (
+      <nav aria-label={t("dex.viewsLabel")} className="mb-5 flex flex-wrap gap-2">
+        <Link href={`/pokedex?game=${game.id}&dex=${dex}`} aria-current={view === "regional" ? "page" : undefined} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold ${view === "regional" ? "border-guide-shell bg-guide-shell text-white" : "border-line bg-surface text-ink"}`}>{t("dex.viewRegional")}</Link>
+        {supportsDexView(game, "national") && <Link href={`/pokedex?game=${game.id}&view=national`} aria-current={view === "national" ? "page" : undefined} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold ${view === "national" ? "border-guide-shell bg-guide-shell text-white" : "border-line bg-surface text-ink"}`}>{oldOrderView ? t("dex.viewOldOrder") : t("dex.viewNational")}</Link>}
+        {supportsDexView(game, "compatible") && <Link href={`/pokedex?game=${game.id}&view=compatible`} aria-current={view === "compatible" ? "page" : undefined} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold ${view === "compatible" ? "border-guide-shell bg-guide-shell text-white" : "border-line bg-surface text-ink"}`}>{t("dex.viewCompatible")}</Link>}
+      </nav>
+      {correction === "view-dex" && <p className="mb-5 rounded-lg border border-line bg-surface p-3 text-sm text-ink-muted" role="status">{t("dex.viewOverridesDex")}</p>}
+      {correction === "dex" && <p className="mb-5 rounded-lg border border-line bg-surface p-3 text-sm text-ink-muted" role="status">{t("dex.invalidDexShown", { dex: typeof query.correctionDex === "string" ? query.correctionDex : "" })}</p>}
+      {viewNoticeKey && <p className="mb-5 rounded-lg border border-line bg-surface p-3 text-sm text-ink-muted" role="status">{t(`dex.${viewNoticeKey}`)} {t("dex.regionalShownInstead")}</p>}
+      {resolution.invalidDex && view === "regional" && <p className="mb-5 rounded-lg border border-line bg-surface p-3 text-sm text-ink-muted" role="status">{t("dex.invalidDexShown", { dex: Array.isArray(query.dex) ? query.dex.join(", ") : query.dex ?? "" })}</p>}
+      {game.pokedexes.length > 1 && view === "regional" && (
         <nav aria-label={t("dex.dexTabsLabel")} className="mb-6 flex flex-wrap gap-2">
           {game.pokedexes.map((id) => (
             <Link
@@ -93,10 +141,12 @@ export default async function PokedexPage({ params, searchParams }: PreviewPageP
         </nav>
       )}
       <FieldGuide
-        key={`${game.id}-${dex}`}
+        key={`${game.id}-${dex}-${view}`}
         entries={entries}
         gameId={game.id}
         dex={dex}
+        view={view}
+        oldOrderView={oldOrderView}
         gameName={t(`games.${game.id}`)}
         region={t(`home.region.${game.region}`)}
         // The key is required: this element is created here in the server

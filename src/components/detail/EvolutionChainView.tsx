@@ -249,6 +249,8 @@ function StageCard({
   locale,
   detailBasePath,
   dex,
+  view,
+  generationContext,
   artwork
 }: {
   stage: OverlayStage;
@@ -264,6 +266,8 @@ function StageCard({
   locale: "en" | "pt";
   detailBasePath: string;
   dex?: PokedexId;
+  view?: "national" | "compatible";
+  generationContext?: number;
   /** U1 review item 10: "official" (design-preview only) swaps the card
    * image for official artwork (species id for a base stage, the
    * stage's own form registry pokemonId otherwise), falling back to the
@@ -311,8 +315,9 @@ function StageCard({
   // -- `formSlug` for those is always "base" or the sole form a plain
   // form-gated pair resolves to, exactly the destination the card
   // already shows).
-  const query = new URLSearchParams({ game: game.id });
-  if (dex) query.set("dex", dex);
+  const query = new URLSearchParams(generationContext ? { gen: String(generationContext) } : { game: game.id });
+  if (!generationContext && dex) query.set("dex", dex);
+  if (!generationContext && view) query.set("view", view);
   if (stage.formSlug !== "base") query.set("form", stage.formSlug);
   const href = `${detailBasePath}/${stage.speciesId}?${query.toString()}`;
 
@@ -329,6 +334,8 @@ export function EvolutionChainView({
   activeFormSlug,
   detailBasePath = "/pokemon",
   dex,
+  view,
+  generationContext,
   artwork = "sprite"
 }: {
   nationalId: number;
@@ -340,6 +347,8 @@ export function EvolutionChainView({
   activeFormSlug: string;
   detailBasePath?: string;
   dex?: PokedexId;
+  view?: "national" | "compatible";
+  generationContext?: number;
   /** U1 review item 10: design-preview-only switch to official artwork
    * cards (falls back to the game sprite on load error). Defaults to
    * "sprite" -- production's pre-existing behaviour, unchanged. */
@@ -460,6 +469,8 @@ export function EvolutionChainView({
                     locale={locale}
                     detailBasePath={detailBasePath}
                     dex={dex}
+                    view={view}
+                    generationContext={generationContext}
                     artwork={artwork}
                   />
                 </div>

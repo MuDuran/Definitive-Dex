@@ -118,6 +118,20 @@
     "prev": "Anterior",
     "next": "Próxima",
     "dexTabsLabel": "Pokédex Regional",
+    "viewsLabel": "Visualizações da Pokédex",
+    "viewRegional": "Regional",
+    "viewNational": "Pokédex Nacional",
+    "viewOldOrder": "Ordem antiga da Pokédex",
+    "viewCompatible": "Espécies compatíveis",
+    "viewRequiresGame": "Escolha um jogo para usar uma visualização da Pokédex do jogo. O catálogo de todas as espécies aparece abaixo.",
+    "invalidGame": "A seleção de jogo é inválida. Escolha um único jogo para abrir sua Pokédex.",
+    "nationalAbsent": "Este jogo não inclui uma Pokédex Nacional oficial.",
+    "nationalUnverified": "O suporte a uma Pokédex Nacional oficial ainda não foi verificado para este título.",
+    "compatibleUnverified": "O limite de espécies compatíveis deste título ainda não foi verificado.",
+    "invalidView": "A visualização da Pokédex solicitada não é reconhecida.",
+    "regionalShownInstead": "Exibindo a visualização regional.",
+    "viewOverridesDex": "A visualização Nacional ou Compatíveis selecionada tem prioridade sobre o parâmetro de dex regional.",
+    "invalidDexShown": "A Pokédex regional “{dex}” solicitada não pertence a este jogo. Exibindo a Pokédex regional padrão.",
     "headingNamed": "Pokédex de {name}",
     "headingRegion": "Pokédex de {region}",
     "names": {
@@ -183,6 +197,7 @@
     "noEvolution": "Não evolui neste jogo.",
     "movesTitle": "Movimentos",
     "movesGameNote": "Movimentos como aprendidos em {game}",
+    "generationMoveTableLabel": "Movimentos representativos · grupo de versões de {game} ({versionGroup})",
     "flavorTitle": "Registro da Pokédex",
     "flavorEnglishOnly": "O texto oficial da Pokédex para este jogo existe apenas em inglês.",
     "flavorVersionFallback": "Não existe registro da Pokédex de {game} na PokeAPI para esta espécie; exibindo o registro de {version}.",
@@ -466,6 +481,30 @@
     "quirky": "Quirky"
   },
   "preview": {
+    "homeHub": {
+      "title": "Seu guia de campo Pokémon",
+      "subtitle": "Explore as espécies, jogos, movimentos e combinações de tipos de cada aventura.",
+      "open": "Explorar",
+      "pokemon": { "title": "Todos os Pokémon", "description": "Consulte todas as espécies disponíveis em ordem nacional." },
+      "games": { "title": "Jogos", "description": "Escolha um jogo e explore sua Pokédex e ferramentas." },
+      "moves": { "title": "Movimentos", "description": "Busque movimentos e os Pokémon que os aprendem." },
+      "weakness": { "title": "Tabela de fraquezas", "description": "Compare as combinações defensivas por geração." }
+    },
+    "moveDirectory": {
+      "eyebrow": "DIRETÓRIO DE MOVIMENTOS",
+      "title": "Explore movimentos",
+      "gameSubtitle": "Dados e Pokémon que aprendem movimentos em {game}.",
+      "generationSubtitle": "Geração {gen} representada por {versionGroup}; os dados ficam neste grupo de versões.",
+      "context": "Filtros de contexto e método",
+      "generation": "Geração",
+      "game": "Jogo / grupo de versões",
+      "representativeGame": "Jogo representativo desta geração",
+      "generationOption": "Geração {gen}",
+      "method": "Método de aprendizado",
+      "active": "Grupo de versões ativo: {versionGroup} ({context})",
+      "representativeActive": "Grupo de versões representativo: {versionGroup} (usando {context})",
+      "methods": { "all": "Todos os métodos", "level-up": "Por nível", "machine": "Máquina", "tutor": "Tutor", "egg": "Movimentos de ovo" }
+    },
     "shell": {
       "fieldGuide": "Guia de campo",
       "currentGame": "Jogo atual",
@@ -573,6 +612,28 @@
       "note": "Elas permanecem na Pokédex regional para você acompanhar a lista completa. Algumas entradas podem ser completadas evoluindo uma pré-evolução recebida por troca.",
       "tradeFrom": "Trocar de"
     },
+    "allSpecies": {
+      "eyebrow": "ÍNDICE NACIONAL DE ESPÉCIES",
+      "title": "Todos os Pokémon em um catálogo.",
+      "description": "Consulte as espécies disponíveis em ordem nacional, sem depender da Pokédex regional de um jogo específico.",
+      "search": "Buscar por nome ou número nacional",
+      "type": "Filtrar por tipo",
+      "allTypes": "Todos os tipos",
+      "count": "{count} espécies",
+      "empty": "Nenhuma espécie corresponde aos filtros.",
+      "view": "Ver",
+      "pagination": "Páginas do catálogo",
+      "previous": "Anterior",
+      "next": "Próxima",
+      "page": "Página {page} de {pages}",
+      "context": "Contexto do Pokémon",
+      "generation": "Geração ou jogo",
+      "game": "Jogo/grupo de versões",
+      "representative": "Jogo representativo (contexto da geração)",
+        "generationOption": "Geração {gen} (jogo representativo)",
+        "activeContext": "Contexto ativo: {context}",
+        "nationalViewUnavailable": "A visualização da Pokédex nacional para {game} ainda não está disponível. Exibindo o índice de todas as espécies."
+    },
     "guide": {
       "catalog": "Índice Pokémon",
       "search": "Buscar por nome ou número",
@@ -619,7 +680,10 @@
     "weakness": {
       "eyebrow": "ANÁLISE DE TIPOS",
       "title": "Conheça a tabela de tipos.",
-      "subtitle": "Escolha os tipos do defensor. Os multiplicadores seguem a geração do jogo selecionado e consideram apenas tipos, sem habilidades, itens ou efeitos de batalha.",
+      "subtitle": "Escolha os tipos do defensor. Os multiplicadores seguem a geração selecionada ou a geração do jogo ativo e consideram apenas tipos, sem habilidades, itens ou efeitos de batalha.",
+      "generationLabel": "Geração da tabela",
+      "generationOption": "Geração {gen}",
+      "generationContext": "Tabela independente · Geração {gen}",
       "primaryType": "Tipo principal",
       "secondaryType": "Segundo tipo",
       "none": "Nenhum",
@@ -654,7 +718,9 @@
       "moves": "Movimentos",
       "nationalNumber": "Número nacional",
       "nationalNumberShort": "Nacional nº{number}",
-      "artworkUnavailable": "Arte indisponível"
+      "artworkUnavailable": "Arte indisponível",
+      "generationRepresentativeLabel": "Geração {gen} · Jogo representativo: {game}",
+      "generationUnavailable": "Nenhum jogo compatível da Geração {gen} inclui este Pokémon. Esta página mostra apenas seus tipos e atributos da geração."
     },
     "move": {
       "eyebrow": "APRENDIZES DO MOVIMENTO",

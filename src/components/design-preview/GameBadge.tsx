@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/routing";
 import type { Game } from "@/lib/games";
 import { pairSiblingsOf } from "@/lib/game-pairs";
 import type { PokedexId } from "@/lib/dex";
+import type { DexView } from "@/lib/dex-views";
 
 // Same extension rule GameCatalog.tsx's own Cover uses (duplicated, not
 // shared -- a five-entry Set literal isn't worth a module for two
@@ -27,12 +29,14 @@ const JPG_COVER_GAMES = new Set(["emerald", "diamond", "pearl", "heartgold", "so
 export function GameBadge({
   game,
   dex,
+  view,
   activeFormSlug,
   align = "start",
   className = "",
 }: {
   game: Game;
   dex: PokedexId;
+  view?: DexView;
   activeFormSlug?: string;
   align?: "start" | "end";
   className?: string;
@@ -42,8 +46,11 @@ export function GameBadge({
   const home = useTranslations("home");
   const p = useTranslations("preview.shell");
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const siblings = pairSiblingsOf(game);
   const formSuffix = activeFormSlug && activeFormSlug !== "base" ? `&form=${activeFormSlug}` : "";
+  const method = pathname === "/moves" || pathname.startsWith("/moves/") ? searchParams.get("method") : null;
+  const methodSuffix = method && ["level-up", "machine", "tutor", "egg"].includes(method) ? `&method=${method}` : "";
   const extension = JPG_COVER_GAMES.has(game.id) ? "jpg" : "png";
 
   return (
@@ -121,10 +128,11 @@ export function GameBadge({
             {siblings.map((sibling) => {
               const active = sibling.id === game.id;
               const siblingDex = sibling.pokedexes.includes(dex) ? dex : sibling.pokedexes[0];
+              const dexQuery = view === "national" ? "" : `&dex=${siblingDex}`;
               return (
                 <Link
                   key={sibling.id}
-                  href={`${pathname}?game=${sibling.id}&dex=${siblingDex}${formSuffix}`}
+                  href={`${pathname}?game=${sibling.id}${dexQuery}${view && view !== "regional" ? `&view=${view}` : ""}${formSuffix}${methodSuffix}`}
                   aria-current={active ? "page" : undefined}
                   className={`flex min-h-11 items-center rounded-md px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
                 >
@@ -135,7 +143,7 @@ export function GameBadge({
           </div>
         )}
         <Link
-          href="/"
+          href="/games"
           className="flex min-h-11 shrink-0 items-center rounded-lg border border-guide-shell bg-guide-shell px-4 text-sm font-bold text-white shadow-sm hover:bg-guide-shell-dark"
         >
           {p("changeGame")}

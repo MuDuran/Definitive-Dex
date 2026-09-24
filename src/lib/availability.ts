@@ -67,6 +67,10 @@ export function availableSpeciesIdsForGame(game: Game): ReadonlySet<number> {
   if (rule?.kind === "curated") return CURATED[rule.dataset];
   if (rule?.kind === "dex-union") return dexUnion(game);
   if (rule?.kind === "national-cap") return nationalCapSpecies(rule.max);
+  // Closed regional rosters are genuine compatibility boundaries. Most
+  // regional dexes merely omit compatible species, so this only applies to
+  // titles explicitly marked closed (currently Let's Go).
+  if (game.closedDex) return dexUnion(game);
   return generationSpecies(game.gen);
 }
 

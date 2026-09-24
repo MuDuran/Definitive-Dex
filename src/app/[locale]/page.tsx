@@ -1,22 +1,19 @@
-import { setRequestLocale } from "next-intl/server";
-import { GAME_GROUPS } from "@/lib/game-pairs";
-import { DEX_DATA } from "@/lib/dex";
-import { GameCatalog } from "@/components/design-preview/GameCatalog";
-import { PreviewShell } from "@/components/design-preview/PreviewShell";
-import { previewContext, type PreviewPageProps } from "@/components/design-preview/context";
+import { setRequestLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/routing";
+import type { PreviewPageProps } from "@/components/design-preview/context";
 
-// D4 (implementer's call): no generateMetadata override here -- the home
-// page falls back to the root layout's default title ("Pokédex"), same in
-// both locales.
-export default async function GamesPage({ params, searchParams }: PreviewPageProps) {
+export default async function HomePage({ params }: PreviewPageProps) {
   setRequestLocale((await params).locale);
-  const { game, dex } = previewContext(await searchParams);
-  // U4 (feedback item 3): one summary per version-group pair, not per
-  // game -- see game-pairs.ts. A group's games share pokedexes, so its
-  // first member's own dex/pokedex count describe the whole group.
-  const games = GAME_GROUPS.map((group) => {
-    const primary = group.games[0];
-    return { id: group.id, gameIds: group.games.map((item) => item.id), gen: group.gen, region: group.region, dex: primary.pokedexes[0], count: DEX_DATA[primary.pokedexes[0]].length, dexCount: primary.pokedexes.length };
-  });
-  return <PreviewShell game={game} dex={dex}><GameCatalog games={games} /></PreviewShell>;
+  const p = await getTranslations("preview.homeHub");
+  const common = await getTranslations("common");
+  const cards = [
+    { key: "pokemon", href: "/pokedex", mark: "№" },
+    { key: "games", href: "/games", mark: "◈" },
+    { key: "moves", href: "/moves", mark: "✦" },
+    { key: "weakness", href: "/type-chart?gen=9", mark: "◉" },
+  ] as const;
+  return <main className="design-preview min-h-[70vh] text-ink"><section className="mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-16">
+    <div className="mb-8 rounded-3xl border border-line bg-surface p-7 sm:p-10"><p className="text-xs font-bold uppercase tracking-[0.2em] text-guide-shell">{common("brand")}</p><h1 className="mt-3 text-4xl font-black tracking-tight sm:text-6xl">{p("title")}</h1><p className="mt-4 max-w-2xl text-base leading-7 text-ink-muted">{p("subtitle")}</p></div>
+    <div className="grid gap-4 sm:grid-cols-2">{cards.map((card) => <Link key={card.key} href={card.href} className="group flex min-h-48 items-center gap-6 rounded-2xl border border-line bg-surface p-6 transition hover:border-guide-shell hover:shadow-lg sm:min-h-56 sm:p-8"><span aria-hidden="true" className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-sunken text-3xl font-black text-guide-shell sm:h-20 sm:w-20 sm:text-4xl">{card.mark}</span><span><span className="block text-2xl font-bold tracking-tight sm:text-3xl">{p(`${card.key}.title`)}</span><span className="mt-2 block text-sm leading-6 text-ink-muted">{p(`${card.key}.description`)}</span><span className="mt-4 block text-sm font-semibold text-guide-shell">{p("open")} →</span></span></Link>)}</div>
+  </section></main>;
 }

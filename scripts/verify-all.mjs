@@ -32,6 +32,7 @@ const GATES = [
   "type-chart",
   "capabilities",
   "dex-routing",
+  "dex-views",
   "availability",
   "seeders",
   "forms",
@@ -51,6 +52,11 @@ const GATE_NODE_ARGS = {
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
   ],
   "availability": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  "dex-views": [
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href

@@ -121,8 +121,12 @@ export default async function MoveLearnersPage(props: MovePageProps) {
   const description = tooltipText(moveDescription(move, game), game, locale, (id) => t(`games.${id}`));
 
   const rows = await learnersForMove(move, game);
+  const methodQuery = (await props.searchParams).method;
+  const rawMethod = typeof methodQuery === "string" ? methodQuery : undefined;
+  const selectedMethod = rawMethod && ["level-up", "machine", "tutor", "egg"].includes(rawMethod) ? rawMethod : undefined;
   const grouped = new Map<LearnMethod, LearnerRow[]>();
   for (const row of rows) {
+    if (selectedMethod && row.method !== selectedMethod) continue;
     if (!grouped.has(row.method)) grouped.set(row.method, []);
     grouped.get(row.method)!.push(row);
   }
@@ -134,7 +138,7 @@ export default async function MoveLearnersPage(props: MovePageProps) {
   // "legends-za" entry), so this single call covers both branches; no
   // isRealtime split needed here.
   const machine = machineForMove(move, game.id);
-  const back = `/moves?game=${game.id}&dex=${dex}`;
+  const back = `/moves?game=${game.id}&dex=${dex}${selectedMethod ? `&method=${selectedMethod}` : ""}`;
   const gameName = t(`games.${game.id}`);
 
   function methodLabel(method: LearnMethod): string {
@@ -149,7 +153,7 @@ export default async function MoveLearnersPage(props: MovePageProps) {
   }
 
   return (
-    <PreviewShell game={game} dex={dex}>
+    <PreviewShell game={game} dex={dex} preserveQuery={`?game=${game.id}&dex=${dex}${selectedMethod ? `&method=${selectedMethod}` : ""}`}>
       <Link
         href={back}
         className="mb-5 inline-flex min-h-11 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-semibold text-guide-shell"
