@@ -34,6 +34,7 @@
     "verify:seeders": "node scripts/verify-seeders.mjs",
     "verify:all": "node scripts/verify-all.mjs",
     "verify:offline": "node scripts/verify-all.mjs --offline",
+    "verify:hub-routes": "node scripts/verify-hub-routes.mjs",
     "seed:sprites": "node scripts/seed-sprites.mjs",
     "verify:dex": "node scripts/verify-dex.mjs",
     "verify:sprites": "node scripts/verify-sprites.mjs",

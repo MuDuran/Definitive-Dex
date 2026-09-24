@@ -1,7 +1,94 @@
 # Handoff — Generation-Accurate Pokédex
 
-Status as of 2026-09-15. Branch `main` is at `6303fc3` plus this docs
-commit, **M17b** (Gen VI Fairy retype completeness fix — the four
+Status as of 2026-09-24. Branch `main` is at `fb51e68`
+(`feat(ui): Primedex Field Console homepage`), pushed, and deployed to
+production — see the **Post-deployment record (2026-09-24)** below for the
+evidence measured live during this docs pass.
+
+**What ships today.** Generations I–IX across 38 games, every data surface
+resolved to the selected game's generation. The localized first page
+(`/en`, `/pt`) is the **Primedex Field Console**: a home-specific masthead,
+a specimen screen, and four permanent tool panels — All Pokémon, Games,
+Moves, Weakness Chart. The game catalog that used to be the first page
+moved to `/games`. `/pokedex` is now two pages in one: with no `?game` it
+is the national all-species catalog; with a game it is that game's
+Regional / National / Compatible dex views, each enabled per title only
+where `docs/GAME-DEX-SOURCES.md` records evidence for it. `/moves`,
+`/moves/[move]`, `/pokemon/[id]` and `/type-chart` all accept a
+generation-only context (`?gen=`) as well as a game one.
+
+**Gates, re-measured live 2026-09-24 for this docs pass.**
+`npm run verify:offline` is green: its closing line is exactly
+`All 21 gates passed.` (that string, verbatim — the runner never prints a
+"21/21" or a grand total, so do not grep for either). The **21,539** total
+below is a **hand-sum**, computed by this docs pass, not a figure any tool
+emits. Per gate, in `scripts/verify-all.mjs`
+order (skips in parentheses where the gate reports them): `history` 2 (4),
+`dex` 201 (27), `sprites` 139 (4), `stats` 54 (11), `abilities` 19 (7),
+`moves` 224 (2), `learnsets` 69 (2), `learnset-index` 370 (1),
+`descriptions` 416 (1), `evolution` 28 (8), `tms` 417 (6), `type-chart`
+234 (0), `capabilities` 772 (0), `dex-routing` 1005 (0), `dex-views` 39,
+`availability` 138, `seeders` 411 (0), `forms` 67, `form-availability`
+220 (4), `exclusives` 211 (4), `preview` 16,503. Each figure was taken
+from that gate's own summary line by running all 21 individually with
+`--offline`, then summed — the `verify-all.mjs` runner prints only a
+PASS/FAIL/timing table plus that one closing line, so any grand total in
+this file is a hand-sum of the 21 gate lines and must be re-summed, never
+copied. Four gates print non-standard summaries and
+report no skip count: `dex-views` (`39 dex-view checks passed.`), `forms`
+(`67 checks run, 0 failed.`), `availability` (`138 checks run`) and
+`preview` (`16503 checks run (offline)`). `npm run lint`, `npx tsc
+--noEmit`, `npm run build` (**17/17 static pages**; `/en` and `/pt` are
+the two `●` SSG routes, prerendered as static HTML) and `git diff --check`
+are all green, re-run live 2026-09-24. Separately, **`npm run
+verify:hub-routes` is a 22nd *script* but not a 22nd *gate*** — it is a
+runtime smoke test that requires a live server and is deliberately kept
+out of `verify:all`; in this same pass it passed **42/42 runtime route
+checks** against production. The automated gate count is **21**, and
+stays 21. See "Runtime route smoke test" under "Remaining work" below
+before you quote 22 anywhere.
+
+**The UI revamp, newest first.** **U10 — Primedex Field Console homepage**
+(`fb51e68`, 2026-09-24), **U9 — Primedex hub and game National Dex views**
+(`bcf0ac6`, 2026-09-24) and **U8 — Primedex branding and clearer game
+selection** (`26aa024`, 2026-09-23) are the three most recent; each has its
+own section below. Before them, all shipped and all written up below:
+U7 (game badge in every page header, library breadcrumb fix), U6 (game
+badge, official type/category icons, ability/move tooltips), U5 (move →
+Pokémon index), U4 and U2b (both written up inside the U2 section rather
+than as headings of their own), U2, U1.
+
+**Reading rule for every gate count below this point.** Each `## U…` and
+`## M…` section records the gates *as measured on that section's own
+date*, and the runner has grown over time — 17 gates through M18, 18 at
+U1 (`preview`), 19 at U5 (`learnset-index`), 20 at U6 (`descriptions`),
+21 at U9 (`dex-views`). So "18/18 gates", "19/19 gates" and "20/20 gates" all
+appear below and are all correct *for their date*; none of them is the
+current number. The current number is the 21-gate, 21,539-check tally at
+the top of this section, and it is the only one to quote.
+
+**U3 is still open, and none of U8/U9/U10 closed any part of it** —
+verified on the current tree 2026-09-24: the old components
+(`Header`, `GenNav`, `GameSelector`, `DexTabs`, `LocaleSwitcher`,
+`DexGrid`, `PokemonCard`, `gen/TmList`, `lib/use-game-context`,
+`detail/PokemonDetail`) are all still on disk; their orphaned message keys
+(`home.title`, `nav.*`, `genPage.*`, `movesPage.*`, `typeChart.title`,
+`common.artworkCredit`) are all still in both catalogs;
+`public/background-wallpaper.{jpg,webp}` and the `body::before` rule that
+downloads them are still shipped; and the `preview`/`design-preview`
+identifiers, CSS scope class and gate name are unchanged. U9 in fact
+*enlarged* U3's rename surface, adding a tenth file
+(`AllSpeciesCatalog.tsx`) to `src/components/design-preview/`, which now
+holds 9 `.tsx` components plus `context.ts`; U10 went
+the other way and put its five new components under `src/components/home/`,
+outside that namespace entirely. See "Remaining work" below.
+
+**Milestone history — the data layer, through 2026-09-15.** Everything from
+here to the end of this section is the record as measured on its own date.
+Those gate counts and totals are historical: the gate list has since grown
+from 17 to 21 and the current figures are the ones above. At `6303fc3` plus
+its own docs commit, the data milestones that had landed were
+**M17b** (Gen VI Fairy retype completeness fix — the four
 missing rows for Mime Jr. #439, Togekiss #468, Cottonee #546, Whimsicott
 #547 are now committed to `src/data/history/type-changes.json`, and
 `scripts/verify-history.mjs` gained a two-way completeness sweep against
@@ -127,24 +214,45 @@ correctly — the fix is that a *future* re-seed no longer regresses either.
 Sapphire were split into two independently selectable games at M17-A
 (`?game=ruby-sapphire` still resolves to Ruby as a documented legacy
 alias); Scarlet, Violet and Legends: Z-A shipped at M15. **Phase 2 is
-complete. The UI revamp is in progress** — U1, U2, U2b and U4 have
-shipped; U3 (deleting the old components/hook, their now-orphaned message
-keys, and renaming the `preview`/`design-preview` identifiers/CSS-scope/
-gate) is still open (see "Remaining work" below). U4's eight-item feedback
-pass (paired-game grouping/toggle, "Type chart" rename, the TM/HM Category
-column, the record page's embedded Pokédex entry, and finishing the
-type-icon draft) is above. **U5 (move → Pokémon index) has shipped**
-(2026-09-18, Fable-planned, Part A data layer + Part B UI — see the "U5 —
-Move → Pokémon index" section below); U3 (deleting the old components/
-hook, their now-orphaned message keys, and renaming the `preview`/
-`design-preview` identifiers/CSS-scope/gate) remains the next open item
-(see "Remaining work" below).
+complete. The UI revamp is in progress** — U1, U2, U2b, U4, U5, U6, U7,
+U8, U9 and U10 have all shipped and are all written up below (U2b and U4
+inside the U2 section; the rest as headings of their own). U3
+(deleting the old components/hook, their now-orphaned message keys, and
+renaming the `preview`/`design-preview` identifiers/CSS-scope/gate) is
+still open and is now the oldest open UI item; the U8/U9/U10 run did not
+touch any part of it (see the U3 paragraph in the status block above, and
+"Remaining work" below). U4's eight-item feedback pass (paired-game
+grouping/toggle, "Type chart" rename, the TM/HM Category column, the
+record page's embedded Pokédex entry, and finishing the type-icon draft)
+is above; **U5 (move → Pokémon index)** shipped 2026-09-18, Fable-planned,
+Part A data layer + Part B UI — see the "U5 — Move → Pokémon index"
+section below.
 
 **Note on production verification:** the first spot-check after a push can
 hit the *previous* deployment with `Age: 0` and no cache header to give it
 away — it looked briefly like the caveat banner had failed to render.
 Re-check before investigating, or confirm the deployment's commit sha
 first.
+
+**Post-deployment record (2026-09-24):** `main` is at `fb51e68` and the
+public production alias <https://definitive-dex.vercel.app> serves the
+Primedex Field Console homepage. Measured live during this docs pass, with
+`curl`: `/en` and `/pt` both return **HTTP 200** from Vercel region `gru1`
+(`X-Vercel-Id: gru1::mhnct-1790225249486-882188f01b6d` and
+`gru1::xkhwn-1790225261087-a1584e1c1f3b`), both carry
+`X-Nextjs-Prerender: 1` — the same static prerender the local build
+reports as `●` for exactly those two routes — and both bodies contain the
+`home-console` and `home-masthead` class names that exist only in U10's
+CSS and markup, plus the "Primedex" wordmark and all four tool-panel
+titles: "All Pokémon", "Games", "Moves", "Weakness Chart", with "Start
+here" and "Specimen" on `/en`, and "Todos os Pokémon", "Ferramentas do
+site", "Comece aqui", "Espécime" on `/pt`. Two honest caveats. First, as
+the 2026-09-12 record below already warns, public unauthenticated evidence
+does not prove which commit SHA the alias serves — it proves the deployed
+homepage is the U10 one, nothing stronger. Second, the `/en` response came
+back with `Age: 797`, i.e. a cached hit rather than a fresh render, so it
+attests to the deployed artifact, not to a live re-render at the moment of
+the check.
 
 **Post-deployment record (2026-09-12):** M13 is on `main` at commit `66ad9d5`.
 The public production alias <https://definitive-dex.vercel.app> returned HTTP
@@ -1436,6 +1544,312 @@ re-verified fresh-tab in both locales with the measured table above, plus
 `/en/pokedex?game=sword&dex=galar` (h1 present), `/en/pokemon/25?game=
 red&dex=kanto` (N3, no duplicated name) — consoles clean throughout.
 
+## U8 — Primedex branding and clearer game selection (`26aa024`, 2026-09-23)
+
+The first of the three "Primedex" commits, and the smallest: 7 files, +47
+/ −26. It renames the product and makes the shell's game control read as a
+control rather than as decoration. No route, no data and no gate list
+changed here.
+
+**The name.** `common.brand` goes "Pokédex" → "Primedex" in both
+`messages/en.json` and `messages/pt.json`, and
+`src/app/[locale]/layout.tsx`'s `metadata.title` goes
+`{default: "Pokédex", template: "%s | Pokédex"}` →
+`{default: "Primedex", template: "%s | Primedex"}`. The wordmark gets its
+own face: `Chakra_Petch` (weight 700, latin subset) is added to the
+existing `next/font/google` imports in the same layout, exposed as
+`--font-chakra-petch` on `<html>` alongside the two Geist variables, and
+consumed by exactly one new rule in `src/app/globals.css` —
+`.brand-wordmark { font-family: var(--font-chakra-petch), var(--font-geist-sans), sans-serif; font-weight: 700; letter-spacing: -0.025em; }`.
+That rule is the only place the new face is referenced, so nothing else on
+the site changed typeface.
+
+**The masthead.** `PreviewShell.tsx`'s left-hand mark was a drawn
+pokeball (nested `<span>`s: a bordered circle, an inner accent disc, a
+white pip) plus three decorative colour dots. Both are gone. In their
+place, two stacked `next/image`s in one `relative` box: Primeape's
+official artwork (`raw.githubusercontent.com/PokeAPI/sprites/.../official-artwork/57.png`,
+already allow-listed in `next.config.ts`) bottom-left, and
+`/pokedex-devices/frlg.png` bottom-right at `z-10`. The wordmark itself
+stops being the hardcoded `POKÉDEX` + accent-coloured full stop and
+becomes `{common("brand")}` in `.brand-wordmark`, so the name now lives in
+the message catalogs rather than in JSX. Padding and tracking gained
+small-screen steps (`px-4 py-4 … sm:px-8 sm:py-5`, `text-[1.3rem]
+sm:text-2xl`, `tracking-[0.16em] sm:tracking-[0.2em]`) because the
+artwork mark is physically larger than the drawn one it replaced.
+
+**The game control.** This is the substance of the commit's "clearer game
+selection". `GameBadge.tsx` gains one new line above the game name — an
+eyebrow reading `preview.shell.currentGame` ("Current game" / "Jogo
+atual"), the **only** new i18n key in this commit (584 → 585 leaf keys in
+each catalog, nothing removed). The badge shell restyles from
+`border-line-strong bg-surface p-2` to
+`border-guide-shell/40 bg-brand-soft/60 p-3 shadow-sm`, so it reads as a
+tinted panel rather than another neutral card. The version-pill group
+gains `min-w-0 max-w-full flex-wrap items-center` and switches to
+`bg-surface-solid` (it sits on the tinted background now, so the
+translucent `bg-surface` token no longer gave it enough separation). And
+"Change game" stops being a bordered ghost link and becomes a filled
+primary button: `border-guide-shell bg-guide-shell px-4 text-sm font-bold
+text-white shadow-sm hover:bg-guide-shell-dark`. The `min-h-11` target
+size, the `aria-current` pills, the `role="group"` +
+`preview.shell.selectedGame` labelling and the U7 follow-up's flex-wrap
+mechanics are all untouched — this is a paint change over U7's layout, not
+a re-layout.
+
+**Gate.** One check in `scripts/verify-preview.mjs` was tightened rather
+than added: "GameBadge.tsx links to / (preview.shell.changeGame)" used to
+be a loose proximity regex (`/href="\/"[\s\S]{0,200}?changeGame/`), which
+the restyle's longer `className` string would have broken for the wrong
+reason. It now matches the real element —
+`/<Link\s+href="\/"[\s\S]{0,1000}?\{p\("changeGame"\)\}[\s\S]{0,100}?<\/Link>/`
+— so it is pinned to the link's structure instead of to how many
+characters of Tailwind sit between the href and the label. (U9 then
+re-pointed this same check at `/games`; see below.)
+
+**Not measured here.** This docs pass measured the gates at `fb51e68`
+only. No gate total is recorded for the tree at `26aa024` itself, and
+none should be invented; the current figures are in the status block at
+the top of this file.
+
+## U9 — Primedex hub and game National Dex views (`bcf0ac6`, 2026-09-24)
+
+The largest of the three: 33 files, +1,483 / −170, planned in its own
+Fable plan file at `docs/PRIMEDEX-HUB-PLAN.md` (Phases 0 and 5 of that
+plan, implemented in part — the plan itself says so in its status line).
+This is the commit that adds the **21st gate**, so every "20/20 gates"
+figure in the U6/U7 sections above is historical from here on.
+
+**Phase 0: the evidence, then the contract.** The rule this milestone is
+built on is that a National Dex tab may not be synthesised from a
+generation cap or an availability union — it has to be a title-level
+claim with a citation. So the evidence landed first, as
+`docs/GAME-DEX-SOURCES.md` (a per-title matrix, checked 2026-09-23,
+citing Bulbapedia's `Nat_dex` sections plus the PokeAPI per-dex endpoints
+and pokemondb unobtainable rosters used as membership inputs), and
+`docs/DATA-SOURCES.md` gained a "Title-level game Pokédex views (Phase
+0/5)" section pointing at it. `src/lib/dex-views.ts` (133 lines) is that
+matrix's executable half: `GAME_DEX_VIEWS` is a `Record<GameId,
+GameDexViewContract>` built from `GAMES`, where each title carries its
+regional dexes with counts, a `NationalView` that is `present`
+(`kind: "national" | "old-order"`, with a `max`), `absent` or
+`unverified`, and a `CompatibleView` that is `verified` (with a named
+release boundary) or `unverified`. Every non-`unverified` state carries
+`ViewEvidence[]` — url, section, `checked: "2026-09-23"`, boundary — so
+the citation travels with the data rather than living only in the doc.
+
+Measured against the current tree by importing the contract directly: of
+the **38** registered games, **23** expose a National tab — **20** with a
+numbered catalog (Gen III 1–386; Gen IV and BDSP 1–493; Gen V 1–649; Gen
+VI 1–721) and **3** with Gen II's separately-labelled Old Pokédex order
+(1–251) — **15** are `absent`, and **0** are left `unverified`.
+**13** titles have a `verified` Compatible roster (Let's Go's 153-species
+set, Sun/Moon's #802 and USUM's #807 ceilings, Sword/Shield's
+post-Crown-Tundra and Scarlet/Violet's post-Indigo-Disk snapshots, BDSP
+1–493, and Legends: Arceus's closed Hisui union); the other **25** are
+`unverified` and therefore never offered. Gen I deliberately shows one
+Kanto list and no duplicate National tab.
+
+**Phase 5: the views themselves.** `resolveDexView()` encodes the
+precedence rules — a valid `view` beats `dex`; an unsupported
+`view=national`/`view=compatible` falls back to regional and names why
+(`nationalAbsent` / `nationalUnverified` / `compatibleUnverified`); an
+unrecognised `view` is `invalid-view`. `pokedex/page.tsx` acts on that
+with a replace-style canonical redirect through `canonicalDexUrl()`,
+which strips the conflicting/foreign `dex` and carries a one-shot
+`correction` (and `correctionDex`) marker so the landing page can explain
+what it changed instead of silently rewriting the user's URL.
+`entriesForDexView()` supplies the rows: regional reads `DEX_DATA[dexId]`
+unchanged; National materialises `1..max` against `NATIONAL` (or
+`NATIONAL.slice(0, 251)` for old-order); Compatible reads
+`availableSpeciesIdsForGame(game)`. `buildEntries` had to become
+view-aware too — under a National/Compatible view there is no regional
+dex to resolve a form against, so it switches from
+`primaryFormForDexInGame` to `primaryFormForGame`. Acquisition UI
+(`TradeRequirements`, the exclusivity chips) is restricted to the regional
+view on purpose: "listed in the numbered catalog" and "obtainable here"
+are different claims, and only the regional view is sourced for the
+second.
+
+**Two data corrections fell out of the audit.** `src/lib/games.ts` gives
+Sun/Moon `availability: {kind: "national-cap", max: 802}` and Ultra
+Sun/Ultra Moon `max: 807` — previously they fell through to the
+generation-wide default, which is the exact "generation cap masquerading
+as a title fact" the plan forbids. `src/lib/availability.ts` gains a
+`game.closedDex` branch ahead of that default, because a regional dex
+that merely *omits* species is not a compatibility boundary, while a
+genuinely closed roster (currently only Let's Go) is. The
+`form-availability` regression fixture
+(`forms-for-game-snapshot-2026-09-15.json`) was refreshed on 2026-09-23
+for the six affected game columns; every other column stayed pinned to
+its prior captured value.
+
+**The hub, and what moved.** `/` became a hub page with four destination
+cards (All Pokémon → `/pokedex`, Games → `/games`, Moves → `/moves`,
+Weakness Chart → `/type-chart?gen=9`), and the root `GameCatalog`
+experience moved verbatim to the new `src/app/[locale]/games/page.tsx`.
+That hub is the page U10 then replaced a little over an hour later — the
+routes and the four destinations survive into U10 unchanged; only the
+presentation was rebuilt. `PreviewShell.tsx` had to stop assuming a game:
+`game` and `dex` became optional props, and the tab set became
+three-way — the full six-tab game-context row, a reduced three-tab row
+for the generation-only `/moves` route, and a five-tab row otherwise. The
+wordmark link also stops pointing at the game-scoped `/` and points at
+`/games`, since `/` is no longer where you pick a game.
+
+**Context without a game, across four routes.** `/moves` became a move
+directory: `MoveContextSelector.tsx` (new, client) drives
+generation/game/method from the URL, `movesForMethod()` (new, in the
+server-only `src/lib/learnset-index.ts`) returns the move slugs with at
+least one learner for a method in that version group, and `MoveCatalog`
+gained `method`/`allowedMoves` props to filter on it — with a Gen I egg
+short-circuit, since Gen I has no egg moves. `/moves/[move]` honours and
+round-trips `?method=`. `/pokemon/[id]` gained `?gen=` context via the new
+`PokemonContextSelector.tsx`, plus a genuinely new render branch
+(`unavailable: true`) for a species that exists in no game of the chosen
+generation — it shows the generation's types and stats and says so,
+rather than 404ing. `EvolutionChainView` threads `view` and
+`generationContext` through `StageCard` so chain links keep whichever
+context the reader arrived in. `/type-chart` stopped requiring a game at
+all: a standalone visit resolves `?gen=1..9`, defaulting to 9.
+
+**i18n.** +68 leaf keys in each catalog (585 → 653), none removed —
+`dex.view*` and the correction notices, the whole `preview.homeHub`,
+`preview.moveDirectory` and `preview.allSpecies` namespaces, and
+`detail.generationMoveTableLabel`.
+
+**Gates.** `scripts/verify-dex-views.mjs` (263 lines) is the new curated-
+data gate — offline-only, imported through the strip-types + alias-hook
+pair like `dex-routing`/`availability`, and registered in
+`scripts/verify-all.mjs`'s `GATES` array as the 15th entry, between
+`dex-routing` and `availability`. That takes the runner from **20 to 21
+gates**. It runs **39 checks** (its own summary line reads `39 dex-view
+checks passed.`, not the `N checks run` wording the other gates use —
+worth knowing, because a tally script that greps for `checks run` will
+silently drop it and under-report the total by 39). Two existing gates
+were re-pointed rather than extended: `verify-capabilities.mjs`'s
+`buildEntries` structural check now expects the view-aware
+`view === "regional" ? primaryFormForDexInGame(...) : primaryFormForGame(...)`
+ternary, and `verify-preview.mjs` moved the GameBadge link assertion from
+`href="/"` to `href="/games"`, rewrote the breadcrumb-guard assertion to
+the new `game && dex && pathname !== "/" && pathname !== "/games"` form,
+and taught the version-toggle href check about the new `dexQuery`
+(National drops `&dex=` from sibling links).
+
+**One script landed here unwired, and now has its own npm script.**
+`scripts/verify-hub-routes.mjs` (121 lines) was committed in this
+milestone with no way to invoke it: absent from `verify-all.mjs`'s
+`GATES` array, absent from `package.json`, and the only occurrence of the
+string `hub-routes` anywhere in the repo (outside
+`node_modules`/`.git`/`.next`) was its own header comment. That was
+resolved on 2026-09-24 by adding **`"verify:hub-routes": "node
+scripts/verify-hub-routes.mjs"`** to `package.json`, placed directly
+after `verify:offline` so it reads as a runner rather than as one more
+data gate. It is **still deliberately outside `verify:all`** — see the
+"Runtime route smoke test" entry under "Remaining work" below for the
+two concrete reasons, both of which matter if you are ever tempted to add
+it to `GATES`.
+
+What it actually asserts, in both locales: that the stale
+`/{locale}/pokedex?game=platinum&dex=original-sinnoh` URL answers with a
+30x to the canonical correction URL carrying `correction=dex` and
+`correctionDex=original-sinnoh`; that the correction chain settles on the
+localized route within five hops without a loop and renders the localized
+notice; that `?view=national` does **not** redirect and omits the
+regional dex tabs; that a National detail page's paired-game link and its
+backlink both omit `dex`; that `?method=egg` stays selected in the method
+control and survives a sibling-game link; and that a generation-only
+`/moves` route renders a standalone nav, the representative version-group
+label, and no "Current game" badge. That is 21 checks per locale, 42
+across `en` + `pt` — exactly the surface U9 introduced, exercised over
+real HTTP, which is the one thing the 21 offline gates structurally
+cannot do.
+
+## U10 — Primedex Field Console homepage (`fb51e68`, 2026-09-24)
+
+Planned in its own Fable plan file, `docs/PRIMEDEX-HOME-REVAMP-PLAN.md`
+(added by this commit). 10 files, +737 / −12. It replaces U9's plain title
+panel plus four equal cards on `/en` and `/pt` with a Pokédex-device field
+console. **All four destinations, and all four hrefs, are unchanged** —
+`/pokedex`, `/games`, `/moves`, `/type-chart?gen=9` — this is a
+presentation rebuild, not a navigation change.
+
+**Four permanent panels, no carousel.** The four destinations became four
+always-present panels, 2×2 from `sm` up and single-column below. That was
+the point of the milestone: navigation never depends on a changing state,
+so every tool is one activation away at any width, and nothing is hidden
+behind a rotation a reader has to wait for. Each panel is a **single
+semantic link** — `ToolPanel.tsx` puts the title, the one-line
+description, the inline-SVG cue and the visible arrow all inside one
+`<Link>`, so the accessible name is title + description and there is no
+second, competing tab stop inside the card. All Pokémon carries slightly
+stronger emphasis (a `guide-shell` border, a larger title, a "Start here"
+badge, a `guide-screen` mark plate) without shrinking the other three;
+every panel keeps the same minimum height, the same copy structure and the
+same arrow.
+
+**A home-specific masthead.** `HomeMasthead.tsx` deliberately does **not**
+reuse `PreviewShell`. `PreviewShell` carries the game-context tab bar and
+the gen/region/dex breadcrumb, and both are meaningless before a game has
+been picked — that is the same reasoning that made U7 hide the breadcrumb
+on the library route, applied one step earlier. The home masthead is the
+Primeape mark, the Primedex wordmark, one decorative lens and the EN/PT
+switch, nothing else, so the tool deck stays high on the page. It is
+server-rendered: the only interactive parts are the locale links, and the
+current locale comes from the route segment, so no client JS is needed for
+it.
+
+**Five new components, one of them a client component.**
+`src/components/home/` holds exactly five files — `HomeMasthead.tsx`,
+`SpecimenScreen.tsx`, `ToolPanel.tsx`, `ToolDiagram.tsx` and
+`SpecimenArtwork.tsx`. Only `SpecimenArtwork.tsx` carries `"use client"`,
+and it exists solely because the artwork's `onError` handler has to be a
+serialized callback; on failure it swaps in a locally drawn SVG plate. The
+caller always reserves the box and the artwork is absolutely positioned
+inside it, so that swap costs zero layout shift. Note the directory: these
+five sit under `src/components/home/`, **outside** `design-preview/`,
+which is the first new UI code in this project not added to U3's rename
+backlog.
+
+**Scoping and rendering.** Every new CSS rule in
+`src/app/globals.css` (+161 lines) is scoped under `.home-console` —
+checked by extracting every added selector line from the diff, all of
+which begin with `.home-console`, the rest being `@keyframes`
+(`home-settle`, `home-lens-wake`) and one
+`@media (prefers-reduced-motion: reduce)` wrapper. Downstream screens
+therefore render identically. Motion is CSS-only: a one-shot 7px settle
+and a single lens wake on arrival, a 2px hover/focus shift, a 110ms
+`scale(.985)` press — nothing perpetual, nothing that delays navigation.
+The reduced-motion block is targeted rather than a blanket
+`transform: none`, so nothing that uses a transform for *layout* can be
+broken by it; the targeted rules are necessary because the pre-existing
+`.design-preview` blanket rule kills `animation` and `transition` but
+never `transform`. `/en` and `/pt` still prerender as static HTML —
+confirmed in this docs pass's own `npm run build`, which reports 17/17
+static pages with those two routes as the only `●` (SSG) entries. i18n
+added exactly **4 leaf keys to each catalog** (653 → 657, none removed):
+`preview.homeHub.toolsLabel`, `.startHere`, `.specimenLabel`,
+`.specimenName`.
+
+**The accessibility decision, with the numbers.** The specimen caption in
+`SpecimenScreen.tsx` moved from `text-ink-faint` to `text-ink-muted`.
+Re-measured in this docs pass straight from the `@theme` tokens in
+`globals.css` with the WCAG 2.x relative-luminance formula: `ink-faint`
+(`#8a93a0`) against the `guide-screen` plate (`#e9eee5`) is **2.64:1**,
+which fails AA for 12px/600 text (that size and weight is not "large
+text", so the 4.5:1 threshold applies, not 3:1). `ink-muted` (`#5a6472`)
+on the same plate is **5.09:1** and passes, while staying visibly
+subordinate to the specimen name beside it (`ink`, `#17191c`, **14.95:1**).
+**Correction to this project's own record:** the reviewer first estimated
+that token at "~5.6:1" without computing it, and then measured. 5.09:1 is
+the real figure and 5.6:1 should not be quoted from anywhere; both numbers
+pass, but the estimate was an estimate presented as a measurement, which
+is exactly the failure mode this file exists to prevent.
+
+**Two contrast items stay open** — one accepted, one a pre-existing bug
+this commit did not introduce. Both are written up under "Remaining work"
+below.
+
 ## What this project is
 
 A Pokédex where **every piece of data matches the generation of the game you
@@ -1781,11 +2195,19 @@ Standing Phase-1 caveats:
   ever distributed commercially. It is currently unused on every page (the
   Field Guide shell paints an opaque background over it site-wide as of U2)
   but the asset itself is not yet deleted — a U3 item.
-- **U2 adopted "Field Guide" as the production UI (see above)** — `npm run
-  verify:all -- --offline` is green across **18/18 gates**, live re-run
-  2026-09-16. **U3 (deleting the old components/hook, their now-orphaned
-  message keys, and renaming the `preview`/`design-preview`
-  identifiers/CSS-scope/gate) is not yet done.**
+- **U2 adopted "Field Guide" as the production UI (see above)** — at the
+  time, `npm run verify:all -- --offline` was green across **18/18 gates**
+  (live re-run 2026-09-16). That gate count is historical: the runner is at
+  **21 gates** as of 2026-09-24 (`learnset-index` at U5, `descriptions` at
+  U6, `dex-views` at U9). **U3 (deleting the old components/hook, their
+  now-orphaned message keys, and renaming the `preview`/`design-preview`
+  identifiers/CSS-scope/gate) is still not done** — re-checked on the
+  current tree 2026-09-24, every item is still outstanding, and U9 added
+  a tenth file (`AllSpeciesCatalog.tsx`) to
+  `src/components/design-preview/` — which now holds 9 `.tsx` components
+  plus `context.ts` — so the rename surface grew rather than
+  shrank. U10's five new components went to `src/components/home/` instead,
+  which is the shape the eventual rename should follow.
 
 ### U5 — shipped (2026-09-18) — see "U5 — Move → Pokémon index" below
 
@@ -1829,8 +2251,122 @@ U6's shipped badge (screenshots: the shell's breadcrumb line stayed
 visible on the Games library, carrying the last-opened game; the badge
 itself, tucked into the tab row's top-right corner, was still too easy
 to miss) moved the badge out of the shell entirely, into every page's
-own header card, and fixed the breadcrumb bug. **Next** — U8 has no plan
-file yet as of this writing.
+own header card, and fixed the breadcrumb bug.
+
+### U8 / U9 / U10 — shipped (2026-09-23 → 2026-09-24) — see their sections above
+
+Three commits, oldest first: **U8** `26aa024` (Primedex branding and
+clearer game selection), **U9** `bcf0ac6` (Primedex hub and game National
+Dex views — the 21st gate, `dex-views`), **U10** `fb51e68` (Primedex Field
+Console homepage, deployed to production 2026-09-24). U9 and U10 each have
+their own Fable plan file in the repo — `docs/PRIMEDEX-HUB-PLAN.md` and
+`docs/PRIMEDEX-HOME-REVAMP-PLAN.md`. **Next** — U11 has no plan file yet
+as of this writing, and U3 is still the oldest open UI item.
+
+### Open after U10 — two accessibility items
+
+Two items known open at `fb51e68`, both re-measured on the current tree
+during the 2026-09-24 docs pass. (A third item in the first draft of this
+section — the then-orphaned `verify-hub-routes.mjs` — is no longer open;
+it has an npm script now and is described under "Runtime route smoke
+test" immediately below.)
+
+- **Panel index numerals `01`–`04` are low-contrast, and that is
+  deliberate.** In `src/components/home/ToolPanel.tsx` the corner numeral
+  is `text-ink-faint` (`#8a93a0`) on the panel's `bg-surface`, which under
+  `.design-preview` resolves to solid `#ffffff` — measured **3.11:1**,
+  below AA's 4.5:1 for normal-size text. Accepted rather than fixed: the
+  numeral is `aria-hidden="true"`, so it is absent from the accessibility
+  tree and conveys nothing that is not already carried by the panel's own
+  title and description. It is purely decorative, which is the exemption
+  WCAG SC 1.4.3 grants explicitly. If a future change ever gives these
+  numerals meaning — an ordering a reader is asked to follow, a reference
+  used elsewhere in the copy — the exemption stops applying and the token
+  must move to `ink-muted` (**6.00:1** on white, measured in the same
+  pass).
+- **Focus-ring contrast on the red shell — a real, pre-existing, site-wide
+  defect.** `src/app/globals.css` lines 206–210, quoted in full:
+
+  ```css
+  :where(a, button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+  ```
+
+  That paints a brand-blue ring (`--color-accent`, `#3d7dca`). Wherever a
+  focusable element sits on the red shell (`--color-guide-shell`,
+  `#b91d35`) that
+  ring measures **1.52:1** against its background — far below SC 1.4.11's
+  3:1 minimum for a non-text UI component, i.e. keyboard focus is
+  effectively invisible there. The pattern originates in
+  `src/components/design-preview/PreviewShell.tsx` (~lines 100–114: the
+  EN/PT locale links inside the `bg-guide-shell` header) and predates all
+  three Primedex commits; U10's `HomeMasthead.tsx` reproduces the same
+  shape on the home page, so the new page inherits the bug but did **not**
+  introduce it. Against the darker `--color-guide-shell-dark` (`#95192e`)
+  it is **2.03:1** — still failing, so the hover variant is no escape
+  either. This needs its own change: a focus ring that is contrast-aware
+  on the shell (for example a white or `surface-solid` outer ring, or a
+  two-tone ring), applied everywhere the shell hosts focusable elements,
+  plus a gate or a documented manual check so it cannot regress. **Not a
+  docs fix** — do not paper it over by deleting this bullet.
+
+### Runtime route smoke test — wired up, and staying out of `verify:all`
+
+`scripts/verify-hub-routes.mjs` landed unwired in `bcf0ac6` (see the U9
+section above). On **2026-09-24** it was given an npm script:
+
+```json
+"verify:hub-routes": "node scripts/verify-hub-routes.mjs",
+```
+
+placed in `package.json` directly after `verify:offline`, so it sits with
+the runners rather than among the data gates it is not one of. Two
+invocations, both confirmed working on this machine (npm **11.11.0**):
+
+```bash
+npm run verify:hub-routes                                     # default http://127.0.0.1:3000
+npm run verify:hub-routes -- https://definitive-dex.vercel.app  # explicit base URL
+```
+
+On npm 11.11.0 the bare form `npm run verify:hub-routes <url>` also
+forwards the argument correctly — tested, 42/42, exit 0. **Prefer the
+`--` form anyway**: it is the portable, documented way to pass script
+arguments, and the bare form is the one that breaks the moment the
+argument starts with `-` (npm consumes it as its own flag). `HUB_BASE_URL`
+is a third route to the same thing, read by the script when no argv base
+URL is given.
+
+**It is deliberately NOT in `verify-all.mjs`'s `GATES` array, and must not
+be added.** Two concrete reasons, both worth keeping:
+
+1. **The `--offline` argv collision.** `verify-all.mjs` forwards
+   `--offline` to every gate it spawns. This script reads
+   `process.argv[2]` as its base URL, so as a gate it would be handed the
+   literal string `"--offline"` and throw `Invalid URL` on the very first
+   line that constructs `new URL(...)`. It is not a flag-parsing bug to be
+   patched around; the two contracts are simply different.
+2. **`verify:all` is serverless by design.** Every one of the 21 gates is
+   a pure Node data check that runs with no server and, offline, no
+   network. Joining `GATES` would make an online `npm run verify:all` fail
+   for everyone who did not happen to have a dev server listening on
+   :3000 — turning a deterministic data gate suite into one with an
+   environmental dependency.
+
+So: **the repo has 21 automated gates, not 22.** `verify:hub-routes` is a
+manual/CI runtime check you run against a running server — locally before
+a risky routing change, or against production after a deploy.
+
+**Measured 2026-09-24 against production:**
+`npm run verify:hub-routes -- https://definitive-dex.vercel.app` →
+`42/42 runtime route checks passed against https://definitive-dex.vercel.app.`,
+exit 0 — 21 checks per locale across `en` and `pt`. That is an independent
+confirmation, over real HTTP against the deployed artifact, that U9's hub,
+canonical-correction redirects and National Dex routes and U10's deploy
+are all healthy in production — evidence of a kind none of the 21 offline
+gates can produce.
 
 ### Phase 2 — Gens IV–IX, all games
 
@@ -4872,12 +5408,17 @@ production deployment after this lands on `main`.
   J" unresolved discrepancy against `complete_pokemon_exclusives.md`; two
   more `adjudicated[]` rows (`source: "bulbapedia-species-page"`) and the
   gate's allowlist now covers all four non-template rows.
-- **UI revamp**, after M17/M17b/M17c — scope not yet planned. Note the user has
+- **UI revamp**, after M17/M17b/M17c — **started and largely shipped.**
+  This bullet was written when the phase had no plan; as of 2026-09-24 it
+  has run from U1 through U10, all with sections above. What remains open
+  from the phase is tracked in the UI "Remaining work" section further up
+  this file (U3's deletions/renames and the two contrast items), not
+  here. Note the user has
   design-related skills/tooling installed outside this repo for that
   phase; they are not part of this project's own milestone plan. One
   loose end carries in: the untracked UI draft's stale 37-game assertions
   (`scripts/verify-preview-data.mjs`, `docs/UI-DRAFT.md`) that will need a
-  37→38 pass once that phase starts.
+  37→38 pass.
 - **Battle-only forms (Castform, Cherrim Sunshine, Aegislash Blade, …)
   have per-game sprites in the buckets but the battle-only section is
   text-only** — `formSpriteForGame` resolves a real URL for every
@@ -5095,21 +5636,43 @@ confirms the time-of-day requirement and the old code was dropping it.
 
 ```bash
 npm run dev            # develop
-npm run verify:all     # 14 QA gates — run before every commit
+npm run verify:all     # 21 QA gates — run before every commit
 npm run verify:offline # same gates, network-dependent checks skipped (see summary)
 npm run build          # must stay green
 ```
 
-Individual gates: `verify:history` `verify:dex` `verify:sprites` `verify:stats`
-`verify:abilities` `verify:moves` `verify:learnsets` `verify:evolution`
-`verify:tms` `verify:type-chart` `verify:capabilities` `verify:dex-routing`
-`verify:availability` `verify:seeders`.
+Individual gates, in `scripts/verify-all.mjs`'s own order (21 as of
+2026-09-24 — this list used to name only 14 and was stale):
+`verify:history` `verify:dex` `verify:sprites` `verify:stats`
+`verify:abilities` `verify:moves` `verify:learnsets`
+`verify:learnset-index` `verify:descriptions` `verify:evolution`
+`verify:tms` `verify:type-chart` `verify:capabilities`
+`verify:dex-routing` `verify:dex-views` `verify:availability`
+`verify:seeders` `verify:forms` `verify:form-availability`
+`verify:exclusives` `verify:preview`.
+Runtime smoke test, **not** one of the 21 gates and deliberately not in
+`verify:all` (it needs a live server, and `verify-all.mjs` would hand it
+`--offline` as its base URL):
+
+```bash
+npm run verify:hub-routes                                       # http://127.0.0.1:3000
+npm run verify:hub-routes -- https://definitive-dex.vercel.app  # explicit base URL
+```
+
+Prefer the `--` form; the bare `npm run verify:hub-routes <url>` also
+works on npm 11.11.0 but breaks for any argument starting with `-`.
+`HUB_BASE_URL` works too. See "Runtime route smoke test" under
+"Remaining work" above for the full reasoning and the production result.
 Reseeders (only when refreshing upstream data): `seed:dex` `seed:gen`
 `seed:moves` `seed:move-rosters` `seed:move-overrides`
 `seed:species-availability` `seed:sprites` `seed:tms` `seed:type-chart`
 `seed:form-species` (regional-form fixtures) `seed:za-moves` (Legends: Z-A
 move/TM dataset, M15-B2) `seed:za-learnsets` (Legends: Z-A per-species
-learnsets from Bulbapedia, M15-B3).
+learnsets from Bulbapedia, M15-B3) `seed:learnset-index` (U5's inverse
+move → Pokémon index) `seed:forms` `seed:dex-forms`
+`seed:mega-availability` `seed:exclusives` `seed:descriptions`
+`seed:za-move-descriptions`; plus `fetch:official-icons` (U6's type and
+category icon assets), which is a fetch helper rather than a seeder.
 
 `verify:all` is `scripts/verify-all.mjs` — a single ordered runner over
 every gate above (replacing the old duplicated `&&` chains in
@@ -5123,7 +5686,12 @@ only if the commit author is linked to an authorized GitHub account** (see the
 hard-won note below). Serverless
 functions are pinned to `gru1` (São Paulo) via `vercel.json`'s `regions` field
 (commit `1d5a8db`), confirmed in production via the `x-vercel-id` response
-header. Live at <https://definitive-dex.vercel.app>.
+header. Live at <https://definitive-dex.vercel.app>. Still accurate as of
+2026-09-24: `/en` and `/pt` were fetched during this docs pass and both
+answered HTTP 200 from `gru1` with `X-Nextjs-Prerender: 1`, serving
+`fb51e68`'s Primedex Field Console homepage — see the **Post-deployment
+record (2026-09-24)** near the top of this file for the full evidence and
+its two caveats.
 
 #### Deployments silently blocked for ~26h (2026-08-29 → 08-30)
 
