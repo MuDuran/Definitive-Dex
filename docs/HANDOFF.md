@@ -1829,7 +1829,9 @@ confirmed in this docs pass's own `npm run build`, which reports 17/17
 static pages with those two routes as the only `●` (SSG) entries. i18n
 added exactly **4 leaf keys to each catalog** (653 → 657, none removed):
 `preview.homeHub.toolsLabel`, `.startHere`, `.specimenLabel`,
-`.specimenName`.
+`.specimenName` — the last of which no longer exists: the hero's specimen
+display now reads its species from the dex data rather than from a
+hardcoded catalog string, so `.specimenName` was removed as dead.
 
 **The accessibility decision, with the numbers.** The specimen caption in
 `SpecimenScreen.tsx` moved from `text-ink-faint` to `text-ink-muted`.

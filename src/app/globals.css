@@ -202,11 +202,64 @@ body::after {
   box-shadow: inset 0 1px 3px rgb(23 25 28 / 0.08);
 }
 
-/* Focus ring, brand-tinted, consistent across links/buttons/inputs. */
+/* Focus ring, brand-tinted, consistent across links/buttons/inputs.
+ *
+ * TWO-TONE, and it has to be. A focus indicator is a non-text UI component,
+ * so WCAG SC 1.4.11 wants >= 3:1 against every surface it can land on. No
+ * SINGLE colour can do that here, and that is provable rather than a matter
+ * of taste: with the standard relative-luminance formula, a tone T clears 3:1
+ * against white (L=1) only while L(T) <= 0.3, and against the bezel
+ * (#0b0c0e, L=0.00366) only while L(T) >= 0.11005 -- and the red shell
+ * (#b91d35, L=0.11450) additionally demands either L(T) >= 0.4435 or
+ * L(T) <= 0.00483. Those ranges are disjoint, which is exactly why the old
+ * single `--color-accent` ring (#3d7dca) measured 1.52:1 on the shell and
+ * 2.03:1 on --color-guide-shell-dark: it was not a badly chosen blue, it was
+ * an impossible brief for one colour.
+ *
+ * So the indicator is a white ring flanked by a deep-blue halo. The halo is
+ * painted first (box-shadow, 0-4px out from the border box); the outline is
+ * painted over it at offset 2px, so the visible banding is
+ * `halo 0-2px | white 2-4px`. Either tone alone always carries the ring:
+ *   white       (#ffffff, L=1.00000) clears 3:1 for any surface L <= 0.30000
+ *   accent-deep (#003a70, L=0.04196) clears 3:1 for any surface L >= 0.22588
+ * and 0.22588 < 0.30000, so the two ranges OVERLAP and cover every possible
+ * background luminance -- no surface in this or any future palette can slip
+ * between them. Measured against the tokens this app actually paints
+ * (white / accent-deep):
+ *   --color-guide-shell      #b91d35   6.38 / 1.79  PASS
+ *   --color-guide-shell-dark #95192e   8.55 / 1.34  PASS
+ *   --color-guide-paper      #f7f5ef   1.09 / 10.47 PASS
+ *   --color-surface-solid    #ffffff   1.00 / 11.42 PASS
+ *   --color-guide-screen     #e9eee5   1.18 / 9.69  PASS
+ *   --color-sunken           #f7f5ef   1.09 / 10.47 PASS  (.design-preview)
+ *   --color-sunken           #eef1f6   1.13 / 10.09 PASS  (composited)
+ *   --color-bezel            #0b0c0e  19.57 / 1.71  PASS
+ *   --color-canvas           #f2f4f7   1.10 / 10.36 PASS
+ * The two tones also contrast 11.42:1 against EACH OTHER, so the ring stays
+ * legible as a ring rather than dissolving into one band.
+ *
+ * Still `:focus-visible` only, still zero-specificity `:where()`, still the
+ * one global rule -- :hover/:active and mouse focus are untouched.
+ *
+ * THE STANDING HAZARD, stated plainly because it has already bitten twice:
+ * `:where()` gives this rule specificity (0,1,0) and it is unlayered, so ANY
+ * unlayered rule with a class in it outranks it. A `box-shadow` declared on a
+ * focusable element -- even unconditionally, with no `:focus-visible` in the
+ * selector -- therefore wins in the focus state and deletes the halo, leaving
+ * a bare white outline that measures 1.00:1 on white and 1.18:1 on the pale
+ * plate. Two rules have hit this: `.home-panel` (caught while writing the
+ * fix; it now lifts with `filter: drop-shadow()`) and `.home-card-face`
+ * (caught in review; the carousel card's lift now lives on its non-focusable
+ * <li> wrapper, `.home-card`). RULE OF THUMB for anything added later: put a
+ * decorative shadow on a NON-focusable wrapper, or express it as
+ * `filter: drop-shadow()`. Never `box-shadow` on an <a>, <button>, <input>,
+ * <select> or anything carrying [tabindex]. Grep this file for `box-shadow`
+ * and check each match's subject against that list before shipping. */
 :where(a, button, input, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-surface-solid);
   outline-offset: 2px;
   border-radius: 0.375rem;
+  box-shadow: 0 0 0 4px var(--color-accent-deep);
 }
 
 /* The draft is a self-contained opaque device; legacy wallpaper is untouched. */
@@ -329,14 +382,20 @@ body::after {
 .home-console .home-panel {
   transition:
     border-color 140ms ease,
-    box-shadow 140ms ease,
+    filter 140ms ease,
     transform 120ms ease;
 }
 
+/* The lift is a `filter: drop-shadow()`, NOT a `box-shadow`, and that is
+ * load-bearing: this rule is more specific than the global :focus-visible
+ * rule above, so a box-shadow here would silently delete the focus ring's
+ * deep-blue halo on exactly the elements a keyboard user lands on first.
+ * drop-shadow renders the same soft lift off a different property, so the
+ * two can never collide. */
 .home-console .home-panel:hover,
 .home-console .home-panel:focus-visible {
   border-color: var(--color-guide-shell);
-  box-shadow: 0 6px 18px -12px rgb(11 12 14 / 0.55);
+  filter: drop-shadow(0 4px 7px rgb(11 12 14 / 0.22));
 }
 
 .home-console .home-panel-mark,
@@ -359,10 +418,163 @@ body::after {
   transition-duration: 110ms;
 }
 
+/* -------------------------------------------------------------------------
+ * Specimen carousel (the hero display).
+ *
+ * A fanned deck: the centre card is full size and full colour, its
+ * neighbours recede on BOTH sides at a smaller scale with a slight outward
+ * tilt and progressively less saturation. Seven slots are rendered, offsets
+ * -3..+3; -2..+2 are visible and the +-3 pair are invisible staging buffers
+ * so a card entering the deck can TRANSITION in from the edge rather than
+ * popping into existence at offset +-2.
+ *
+ * Every card is positioned from the same origin (left/top 50% plus a
+ * half-size negative margin) and differentiated purely by `transform`, so
+ * moving the deck one step is a transform-only animation: no layout, no
+ * reflow, no scroll container, nothing that could move the page.
+ * ------------------------------------------------------------------------- */
+.home-console .home-carousel {
+  --home-card-w: 7rem;
+  --home-card-h: 8.25rem;
+  --home-card-step: 4.6rem;
+  touch-action: pan-y;
+}
+
+@media (min-width: 640px) {
+  .home-console .home-carousel {
+    --home-card-w: 9.5rem;
+    --home-card-h: 11.25rem;
+    --home-card-step: 6.2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-console .home-carousel {
+    --home-card-w: 11rem;
+    --home-card-h: 13rem;
+    --home-card-step: 7.4rem;
+  }
+}
+
+/* The drag layer. Only ever carries the live finger/pointer offset; the
+ * per-card fan transforms live on the cards themselves. */
+.home-console .home-carousel-track {
+  position: absolute;
+  inset: 0;
+  transition: transform 260ms cubic-bezier(0.22, 0.75, 0.3, 1);
+}
+
+.home-console .home-carousel-track[data-dragging="true"] {
+  transition: none;
+}
+
+/* The card's lift lives HERE, on the <li>, and must never move onto the <a>
+ * inside it. The <a> is focusable, this rule's selector is more specific than
+ * the global :focus-visible rule near the top of this file, and a box-shadow
+ * declared unconditionally on a focusable element applies IN the focus state
+ * too -- which silently deletes the focus ring's deep-blue halo and leaves a
+ * bare white outline measuring 1.18:1 on the pale plate and 1.00:1 where it
+ * crosses a neighbour's white face. (That is not hypothetical: it is the bug
+ * review round 1 caught here.) The <li> carries no tabindex and is not one of
+ * the elements the focus rule matches, so the two can never collide. The
+ * radius is the face's own `rounded-xl` restated, so the shadow follows the
+ * card's rounded corners rather than boxing them. */
+.home-console .home-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--home-card-w);
+  height: var(--home-card-h);
+  margin-left: calc(var(--home-card-w) / -2);
+  margin-top: calc(var(--home-card-h) / -2);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px -10px rgb(11 12 14 / 0.7);
+  transition:
+    transform 520ms cubic-bezier(0.22, 0.75, 0.3, 1),
+    opacity 520ms ease,
+    filter 520ms ease;
+}
+
+/* Discrete offsets rather than calc() on a --off variable: CSS has no `abs()`
+ * everywhere yet, and the fan is more readable written out than derived. */
+.home-console .home-card[data-offset="0"] {
+  transform: translateX(0) scale(1) rotate(0deg);
+  /* The centre card is the one the deck is "about": it sits proud of its
+     neighbours rather than merely being wider than them. Same <li>-not-<a>
+     rule as above -- see the comment on `.home-card`. */
+  box-shadow: 0 10px 22px -12px rgb(11 12 14 / 0.85);
+  z-index: 5;
+}
+.home-console .home-card[data-offset="-1"] {
+  transform: translateX(calc(var(--home-card-step) * -1)) scale(0.72) rotate(-7deg);
+  opacity: 0.9;
+  filter: saturate(0.5);
+  z-index: 4;
+}
+.home-console .home-card[data-offset="1"] {
+  transform: translateX(var(--home-card-step)) scale(0.72) rotate(7deg);
+  opacity: 0.9;
+  filter: saturate(0.5);
+  z-index: 4;
+}
+.home-console .home-card[data-offset="-2"] {
+  transform: translateX(calc(var(--home-card-step) * -1.78)) scale(0.52) rotate(-13deg);
+  opacity: 0.45;
+  filter: saturate(0.18);
+  z-index: 3;
+}
+.home-console .home-card[data-offset="2"] {
+  transform: translateX(calc(var(--home-card-step) * 1.78)) scale(0.52) rotate(13deg);
+  opacity: 0.45;
+  filter: saturate(0.18);
+  z-index: 3;
+}
+.home-console .home-card[data-offset="-3"],
+.home-console .home-card[data-offset="3"] {
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.home-console .home-card[data-offset="-3"] {
+  transform: translateX(calc(var(--home-card-step) * -2.3)) scale(0.5) rotate(-15deg);
+}
+.home-console .home-card[data-offset="3"] {
+  transform: translateX(calc(var(--home-card-step) * 2.3)) scale(0.5) rotate(15deg);
+}
+
 /* Reduced motion: no translation, no scale, no arrival animation. Targeted
  * rather than a blanket `transform: none`, so nothing that uses a transform
  * for LAYOUT could ever be broken by this block. */
 @media (prefers-reduced-motion: reduce) {
+  /* The blanket `.design-preview` reduced-motion rule above zeroes
+   * transition-duration and animation, but it never touches `transform` --
+   * so a transform-driven fan has to be dismantled explicitly here or it
+   * would simply jump between positions instead of sliding. The deck
+   * degrades to ONE card, centred, unrotated, full size: still a live,
+   * clickable specimen with working prev/next controls, just no fan and no
+   * auto-advance (the component reads the same media query and never starts
+   * its timer). The neighbours are `display: none` rather than hidden, which
+   * also takes them out of the tab order and the accessibility tree without
+   * the component needing a second code path. */
+  .home-console .home-card {
+    transition: none !important;
+  }
+
+  .home-console .home-card[data-offset="0"] {
+    transform: none !important;
+    opacity: 1;
+    filter: none;
+  }
+
+  .home-console .home-card:not([data-offset="0"]) {
+    display: none;
+  }
+
+  .home-console .home-carousel-track {
+    transition: none !important;
+    transform: none !important;
+  }
+
   .home-console .home-specimen {
     animation: none !important;
     opacity: 1;

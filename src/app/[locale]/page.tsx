@@ -8,13 +8,15 @@ import type { ToolDiagramKind } from "@/components/home/ToolDiagram";
 /**
  * The Primedex Field Console (see docs/PRIMEDEX-HOME-REVAMP-PLAN.md).
  *
- * Server-rendered end to end; the only client code on the page is the tiny
- * SpecimenArtwork wrapper, which exists solely so the remote Primeape artwork
- * can fall back to a drawn plate on error.
+ * Server-rendered apart from the hero display: SpecimenScreen reads the
+ * National Dex on the server and hands the client carousel one compact
+ * string, and SpecimenArtwork stays client-side so remote artwork can fall
+ * back to a drawn plate on error.
  *
- * The four destinations are fixed and permanent -- no carousel, no rotation,
- * nothing hidden behind state -- so every tool is one activation away at any
- * width. `.home-console` scopes this page's ornament/motion CSS (globals.css)
+ * The four TOOL destinations are fixed and permanent -- no rotation, nothing
+ * hidden behind state -- so every tool is one activation away at any width.
+ * (The hero display rotates; the navigation deliberately does not.)
+ * `.home-console` scopes this page's ornament/motion CSS (globals.css)
  * so no other screen's rendering changes; `.design-preview` is kept because it
  * is what makes the page the opaque cream device the rest of the site uses.
  */
@@ -67,10 +69,7 @@ export default async function HomePage({ params }: PreviewPageProps) {
               className="home-vents mt-6 hidden h-4 w-28 opacity-50 sm:block"
             />
           </div>
-          <SpecimenScreen
-            specimenLabel={p("specimenLabel")}
-            specimenName={p("specimenName")}
-          />
+          <SpecimenScreen />
         </section>
 
         <nav aria-label={p("toolsLabel")} className="mt-7 sm:mt-12">

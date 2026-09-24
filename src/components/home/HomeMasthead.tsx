@@ -34,6 +34,7 @@ export function HomeMasthead({
           className="relative block h-12 w-12 shrink-0 sm:h-14 sm:w-14"
         >
           <SpecimenArtwork
+            id={57}
             sizes="(max-width: 639px) 48px, 56px"
             className="absolute bottom-0 left-0 h-10 w-10 sm:h-12 sm:w-12"
           />
