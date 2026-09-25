@@ -517,7 +517,8 @@
       "currentGame": "Jogo atual",
       "language": "Idioma",
       "tabGames": "Jogos",
-      "tabHub": "Central",
+      "tabHome": "Início",
+      "tabGameGuide": "Guia do jogo",
       "tabDex": "Pokédex",
       "tabMoves": "Movimentos",
       "tabWeaknesses": "Tabela de tipos",
@@ -621,6 +622,8 @@
     },
     "allSpecies": {
       "eyebrow": "ÍNDICE NACIONAL DE ESPÉCIES",
+      "dexDisplay": "DEX NACIONAL",
+      "dexTitle": "DEX",
       "title": "Todos os Pokémon em um catálogo.",
       "description": "Consulte as espécies disponíveis em ordem nacional, sem depender da Pokédex regional de um jogo específico.",
       "search": "Buscar por nome ou número nacional",

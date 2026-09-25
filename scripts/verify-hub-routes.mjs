@@ -40,6 +40,36 @@ async function get(path, options = {}) {
 }
 
 for (const locale of ["en", "pt"]) {
+  const homeLabel = locale === "en" ? "Home" : "Início";
+  const homeHref = `href="/${locale}"`;
+  const homePages = [
+    ["general", `/${locale}/type-chart`],
+    ["generation moves", `/${locale}/moves?gen=4`],
+    ["game context", `/${locale}/pokemon/4?game=red&dex=kanto`],
+  ];
+  for (const [variant, path] of homePages) {
+    const page = await get(path, { label: `${locale}: ${variant} Home navigation` });
+    const nav = page.body.match(/<nav\b[^>]*aria-label="(?:Field guide|Guia de campo)"[^>]*>([\s\S]*?)<\/nav>/i)?.[1] ?? "";
+    const links = [...nav.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map(([anchor]) => anchor);
+    const first = links[0] ?? "";
+    check(`${locale}: ${variant} navigation puts Home first`,
+      first.includes(homeHref) && visibleText(first).includes(homeLabel));
+    check(`${locale}: ${variant} navigation keeps Home inactive off the root page`,
+      !/aria-current="page"/.test(first));
+    const activeLabels = variant === "general"
+      ? ["Type chart", "Tabela de tipos"]
+      : variant === "generation moves"
+        ? ["Moves", "Movimentos"]
+        : ["Pokédex"];
+    const current = links.find((anchor) => /aria-current="page"/.test(anchor)) ?? "";
+    check(`${locale}: ${variant} navigation preserves its active destination`,
+      !!current && activeLabels.some((label) => visibleText(current).includes(label)));
+    if (variant === "game context") {
+      check(`${locale}: game navigation retains a separate Game guide tab`,
+        nav.includes(`/${locale}/game`) && visibleText(nav).includes(locale === "en" ? "Game guide" : "Guia do jogo"));
+    }
+  }
+
   const moveLabel = locale === "en" ? "Representative moves" : "Movimentos representativos";
   const movesNav = locale === "en" ? "Moves" : "Movimentos";
   const methodLabel = locale === "en" ? "Egg moves" : "Movimentos de ovo";

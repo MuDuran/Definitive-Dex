@@ -517,7 +517,8 @@
       "currentGame": "Current game",
       "language": "Language",
       "tabGames": "Games",
-      "tabHub": "Hub",
+      "tabHome": "Home",
+      "tabGameGuide": "Game guide",
       "tabDex": "Pokédex",
       "tabMoves": "Moves",
       "tabWeaknesses": "Type chart",
@@ -621,6 +622,8 @@
     },
     "allSpecies": {
       "eyebrow": "NATIONAL SPECIES INDEX",
+      "dexDisplay": "NATIONAL DEX",
+      "dexTitle": "DEX",
       "title": "Every Pokémon, one catalog.",
       "description": "Browse the supported species in national-number order, independently of any one game’s regional Pokédex.",
       "search": "Search by name or national number",

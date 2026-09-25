@@ -346,18 +346,20 @@ export function SpecimenCarousel({ names }: { names: string }) {
           if (event.pointerType !== "touch") setHovering(true);
         }}
         onPointerLeave={() => setHovering(false)}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onClickCapture={onClickCapture}
       >
         <p id={hintId} className="sr-only">
           {p("carouselHint")}
         </p>
 
         <div className="rounded-[1.25rem] border-4 border-bezel bg-bezel p-2 sm:p-2.5">
-          <div className="home-carousel screen relative h-40 overflow-hidden rounded-[0.85rem] sm:h-56 lg:h-64">
+          <div
+            className="home-carousel screen relative h-40 overflow-hidden rounded-[0.85rem] sm:h-56 lg:h-64"
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerEnd}
+            onPointerCancel={onPointerEnd}
+            onClickCapture={onClickCapture}
+          >
             {/* Vent lines + seam: restrained hardware texture, inert by
                 construction -- no border, no fill, no pointer events. */}
             <span
@@ -437,18 +439,15 @@ export function SpecimenCarousel({ names }: { names: string }) {
           </div>
         </div>
 
-        {/* Control rail, on the red shell rather than over the plate, so the
-            buttons never sit on top of a card. */}
-        <div className="mt-2 flex items-center justify-between gap-2 px-1">
-          <p className="min-w-0 truncate text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-white sm:text-xs">
-            {p("specimenLabel")}
-          </p>
-          <div className="flex shrink-0 gap-1">
+        {/* Hardware controls sit on the shell, clear of the specimen screen. */}
+        <div className="home-control-rail mt-2 flex items-center justify-between gap-3 px-1">
+          <span aria-hidden="true" className="home-lens relative block h-5 w-5 shrink-0 rounded-full" />
+          <div className="home-rocker flex shrink-0 rounded-lg">
             <button
               type="button"
               onClick={() => move(-1)}
               aria-label={p("previous")}
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-lg font-bold text-white hover:bg-guide-shell-dark"
+              className="home-rocker-button flex h-11 w-11 items-center justify-center text-lg font-bold text-white"
             >
               <span aria-hidden="true">&#8249;</span>
             </button>
@@ -456,7 +455,7 @@ export function SpecimenCarousel({ names }: { names: string }) {
               type="button"
               onClick={() => move(1)}
               aria-label={p("next")}
-              className="flex h-11 w-11 items-center justify-center rounded-lg text-lg font-bold text-white hover:bg-guide-shell-dark"
+              className="home-rocker-button flex h-11 w-11 items-center justify-center text-lg font-bold text-white"
             >
               <span aria-hidden="true">&#8250;</span>
             </button>

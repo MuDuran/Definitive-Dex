@@ -25,19 +25,27 @@ function prettify(name: string): string {
 // only place that actually needs Tooltip.tsx's hover/focus/click hooks.
 export async function AbilityList({
   abilities,
-  descriptions
+  descriptions,
+  embedded = false,
 }: {
   abilities: GenAbility[];
   descriptions: Record<string, TooltipText>;
+  embedded?: boolean;
 }) {
   const t = await getTranslations("detail");
 
   return (
-    <section className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm">
-      <h2 className="text-lg font-semibold text-ink">
-        {t("abilitiesTitle")}
-      </h2>
-      <div className="mt-4 flex flex-wrap gap-2">
+    <section className={embedded ? "mt-5" : "mt-8 rounded-2xl border border-line bg-surface p-6 shadow-sm"}>
+      {embedded ? (
+        <h3 className="text-sm font-semibold text-ink">
+          {t("abilitiesTitle")}
+        </h3>
+      ) : (
+        <h2 className="text-lg font-semibold text-ink">
+          {t("abilitiesTitle")}
+        </h2>
+      )}
+      <div className="mt-3 flex flex-wrap gap-2">
         {abilities.map((ability) => (
           <AbilityChip
             key={ability.name}

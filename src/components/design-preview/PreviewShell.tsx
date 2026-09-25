@@ -42,8 +42,9 @@ export function PreviewShell({
   const routeQuery = preserveQuery ?? (query || (catalogQuery ? `?${catalogQuery}` : ""));
   const tabs: [string, string][] = game && dex
     ? [
+        ["/", p("tabHome")],
         ["/games", p("tabGames")],
-        ["/game", p("tabHub")],
+        ["/game", p("tabGameGuide")],
         ["/pokedex", p("tabDex")],
         ["/moves", p("tabMoves")],
         ["/type-chart", p("tabWeaknesses")],
@@ -51,20 +52,21 @@ export function PreviewShell({
       ]
     : pathname === "/moves" && searchParams.has("gen")
     ? [
+        ["/", p("tabHome")],
         ["/games", p("tabGames")],
         ["/moves", p("tabMoves")],
         ["/type-chart", p("tabWeaknesses")],
       ]
     : [
+        ["/", p("tabHome")],
         ["/games", p("tabGames")],
-        ["/", p("tabHub")],
         ["/moves", p("tabMoves")],
         ["/pokedex", p("tabDex")],
         ["/type-chart", p("tabWeaknesses")],
       ];
   return (
     <div className="design-preview text-ink">
-      <header className="border-b-8 border-guide-shell-dark bg-guide-shell text-white">
+      <header className="preview-header border-b border-guide-shell-dark bg-guide-shell text-white">
         <div className="mx-auto flex max-w-[1600px] items-center gap-2 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5 lg:px-10">
           <span aria-hidden="true" className="relative block h-16 w-16 shrink-0 sm:h-[4.5rem] sm:w-[4.5rem]">
             <Image
@@ -115,7 +117,7 @@ export function PreviewShell({
       </header>
       <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-8 lg:px-10 lg:py-8">
         <div className="mb-7 rounded-2xl border border-line bg-surface p-3">
-          <nav aria-label={p("fieldGuide")} className="flex flex-wrap gap-1">
+          <nav aria-label={p("fieldGuide")} className="preview-nav flex flex-wrap gap-1">
             {tabs.map(([path, label]) => {
               const active =
                 path === "/pokedex"
@@ -124,9 +126,9 @@ export function PreviewShell({
               return (
                 <Link
                   key={path}
-                  href={`${path}${game && dex && path !== "/games" ? (path === "/pokedex" ? query : path === "/moves" && preserveQuery ? preserveQuery : gameDexFormQuery) : !game && (path === "/moves" || path === "/type-chart") ? preserveQuery ?? "" : !game && path === "/pokedex" && pathname === "/pokedex" ? routeQuery : ""}`}
+                  href={`${path}${game && dex && path !== "/games" && path !== "/" ? (path === "/pokedex" ? query : path === "/moves" && preserveQuery ? preserveQuery : gameDexFormQuery) : !game && (path === "/moves" || path === "/type-chart") ? preserveQuery ?? "" : !game && path === "/pokedex" && pathname === "/pokedex" ? routeQuery : ""}`}
                   aria-current={active ? "page" : undefined}
-                  className={`flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
+                  className={`preview-tab flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
                 >
                   {label}
                 </Link>

@@ -364,6 +364,55 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
             </div>
           </div>
           {!generationContext && <FlavorText nationalId={parsed} game={game} embedded />}
+          <section id="overview" className="scroll-mt-24 mt-6 border-t border-line pt-5">
+            <h2 className="text-xl font-semibold">{r("overview")}</h2>
+            {!generationContext && memberships.length === 0 && (
+              <p className="mt-3 text-sm leading-6 text-ink-muted">
+                {t("detail.notInGameDex", {
+                  name: nameOf(entry.name),
+                  game: t(`games.${game.id}`),
+                })}
+              </p>
+            )}
+            <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+              <div className="rounded-lg bg-sunken p-3">
+                <span className="block text-xs text-ink-muted">
+                  {r("nationalNumber")}
+                </span>
+                <strong>#{String(parsed).padStart(3, "0")}</strong>
+              </div>
+              {!generationContext && memberships.length > 0 && (
+                <div className="rounded-lg bg-sunken p-3 sm:col-span-2">
+                  <span className="block text-xs text-ink-muted">
+                    {t("detail.dexMemberships")}
+                  </span>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {memberships.map((membership) => (
+                      <Link
+                        key={membership.pokedex}
+                        href={`/pokedex?game=${game.id}${selectedView === "national" ? "" : `&dex=${membership.pokedex}`}${viewQuery}`}
+                        aria-current={
+                          highlighted.has(membership.pokedex) ? "page" : undefined
+                        }
+                        className={`max-w-full rounded-full px-3 py-1 text-xs font-semibold ${highlighted.has(membership.pokedex) ? "bg-brand text-white" : "border border-line text-ink-muted"}`}
+                      >
+                        {t(`dex.names.${membership.pokedex}`)} #
+                        {String(membership.entryNumber).padStart(3, "0")}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+            {gameHasAbilities(game) && abilities && abilities.length > 0 && (
+              <AbilityList abilities={abilities} descriptions={abilityDescriptions} embedded />
+            )}
+            {game.id === "legends-za" && data?.abilities?.length === 0 && (
+              <div className="mt-4 text-sm text-ink-muted">
+                {t("detail.zaNoAbilities")}
+              </div>
+            )}
+          </section>
         </div>
         <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
           <h2 className="text-lg font-semibold">{r("coreStats")}</h2>
@@ -437,60 +486,6 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
         displayName={displayName}
         locale={locale === "pt" ? "pt" : "en"}
       />}
-      <section
-        id="overview"
-        className="scroll-mt-24 mt-5 grid gap-5 lg:grid-cols-2"
-      >
-        <div className="min-w-0 rounded-2xl border border-line bg-surface p-6">
-          <h2 className="text-xl font-semibold">{r("overview")}</h2>
-          {!generationContext && memberships.length === 0 && (
-            <p className="mt-3 text-sm leading-6 text-ink-muted">
-              {t("detail.notInGameDex", {
-                name: nameOf(entry.name),
-                game: t(`games.${game.id}`),
-              })}
-            </p>
-          )}
-          <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
-            <div className="rounded-lg bg-sunken p-3">
-              <span className="block text-xs text-ink-muted">
-                {r("nationalNumber")}
-              </span>
-              <strong>#{String(parsed).padStart(3, "0")}</strong>
-            </div>
-            {!generationContext && memberships.length > 0 && (
-              <div className="rounded-lg bg-sunken p-3 sm:col-span-2">
-                <span className="block text-xs text-ink-muted">
-                  {t("detail.dexMemberships")}
-                </span>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {memberships.map((membership) => (
-                    <Link
-                      key={membership.pokedex}
-                      href={`/pokedex?game=${game.id}${selectedView === "national" ? "" : `&dex=${membership.pokedex}`}${viewQuery}`}
-                      aria-current={
-                        highlighted.has(membership.pokedex) ? "page" : undefined
-                      }
-                      className={`max-w-full rounded-full px-3 py-1 text-xs font-semibold ${highlighted.has(membership.pokedex) ? "bg-brand text-white" : "border border-line text-ink-muted"}`}
-                    >
-                      {t(`dex.names.${membership.pokedex}`)} #
-                      {String(membership.entryNumber).padStart(3, "0")}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-        {gameHasAbilities(game) && abilities && abilities.length > 0 && (
-          <AbilityList abilities={abilities} descriptions={abilityDescriptions} />
-        )}
-        {game.id === "legends-za" && data?.abilities?.length === 0 && (
-          <div className="rounded-2xl border border-line bg-surface p-6 text-sm text-ink-muted">
-            {t("detail.zaNoAbilities")}
-          </div>
-        )}
-      </section>
       {!generationContext && <div id="evolution" className="scroll-mt-24">
         <EvolutionChainView
           nationalId={parsed}

@@ -45,10 +45,15 @@ export function AllSpeciesCatalog({ entries, unsupportedNationalGame, notice }: 
     event.preventDefault();
     updateQuery({ q: searchDraft.trim(), page: "" });
   }
-  return <section>
-    <header className="mb-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{t("eyebrow")}</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">{t("title")}</h1>
+  return <section className="species-catalog">
+    <header className="catalog-intro mb-6 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+      <aside className="catalog-dex-display" aria-hidden="true">
+        <span className="catalog-dex-label">{t("dexDisplay")}</span>
+        <span className="catalog-dex-title">{t("dexTitle")}</span>
+        <span className="catalog-dex-total">{String(entries.length).padStart(4, "0")}</span>
+      </aside>
+      <p className="catalog-eyebrow text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{t("eyebrow")}</p>
+      <h1 className="catalog-title mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">{t("title")}</h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{t("description")}</p>
       {unsupportedNationalGame && <p className="mt-4 rounded-lg border border-line-strong bg-sunken p-3 text-sm text-ink-muted" role="status">{t("nationalViewUnavailable", { game: unsupportedNationalGame })}</p>}
       {notice && <p className="mt-4 rounded-lg border border-line-strong bg-sunken p-3 text-sm text-ink-muted" role="status">{notice}</p>}
@@ -63,9 +68,9 @@ export function AllSpeciesCatalog({ entries, unsupportedNationalGame, notice }: 
       </form>
       <p className="mt-4 text-xs text-ink-muted" role="status">{t("count", { count: filtered.length })}</p>
     </header>
-    {visible.length ? <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{visible.map((entry) => <Link key={entry.id} href={`/pokemon/${entry.id}?gen=9`} aria-label={`${t("view")} ${entry.name.replace(/-/g, " ")}`} className="overflow-hidden rounded-xl border border-line bg-surface transition-shadow hover:border-guide-shell hover:shadow-md">
-      <div className="screen relative flex justify-center p-4"><span className="absolute left-3 top-3 font-mono text-xs text-ink-muted">#{String(entry.id).padStart(3, "0")}</span><Image src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${entry.id}.png`} alt="" width={180} height={180} className="h-32 w-32 object-contain" loading={entry.id < 5 ? "eager" : "lazy"} /></div>
-      <div className="p-3 sm:p-4"><h2 className="mb-2 text-base font-semibold capitalize">{entry.name.replace(/-/g, " ")}</h2><div className="flex flex-wrap gap-1">{entry.types.map((item) => <TypeBadge key={item} type={item} />)}</div></div>
+    {visible.length ? <div className="catalog-grid grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">{visible.map((entry) => <Link key={entry.id} href={`/pokemon/${entry.id}?gen=9`} aria-label={`${t("view")} ${entry.name.replace(/-/g, " ")}`} className="catalog-card overflow-hidden rounded-xl border border-line bg-surface transition-shadow hover:border-guide-shell">
+      <div className="catalog-art screen relative flex justify-center p-4"><span className="catalog-number absolute left-3 top-3 font-mono text-xs text-ink-muted">#{String(entry.id).padStart(3, "0")}</span><Image src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${entry.id}.png`} alt="" width={180} height={180} className="h-32 w-32 object-contain" loading={entry.id < 5 ? "eager" : "lazy"} /></div>
+      <div className="catalog-card-copy p-3 sm:p-4"><h2 className="mb-2 text-base font-semibold capitalize">{entry.name.replace(/-/g, " ")}</h2><div className="flex flex-wrap gap-1">{entry.types.map((item) => <TypeBadge key={item} type={item} />)}</div></div>
     </Link>)}</div> : <p className="rounded-xl border border-line bg-surface p-10 text-center text-ink-muted">{t("empty")}</p>}
     {pageCount > 1 && <nav aria-label={t("pagination")} className="mt-6 flex items-center justify-between gap-3"><button type="button" disabled={page === 1} onClick={() => updateQuery({ page: page === 2 ? "" : String(page - 1) })} className={`${previewControl} disabled:opacity-40`}>{t("previous")}</button><span aria-live="polite" className="text-sm text-ink-muted">{t("page", { page, pages: pageCount })}</span><button type="button" disabled={page === pageCount} onClick={() => updateQuery({ page: String(page + 1) })} className={`${previewControl} disabled:opacity-40`}>{t("next")}</button></nav>}
   </section>;
