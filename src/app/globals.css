@@ -415,7 +415,8 @@ body::after {
   background-color: var(--color-guide-paper);
 }
 
-.species-catalog .catalog-card {
+.species-catalog .catalog-card,
+.game-field-grid .catalog-card {
   position: relative;
   display: block;
   border-color: #cbd1d8;
@@ -424,18 +425,23 @@ body::after {
 }
 
 .species-catalog .catalog-card:hover,
-.species-catalog .catalog-card:focus-visible {
+.species-catalog .catalog-card:focus-visible,
+.game-field-grid .catalog-card:hover,
+.game-field-grid .catalog-card:focus-visible {
   border-color: var(--color-guide-shell);
   transform: translateY(-2px);
   filter: drop-shadow(0 6px 8px rgb(11 12 14 / 0.14));
 }
 
 .species-catalog .catalog-card:hover .catalog-art img,
-.species-catalog .catalog-card:focus-visible .catalog-art img {
+.species-catalog .catalog-card:focus-visible .catalog-art img,
+.game-field-grid .catalog-card:hover .catalog-art img,
+.game-field-grid .catalog-card:focus-visible .catalog-art img {
   transform: translateY(-2px) scale(1.035);
 }
 
-.species-catalog .catalog-art {
+.species-catalog .catalog-art,
+.game-field-grid .catalog-art {
   position: relative;
   min-height: 10.5rem;
   align-items: center;
@@ -448,7 +454,9 @@ body::after {
 }
 
 .species-catalog .catalog-art::before,
-.species-catalog .catalog-art::after {
+.species-catalog .catalog-art::after,
+.game-field-grid .catalog-art::before,
+.game-field-grid .catalog-art::after {
   position: absolute;
   z-index: 1;
   top: 0.45rem;
@@ -461,17 +469,21 @@ body::after {
   content: "";
 }
 
-.species-catalog .catalog-art::before { left: 0.45rem; }
-.species-catalog .catalog-art::after { right: 0.45rem; }
+.species-catalog .catalog-art::before,
+.game-field-grid .catalog-art::before { left: 0.45rem; }
+.species-catalog .catalog-art::after,
+.game-field-grid .catalog-art::after { right: 0.45rem; }
 
-.species-catalog .catalog-art img {
+.species-catalog .catalog-art img,
+.game-field-grid .catalog-art img {
   position: relative;
   z-index: 1;
   filter: drop-shadow(0 5px 3px rgb(28 39 33 / 0.18));
   transition: transform 160ms ease;
 }
 
-.species-catalog .catalog-number {
+.species-catalog .catalog-number,
+.game-field-grid .catalog-number {
   z-index: 2;
   top: 0.68rem;
   left: 0.68rem;
@@ -484,11 +496,13 @@ body::after {
   letter-spacing: 0.04em;
 }
 
-.species-catalog .catalog-card-copy h2 {
+.species-catalog .catalog-card-copy h2,
+.game-field-grid .catalog-card-copy h2 {
   overflow-wrap: anywhere;
 }
 
-.species-catalog .catalog-card-copy {
+.species-catalog .catalog-card-copy,
+.game-field-grid .catalog-card-copy {
   position: relative;
   border-top: 1px solid rgb(11 12 14 / 0.08);
   background: linear-gradient(180deg, rgb(255 255 255 / 0.82), rgb(246 245 240 / 0.96));
@@ -516,7 +530,9 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   .design-preview .preview-tab,
   .species-catalog .catalog-card,
-  .species-catalog .catalog-art img {
+  .species-catalog .catalog-art img,
+  .game-field-grid .catalog-card,
+  .game-field-grid .catalog-art img {
     transition: none !important;
   }
 }
