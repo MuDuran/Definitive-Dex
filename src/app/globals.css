@@ -862,6 +862,7 @@ body::after {
   vector-effect: none;
   pointer-events: stroke;
   cursor: pointer;
+  outline: none;
 }
 
 .catch-map-route-hit:focus-visible {
