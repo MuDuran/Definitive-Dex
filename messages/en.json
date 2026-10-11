@@ -505,6 +505,7 @@
       "chooseGame": "Choose a game",
       "coverageTitle": "Choose a supported game",
       "coverageText": "This encounter map currently covers Pokémon Red, Blue, and Yellow. Other games remain available in the field guide, with their map coverage planned separately.",
+      "updatingGame": "Loading recorded encounters for {game}…",
       "mapTitle": "Kanto map",
       "schematicLabel": "Geographic schematic, not to scale",
       "mapLegend": "Select a point or use the location list",

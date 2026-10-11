@@ -505,6 +505,7 @@
       "chooseGame": "Escolha um jogo",
       "coverageTitle": "Escolha um jogo disponível",
       "coverageText": "Este mapa de encontros cobre Pokémon Red, Blue e Yellow. Os outros jogos continuam disponíveis no guia de campo; a cobertura de mapas deles será preparada separadamente.",
+      "updatingGame": "Carregando encontros registrados de {game}…",
       "mapTitle": "Mapa de Kanto",
       "schematicLabel": "Esquema geográfico, sem escala",
       "mapLegend": "Selecione um ponto ou use a lista de locais",
