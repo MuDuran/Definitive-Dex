@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/routing";
 import type { Game } from "@/lib/games";
 import type { PokedexId } from "@/lib/dex";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 export const previewControl =
   "min-h-11 rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink";
@@ -68,7 +69,7 @@ export function PreviewShell({
   return (
     <div className="design-preview text-ink">
       <header className="preview-header border-b border-guide-shell-dark bg-guide-shell text-white">
-        <div className="mx-auto flex max-w-[1600px] items-center gap-2 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5 lg:px-10">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-2 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5 lg:px-10">
           <span aria-hidden="true" className="relative block h-16 w-16 shrink-0 sm:h-[4.5rem] sm:w-[4.5rem]">
             <Image
               src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/57.png"
@@ -98,22 +99,25 @@ export function PreviewShell({
               {p("fieldGuide")}
             </p>
           </div>
-          <nav
-            aria-label={p("language")}
-            className="ml-auto flex gap-1 text-xs font-semibold"
-          >
-            {["en", "pt"].map((lang) => (
-              <Link
-                key={lang}
-                href={`${pathname}${routeQuery}`}
-                locale={lang}
-                aria-current={locale === lang ? "page" : undefined}
-                className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg ${locale === lang ? "bg-surface-solid text-guide-shell" : "hover:bg-guide-shell-dark"}`}
-              >
-                {lang.toUpperCase()}
-              </Link>
-            ))}
-          </nav>
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            <ThemeSwitcher />
+            <nav
+              aria-label={p("language")}
+              className="flex gap-1 text-xs font-semibold"
+            >
+              {["en", "pt"].map((lang) => (
+                <Link
+                  key={lang}
+                  href={`${pathname}${routeQuery}`}
+                  locale={lang}
+                  aria-current={locale === lang ? "page" : undefined}
+                  className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg ${locale === lang ? "bg-surface-solid text-guide-shell" : "hover:bg-guide-shell-dark"}`}
+                >
+                  {lang.toUpperCase()}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
       </header>
       <div className="mx-auto max-w-[1600px] px-4 py-6 sm:px-8 lg:px-10 lg:py-8">

@@ -2,17 +2,24 @@
 
 The visual language is the Kanto Pokédex handheld: **red** shell, **white**
 panels, a pale **screen** plate, **blue** accents, **black** bezel trim and a
-**gray** structural scale. Light-first: the Gen I/II sprites were drawn for the
-Game Boy's pale screen, so a dark canvas flattens them.
+**gray** structural scale. The site offers light, dark, and system themes. The
+dark theme uses charcoal surfaces, cream text, and red accents while sprite
+plates, catalog artwork, and the retro Kanto map keep their original colors.
 
 Tokens are declared once in `src/app/globals.css` under Tailwind 4's `@theme`,
 which means each one is available as a normal utility — `--color-surface`
 becomes `bg-surface`, `text-surface`, `border-surface`. **Never hardcode a hex
 or a `zinc-*`/`red-*` Tailwind palette class in a component.**
 
+`ThemeSwitcher` stores the user's choice (`light`, `dark`, or `system`) as
+`primedex-theme`. System follows the operating-system preference without
+replacing the saved choice. Dark-mode component surfaces should use the shared
+tokens or scoped overrides; keep Pokémon art plates and the Kanto map colors
+independent from the surrounding page theme.
+
 ## Tokens
 
-| Utility root | Value | Use for |
+| Utility root | Light value | Use for |
 |---|---|---|
 | `brand` | `#DC0A2D` | primary buttons, active page/tab, the header shell, "current" markers |
 | `brand-dark` | `#B00821` | hover/pressed state of brand surfaces |
@@ -62,12 +69,12 @@ or a `zinc-*`/`red-*` Tailwind palette class in a component.**
 ### Text and the wallpaper
 
 The wallpaper behind the app (`body::before` art + `body::after` scrim in
-`globals.css`) is deliberately only lightly blurred (2px) under a light scrim
-(36-48%), because it has to stay identifiable as Pokémon art. That makes the
-backdrop far too busy and too dark in places for any text to sit on directly.
+`globals.css`) stays lightly blurred (2px). Light mode uses a light scrim;
+dark mode places the same artwork under a charcoal scrim. The image remains
+identifiable while each palette keeps text off the bare wallpaper.
 
-Contrast against the darkest 1% of the backdrop, measured, at the current
-blur/scrim settings:
+In light mode, contrast against the darkest 1% of the backdrop at the current
+blur/scrim settings is:
 
 | Token | Hex | On bare backdrop | On a frosted `bg-surface` panel |
 |---|---|---|---|

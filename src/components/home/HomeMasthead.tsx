@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Link, routing } from "@/i18n/routing";
 import { SpecimenArtwork } from "./SpecimenArtwork";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 /**
  * The home page's own masthead.
@@ -28,7 +29,7 @@ export function HomeMasthead({
 }) {
   return (
     <header className="home-masthead border-b-4 border-guide-shell-dark bg-guide-shell text-white">
-      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:gap-4 sm:px-8 sm:py-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:gap-4 sm:px-8 sm:py-4">
         <span
           aria-hidden="true"
           className="relative block h-12 w-12 shrink-0 sm:h-14 sm:w-14"
@@ -64,26 +65,29 @@ export function HomeMasthead({
           className="home-lens relative ml-1 hidden h-7 w-7 shrink-0 rounded-full sm:block"
         />
 
-        <nav
-          aria-label={languageLabel}
-          className="ml-auto flex shrink-0 gap-1 text-xs font-semibold"
-        >
-          {routing.locales.map((lang) => (
-            <Link
-              key={lang}
-              href="/"
-              locale={lang}
-              aria-current={locale === lang ? "page" : undefined}
-              className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg ${
-                locale === lang
-                  ? "bg-surface-solid text-guide-shell"
-                  : "hover:bg-guide-shell-dark"
-              }`}
-            >
-              {lang.toUpperCase()}
-            </Link>
-          ))}
-        </nav>
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <ThemeSwitcher />
+          <nav
+            aria-label={languageLabel}
+            className="flex shrink-0 gap-1 text-xs font-semibold"
+          >
+            {routing.locales.map((lang) => (
+              <Link
+                key={lang}
+                href="/"
+                locale={lang}
+                aria-current={locale === lang ? "page" : undefined}
+                className={`flex min-h-11 min-w-11 items-center justify-center rounded-lg ${
+                  locale === lang
+                    ? "bg-surface-solid text-guide-shell"
+                    : "hover:bg-guide-shell-dark"
+                }`}
+              >
+                {lang.toUpperCase()}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </header>
   );

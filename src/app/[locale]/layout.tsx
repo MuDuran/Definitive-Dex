@@ -6,8 +6,10 @@ import {
   setRequestLocale
 } from "next-intl/server";
 import { notFound } from "next/navigation";
+import Script from "next/script";
 import { routing } from "@/i18n/routing";
 import { Providers } from "@/components/Providers";
+import { ThemeManager } from "@/components/ThemeManager";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -55,8 +57,31 @@ export default async function LocaleLayout(
     <html
       lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} ${chakraPetch.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
+        <Script
+          id="primedex-theme-bootstrap"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+              const valid = (value) => value === "light" || value === "dark" || value === "system";
+              const root = document.documentElement;
+              let choice = "system";
+              try {
+                const stored = window.localStorage.getItem("primedex-theme");
+                if (valid(stored)) choice = stored;
+              } catch {}
+              let dark = false;
+              try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch {}
+              const theme = choice === "system" ? dark ? "dark" : "light" : choice;
+              root.dataset.themeChoice = choice;
+              root.dataset.theme = theme;
+              root.style.colorScheme = theme;
+            })();`,
+          }}
+        />
+        <ThemeManager />
         <NextIntlClientProvider messages={messages}>
           <Providers>
             <main className="flex-1">{props.children}</main>

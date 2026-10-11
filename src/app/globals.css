@@ -1,12 +1,9 @@
 @import "tailwindcss";
 
 /* Design system: the Kanto Pokédex device — red shell, white panels, a pale
- * screen plate, blue accents, black bezel, gray structure.
- *
- * Light-first on purpose: the Gen I/II sprites were drawn for the Game Boy's
- * pale screen, so a dark canvas flattens them. See docs/DESIGN.md for the
- * usage contract; every token below is exposed as a Tailwind utility through
- * @theme (--color-surface -> bg-surface / text-surface / border-surface). */
+ * sprite screen, blue accents, black bezel, gray structure. The page shell
+ * supports light and dark palettes; sprite screens and map art stay intact.
+ * See docs/DESIGN.md; tokens are exposed through @theme. */
 @theme {
   /* Pokédex red: primary actions, active states, the device shell. */
   --color-brand: #dc0a2d;
@@ -83,12 +80,34 @@
 
 html {
   background: var(--color-canvas);
+  color-scheme: light dark;
 }
 
 body {
   background: transparent;
   color: var(--color-ink);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.theme-switcher-wrap {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.theme-switcher {
+  min-height: 38px;
+  max-width: 94px;
+  border: 1px solid rgb(255 255 255 / 0.48);
+  border-radius: 0.55rem;
+  padding: 0 1.7rem 0 0.55rem;
+  background: rgb(255 255 255 / 0.12);
+  color: #fff;
+  font: 600 0.72rem/1 var(--font-sans), Arial, sans-serif;
+}
+
+.theme-switcher option {
+  background: #fff;
+  color: #17191c;
 }
 
 .brand-wordmark {
@@ -536,6 +555,380 @@ body::after {
   .game-field-grid .catalog-art img {
     transition: none !important;
   }
+}
+
+/* Site-wide dark palette. Sprite plates, catalog artwork, and the hand-drawn
+   Kanto map retain their original colors; the surrounding interface changes. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-brand: #dc0a2d;
+    --color-brand-dark: #b00821;
+    --color-brand-soft: #48252b;
+    --color-accent: #83b6ff;
+    --color-accent-soft: #263244;
+    --color-canvas: #151719;
+    --color-surface: rgb(32 35 39 / 0.96);
+    --color-sunken: #25292d;
+    --color-surface-solid: #202326;
+    --color-line: #3b4148;
+    --color-line-strong: #59616b;
+    --color-ink: #f1eee4;
+    --color-ink-muted: #c0c1bd;
+    --color-ink-faint: #a0a6aa;
+    --color-guide-paper: #1c2023;
+  }
+}
+
+html[data-theme="dark"] {
+  --color-brand: #dc0a2d;
+  --color-brand-dark: #b00821;
+  --color-brand-soft: #48252b;
+  --color-accent: #83b6ff;
+  --color-accent-soft: #263244;
+  --color-canvas: #151719;
+  --color-surface: rgb(32 35 39 / 0.96);
+  --color-sunken: #25292d;
+  --color-surface-solid: #202326;
+  --color-line: #3b4148;
+  --color-line-strong: #59616b;
+  --color-ink: #f1eee4;
+  --color-ink-muted: #c0c1bd;
+  --color-ink-faint: #a0a6aa;
+  --color-guide-paper: #1c2023;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body::after {
+    background: linear-gradient(180deg, rgb(17 19 21 / 0.94), rgb(21 23 25 / 0.97));
+  }
+}
+
+html[data-theme="dark"] body::after {
+  background: linear-gradient(180deg, rgb(17 19 21 / 0.94), rgb(21 23 25 / 0.97));
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .design-preview {
+    --color-surface: var(--color-surface-solid);
+    --color-sunken: var(--color-guide-paper);
+    background: var(--color-guide-paper);
+  }
+}
+
+html[data-theme="dark"] .design-preview {
+  --color-surface: var(--color-surface-solid);
+  --color-sunken: var(--color-guide-paper);
+  background: var(--color-guide-paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .design-preview .preview-header,
+  html:not([data-theme]) .home-masthead,
+  html:not([data-theme]) header.sticky.bg-brand {
+    border-color: #b92e40;
+    background-color: #24272b;
+  }
+}
+
+html[data-theme="dark"] .design-preview .preview-header,
+html[data-theme="dark"] .home-masthead,
+html[data-theme="dark"] header.sticky.bg-brand {
+  border-color: #b92e40;
+  background-color: #24272b;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .theme-switcher {
+    border-color: #67717b;
+    background: #30353a;
+    color: #f1eee4;
+  }
+}
+
+html[data-theme="dark"] .theme-switcher {
+  border-color: #67717b;
+  background: #30353a;
+  color: #f1eee4;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .design-preview .preview-tab:not([aria-current="page"]):hover {
+    background: #30353a;
+    color: var(--color-ink);
+  }
+
+  html:not([data-theme]) .species-catalog .catalog-card,
+  html:not([data-theme]) .game-field-grid .catalog-card {
+    border-color: #434a50;
+    background: linear-gradient(145deg, #292d31 5%, #202326 100%);
+    color: var(--color-ink);
+  }
+
+  html:not([data-theme]) .species-catalog .catalog-card-copy,
+  html:not([data-theme]) .game-field-grid .catalog-card-copy {
+    border-color: #3b4148;
+    background: linear-gradient(180deg, #292d31, #202326);
+  }
+
+  html:not([data-theme]) .species-catalog .catalog-intro {
+    background-image: linear-gradient(135deg, rgb(255 255 255 / 0.035), transparent 68%);
+  }
+}
+
+html[data-theme="dark"] .design-preview .preview-tab:not([aria-current="page"]):hover {
+  background: #30353a;
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] .species-catalog .catalog-card,
+html[data-theme="dark"] .game-field-grid .catalog-card {
+  border-color: #434a50;
+  background: linear-gradient(145deg, #292d31 5%, #202326 100%);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] .species-catalog .catalog-card-copy,
+html[data-theme="dark"] .game-field-grid .catalog-card-copy {
+  border-color: #3b4148;
+  background: linear-gradient(180deg, #292d31, #202326);
+}
+
+html[data-theme="dark"] .species-catalog .catalog-intro {
+  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.035), transparent 68%);
+}
+
+html[data-theme="dark"] .screen {
+  --color-ink: #17191c;
+  --color-ink-muted: #4b5560;
+  --color-ink-faint: #66717c;
+  color: #17191c;
+}
+
+html[data-theme="dark"] .screen :is(.text-guide-shell, .text-brand, .text-brand-dark) {
+  color: #b91d35 !important;
+}
+
+html[data-theme="dark"] .text-guide-shell,
+html[data-theme="dark"] .text-brand,
+html[data-theme="dark"] .text-brand-dark,
+html[data-theme="dark"] .species-catalog .catalog-eyebrow,
+html[data-theme="dark"] .catch-map-eyebrow,
+html[data-theme="dark"] .catch-map-roster-eyebrow,
+html[data-theme="dark"] .catch-map-updating {
+  color: #ff9eaa !important;
+}
+
+/* Catalog art stays pale so the original sprite colors remain visible. */
+.species-catalog .catalog-art,
+.game-field-grid .catalog-art {
+  color: #17191c;
+}
+
+html[data-theme="dark"] .home-console .home-shell {
+  border-color: #b92e40;
+  background-color: #292d31;
+}
+
+html[data-theme="dark"] .home-console .home-card [data-home-card-link] {
+  background-color: #fff;
+  color: #17191c;
+}
+
+html[data-theme="dark"] .home-console .home-card [data-home-card-link] .text-ink { color: #17191c; }
+html[data-theme="dark"] .home-console .home-card [data-home-card-link] .text-guide-shell { color: #b91d35 !important; }
+
+html[data-theme="dark"] .catch-map-page-heading,
+html[data-theme="dark"] .catch-map-coverage-choice,
+html[data-theme="dark"] .catch-map-roster,
+html[data-theme="dark"] .catch-map-source-details,
+html[data-theme="dark"] .catch-map-hover-card {
+  border-color: #46504a;
+  background: #202326;
+  color: #f1eee4;
+}
+
+html[data-theme="dark"] .catch-map-roster,
+html[data-theme="dark"] .catch-map-hover-card {
+  --catch-ink: #f1eee4;
+  --catch-muted: #c0c1bd;
+}
+
+html[data-theme="dark"] .catch-map-explorer {
+  --catch-muted: #c0c1bd;
+}
+
+html[data-theme="dark"] .catch-map-game-select select,
+html[data-theme="dark"] .catch-map-location-select select,
+html[data-theme="dark"] .catch-map-filters select,
+html[data-theme="dark"] .catch-map-carousel-navigation button {
+  border-color: #59616b;
+  background: #30353a;
+  color: #f1eee4;
+}
+
+html[data-theme="dark"] .catch-map-focused-filter,
+html[data-theme="dark"] .catch-map-species-card {
+  border-color: #59616b;
+  background: #292d31;
+  color: #f1eee4;
+}
+
+html[data-theme="dark"] .catch-map-encounter-groups p {
+  border-color: #454b50;
+}
+
+html[data-theme="dark"] .catch-map-encounter-groups p > span:first-child,
+html[data-theme="dark"] .catch-map-encounter-groups p > span:nth-child(2) {
+  color: #ece7d9;
+}
+
+html[data-theme="dark"] .catch-map-full-map-link {
+  border-color: #59616b;
+  background: #30353a;
+  color: #ff8d99;
+}
+
+html[data-theme="dark"] .catch-map-focused-filter button,
+html[data-theme="dark"] .catch-map-coverage-foot button,
+html[data-theme="dark"] .catch-map-species-select:hover strong,
+html[data-theme="dark"] .catch-map-species-select:focus-visible strong,
+html[data-theme="dark"] .catch-map-details-link {
+  color: #ff9eaa;
+}
+
+html[data-theme="dark"] .catch-map-instructions,
+html[data-theme="dark"] .catch-map-coverage-foot {
+  color: #c0c1bd;
+}
+
+html[data-theme="dark"] .catch-locations { --catch-muted: #c0c1bd; }
+
+html[data-theme="dark"] .catch-locations-card {
+  border-color: #46504a;
+  background: #202326;
+}
+
+html[data-theme="dark"] .catch-locations-heading h3,
+html[data-theme="dark"] .catch-locations-area h4,
+html[data-theme="dark"] .catch-locations-area li,
+html[data-theme="dark"] .catch-locations-area li > span:first-child {
+  color: #ece7d9;
+}
+
+html[data-theme="dark"] .catch-locations-area li,
+html[data-theme="dark"] .catch-locations-heading {
+  border-color: #454b50;
+}
+
+html[data-theme="dark"] .catch-locations-full-map,
+html[data-theme="dark"] .catch-locations-heading > a,
+html[data-theme="dark"] .catch-locations-game-links a {
+  border-color: #59616b;
+  background: #30353a;
+  color: #ff9eaa;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .catch-locations { --catch-muted: #c0c1bd; }
+
+  html:not([data-theme]) .catch-locations-card {
+    border-color: #46504a;
+    background: #202326;
+  }
+
+  html:not([data-theme]) .catch-locations-heading h3,
+  html:not([data-theme]) .catch-locations-area h4,
+  html:not([data-theme]) .catch-locations-area li,
+  html:not([data-theme]) .catch-locations-area li > span:first-child { color: #ece7d9; }
+
+  html:not([data-theme]) .catch-locations-area li,
+  html:not([data-theme]) .catch-locations-heading { border-color: #454b50; }
+
+  html:not([data-theme]) .catch-locations-full-map,
+  html:not([data-theme]) .catch-locations-heading > a,
+  html:not([data-theme]) .catch-locations-game-links a {
+    border-color: #59616b;
+    background: #30353a;
+    color: #ff9eaa;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .screen {
+    --color-ink: #17191c;
+    --color-ink-muted: #4b5560;
+    --color-ink-faint: #66717c;
+    color: #17191c;
+  }
+
+  html:not([data-theme]) .screen :is(.text-guide-shell, .text-brand, .text-brand-dark) {
+    color: #b91d35 !important;
+  }
+
+  html:not([data-theme]) .home-console .home-card [data-home-card-link] {
+    background-color: #fff;
+    color: #17191c;
+  }
+
+  html:not([data-theme]) .home-console .home-card [data-home-card-link] .text-ink { color: #17191c; }
+  html:not([data-theme]) .home-console .home-card [data-home-card-link] .text-guide-shell { color: #b91d35 !important; }
+
+  html:not([data-theme]) .catch-map-page-heading,
+  html:not([data-theme]) .catch-map-coverage-choice,
+  html:not([data-theme]) .catch-map-roster,
+  html:not([data-theme]) .catch-map-source-details,
+  html:not([data-theme]) .catch-map-hover-card {
+    border-color: #46504a;
+    background: #202326;
+    color: #f1eee4;
+  }
+
+  html:not([data-theme]) .catch-map-roster,
+  html:not([data-theme]) .catch-map-hover-card {
+    --catch-ink: #f1eee4;
+    --catch-muted: #c0c1bd;
+  }
+
+  html:not([data-theme]) .catch-map-explorer { --catch-muted: #c0c1bd; }
+
+  html:not([data-theme]) .catch-map-game-select select,
+  html:not([data-theme]) .catch-map-location-select select,
+  html:not([data-theme]) .catch-map-filters select,
+  html:not([data-theme]) .catch-map-carousel-navigation button {
+    border-color: #59616b;
+    background: #30353a;
+    color: #f1eee4;
+  }
+
+  html:not([data-theme]) .catch-map-focused-filter,
+  html:not([data-theme]) .catch-map-species-card {
+    border-color: #59616b;
+    background: #292d31;
+    color: #f1eee4;
+  }
+
+  html:not([data-theme]) .catch-map-encounter-groups p { border-color: #454b50; }
+  html:not([data-theme]) .catch-map-encounter-groups p > span:first-child,
+  html:not([data-theme]) .catch-map-encounter-groups p > span:nth-child(2) { color: #ece7d9; }
+  html:not([data-theme]) .catch-map-full-map-link {
+    border-color: #59616b;
+    background: #30353a;
+    color: #ff8d99;
+  }
+  html:not([data-theme]) .catch-map-focused-filter button,
+  html:not([data-theme]) .catch-map-coverage-foot button,
+  html:not([data-theme]) .catch-map-species-select:hover strong,
+  html:not([data-theme]) .catch-map-species-select:focus-visible strong,
+  html:not([data-theme]) .catch-map-details-link,
+  html:not([data-theme]) .text-guide-shell,
+  html:not([data-theme]) .text-brand,
+  html:not([data-theme]) .text-brand-dark,
+  html:not([data-theme]) .species-catalog .catalog-eyebrow,
+  html:not([data-theme]) .catch-map-eyebrow,
+  html:not([data-theme]) .catch-map-roster-eyebrow,
+  html:not([data-theme]) .catch-map-updating { color: #ff9eaa !important; }
+  html:not([data-theme]) .catch-map-instructions,
+  html:not([data-theme]) .catch-map-coverage-foot { color: #c0c1bd; }
 }
 
 /* Retro Kanto encounter map. Keep its own small palette and pixel edges

@@ -4,6 +4,7 @@ import { Link } from "@/i18n/routing";
 import { GameSelector } from "./GameSelector";
 import { GenNav } from "./GenNav";
 import { LocaleSwitcher } from "./LocaleSwitcher";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 
 export function Header() {
   const t = useTranslations("common");
@@ -22,6 +23,7 @@ export function Header() {
         </Suspense>
         <div className="ml-auto flex items-center gap-3">
           <Suspense fallback={null}>
+            <ThemeSwitcher />
             <GameSelector />
             <LocaleSwitcher />
           </Suspense>
