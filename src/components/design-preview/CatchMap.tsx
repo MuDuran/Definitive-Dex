@@ -9,6 +9,7 @@ import { previewControl } from "./PreviewShell";
 import { KANTO_COASTAL_INLET_PATH, KANTO_LANDMASS_PATHS, KANTO_NODES, KANTO_ROUTE_PATHS, nearestKantoRoute, type CatchMapNode } from "@/lib/catch-map-geometry";
 import { catchMapAreaLabel, catchMapConditionLabel, catchMapNodeLabel, catchMapPokemonLabel } from "@/lib/catch-map-labels";
 import { groupCatchMapSlots } from "@/lib/catch-map-groups";
+import { catchMapCarouselContextKey, catchMapCarouselPage, catchMapCarouselPageCount, catchMapCarouselPageItems, catchMapCarouselRange, resetCatchMapCarousel, stepCatchMapCarousel, type CatchMapCarouselScope, type CatchMapCarouselState } from "@/lib/catch-map-carousel";
 import { catchMapLocationOnGameChange, firstCatchMapLocation, patchCatchMapQuery, type CatchMapUrlPatch } from "@/lib/catch-map-selection";
 import type { CatchMapDataset, CatchMapGameId, CatchMapEncounter } from "@/lib/catch-map-types";
 import type { Game } from "@/lib/games";
@@ -48,6 +49,7 @@ function uniqueSpecies(rows: CatchMapEncounter[]): PreviewEntry[] {
 
 export function CatchMap({ dataset, games, initialGame, initialLocation, initialArea, initialPokemon, initialMethod, dex, view, focusedPokemon, compact = false }: Props) {
   const mapClipId = useId().replace(/:/g, "");
+  const carouselViewportId = `catch-map-carousel-${mapClipId}`;
   const locale = useLocale();
   const c = useTranslations("preview.catchMap");
   const tGames = useTranslations("games");
@@ -63,6 +65,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   const [selectedArea, setSelectedArea] = useState(initialArea);
   const [selectedMethod, setSelectedMethod] = useState(initialMethod ?? "all");
   const [selectedPokemon, setSelectedPokemon] = useState(initialPokemon ?? focusedPokemon);
+  const [carouselState, setCarouselState] = useState<CatchMapCarouselState>({ contextKey: "", page: 0 });
   const [previewLocation, setPreviewLocation] = useState<string | undefined>();
   const [previewAnchor, setPreviewAnchor] = useState<PreviewAnchor | undefined>();
   const [focusedTarget, setFocusedTarget] = useState(selectedLocation);
@@ -71,6 +74,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   const inFlightQueriesRef = useRef<Set<string>>(new Set());
   const targetRefs = useRef(new Map<string, SVGElement>());
   const previewCardRef = useRef<HTMLDivElement>(null);
+  const carouselViewportRef = useRef<HTMLDivElement>(null);
   const observedQuery = searchParams.toString();
   const currentDataset = dataset?.game === selectedGame ? dataset : undefined;
 
@@ -120,6 +124,24 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     for (const row of filteredEncounters) grouped.set(row.pokemonId, [...(grouped.get(row.pokemonId) ?? []), row]);
     return grouped;
   }, [filteredEncounters]);
+  const carouselScope = { game: selectedGame ?? "", location: currentLocation.id, area: actualArea, method: selectedMethod, pokemon: selectedPokemon } satisfies CatchMapCarouselScope;
+  const carouselContextKey = catchMapCarouselContextKey(carouselScope);
+  const carouselPage = catchMapCarouselPage(carouselState, carouselContextKey, species.length);
+  const carouselPageCount = catchMapCarouselPageCount(species.length);
+  const speciesOnPage = catchMapCarouselPageItems(species, carouselPage);
+  const carouselRange = catchMapCarouselRange(carouselPage, species.length);
+
+  useEffect(() => {
+    if (carouselViewportRef.current) carouselViewportRef.current.scrollTop = 0;
+  }, [carouselContextKey, carouselPage]);
+
+  function resetCarouselFor(overrides: Partial<CatchMapCarouselScope> = {}) {
+    setCarouselState(resetCatchMapCarousel({ ...carouselScope, ...overrides }));
+  }
+
+  function navigateCarousel(direction: -1 | 1) {
+    setCarouselState((current) => stepCatchMapCarousel(current, carouselContextKey, species.length, direction));
+  }
 
   function writeUrl(next: CatchMapUrlPatch) {
     const baseQuery = pendingQueryRef.current ?? observedQuery;
@@ -141,6 +163,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     setFocusedTarget(nodeId);
     setSelectedArea(undefined);
     setPreviewLocation(undefined);
+    resetCarouselFor({ location: nodeId, area: undefined });
     writeUrl({ location: nodeId, area: -1, ...(selectedPokemon === undefined ? { pokemon: -1 } : {}) });
   }
 
@@ -151,6 +174,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     const nextMethod = methods.includes(selectedMethod) ? selectedMethod : "all";
     setSelectedMethod(nextMethod);
     const location = catchMapLocationOnGameChange({ datasetLoaded: Boolean(currentDataset), initialLocation, selectedLocation });
+    resetCarouselFor({ game: gameId, location: location ?? selectedLocation, area: undefined, method: nextMethod });
     writeUrl({ game: gameId, location, area: -1, method: nextMethod, ...(selectedPokemon === undefined ? { pokemon: -1 } : { pokemon: selectedPokemon }) });
   }
 
@@ -173,9 +197,12 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       setSelectedArea(resolvedArea);
       const nextPokemon = Number(params.get("pokemon"));
       const validPokemon = Number.isInteger(nextPokemon) && nextPokemon > 0 && nextPokemon <= 151;
-      setSelectedPokemon(params.has("pokemon") ? (validPokemon ? nextPokemon : undefined) : focusedPokemon);
+      const resolvedPokemon = params.has("pokemon") ? (validPokemon ? nextPokemon : undefined) : focusedPokemon;
+      setSelectedPokemon(resolvedPokemon);
       const nextMethod = params.get("method");
-      setSelectedMethod(nextMethod && (nextMethod === "all" || methods.includes(nextMethod)) ? nextMethod : "all");
+      const resolvedMethod = nextMethod && (nextMethod === "all" || methods.includes(nextMethod)) ? nextMethod : "all";
+      setSelectedMethod(resolvedMethod);
+      setCarouselState(resetCatchMapCarousel({ game: supported ? nextGame! : "", location: resolvedLocation, area: resolvedArea, pokemon: resolvedPokemon, method: resolvedMethod }));
       setPreviewLocation(undefined);
     }
     window.addEventListener("popstate", syncFromHistory);
@@ -307,6 +334,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       </select></label>
       <div className={`catch-map-workspace ${compact ? "catch-map-workspace--compact" : ""}`}>
       <div className="catch-map-map-stage">
+        <div className="catch-map-map-frame">
         <div className="catch-map-titlebar" aria-live="polite">
           <span className="catch-map-titlebar-mark" aria-hidden="true">{c("mapMark")}</span>
           <div><span className="catch-map-titlebar-caption">{c("selectedLabel")}</span><strong>{catchMapNodeLabel(currentLocation, locale)}</strong></div>
@@ -412,28 +440,37 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
           </div>}
           <span className="catch-map-corner-mark" aria-hidden="true">{c("northMark")}</span>
         </div>
-        <div className="catch-map-instructions"><span>{c("schematicLabel")}</span><span>{c("mapLegend")}</span></div>
+      </div>
       </div>
 
+      <div className="catch-map-instructions"><span>{c("schematicLabel")}</span><span>{c("mapLegend")}</span></div>
       <section className="catch-map-roster" aria-labelledby="catch-map-roster-title">
         <div className="catch-map-roster-heading">
           <div><p className="catch-map-roster-eyebrow">{c("rosterEyebrow")}</p><h2 id="catch-map-roster-title">{catchMapNodeLabel(currentLocation, locale)}</h2><p>{encounterCount} {c("sourceSlots")}</p></div>
           <div className="catch-map-filters">
-            {areasAtLocation.length > 1 && <label><span>{c("area")}</span><select className={previewControl} aria-label={c("area")} value={actualArea ?? ""} onChange={(event) => { const id = Number(event.target.value); setSelectedArea(id || undefined); writeUrl({ area: id || -1 }); }}>
+            {areasAtLocation.length > 1 && <label><span>{c("area")}</span><select className={previewControl} aria-label={c("area")} value={actualArea ?? ""} onChange={(event) => { const id = Number(event.target.value); setSelectedArea(id || undefined); resetCarouselFor({ area: id || undefined }); writeUrl({ area: id || -1 }); }}>
               <option value="">{c("allAreas")}</option>{areasAtLocation.map((area) => <option key={area.id} value={area.id}>{catchMapAreaLabel(area, locale)}</option>)}
             </select></label>}
-            <label><span>{c("method")}</span><select className={previewControl} aria-label={c("method")} value={selectedMethod} onChange={(event) => { setSelectedMethod(event.target.value); writeUrl({ method: event.target.value }); }}>
+            <label><span>{c("method")}</span><select className={previewControl} aria-label={c("method")} value={selectedMethod} onChange={(event) => { setSelectedMethod(event.target.value); resetCarouselFor({ method: event.target.value }); writeUrl({ method: event.target.value }); }}>
               <option value="all">{c("allMethods")}</option>{methods.map((method) => <option key={method} value={method}>{c(`methods.${method}` as never)}</option>)}
             </select></label>
           </div>
         </div>
-        {selectedPokemon !== undefined && <div className="catch-map-focused-filter"><span>{c("focusedSpecies")}: #{String(selectedPokemon).padStart(3, "0")}</span><button type="button" onClick={() => { setSelectedPokemon(undefined); writeUrl({ pokemon: -1 }); }}>{c("clearSpecies")}</button></div>}
+        {selectedPokemon !== undefined && <div className="catch-map-focused-filter"><span>{c("focusedSpecies")}: #{String(selectedPokemon).padStart(3, "0")}</span><button type="button" onClick={() => { setSelectedPokemon(undefined); resetCarouselFor({ pokemon: undefined }); writeUrl({ pokemon: -1 }); }}>{c("clearSpecies")}</button></div>}
+        {carouselRange && <div className="catch-map-carousel-controls">
+          <span className="catch-map-carousel-position" aria-live="polite" aria-atomic="true">{c("pokemonRange", { start: carouselRange.start, end: carouselRange.end, count: species.length })} <span aria-hidden="true">·</span> {c("pageIndicator", { page: carouselPage + 1, pages: carouselPageCount })}</span>
+          {carouselPageCount > 1 && <nav className="catch-map-carousel-navigation" aria-label={c("carouselLabel")}>
+            <button type="button" aria-controls={carouselViewportId} disabled={carouselPage === 0} onClick={() => navigateCarousel(-1)}><span aria-hidden="true">←</span> {c("previousPage")}</button>
+            <button type="button" aria-controls={carouselViewportId} disabled={carouselPage >= carouselPageCount - 1} onClick={() => navigateCarousel(1)}>{c("nextPage")} <span aria-hidden="true">→</span></button>
+          </nav>}
+        </div>}
+        <div id={carouselViewportId} ref={carouselViewportRef} className="catch-map-carousel-viewport" tabIndex={species.length > 0 ? 0 : undefined} aria-label={c("carouselLabel")}>
         <div className="catch-map-species-grid">
-          {species.length ? species.map((entry) => {
+          {species.length ? speciesOnPage.map((entry) => {
             const groups = groupCatchMapSlots(groupsBySpecies.get(entry.pokemonId) ?? []);
             const selected = selectedPokemon === entry.pokemonId;
             return <article key={entry.pokemonId} className={`catch-map-species-card ${selected ? "is-focused" : ""}`}>
-              <button type="button" className="catch-map-species-select" aria-pressed={selected} onClick={() => { setSelectedPokemon(entry.pokemonId); writeUrl({ pokemon: entry.pokemonId }); }}>
+              <button type="button" className="catch-map-species-select" aria-pressed={selected} onClick={() => { setSelectedPokemon(entry.pokemonId); resetCarouselFor({ pokemon: entry.pokemonId }); writeUrl({ pokemon: entry.pokemonId }); }}>
                 {entry.sprite ? <Image src={entry.sprite} alt="" width={56} height={56} unoptimized loading="lazy" className="catch-map-card-sprite" /> : <span className="catch-map-card-sprite-placeholder" aria-hidden="true" />}
                 <span className="catch-map-card-name"><strong>{catchMapPokemonLabel(entry.pokemonName)}</strong><small>#{String(entry.pokemonId).padStart(3, "0")}</small></span>
               </button>
@@ -455,13 +492,14 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
             </article>;
           }) : <div className="catch-map-empty-roster"><h3>{c("emptyTitle")}</h3><p>{c("emptyText")}</p></div>}
         </div>
+        </div>
         <p className="catch-map-chance-note">{c("chanceNote")}</p>
         {selectedPokemon !== undefined && <Link href={catchMapLink} className="catch-map-full-map-link">{c("openFullMap")} →</Link>}
       </section>
       </div>
       <div className="catch-map-coverage-foot">
         <p>{c("coverageNote", { recorded: currentDataset.coveredSpecies.length, total: 151 })}</p>
-        {!compact && <button type="button" onClick={() => { setSelectedLocation("viridian-forest"); setFocusedTarget("viridian-forest"); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); writeUrl({ location: "viridian-forest", area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
+        {!compact && <button type="button" onClick={() => { setSelectedLocation("viridian-forest"); setFocusedTarget("viridian-forest"); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); resetCarouselFor({ location: "viridian-forest", area: undefined, pokemon: undefined, method: "all" }); writeUrl({ location: "viridian-forest", area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
       </div>
       <details className="catch-map-source-details"><summary>{c("sourceDetails")}</summary><p>{c("sourceNote")}</p></details>
     </>}

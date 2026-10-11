@@ -697,19 +697,66 @@ body::after {
   margin: 0;
 }
 
+.catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-map-stage {
+  grid-area: map;
+}
+
+.catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-roster {
+  grid-area: roster;
+}
+
+.catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-instructions {
+  grid-area: instructions;
+}
+
 @media (min-width: 1101px) {
   .catch-map-workspace:not(.catch-map-workspace--compact) {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "map roster" "instructions .";
+    grid-template-rows: auto auto;
+    align-items: stretch;
     gap: 20px;
     max-width: 1220px;
     margin: 0 auto;
   }
 
+  .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-roster {
+    contain: size;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-roster-heading,
+  .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-focused-filter,
+  .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-carousel-controls,
+  .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-chance-note,
+  .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-full-map-link {
+    flex: 0 0 auto;
+  }
+
+  .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-carousel-viewport {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
   .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-species-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.catch-map-map-frame {
+  width: min(100%, 780px);
+  margin: 0 auto;
+  padding: 5px;
+  border: 2px solid #17241b;
+  background: #fbf7e7;
+  box-shadow: 4px 4px 0 #17241b;
 }
 
 .catch-map-titlebar {
@@ -1174,6 +1221,49 @@ body::after {
   text-underline-offset: 3px;
 }
 
+.catch-map-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 12px;
+  color: var(--catch-muted);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.catch-map-carousel-position {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+}
+
+.catch-map-carousel-navigation {
+  display: flex;
+  gap: 7px;
+}
+
+.catch-map-carousel-navigation button {
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid #929a88;
+  background: #fffdf5;
+  color: #27362a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.catch-map-carousel-navigation button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+.catch-map-carousel-viewport {
+  min-width: 0;
+}
+
 .catch-map-species-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1393,6 +1483,10 @@ body::after {
   max-width: 560px;
 }
 
+.catch-map-explorer--compact .catch-map-map-frame {
+  width: min(100%, 560px);
+}
+
 .catch-map-explorer--compact .catch-map-location-select {
   width: min(100%, 560px);
 }
@@ -1402,8 +1496,18 @@ body::after {
 }
 
 .catch-map-explorer--compact .catch-map-roster {
+  contain: none;
+  min-height: 0;
+  overflow: visible;
+  display: block;
   max-width: 820px;
   padding: 13px;
+}
+
+.catch-map-explorer--compact .catch-map-carousel-viewport {
+  flex: none;
+  min-height: 0;
+  overflow: visible;
 }
 
 .catch-map-explorer--compact .catch-map-species-grid {
@@ -1418,6 +1522,10 @@ body::after {
 
 @media (max-width: 1100px) {
   .catch-map-workspace:not(.catch-map-workspace--compact) .catch-map-roster {
+    contain: none;
+    min-height: 0;
+    overflow: visible;
+    display: block;
     margin: 18px auto 0;
   }
 }

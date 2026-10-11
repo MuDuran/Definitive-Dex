@@ -69,6 +69,7 @@ check("coverage lists are complements of recorded species for all games", ["red"
 const geometry = await import("../src/lib/catch-map-geometry.ts");
 const { buildCatchMapReverseIndex, groupCatchMapSlots } = await import("../src/lib/catch-map-groups.ts");
 const { catchMapAreaLabel, catchMapPokemonLabel } = await import("../src/lib/catch-map-labels.ts");
+const { catchMapCarouselContextKey, catchMapCarouselPage, catchMapCarouselPageCount, catchMapCarouselPageItems, catchMapCarouselRange, resetCatchMapCarousel, stepCatchMapCarousel } = await import("../src/lib/catch-map-carousel.ts");
 const { catchMapLocationOnGameChange, firstCatchMapLocation, patchCatchMapQuery } = await import("../src/lib/catch-map-selection.ts");
 const nodeIds = new Set(geometry.KANTO_NODES.map((node) => node.id));
 check("every retained area points to a real interactive map node", data.areas.every((area) => nodeIds.has(area.nodeId)));
@@ -89,6 +90,22 @@ function pointToSegmentDistance(px, py, [x1, y1], [x2, y2]) {
   return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
 }
 check("Seafoam Islands' hit rectangle clears the expanded Route 20 segments", seafoam && route20 && route20.points.slice(1).every((point, index) => pointToSegmentDistance(seafoam.x, seafoam.y, route20.points[index], point) > 0.38 + 0.325));
+check("encounter carousel page counts cover empty, single-page, and 23-species locations", catchMapCarouselPageCount(0) === 0 && [1, 2, 3, 4].every((count) => catchMapCarouselPageCount(count) === 1) && catchMapCarouselPageCount(5) === 2 && catchMapCarouselPageCount(23) === 6);
+const twentyThreeSpecies = Array.from({ length: 23 }, (_, index) => index + 1);
+const allCarouselPages = Array.from({ length: catchMapCarouselPageCount(twentyThreeSpecies.length) }, (_, page) => catchMapCarouselPageItems(twentyThreeSpecies, page)).flat();
+check("four-item carousel pages reach all 23 species exactly once in sorted order", JSON.stringify(allCarouselPages) === JSON.stringify(twentyThreeSpecies) && catchMapCarouselPageItems(twentyThreeSpecies, 0).length === 4 && catchMapCarouselPageItems(twentyThreeSpecies, 5).length === 3);
+check("carousel range reports the current four-species window and final partial page", JSON.stringify(catchMapCarouselRange(1, 23)) === JSON.stringify({ start: 5, end: 8 }) && JSON.stringify(catchMapCarouselRange(5, 23)) === JSON.stringify({ start: 21, end: 23 }) && catchMapCarouselRange(0, 0) === null);
+const scopeA = { game: "red", location: "route-1", method: "all" };
+const scopeB = { ...scopeA, location: "route-2" };
+const keyA = catchMapCarouselContextKey(scopeA);
+const keyB = catchMapCarouselContextKey(scopeB);
+const pageFiveInA = Array.from({ length: 4 }).reduce((state) => stepCatchMapCarousel(state, keyA, 23, 1), resetCatchMapCarousel(scopeA));
+const pageInB = resetCatchMapCarousel(scopeB);
+const returnedToA = resetCatchMapCarousel(scopeA);
+check("changing context A to B and returning to A resets instead of restoring the old carousel page", catchMapCarouselPage(pageFiveInA, keyA, 23) === 4 && catchMapCarouselPage(pageInB, keyB, 23) === 0 && catchMapCarouselPage(returnedToA, keyA, 23) === 0);
+check("carousel safely clamps previous page state when the filtered data shrinks", catchMapCarouselPage(pageFiveInA, keyA, 3) === 0 && catchMapCarouselPage(pageFiveInA, keyA, 0) === 0 && stepCatchMapCarousel(pageFiveInA, keyA, 23, 1).page === 5);
+check("carousel next and previous navigation stops at the first and last page", stepCatchMapCarousel(resetCatchMapCarousel(scopeA), keyA, 23, -1).page === 0 && stepCatchMapCarousel(pageFiveInA, keyA, 23, 1).page === 5);
+check("game, area, method, and focused species each define a distinct carousel context", [{ ...scopeA, game: "blue" }, { ...scopeA, area: 327 }, { ...scopeA, method: "walk" }, { ...scopeA, pokemon: 25 }].every((scope) => catchMapCarouselContextKey(scope) !== keyA));
 check("each route path contains its source town-map anchor", geometry.KANTO_NODES.filter((node) => node.kind === "route").every((node) => routePaths.get(node.id)?.points.some(([x, y]) => x === node.x && y === node.y)));
 check("all road elbows are orthogonal and every road has at least two points", geometry.KANTO_ROUTE_PATHS.every(({ points }) => points.length >= 2 && points.slice(1).every(([x, y], index) => x === points[index][0] || y === points[index][1])));
 const routeSegments = geometry.KANTO_ROUTE_PATHS.flatMap(({ locationId, points }) => points.slice(1).map(([x2, y2], index) => {
