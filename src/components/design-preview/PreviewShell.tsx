@@ -45,6 +45,7 @@ export function PreviewShell({
         ["/", p("tabHome")],
         ["/games", p("tabGames")],
         ["/game", p("tabGameGuide")],
+        ["/catch-map", p("tabCatchMap")],
         ["/pokedex", p("tabDex")],
         ["/moves", p("tabMoves")],
         ["/type-chart", p("tabWeaknesses")],
@@ -126,7 +127,7 @@ export function PreviewShell({
               return (
                 <Link
                   key={path}
-                  href={`${path}${game && dex && path !== "/games" && path !== "/" ? (path === "/pokedex" ? query : path === "/moves" && preserveQuery ? preserveQuery : gameDexFormQuery) : !game && (path === "/moves" || path === "/type-chart") ? preserveQuery ?? "" : !game && path === "/pokedex" && pathname === "/pokedex" ? routeQuery : ""}`}
+                  href={`${path}${path === "/catch-map" ? (pathname === "/catch-map" ? routeQuery : game && dex ? `?game=${game.id}&dex=${dex}${view === "national" || view === "compatible" ? `&view=${view}` : ""}` : "") : game && dex && path !== "/games" && path !== "/" ? (path === "/pokedex" ? query : path === "/moves" && preserveQuery && pathname !== "/catch-map" ? preserveQuery : gameDexFormQuery) : !game && (path === "/moves" || path === "/type-chart") ? pathname === "/catch-map" ? "" : preserveQuery ?? "" : !game && path === "/pokedex" && pathname === "/pokedex" ? routeQuery : ""}`}
                   aria-current={active ? "page" : undefined}
                   className={`preview-tab flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold ${active ? "bg-bezel text-white" : "text-ink-muted hover:bg-sunken"}`}
                 >

@@ -38,7 +38,8 @@ const GATES = [
   "forms",
   "form-availability",
   "exclusives",
-  "preview"
+  "preview",
+  "catch-map"
 ];
 
 // Most gates run as plain `node scripts/verify-<gate>.mjs`. A gate that
@@ -127,6 +128,11 @@ const GATE_NODE_ARGS = {
   // "@/..."-aliased) to re-run the old verify-preview-data.mjs contract --
   // same reason as the gates above.
   "preview": [
+    "--experimental-strip-types",
+    "--import",
+    pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
+  ],
+  "catch-map": [
     "--experimental-strip-types",
     "--import",
     pathToFileURL(join(__dirname, "lib", "alias-hook.mjs")).href
