@@ -19,7 +19,7 @@ export function RecordArtwork({ artwork, sprite, alt, unavailableText }: { artwo
     return <Image src={artwork} alt={alt} width={260} height={260} className="h-52 w-52 object-contain" onError={() => setStage(sprite ? "sprite" : "none")} />;
   }
   if (stage === "sprite" && sprite) {
-    return <Image src={sprite} alt={alt} width={260} height={260} className="h-52 w-52 object-contain" onError={() => setStage("none")} />;
+    return <Image src={sprite} alt={alt} width={260} height={260} unoptimized className="h-52 w-52 object-contain" onError={() => setStage("none")} />;
   }
   return <span className="text-sm text-ink-muted">{unavailableText}</span>;
 }

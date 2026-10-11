@@ -87,6 +87,7 @@ export function PokemonCard({
             alt={entry.name}
             width={96}
             height={96}
+            unoptimized
             className="h-20 w-20 object-contain"
           />
         ) : (

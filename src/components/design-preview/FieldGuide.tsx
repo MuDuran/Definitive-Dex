@@ -25,7 +25,7 @@ function Artwork({ entry, fallback }: { entry: GuideEntry; fallback: string }) {
   const [stage, setStage] = useState<"artwork" | "sprite" | "none">("artwork");
   const props = { width: 475, height: 475, sizes: "(min-width: 1280px) 200px, (min-width: 640px) 220px, 150px", loading: entry.id === 1 ? ("eager" as const) : ("lazy" as const), className: "h-32 w-32 object-contain sm:h-40 sm:w-40" };
   if (stage === "artwork") return <Image {...props} alt="" src={entry.artwork} onError={() => setStage(entry.spriteFallback ? "sprite" : "none")} />;
-  if (stage === "sprite" && entry.spriteFallback) return <Image {...props} alt="" src={entry.spriteFallback} onError={() => setStage("none")} />;
+  if (stage === "sprite" && entry.spriteFallback) return <Image {...props} alt="" src={entry.spriteFallback} unoptimized onError={() => setStage("none")} />;
   return <span className="p-4 text-center text-xs text-ink-muted">{fallback}</span>;
 }
 export function FieldGuide({ entries, gameId, dex, gameName, region, view = "regional", oldOrderView = false, beforeGrid }: { entries: GuideEntry[]; gameId: string; dex: PokedexId; gameName: string; region: string; view?: "regional" | "national" | "compatible"; oldOrderView?: boolean; beforeGrid?: ReactNode }) {

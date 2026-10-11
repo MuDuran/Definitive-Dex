@@ -286,6 +286,7 @@ function StageCard({
       <div className="screen flex h-20 w-20 items-center justify-center rounded-xl">
         <Image
           src={imgSrc}
+          unoptimized={imgSrc === sprite}
           alt={stage.name}
           width={64}
           height={64}
