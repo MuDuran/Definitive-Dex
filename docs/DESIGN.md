@@ -11,11 +11,11 @@ which means each one is available as a normal utility — `--color-surface`
 becomes `bg-surface`, `text-surface`, `border-surface`. **Never hardcode a hex
 or a `zinc-*`/`red-*` Tailwind palette class in a component.**
 
-`ThemeSwitcher` stores the user's choice (`light`, `dark`, or `system`) as
-`primedex-theme`. System follows the operating-system preference without
-replacing the saved choice. Dark-mode component surfaces should use the shared
-tokens or scoped overrides; keep Pokémon art plates and the Kanto map colors
-independent from the surrounding page theme.
+`ThemeSwitcher` stores an explicit `light` or `dark` choice as
+`primedex-theme`; until the user chooses, the site follows the operating-system
+preference. Dark-mode component surfaces should use the shared tokens or scoped
+overrides; keep Pokémon art plates and the Kanto map colors independent from
+the surrounding page theme.
 
 ## Tokens
 

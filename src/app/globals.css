@@ -89,25 +89,30 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
-.theme-switcher-wrap {
+.theme-switcher-button {
   display: inline-flex;
-  min-width: 0;
-}
-
-.theme-switcher {
-  min-height: 38px;
-  max-width: 94px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
   border: 1px solid rgb(255 255 255 / 0.48);
   border-radius: 0.55rem;
-  padding: 0 1.7rem 0 0.55rem;
+  padding: 0;
   background: rgb(255 255 255 / 0.12);
   color: #fff;
-  font: 600 0.72rem/1 var(--font-sans), Arial, sans-serif;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.theme-switcher option {
-  background: #fff;
-  color: #17191c;
+.theme-switcher-button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
 }
 
 .brand-wordmark {
@@ -638,14 +643,14 @@ html[data-theme="dark"] header.sticky.bg-brand {
 }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .theme-switcher {
+  html:not([data-theme]) .theme-switcher-button {
     border-color: #67717b;
     background: #30353a;
     color: #f1eee4;
   }
 }
 
-html[data-theme="dark"] .theme-switcher {
+html[data-theme="dark"] .theme-switcher-button {
   border-color: #67717b;
   background: #30353a;
   color: #f1eee4;

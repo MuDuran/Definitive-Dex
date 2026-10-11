@@ -3,19 +3,19 @@
 import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 
-type ThemeChoice = "light" | "dark" | "system";
+type ResolvedTheme = "light" | "dark";
 
-function isThemeChoice(value: string | undefined): value is ThemeChoice {
-  return value === "light" || value === "dark" || value === "system";
+function isResolvedTheme(value: string | undefined): value is ResolvedTheme {
+  return value === "light" || value === "dark";
 }
 
-function getThemeSnapshot(): ThemeChoice {
-  const choice = document.documentElement.dataset.themeChoice;
-  return isThemeChoice(choice) ? choice : "system";
+function getThemeSnapshot(): ResolvedTheme {
+  const theme = document.documentElement.dataset.theme;
+  return isResolvedTheme(theme) ? theme : "light";
 }
 
-function getServerThemeSnapshot(): ThemeChoice {
-  return "system";
+function getServerThemeSnapshot(): ResolvedTheme {
+  return "light";
 }
 
 function subscribeToTheme(onChange: () => void) {
@@ -34,14 +34,13 @@ function subscribeToTheme(onChange: () => void) {
 
 export function ThemeSwitcher() {
   const t = useTranslations("common");
-  const choice = useSyncExternalStore(
+  const theme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
     getServerThemeSnapshot
   );
 
-  function changeTheme(value: string) {
-    if (!isThemeChoice(value)) return;
+  function changeTheme(value: ResolvedTheme) {
     try {
       window.localStorage.setItem("primedex-theme", value);
     } catch {
@@ -51,18 +50,27 @@ export function ThemeSwitcher() {
   }
 
   return (
-    <label className="theme-switcher-wrap">
-      <span className="sr-only">{t("themeLabel")}</span>
-      <select
-        className="theme-switcher"
-        aria-label={t("themeLabel")}
-        value={choice}
-        onChange={(event) => changeTheme(event.currentTarget.value)}
-      >
-        <option value="system">{t("themeSystem")}</option>
-        <option value="light">{t("themeLight")}</option>
-        <option value="dark">{t("themeDark")}</option>
-      </select>
-    </label>
+    <button
+      className="theme-switcher-button"
+      type="button"
+      aria-label={theme === "light" ? t("themeActionDark") : t("themeActionLight")}
+      title={theme === "light" ? t("themeActionDark") : t("themeActionLight")}
+      onClick={() => changeTheme(theme === "light" ? "dark" : "light")}
+    >
+      {theme === "light" ? (
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <path
+            d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"
+            fill="currentColor"
+            stroke="none"
+          />
+        </svg>
+      ) : (
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3.8" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+      )}
+    </button>
   );
 }
