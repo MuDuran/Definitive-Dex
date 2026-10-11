@@ -73,8 +73,22 @@ const { catchMapLocationOnGameChange, firstCatchMapLocation, patchCatchMapQuery 
 const nodeIds = new Set(geometry.KANTO_NODES.map((node) => node.id));
 check("every retained area points to a real interactive map node", data.areas.every((area) => nodeIds.has(area.nodeId)));
 check("the schematic exposes all 25 numbered routes", Array.from({ length: 25 }, (_, index) => `route-${index + 1}`).every((id) => nodeIds.has(id)));
+const mapNode = (id) => geometry.KANTO_NODES.find((node) => node.id === id);
+const safari = mapNode("safari-zone");
+const fuchsia = mapNode("fuchsia-city");
+const seafoam = mapNode("seafoam-islands");
 const routePaths = new Map(geometry.KANTO_ROUTE_PATHS.map((route) => [route.locationId, route]));
 check("every numbered route has its own drawn and interactive path", routePaths.size === 25 && Array.from({ length: 25 }, (_, index) => routePaths.has(`route-${index + 1}`)).every(Boolean));
+const route20 = routePaths.get("route-20");
+check("Safari Zone's hit rectangle clears Fuchsia City's city target", safari && fuchsia && (Math.abs(safari.x - fuchsia.x) >= 0.38 + 0.48 || Math.abs(safari.y - fuchsia.y) >= 0.38 + 0.48));
+function pointToSegmentDistance(px, py, [x1, y1], [x2, y2]) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const lengthSquared = dx * dx + dy * dy;
+  const t = lengthSquared ? Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lengthSquared)) : 0;
+  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+}
+check("Seafoam Islands' hit rectangle clears the expanded Route 20 segments", seafoam && route20 && route20.points.slice(1).every((point, index) => pointToSegmentDistance(seafoam.x, seafoam.y, route20.points[index], point) > 0.38 + 0.325));
 check("each route path contains its source town-map anchor", geometry.KANTO_NODES.filter((node) => node.kind === "route").every((node) => routePaths.get(node.id)?.points.some(([x, y]) => x === node.x && y === node.y)));
 check("all road elbows are orthogonal and every road has at least two points", geometry.KANTO_ROUTE_PATHS.every(({ points }) => points.length >= 2 && points.slice(1).every(([x, y], index) => x === points[index][0] || y === points[index][1])));
 const routeSegments = geometry.KANTO_ROUTE_PATHS.flatMap(({ locationId, points }) => points.slice(1).map(([x2, y2], index) => {
@@ -159,7 +173,8 @@ check("the interface only presents chance values for random encounter methods", 
 check("focused species highlight every recorded route as well as their city and site markers", /const hasFocusedSpecies = focusedNodes\.has\(route\.locationId\)/.test(previewComponent) && /catch-map-road-highlight--species/.test(previewComponent));
 check("the full interactive route paths share the visible road and hit target and include the coastal inlet", /catch-map-road-shadow/.test(previewComponent) && /catch-map-route-hit/.test(previewComponent) && /KANTO_COASTAL_INLET_PATH/.test(previewComponent));
 check("pointer previews follow the nearest route while keyboard previews anchor to their focused node", /onPointerEnter=\{previewFromPointer\}/.test(previewComponent) && /onPointerMove=\{previewFromPointer\}/.test(previewComponent) && /const nearest = nearestKantoRoute\(x, y\)/.test(previewComponent) && /previewAtNode\(target, event\.currentTarget\)/.test(previewComponent));
-check("painted roads are pointer-inert and route hit strokes scale with the map, cover the painted road, and use nearest-centerline clicks", /\.catch-map-road\s*\{[^}]*stroke-width:\s*\.38;[^}]*pointer-events:\s*none;[^}]*vector-effect:\s*none;/s.test(fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8")) && /\.catch-map-route-hit\s*\{[^}]*stroke-width:\s*\.65;[^}]*stroke-linecap:\s*butt;[^}]*vector-effect:\s*none;/s.test(fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8")) && /nearestKantoRoute\(/.test(previewComponent));
+const catchMapCss = fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8");
+check("painted roads are pointer-inert and route hit strokes scale with the map, cover the painted road, and use nearest-centerline clicks", /\.catch-map-road\s*\{[^}]*stroke-width:\s*\.38;[^}]*pointer-events:\s*none;[^}]*vector-effect:\s*none;/s.test(catchMapCss) && /\.catch-map-route-hit\s*\{[^}]*stroke-width:\s*\.65;[^}]*stroke-linecap:\s*butt;[^}]*vector-effect:\s*none;/s.test(catchMapCss) && /nearestKantoRoute\(/.test(previewComponent));
 check("interactive map does not fetch encounter data at runtime", !/fetch\s*\(|https:\/\/pokeapi/i.test(previewComponent));
 check("client map imports only shared types and lightweight map geometry, not encounter JSON", !clientImports.some((item) => /catch-map\.json|@\/lib\/catch-map["']/.test(item)));
 check("both locales contain the same catch-map message keys and placeholders", JSON.stringify(Object.keys(english).sort()) === JSON.stringify(Object.keys(portuguese).sort()) && Object.entries(english).every(([key, value]) => {

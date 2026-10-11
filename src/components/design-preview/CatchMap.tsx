@@ -302,6 +302,10 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       <div className="catch-map-game-options">{games.map(({ id }) => <button key={id} type="button" onClick={() => selectGame(id)}>{gameName(id)}</button>)}</div>
     </div> : <>
       {compact && <div className="catch-map-compact-heading"><span className="catch-map-eyebrow">{c("eyebrow")}</span><span>{gameName(selectedGame)}</span></div>}
+      <label className="catch-map-location-select"><span>{c("locationList")}</span><select className={previewControl} aria-label={c("locationList")} value={selectedLocation} onChange={(event) => selectLocation(event.target.value)}>
+        {KANTO_NODES.map((node) => <option key={node.id} value={node.id}>{catchMapNodeLabel(node, locale)}</option>)}
+      </select></label>
+      <div className={`catch-map-workspace ${compact ? "catch-map-workspace--compact" : ""}`}>
       <div className="catch-map-map-stage">
         <div className="catch-map-titlebar" aria-live="polite">
           <span className="catch-map-titlebar-mark" aria-hidden="true">{c("mapMark")}</span>
@@ -409,9 +413,6 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
           <span className="catch-map-corner-mark" aria-hidden="true">{c("northMark")}</span>
         </div>
         <div className="catch-map-instructions"><span>{c("schematicLabel")}</span><span>{c("mapLegend")}</span></div>
-        <label className="catch-map-location-select"><span>{c("locationList")}</span><select className={previewControl} aria-label={c("locationList")} value={selectedLocation} onChange={(event) => selectLocation(event.target.value)}>
-          {KANTO_NODES.map((node) => <option key={node.id} value={node.id}>{catchMapNodeLabel(node, locale)}</option>)}
-        </select></label>
       </div>
 
       <section className="catch-map-roster" aria-labelledby="catch-map-roster-title">
@@ -457,6 +458,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
         <p className="catch-map-chance-note">{c("chanceNote")}</p>
         {selectedPokemon !== undefined && <Link href={catchMapLink} className="catch-map-full-map-link">{c("openFullMap")} →</Link>}
       </section>
+      </div>
       <div className="catch-map-coverage-foot">
         <p>{c("coverageNote", { recorded: currentDataset.coveredSpecies.length, total: 151 })}</p>
         {!compact && <button type="button" onClick={() => { setSelectedLocation("viridian-forest"); setFocusedTarget("viridian-forest"); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); writeUrl({ location: "viridian-forest", area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
