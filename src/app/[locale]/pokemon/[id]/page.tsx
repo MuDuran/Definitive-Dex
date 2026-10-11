@@ -47,7 +47,7 @@ import { abilityDescriptionsForGame, moveDescriptionsForGame } from "@/lib/descr
 import { tooltipTextMap } from "@/lib/tooltip-text";
 import { PokemonContextSelector } from "@/components/detail/PokemonContextSelector";
 import type { DexView } from "@/lib/dex-views";
-import { CatchMap } from "@/components/design-preview/CatchMap";
+import { CatchLocations } from "@/components/design-preview/CatchLocations";
 import { catchMapDataset, catchMapGames, isCatchMapGame } from "@/lib/catch-map";
 
 type RecordPageProps = PreviewPageProps & {
@@ -295,12 +295,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
   );
   const moveDescriptions = tooltipTextMap(moveDescriptionsForGame(game), game, locale, (id) => t(`games.${id}`));
   const catchMapGame = !generationContext && !isForm && isCatchMapGame(game.id) ? game.id : undefined;
-  const catchMapSupported = catchMapGame !== undefined;
   const catchMapData = catchMapGame ? catchMapDataset(catchMapGame) : undefined;
-  const rawCatchMapMethod = queryStringValue(query.method);
-  const initialCatchMapMethod = rawCatchMapMethod === "all" || (
-    rawCatchMapMethod !== undefined && catchMapData?.encounters.some((row) => row.method === rawCatchMapMethod) === true
-  ) ? rawCatchMapMethod : undefined;
   const catchMapDetail = await getTranslations("preview.catchMap");
   return (
     <PreviewShell game={generationContext ? undefined : game} dex={generationContext ? undefined : dex} view={selectedView === "national" || selectedView === "compatible" ? selectedView : "regional"} activeFormSlug={resolved.slug} preserveQuery={generationContext ? `?gen=${game.gen}` : undefined}>
@@ -498,21 +493,16 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
         locale={locale === "pt" ? "pt" : "en"}
       />}
       <section id="where-to-find" className="scroll-mt-24 mt-6">
-        <div className="mb-3"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{catchMapDetail("eyebrow")}</p><h2 className="mt-1 text-2xl font-semibold">{catchMapDetail("whereToFind")}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-ink-muted">{catchMapSupported ? catchMapDetail("detailIntro", { name: displayName }) : catchMapDetail("detailChooseGame")}</p></div>
-        <CatchMap
-          key={`${locale}:${catchMapGame ?? ""}:${dex}:${selectedView ?? "regional"}:${resolved.slug}:${queryStringValue(query.location) ?? ""}:${queryStringValue(query.area) ?? ""}:${queryStringValue(query.method) ?? ""}:${parsed}`}
+        <div className="mb-3"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{catchMapDetail("rosterEyebrow")}</p><h2 className="mt-1 text-2xl font-semibold">{catchMapDetail("whereToFind")}</h2></div>
+        <CatchLocations
+          key={`${locale}:${catchMapGame ?? ""}:${dex}:${selectedView ?? "regional"}:${resolved.slug}:${parsed}`}
+          locale={locale}
+          pokemonId={parsed}
+          pokemonName={displayName}
           dataset={catchMapData}
-          games={catchMapGames()}
-          initialGame={catchMapGame}
-          initialLocation={queryStringValue(query.location)}
-          initialArea={Number(queryStringValue(query.area)) || undefined}
-          initialMethod={initialCatchMapMethod}
-          initialPokemon={parsed}
-          focusedPokemon={parsed}
+          supportedGames={parsed <= 151 ? catchMapGames().map(({ id }) => ({ id, name: t(`games.${id}`) })) : []}
           dex={dex}
           view={selectedView}
-
-          compact
         />
       </section>
       {!generationContext && <div id="evolution" className="scroll-mt-24">

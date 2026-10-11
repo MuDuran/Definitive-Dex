@@ -1459,6 +1459,148 @@ body::after {
   line-height: 1.6;
 }
 
+.catch-locations {
+  display: grid;
+  gap: 12px;
+}
+
+.catch-locations-toolbar,
+.catch-locations-chooser,
+.catch-locations-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  color: var(--catch-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.catch-locations-toolbar p,
+.catch-locations-chooser p,
+.catch-locations-empty p {
+  margin: 0;
+}
+
+.catch-locations-full-map,
+.catch-locations-heading > a,
+.catch-locations-game-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #879182;
+  background: #fffdf5;
+  color: #7c2029;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.catch-locations-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.catch-locations-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #b9bead;
+  background: #f7f6ed;
+}
+
+.catch-locations-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #d4d7ca;
+}
+
+.catch-locations-heading h3 {
+  margin: 0;
+  color: #283b31;
+  font-family: var(--font-mono), monospace;
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.catch-locations-heading > a {
+  min-height: 32px;
+  padding: 0 8px;
+  font-size: 10px;
+  flex: 0 0 auto;
+}
+
+.catch-locations-areas {
+  display: grid;
+  gap: 8px;
+}
+
+.catch-locations-area h4 {
+  margin: 9px 0 5px;
+  color: #445348;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.catch-locations-area ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catch-locations-area li {
+  display: grid;
+  gap: 3px;
+  padding: 7px 0 2px;
+  border-top: 1px solid #dfe0d5;
+  color: #3e463d;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.catch-locations-area li > span:first-child {
+  color: #445348;
+  font-weight: 800;
+}
+
+.catch-locations-area li > span:nth-child(2) {
+  font-weight: 700;
+}
+
+.catch-locations-area li small {
+  color: var(--catch-muted);
+  font-size: 11px;
+}
+
+.catch-locations-game-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .catch-locations-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .catch-locations-toolbar,
+  .catch-locations-chooser,
+  .catch-locations-empty {
+    align-items: flex-start;
+  }
+}
+
 .catch-map-explorer :where(button, a, select):focus-visible {
   outline: 3px solid #102e87;
   outline-offset: 3px;

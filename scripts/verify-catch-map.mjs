@@ -69,6 +69,7 @@ check("coverage lists are complements of recorded species for all games", ["red"
 const geometry = await import("../src/lib/catch-map-geometry.ts");
 const { buildCatchMapReverseIndex, groupCatchMapSlots } = await import("../src/lib/catch-map-groups.ts");
 const { catchMapAreaLabel, catchMapPokemonLabel } = await import("../src/lib/catch-map-labels.ts");
+const { catchMapDetailMapHref, catchMapDetailVersionHref, catchMapSpeciesLocations } = await import("../src/lib/catch-map-locations.ts");
 const { catchMapCarouselContextKey, catchMapCarouselPage, catchMapCarouselPageCount, catchMapCarouselPageItems, catchMapCarouselRange, resetCatchMapCarousel, stepCatchMapCarousel } = await import("../src/lib/catch-map-carousel.ts");
 const { catchMapLocationOnGameChange, firstCatchMapLocation, patchCatchMapQuery } = await import("../src/lib/catch-map-selection.ts");
 const nodeIds = new Set(geometry.KANTO_NODES.map((node) => node.id));
@@ -169,6 +170,22 @@ check("Caterpie Blue forest stays separate from Route 2 and groups to Lv. 3–5 
 check("Bulbasaur Red and Blue Pallet records are level-5 gifts", ["red","blue"].every((game) => rows(1, game, "pallet-town", "gift").some((row) => row.minLevel === 5 && row.maxLevel === 5)));
 check("Bulbasaur Yellow Cerulean record is a level-10 gift", rows(1, "yellow", "cerulean-city", "gift").some((row) => row.minLevel === 10 && row.maxLevel === 10));
 check("Magikarp Cerulean Old Rod records remain separate and level 5 at source chance 100", ["red","blue","yellow"].every((game) => rows(129, game, "cerulean-city", "old-rod").some((row) => row.minLevel === 5 && row.chance === 100)));
+const datasetForGame = (game) => ({ game, areas: data.areas, encounters: data.encounters.filter((row) => row.game === game), coveredSpecies: data.coverage[game].recordedSpecies, emptySpecies: data.coverage[game].emptySpecies });
+const pidgeyRedLocations = catchMapSpeciesLocations(datasetForGame("red"), 16, "en");
+check("Pidgey Red detail lists all 34 slots across its 14 recorded route nodes", data.encounters.filter((row) => row.pokemonId === 16 && row.game === "red").length === 34 && pidgeyRedLocations.length === 14 && pidgeyRedLocations.every((location) => location.nodeId.startsWith("route-")));
+const redPikachuLocations = catchMapSpeciesLocations(datasetForGame("red"), 25, "en");
+const yellowPikachuLocations = catchMapSpeciesLocations(datasetForGame("yellow"), 25, "en");
+check("detail locations include every exact-game Pikachu node and retain their source groups", redPikachuLocations.map((location) => location.nodeId).includes("viridian-forest") && redPikachuLocations.map((location) => location.nodeId).includes("power-plant") && redPikachuLocations.every((location) => location.areas.every(({ groups }) => groups.every((group) => group.slots.every((row) => row.pokemonId === 25 && row.game === "red")))));
+check("Yellow Pikachu detail contains only its Pallet Town gift record", yellowPikachuLocations.length === 1 && yellowPikachuLocations[0].nodeId === "pallet-town" && yellowPikachuLocations[0].areas.flatMap(({ groups }) => groups).length === 1 && yellowPikachuLocations[0].areas.flatMap(({ groups }) => groups).every((group) => group.method === "gift" && group.minLevel === 5));
+const yellowPikachuMapLink = new URL(catchMapDetailMapHref(25, "kanto", "national", "yellow", "pallet-town"), "https://example.test");
+check("detail full-map links preserve exact game, dex view, species, and selected location", yellowPikachuMapLink.pathname === "/catch-map" && yellowPikachuMapLink.searchParams.get("game") === "yellow" && yellowPikachuMapLink.searchParams.get("dex") === "kanto" && yellowPikachuMapLink.searchParams.get("view") === "national" && yellowPikachuMapLink.searchParams.get("pokemon") === "25" && yellowPikachuMapLink.searchParams.get("location") === "pallet-town");
+const supportedVersionLink = new URL(catchMapDetailVersionHref(25, "yellow", "national"), "https://example.test");
+check("generation/version chooser links return to the same base species in an actual game context", supportedVersionLink.pathname === "/pokemon/25" && supportedVersionLink.searchParams.get("game") === "yellow" && supportedVersionLink.searchParams.get("dex") === "kanto" && supportedVersionLink.searchParams.get("view") === "national" && !supportedVersionLink.searchParams.has("form"));
+check("Mew detail location list is empty when the selected game's dataset has no records", catchMapSpeciesLocations(datasetForGame("red"), 151, "en").length === 0);
+const magikarpLocations = catchMapSpeciesLocations(datasetForGame("blue"), 129, "en");
+check("Magikarp detail spans all recorded nodes and keeps area, method, and condition groups distinct", magikarpLocations.length > 1 && magikarpLocations.flatMap(({ areas }) => areas).some(({ groups }) => groups.length > 1) && magikarpLocations.every(({ areas }) => areas.every(({ groups }) => groups.every((group) => group.slots.every((row) => row.pokemonId === 129 && row.game === "blue")))));
+const magikarpRedLocations = catchMapSpeciesLocations(datasetForGame("red"), 129, "en");
+check("Magikarp Red retains all 37 source slots across its 26 recorded nodes", data.encounters.filter((row) => row.pokemonId === 129 && row.game === "red").length === 37 && magikarpRedLocations.length === 26);
 check("gifts, static encounters, and NPC trades remain represented as distinct methods", ["gift","static","npc-trade"].every((method) => data.encounters.some((row) => row.method === method)));
 check("wild encounter probabilities are never used for gift or trade rows", data.encounters.every((row) => row.method === "gift" || row.method === "static" || row.method === "npc-trade" || Number.isInteger(row.chance)));
 check("source slot chance totals for wild-method display groups stay at or below 100", data.encounters.filter((row) => ["walk","surf","old-rod","good-rod","super-rod"].includes(row.method)).every((row) => groupCatchMapSlots(data.encounters.filter((other) => other.game === row.game && other.pokemonId === row.pokemonId && other.areaId === row.areaId && other.method === row.method && other.conditions.join(",") === row.conditions.join(","))).every((group) => group.chance <= 100)));
@@ -185,8 +202,10 @@ check("chance rollups never merge across areas, methods, or condition sets", syn
 check("all source encounter methods are in the translated method catalog", [...new Set(data.encounters.map((row) => row.method))].every((method) => Object.hasOwn(english.methods, method) && Object.hasOwn(portuguese.methods, method)));
 
 const previewComponent = fs.readFileSync(path.join(root, "src/components/design-preview/CatchMap.tsx"), "utf8");
+const catchLocationsComponent = fs.readFileSync(path.join(root, "src/components/design-preview/CatchLocations.tsx"), "utf8");
 const clientImports = previewComponent.match(/from\s+["']([^"']+)["']/g) ?? [];
 check("the interface only presents chance values for random encounter methods", /WILD_METHODS\.has\(group\.method\)/.test(previewComponent));
+check("detail location cards hide wild-slot percentages for gift, static, trade, and Poké Flute methods", /WILD_METHODS\.has\(group\.method\)/.test(catchLocationsComponent) && /"walk", "old-rod", "good-rod", "super-rod", "surf"/.test(catchLocationsComponent));
 check("focused species highlight every recorded route as well as their city and site markers", /const hasFocusedSpecies = focusedNodes\.has\(route\.locationId\)/.test(previewComponent) && /catch-map-road-highlight--species/.test(previewComponent));
 check("the full interactive route paths share the visible road and hit target and include the coastal inlet", /catch-map-road-shadow/.test(previewComponent) && /catch-map-route-hit/.test(previewComponent) && /KANTO_COASTAL_INLET_PATH/.test(previewComponent));
 check("pointer previews follow the nearest route while keyboard previews anchor to their focused node", /onPointerEnter=\{previewFromPointer\}/.test(previewComponent) && /onPointerMove=\{previewFromPointer\}/.test(previewComponent) && /const nearest = nearestKantoRoute\(x, y\)/.test(previewComponent) && /previewAtNode\(target, event\.currentTarget\)/.test(previewComponent));
@@ -212,7 +231,6 @@ check("URL control changes compose from a synchronous pending query and ignore o
 check("the roster hides old-game encounter data while a selected game's dataset is loading", /const currentDataset = dataset\?\.game === selectedGame \? dataset : undefined/.test(previewComponent) && /!currentDataset \|\| !selectedGame/.test(previewComponent));
 check("valid Kanto species filters remain selected even when that game's source set is empty", /const validPokemon = Number\.isInteger\(nextPokemon\) && nextPokemon > 0 && nextPokemon <= 151/.test(previewComponent));
 check("form context is removed from catch-map URLs, incoming map requests, and own navigation", /params\.delete\("form"\)/.test(fs.readFileSync(path.join(root, "src/lib/catch-map-selection.ts"), "utf8")) && /if \(query\.form !== undefined\)/.test(catchMapPage) && /if \(key === "form"\) continue/.test(catchMapPage) && !/form:\s*first\(query\.form\)/.test(catchMapPage));
-check("map component remounts from validated URL inputs on route, locale, or context navigation", /<CatchMap key=\{`\$\{locale\}:\$\{rawGame/.test(catchMapPage) && /<CatchMap\s+key=\{`\$\{locale\}:\$\{catchMapGame/.test(pokemonDetail));
 check("game hub has a fifth map card and a five-column wide layout", /catchMapTitle/.test(gameHub) && /xl:grid-cols-5/.test(gameHub));
 check("real Pokémon detail inserts Where to Find after overview and before evolution", pokemonDetail.indexOf('id="overview"') < pokemonDetail.indexOf('id="where-to-find"') && pokemonDetail.indexOf('id="where-to-find"') < pokemonDetail.indexOf('id="evolution"'));
 
