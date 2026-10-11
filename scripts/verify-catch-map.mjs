@@ -232,6 +232,6 @@ check("the roster hides old-game encounter data while a selected game's dataset 
 check("valid Kanto species filters remain selected even when that game's source set is empty", /const validPokemon = Number\.isInteger\(nextPokemon\) && nextPokemon > 0 && nextPokemon <= 151/.test(previewComponent));
 check("form context is removed from catch-map URLs, incoming map requests, and own navigation", /params\.delete\("form"\)/.test(fs.readFileSync(path.join(root, "src/lib/catch-map-selection.ts"), "utf8")) && /if \(query\.form !== undefined\)/.test(catchMapPage) && /if \(key === "form"\) continue/.test(catchMapPage) && !/form:\s*first\(query\.form\)/.test(catchMapPage));
 check("game hub has a fifth map card and a five-column wide layout", /catchMapTitle/.test(gameHub) && /xl:grid-cols-5/.test(gameHub));
-check("real Pokémon detail inserts Where to Find after overview and before evolution", pokemonDetail.indexOf('id="overview"') < pokemonDetail.indexOf('id="where-to-find"') && pokemonDetail.indexOf('id="where-to-find"') < pokemonDetail.indexOf('id="evolution"'));
+check("real Pokémon detail orders Overview, Evolution, and Where to Find", pokemonDetail.indexOf('id="overview"') < pokemonDetail.indexOf('id="evolution"') && pokemonDetail.indexOf('id="evolution"') < pokemonDetail.indexOf('id="where-to-find"'));
 
 console.log(`PASS catch-map verification (${checks} checks; ${data.encounters.length} source slots; ${data.areas.length} mapped areas).`);

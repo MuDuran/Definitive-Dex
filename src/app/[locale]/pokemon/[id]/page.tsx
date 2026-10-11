@@ -312,8 +312,8 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
       >
         {[
           ["overview", r("overview")],
-          ["where-to-find", catchMapDetail("whereToFind")],
           ...(!generationContext ? [["evolution", t("detail.evolutionTitle")]] : []),
+          ["where-to-find", catchMapDetail("whereToFind")],
           ...(!generationContext && hasFormsSection ? [["forms", r("forms")]] : []),
           ...(!generationContext ? [["moves", r("moves")]] : []),
         ].map(([anchor, label]) => (
@@ -492,6 +492,17 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
         displayName={displayName}
         locale={locale === "pt" ? "pt" : "en"}
       />}
+      {!generationContext && <div id="evolution" className="scroll-mt-24">
+        <EvolutionChainView
+          nationalId={parsed}
+          game={game}
+          activeFormSlug={resolved.slug}
+          dex={dex}
+          view={selectedView === "national" || selectedView === "compatible" ? selectedView : undefined}
+          generationContext={generationContext ? game.gen : undefined}
+          artwork="official"
+        />
+      </div>}
       <section id="where-to-find" className="scroll-mt-24 mt-6">
         <div className="mb-3"><p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{catchMapDetail("rosterEyebrow")}</p><h2 className="mt-1 text-2xl font-semibold">{catchMapDetail("whereToFind")}</h2></div>
         <CatchLocations
@@ -505,17 +516,6 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           view={selectedView}
         />
       </section>
-      {!generationContext && <div id="evolution" className="scroll-mt-24">
-        <EvolutionChainView
-          nationalId={parsed}
-          game={game}
-          activeFormSlug={resolved.slug}
-          dex={dex}
-          view={selectedView === "national" || selectedView === "compatible" ? selectedView : undefined}
-          generationContext={generationContext ? game.gen : undefined}
-          artwork="official"
-        />
-      </div>}
       {!generationContext && hasFormsSection && (
         <section id="forms" className="scroll-mt-24">
           {availableForms.length >= 2 && (
