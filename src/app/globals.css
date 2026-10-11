@@ -965,8 +965,8 @@ body::after {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -100%);
-  width: min(258px, calc(100% - 24px));
-  padding: 10px 12px;
+  width: min(316px, calc(100% - 24px));
+  padding: 11px 13px;
   border: 3px solid #17241b;
   background: #fffdf3;
   box-shadow: 3px 3px 0 #17241b;
@@ -990,7 +990,7 @@ body::after {
   display: block;
   margin-top: 2px;
   font-family: var(--font-mono), monospace;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 850;
   line-height: 1.3;
   text-transform: uppercase;
@@ -999,24 +999,24 @@ body::after {
 .catch-map-hover-species {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 8px;
-  margin-top: 7px;
+  gap: 6px 9px;
+  margin-top: 8px;
 }
 
 .catch-map-hover-mon {
   display: grid;
   justify-items: center;
-  max-width: 54px;
+  max-width: 66px;
   color: var(--catch-muted);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
 }
 
 .catch-map-hover-mon img {
-  width: 36px;
-  height: 36px;
+  width: 52px;
+  height: 52px;
   image-rendering: pixelated;
 }
 
@@ -1419,18 +1419,22 @@ body::after {
   }
 
   .catch-map-hover-card {
-    width: min(206px, calc(100% - 14px));
-    padding: 7px 8px;
+    width: min(300px, calc(100% - 16px));
+    padding: 9px 10px;
+  }
+
+  .catch-map-hover-species {
+    column-gap: 6px;
   }
 
   .catch-map-hover-mon {
-    max-width: 42px;
-    font-size: 8px;
+    max-width: 60px;
+    font-size: 10px;
   }
 
   .catch-map-hover-mon img {
-    width: 29px;
-    height: 29px;
+    width: 48px;
+    height: 48px;
   }
 
   .catch-map-roster {

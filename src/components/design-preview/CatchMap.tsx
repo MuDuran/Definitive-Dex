@@ -30,7 +30,7 @@ type Props = {
 type GameName = (id: string) => string;
 type PreviewEntry = Pick<CatchMapEncounter, "pokemonId" | "pokemonName" | "sprite">;
 type MapTarget = { id: string; node: CatchMapNode };
-type PreviewAnchor = { left: number; top: number; below: boolean };
+type PreviewAnchor = { left: number; top: number; below: boolean; anchorY: number };
 const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf"]);
 
 function nodeById(id: string | undefined) {
@@ -70,6 +70,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   const pendingQueryRef = useRef<string | null>(null);
   const inFlightQueriesRef = useRef<Set<string>>(new Set());
   const targetRefs = useRef(new Map<string, SVGElement>());
+  const previewCardRef = useRef<HTMLDivElement>(null);
   const observedQuery = searchParams.toString();
   const currentDataset = dataset?.game === selectedGame ? dataset : undefined;
 
@@ -226,12 +227,30 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     const canvas = element.ownerSVGElement?.closest<HTMLElement>(".catch-map-canvas");
     if (!canvas) return;
     const bounds = canvas.getBoundingClientRect();
-    const cardWidth = Math.min(258, bounds.width - 16);
+    const narrow = window.matchMedia("(max-width: 640px)").matches;
+    const cardWidth = Math.min(narrow ? 300 : 316, bounds.width - (narrow ? 16 : 24));
     const left = Math.max(8 + cardWidth / 2, Math.min(bounds.width - 8 - cardWidth / 2, x));
-    const below = y < 148;
-    const top = below ? Math.min(bounds.height - 132, y + 14) : Math.max(8, y - 14);
-    setPreviewAnchor({ left, top, below });
+    const measuredHeight = previewCardRef.current?.getBoundingClientRect().height;
+    const estimatedHeight = measuredHeight ?? (narrow ? 198 : 150);
+    const availableBelow = bounds.height - y - 14 - estimatedHeight;
+    const below = y < estimatedHeight + 22 && availableBelow >= 8;
+    const top = below ? Math.min(bounds.height - estimatedHeight - 8, y + 14) : Math.max(estimatedHeight + 8, y - 14);
+    setPreviewAnchor({ left, top, below, anchorY: y });
   }
+
+  useEffect(() => {
+    const card = previewCardRef.current;
+    if (!card || !previewAnchor) return;
+    const bounds = card.closest<HTMLElement>(".catch-map-canvas")?.getBoundingClientRect();
+    if (!bounds) return;
+    const height = card.getBoundingClientRect().height;
+    const availableBelow = bounds.height - previewAnchor.anchorY - 14 - height;
+    const below = previewAnchor.anchorY < height + 22 && availableBelow >= 8;
+    const top = below
+      ? Math.min(bounds.height - height - 8, previewAnchor.anchorY + 14)
+      : Math.max(height + 8, previewAnchor.anchorY - 14);
+    setPreviewAnchor((current) => current && (Math.abs(current.top - top) > 1 || current.below !== below) ? { ...current, top, below } : current);
+  }, [previewLocation, previewAnchor]);
 
   function previewFromPointer(event: ReactPointerEvent<SVGElement>) {
     if (event.pointerType === "touch") return;
@@ -376,12 +395,12 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
             })}
           </svg>
 
-          {previewNode && <div className={`catch-map-hover-card ${previewAnchor?.below ? "is-below" : ""}`} style={previewAnchor ? { left: previewAnchor.left, top: previewAnchor.top } : undefined} aria-live="polite" aria-atomic="true">
+          {previewNode && <div ref={previewCardRef} className={`catch-map-hover-card ${previewAnchor?.below ? "is-below" : ""}`} style={previewAnchor ? { left: previewAnchor.left, top: previewAnchor.top } : undefined} aria-live="polite" aria-atomic="true">
             <span className="catch-map-hover-eyebrow">{c("previewLabel")}</span>
             <strong>{catchMapNodeLabel(previewNode, locale)}</strong>
             {previewSpecies.length > 0 ? <div className="catch-map-hover-species">
               {previewSpecies.map((entry) => <span key={entry.pokemonId} className="catch-map-hover-mon">
-                {entry.sprite && <Image src={entry.sprite} alt="" width={36} height={36} unoptimized loading="lazy" />}
+                {entry.sprite && <Image src={entry.sprite} alt="" width={52} height={52} unoptimized loading="lazy" />}
                 <span>{catchMapPokemonLabel(entry.pokemonName)}</span>
               </span>)}
               {choiceSpecies.length > previewSpecies.length && <span className="catch-map-hover-more">+{choiceSpecies.length - previewSpecies.length}</span>}
