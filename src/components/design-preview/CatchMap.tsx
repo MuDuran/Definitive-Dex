@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { previewControl } from "./PreviewShell";
-import { KANTO_CONNECTIONS, KANTO_NODES, type CatchMapNode } from "@/lib/catch-map-geometry";
-import { catchMapAreaLabel, catchMapConditionLabel, catchMapNodeLabel, catchMapNodeShortLabel, catchMapPokemonLabel } from "@/lib/catch-map-labels";
+import { KANTO_COASTAL_INLET_PATH, KANTO_LANDMASS_PATHS, KANTO_NODES, KANTO_ROUTE_PATHS, nearestKantoRoute, type CatchMapNode } from "@/lib/catch-map-geometry";
+import { catchMapAreaLabel, catchMapConditionLabel, catchMapNodeLabel, catchMapPokemonLabel } from "@/lib/catch-map-labels";
 import { groupCatchMapSlots } from "@/lib/catch-map-groups";
 import { catchMapLocationOnGameChange, firstCatchMapLocation, patchCatchMapQuery, type CatchMapUrlPatch } from "@/lib/catch-map-selection";
-import type { CatchMapDataset, CatchMapGameId } from "@/lib/catch-map-types";
+import type { CatchMapDataset, CatchMapGameId, CatchMapEncounter } from "@/lib/catch-map-types";
 import type { Game } from "@/lib/games";
 
 type Props = {
@@ -28,13 +28,26 @@ type Props = {
 };
 
 type GameName = (id: string) => string;
+type PreviewEntry = Pick<CatchMapEncounter, "pokemonId" | "pokemonName" | "sprite">;
+type MapTarget = { id: string; node: CatchMapNode };
+type PreviewAnchor = { left: number; top: number; below: boolean };
 const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf"]);
 
 function nodeById(id: string | undefined) {
   return KANTO_NODES.find((node) => node.id === id);
 }
 
+function routePath(points: readonly (readonly [number, number])[]) {
+  return points.map(([x, y], index) => `${index === 0 ? "M" : "L"}${x} ${y}`).join(" ");
+}
+
+function uniqueSpecies(rows: CatchMapEncounter[]): PreviewEntry[] {
+  return [...new Map(rows.map((row) => [row.pokemonId, row])).values()]
+    .sort((a, b) => a.pokemonId - b.pokemonId);
+}
+
 export function CatchMap({ dataset, games, initialGame, initialLocation, initialArea, initialPokemon, initialMethod, dex, view, focusedPokemon, compact = false }: Props) {
+  const mapClipId = useId().replace(/:/g, "");
   const locale = useLocale();
   const c = useTranslations("preview.catchMap");
   const tGames = useTranslations("games");
@@ -51,9 +64,12 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   const [selectedMethod, setSelectedMethod] = useState(initialMethod ?? "all");
   const [selectedPokemon, setSelectedPokemon] = useState(initialPokemon ?? focusedPokemon);
   const [previewLocation, setPreviewLocation] = useState<string | undefined>();
+  const [previewAnchor, setPreviewAnchor] = useState<PreviewAnchor | undefined>();
+  const [focusedTarget, setFocusedTarget] = useState(selectedLocation);
   const [showUnsupported, setShowUnsupported] = useState(Boolean(searchParams.get("game") && !games.some(({ id }) => id === searchParams.get("game"))));
   const pendingQueryRef = useRef<string | null>(null);
   const inFlightQueriesRef = useRef<Set<string>>(new Set());
+  const targetRefs = useRef(new Map<string, SVGElement>());
   const observedQuery = searchParams.toString();
   const currentDataset = dataset?.game === selectedGame ? dataset : undefined;
 
@@ -75,23 +91,31 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   const areasAtLocation = currentDataset?.areas.filter((area) => area.nodeId === currentLocation.id) ?? [];
   const actualArea = selectedArea && areasAtLocation.some((area) => area.id === selectedArea) ? selectedArea : undefined;
   const previewNode = nodeById(previewLocation);
-
   const methods = useMemo(() => [...new Set(currentDataset?.encounters.map((row) => row.method) ?? [])].sort(), [currentDataset]);
+  const mapTargets = useMemo<MapTarget[]>(() => {
+    const routeTargets = KANTO_ROUTE_PATHS.flatMap((route) => {
+      const node = nodeById(route.locationId);
+      return node ? [{ id: route.locationId, node }] : [];
+    });
+    const landmarkTargets = KANTO_NODES.filter((node) => node.kind !== "route").map((node) => ({ id: node.id, node }));
+    return [...routeTargets, ...landmarkTargets];
+  }, []);
+  const mapTargetIds = useMemo(() => new Set(mapTargets.map(({ id }) => id)), [mapTargets]);
   const focusedNodes = useMemo(() => new Set((currentDataset?.encounters ?? []).filter((row) => row.pokemonId === selectedPokemon).map((row) => row.nodeId)), [currentDataset, selectedPokemon]);
-  const locationsForRows = currentLocation.id;
-  const activeAreaId = actualArea;
+
   const filteredEncounters = useMemo(() => (currentDataset?.encounters ?? []).filter((row) =>
-    row.nodeId === locationsForRows &&
-    (activeAreaId === undefined || row.areaId === activeAreaId) &&
+    row.nodeId === currentLocation.id &&
+    (actualArea === undefined || row.areaId === actualArea) &&
     (selectedMethod === "all" || row.method === selectedMethod) &&
     (selectedPokemon === undefined || row.pokemonId === selectedPokemon)
-  ), [currentDataset, locationsForRows, activeAreaId, selectedMethod, selectedPokemon]);
-  const species = useMemo(() => [...new Map(filteredEncounters.map((row) => [row.pokemonId, row])).values()].sort((a, b) => a.pokemonId - b.pokemonId), [filteredEncounters]);
+  ), [currentDataset, currentLocation.id, actualArea, selectedMethod, selectedPokemon]);
+  const species = useMemo(() => uniqueSpecies(filteredEncounters), [filteredEncounters]);
   const encounterCount = useMemo(() => (currentDataset?.encounters ?? []).filter((row) => row.nodeId === currentLocation.id && (actualArea === undefined || row.areaId === actualArea) && (selectedMethod === "all" || row.method === selectedMethod)).length, [currentDataset, currentLocation.id, actualArea, selectedMethod]);
   const choiceNode = previewNode ?? currentLocation;
-  const choiceSpecies = useMemo(() => [...new Map((currentDataset?.encounters ?? []).filter((row) => row.nodeId === choiceNode.id && (selectedMethod === "all" || row.method === selectedMethod)).map((row) => [row.pokemonId, row])).values()].sort((a, b) => a.pokemonId - b.pokemonId), [currentDataset, choiceNode.id, selectedMethod]);
+  const choiceSpecies = useMemo(() => uniqueSpecies((currentDataset?.encounters ?? []).filter((row) => row.nodeId === choiceNode.id && (selectedMethod === "all" || row.method === selectedMethod))), [currentDataset, choiceNode.id, selectedMethod]);
+  const previewSpecies = choiceSpecies.slice(0, 4);
   const groupsBySpecies = useMemo(() => {
-    const grouped = new Map<number, typeof filteredEncounters>();
+    const grouped = new Map<number, CatchMapEncounter[]>();
     for (const row of filteredEncounters) grouped.set(row.pokemonId, [...(grouped.get(row.pokemonId) ?? []), row]);
     return grouped;
   }, [filteredEncounters]);
@@ -113,6 +137,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
 
   function selectLocation(nodeId: string) {
     setSelectedLocation(nodeId);
+    setFocusedTarget(nodeId);
     setSelectedArea(undefined);
     setPreviewLocation(undefined);
     writeUrl({ location: nodeId, area: -1, ...(selectedPokemon === undefined ? { pokemon: -1 } : {}) });
@@ -139,8 +164,9 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       setShowUnsupported(Boolean(nextGame && !supported));
       const nextLocation = params.get("location");
       const fallbackLocation = firstCatchMapLocation(currentDataset?.encounters ?? [], focusedPokemon) ?? "viridian-forest";
-      const resolvedLocation = nodeById(nextLocation ?? undefined) ? nextLocation! : fallbackLocation ?? "viridian-forest";
+      const resolvedLocation = nodeById(nextLocation ?? undefined) ? nextLocation! : fallbackLocation;
       setSelectedLocation(resolvedLocation);
+      setFocusedTarget(resolvedLocation);
       const nextArea = Number(params.get("area"));
       const resolvedArea = Number.isInteger(nextArea) && currentDataset?.areas.some((area) => area.id === nextArea && area.nodeId === resolvedLocation) ? nextArea : undefined;
       setSelectedArea(resolvedArea);
@@ -149,23 +175,87 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       setSelectedPokemon(params.has("pokemon") ? (validPokemon ? nextPokemon : undefined) : focusedPokemon);
       const nextMethod = params.get("method");
       setSelectedMethod(nextMethod && (nextMethod === "all" || methods.includes(nextMethod)) ? nextMethod : "all");
+      setPreviewLocation(undefined);
     }
     window.addEventListener("popstate", syncFromHistory);
     return () => window.removeEventListener("popstate", syncFromHistory);
   }, [currentDataset, focusedPokemon, games, methods]);
 
-  function commitNode(node: CatchMapNode) {
-    selectLocation(node.id);
+  function commitNode(nodeId: string) {
+    if (!mapTargetIds.has(nodeId)) return;
+    selectLocation(nodeId);
   }
 
-  function handleNodeKey(event: KeyboardEvent<SVGGElement>, node: CatchMapNode) {
+  function focusDirectionalTarget(event: KeyboardEvent<SVGElement>, target: MapTarget) {
+    const direction = event.key;
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(direction)) return;
+    event.preventDefault();
+    const candidates = mapTargets.flatMap((candidate) => {
+      if (candidate.id === target.id) return [];
+      const dx = candidate.node.x - target.node.x;
+      const dy = candidate.node.y - target.node.y;
+      const forward = direction === "ArrowRight" ? dx > 0.08
+        : direction === "ArrowLeft" ? dx < -0.08
+          : direction === "ArrowDown" ? dy > 0.08 : dy < -0.08;
+      if (!forward) return [];
+      const primary = direction === "ArrowLeft" || direction === "ArrowRight" ? Math.abs(dx) : Math.abs(dy);
+      const secondary = direction === "ArrowLeft" || direction === "ArrowRight" ? Math.abs(dy) : Math.abs(dx);
+      return [{ candidate, score: primary + secondary * 1.4 }];
+    }).sort((a, b) => a.score - b.score);
+    const next = candidates[0]?.candidate ?? mapTargets.find((candidate) => candidate.id !== target.id);
+    if (!next) return;
+    setFocusedTarget(next.id);
+    setPreviewLocation(next.id);
+    targetRefs.current.get(next.id)?.focus();
+  }
+
+  function handleMapKey(event: KeyboardEvent<SVGElement>, target: MapTarget) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      commitNode(node);
+      commitNode(target.id);
     } else if (event.key === "Escape") {
       event.preventDefault();
       setPreviewLocation(undefined);
+      setPreviewAnchor(undefined);
+    } else {
+      focusDirectionalTarget(event, target);
     }
+  }
+
+  function previewAt(x: number, y: number, element: SVGElement) {
+    const canvas = element.ownerSVGElement?.closest<HTMLElement>(".catch-map-canvas");
+    if (!canvas) return;
+    const bounds = canvas.getBoundingClientRect();
+    const cardWidth = Math.min(258, bounds.width - 16);
+    const left = Math.max(8 + cardWidth / 2, Math.min(bounds.width - 8 - cardWidth / 2, x));
+    const below = y < 148;
+    const top = below ? Math.min(bounds.height - 132, y + 14) : Math.max(8, y - 14);
+    setPreviewAnchor({ left, top, below });
+  }
+
+  function previewFromPointer(event: ReactPointerEvent<SVGElement>) {
+    if (event.pointerType === "touch") return;
+    const element = event.currentTarget;
+    const canvas = element.ownerSVGElement?.closest<HTMLElement>(".catch-map-canvas");
+    if (!canvas) return;
+    const bounds = canvas.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width * 18 - 1;
+    const y = (event.clientY - bounds.top) / bounds.height * 18 - 1;
+    const nearest = nearestKantoRoute(x, y);
+    if (nearest) setPreviewLocation(nearest);
+    previewAt(event.clientX - bounds.left, event.clientY - bounds.top, element);
+  }
+
+  function previewAtNode(target: MapTarget, element: SVGElement) {
+    const canvas = element.ownerSVGElement?.closest<HTMLElement>(".catch-map-canvas");
+    if (!canvas) return;
+    const bounds = canvas.getBoundingClientRect();
+    previewAt((target.node.x + 1) / 18 * bounds.width, (target.node.y + 1) / 18 * bounds.height, element);
+  }
+
+  function clearPreview() {
+    setPreviewLocation(undefined);
+    setPreviewAnchor(undefined);
   }
 
   const gameName: GameName = (id) => tGames(id as never);
@@ -175,80 +265,184 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   if (selectedPokemon !== undefined) catchMapParams.set("pokemon", String(selectedPokemon));
   const catchMapLink = `/catch-map?${catchMapParams.toString()}`;
 
-  return <section className={compact ? "rounded-2xl border border-line bg-surface p-5 sm:p-6" : "space-y-5"}>
-    {!compact && <div className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6">
-      <div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{c("eyebrow")}</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{c("title")}</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-ink-muted">{c("intro")}</p></div>
-      <label className="flex min-h-11 shrink-0 items-center gap-2 text-xs font-semibold text-ink-muted">{c("game")}<select aria-label={c("game")} className={previewControl} value={selectedGame ?? ""} onChange={(event) => selectGame(event.target.value as CatchMapGameId)}><option value="" disabled>{c("chooseGame")}</option>{games.map(({ id }) => <option key={id} value={id}>{gameName(id)}</option>)}</select></label>
-    </div>}
-    {!currentDataset || !selectedGame || showUnsupported ? <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
-      <h2 className="text-xl font-semibold">{c("coverageTitle")}</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">{c("coverageText")}</p>
-      {selectedGame && dataset && dataset.game !== selectedGame && <p className="mt-4 text-sm font-semibold text-guide-shell" role="status" aria-live="polite">{c("updatingGame", { game: gameName(selectedGame) })}</p>}
-      <div className="mt-5 flex flex-wrap gap-2">{games.map(({ id }) => <button key={id} type="button" className="min-h-11 rounded-lg bg-guide-shell px-4 text-sm font-semibold text-white hover:bg-guide-shell-dark" onClick={() => selectGame(id)}>{gameName(id)}</button>)}</div>
-    </div> : <>
-      <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(370px,.88fr)]">
-        <div className="min-w-0 rounded-2xl border border-line bg-surface p-3 sm:p-5">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1"><div><h2 className="text-base font-semibold">{c("mapTitle")}</h2><p className="text-[11px] text-ink-faint">{c("schematicLabel")}</p></div><span className="text-xs text-ink-muted">{c("mapLegend")}</span></div>
-          <div className="overflow-x-auto rounded-xl bg-[#eaf2e7] p-2 sm:p-3">
-            <svg viewBox="-1 -1 18 18" role="group" aria-label={c("mapTitle")} className="mx-auto block w-full min-w-[440px] max-w-[780px] text-guide-shell">
-              <defs><pattern id="catch-map-water" width="0.8" height="0.8" patternUnits="userSpaceOnUse"><path d="M0 .4 Q.2 .2 .4 .4 T.8 .4" fill="none" stroke="#c8dce3" strokeWidth=".025" /></pattern></defs>
-              <rect x="-1" y="-1" width="18" height="18" fill="url(#catch-map-water)" />
-              <path d="M1.45 10.8 1.45 7.8 1.45 5.8 1.45 2.8 3.45 2.8 5.2 2.1 7.8 2.1 9.8 2.1 9.8 1.1 10.8 .1M9.8 2.1 9.8 3.1 9.8 5.1 9.8 8.1 9.8 8.8M9.8 5.1 7.8 5.1 6.8 5.1 4.8 5.1M9.8 5.1 12.8 5.1 13.8 5.1 13.8 4.1 13.8 2.1 13.8 3.8 13.8 8.8M11.8 8.8 13.8 8.8 13.8 10.8 12.8 11.8 10.8 12.8 9.8 12.8 7.8 12.8 5.8 12.8 5.8 14.8 3.8 14.8 1.8 14.8 1.8 12.8 1.8 10.8M1.8 7.8 -.2 7.8 -.2 5.8 -.2 1.8" fill="none" stroke="#b6c9ad" strokeWidth=".13" strokeLinecap="round" strokeLinejoin="round" />
-              {KANTO_CONNECTIONS.map(([from, to]) => { const a = nodeById(from); const b = nodeById(to); return a && b ? <line key={`${from}-${to}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#91ad82" strokeWidth=".1" strokeLinecap="round" /> : null; })}
-              {KANTO_NODES.map((node) => {
-                const selected = node.id === selectedLocation;
-                const previewed = node.id === previewLocation;
-                const label = catchMapNodeLabel(node, locale);
-                const isCity = node.kind === "city";
-                const isSite = node.kind === "site";
-                const showSiteLabel = isSite && (selected || previewed);
-                const labelRight = node.x < 1.2;
-                const labelBelow = node.y < 2.2;
-                const textLabel = isSite ? label : isCity ? catchMapNodeShortLabel(node, locale) : node.short ?? label;
-                const alwaysLabel = isCity || node.kind === "route";
-                return <g key={node.id} role="button" tabIndex={0} aria-label={label} aria-pressed={selected} onPointerEnter={() => setPreviewLocation(node.id)} onPointerLeave={() => setPreviewLocation(undefined)} onFocus={() => setPreviewLocation(node.id)} onBlur={() => setPreviewLocation(undefined)} onClick={() => commitNode(node)} onKeyDown={(event) => handleNodeKey(event, node)} className="cursor-pointer outline-none">
-                  <title>{label}</title>
-                  <circle cx={node.x} cy={node.y} r={selected || previewed ? ".38" : ".31"} fill={selected ? "#17462f" : focusedNodes.has(node.id) ? "#dd9b4d" : isCity ? "#fffdf6" : isSite ? "#f4c76a" : "#d1e1c6"} stroke={selected || previewed || focusedNodes.has(node.id) ? "#d9823b" : "#486c4c"} strokeWidth={selected || previewed || focusedNodes.has(node.id) ? ".095" : ".065"} />
-                  {isCity ? <rect x={node.x-.09} y={node.y-.09} width=".18" height=".18" rx=".025" fill={selected ? "white" : "#486c4c"} pointerEvents="none" /> : isSite ? <path d={`M ${node.x} ${node.y-.13} l .13 .13 l -.13 .13 l -.13 -.13 Z`} fill="#7a5425" pointerEvents="none" /> : <circle cx={node.x} cy={node.y} r=".07" fill="#486c4c" pointerEvents="none" />}
-                  {(alwaysLabel || showSiteLabel) && <text x={node.x + (labelRight ? .42 : -.42)} y={node.y + (labelBelow ? .52 : -.28)} textAnchor={labelRight ? "start" : "end"} className="pointer-events-none fill-[#263f31]" fontSize={isCity ? ".31" : isSite ? ".34" : ".3"} fontWeight={isCity ? "700" : "500"} stroke="#eaf2e7" strokeWidth=".11" paintOrder="stroke">{textLabel}</text>}
-                </g>;
-              })}
-            </svg>
-          </div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(180px,.55fr)]">
-            <label className="text-xs font-semibold text-ink-muted">{c("locationList")}<select aria-label={c("locationList")} className={`${previewControl} mt-1 w-full`} value={selectedLocation} onChange={(event) => selectLocation(event.target.value)}>{KANTO_NODES.map((node) => <option key={node.id} value={node.id}>{catchMapNodeLabel(node, locale)}</option>)}</select></label>
-            <label className="text-xs font-semibold text-ink-muted">{c("area")}<select aria-label={c("area")} className={`${previewControl} mt-1 w-full`} value={actualArea ?? (areasAtLocation.length === 1 ? areasAtLocation[0].id : "")} disabled={!areasAtLocation.length} onChange={(event) => { const id = Number(event.target.value); setSelectedArea(id || undefined); writeUrl({ area: id || -1 }); }}>{areasAtLocation.length > 1 && <option value="">{c("allAreas")}</option>}{areasAtLocation.map((area) => <option key={area.id} value={area.id}>{catchMapAreaLabel(area, locale)}</option>)}</select></label>
-          </div>
-          <div className="mt-3 rounded-lg border border-line bg-surface-solid px-3 py-2 text-xs" aria-live="polite"><strong className="font-semibold text-ink">{previewNode ? c("previewLabel") : c("selectedLabel")}: {catchMapNodeLabel(choiceNode, locale)}</strong><span className="ml-2 text-ink-muted">{choiceSpecies.length} {c("speciesCount")}</span>{choiceSpecies.length > 0 && <span className="ml-2 text-ink-muted">{choiceSpecies.slice(0, 5).map((row) => catchMapPokemonLabel(row.pokemonName)).join(", ")}{choiceSpecies.length > 5 ? ` +${choiceSpecies.length - 5}` : ""}</span>}</div>
-        </div>
-        <div className="min-w-0 rounded-2xl border border-line bg-surface p-4 sm:p-5">
-          <div className="flex flex-col gap-3 border-b border-line pb-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs font-semibold uppercase tracking-[0.16em] text-guide-shell">{c("rosterEyebrow")}</p><h2 className="mt-1 text-xl font-semibold">{catchMapNodeLabel(currentLocation, locale)}</h2><p className="mt-1 text-xs text-ink-muted">{encounterCount} {c("sourceSlots")}</p></div><label className="flex min-h-11 items-center gap-2 text-xs font-semibold text-ink-muted">{c("method")}<select className={`${previewControl} max-w-[180px]`} value={selectedMethod} onChange={(event) => { setSelectedMethod(event.target.value); writeUrl({ method: event.target.value }); }}><option value="all">{c("allMethods")}</option>{methods.map((method) => <option key={method} value={method}>{c(`methods.${method}` as never)}</option>)}</select></label></div>
-          {areasAtLocation.length > 1 && <label className="mt-3 flex min-h-11 items-center gap-2 text-xs font-semibold text-ink-muted">{c("area")}<select className={previewControl} value={actualArea ?? ""} onChange={(event) => { const id = Number(event.target.value); setSelectedArea(id || undefined); writeUrl({ area: id || -1 }); }}><option value="">{c("allAreas")}</option>{areasAtLocation.map((area) => <option key={area.id} value={area.id}>{catchMapAreaLabel(area, locale)}</option>)}</select></label>}
-          {selectedPokemon && <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-guide-shell/5 px-3 py-2 text-xs"><span>{c("focusedSpecies")}: #{String(selectedPokemon).padStart(3, "0")}</span><button type="button" className="min-h-11 px-2 font-semibold text-guide-shell underline" onClick={() => { setSelectedPokemon(undefined); writeUrl({ pokemon: -1 }); }}>{c("clearSpecies")}</button></div>}
-          <div className="mt-3 max-h-[64vh] space-y-2 overflow-y-auto pr-1">
-            {species.length ? species.map((entry) => {
-              const slots = groupsBySpecies.get(entry.pokemonId) ?? [];
-              const groups = groupCatchMapSlots(slots);
-              const selected = selectedPokemon === entry.pokemonId;
-              return <div key={entry.pokemonId} className={`flex min-h-16 items-start gap-3 rounded-xl border p-3 transition-colors ${selected ? "border-guide-shell bg-guide-shell/5" : "border-line hover:border-guide-shell/50"}`}>
-                {entry.sprite ? <Image src={entry.sprite} alt="" width={48} height={48} unoptimized loading="lazy" className="h-12 w-12 shrink-0 object-contain pixelated" /> : <span aria-hidden="true" className="h-12 w-12 shrink-0 rounded-lg bg-sunken" />}
-                <button type="button" onClick={() => { setSelectedPokemon(entry.pokemonId); writeUrl({ pokemon: entry.pokemonId }); }} className="min-w-0 flex-1 text-left" aria-pressed={selected}>
-                  <span className="flex flex-wrap items-baseline justify-between gap-2"><strong>{catchMapPokemonLabel(entry.pokemonName)}</strong><small className="font-mono text-ink-faint">#{String(entry.pokemonId).padStart(3, "0")}</small></span>
-                  <span className="mt-1 block text-xs leading-5 text-ink-muted">{groups.map((group) => {
-                    const area = currentDataset.areas.find((item) => item.id === group.areaId);
-                    const level = group.minLevel === group.maxLevel ? c("level", { level: group.minLevel }) : c("levelRange", { min: group.minLevel, max: group.maxLevel });
-                    const conditions = group.conditions.map((condition) => catchMapConditionLabel(condition, locale, (key) => c(`conditions.${key}` as never))).join(", ");
-                    return <span key={`${group.areaId}-${group.method}-${group.conditions.join(",")}`} className="mr-2 inline-block">{area && areasAtLocation.length > 1 ? `${catchMapAreaLabel(area, locale)} · ` : ""}{c(`methods.${group.method}` as never)} · {level}{WILD_METHODS.has(group.method) ? ` · ${c("slotChance", { chance: group.chance })}` : ""}{conditions ? ` · ${conditions}` : ""}{group.slots.length > 1 ? ` (${c("sourceSlotCount", { count: group.slots.length })})` : ""};</span>;
-                  })}</span>
-                </button>
-                <Link href={`/pokemon/${entry.pokemonId}?game=${currentDataset.game}&dex=${dex}${view ? `&view=${view}` : ""}`} className="min-h-11 shrink-0 self-center px-2 text-xs font-semibold text-guide-shell underline underline-offset-4">{c("details")}</Link>
-              </div>;
-            }) : <div className="rounded-xl border border-dashed border-line-strong px-4 py-10 text-center"><h3 className="font-semibold">{c("emptyTitle")}</h3><p className="mt-2 text-sm leading-6 text-ink-muted">{c("emptyText")}</p></div>}
-          </div>
-          <p className="mt-3 border-t border-line pt-3 text-xs leading-5 text-ink-faint">{c("chanceNote")}</p>
-        </div>
+  return <section className={`catch-map-explorer ${compact ? "catch-map-explorer--compact" : ""}`}>
+    {!compact && <header className="catch-map-page-heading">
+      <div className="catch-map-page-copy">
+        <p className="catch-map-eyebrow">{c("eyebrow")}</p>
+        <h1>{c("title")}</h1>
+        <p>{c("intro")}</p>
       </div>
-      {!compact && <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-xs text-ink-muted"><p>{c("coverageNote", { recorded: currentDataset.coveredSpecies.length, total: 151 })}</p><button type="button" className="min-h-11 px-2 font-semibold text-guide-shell underline underline-offset-4" onClick={() => { setSelectedLocation("viridian-forest"); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); writeUrl({ location: "viridian-forest", pokemon: -1, method: "all" }); }}>{c("reset")}</button></div>}
-      {selectedPokemon !== undefined && <Link href={catchMapLink} className="inline-flex min-h-11 items-center rounded-lg border border-line-strong bg-surface px-4 text-sm font-semibold text-guide-shell hover:bg-sunken">{c("openFullMap")} →</Link>}
+      <label className="catch-map-game-select"><span>{c("game")}</span><select className={previewControl} aria-label={c("game")} value={selectedGame ?? ""} onChange={(event) => selectGame(event.target.value as CatchMapGameId)}>
+        <option value="" disabled>{c("chooseGame")}</option>{games.map(({ id }) => <option key={id} value={id}>{gameName(id)}</option>)}
+      </select></label>
+    </header>}
+
+    {!currentDataset || !selectedGame || showUnsupported ? <div className="catch-map-coverage-choice">
+      <h2>{c("coverageTitle")}</h2><p>{c("coverageText")}</p>
+      {selectedGame && dataset && dataset.game !== selectedGame && <p className="catch-map-updating" role="status" aria-live="polite">{c("updatingGame", { game: gameName(selectedGame) })}</p>}
+      <div className="catch-map-game-options">{games.map(({ id }) => <button key={id} type="button" onClick={() => selectGame(id)}>{gameName(id)}</button>)}</div>
+    </div> : <>
+      {compact && <div className="catch-map-compact-heading"><span className="catch-map-eyebrow">{c("eyebrow")}</span><span>{gameName(selectedGame)}</span></div>}
+      <div className="catch-map-map-stage">
+        <div className="catch-map-titlebar" aria-live="polite">
+          <span className="catch-map-titlebar-mark" aria-hidden="true">{c("mapMark")}</span>
+          <div><span className="catch-map-titlebar-caption">{c("selectedLabel")}</span><strong>{catchMapNodeLabel(currentLocation, locale)}</strong></div>
+          <span className="catch-map-titlebar-region">{c("regionMark")} · {gameName(selectedGame)}</span>
+        </div>
+        <div className="catch-map-canvas">
+          <svg viewBox="-1 -1 18 18" role="group" aria-label={c("mapTitle")} className="catch-map-svg" shapeRendering="crispEdges" preserveAspectRatio="xMidYMid meet">
+            <defs><clipPath id={mapClipId}><path d={KANTO_LANDMASS_PATHS[0]} /></clipPath></defs>
+            <rect className="catch-map-ocean" x="-1" y="-1" width="18" height="18" />
+            {KANTO_LANDMASS_PATHS.map((path, index) => <path key={`land-${index}`} className={index === 0 ? "catch-map-land" : "catch-map-island"} d={path} />)}
+            <path className="catch-map-green-patch" clipPath={`url(#${mapClipId})`} d="M1 1 H5 V2 H6 V3 H5 V4 H4 V7 H3 V9 H2 V11 H1 V8 H0 V3 H1 Z" />
+            <path className="catch-map-green-patch catch-map-green-patch--east" clipPath={`url(#${mapClipId})`} d="M7 4 H9 V3 H11 V4 H13 V6 H12 V7 H10 V8 H8 V7 H7 Z" />
+            <path className="catch-map-coastal-inlet" d={KANTO_COASTAL_INLET_PATH} />
+            {KANTO_ROUTE_PATHS.map((route) => {
+              const d = routePath(route.points);
+              const selected = route.locationId === selectedLocation;
+              const previewed = route.locationId === previewLocation;
+              const hasFocusedSpecies = focusedNodes.has(route.locationId);
+              const node = nodeById(route.locationId)!;
+              const label = catchMapNodeLabel(node, locale);
+              const active = selected || previewed || hasFocusedSpecies;
+              const highlightClass = selected || previewed ? "catch-map-road-highlight--active" : "catch-map-road-highlight--species";
+              return <g key={route.locationId} className="catch-map-route-control">
+                <path d={d} className={`catch-map-road-shadow ${route.overWater ? "catch-map-road-shadow--water" : ""}`} />
+                <path d={d} className={`catch-map-road ${route.overWater ? "catch-map-road--water" : ""}`} />
+                {active && <path d={d} className={`catch-map-road-highlight ${highlightClass}`} />}
+                <path
+                  ref={(element) => { if (element) targetRefs.current.set(route.locationId, element); else targetRefs.current.delete(route.locationId); }}
+                  d={d}
+                  role="button"
+                  tabIndex={focusedTarget === route.locationId ? 0 : -1}
+                  aria-label={label}
+                  aria-pressed={selected}
+                  className={`catch-map-route-hit ${focusedTarget === route.locationId ? "catch-map-focus-target" : ""}`}
+                  onPointerEnter={previewFromPointer}
+                  onPointerMove={previewFromPointer}
+                  onPointerLeave={clearPreview}
+                  onFocus={(event) => { const target = { id: route.locationId, node }; setFocusedTarget(route.locationId); setPreviewLocation(route.locationId); previewAtNode(target, event.currentTarget); }}
+                  onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }}
+                  onClick={(event) => {
+                    const svg = event.currentTarget.ownerSVGElement;
+                    const bounds = svg?.getBoundingClientRect();
+                    const nearest = event.detail > 0 && bounds
+                      ? nearestKantoRoute((event.clientX - bounds.left) / bounds.width * 18 - 1, (event.clientY - bounds.top) / bounds.height * 18 - 1)
+                      : route.locationId;
+                    if (nearest) commitNode(nearest);
+                  }}
+                  onKeyDown={(event) => handleMapKey(event, { id: route.locationId, node })}
+                ><title>{label}</title></path>
+              </g>;
+            })}
+            {KANTO_NODES.filter((node) => node.kind !== "route").map((node) => {
+              const selected = node.id === selectedLocation;
+              const previewed = node.id === previewLocation;
+              const focused = focusedTarget === node.id;
+              const city = node.kind === "city";
+              const controlTarget = { id: node.id, node };
+              return <g
+                key={node.id}
+                ref={(element) => { if (element) targetRefs.current.set(node.id, element); else targetRefs.current.delete(node.id); }}
+                role="button"
+                tabIndex={focused ? 0 : -1}
+                aria-label={catchMapNodeLabel(node, locale)}
+                aria-pressed={selected}
+                className={`catch-map-landmark ${city ? "catch-map-landmark--city" : "catch-map-landmark--site"} ${selected ? "is-selected" : ""} ${previewed ? "is-previewed" : ""} ${focused ? "catch-map-focus-target" : ""} ${focusedNodes.has(node.id) ? "has-focused-species" : ""}`}
+                onPointerEnter={(event) => { if (event.pointerType !== "touch") { setPreviewLocation(node.id); previewAtNode(controlTarget, event.currentTarget); } }}
+                onPointerLeave={clearPreview}
+                onFocus={(event) => { setFocusedTarget(node.id); setPreviewLocation(node.id); previewAtNode(controlTarget, event.currentTarget); }}
+                onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }}
+                onClick={() => commitNode(node.id)}
+                onKeyDown={(event) => handleMapKey(event, controlTarget)}
+                transform={`translate(${node.x} ${node.y})`}
+              >
+                <title>{catchMapNodeLabel(node, locale)}</title>
+                <rect className="catch-map-landmark-hit" x={city ? -0.48 : -0.38} y={city ? -0.48 : -0.38} width={city ? 0.96 : 0.76} height={city ? 0.96 : 0.76} />
+                {city ? <>
+                  <rect className="catch-map-city-shadow" x="-0.34" y="-0.34" width="0.68" height="0.68" />
+                  <rect className="catch-map-city-tile" x="-0.27" y="-0.27" width="0.54" height="0.54" />
+                  <rect className="catch-map-city-center" x="-0.12" y="-0.12" width="0.24" height="0.24" />
+                </> : <>
+                  <rect className="catch-map-site-shadow" x="-0.27" y="-0.27" width="0.54" height="0.54" />
+                  <rect className="catch-map-site-tile" x="-0.2" y="-0.2" width="0.4" height="0.4" />
+                  <rect className="catch-map-site-center" x="-0.07" y="-0.07" width="0.14" height="0.14" />
+                </>}
+                {selected && <>
+                  <path className="catch-map-selection-shadow" d={city ? "M-.49 -.28 V-.49 H-.28 M.28 -.49 H.49 V-.28 M.49 .28 V.49 H.28 M-.28 .49 H-.49 V.28" : "M-.41 -.22 V-.41 H-.22 M.22 -.41 H.41 V-.22 M.41 .22 V.41 H.22 M-.22 .41 H-.41 V.22"} />
+                  <path className="catch-map-selection-brackets" d={city ? "M-.49 -.28 V-.49 H-.28 M.28 -.49 H.49 V-.28 M.49 .28 V.49 H.28 M-.28 .49 H-.49 V.28" : "M-.41 -.22 V-.41 H-.22 M.22 -.41 H.41 V-.22 M.41 .22 V.41 H.22 M-.22 .41 H-.41 V.22"} />
+                </>}
+              </g>;
+            })}
+          </svg>
+
+          {previewNode && <div className={`catch-map-hover-card ${previewAnchor?.below ? "is-below" : ""}`} style={previewAnchor ? { left: previewAnchor.left, top: previewAnchor.top } : undefined} aria-live="polite" aria-atomic="true">
+            <span className="catch-map-hover-eyebrow">{c("previewLabel")}</span>
+            <strong>{catchMapNodeLabel(previewNode, locale)}</strong>
+            {previewSpecies.length > 0 ? <div className="catch-map-hover-species">
+              {previewSpecies.map((entry) => <span key={entry.pokemonId} className="catch-map-hover-mon">
+                {entry.sprite && <Image src={entry.sprite} alt="" width={36} height={36} unoptimized loading="lazy" />}
+                <span>{catchMapPokemonLabel(entry.pokemonName)}</span>
+              </span>)}
+              {choiceSpecies.length > previewSpecies.length && <span className="catch-map-hover-more">+{choiceSpecies.length - previewSpecies.length}</span>}
+            </div> : <span className="catch-map-hover-empty">{c("emptyTitle")}</span>}
+          </div>}
+          <span className="catch-map-corner-mark" aria-hidden="true">{c("northMark")}</span>
+        </div>
+        <div className="catch-map-instructions"><span>{c("schematicLabel")}</span><span>{c("mapLegend")}</span></div>
+        <label className="catch-map-location-select"><span>{c("locationList")}</span><select className={previewControl} aria-label={c("locationList")} value={selectedLocation} onChange={(event) => selectLocation(event.target.value)}>
+          {KANTO_NODES.map((node) => <option key={node.id} value={node.id}>{catchMapNodeLabel(node, locale)}</option>)}
+        </select></label>
+      </div>
+
+      <section className="catch-map-roster" aria-labelledby="catch-map-roster-title">
+        <div className="catch-map-roster-heading">
+          <div><p className="catch-map-roster-eyebrow">{c("rosterEyebrow")}</p><h2 id="catch-map-roster-title">{catchMapNodeLabel(currentLocation, locale)}</h2><p>{encounterCount} {c("sourceSlots")}</p></div>
+          <div className="catch-map-filters">
+            {areasAtLocation.length > 1 && <label><span>{c("area")}</span><select className={previewControl} aria-label={c("area")} value={actualArea ?? ""} onChange={(event) => { const id = Number(event.target.value); setSelectedArea(id || undefined); writeUrl({ area: id || -1 }); }}>
+              <option value="">{c("allAreas")}</option>{areasAtLocation.map((area) => <option key={area.id} value={area.id}>{catchMapAreaLabel(area, locale)}</option>)}
+            </select></label>}
+            <label><span>{c("method")}</span><select className={previewControl} aria-label={c("method")} value={selectedMethod} onChange={(event) => { setSelectedMethod(event.target.value); writeUrl({ method: event.target.value }); }}>
+              <option value="all">{c("allMethods")}</option>{methods.map((method) => <option key={method} value={method}>{c(`methods.${method}` as never)}</option>)}
+            </select></label>
+          </div>
+        </div>
+        {selectedPokemon !== undefined && <div className="catch-map-focused-filter"><span>{c("focusedSpecies")}: #{String(selectedPokemon).padStart(3, "0")}</span><button type="button" onClick={() => { setSelectedPokemon(undefined); writeUrl({ pokemon: -1 }); }}>{c("clearSpecies")}</button></div>}
+        <div className="catch-map-species-grid">
+          {species.length ? species.map((entry) => {
+            const groups = groupCatchMapSlots(groupsBySpecies.get(entry.pokemonId) ?? []);
+            const selected = selectedPokemon === entry.pokemonId;
+            return <article key={entry.pokemonId} className={`catch-map-species-card ${selected ? "is-focused" : ""}`}>
+              <button type="button" className="catch-map-species-select" aria-pressed={selected} onClick={() => { setSelectedPokemon(entry.pokemonId); writeUrl({ pokemon: entry.pokemonId }); }}>
+                {entry.sprite ? <Image src={entry.sprite} alt="" width={56} height={56} unoptimized loading="lazy" className="catch-map-card-sprite" /> : <span className="catch-map-card-sprite-placeholder" aria-hidden="true" />}
+                <span className="catch-map-card-name"><strong>{catchMapPokemonLabel(entry.pokemonName)}</strong><small>#{String(entry.pokemonId).padStart(3, "0")}</small></span>
+              </button>
+              <div className="catch-map-encounter-groups">
+                {groups.map((group) => {
+                  const area = currentDataset.areas.find((item) => item.id === group.areaId);
+                  const level = group.minLevel === group.maxLevel ? c("level", { level: group.minLevel }) : c("levelRange", { min: group.minLevel, max: group.maxLevel });
+                  const conditions = group.conditions.map((condition) => catchMapConditionLabel(condition, locale, (key) => c(`conditions.${key}` as never))).join(", ");
+                  const areaLabel = areasAtLocation.length > 1 && actualArea === undefined && area ? `${catchMapAreaLabel(area, locale)} · ` : "";
+                  return <p key={`${group.areaId}-${group.method}-${group.conditions.join(",")}`}>
+                    <span>{areaLabel}{c(`methods.${group.method}` as never)}</span>
+                    <span>{level}{WILD_METHODS.has(group.method) ? ` · ${c("slotChance", { chance: group.chance })}` : ""}</span>
+                    {conditions && <small>{conditions}</small>}
+                    {group.slots.length > 1 && <small>{c("sourceSlotCount", { count: group.slots.length })}</small>}
+                  </p>;
+                })}
+              </div>
+              <Link href={`/pokemon/${entry.pokemonId}?game=${currentDataset.game}&dex=${dex}${view ? `&view=${view}` : ""}`} className="catch-map-details-link">{c("details")}</Link>
+            </article>;
+          }) : <div className="catch-map-empty-roster"><h3>{c("emptyTitle")}</h3><p>{c("emptyText")}</p></div>}
+        </div>
+        <p className="catch-map-chance-note">{c("chanceNote")}</p>
+        {selectedPokemon !== undefined && <Link href={catchMapLink} className="catch-map-full-map-link">{c("openFullMap")} →</Link>}
+      </section>
+      <div className="catch-map-coverage-foot">
+        <p>{c("coverageNote", { recorded: currentDataset.coveredSpecies.length, total: 151 })}</p>
+        {!compact && <button type="button" onClick={() => { setSelectedLocation("viridian-forest"); setFocusedTarget("viridian-forest"); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); writeUrl({ location: "viridian-forest", area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
+      </div>
+      <details className="catch-map-source-details"><summary>{c("sourceDetails")}</summary><p>{c("sourceNote")}</p></details>
     </>}
   </section>;
 }

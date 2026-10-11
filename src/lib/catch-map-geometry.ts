@@ -84,4 +84,67 @@ export const KANTO_CONNECTIONS: [string, string][] = [
   ["route-21","cinnabar-island"],["viridian-city","route-22"],["route-22","route-23"],["route-23","indigo-plateau"],
 ];
 
+export type CatchMapRoutePath = {
+  locationId: `route-${number}`;
+  points: readonly (readonly [number, number])[];
+  overWater?: boolean;
+};
+
+// Each line belongs to one route, so its visible road and its transparent
+// selection stroke share exactly the same path. Coordinates use the same
+// town-map grid as KANTO_NODES; elbows make the paths read as the original
+// blocky game routes rather than straight links between map markers.
+export const KANTO_ROUTE_PATHS: readonly CatchMapRoutePath[] = [
+  { locationId: "route-1", points: [[2,11],[2,10],[2,8]] },
+  { locationId: "route-2", points: [[2,8],[2,6],[2,3]] },
+  { locationId: "route-3", points: [[2,3],[3,3],[4,3],[5,3],[6,3],[6,2.7]] },
+  { locationId: "route-4", points: [[6,2.7],[8,2.7],[8,2],[10,2]] },
+  { locationId: "route-5", points: [[10,2],[10,3],[10,5]] },
+  { locationId: "route-6", points: [[10,5],[10,8],[10,9]] },
+  { locationId: "route-7", points: [[10,5],[8,5],[7,5]] },
+  { locationId: "route-8", points: [[10,5],[13,5],[14,5]] },
+  { locationId: "route-9", points: [[10,2],[12,2],[13,2],[14,2]] },
+  { locationId: "route-10", points: [[14,2],[14,4],[14,5]] },
+  { locationId: "route-11", points: [[10,9],[12,9],[14,9]] },
+  { locationId: "route-12", points: [[14,5],[14,7],[14,9],[14,11],[13,11]] },
+  { locationId: "route-13", points: [[13,11],[12,11],[11,11]] },
+  { locationId: "route-14", points: [[11,11],[11,12],[11,13]] },
+  { locationId: "route-15", points: [[11,13],[10,13],[8,13]] },
+  { locationId: "route-16", points: [[7,5],[5,5],[4,5]] },
+  { locationId: "route-17", points: [[4,5],[4,8],[4,10],[4,13]] },
+  { locationId: "route-18", points: [[4,13],[6,13],[8,13]] },
+  { locationId: "route-19", overWater: true, points: [[8,13],[8,14],[7,14],[7,15],[6,15]] },
+  { locationId: "route-20", overWater: true, points: [[6,15],[5,15],[4,15],[2,15]] },
+  { locationId: "route-21", overWater: true, points: [[2,15],[2,13],[2,11]] },
+  { locationId: "route-22", points: [[2,8],[1,8],[0,8]] },
+  { locationId: "route-23", points: [[0,8],[0,6],[0,4],[0,2]] },
+  { locationId: "route-24", points: [[10,2],[10,1],[10,0]] },
+  { locationId: "route-25", points: [[10,0],[11,0],[13,0],[14,0]] },
+];
+
+export function nearestKantoRoute(x: number, y: number): string | undefined {
+  let nearest: { id: string; distance: number } | undefined;
+  for (const route of KANTO_ROUTE_PATHS) {
+    for (let index = 1; index < route.points.length; index++) {
+      const [x1, y1] = route.points[index - 1];
+      const [x2, y2] = route.points[index];
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      const lengthSquared = dx * dx + dy * dy;
+      const projection = lengthSquared === 0 ? 0 : Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / lengthSquared));
+      const distance = Math.hypot(x - (x1 + projection * dx), y - (y1 + projection * dy));
+      if (!nearest || distance < nearest.distance) nearest = { id: route.locationId, distance };
+    }
+  }
+  return nearest?.id;
+}
+
+export const KANTO_LANDMASS_PATHS = [
+  "M 1 0.7 H 8.8 L 9.5 0 H 12.6 L 13.5 0.8 H 15.3 V 2 H 16 V 3 H 15.5 V 5 H 15 V 7 H 15.6 V 9 H 15 V 10.8 H 14.4 V 12.3 H 13.1 V 13.2 H 11.7 V 14 H 9.5 V 14.6 H 7.1 V 14 H 5.6 V 14.5 H 3.5 V 13.7 H 2 V 12.6 H 1.2 V 11.2 H 0.3 V 9.5 H -0.3 V 7.5 H -0.8 V 2 H 0.2 V 1.2 H 1 Z",
+  "M 4.2 13.8 H 5.3 L 5.8 14.5 L 5.1 15.5 H 4.2 L 3.8 14.6 Z",
+  "M 1.2 14.3 H 3.2 L 3.7 15.2 L 3 16.2 H 1.2 L 0.7 15.4 Z",
+] as const;
+
+export const KANTO_COASTAL_INLET_PATH = "M -0.3 9.5 H 0.5 V 10.2 H 1.1 V 10.9 H 1.8 V 11.6 H 2.5 V 11.6 H 3.1 V 11 H 3.7 V 10 H 4.3 V 9 H 4.8 V 8.4 H 5.5 V 8.4 H 5.5 V 9 H 6.2 V 9.4 H 7 V 9.4 H 7.8 V 10 H 8.4 V 10.7 H 9 V 10.7 H 9 V 11.5 H 9.4 V 12.2 H 9 V 12.8 H 8.3 V 13.3 H 7.4 V 13.7 H 6.4 V 13.8 H 5.5 V 13.3 H 4.7 V 12.8 H 4 V 12.2 H 3.4 V 12.7 H 2.8 V 13.2 H 2.1 V 13.4 H 1.4 V 13 H 0.8 V 12.5 H 0.3 V 11.9 H 0 V 11.1 H -0.3 Z";
+
 export const CATCH_MAP_PROVENANCE = "Kanto town and route coordinates adapted from pret/pokered data/maps/town_map_entries.asm (https://github.com/pret/pokered/blob/master/data/maps/town_map_entries.asm). Dungeon markers use nearby positions from that same town map table.";

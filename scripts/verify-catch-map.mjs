@@ -73,6 +73,26 @@ const { catchMapLocationOnGameChange, firstCatchMapLocation, patchCatchMapQuery 
 const nodeIds = new Set(geometry.KANTO_NODES.map((node) => node.id));
 check("every retained area points to a real interactive map node", data.areas.every((area) => nodeIds.has(area.nodeId)));
 check("the schematic exposes all 25 numbered routes", Array.from({ length: 25 }, (_, index) => `route-${index + 1}`).every((id) => nodeIds.has(id)));
+const routePaths = new Map(geometry.KANTO_ROUTE_PATHS.map((route) => [route.locationId, route]));
+check("every numbered route has its own drawn and interactive path", routePaths.size === 25 && Array.from({ length: 25 }, (_, index) => routePaths.has(`route-${index + 1}`)).every(Boolean));
+check("each route path contains its source town-map anchor", geometry.KANTO_NODES.filter((node) => node.kind === "route").every((node) => routePaths.get(node.id)?.points.some(([x, y]) => x === node.x && y === node.y)));
+check("all road elbows are orthogonal and every road has at least two points", geometry.KANTO_ROUTE_PATHS.every(({ points }) => points.length >= 2 && points.slice(1).every(([x, y], index) => x === points[index][0] || y === points[index][1])));
+const routeSegments = geometry.KANTO_ROUTE_PATHS.flatMap(({ locationId, points }) => points.slice(1).map(([x2, y2], index) => {
+  const [x1, y1] = points[index];
+  const ends = [`${x1},${y1}`, `${x2},${y2}`].sort();
+  return { locationId, key: ends.join("|") };
+}));
+check("no two routes reuse the same geometric segment", new Set(routeSegments.map(({ key }) => key)).size === routeSegments.length);
+check("every route segment centerline resolves to its owning location", geometry.KANTO_ROUTE_PATHS.every(({ locationId, points }) => points.slice(1).every(([x2, y2], index) => {
+  const [x1, y1] = points[index];
+  return geometry.nearestKantoRoute((x1 + x2) / 2, (y1 + y2) / 2) === locationId;
+})));
+check("close mobile-scale route samples resolve to their actual centerlines", [[2,10.5,"route-1"],[2,9,"route-1"],[2,7,"route-2"],[8.5,5,"route-7"],[13.5,5,"route-8"],[13,9,"route-11"],[4.5,5,"route-16"]].every(([x,y,id]) => geometry.nearestKantoRoute(x, y) === id));
+check("Kanto joins Route 9 to 10, Route 11 to 12, and Route 24 to 25 at shared junctions", routePaths.get("route-9").points.at(-1).join(",") === routePaths.get("route-10").points[0].join(",") && routePaths.get("route-11").points.at(-1).join(",") === routePaths.get("route-12").points.find(([x, y]) => x === 14 && y === 9)?.join(",") && routePaths.get("route-24").points.at(-1).join(",") === routePaths.get("route-25").points[0].join(","));
+check("Cycling Road is a long north–south Route 17 corridor with connected Route 16 and 18 approaches", routePaths.get("route-16").points.at(-1).join(",") === routePaths.get("route-17").points[0].join(",") && routePaths.get("route-17").points.at(-1).join(",") === routePaths.get("route-18").points[0].join(",") && routePaths.get("route-17").points.some(([x]) => x === 4 && routePaths.get("route-17").points[0][1] < routePaths.get("route-17").points.at(-1)[1]));
+check("Routes 14 and 15 share their junction and Route 15 reaches Fuchsia City", routePaths.get("route-14").points.at(-1).join(",") === routePaths.get("route-15").points[0].join(",") && routePaths.get("route-15").points.at(-1).join(",") === "8,13");
+check("Power Plant remains an independent site near Route 10 rather than a Route 10 detour", !routePaths.get("route-10").points.some(([x, y]) => x === 15 && y === 4.7) && geometry.KANTO_NODES.some((node) => node.id === "power-plant" && node.kind === "site"));
+check("the map geometry includes a stepped coastline inset and distinct island shapes", geometry.KANTO_COASTAL_INLET_PATH.includes("H") && geometry.KANTO_LANDMASS_PATHS.length >= 3);
 check("the schematic includes towns, forests, caves, dungeons, and special sites", ["pallet-town","viridian-city","saffron-city","viridian-forest","mt-moon","rock-tunnel","cerulean-cave","seafoam-islands","pokemon-tower","pokemon-mansion","safari-zone","victory-road"].every((id) => nodeIds.has(id)));
 check("all drawn route connections reference existing map nodes", geometry.KANTO_CONNECTIONS.every(([a, b]) => nodeIds.has(a) && nodeIds.has(b)));
 check("server resolver reverse indexes agree with every normalized source row by location and species", ["red", "blue", "yellow"].every((game) => {
@@ -136,6 +156,10 @@ check("all source encounter methods are in the translated method catalog", [...n
 const previewComponent = fs.readFileSync(path.join(root, "src/components/design-preview/CatchMap.tsx"), "utf8");
 const clientImports = previewComponent.match(/from\s+["']([^"']+)["']/g) ?? [];
 check("the interface only presents chance values for random encounter methods", /WILD_METHODS\.has\(group\.method\)/.test(previewComponent));
+check("focused species highlight every recorded route as well as their city and site markers", /const hasFocusedSpecies = focusedNodes\.has\(route\.locationId\)/.test(previewComponent) && /catch-map-road-highlight--species/.test(previewComponent));
+check("the full interactive route paths share the visible road and hit target and include the coastal inlet", /catch-map-road-shadow/.test(previewComponent) && /catch-map-route-hit/.test(previewComponent) && /KANTO_COASTAL_INLET_PATH/.test(previewComponent));
+check("pointer previews follow the nearest route while keyboard previews anchor to their focused node", /onPointerEnter=\{previewFromPointer\}/.test(previewComponent) && /onPointerMove=\{previewFromPointer\}/.test(previewComponent) && /const nearest = nearestKantoRoute\(x, y\)/.test(previewComponent) && /previewAtNode\(target, event\.currentTarget\)/.test(previewComponent));
+check("painted roads are pointer-inert and route hit strokes scale with the map, cover the painted road, and use nearest-centerline clicks", /\.catch-map-road\s*\{[^}]*stroke-width:\s*\.38;[^}]*pointer-events:\s*none;[^}]*vector-effect:\s*none;/s.test(fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8")) && /\.catch-map-route-hit\s*\{[^}]*stroke-width:\s*\.65;[^}]*stroke-linecap:\s*butt;[^}]*vector-effect:\s*none;/s.test(fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8")) && /nearestKantoRoute\(/.test(previewComponent));
 check("interactive map does not fetch encounter data at runtime", !/fetch\s*\(|https:\/\/pokeapi/i.test(previewComponent));
 check("client map imports only shared types and lightweight map geometry, not encounter JSON", !clientImports.some((item) => /catch-map\.json|@\/lib\/catch-map["']/.test(item)));
 check("both locales contain the same catch-map message keys and placeholders", JSON.stringify(Object.keys(english).sort()) === JSON.stringify(Object.keys(portuguese).sort()) && Object.entries(english).every(([key, value]) => {

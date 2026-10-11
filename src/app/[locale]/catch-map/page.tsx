@@ -44,7 +44,6 @@ export default async function CatchMapPage({ params, searchParams }: PreviewPage
     return item === undefined ? [] : [[key, item]];
   });
   const preserveQuery = preserve.length ? `?${new URLSearchParams(preserve as [string, string][]).toString()}` : "";
-  const t = await getTranslations("preview.catchMap");
   const dataset = gameId ? catchMapDataset(gameId) : undefined;
   const selectedMethod = validMethod === "all" || dataset?.encounters.some((row) => row.method === validMethod) ? validMethod : undefined;
   const selectedPokemon = Number.isInteger(validPokemon) && validPokemon > 0 && validPokemon <= 151 ? validPokemon : undefined;
@@ -63,6 +62,5 @@ export default async function CatchMapPage({ params, searchParams }: PreviewPage
   };
   return <PreviewShell game={game} dex={requestedDex} view={selectedView} preserveQuery={preserveQuery}>
     <CatchMap key={`${locale}:${rawGame ?? ""}:${requestedDex}:${selectedView ?? "regional"}:${validNode ?? ""}:${selectedArea ?? ""}:${selectedPokemon ?? ""}:${selectedMethod ?? ""}`} {...mapProps} />
-    {dataset && <details className="mt-5 rounded-xl border border-line bg-surface px-4 py-3"><summary className="min-h-11 cursor-pointer content-center text-sm font-semibold">{t("sourceDetails")}</summary><p className="mt-2 pb-2 text-xs leading-5 text-ink-muted">{t("sourceNote")}</p></details>}
   </PreviewShell>;
 }
