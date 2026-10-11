@@ -447,6 +447,7 @@ body::after {
   align-items: center;
   border: 5px solid #30343a;
   border-bottom: 0;
+  border-radius: 12px 12px 0 0;
   background-color: #e4e9e1;
   background-image: linear-gradient(rgb(47 57 53 / 0.035) 1px, transparent 1px), linear-gradient(90deg, rgb(47 57 53 / 0.035) 1px, transparent 1px), radial-gradient(circle at 50% 48%, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0.18) 69%);
   background-size: 18px 18px, 18px 18px, auto;
