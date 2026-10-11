@@ -998,21 +998,11 @@ try {
       ["moves/page.tsx", join(ROUTES_DIR, "moves", "page.tsx")],
       ["WeaknessGuide.tsx", join(COMPONENTS_DIR, "WeaknessGuide.tsx")],
       ["MachineCatalog.tsx", join(COMPONENTS_DIR, "MachineCatalog.tsx")],
-      ["moves/[move]/page.tsx", join(ROUTES_DIR, "moves", "[move]", "page.tsx")],
-      ["pokemon/[id]/page.tsx", join(ROUTES_DIR, "pokemon", "[id]", "page.tsx")]
+      ["moves/[move]/page.tsx", join(ROUTES_DIR, "moves", "[move]", "page.tsx")]
     ]) {
       const src = readFileSync(path, "utf8");
       check(`${label} renders <GameBadge`, /<GameBadge\b/.test(src));
     }
-    // The record page renders it three times: the top card's dex-number
-    // row plus both not-in-game panels (existsInGame false, and
-    // resolved.available false) -- a single occurrence would mean one of
-    // the three was dropped silently.
-    const RECORD_PAGE_SRC_U7 = readFileSync(join(ROUTES_DIR, "pokemon", "[id]", "page.tsx"), "utf8");
-    check(
-      "pokemon/[id]/page.tsx renders <GameBadge at least 3 times (top card + both not-in-game panels)",
-      (RECORD_PAGE_SRC_U7.match(/<GameBadge\b/g) ?? []).length >= 3
-    );
 
     // FieldGuide.tsx no longer renders its own "catalog / title / gameName
     // · N Pokémon · region" header card (replaced by the page's own badge

@@ -2,7 +2,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/routing";
 import { PreviewShell } from "@/components/design-preview/PreviewShell";
-import { GameBadge } from "@/components/design-preview/GameBadge";
 import {
   previewContext,
   type PreviewPageProps,
@@ -170,9 +169,6 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
         <PokemonContextSelector generation={game.gen} gameId={game.id} games={GAMES.map(({ id, gen }) => ({ id, gen, name: t(`games.${id}`) }))} contextLabel={t(`games.${game.id}`)} formQuery={queryStringValue(query.form)} />
         <div className="rounded-2xl border border-line bg-surface p-10 text-center">
           <h1 className="text-2xl font-semibold">{nameOf(entry.name)}</h1>
-          <div className="mt-4 flex justify-center">
-            <GameBadge game={game} dex={dex} view={selectedView} activeFormSlug={resolved.slug} />
-          </div>
           <p className="mt-3 text-ink-muted">
             {t("detail.notInGame", {
               name: nameOf(entry.name),
@@ -199,9 +195,6 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
         <PokemonContextSelector generation={game.gen} gameId={game.id} games={GAMES.map(({ id, gen }) => ({ id, gen, name: t(`games.${id}`) }))} contextLabel={t(`games.${game.id}`)} formQuery={queryStringValue(query.form)} />
         <div className="rounded-2xl border border-line bg-surface p-10 text-center">
           <h1 className="text-2xl font-semibold">{nameOf(entry.name)}</h1>
-          <div className="mt-4 flex justify-center">
-            <GameBadge game={game} dex={dex} view={selectedView} activeFormSlug={resolved.slug} />
-          </div>
           <p className="mt-3 text-ink-muted">
             {t("detail.formNotInGame", { form, game: t(`games.${game.id}`) })}
           </p>
@@ -328,22 +321,19 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
       </nav>
       <section className="grid gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(340px,.75fr)]">
         <div className="min-w-0 rounded-2xl border border-line bg-surface p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3 text-xs font-mono text-ink-muted">
-              <span>
-                {gameNumber !== undefined
-                  ? game.pokedexes.length > 1 && gameDex
-                    ? t("detail.dexNumberIn", {
-                        number: `#${String(gameNumber).padStart(3, "0")}`,
-                        dex: t(`dex.names.${gameDex.pokedex}`),
-                      })
-                    : `#${String(gameNumber).padStart(3, "0")}`
-                  : r("nationalNumberShort", {
-                      number: String(parsed).padStart(3, "0"),
-                    })}
-              </span>
-            </div>
-            {generationContext ? <span className="text-sm font-semibold text-ink-muted">{contextLabel}</span> : <GameBadge game={game} dex={dex} view={selectedView} activeFormSlug={resolved.slug} align="end" />}
+          <div className="flex items-center gap-3 text-xs font-mono text-ink-muted">
+            <span>
+              {gameNumber !== undefined
+                ? game.pokedexes.length > 1 && gameDex
+                  ? t("detail.dexNumberIn", {
+                      number: `#${String(gameNumber).padStart(3, "0")}`,
+                      dex: t(`dex.names.${gameDex.pokedex}`),
+                    })
+                  : `#${String(gameNumber).padStart(3, "0")}`
+                : r("nationalNumberShort", {
+                    number: String(parsed).padStart(3, "0"),
+                  })}
+            </span>
           </div>
           <div className="mt-5 grid min-w-0 items-center gap-6 sm:grid-cols-[220px_minmax(0,1fr)]">
             <div className="screen flex h-56 items-center justify-center rounded-2xl">
