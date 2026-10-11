@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <g stroke="#34211F" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Ears sit behind the fur so the face remains readable at tab size. -->
+    <path d="M36 43C25 39 17 34 13 26C10 20 14 15 21 17C32 19 40 28 45 37Z" fill="#C98D5B" stroke-width="7"/>
+    <path d="M92 42C102 36 109 29 112 21C114 15 109 11 103 14C93 18 86 27 82 37Z" fill="#C98D5B" stroke-width="7"/>
+    <path d="M25 25C30 27 34 31 37 36M100 23C96 27 92 31 89 36" stroke="#F1B99F" stroke-width="5"/>
+
+    <!-- Rounded, jagged fur silhouette. -->
+    <path d="M48 21L54 10L65 18L75 9L82 21L94 17L96 30L108 33L102 45L114 51L104 61L112 71L101 79L103 91L89 91L83 104L72 98L63 110L52 100L40 105L37 92L24 94L28 81L16 75L26 65L16 54L29 47L27 34L41 34Z" fill="#F3D797" stroke-width="7"/>
+
+    <!-- Heavy brows and narrow eyes give the small face its angry expression. -->
+    <path d="M35 46L54 51M93 46L74 51" stroke-width="8"/>
+    <path d="M36 54Q45 48 54 55Q47 65 37 61Z" fill="#FFF8E8" stroke-width="4"/>
+    <path d="M92 54Q83 48 74 55Q81 65 91 61Z" fill="#FFF8E8" stroke-width="4"/>
+    <ellipse cx="46" cy="57" rx="3.5" ry="5" fill="#34211F" stroke="none"/>
+    <ellipse cx="82" cy="57" rx="3.5" ry="5" fill="#34211F" stroke="none"/>
+
+    <!-- Pink snout and short frown. -->
+    <path d="M48 71Q49 65 57 65H71Q79 65 80 71L77 81Q75 86 64 86Q53 86 51 81Z" fill="#E98988" stroke-width="5"/>
+    <ellipse cx="57" cy="74" rx="2.6" ry="3.5" fill="#6D3432" stroke="none"/>
+    <ellipse cx="71" cy="74" rx="2.6" ry="3.5" fill="#6D3432" stroke="none"/>
+    <path d="M56 91Q64 95 72 91" stroke-width="4"/>
+  </g>
+</svg>
