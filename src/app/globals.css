@@ -1879,7 +1879,7 @@ html[data-theme="dark"] .catch-locations-game-links a {
 .catch-map-source-details summary {
   min-height: 34px;
   cursor: pointer;
-  color: var(--catch-ink);
+  color: inherit;
   font-weight: 750;
 }
 

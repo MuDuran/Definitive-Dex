@@ -48,6 +48,7 @@ import { PokemonContextSelector } from "@/components/detail/PokemonContextSelect
 import type { DexView } from "@/lib/dex-views";
 import { CatchLocations } from "@/components/design-preview/CatchLocations";
 import { catchMapDataset, catchMapGames, isCatchMapGame } from "@/lib/catch-map";
+import { CATCH_MAP_GAME_CONFIG } from "@/lib/catch-map-game-config";
 
 type RecordPageProps = PreviewPageProps & {
   params: Promise<{ locale: string; id: string }>;
@@ -287,7 +288,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
     ).filter(([name]) => renderedAbilityNames.has(name))
   );
   const moveDescriptions = tooltipTextMap(moveDescriptionsForGame(game), game, locale, (id) => t(`games.${id}`));
-  const catchMapGame = !generationContext && !isForm && isCatchMapGame(game.id) ? game.id : undefined;
+  const catchMapGame = !generationContext && isCatchMapGame(game.id) ? game.id : undefined;
   const catchMapData = catchMapGame ? catchMapDataset(catchMapGame) : undefined;
   const catchMapDetail = await getTranslations("preview.catchMap");
   return (
@@ -501,7 +502,7 @@ export default async function PreviewPokemonPage(props: RecordPageProps) {
           pokemonId={parsed}
           pokemonName={displayName}
           dataset={catchMapData}
-          supportedGames={parsed <= 151 ? catchMapGames().map(({ id }) => ({ id, name: t(`games.${id}`) })) : []}
+          supportedGames={catchMapGames().filter(({ id }) => parsed <= CATCH_MAP_GAME_CONFIG[id].speciesCap).map(({ id }) => ({ id, name: t(`games.${id}`) }))}
           dex={dex}
           view={selectedView}
         />

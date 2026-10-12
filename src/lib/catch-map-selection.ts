@@ -1,5 +1,5 @@
-import { KANTO_NODES } from "./catch-map-geometry.ts";
-import type { CatchMapEncounter } from "@/lib/catch-map-types";
+import { KANTO_NODES, type CatchMapNode } from "./catch-map-geometry.ts";
+import type { CatchMapEncounter, CatchMapRegion } from "@/lib/catch-map-types";
 
 export type CatchMapUrlPatch = {
   game?: string;
@@ -7,6 +7,8 @@ export type CatchMapUrlPatch = {
   area?: number;
   pokemon?: number;
   method?: string;
+  region?: string;
+  islandGroup?: string | null;
 };
 
 export function patchCatchMapQuery(baseQuery: string, patch: CatchMapUrlPatch, dex?: string, view?: string) {
@@ -19,26 +21,39 @@ export function patchCatchMapQuery(baseQuery: string, patch: CatchMapUrlPatch, d
   if (patch.pokemon === -1) params.delete("pokemon");
   else if (patch.pokemon !== undefined) params.set("pokemon", String(patch.pokemon));
   if (patch.method !== undefined) params.set("method", patch.method);
+  if (patch.region !== undefined) params.set("region", patch.region);
+  if (patch.islandGroup === null) params.delete("islandGroup");
+  else if (patch.islandGroup !== undefined) params.set("islandGroup", patch.islandGroup);
   if (dex) params.set("dex", dex);
   if (view) params.set("view", view);
   params.delete("form");
   return params.toString();
 }
 
-export function firstCatchMapLocation(rows: CatchMapEncounter[], pokemonId?: number) {
+export function firstCatchMapLocation(rows: CatchMapEncounter[], pokemonId?: number, region?: CatchMapRegion) {
   if (pokemonId === undefined) return undefined;
-  return rows.find((row) => row.pokemonId === pokemonId)?.nodeId;
+  return rows.find((row) => row.pokemonId === pokemonId && (region === undefined || (row.region ?? "kanto") === region))?.nodeId;
+}
+
+export function catchMapMethodForRegion(method: string, rows: readonly Pick<CatchMapEncounter, "method" | "region">[], region: CatchMapRegion) {
+  return method === "all" || rows.some((row) => row.method === method && (row.region ?? "kanto") === region) ? method : "all";
+}
+
+export function catchMapDexForGame(gameDexes: readonly string[], currentDex: string) {
+  return gameDexes.includes(currentDex) ? currentDex : gameDexes[0];
 }
 
 export function catchMapLocationOnGameChange({
   datasetLoaded,
   initialLocation,
   selectedLocation,
+  nodes = KANTO_NODES,
 }: {
   datasetLoaded: boolean;
   initialLocation?: string;
   selectedLocation: string;
+  nodes?: readonly CatchMapNode[];
 }) {
-  const explicitLocationIsValid = Boolean(initialLocation && KANTO_NODES.some((node) => node.id === initialLocation));
+  const explicitLocationIsValid = Boolean(initialLocation && nodes.some((node) => node.id === initialLocation));
   return datasetLoaded || explicitLocationIsValid ? selectedLocation : null;
 }

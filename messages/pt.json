@@ -494,21 +494,53 @@
       "carouselHint": "Deslize, ou use as setas para a esquerda e para a direita, para percorrer os espécimes. Selecione um cartão para abrir aquele Pokémon.",
       "previous": "Espécime anterior",
       "next": "Próximo espécime",
-      "pokemon": { "title": "Todos os Pokémon", "description": "Consulte todas as espécies disponíveis em ordem nacional." },
-      "games": { "title": "Jogos", "description": "Escolha um jogo e explore sua Pokédex e ferramentas." },
-      "moves": { "title": "Movimentos", "description": "Busque movimentos e os Pokémon que os aprendem." },
-      "weakness": { "title": "Tabela de fraquezas", "description": "Compare as combinações defensivas por geração." }
+      "pokemon": {
+        "title": "Todos os Pokémon",
+        "description": "Consulte todas as espécies disponíveis em ordem nacional."
+      },
+      "games": {
+        "title": "Jogos",
+        "description": "Escolha um jogo e explore sua Pokédex e ferramentas."
+      },
+      "moves": {
+        "title": "Movimentos",
+        "description": "Busque movimentos e os Pokémon que os aprendem."
+      },
+      "weakness": {
+        "title": "Tabela de fraquezas",
+        "description": "Compare as combinações defensivas por geração."
+      }
     },
     "catchMap": {
-      "eyebrow": "MAPA DE CAMPO DE KANTO",
+      "eyebrow": "MAPA DE CAPTURA DE POKÉMON",
       "title": "Onde encontrar Pokémon",
       "intro": "Passe o cursor ou foque uma rota para pré-visualizar; clique ou toque para ver os encontros.",
       "game": "Jogo",
       "chooseGame": "Escolha um jogo",
       "coverageTitle": "Escolha um jogo disponível",
-      "coverageText": "Este mapa de encontros cobre Pokémon Red, Blue e Yellow. Os outros jogos continuam disponíveis no guia de campo; a cobertura de mapas deles será preparada separadamente.",
+      "coverageText": "Explore encontros registrados em Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed e LeafGreen em Kanto, Johto, Hoenn e nas Ilhas Sevii.",
       "updatingGame": "Carregando encontros registrados de {game}…",
       "mapTitle": "Mapa de Kanto",
+      "region": "Região",
+      "regions": {
+        "kanto": "Kanto",
+        "johto": "Johto",
+        "hoenn": "Hoenn",
+        "sevii": "Ilhas Sevii"
+      },
+      "regionLabels": {
+        "kanto": "KANTO",
+        "kantoGen2": "KANTO · 2ª GERAÇÃO",
+        "johto": "JOHTO",
+        "hoenn": "HOENN",
+        "sevii": "ILHAS SEVII"
+      },
+      "mapTitles": {
+        "kanto": "Mapa de Kanto",
+        "johto": "Mapa de Johto",
+        "hoenn": "Mapa de Hoenn",
+        "sevii": "Mapa das Ilhas Sevii"
+      },
       "mapMark": "K",
       "regionMark": "KANTO",
       "northMark": "N",
@@ -530,7 +562,34 @@
       "nextPage": "Próxima",
       "pokemonRange": "Pokémon {start}–{end} de {count}",
       "pageIndicator": "Página {page} de {pages}",
-      "methods": { "walk": "Caminhando", "old-rod": "Vara Velha", "good-rod": "Vara Boa", "super-rod": "Supervara", "surf": "Surfando", "gift": "Presente", "static": "Encontro fixo", "npc-trade": "Troca com personagem", "pokeflute": "Poké Flute" },
+      "methods": {
+        "walk": "Caminhando",
+        "old-rod": "Vara Velha",
+        "good-rod": "Vara Boa",
+        "super-rod": "Supervara",
+        "surf": "Surfando",
+        "gift": "Presente",
+        "gift-egg": "Ovo recebido",
+        "static": "Encontro fixo",
+        "npc-trade": "Troca com personagem",
+        "pokeflute": "Poké Flute",
+        "roaming-grass": "Encontro itinerante",
+        "headbutt-low": "Bater em árvore de baixa taxa",
+        "headbutt-normal": "Bater em árvore de taxa normal",
+        "headbutt-high": "Bater em árvore de alta taxa",
+        "rock-smash": "Quebra-Rocha",
+        "squirt-bottle": "Regador",
+        "bug-contest": "Concurso de Captura de Insetos",
+        "wailmer-pail": "Regador Wailmer",
+        "feebas-tile-fishing": "Pesca em quadrados de Feebas",
+        "devon-scope": "Encontro com Devon Scope",
+        "seaweed": "Algas submarinas",
+        "event-distribution": "Distribuição ou transferência de evento",
+        "colosseum-bonus-disc-jpn": "Disco Bônus do Colosseum (Japão)",
+        "colosseum-bonus-disc-us": "Disco Bônus do Colosseum (EUA)",
+        "pokemon-channel-pal": "Pokémon Channel (PAL)",
+        "roaming-water": "Encontro errante (surfando)"
+      },
       "level": "Nv. {level}",
       "levelRange": "Nv. {min}–{max}",
       "slotChance": "{chance}% do encontro",
@@ -540,20 +599,70 @@
       "emptyText": "A área selecionada não tem registros correspondentes nesta fonte para o jogo e método. A ausência de registro não prova que a espécie não possa ser obtida.",
       "chanceNote": "A chance do slot de encontro vale para a área, método e condições registrados. Ela não representa a probabilidade de captura. Presentes, encontros fixos e trocas aparecem sem uma porcentagem de encontro selvagem.",
       "coverageNote": "Cobertura da fonte: {recorded} das {total} espécies de Kanto têm registros neste jogo.",
+      "coverageNotes": {
+        "kanto": "Cobertura da fonte: {recorded} das {total} espécies da Pokédex disponível neste jogo têm encontros registrados em Kanto.",
+        "kantoGen2": "Cobertura de Kanto na 2ª geração: {recorded} das {total} espécies têm encontros registrados em Kanto após a Liga.",
+        "johto": "Cobertura de Johto na 2ª geração: {recorded} das {total} espécies têm encontros registrados em Johto.",
+        "hoenn": "Cobertura da fonte: {recorded} das {total} espécies da Pokédex Nacional têm encontros registrados em Hoenn.",
+        "sevii": "Cobertura da fonte: {recorded} das {total} espécies da Pokédex Nacional têm encontros registrados nas Ilhas Sevii."
+      },
       "reset": "Redefinir mapa e filtros",
-      "openFullMap": "Abrir o mapa completo de Kanto",
+      "openFullMap": "Abrir o mapa completo",
       "viewOnMap": "Ver no mapa",
       "viewLocationOnMap": "Ver {location} no mapa",
       "details": "Detalhes",
       "previewSpecies": "Prévia de {name}",
       "whereToFind": "Onde encontrar",
       "detailIntro": "Locais registrados onde {name} aparece nesta versão.",
-      "detailChooseGame": "Escolha uma versão real de Red, Blue ou Yellow para consultar locais registrados. O rótulo de uma geração não seleciona dados de encontro.",
+      "detailChooseGame": "Escolha uma versão de jogo disponível para consultar os locais registrados. O rótulo de uma geração não seleciona dados de encontro.",
       "detailNoLocations": "Não há locais de encontro registrados para este Pokémon nos dados deste jogo.",
-      "detailOutsideCoverage": "O mapa de encontros de Kanto cobre os Pokémon #001–151; este Pokémon não tem links de locais da 1ª geração.",
+      "detailOutsideCoverage": "Os mapas de encontros cobrem os Pokémon #001–386; este Pokémon não tem locais em jogos disponíveis.",
       "sourceDetails": "Fontes dos encontros e do mapa",
-      "sourceNote": "Os slots vêm do endpoint de encontros por espécie da PokeAPI, filtrado para registros exatos de Red, Blue e Yellow. As posições de cidades e rotas seguem o mapa da cidade na desassemblagem de Pokémon Red por pret/pokered; cavernas e edifícios ficam em seus locais correspondentes em Kanto.",
-      "conditions": { "item-helix-fossil": "Fóssil Espiral", "item-dome-fossil": "Fóssil Domo", "item-old-amber": "Âmbar Antigo" }
+      "sourceNote": "Os slots de encontro de Red, Blue e Yellow vêm dos registros exatos por versão da PokeAPI. Gold, Silver e Crystal usam uma captura separada por versão; os slots do Concurso de Captura de Insetos foram transcritos de pret/pokecrystal. Ruby, Sapphire, Emerald, FireRed e LeafGreen usam registros exatos por versão. Os mapas de Hoenn, Kanto, Johto e Sevii são esquemas geográficos baseados nas seções dos mapas regionais de pret.",
+      "conditions": {
+        "item-helix-fossil": "Fóssil Espiral",
+        "item-dome-fossil": "Fóssil Domo",
+        "item-old-amber": "Âmbar Antigo",
+        "always-shiny": "Brilhante garantido",
+        "weekday-friday": "Sexta-feira",
+        "weekday-tuesday-thursday-saturday": "Terça, quinta ou sábado",
+        "story-progress-awakened-beasts": "Após despertar as feras lendárias",
+        "other-virtual-console": "Somente na versão Virtual Console",
+        "swarm-no": "Sem enxame",
+        "swarm-yes": "Enxame ativo",
+        "time-morning": "Manhã",
+        "time-day": "Dia",
+        "time-night": "Noite",
+        "item-aurora-ticket": "Item de evento AuroraTicket",
+        "item-mystic-ticket": "Item de evento MysticTicket",
+        "item-old-sea-map": "Distribuição japonesa do Mapa do Mar Antigo",
+        "eon-ticket-event": "Requer distribuição do Ingresso Eon; em Emerald também segue a escolha Latios/Latias da TV",
+        "weather-alert-location-varies": "A entrada muda conforme o alerta meteorológico do jogo",
+        "after-delivering-sapphire-to-celio": "Após entregar a Safira a Celio e restaurar a Máquina de Rede",
+        "unreleased-mystery-gift-not-distributed": "Tabela de Presente Misterioso não lançada; nunca distribuída e impossível de obter",
+        "mirage-island-visible": "A Ilha Miragem está visível naquele dia",
+        "after-completing-hoenn-pokedex": "Após completar a Pokédex de Hoenn",
+        "story-progress-hall-of-fame": "Após entrar para o Hall da Fama",
+        "high-tide": "Maré alta",
+        "low-tide": "Maré baixa",
+        "event-distribution-required": "Requer uma distribuição de evento",
+        "first-party-pokemon-high-friendship": "O presente exige um Pokémon de alta amizade na equipe",
+        "item-claw-fossil": "Fóssil Garra",
+        "item-root-fossil": "Fóssil Raiz",
+        "starter-bulbasaur": "Bulbasaur escolhido como inicial",
+        "starter-charmander": "Charmander escolhido como inicial",
+        "starter-squirtle": "Squirtle escolhido como inicial",
+        "tv-option-blue": "A notícia da TV escolheu Latios",
+        "tv-option-red": "A notícia da TV escolheu Latias",
+        "japanese-distribution-only": "Somente distribuição de evento japonesa",
+        "external-japanese-ruby-sapphire-transfer": "Requer o evento japonês de Celebi em Ruby/Sapphire e transferência para este jogo"
+      },
+      "islandPage": "Grupo de ilhas",
+      "islandGroups": {
+        "45": "Ilhas 4–5",
+        "67": "Ilhas 6–7",
+        "123": "Ilhas 1–3"
+      }
     },
     "moveDirectory": {
       "eyebrow": "DIRETÓRIO DE MOVIMENTOS",
@@ -568,7 +677,13 @@
       "method": "Método de aprendizado",
       "active": "Grupo de versões ativo: {versionGroup} ({context})",
       "representativeActive": "Grupo de versões representativo: {versionGroup} (usando {context})",
-      "methods": { "all": "Todos os métodos", "level-up": "Por nível", "machine": "Máquina", "tutor": "Tutor", "egg": "Movimentos de ovo" }
+      "methods": {
+        "all": "Todos os métodos",
+        "level-up": "Por nível",
+        "machine": "Máquina",
+        "tutor": "Tutor",
+        "egg": "Movimentos de ovo"
+      }
     },
     "shell": {
       "fieldGuide": "Guia de campo",
@@ -668,7 +783,11 @@
       "typesText": "Compare os tipos e planeje cada batalha.",
       "catchMapTitle": "Mapa de captura de Kanto",
       "catchMapText": "Explore encontros de Red, Blue e Yellow em rotas, cidades, florestas e andares de cavernas.",
-      "openSection": "Abrir seção"
+      "catchMapTitleGen2": "Mapas de captura de Johto e Kanto",
+      "catchMapTextGen2": "Explore encontros de Gold, Silver e Crystal em Johto e em Kanto após a Liga.",
+      "openSection": "Abrir seção",
+      "catchMapTitleGen3": "Mapa de encontros da 3ª geração",
+      "catchMapTextGen3": "Explore Hoenn, Kanto e as Ilhas Sevii em Ruby, Sapphire, Emerald, FireRed e LeafGreen."
     },
     "moves": {
       "eyebrow": "LISTA DE MOVIMENTOS",
@@ -701,9 +820,9 @@
       "generation": "Geração ou jogo",
       "game": "Jogo/grupo de versões",
       "representative": "Jogo representativo (contexto da geração)",
-        "generationOption": "Geração {gen} (jogo representativo)",
-        "activeContext": "Contexto ativo: {context}",
-        "nationalViewUnavailable": "A visualização da Pokédex nacional para {game} ainda não está disponível. Exibindo o índice de todas as espécies."
+      "generationOption": "Geração {gen} (jogo representativo)",
+      "activeContext": "Contexto ativo: {context}",
+      "nationalViewUnavailable": "A visualização da Pokédex nacional para {game} ainda não está disponível. Exibindo o índice de todas as espécies."
     },
     "guide": {
       "catalog": "Índice Pokémon",

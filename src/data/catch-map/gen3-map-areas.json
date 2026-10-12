@@ -1,0 +1,6209 @@
+[
+  {
+    "id": 258,
+    "name": "seafoam-islands-1f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "seafoam-islands",
+      "leafgreen": "seafoam-islands"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 259,
+    "name": "seafoam-islands-b1f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "seafoam-islands",
+      "leafgreen": "seafoam-islands"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 260,
+    "name": "seafoam-islands-b2f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "seafoam-islands",
+      "leafgreen": "seafoam-islands"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 261,
+    "name": "seafoam-islands-b3f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "seafoam-islands",
+      "leafgreen": "seafoam-islands"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 262,
+    "name": "seafoam-islands-b4f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "seafoam-islands",
+      "leafgreen": "seafoam-islands"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 276,
+    "name": "kanto-route-12-area",
+    "location": "kanto-route-12",
+    "nodeId": "route-12",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-12",
+      "leafgreen": "route-12"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 277,
+    "name": "kanto-sea-route-19-area",
+    "location": "kanto-sea-route-19",
+    "nodeId": "route-19",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-19",
+      "leafgreen": "route-19"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 278,
+    "name": "kanto-sea-route-20-area",
+    "location": "kanto-sea-route-20",
+    "nodeId": "route-20",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-20",
+      "leafgreen": "route-20"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 279,
+    "name": "cinnabar-island-area",
+    "location": "cinnabar-island",
+    "nodeId": "cinnabar-island",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "cinnabar-island",
+      "leafgreen": "cinnabar-island"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 280,
+    "name": "viridian-city-area",
+    "location": "viridian-city",
+    "nodeId": "viridian-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "viridian-city",
+      "leafgreen": "viridian-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 281,
+    "name": "cerulean-city-area",
+    "location": "cerulean-city",
+    "nodeId": "cerulean-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "cerulean-city",
+      "leafgreen": "cerulean-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 282,
+    "name": "vermilion-city-area",
+    "location": "vermilion-city",
+    "nodeId": "vermilion-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "vermilion-city",
+      "leafgreen": "vermilion-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 283,
+    "name": "celadon-city-area",
+    "location": "celadon-city",
+    "nodeId": "celadon-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "celadon-city",
+      "leafgreen": "celadon-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 284,
+    "name": "fuchsia-city-area",
+    "location": "fuchsia-city",
+    "nodeId": "fuchsia-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "fuchsia-city",
+      "leafgreen": "fuchsia-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 285,
+    "name": "pallet-town-area",
+    "location": "pallet-town",
+    "nodeId": "pallet-town",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pallet-town",
+      "leafgreen": "pallet-town"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 290,
+    "name": "mt-moon-1f",
+    "location": "mt-moon",
+    "nodeId": "mt-moon",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-moon",
+      "leafgreen": "mt-moon"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 292,
+    "name": "rock-tunnel-1f",
+    "location": "rock-tunnel",
+    "nodeId": "rock-tunnel",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "rock-tunnel",
+      "leafgreen": "rock-tunnel"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 293,
+    "name": "rock-tunnel-b1f",
+    "location": "rock-tunnel",
+    "nodeId": "rock-tunnel",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "rock-tunnel",
+      "leafgreen": "rock-tunnel"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 295,
+    "name": "kanto-route-1-area",
+    "location": "kanto-route-1",
+    "nodeId": "route-1",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-1",
+      "leafgreen": "route-1"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 296,
+    "name": "kanto-route-2-south-towards-viridian-city",
+    "location": "kanto-route-2",
+    "nodeId": "route-2",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-2",
+      "leafgreen": "route-2"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 297,
+    "name": "kanto-route-3-area",
+    "location": "kanto-route-3",
+    "nodeId": "route-3",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-3",
+      "leafgreen": "route-3"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 298,
+    "name": "kanto-route-4-area",
+    "location": "kanto-route-4",
+    "nodeId": "route-4",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-4",
+      "leafgreen": "route-4"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 299,
+    "name": "kanto-route-5-area",
+    "location": "kanto-route-5",
+    "nodeId": "route-5",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-5",
+      "leafgreen": "route-5"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 300,
+    "name": "kanto-route-6-area",
+    "location": "kanto-route-6",
+    "nodeId": "route-6",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-6",
+      "leafgreen": "route-6"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 301,
+    "name": "kanto-route-7-area",
+    "location": "kanto-route-7",
+    "nodeId": "route-7",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-7",
+      "leafgreen": "route-7"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 302,
+    "name": "kanto-route-8-area",
+    "location": "kanto-route-8",
+    "nodeId": "route-8",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-8",
+      "leafgreen": "route-8"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 303,
+    "name": "kanto-route-9-area",
+    "location": "kanto-route-9",
+    "nodeId": "route-9",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-9",
+      "leafgreen": "route-9"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 304,
+    "name": "kanto-route-10-area",
+    "location": "kanto-route-10",
+    "nodeId": "route-10",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-10",
+      "leafgreen": "route-10"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 305,
+    "name": "kanto-route-11-area",
+    "location": "kanto-route-11",
+    "nodeId": "route-11",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-11",
+      "leafgreen": "route-11"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 306,
+    "name": "kanto-route-13-area",
+    "location": "kanto-route-13",
+    "nodeId": "route-13",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-13",
+      "leafgreen": "route-13"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 307,
+    "name": "kanto-route-14-area",
+    "location": "kanto-route-14",
+    "nodeId": "route-14",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-14",
+      "leafgreen": "route-14"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 308,
+    "name": "kanto-route-15-area",
+    "location": "kanto-route-15",
+    "nodeId": "route-15",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-15",
+      "leafgreen": "route-15"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 309,
+    "name": "kanto-route-16-area",
+    "location": "kanto-route-16",
+    "nodeId": "route-16",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-16",
+      "leafgreen": "route-16"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 310,
+    "name": "kanto-route-17-area",
+    "location": "kanto-route-17",
+    "nodeId": "route-17",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-17",
+      "leafgreen": "route-17"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 311,
+    "name": "kanto-route-18-area",
+    "location": "kanto-route-18",
+    "nodeId": "route-18",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-18",
+      "leafgreen": "route-18"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 312,
+    "name": "kanto-sea-route-21-area",
+    "location": "kanto-sea-route-21",
+    "nodeId": "route-21",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-21",
+      "leafgreen": "route-21"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 313,
+    "name": "kanto-route-22-area",
+    "location": "kanto-route-22",
+    "nodeId": "route-22",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-22",
+      "leafgreen": "route-22"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 314,
+    "name": "kanto-route-24-area",
+    "location": "kanto-route-24",
+    "nodeId": "route-24",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-24",
+      "leafgreen": "route-24"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 315,
+    "name": "kanto-route-25-area",
+    "location": "kanto-route-25",
+    "nodeId": "route-25",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-25",
+      "leafgreen": "route-25"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 317,
+    "name": "digletts-cave-area",
+    "location": "digletts-cave",
+    "nodeId": "digletts-cave",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "digletts-cave",
+      "leafgreen": "digletts-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 320,
+    "name": "kanto-route-2-north-towards-pewter-city",
+    "location": "kanto-route-2",
+    "nodeId": "route-2",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-2",
+      "leafgreen": "route-2"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 321,
+    "name": "viridian-forest-area",
+    "location": "viridian-forest",
+    "nodeId": "viridian-forest",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "viridian-forest",
+      "leafgreen": "viridian-forest"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 323,
+    "name": "cerulean-cave-1f",
+    "location": "cerulean-cave",
+    "nodeId": "cerulean-cave",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "cerulean-cave",
+      "leafgreen": "cerulean-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 324,
+    "name": "cerulean-cave-2f",
+    "location": "cerulean-cave",
+    "nodeId": "cerulean-cave",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "cerulean-cave",
+      "leafgreen": "cerulean-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 325,
+    "name": "cerulean-cave-b1f",
+    "location": "cerulean-cave",
+    "nodeId": "cerulean-cave",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "cerulean-cave",
+      "leafgreen": "cerulean-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 326,
+    "name": "mt-moon-b1f",
+    "location": "mt-moon",
+    "nodeId": "mt-moon",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-moon",
+      "leafgreen": "mt-moon"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 327,
+    "name": "mt-moon-b2f",
+    "location": "mt-moon",
+    "nodeId": "mt-moon",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-moon",
+      "leafgreen": "mt-moon"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 329,
+    "name": "kanto-route-23-area",
+    "location": "kanto-route-23",
+    "nodeId": "route-23",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-23",
+      "leafgreen": "route-23"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 330,
+    "name": "kanto-power-plant-area",
+    "location": "kanto-power-plant",
+    "nodeId": "power-plant",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "power-plant",
+      "leafgreen": "power-plant"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 331,
+    "name": "kanto-victory-road-2-1f",
+    "location": "kanto-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "victory-road",
+      "leafgreen": "victory-road"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 332,
+    "name": "kanto-victory-road-2-2f",
+    "location": "kanto-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "victory-road",
+      "leafgreen": "victory-road"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 333,
+    "name": "kanto-victory-road-2-3f",
+    "location": "kanto-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "victory-road",
+      "leafgreen": "victory-road"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 336,
+    "name": "pokemon-tower-3f",
+    "location": "pokemon-tower",
+    "nodeId": "pokemon-tower",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-tower",
+      "leafgreen": "pokemon-tower"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 337,
+    "name": "pokemon-tower-4f",
+    "location": "pokemon-tower",
+    "nodeId": "pokemon-tower",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-tower",
+      "leafgreen": "pokemon-tower"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 338,
+    "name": "pokemon-tower-5f",
+    "location": "pokemon-tower",
+    "nodeId": "pokemon-tower",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-tower",
+      "leafgreen": "pokemon-tower"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 339,
+    "name": "pokemon-tower-6f",
+    "location": "pokemon-tower",
+    "nodeId": "pokemon-tower",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-tower",
+      "leafgreen": "pokemon-tower"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 340,
+    "name": "pokemon-tower-7f",
+    "location": "pokemon-tower",
+    "nodeId": "pokemon-tower",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-tower",
+      "leafgreen": "pokemon-tower"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 341,
+    "name": "pokemon-mansion-1f",
+    "location": "pokemon-mansion",
+    "nodeId": "pokemon-mansion",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-mansion",
+      "leafgreen": "pokemon-mansion"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 342,
+    "name": "pokemon-mansion-2f",
+    "location": "pokemon-mansion",
+    "nodeId": "pokemon-mansion",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-mansion",
+      "leafgreen": "pokemon-mansion"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 343,
+    "name": "pokemon-mansion-3f",
+    "location": "pokemon-mansion",
+    "nodeId": "pokemon-mansion",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-mansion",
+      "leafgreen": "pokemon-mansion"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 344,
+    "name": "pokemon-mansion-b1f",
+    "location": "pokemon-mansion",
+    "nodeId": "pokemon-mansion",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "pokemon-mansion",
+      "leafgreen": "pokemon-mansion"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 345,
+    "name": "kanto-safari-zone-middle",
+    "location": "kanto-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "safari-zone",
+      "leafgreen": "safari-zone"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 346,
+    "name": "kanto-safari-zone-area-1-east",
+    "location": "kanto-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "safari-zone",
+      "leafgreen": "safari-zone"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 347,
+    "name": "kanto-safari-zone-area-2-north",
+    "location": "kanto-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "safari-zone",
+      "leafgreen": "safari-zone"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 348,
+    "name": "kanto-safari-zone-area-3-west",
+    "location": "kanto-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "safari-zone",
+      "leafgreen": "safari-zone"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 350,
+    "name": "petalburg-city-area",
+    "location": "petalburg-city",
+    "nodeId": "petalburg-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "petalburg-city",
+      "sapphire": "petalburg-city",
+      "emerald": "petalburg-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 351,
+    "name": "slateport-city-area",
+    "location": "slateport-city",
+    "nodeId": "slateport-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "slateport-city",
+      "sapphire": "slateport-city",
+      "emerald": "slateport-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 352,
+    "name": "lilycove-city-area",
+    "location": "lilycove-city",
+    "nodeId": "lilycove-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "lilycove-city",
+      "sapphire": "lilycove-city",
+      "emerald": "lilycove-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 353,
+    "name": "mossdeep-city-area",
+    "location": "mossdeep-city",
+    "nodeId": "mossdeep-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mossdeep-city",
+      "sapphire": "mossdeep-city",
+      "emerald": "mossdeep-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 354,
+    "name": "sootopolis-city-area",
+    "location": "sootopolis-city",
+    "nodeId": "sootopolis-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "sootopolis-city",
+      "sapphire": "sootopolis-city",
+      "emerald": "sootopolis-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 355,
+    "name": "ever-grande-city-area",
+    "location": "ever-grande-city",
+    "nodeId": "ever-grande-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "ever-grande-city",
+      "sapphire": "ever-grande-city",
+      "emerald": "ever-grande-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 356,
+    "name": "meteor-falls-area",
+    "location": "meteor-falls",
+    "nodeId": "meteor-falls",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "meteor-falls",
+      "sapphire": "meteor-falls",
+      "emerald": "meteor-falls"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 357,
+    "name": "meteor-falls-back",
+    "location": "meteor-falls",
+    "nodeId": "meteor-falls",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "meteor-falls",
+      "sapphire": "meteor-falls",
+      "emerald": "meteor-falls"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 358,
+    "name": "meteor-falls-b1f",
+    "location": "meteor-falls",
+    "nodeId": "meteor-falls",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "meteor-falls",
+      "sapphire": "meteor-falls",
+      "emerald": "meteor-falls"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 359,
+    "name": "meteor-falls-backsmall-room",
+    "location": "meteor-falls",
+    "nodeId": "meteor-falls",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "meteor-falls",
+      "sapphire": "meteor-falls",
+      "emerald": "meteor-falls"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 360,
+    "name": "rusturf-tunnel-area",
+    "location": "rusturf-tunnel",
+    "nodeId": "rusturf-tunnel",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "rusturf-tunnel",
+      "sapphire": "rusturf-tunnel",
+      "emerald": "rusturf-tunnel"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 361,
+    "name": "granite-cave-1f",
+    "location": "granite-cave",
+    "nodeId": "granite-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "granite-cave",
+      "sapphire": "granite-cave",
+      "emerald": "granite-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 362,
+    "name": "granite-cave-b1f",
+    "location": "granite-cave",
+    "nodeId": "granite-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "granite-cave",
+      "sapphire": "granite-cave",
+      "emerald": "granite-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 363,
+    "name": "granite-cave-b2f",
+    "location": "granite-cave",
+    "nodeId": "granite-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "granite-cave",
+      "sapphire": "granite-cave",
+      "emerald": "granite-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 364,
+    "name": "granite-cave-1fsmall-room",
+    "location": "granite-cave",
+    "nodeId": "granite-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "granite-cave",
+      "sapphire": "granite-cave",
+      "emerald": "granite-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 365,
+    "name": "petalburg-woods-area",
+    "location": "petalburg-woods",
+    "nodeId": "petalburg-woods",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "petalburg-woods",
+      "sapphire": "petalburg-woods",
+      "emerald": "petalburg-woods"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 366,
+    "name": "jagged-pass-area",
+    "location": "jagged-pass",
+    "nodeId": "jagged-pass",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "jagged-pass",
+      "sapphire": "jagged-pass",
+      "emerald": "jagged-pass"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 367,
+    "name": "fiery-path-area",
+    "location": "fiery-path",
+    "nodeId": "fiery-path",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "fiery-path",
+      "sapphire": "fiery-path",
+      "emerald": "fiery-path"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 368,
+    "name": "mt-pyre-1f",
+    "location": "mt-pyre",
+    "nodeId": "mt-pyre",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mt-pyre",
+      "sapphire": "mt-pyre",
+      "emerald": "mt-pyre"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 369,
+    "name": "mt-pyre-2f",
+    "location": "mt-pyre",
+    "nodeId": "mt-pyre",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mt-pyre",
+      "sapphire": "mt-pyre",
+      "emerald": "mt-pyre"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 370,
+    "name": "mt-pyre-3f",
+    "location": "mt-pyre",
+    "nodeId": "mt-pyre",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mt-pyre",
+      "sapphire": "mt-pyre",
+      "emerald": "mt-pyre"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 371,
+    "name": "mt-pyre-4f",
+    "location": "mt-pyre",
+    "nodeId": "mt-pyre",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mt-pyre",
+      "sapphire": "mt-pyre",
+      "emerald": "mt-pyre"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 372,
+    "name": "mt-pyre-5f",
+    "location": "mt-pyre",
+    "nodeId": "mt-pyre",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mt-pyre",
+      "sapphire": "mt-pyre",
+      "emerald": "mt-pyre"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 373,
+    "name": "mt-pyre-6f",
+    "location": "mt-pyre",
+    "nodeId": "mt-pyre",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mt-pyre",
+      "sapphire": "mt-pyre",
+      "emerald": "mt-pyre"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 374,
+    "name": "mt-pyre-outside",
+    "location": "mt-pyre",
+    "nodeId": "mt-pyre",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mt-pyre",
+      "sapphire": "mt-pyre",
+      "emerald": "mt-pyre"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 375,
+    "name": "mt-pyre-summit",
+    "location": "mt-pyre",
+    "nodeId": "mt-pyre",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mt-pyre",
+      "sapphire": "mt-pyre",
+      "emerald": "mt-pyre"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 376,
+    "name": "seafloor-cavern-area",
+    "location": "seafloor-cavern",
+    "nodeId": "seafloor-cavern",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "seafloor-cavern",
+      "sapphire": "seafloor-cavern",
+      "emerald": "seafloor-cavern"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 377,
+    "name": "cave-of-origin-entrance",
+    "location": "cave-of-origin",
+    "nodeId": "cave-of-origin",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "cave-of-origin",
+      "sapphire": "cave-of-origin",
+      "emerald": "cave-of-origin"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 378,
+    "name": "cave-of-origin-1f",
+    "location": "cave-of-origin",
+    "nodeId": "cave-of-origin",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "cave-of-origin",
+      "sapphire": "cave-of-origin",
+      "emerald": "cave-of-origin"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 379,
+    "name": "cave-of-origin-b1f",
+    "location": "cave-of-origin",
+    "nodeId": "cave-of-origin",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "cave-of-origin",
+      "sapphire": "cave-of-origin",
+      "emerald": "cave-of-origin"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 380,
+    "name": "cave-of-origin-b2f",
+    "location": "cave-of-origin",
+    "nodeId": "cave-of-origin",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "cave-of-origin",
+      "sapphire": "cave-of-origin",
+      "emerald": "cave-of-origin"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 381,
+    "name": "cave-of-origin-b3f",
+    "location": "cave-of-origin",
+    "nodeId": "cave-of-origin",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "cave-of-origin",
+      "sapphire": "cave-of-origin",
+      "emerald": "cave-of-origin"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 382,
+    "name": "hoenn-victory-road-1f",
+    "location": "hoenn-victory-road",
+    "nodeId": "victory-road",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "victory-road",
+      "sapphire": "victory-road",
+      "emerald": "victory-road"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 383,
+    "name": "hoenn-victory-road-b1f",
+    "location": "hoenn-victory-road",
+    "nodeId": "victory-road",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "victory-road",
+      "sapphire": "victory-road",
+      "emerald": "victory-road"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 384,
+    "name": "hoenn-victory-road-b2f",
+    "location": "hoenn-victory-road",
+    "nodeId": "victory-road",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "victory-road",
+      "sapphire": "victory-road",
+      "emerald": "victory-road"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 385,
+    "name": "shoal-cave-high-tide",
+    "location": "shoal-cave",
+    "nodeId": "shoal-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "shoal-cave",
+      "sapphire": "shoal-cave",
+      "emerald": "shoal-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 386,
+    "name": "shoal-cave-b1f",
+    "location": "shoal-cave",
+    "nodeId": "shoal-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "shoal-cave",
+      "sapphire": "shoal-cave",
+      "emerald": "shoal-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 387,
+    "name": "new-mauville-entrance",
+    "location": "new-mauville",
+    "nodeId": "new-mauville",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "new-mauville",
+      "sapphire": "new-mauville",
+      "emerald": "new-mauville"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 388,
+    "name": "new-mauville-area",
+    "location": "new-mauville",
+    "nodeId": "new-mauville",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "new-mauville",
+      "sapphire": "new-mauville",
+      "emerald": "new-mauville"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 389,
+    "name": "abandoned-ship-area",
+    "location": "abandoned-ship",
+    "nodeId": "abandoned-ship",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "abandoned-ship",
+      "sapphire": "abandoned-ship",
+      "emerald": "abandoned-ship"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 390,
+    "name": "sky-pillar-1f",
+    "location": "sky-pillar",
+    "nodeId": "sky-pillar",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "sky-pillar",
+      "sapphire": "sky-pillar",
+      "emerald": "sky-pillar"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 391,
+    "name": "sky-pillar-3f",
+    "location": "sky-pillar",
+    "nodeId": "sky-pillar",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "sky-pillar",
+      "sapphire": "sky-pillar",
+      "emerald": "sky-pillar"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 392,
+    "name": "sky-pillar-5f",
+    "location": "sky-pillar",
+    "nodeId": "sky-pillar",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "sky-pillar",
+      "sapphire": "sky-pillar",
+      "emerald": "sky-pillar"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 393,
+    "name": "hoenn-route-101-area",
+    "location": "hoenn-route-101",
+    "nodeId": "route-101",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-101",
+      "sapphire": "route-101",
+      "emerald": "route-101"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 394,
+    "name": "hoenn-route-102-area",
+    "location": "hoenn-route-102",
+    "nodeId": "route-102",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-102",
+      "sapphire": "route-102",
+      "emerald": "route-102"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 395,
+    "name": "hoenn-route-103-area",
+    "location": "hoenn-route-103",
+    "nodeId": "route-103",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-103",
+      "sapphire": "route-103",
+      "emerald": "route-103"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 396,
+    "name": "hoenn-route-104-area",
+    "location": "hoenn-route-104",
+    "nodeId": "route-104",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-104",
+      "sapphire": "route-104",
+      "emerald": "route-104"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 397,
+    "name": "hoenn-route-105-area",
+    "location": "hoenn-route-105",
+    "nodeId": "route-105",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-105",
+      "sapphire": "route-105",
+      "emerald": "route-105"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 398,
+    "name": "hoenn-route-106-area",
+    "location": "hoenn-route-106",
+    "nodeId": "route-106",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-106",
+      "sapphire": "route-106",
+      "emerald": "route-106"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 399,
+    "name": "hoenn-route-107-area",
+    "location": "hoenn-route-107",
+    "nodeId": "route-107",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-107",
+      "sapphire": "route-107",
+      "emerald": "route-107"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 400,
+    "name": "hoenn-route-108-area",
+    "location": "hoenn-route-108",
+    "nodeId": "route-108",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-108",
+      "sapphire": "route-108",
+      "emerald": "route-108"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 401,
+    "name": "hoenn-route-109-area",
+    "location": "hoenn-route-109",
+    "nodeId": "route-109",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-109",
+      "sapphire": "route-109",
+      "emerald": "route-109"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 402,
+    "name": "hoenn-route-110-area",
+    "location": "hoenn-route-110",
+    "nodeId": "route-110",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-110",
+      "sapphire": "route-110",
+      "emerald": "route-110"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 403,
+    "name": "hoenn-route-111-area",
+    "location": "hoenn-route-111",
+    "nodeId": "route-111",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-111",
+      "sapphire": "route-111",
+      "emerald": "route-111"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 404,
+    "name": "hoenn-route-112-area",
+    "location": "hoenn-route-112",
+    "nodeId": "route-112",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-112",
+      "sapphire": "route-112",
+      "emerald": "route-112"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 405,
+    "name": "hoenn-route-113-area",
+    "location": "hoenn-route-113",
+    "nodeId": "route-113",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-113",
+      "sapphire": "route-113",
+      "emerald": "route-113"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 406,
+    "name": "hoenn-route-114-area",
+    "location": "hoenn-route-114",
+    "nodeId": "route-114",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-114",
+      "sapphire": "route-114",
+      "emerald": "route-114"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 407,
+    "name": "hoenn-route-115-area",
+    "location": "hoenn-route-115",
+    "nodeId": "route-115",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-115",
+      "sapphire": "route-115",
+      "emerald": "route-115"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 408,
+    "name": "hoenn-route-116-area",
+    "location": "hoenn-route-116",
+    "nodeId": "route-116",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-116",
+      "sapphire": "route-116",
+      "emerald": "route-116"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 409,
+    "name": "hoenn-route-117-area",
+    "location": "hoenn-route-117",
+    "nodeId": "route-117",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-117",
+      "sapphire": "route-117",
+      "emerald": "route-117"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 410,
+    "name": "hoenn-route-118-area",
+    "location": "hoenn-route-118",
+    "nodeId": "route-118",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-118",
+      "sapphire": "route-118",
+      "emerald": "route-118"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 411,
+    "name": "hoenn-route-119-area",
+    "location": "hoenn-route-119",
+    "nodeId": "route-119",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-119",
+      "sapphire": "route-119",
+      "emerald": "route-119"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 412,
+    "name": "hoenn-route-120-area",
+    "location": "hoenn-route-120",
+    "nodeId": "route-120",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-120",
+      "sapphire": "route-120",
+      "emerald": "route-120"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 413,
+    "name": "hoenn-route-121-area",
+    "location": "hoenn-route-121",
+    "nodeId": "route-121",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-121",
+      "sapphire": "route-121",
+      "emerald": "route-121"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 414,
+    "name": "hoenn-route-122-area",
+    "location": "hoenn-route-122",
+    "nodeId": "route-122",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-122",
+      "sapphire": "route-122",
+      "emerald": "route-122"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 415,
+    "name": "hoenn-route-123-area",
+    "location": "hoenn-route-123",
+    "nodeId": "route-123",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-123",
+      "sapphire": "route-123",
+      "emerald": "route-123"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 416,
+    "name": "hoenn-route-124-area",
+    "location": "hoenn-route-124",
+    "nodeId": "route-124",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-124",
+      "sapphire": "route-124",
+      "emerald": "route-124"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 417,
+    "name": "hoenn-route-124-underwater",
+    "location": "hoenn-route-124",
+    "nodeId": "route-124",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-124",
+      "sapphire": "route-124",
+      "emerald": "route-124"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 418,
+    "name": "hoenn-route-125-area",
+    "location": "hoenn-route-125",
+    "nodeId": "route-125",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-125",
+      "sapphire": "route-125",
+      "emerald": "route-125"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 419,
+    "name": "hoenn-route-126-area",
+    "location": "hoenn-route-126",
+    "nodeId": "route-126",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-126",
+      "sapphire": "route-126",
+      "emerald": "route-126"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 420,
+    "name": "hoenn-route-126-underwater",
+    "location": "hoenn-route-126",
+    "nodeId": "route-126",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-126",
+      "sapphire": "route-126",
+      "emerald": "route-126"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 421,
+    "name": "hoenn-route-127-area",
+    "location": "hoenn-route-127",
+    "nodeId": "route-127",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-127",
+      "sapphire": "route-127",
+      "emerald": "route-127"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 422,
+    "name": "hoenn-route-128-area",
+    "location": "hoenn-route-128",
+    "nodeId": "route-128",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-128",
+      "sapphire": "route-128",
+      "emerald": "route-128"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 423,
+    "name": "hoenn-route-129-area",
+    "location": "hoenn-route-129",
+    "nodeId": "route-129",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-129",
+      "sapphire": "route-129",
+      "emerald": "route-129"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 424,
+    "name": "hoenn-route-130-area",
+    "location": "hoenn-route-130",
+    "nodeId": "route-130",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-130",
+      "sapphire": "route-130",
+      "emerald": "route-130"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 425,
+    "name": "hoenn-route-131-area",
+    "location": "hoenn-route-131",
+    "nodeId": "route-131",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-131",
+      "sapphire": "route-131",
+      "emerald": "route-131"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 426,
+    "name": "hoenn-route-132-area",
+    "location": "hoenn-route-132",
+    "nodeId": "route-132",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-132",
+      "sapphire": "route-132",
+      "emerald": "route-132"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 427,
+    "name": "hoenn-route-133-area",
+    "location": "hoenn-route-133",
+    "nodeId": "route-133",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-133",
+      "sapphire": "route-133",
+      "emerald": "route-133"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 428,
+    "name": "hoenn-route-134-area",
+    "location": "hoenn-route-134",
+    "nodeId": "route-134",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-134",
+      "sapphire": "route-134",
+      "emerald": "route-134"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 429,
+    "name": "hoenn-safari-zone-nwmach-bike-area",
+    "location": "hoenn-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "safari-zone",
+      "sapphire": "safari-zone",
+      "emerald": "safari-zone"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 430,
+    "name": "hoenn-safari-zone-neacro-bike-area",
+    "location": "hoenn-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "safari-zone",
+      "sapphire": "safari-zone",
+      "emerald": "safari-zone"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 431,
+    "name": "hoenn-safari-zone-sw",
+    "location": "hoenn-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "safari-zone",
+      "sapphire": "safari-zone",
+      "emerald": "safari-zone"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 432,
+    "name": "hoenn-safari-zone-se",
+    "location": "hoenn-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "safari-zone",
+      "sapphire": "safari-zone",
+      "emerald": "safari-zone"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 433,
+    "name": "dewford-town-area",
+    "location": "dewford-town",
+    "nodeId": "dewford-town",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "dewford-town",
+      "sapphire": "dewford-town",
+      "emerald": "dewford-town"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 434,
+    "name": "pacifidlog-town-area",
+    "location": "pacifidlog-town",
+    "nodeId": "pacifidlog-town",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "pacifidlog-town",
+      "sapphire": "pacifidlog-town",
+      "emerald": "pacifidlog-town"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 435,
+    "name": "hoenn-safari-zone-expansion-south",
+    "location": "hoenn-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "safari-zone"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 436,
+    "name": "hoenn-safari-zone-expansion-north",
+    "location": "hoenn-safari-zone",
+    "nodeId": "safari-zone",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "safari-zone"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 437,
+    "name": "magma-hideout-area",
+    "location": "magma-hideout",
+    "nodeId": "magma-hideout",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "magma-hideout"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 438,
+    "name": "mirage-tower-area",
+    "location": "mirage-tower",
+    "nodeId": "mirage-tower",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "mirage-tower"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 439,
+    "name": "desert-underpass-area",
+    "location": "desert-underpass",
+    "nodeId": "desert-underpass",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "desert-underpass"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 440,
+    "name": "artisan-cave-area",
+    "location": "artisan-cave",
+    "nodeId": "artisan-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "artisan-cave"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 441,
+    "name": "hoenn-altering-cave-area",
+    "location": "hoenn-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "altering-cave"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 450,
+    "name": "monean-chamber-area",
+    "location": "monean-chamber",
+    "nodeId": "tanoby-ruins",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "tanoby-ruins",
+      "leafgreen": "tanoby-ruins"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 451,
+    "name": "liptoo-chamber-area",
+    "location": "liptoo-chamber",
+    "nodeId": "tanoby-ruins",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "tanoby-ruins",
+      "leafgreen": "tanoby-ruins"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 452,
+    "name": "weepth-chamber-area",
+    "location": "weepth-chamber",
+    "nodeId": "tanoby-ruins",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "tanoby-ruins",
+      "leafgreen": "tanoby-ruins"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 453,
+    "name": "dilford-chamber-area",
+    "location": "dilford-chamber",
+    "nodeId": "tanoby-ruins",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "tanoby-ruins",
+      "leafgreen": "tanoby-ruins"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 454,
+    "name": "scufib-chamber-area",
+    "location": "scufib-chamber",
+    "nodeId": "tanoby-ruins",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "tanoby-ruins",
+      "leafgreen": "tanoby-ruins"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 455,
+    "name": "rixy-chamber-area",
+    "location": "rixy-chamber",
+    "nodeId": "tanoby-ruins",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "tanoby-ruins",
+      "leafgreen": "tanoby-ruins"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 456,
+    "name": "viapos-chamber-area",
+    "location": "viapos-chamber",
+    "nodeId": "tanoby-ruins",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "tanoby-ruins",
+      "leafgreen": "tanoby-ruins"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 461,
+    "name": "ss-anne-area",
+    "location": "ss-anne",
+    "nodeId": "ss-anne",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "ss-anne",
+      "leafgreen": "ss-anne"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 488,
+    "name": "mt-ember-area",
+    "location": "mt-ember",
+    "nodeId": "mt-ember",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-ember",
+      "leafgreen": "mt-ember"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 489,
+    "name": "mt-ember-cave",
+    "location": "mt-ember",
+    "nodeId": "mt-ember",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-ember",
+      "leafgreen": "mt-ember"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 490,
+    "name": "mt-ember-inside",
+    "location": "mt-ember",
+    "nodeId": "mt-ember",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-ember",
+      "leafgreen": "mt-ember"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 491,
+    "name": "mt-ember-1f-cave-behind-team-rocket",
+    "location": "mt-ember",
+    "nodeId": "mt-ember",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-ember",
+      "leafgreen": "mt-ember"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 492,
+    "name": "mt-ember-b1f",
+    "location": "mt-ember",
+    "nodeId": "mt-ember",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-ember",
+      "leafgreen": "mt-ember"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 493,
+    "name": "mt-ember-b2f",
+    "location": "mt-ember",
+    "nodeId": "mt-ember",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-ember",
+      "leafgreen": "mt-ember"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 494,
+    "name": "mt-ember-b3f",
+    "location": "mt-ember",
+    "nodeId": "mt-ember",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-ember",
+      "leafgreen": "mt-ember"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 495,
+    "name": "berry-forest-area",
+    "location": "berry-forest",
+    "nodeId": "berry-forest",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "berry-forest",
+      "leafgreen": "berry-forest"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 496,
+    "name": "icefall-cave-entrance",
+    "location": "icefall-cave",
+    "nodeId": "icefall-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "icefall-cave",
+      "leafgreen": "icefall-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 497,
+    "name": "icefall-cave-1f",
+    "location": "icefall-cave",
+    "nodeId": "icefall-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "icefall-cave",
+      "leafgreen": "icefall-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 498,
+    "name": "icefall-cave-b1f",
+    "location": "icefall-cave",
+    "nodeId": "icefall-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "icefall-cave",
+      "leafgreen": "icefall-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 499,
+    "name": "icefall-cave-waterfall",
+    "location": "icefall-cave",
+    "nodeId": "icefall-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "icefall-cave",
+      "leafgreen": "icefall-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 500,
+    "name": "pattern-bush-area",
+    "location": "pattern-bush",
+    "nodeId": "pattern-bush",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "pattern-bush",
+      "leafgreen": "pattern-bush"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 501,
+    "name": "lost-cave-room-1",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 502,
+    "name": "lost-cave-room-2",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 503,
+    "name": "lost-cave-room-3",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 504,
+    "name": "lost-cave-room-4",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 505,
+    "name": "lost-cave-room-5",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 506,
+    "name": "lost-cave-room-6",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 507,
+    "name": "lost-cave-room-7",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 508,
+    "name": "lost-cave-room-8",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 509,
+    "name": "lost-cave-room-9",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 510,
+    "name": "lost-cave-room-10",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 511,
+    "name": "lost-cave-item-rooms",
+    "location": "lost-cave",
+    "nodeId": "lost-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "lost-cave",
+      "leafgreen": "lost-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 512,
+    "name": "kindle-road-area",
+    "location": "kindle-road",
+    "nodeId": "kindle-road",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "kindle-road",
+      "leafgreen": "kindle-road"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 513,
+    "name": "treasure-beach-area",
+    "location": "treasure-beach",
+    "nodeId": "treasure-beach",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "treasure-beach",
+      "leafgreen": "treasure-beach"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 514,
+    "name": "cape-brink-area",
+    "location": "cape-brink",
+    "nodeId": "cape-brink",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "cape-brink",
+      "leafgreen": "cape-brink"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 515,
+    "name": "bond-bridge-area",
+    "location": "bond-bridge",
+    "nodeId": "bond-bridge",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "bond-bridge",
+      "leafgreen": "bond-bridge"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 516,
+    "name": "three-isle-port-area",
+    "location": "three-isle-port",
+    "nodeId": "three-isle-port",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "three-isle-port",
+      "leafgreen": "three-isle-port"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 517,
+    "name": "resort-gorgeous-area",
+    "location": "resort-gorgeous",
+    "nodeId": "resort-gorgeous",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "resort-gorgeous",
+      "leafgreen": "resort-gorgeous"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 518,
+    "name": "water-labyrinth-area",
+    "location": "water-labyrinth",
+    "nodeId": "water-labyrinth",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "water-labyrinth",
+      "leafgreen": "water-labyrinth"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 519,
+    "name": "five-isle-meadow-area",
+    "location": "five-isle-meadow",
+    "nodeId": "five-isle-meadow",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "five-isle-meadow",
+      "leafgreen": "five-isle-meadow"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 520,
+    "name": "memorial-pillar-area",
+    "location": "memorial-pillar",
+    "nodeId": "memorial-pillar",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "memorial-pillar",
+      "leafgreen": "memorial-pillar"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 521,
+    "name": "outcast-island-area",
+    "location": "outcast-island",
+    "nodeId": "outcast-island",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "outcast-island",
+      "leafgreen": "outcast-island"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 522,
+    "name": "green-path-area",
+    "location": "green-path",
+    "nodeId": "green-path",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "green-path",
+      "leafgreen": "green-path"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 523,
+    "name": "water-path-area",
+    "location": "water-path",
+    "nodeId": "water-path",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "water-path",
+      "leafgreen": "water-path"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 524,
+    "name": "ruin-valley-area",
+    "location": "ruin-valley",
+    "nodeId": "ruin-valley",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "ruin-valley",
+      "leafgreen": "ruin-valley"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 525,
+    "name": "trainer-tower-area",
+    "location": "trainer-tower",
+    "nodeId": "trainer-tower",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "trainer-tower",
+      "leafgreen": "trainer-tower"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 526,
+    "name": "canyon-entrance-area",
+    "location": "canyon-entrance",
+    "nodeId": "canyon-entrance",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "canyon-entrance",
+      "leafgreen": "canyon-entrance"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 527,
+    "name": "sevault-canyon-area",
+    "location": "sevault-canyon",
+    "nodeId": "sevault-canyon",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "sevault-canyon",
+      "leafgreen": "sevault-canyon"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 528,
+    "name": "tanoby-ruins-area",
+    "location": "tanoby-ruins",
+    "nodeId": "tanoby-ruins",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "tanoby-ruins",
+      "leafgreen": "tanoby-ruins"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 561,
+    "name": "one-island-area",
+    "location": "one-island",
+    "nodeId": "one-island",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "one-island",
+      "leafgreen": "one-island"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 562,
+    "name": "four-island-area",
+    "location": "four-island",
+    "nodeId": "four-island",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "four-island",
+      "leafgreen": "four-island"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 563,
+    "name": "five-island-area",
+    "location": "five-island",
+    "nodeId": "five-island",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "five-island",
+      "leafgreen": "five-island"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 564,
+    "name": "kanto-altering-cave-a",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 565,
+    "name": "kanto-altering-cave-b",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": []
+  },
+  {
+    "id": 566,
+    "name": "kanto-altering-cave-c",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": []
+  },
+  {
+    "id": 567,
+    "name": "kanto-altering-cave-d",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": []
+  },
+  {
+    "id": 568,
+    "name": "kanto-altering-cave-e",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": []
+  },
+  {
+    "id": 569,
+    "name": "kanto-altering-cave-f",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": []
+  },
+  {
+    "id": 570,
+    "name": "kanto-altering-cave-g",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": []
+  },
+  {
+    "id": 571,
+    "name": "kanto-altering-cave-h",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": []
+  },
+  {
+    "id": 572,
+    "name": "kanto-altering-cave-i",
+    "location": "kanto-altering-cave",
+    "nodeId": "altering-cave",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "altering-cave",
+      "leafgreen": "altering-cave"
+    },
+    "playableGames": []
+  },
+  {
+    "id": 761,
+    "name": "kanto-route-4-pokemon-center",
+    "location": "kanto-route-4",
+    "nodeId": "route-4",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-4",
+      "leafgreen": "route-4"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 762,
+    "name": "saffron-city-fighting-dojo",
+    "location": "saffron-city",
+    "nodeId": "saffron-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "saffron-city",
+      "leafgreen": "saffron-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 763,
+    "name": "celadon-city-celadon-mansion",
+    "location": "celadon-city",
+    "nodeId": "celadon-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "celadon-city",
+      "leafgreen": "celadon-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 764,
+    "name": "saffron-city-silph-co-7f",
+    "location": "saffron-city",
+    "nodeId": "saffron-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "saffron-city",
+      "leafgreen": "saffron-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 768,
+    "name": "hoenn-route-119-weather-institute",
+    "location": "hoenn-route-119",
+    "nodeId": "route-119",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "route-119",
+      "sapphire": "route-119",
+      "emerald": "route-119"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 769,
+    "name": "mossdeep-city-stevens-house",
+    "location": "mossdeep-city",
+    "nodeId": "mossdeep-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mossdeep-city",
+      "sapphire": "mossdeep-city",
+      "emerald": "mossdeep-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 770,
+    "name": "littleroot-town-area",
+    "location": "littleroot-town",
+    "nodeId": "littleroot-town",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "littleroot-town"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 785,
+    "name": "southern-island-area",
+    "location": "southern-island",
+    "nodeId": "southern-island",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "southern-island",
+      "sapphire": "southern-island",
+      "emerald": "southern-island"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 787,
+    "name": "lavaridge-town-area",
+    "location": "lavaridge-town",
+    "nodeId": "lavaridge-town",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "lavaridge-town",
+      "sapphire": "lavaridge-town",
+      "emerald": "lavaridge-town"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 794,
+    "name": "roaming-kanto-area",
+    "location": "roaming-kanto",
+    "nodeId": "roaming-kanto-area",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "roaming-kanto-area",
+      "leafgreen": "roaming-kanto-area"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 796,
+    "name": "roaming-hoenn-area",
+    "location": "roaming-hoenn",
+    "nodeId": "roaming-hoenn-area",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "roaming-hoenn-area",
+      "sapphire": "roaming-hoenn-area",
+      "emerald": "roaming-hoenn-area"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 801,
+    "name": "cave-of-origin-b4f",
+    "location": "cave-of-origin",
+    "nodeId": "cave-of-origin",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "cave-of-origin",
+      "sapphire": "cave-of-origin"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire"
+    ]
+  },
+  {
+    "id": 802,
+    "name": "terra-cave-area",
+    "location": "terra-cave",
+    "nodeId": "terra-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "terra-cave"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 803,
+    "name": "marine-cave-area",
+    "location": "marine-cave",
+    "nodeId": "marine-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "marine-cave"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 804,
+    "name": "sky-pillar-apex",
+    "location": "sky-pillar",
+    "nodeId": "sky-pillar",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "sky-pillar",
+      "sapphire": "sky-pillar",
+      "emerald": "sky-pillar"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 806,
+    "name": "birth-island-area",
+    "location": "birth-island",
+    "nodeId": "birth-island",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald",
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn",
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "emerald": "birth-island",
+      "firered": "birth-island",
+      "leafgreen": "birth-island"
+    },
+    "playableGames": [
+      "emerald",
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 807,
+    "name": "navel-rock-area",
+    "location": "navel-rock",
+    "nodeId": "navel-rock",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald",
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn",
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "emerald": "navel-rock",
+      "firered": "navel-rock",
+      "leafgreen": "navel-rock"
+    },
+    "playableGames": [
+      "emerald",
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 808,
+    "name": "faraway-island-area",
+    "location": "faraway-island",
+    "nodeId": "faraway-island",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "faraway-island"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 809,
+    "name": "hoenn-battle-frontier-area",
+    "location": "hoenn-battle-frontier",
+    "nodeId": "battle-frontier",
+    "region": "hoenn",
+    "sourceGames": [
+      "emerald"
+    ],
+    "regionByGame": {
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "emerald": "battle-frontier"
+    },
+    "playableGames": [
+      "emerald"
+    ]
+  },
+  {
+    "id": 810,
+    "name": "desert-ruins-area",
+    "location": "desert-ruins",
+    "nodeId": "desert-ruins",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "desert-ruins",
+      "sapphire": "desert-ruins",
+      "emerald": "desert-ruins"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 811,
+    "name": "island-cave-area",
+    "location": "island-cave",
+    "nodeId": "island-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "island-cave",
+      "sapphire": "island-cave",
+      "emerald": "island-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 812,
+    "name": "ancient-tomb-area",
+    "location": "ancient-tomb",
+    "nodeId": "ancient-tomb",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "ancient-tomb",
+      "sapphire": "ancient-tomb",
+      "emerald": "ancient-tomb"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 825,
+    "name": "mt-ember-summit",
+    "location": "mt-ember",
+    "nodeId": "mt-ember",
+    "region": "sevii",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "sevii",
+      "leafgreen": "sevii"
+    },
+    "nodeIdByGame": {
+      "firered": "mt-ember",
+      "leafgreen": "mt-ember"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 832,
+    "name": "kanto-route-3-pokemon-center",
+    "location": "kanto-route-3",
+    "nodeId": "route-3",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "route-3",
+      "leafgreen": "route-3"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 833,
+    "name": "cinnabar-island-cinnabar-lab",
+    "location": "cinnabar-island",
+    "nodeId": "cinnabar-island",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "cinnabar-island",
+      "leafgreen": "cinnabar-island"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 834,
+    "name": "rustboro-city-area",
+    "location": "rustboro-city",
+    "nodeId": "rustboro-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "rustboro-city",
+      "sapphire": "rustboro-city",
+      "emerald": "rustboro-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 1165,
+    "name": "team-aqua-hideout-area",
+    "location": "team-aqua-hideout",
+    "nodeId": "team-aqua-hideout",
+    "region": "hoenn",
+    "sourceGames": [
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "sapphire": "team-aqua-hideout",
+      "emerald": "team-aqua-hideout"
+    },
+    "playableGames": [
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 1166,
+    "name": "team-magma-hideout-area",
+    "location": "team-magma-hideout",
+    "nodeId": "team-magma-hideout",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "team-magma-hideout",
+      "sapphire": "team-magma-hideout",
+      "emerald": "team-magma-hideout"
+    },
+    "playableGames": [
+      "ruby"
+    ]
+  },
+  {
+    "id": 1204,
+    "name": "shoal-cave-low-tide",
+    "location": "shoal-cave",
+    "nodeId": "shoal-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "shoal-cave",
+      "sapphire": "shoal-cave",
+      "emerald": "shoal-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 1205,
+    "name": "shoal-cave-b2f",
+    "location": "shoal-cave",
+    "nodeId": "shoal-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "shoal-cave",
+      "sapphire": "shoal-cave",
+      "emerald": "shoal-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 1206,
+    "name": "shoal-cave-b3f",
+    "location": "shoal-cave",
+    "nodeId": "shoal-cave",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "shoal-cave",
+      "sapphire": "shoal-cave",
+      "emerald": "shoal-cave"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 1210,
+    "name": "hoenn-pokecenter-area",
+    "location": "hoenn-pokecenter",
+    "nodeId": "event-transfer-marker",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "event-transfer-marker",
+      "sapphire": "event-transfer-marker",
+      "emerald": "event-transfer-marker"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 1212,
+    "name": "kanto-pokecenter-area",
+    "location": "kanto-pokecenter",
+    "nodeId": "event-transfer-marker",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "event-transfer-marker",
+      "leafgreen": "event-transfer-marker"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 1223,
+    "name": "mirage-island-area",
+    "location": "mirage-island",
+    "nodeId": "mirage-island",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "mirage-island",
+      "sapphire": "mirage-island",
+      "emerald": "mirage-island"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  },
+  {
+    "id": 1300,
+    "name": "celadon-city-prize-corner",
+    "location": "celadon-city",
+    "nodeId": "celadon-city",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "celadon-city",
+      "leafgreen": "celadon-city"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 1302,
+    "name": "kanto-underground-path-area",
+    "location": "kanto-underground-path",
+    "nodeId": "underground-path",
+    "region": "kanto",
+    "sourceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "regionByGame": {
+      "firered": "kanto",
+      "leafgreen": "kanto"
+    },
+    "nodeIdByGame": {
+      "firered": "underground-path",
+      "leafgreen": "underground-path"
+    },
+    "playableGames": [
+      "firered",
+      "leafgreen"
+    ]
+  },
+  {
+    "id": 1321,
+    "name": "fortree-city-area",
+    "location": "fortree-city",
+    "nodeId": "fortree-city",
+    "region": "hoenn",
+    "sourceGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ],
+    "regionByGame": {
+      "ruby": "hoenn",
+      "sapphire": "hoenn",
+      "emerald": "hoenn"
+    },
+    "nodeIdByGame": {
+      "ruby": "fortree-city",
+      "sapphire": "fortree-city",
+      "emerald": "fortree-city"
+    },
+    "playableGames": [
+      "ruby",
+      "sapphire",
+      "emerald"
+    ]
+  }
+]

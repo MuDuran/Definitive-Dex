@@ -1,10 +1,15 @@
-export type CatchMapGameId = "red" | "blue" | "yellow";
+export type CatchMapGameId = "red" | "blue" | "yellow" | "gold" | "silver" | "crystal" | "ruby" | "sapphire" | "emerald" | "firered" | "leafgreen";
+export type CatchMapRegion = "kanto" | "johto" | "hoenn" | "sevii";
 
 export type CatchMapArea = {
   id: number;
   name: string;
   location: string | null;
   nodeId: string;
+  region?: CatchMapRegion;
+  sourceGames?: CatchMapGameId[];
+  regionByGame?: Partial<Record<CatchMapGameId, CatchMapRegion>>;
+  nodeIdByGame?: Partial<Record<CatchMapGameId, string>>;
 };
 
 export type CatchMapEncounter = {
@@ -12,6 +17,7 @@ export type CatchMapEncounter = {
   pokemonName: string;
   sprite: string | null;
   game: CatchMapGameId;
+  region?: CatchMapRegion;
   areaId: number;
   nodeId: string;
   method: string;
@@ -19,6 +25,7 @@ export type CatchMapEncounter = {
   maxLevel: number;
   chance: number;
   conditions: string[];
+  excludedFromNormalViews?: boolean;
 };
 
 export type CatchMapDataset = {
@@ -27,4 +34,5 @@ export type CatchMapDataset = {
   encounters: CatchMapEncounter[];
   coveredSpecies: number[];
   emptySpecies: number[];
+  totalSpecies: number;
 };

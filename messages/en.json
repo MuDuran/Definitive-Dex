@@ -494,21 +494,53 @@
       "carouselHint": "Swipe, or use the left and right arrow keys, to browse specimens. Select a card to open that Pokémon.",
       "previous": "Previous specimen",
       "next": "Next specimen",
-      "pokemon": { "title": "All Pokémon", "description": "Browse every supported species in national-number order." },
-      "games": { "title": "Games", "description": "Choose a game and explore its Pokédex and tools." },
-      "moves": { "title": "Moves", "description": "Search moves and the Pokémon that learn them." },
-      "weakness": { "title": "Weakness Chart", "description": "Compare defensive type matchups by generation." }
+      "pokemon": {
+        "title": "All Pokémon",
+        "description": "Browse every supported species in national-number order."
+      },
+      "games": {
+        "title": "Games",
+        "description": "Choose a game and explore its Pokédex and tools."
+      },
+      "moves": {
+        "title": "Moves",
+        "description": "Search moves and the Pokémon that learn them."
+      },
+      "weakness": {
+        "title": "Weakness Chart",
+        "description": "Compare defensive type matchups by generation."
+      }
     },
     "catchMap": {
-      "eyebrow": "KANTO FIELD MAP",
+      "eyebrow": "POKÉMON CATCH MAP",
       "title": "Where to find Pokémon",
       "intro": "Hover or focus a route to preview it; click or tap to see its encounters.",
       "game": "Game",
       "chooseGame": "Choose a game",
       "coverageTitle": "Choose a supported game",
-      "coverageText": "This encounter map currently covers Pokémon Red, Blue, and Yellow. Other games remain available in the field guide, with their map coverage planned separately.",
+      "coverageText": "Explore recorded encounters in Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, and LeafGreen across Kanto, Johto, Hoenn, and the Sevii Islands.",
       "updatingGame": "Loading recorded encounters for {game}…",
       "mapTitle": "Kanto map",
+      "region": "Region",
+      "regions": {
+        "kanto": "Kanto",
+        "johto": "Johto",
+        "hoenn": "Hoenn",
+        "sevii": "Sevii Islands"
+      },
+      "regionLabels": {
+        "kanto": "KANTO",
+        "kantoGen2": "KANTO · GEN II",
+        "johto": "JOHTO",
+        "hoenn": "HOENN",
+        "sevii": "SEVII ISLANDS"
+      },
+      "mapTitles": {
+        "kanto": "Kanto map",
+        "johto": "Johto map",
+        "hoenn": "Hoenn map",
+        "sevii": "Sevii Islands map"
+      },
       "mapMark": "K",
       "regionMark": "KANTO",
       "northMark": "N",
@@ -530,7 +562,34 @@
       "nextPage": "Next",
       "pokemonRange": "Pokémon {start}–{end} of {count}",
       "pageIndicator": "Page {page} of {pages}",
-      "methods": { "walk": "Walking", "old-rod": "Old Rod", "good-rod": "Good Rod", "super-rod": "Super Rod", "surf": "Surfing", "gift": "Gift", "static": "Static encounter", "npc-trade": "NPC trade", "pokeflute": "Poké Flute" },
+      "methods": {
+        "walk": "Walking",
+        "old-rod": "Old Rod",
+        "good-rod": "Good Rod",
+        "super-rod": "Super Rod",
+        "surf": "Surfing",
+        "gift": "Gift",
+        "gift-egg": "Egg gift",
+        "static": "Static encounter",
+        "npc-trade": "NPC trade",
+        "pokeflute": "Poké Flute",
+        "roaming-grass": "Roaming encounter",
+        "headbutt-low": "Headbutting a low-rate tree",
+        "headbutt-normal": "Headbutting a normal-rate tree",
+        "headbutt-high": "Headbutting a high-rate tree",
+        "rock-smash": "Rock Smash",
+        "squirt-bottle": "Squirt Bottle",
+        "bug-contest": "Bug-Catching Contest",
+        "wailmer-pail": "Wailmer Pail",
+        "feebas-tile-fishing": "Fishing on Feebas tiles",
+        "devon-scope": "Devon Scope encounter",
+        "seaweed": "Underwater seaweed",
+        "event-distribution": "Event distribution / transfer",
+        "colosseum-bonus-disc-jpn": "Colosseum Bonus Disc (Japan)",
+        "colosseum-bonus-disc-us": "Colosseum Bonus Disc (US)",
+        "pokemon-channel-pal": "Pokémon Channel (PAL)",
+        "roaming-water": "Roaming encounter (surfing)"
+      },
       "level": "Lv. {level}",
       "levelRange": "Lv. {min}–{max}",
       "slotChance": "{chance}% encounter slot",
@@ -540,20 +599,70 @@
       "emptyText": "The selected area has no matching source records for this game and method. An empty record is not proof that the species cannot be obtained.",
       "chanceNote": "Encounter-slot chance is specific to its recorded area, method, and conditions. It does not describe capture probability. Gifts, static encounters, and trades are labeled without a wild encounter percentage.",
       "coverageNote": "Source coverage: {recorded} of {total} Kanto species have encounter records in this game's dataset.",
+      "coverageNotes": {
+        "kanto": "Source coverage: {recorded} of {total} species in this game’s supported Pokédex have recorded Kanto encounters.",
+        "kantoGen2": "Gen II Kanto coverage: {recorded} of {total} species have recorded encounters in postgame Kanto.",
+        "johto": "Gen II Johto coverage: {recorded} of {total} species have recorded encounters in Johto.",
+        "hoenn": "Source coverage: {recorded} of {total} National Pokédex species have recorded encounters in Hoenn.",
+        "sevii": "Source coverage: {recorded} of {total} National Pokédex species have recorded encounters across the Sevii Islands."
+      },
       "reset": "Reset map and filters",
-      "openFullMap": "Open the full Kanto map",
+      "openFullMap": "Open the full map",
       "viewOnMap": "View on map",
       "viewLocationOnMap": "View {location} on map",
       "details": "Details",
       "previewSpecies": "Previewing {name}",
       "whereToFind": "Where to find it",
       "detailIntro": "Recorded places where {name} appears in this version.",
-      "detailChooseGame": "Choose an actual Red, Blue, or Yellow version to see recorded locations. A generation label alone does not select encounter data.",
+      "detailChooseGame": "Choose a supported game version to see its recorded locations. A generation label alone does not select encounter data.",
       "detailNoLocations": "No encounter locations are recorded for this Pokémon in this game's dataset.",
-      "detailOutsideCoverage": "The Kanto encounter map covers Pokémon #001–151; this Pokémon has no Gen I location links.",
+      "detailOutsideCoverage": "The encounter maps cover Pokémon #001–386; this Pokémon has no supported game location links.",
       "sourceDetails": "Encounter data and map sources",
-      "sourceNote": "Encounter slots come from the PokeAPI per-species encounter endpoint, filtered to exact Red, Blue, and Yellow version records. Route and town positions follow the Pokémon Red disassembly town map by pret/pokered; dungeon markers are placed at their corresponding Kanto locations.",
-      "conditions": { "item-helix-fossil": "Helix Fossil", "item-dome-fossil": "Dome Fossil", "item-old-amber": "Old Amber" }
+      "sourceNote": "Red, Blue, and Yellow encounter slots come from PokeAPI exact-version records. Gold, Silver, and Crystal use a separate exact-version capture; the Bug-Catching Contest slots are transcribed from pret/pokecrystal. Ruby, Sapphire, Emerald, FireRed, and LeafGreen use exact-version encounter records. Hoenn, Kanto, Johto, and Sevii maps are geographic schematics based on pret region-map section data.",
+      "conditions": {
+        "item-helix-fossil": "Helix Fossil",
+        "item-dome-fossil": "Dome Fossil",
+        "item-old-amber": "Old Amber",
+        "always-shiny": "Guaranteed shiny",
+        "weekday-friday": "Friday",
+        "weekday-tuesday-thursday-saturday": "Tuesday, Thursday, or Saturday",
+        "story-progress-awakened-beasts": "After awakening the legendary beasts",
+        "other-virtual-console": "Virtual Console release only",
+        "swarm-no": "No swarm",
+        "swarm-yes": "Swarm active",
+        "time-morning": "Morning",
+        "time-day": "Day",
+        "time-night": "Night",
+        "item-aurora-ticket": "AuroraTicket event item",
+        "item-mystic-ticket": "MysticTicket event item",
+        "item-old-sea-map": "Japanese Old Sea Map event distribution",
+        "eon-ticket-event": "Requires the Eon Ticket distribution; Emerald also follows the TV Latios/Latias choice",
+        "weather-alert-location-varies": "Entrance shifts with the in-game weather alert",
+        "after-delivering-sapphire-to-celio": "After delivering the Sapphire to Celio and restoring the Network Machine",
+        "unreleased-mystery-gift-not-distributed": "Unreleased Mystery Gift table; never distributed and not obtainable",
+        "mirage-island-visible": "Mirage Island is visible that day",
+        "after-completing-hoenn-pokedex": "After completing the Hoenn Pokédex",
+        "story-progress-hall-of-fame": "After entering the Hall of Fame",
+        "high-tide": "High tide",
+        "low-tide": "Low tide",
+        "event-distribution-required": "Requires an event distribution",
+        "first-party-pokemon-high-friendship": "Gift requires a high-friendship Pokémon in your party",
+        "item-claw-fossil": "Claw Fossil",
+        "item-root-fossil": "Root Fossil",
+        "starter-bulbasaur": "Bulbasaur starter chosen",
+        "starter-charmander": "Charmander starter chosen",
+        "starter-squirtle": "Squirtle starter chosen",
+        "tv-option-blue": "TV report selected Latios",
+        "tv-option-red": "TV report selected Latias",
+        "japanese-distribution-only": "Japanese event distribution only",
+        "external-japanese-ruby-sapphire-transfer": "Requires the Japanese Ruby/Sapphire Celebi event and transfer to this game"
+      },
+      "islandPage": "Island page",
+      "islandGroups": {
+        "45": "Islands 4–5",
+        "67": "Islands 6–7",
+        "123": "Islands 1–3"
+      }
     },
     "moveDirectory": {
       "eyebrow": "MOVE DIRECTORY",
@@ -568,7 +677,13 @@
       "method": "Learn method",
       "active": "Active version group: {versionGroup} ({context})",
       "representativeActive": "Representative version group: {versionGroup} (using {context})",
-      "methods": { "all": "All methods", "level-up": "Level-up", "machine": "Machine", "tutor": "Tutor", "egg": "Egg moves" }
+      "methods": {
+        "all": "All methods",
+        "level-up": "Level-up",
+        "machine": "Machine",
+        "tutor": "Tutor",
+        "egg": "Egg moves"
+      }
     },
     "shell": {
       "fieldGuide": "Field guide",
@@ -668,7 +783,11 @@
       "typesText": "Compare types and plan every battle.",
       "catchMapTitle": "Kanto catch map",
       "catchMapText": "Explore Red, Blue, and Yellow encounters across routes, cities, forests, and cave floors.",
-      "openSection": "Open section"
+      "catchMapTitleGen2": "Johto and Kanto catch maps",
+      "catchMapTextGen2": "Explore Gold, Silver, and Crystal encounters in Johto and postgame Kanto.",
+      "openSection": "Open section",
+      "catchMapTitleGen3": "Generation III catch map",
+      "catchMapTextGen3": "Explore Hoenn, Kanto, and the Sevii Islands across Ruby, Sapphire, Emerald, FireRed, and LeafGreen."
     },
     "moves": {
       "eyebrow": "MOVE LIST",
@@ -701,9 +820,9 @@
       "generation": "Generation or game",
       "game": "Game/version group",
       "representative": "Representative game (generation context)",
-        "generationOption": "Generation {gen} (representative game)",
-        "activeContext": "Active context: {context}",
-        "nationalViewUnavailable": "A national Pokédex view for {game} is not available yet. Showing the all-species index instead."
+      "generationOption": "Generation {gen} (representative game)",
+      "activeContext": "Active context: {context}",
+      "nationalViewUnavailable": "A national Pokédex view for {game} is not available yet. Showing the all-species index instead."
     },
     "guide": {
       "catalog": "Pokémon index",

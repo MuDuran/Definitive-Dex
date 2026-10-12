@@ -1,0 +1,50 @@
+import { KANTO_NODES, KANTO_ROUTE_PATHS, KANTO_LANDMASS_PATHS, KANTO_COASTAL_INLET_PATH } from "./catch-map-geometry.ts";
+import { GEN2_KANTO_NODES, GEN2_KANTO_ROUTE_PATHS, GEN2_KANTO_LANDMASS_PATHS, GEN2_KANTO_COASTAL_INLET_PATH, JOHTO_NODES, JOHTO_ROUTE_PATHS, JOHTO_LANDMASS_PATHS, JOHTO_COASTAL_INLET_PATH } from "./catch-map-johto-geometry.ts";
+import type { CatchMapGameId, CatchMapRegion } from "./catch-map-types.ts";
+import type { CatchMapNode, CatchMapRoutePath } from "./catch-map-geometry.ts";
+import { HOENN_GEOMETRY, SEVII_GEOMETRY, FRLG_KANTO_GEOMETRY, catchMapGen3Geometry, catchMapGen3GroupForNode } from "./catch-map-gen3-geometry.ts";
+export { catchMapGen3GroupForNode };
+
+export type CatchMapGeometry = {
+  region: CatchMapRegion;
+  nodes: CatchMapNode[];
+  routes: readonly CatchMapRoutePath[];
+  landmasses: readonly string[];
+  inlet?: string;
+  viewBox: string;
+  mark: string;
+};
+
+export function catchMapGeometry(game: CatchMapGameId | undefined, region: CatchMapRegion = "kanto", islandGroup?: "123"|"45"|"67"): CatchMapGeometry {
+  if (game === "ruby" || game === "sapphire" || game === "emerald") return catchMapGen3Geometry(game, "hoenn");
+  if (game === "firered" || game === "leafgreen") return region === "sevii" ? catchMapGen3Geometry(game, "sevii", islandGroup) : FRLG_KANTO_GEOMETRY;
+  if (game === "gold" || game === "silver" || game === "crystal") {
+    return region === "johto"
+      ? { region, nodes: JOHTO_NODES, routes: JOHTO_ROUTE_PATHS, landmasses: JOHTO_LANDMASS_PATHS, inlet: JOHTO_COASTAL_INLET_PATH, viewBox: "-1 -1 19 18", mark: "J" }
+      : { region, nodes: GEN2_KANTO_NODES, routes: GEN2_KANTO_ROUTE_PATHS, landmasses: GEN2_KANTO_LANDMASS_PATHS, inlet: GEN2_KANTO_COASTAL_INLET_PATH, viewBox: "-1 -1 18 18", mark: "K" };
+  }
+  return { region: "kanto", nodes: KANTO_NODES, routes: KANTO_ROUTE_PATHS, landmasses: KANTO_LANDMASS_PATHS, inlet: KANTO_COASTAL_INLET_PATH, viewBox: "-1 -1 18 18", mark: "K" };
+}
+
+export function catchMapNode(game: CatchMapGameId | undefined, nodeId: string) {
+  if (!game) {
+    return [...JOHTO_NODES, ...GEN2_KANTO_NODES, ...KANTO_NODES,...HOENN_GEOMETRY.nodes,...SEVII_GEOMETRY.nodes,...FRLG_KANTO_GEOMETRY.nodes].find((candidate) => candidate.id === nodeId);
+  }
+  for (const region of ["johto", "kanto", "hoenn", "sevii"] as const) {
+    const node = catchMapGeometry(game, region).nodes.find((candidate) => candidate.id === nodeId);
+    if (node) return node;
+  }
+  return undefined;
+}
+
+export function nearestCatchMapRoute(routes: readonly CatchMapRoutePath[], x: number, y: number): string | undefined {
+  let nearest: { id: string; distance: number } | undefined;
+  for (const route of routes) for (let index = 1; index < route.points.length; index++) {
+    const [x1,y1]=route.points[index-1], [x2,y2]=route.points[index];
+    const dx=x2-x1,dy=y2-y1,length=dx*dx+dy*dy;
+    const projection=length===0?0:Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/length));
+    const distance=Math.hypot(x-(x1+projection*dx),y-(y1+projection*dy));
+    if (!nearest||distance<nearest.distance) nearest={id:route.locationId,distance};
+  }
+  return nearest?.id;
+}

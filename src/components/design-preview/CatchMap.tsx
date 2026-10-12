@@ -6,13 +6,15 @@ import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Link, usePathname, useRouter } from "@/i18n/routing";
 import { previewControl } from "./PreviewShell";
-import { KANTO_COASTAL_INLET_PATH, KANTO_LANDMASS_PATHS, KANTO_NODES, KANTO_ROUTE_PATHS, nearestKantoRoute, type CatchMapNode } from "@/lib/catch-map-geometry";
+import type { CatchMapNode } from "@/lib/catch-map-geometry";
+import { catchMapGeometry, catchMapGen3GroupForNode, nearestCatchMapRoute } from "@/lib/catch-map-regions";
 import { catchMapAreaLabel, catchMapConditionLabel, catchMapNodeLabel, catchMapPokemonLabel } from "@/lib/catch-map-labels";
 import { groupCatchMapSlots } from "@/lib/catch-map-groups";
 import { catchMapCarouselContextKey, catchMapCarouselPage, catchMapCarouselPageCount, catchMapCarouselPageItems, catchMapCarouselRange, resetCatchMapCarousel, stepCatchMapCarousel, type CatchMapCarouselScope, type CatchMapCarouselState } from "@/lib/catch-map-carousel";
-import { catchMapLocationOnGameChange, firstCatchMapLocation, patchCatchMapQuery, type CatchMapUrlPatch } from "@/lib/catch-map-selection";
-import type { CatchMapDataset, CatchMapGameId, CatchMapEncounter } from "@/lib/catch-map-types";
+import { catchMapDexForGame, catchMapMethodForRegion, firstCatchMapLocation, patchCatchMapQuery, type CatchMapUrlPatch } from "@/lib/catch-map-selection";
+import type { CatchMapDataset, CatchMapGameId, CatchMapEncounter, CatchMapRegion } from "@/lib/catch-map-types";
 import type { Game } from "@/lib/games";
+import { CATCH_MAP_GAME_CONFIG } from "@/lib/catch-map-game-config";
 
 type Props = {
   dataset?: CatchMapDataset;
@@ -22,6 +24,8 @@ type Props = {
   initialArea?: number;
   initialPokemon?: number;
   initialMethod?: string;
+  initialRegion?: CatchMapRegion;
+  initialIslandGroup?: "123"|"45"|"67";
   dex: string;
   view?: string;
   focusedPokemon?: number;
@@ -32,11 +36,7 @@ type GameName = (id: string) => string;
 type PreviewEntry = Pick<CatchMapEncounter, "pokemonId" | "pokemonName" | "sprite">;
 type MapTarget = { id: string; node: CatchMapNode };
 type PreviewAnchor = { left: number; top: number; below: boolean; anchorY: number };
-const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf"]);
-
-function nodeById(id: string | undefined) {
-  return KANTO_NODES.find((node) => node.id === id);
-}
+const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "feebas-tile-fishing"]);
 
 function routePath(points: readonly (readonly [number, number])[]) {
   return points.map(([x, y], index) => `${index === 0 ? "M" : "L"}${x} ${y}`).join(" ");
@@ -47,7 +47,7 @@ function uniqueSpecies(rows: CatchMapEncounter[]): PreviewEntry[] {
     .sort((a, b) => a.pokemonId - b.pokemonId);
 }
 
-export function CatchMap({ dataset, games, initialGame, initialLocation, initialArea, initialPokemon, initialMethod, dex, view, focusedPokemon, compact = false }: Props) {
+export function CatchMap({ dataset, games, initialGame, initialLocation, initialArea, initialPokemon, initialMethod, initialRegion, initialIslandGroup, dex, view, focusedPokemon, compact = false }: Props) {
   const mapClipId = useId().replace(/:/g, "");
   const carouselViewportId = `catch-map-carousel-${mapClipId}`;
   const locale = useLocale();
@@ -57,10 +57,17 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   const router = useRouter();
   const searchParams = useSearchParams();
   const [selectedGame, setSelectedGame] = useState<CatchMapGameId | undefined>(initialGame);
+  const defaultRegion: CatchMapRegion = initialRegion ?? (initialGame ? CATCH_MAP_GAME_CONFIG[initialGame].defaultRegion : "kanto");
+  const [selectedRegion, setSelectedRegion] = useState<CatchMapRegion>(defaultRegion);
+  const [selectedIslandGroup, setSelectedIslandGroup] = useState<"123"|"45"|"67">(initialIslandGroup ?? "123");
+  const geometry = useMemo(() => catchMapGeometry(selectedGame, selectedRegion, selectedRegion === "sevii" ? selectedIslandGroup : undefined), [selectedGame, selectedRegion, selectedIslandGroup]);
+  const nodes = geometry.nodes;
+  const nodeById = (id: string | undefined) => nodes.find((node) => node.id === id);
   const [selectedLocation, setSelectedLocation] = useState(() => {
-    if (initialLocation && nodeById(initialLocation)) return initialLocation;
+    if (initialLocation && nodes.some((node) => node.id === initialLocation)) return initialLocation;
     const targetPokemon = focusedPokemon ?? initialPokemon;
-    return firstCatchMapLocation(dataset?.encounters ?? [], targetPokemon) ?? "viridian-forest";
+    const speciesLocation = firstCatchMapLocation(dataset?.encounters ?? [], targetPokemon, defaultRegion);
+    return speciesLocation && nodes.some((node)=>node.id===speciesLocation) ? speciesLocation : nodes.find((node)=>node.kind==="city")?.id ?? nodes[0]?.id ?? (defaultRegion === "johto" ? "new-bark-town" : "viridian-forest");
   });
   const [selectedArea, setSelectedArea] = useState(initialArea);
   const [selectedMethod, setSelectedMethod] = useState(initialMethod ?? "all");
@@ -92,32 +99,33 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     }
   }, [observedQuery]);
 
-  const currentLocation = nodeById(selectedLocation) ?? KANTO_NODES[0];
-  const areasAtLocation = currentDataset?.areas.filter((area) => area.nodeId === currentLocation.id) ?? [];
+  const currentLocation = nodeById(selectedLocation) ?? nodes[0];
+  const areasAtLocation = currentDataset?.areas.filter((area) => area.nodeId === currentLocation.id && (area.region ?? "kanto") === selectedRegion) ?? [];
   const actualArea = selectedArea && areasAtLocation.some((area) => area.id === selectedArea) ? selectedArea : undefined;
   const previewNode = nodeById(previewLocation);
-  const methods = useMemo(() => [...new Set(currentDataset?.encounters.map((row) => row.method) ?? [])].sort(), [currentDataset]);
+  const methods = useMemo(() => [...new Set(currentDataset?.encounters.filter((row) => (row.region ?? "kanto") === selectedRegion).map((row) => row.method) ?? [])].sort(), [currentDataset, selectedRegion]);
   const mapTargets = useMemo<MapTarget[]>(() => {
-    const routeTargets = KANTO_ROUTE_PATHS.flatMap((route) => {
-      const node = nodeById(route.locationId);
+    const routeTargets = geometry.routes.flatMap((route) => {
+      const node = nodes.find((item) => item.id === route.locationId);
       return node ? [{ id: route.locationId, node }] : [];
     });
-    const landmarkTargets = KANTO_NODES.filter((node) => node.kind !== "route").map((node) => ({ id: node.id, node }));
+    const landmarkTargets = nodes.filter((node) => node.kind !== "route").map((node) => ({ id: node.id, node }));
     return [...routeTargets, ...landmarkTargets];
-  }, []);
+  }, [geometry, nodes]);
   const mapTargetIds = useMemo(() => new Set(mapTargets.map(({ id }) => id)), [mapTargets]);
-  const focusedNodes = useMemo(() => new Set((currentDataset?.encounters ?? []).filter((row) => row.pokemonId === selectedPokemon).map((row) => row.nodeId)), [currentDataset, selectedPokemon]);
+  const focusedNodes = useMemo(() => new Set((currentDataset?.encounters ?? []).filter((row) => row.pokemonId === selectedPokemon && (row.region ?? "kanto") === selectedRegion).map((row) => row.nodeId)), [currentDataset, selectedPokemon, selectedRegion]);
 
-  const filteredEncounters = useMemo(() => (currentDataset?.encounters ?? []).filter((row) =>
+  const regionalRows = useMemo(() => (currentDataset?.encounters ?? []).filter((row) => (row.region ?? "kanto") === selectedRegion), [currentDataset, selectedRegion]);
+  const filteredEncounters = useMemo(() => regionalRows.filter((row) =>
     row.nodeId === currentLocation.id &&
     (actualArea === undefined || row.areaId === actualArea) &&
     (selectedMethod === "all" || row.method === selectedMethod) &&
     (selectedPokemon === undefined || row.pokemonId === selectedPokemon)
-  ), [currentDataset, currentLocation.id, actualArea, selectedMethod, selectedPokemon]);
+  ), [regionalRows, currentLocation.id, actualArea, selectedMethod, selectedPokemon]);
   const species = useMemo(() => uniqueSpecies(filteredEncounters), [filteredEncounters]);
-  const encounterCount = useMemo(() => (currentDataset?.encounters ?? []).filter((row) => row.nodeId === currentLocation.id && (actualArea === undefined || row.areaId === actualArea) && (selectedMethod === "all" || row.method === selectedMethod)).length, [currentDataset, currentLocation.id, actualArea, selectedMethod]);
+  const encounterCount = useMemo(() => regionalRows.filter((row) => row.nodeId === currentLocation.id && (actualArea === undefined || row.areaId === actualArea) && (selectedMethod === "all" || row.method === selectedMethod)).length, [regionalRows, currentLocation.id, actualArea, selectedMethod]);
   const choiceNode = previewNode ?? currentLocation;
-  const choiceSpecies = useMemo(() => uniqueSpecies((currentDataset?.encounters ?? []).filter((row) => row.nodeId === choiceNode.id && (selectedMethod === "all" || row.method === selectedMethod))), [currentDataset, choiceNode.id, selectedMethod]);
+  const choiceSpecies = useMemo(() => regionalRows.filter((row) => row.nodeId === choiceNode.id && (selectedMethod === "all" || row.method === selectedMethod)).filter((row,index,all)=>all.findIndex((item)=>item.pokemonId===row.pokemonId)===index).map((row)=>({pokemonId:row.pokemonId,pokemonName:row.pokemonName,sprite:row.sprite})), [regionalRows, choiceNode.id, selectedMethod]);
   const previewSpecies = choiceSpecies.slice(0, 4);
   const groupsBySpecies = useMemo(() => {
     const grouped = new Map<number, CatchMapEncounter[]>();
@@ -143,10 +151,10 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     setCarouselState((current) => stepCatchMapCarousel(current, carouselContextKey, species.length, direction));
   }
 
-  function writeUrl(next: CatchMapUrlPatch) {
+  function writeUrl(next: CatchMapUrlPatch, nextDex = dex, nextView = view) {
     const baseQuery = pendingQueryRef.current ?? observedQuery;
     if (pendingQueryRef.current === null) inFlightQueriesRef.current.add(baseQuery);
-    const nextQuery = patchCatchMapQuery(baseQuery, next, dex, view);
+    const nextQuery = patchCatchMapQuery(baseQuery, next, nextDex, nextView);
     if (nextQuery === baseQuery) return;
     pendingQueryRef.current = nextQuery;
     inFlightQueriesRef.current.add(nextQuery);
@@ -167,15 +175,56 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     writeUrl({ location: nodeId, area: -1, ...(selectedPokemon === undefined ? { pokemon: -1 } : {}) });
   }
 
+  function selectRegion(region: CatchMapRegion) {
+    const speciesLocation = firstCatchMapLocation(currentDataset?.encounters ?? [], selectedPokemon, region);
+    const nextIslandGroup = region === "sevii" ? catchMapGen3GroupForNode(speciesLocation ?? "") ?? selectedIslandGroup : undefined;
+    const nextGeometry = catchMapGeometry(selectedGame, region, nextIslandGroup);
+    const location = speciesLocation && nextGeometry.nodes.some((node) => node.id === speciesLocation) ? speciesLocation : nextGeometry.nodes.find((node) => node.kind === "city")?.id ?? nextGeometry.nodes[0].id;
+    const nextMethod = catchMapMethodForRegion(selectedMethod, currentDataset?.encounters ?? [], region);
+    setSelectedRegion(region);
+    setSelectedIslandGroup(nextIslandGroup ?? "123");
+    setSelectedMethod(nextMethod);
+    setSelectedLocation(location);
+    setFocusedTarget(location);
+    setSelectedArea(undefined);
+    setPreviewLocation(undefined);
+    resetCarouselFor({ location, area: undefined, method: nextMethod });
+    writeUrl({ region, location, area: -1, method: nextMethod, islandGroup: nextIslandGroup ?? null });
+  }
+
+  function selectIslandGroup(group: "123"|"45"|"67") {
+    const nextGeometry = catchMapGeometry(selectedGame, "sevii", group);
+    const location = nextGeometry.nodes.some((node) => node.id === selectedLocation) ? selectedLocation : nextGeometry.nodes.find((node) => node.kind === "city")?.id ?? nextGeometry.nodes[0].id;
+    setSelectedIslandGroup(group);
+    setSelectedLocation(location);
+    setFocusedTarget(location);
+    setSelectedArea(undefined);
+    setPreviewLocation(undefined);
+    resetCarouselFor({ location, area: undefined });
+    writeUrl({ islandGroup: group, location, area: -1 });
+  }
+
   function selectGame(gameId: CatchMapGameId) {
+    const config = CATCH_MAP_GAME_CONFIG[gameId];
+    const nextRegion: CatchMapRegion = config.regions.includes(selectedRegion) ? selectedRegion : config.defaultRegion;
+    const nextIslandGroup = nextRegion === "sevii" ? selectedIslandGroup : undefined;
+    const nextGeometry = catchMapGeometry(gameId, nextRegion, nextIslandGroup);
+    const destinationGame = games.find((item) => item.id === gameId)?.game;
+    const nextDex = destinationGame ? catchMapDexForGame(destinationGame.pokedexes, dex) ?? dex : dex;
     setSelectedGame(gameId);
+    setSelectedRegion(nextRegion);
+    setSelectedIslandGroup(nextIslandGroup ?? "123");
     setShowUnsupported(false);
     setSelectedArea(undefined);
-    const nextMethod = methods.includes(selectedMethod) ? selectedMethod : "all";
+    const nextMethod = "all";
     setSelectedMethod(nextMethod);
-    const location = catchMapLocationOnGameChange({ datasetLoaded: Boolean(currentDataset), initialLocation, selectedLocation });
-    resetCarouselFor({ game: gameId, location: location ?? selectedLocation, area: undefined, method: nextMethod });
-    writeUrl({ game: gameId, location, area: -1, method: nextMethod, ...(selectedPokemon === undefined ? { pokemon: -1 } : { pokemon: selectedPokemon }) });
+    const location = nextGeometry.nodes.some((node) => node.id === selectedLocation) ? selectedLocation : nextGeometry.nodes.find((node) => node.kind === "city")?.id ?? nextGeometry.nodes[0].id;
+    const validPokemon = selectedPokemon !== undefined && selectedPokemon <= config.speciesCap ? selectedPokemon : undefined;
+    setSelectedLocation(location);
+    setFocusedTarget(location);
+    setSelectedPokemon(validPokemon);
+    resetCarouselFor({ game: gameId, location, area: undefined, method: nextMethod, pokemon: validPokemon });
+    writeUrl({ game: gameId, region: nextRegion, location, area: -1, method: nextMethod, islandGroup: nextIslandGroup ?? null, ...(validPokemon === undefined ? { pokemon: -1 } : { pokemon: validPokemon }) }, nextDex);
   }
 
   useEffect(() => {
@@ -185,22 +234,32 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       const params = new URLSearchParams(window.location.search);
       const nextGame = params.get("game");
       const supported = games.some(({ id }) => id === nextGame);
-      setSelectedGame(supported ? nextGame as CatchMapGameId : undefined);
-      setShowUnsupported(Boolean(nextGame && !supported));
+      const nextConfig = supported ? CATCH_MAP_GAME_CONFIG[nextGame as CatchMapGameId] : undefined;
+      const requestedRegion = params.get("region");
+      const requestedIslandGroup = params.get("islandGroup");
       const nextLocation = params.get("location");
-      const fallbackLocation = firstCatchMapLocation(currentDataset?.encounters ?? [], focusedPokemon) ?? "viridian-forest";
-      const resolvedLocation = nodeById(nextLocation ?? undefined) ? nextLocation! : fallbackLocation;
+      const inferredRegion = currentDataset?.areas.find((area) => area.nodeId === nextLocation)?.region;
+      const nextRegion: CatchMapRegion = nextConfig?.regions.includes(requestedRegion as CatchMapRegion) ? requestedRegion as CatchMapRegion : inferredRegion && nextConfig?.regions.includes(inferredRegion) ? inferredRegion : nextConfig?.defaultRegion ?? "kanto";
+      const nextIslandGroup: "123"|"45"|"67" = nextRegion === "sevii" && ["123","45","67"].includes(requestedIslandGroup ?? "") ? requestedIslandGroup as "123"|"45"|"67" : "123";
+      const nextGeometry = catchMapGeometry(supported ? nextGame as CatchMapGameId : undefined, nextRegion, nextRegion === "sevii" ? nextIslandGroup : undefined);
+      setSelectedGame(supported ? nextGame as CatchMapGameId : undefined);
+      setSelectedRegion(nextRegion);
+      setSelectedIslandGroup(nextIslandGroup);
+      setShowUnsupported(Boolean(nextGame && !supported));
+      const firstLocation = firstCatchMapLocation(currentDataset?.encounters ?? [], focusedPokemon, nextRegion);
+      const fallbackLocation = firstLocation && nextGeometry.nodes.some((node)=>node.id===firstLocation) ? firstLocation : nextGeometry.nodes.find((node)=>node.kind==="city")?.id ?? nextGeometry.nodes[0].id;
+      const resolvedLocation = nextGeometry.nodes.some((node) => node.id === nextLocation) ? nextLocation! : fallbackLocation;
       setSelectedLocation(resolvedLocation);
       setFocusedTarget(resolvedLocation);
       const nextArea = Number(params.get("area"));
-      const resolvedArea = Number.isInteger(nextArea) && currentDataset?.areas.some((area) => area.id === nextArea && area.nodeId === resolvedLocation) ? nextArea : undefined;
+      const resolvedArea = Number.isInteger(nextArea) && currentDataset?.areas.some((area) => area.id === nextArea && area.nodeId === resolvedLocation && (area.region ?? "kanto") === nextRegion) ? nextArea : undefined;
       setSelectedArea(resolvedArea);
       const nextPokemon = Number(params.get("pokemon"));
-      const validPokemon = Number.isInteger(nextPokemon) && nextPokemon > 0 && nextPokemon <= 151;
+      const validPokemon = Number.isInteger(nextPokemon) && nextPokemon > 0 && nextPokemon <= (nextConfig?.speciesCap ?? 151);
       const resolvedPokemon = params.has("pokemon") ? (validPokemon ? nextPokemon : undefined) : focusedPokemon;
       setSelectedPokemon(resolvedPokemon);
       const nextMethod = params.get("method");
-      const resolvedMethod = nextMethod && (nextMethod === "all" || methods.includes(nextMethod)) ? nextMethod : "all";
+      const resolvedMethod = nextMethod && (nextMethod === "all" || (currentDataset?.encounters ?? []).some((row) => row.region === nextRegion && row.method === nextMethod)) ? nextMethod : "all";
       setSelectedMethod(resolvedMethod);
       setCarouselState(resetCatchMapCarousel({ game: supported ? nextGame! : "", location: resolvedLocation, area: resolvedArea, pokemon: resolvedPokemon, method: resolvedMethod }));
       setPreviewLocation(undefined);
@@ -282,21 +341,25 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   function previewFromPointer(event: ReactPointerEvent<SVGElement>) {
     if (event.pointerType === "touch") return;
     const element = event.currentTarget;
+    const svg = element.ownerSVGElement;
     const canvas = element.ownerSVGElement?.closest<HTMLElement>(".catch-map-canvas");
-    if (!canvas) return;
+    const matrix = svg?.getScreenCTM();
+    if (!canvas || !svg || !matrix) return;
     const bounds = canvas.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width * 18 - 1;
-    const y = (event.clientY - bounds.top) / bounds.height * 18 - 1;
-    const nearest = nearestKantoRoute(x, y);
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const nearest = nearestCatchMapRoute(geometry.routes, point.x, point.y);
     if (nearest) setPreviewLocation(nearest);
     previewAt(event.clientX - bounds.left, event.clientY - bounds.top, element);
   }
 
   function previewAtNode(target: MapTarget, element: SVGElement) {
-    const canvas = element.ownerSVGElement?.closest<HTMLElement>(".catch-map-canvas");
-    if (!canvas) return;
+    const svg = element.ownerSVGElement;
+    const canvas = svg?.closest<HTMLElement>(".catch-map-canvas");
+    const matrix = svg?.getScreenCTM();
+    if (!canvas || !matrix) return;
     const bounds = canvas.getBoundingClientRect();
-    previewAt((target.node.x + 1) / 18 * bounds.width, (target.node.y + 1) / 18 * bounds.height, element);
+    const point = new DOMPoint(target.node.x, target.node.y).matrixTransform(matrix);
+    previewAt(point.x - bounds.left, point.y - bounds.top, element);
   }
 
   function clearPreview() {
@@ -306,6 +369,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
 
   const gameName: GameName = (id) => tGames(id as never);
   const catchMapParams = new URLSearchParams({ game: selectedGame ?? "red", dex, location: selectedLocation, method: selectedMethod });
+  catchMapParams.set("region", selectedRegion);
   if (actualArea !== undefined) catchMapParams.set("area", String(actualArea));
   if (view) catchMapParams.set("view", view);
   if (selectedPokemon !== undefined) catchMapParams.set("pokemon", String(selectedPokemon));
@@ -318,9 +382,17 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
         <h1>{c("title")}</h1>
         <p>{c("intro")}</p>
       </div>
-      <label className="catch-map-game-select"><span>{c("game")}</span><select className={previewControl} aria-label={c("game")} value={selectedGame ?? ""} onChange={(event) => selectGame(event.target.value as CatchMapGameId)}>
-        <option value="" disabled>{c("chooseGame")}</option>{games.map(({ id }) => <option key={id} value={id}>{gameName(id)}</option>)}
-      </select></label>
+      <div className="flex flex-wrap gap-3">
+        <label className="catch-map-game-select"><span>{c("game")}</span><select className={previewControl} aria-label={c("game")} value={selectedGame ?? ""} onChange={(event) => selectGame(event.target.value as CatchMapGameId)}>
+          <option value="" disabled>{c("chooseGame")}</option>{games.map(({ id }) => <option key={id} value={id}>{gameName(id)}</option>)}
+        </select></label>
+        {selectedGame && CATCH_MAP_GAME_CONFIG[selectedGame].regions.length > 1 && <label className="catch-map-game-select"><span>{c("region")}</span><select className={previewControl} aria-label={c("region")} value={selectedRegion} onChange={(event) => selectRegion(event.target.value as CatchMapRegion)}>
+          {CATCH_MAP_GAME_CONFIG[selectedGame].regions.map((region)=><option key={region} value={region}>{c(`regions.${region}` as never)}</option>)}
+        </select></label>}
+      {selectedGame && selectedRegion === "sevii" && <label className="catch-map-game-select"><span>{c("islandPage")}</span><select className={previewControl} aria-label={c("islandPage")} value={selectedIslandGroup} onChange={(event) => selectIslandGroup(event.target.value as "123"|"45"|"67")}>
+        <option value="123">{c("islandGroups.123")}</option><option value="45">{c("islandGroups.45")}</option><option value="67">{c("islandGroups.67")}</option>
+      </select></label>}
+      </div>
     </header>}
 
     {!currentDataset || !selectedGame || showUnsupported ? <div className="catch-map-coverage-choice">
@@ -328,27 +400,29 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       {selectedGame && dataset && dataset.game !== selectedGame && <p className="catch-map-updating" role="status" aria-live="polite">{c("updatingGame", { game: gameName(selectedGame) })}</p>}
       <div className="catch-map-game-options">{games.map(({ id }) => <button key={id} type="button" onClick={() => selectGame(id)}>{gameName(id)}</button>)}</div>
     </div> : <>
-      {compact && <div className="catch-map-compact-heading"><span className="catch-map-eyebrow">{c("eyebrow")}</span><span>{gameName(selectedGame)}</span></div>}
+      {compact && <div className="catch-map-compact-heading"><span className="catch-map-eyebrow">{c("eyebrow")}</span><span>{gameName(selectedGame)} · {c(`regions.${selectedRegion}` as never)}</span></div>}
       <label className="catch-map-location-select"><span>{c("locationList")}</span><select className={previewControl} aria-label={c("locationList")} value={selectedLocation} onChange={(event) => selectLocation(event.target.value)}>
-        {KANTO_NODES.map((node) => <option key={node.id} value={node.id}>{catchMapNodeLabel(node, locale)}</option>)}
+        {nodes.map((node) => <option key={node.id} value={node.id}>{catchMapNodeLabel(node, locale)}</option>)}
       </select></label>
       <div className={`catch-map-workspace ${compact ? "catch-map-workspace--compact" : ""}`}>
       <div className="catch-map-map-stage">
         <div className="catch-map-map-frame">
         <div className="catch-map-titlebar" aria-live="polite">
-          <span className="catch-map-titlebar-mark" aria-hidden="true">{c("mapMark")}</span>
+          <span className="catch-map-titlebar-mark" aria-hidden="true">{geometry.mark}</span>
           <div><span className="catch-map-titlebar-caption">{c("selectedLabel")}</span><strong>{catchMapNodeLabel(currentLocation, locale)}</strong></div>
-          <span className="catch-map-titlebar-region">{c("regionMark")} · {gameName(selectedGame)}</span>
+          <span className="catch-map-titlebar-region">{selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c("regionLabels.kantoGen2") : c(`regionLabels.${selectedRegion}` as never)} · {gameName(selectedGame)}</span>
         </div>
         <div className="catch-map-canvas">
-          <svg viewBox="-1 -1 18 18" role="group" aria-label={c("mapTitle")} className="catch-map-svg" shapeRendering="crispEdges" preserveAspectRatio="xMidYMid meet">
-            <defs><clipPath id={mapClipId}><path d={KANTO_LANDMASS_PATHS[0]} /></clipPath></defs>
-            <rect className="catch-map-ocean" x="-1" y="-1" width="18" height="18" />
-            {KANTO_LANDMASS_PATHS.map((path, index) => <path key={`land-${index}`} className={index === 0 ? "catch-map-land" : "catch-map-island"} d={path} />)}
-            <path className="catch-map-green-patch" clipPath={`url(#${mapClipId})`} d="M1 1 H5 V2 H6 V3 H5 V4 H4 V7 H3 V9 H2 V11 H1 V8 H0 V3 H1 Z" />
-            <path className="catch-map-green-patch catch-map-green-patch--east" clipPath={`url(#${mapClipId})`} d="M7 4 H9 V3 H11 V4 H13 V6 H12 V7 H10 V8 H8 V7 H7 Z" />
-            <path className="catch-map-coastal-inlet" d={KANTO_COASTAL_INLET_PATH} />
-            {KANTO_ROUTE_PATHS.map((route) => {
+          <svg viewBox={geometry.viewBox} role="group" aria-label={c(`mapTitles.${selectedRegion}` as never)} className="catch-map-svg" shapeRendering="crispEdges" preserveAspectRatio="xMidYMid meet">
+            <defs><clipPath id={mapClipId}><path d={geometry.landmasses[0]} /></clipPath></defs>
+            <rect className="catch-map-ocean" x={geometry.viewBox.split(" ")[0]} y={geometry.viewBox.split(" ")[1]} width={geometry.viewBox.split(" ")[2]} height={geometry.viewBox.split(" ")[3]} />
+            {geometry.landmasses.map((path, index) => <path key={`land-${index}`} className={index === 0 ? "catch-map-land" : "catch-map-island"} d={path} />)}
+            {selectedRegion === "kanto" && <>
+              <path className="catch-map-green-patch" clipPath={`url(#${mapClipId})`} d="M1 1 H5 V2 H6 V3 H5 V4 H4 V7 H3 V9 H2 V11 H1 V8 H0 V3 H1 Z" />
+              <path className="catch-map-green-patch catch-map-green-patch--east" clipPath={`url(#${mapClipId})`} d="M7 4 H9 V3 H11 V4 H13 V6 H12 V7 H10 V8 H8 V7 H7 Z" />
+            </>}
+            {geometry.inlet && <path className="catch-map-coastal-inlet" d={geometry.inlet} />}
+            {geometry.routes.map((route) => {
               const d = routePath(route.points);
               const selected = route.locationId === selectedLocation;
               const previewed = route.locationId === previewLocation;
@@ -376,17 +450,16 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                   onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }}
                   onClick={(event) => {
                     const svg = event.currentTarget.ownerSVGElement;
-                    const bounds = svg?.getBoundingClientRect();
-                    const nearest = event.detail > 0 && bounds
-                      ? nearestKantoRoute((event.clientX - bounds.left) / bounds.width * 18 - 1, (event.clientY - bounds.top) / bounds.height * 18 - 1)
-                      : route.locationId;
+                    const matrix = svg?.getScreenCTM();
+                    const point = event.detail > 0 && matrix ? new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()) : undefined;
+                    const nearest = point ? nearestCatchMapRoute(geometry.routes, point.x, point.y) : route.locationId;
                     if (nearest) commitNode(nearest);
                   }}
                   onKeyDown={(event) => handleMapKey(event, { id: route.locationId, node })}
                 ><title>{label}</title></path>
               </g>;
             })}
-            {KANTO_NODES.filter((node) => node.kind !== "route").map((node) => {
+            {nodes.filter((node) => node.kind !== "route").map((node) => {
               const selected = node.id === selectedLocation;
               const previewed = node.id === previewLocation;
               const focused = focusedTarget === node.id;
@@ -478,7 +551,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                 {groups.map((group) => {
                   const area = currentDataset.areas.find((item) => item.id === group.areaId);
                   const level = group.minLevel === group.maxLevel ? c("level", { level: group.minLevel }) : c("levelRange", { min: group.minLevel, max: group.maxLevel });
-                  const conditions = group.conditions.map((condition) => catchMapConditionLabel(condition, locale, (key) => c(`conditions.${key}` as never))).join(", ");
+                  const conditions = group.conditions.map((condition) => catchMapConditionLabel(condition, locale, (key) => c.has(`conditions.${key}` as never) ? c(`conditions.${key}` as never) : key)).join(", ");
                   const areaLabel = areasAtLocation.length > 1 && actualArea === undefined && area ? `${catchMapAreaLabel(area, locale)} · ` : "";
                   return <p key={`${group.areaId}-${group.method}-${group.conditions.join(",")}`}>
                     <span>{areaLabel}{c(`methods.${group.method}` as never)}</span>
@@ -498,8 +571,8 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       </section>
       </div>
       <div className="catch-map-coverage-foot">
-        <p>{c("coverageNote", { recorded: currentDataset.coveredSpecies.length, total: 151 })}</p>
-        {!compact && <button type="button" onClick={() => { setSelectedLocation("viridian-forest"); setFocusedTarget("viridian-forest"); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); resetCarouselFor({ location: "viridian-forest", area: undefined, pokemon: undefined, method: "all" }); writeUrl({ location: "viridian-forest", area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
+        <p>{selectedRegion === "johto" ? c("coverageNotes.johto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c("coverageNotes.kantoGen2", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "hoenn" ? c("coverageNotes.hoenn", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "sevii" ? c("coverageNotes.sevii", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : c("coverageNotes.kanto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies })}</p>
+        {!compact && <button type="button" onClick={() => { const location = firstCatchMapLocation(currentDataset.encounters, undefined, selectedRegion) ?? geometry.nodes.find((node)=>node.kind==="city")?.id ?? geometry.nodes[0].id; setSelectedLocation(location); setFocusedTarget(location); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); resetCarouselFor({ location, area: undefined, pokemon: undefined, method: "all" }); writeUrl({ location, area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
       </div>
       <details className="catch-map-source-details"><summary>{c("sourceDetails")}</summary><p>{c("sourceNote")}</p></details>
     </>}
