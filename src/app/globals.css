@@ -1402,6 +1402,11 @@ html[data-theme="dark"] .catch-locations-game-links a {
   pointer-events: none;
 }
 
+.catch-map-reference-city {
+  opacity: .78;
+  pointer-events: none;
+}
+
 .catch-map-site-shadow {
   fill: #173a2b;
   stroke: #173a2b;

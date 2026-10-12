@@ -338,7 +338,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     setPreviewAnchor((current) => current && (Math.abs(current.top - top) > 1 || current.below !== below) ? { ...current, top, below } : current);
   }, [previewLocation, previewAnchor]);
 
-  function previewFromPointer(event: ReactPointerEvent<SVGElement>) {
+  function previewFromPointer(event: ReactPointerEvent<SVGElement>, ownedRouteId?: string) {
     if (event.pointerType === "touch") return;
     const element = event.currentTarget;
     const svg = element.ownerSVGElement;
@@ -347,7 +347,9 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     if (!canvas || !svg || !matrix) return;
     const bounds = canvas.getBoundingClientRect();
     const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-    const nearest = nearestCatchMapRoute(geometry.routes, point.x, point.y);
+    const nearest = ownedRouteId && (selectedRegion === "hoenn" || selectedRegion === "sevii")
+      ? ownedRouteId
+      : nearestCatchMapRoute(geometry.routes, point.x, point.y);
     if (nearest) setPreviewLocation(nearest);
     previewAt(event.clientX - bounds.left, event.clientY - bounds.top, element);
   }
@@ -414,16 +416,21 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
         </div>
         <div className="catch-map-canvas">
           <svg viewBox={geometry.viewBox} role="group" aria-label={c(`mapTitles.${selectedRegion}` as never)} className="catch-map-svg" shapeRendering="crispEdges" preserveAspectRatio="xMidYMid meet">
-            <defs><clipPath id={mapClipId}><path d={geometry.landmasses[0]} /></clipPath></defs>
+            <defs><clipPath id={mapClipId}><path d={geometry.landmasses[0]} fillRule={selectedRegion === "hoenn" ? "evenodd" : undefined} /></clipPath></defs>
             <rect className="catch-map-ocean" x={geometry.viewBox.split(" ")[0]} y={geometry.viewBox.split(" ")[1]} width={geometry.viewBox.split(" ")[2]} height={geometry.viewBox.split(" ")[3]} />
-            {geometry.landmasses.map((path, index) => <path key={`land-${index}`} className={index === 0 ? "catch-map-land" : "catch-map-island"} d={path} />)}
+            {geometry.landmasses.map((path, index) => <path key={`land-${index}`} className={index === 0 ? "catch-map-land" : "catch-map-island"} d={path} fillRule={selectedRegion === "hoenn" && index === 0 ? "evenodd" : undefined} />)}
+            {geometry.referenceNodes?.map((node) => <g key={`reference-${node.id}`} aria-hidden="true" className="catch-map-reference-city" transform={`translate(${node.x} ${node.y})`}>
+              <rect className="catch-map-city-shadow" x="-0.34" y="-0.34" width="0.68" height="0.68" />
+              <rect className="catch-map-city-tile" x="-0.27" y="-0.27" width="0.54" height="0.54" />
+              <rect className="catch-map-city-center" x="-0.12" y="-0.12" width="0.24" height="0.24" />
+            </g>)}
             {selectedRegion === "kanto" && <>
               <path className="catch-map-green-patch" clipPath={`url(#${mapClipId})`} d="M1 1 H5 V2 H6 V3 H5 V4 H4 V7 H3 V9 H2 V11 H1 V8 H0 V3 H1 Z" />
               <path className="catch-map-green-patch catch-map-green-patch--east" clipPath={`url(#${mapClipId})`} d="M7 4 H9 V3 H11 V4 H13 V6 H12 V7 H10 V8 H8 V7 H7 Z" />
             </>}
             {geometry.inlet && <path className="catch-map-coastal-inlet" d={geometry.inlet} />}
             {geometry.routes.map((route) => {
-              const d = routePath(route.points);
+              const d = [route.points, ...(route.branches ?? [])].map(routePath).join(" ");
               const selected = route.locationId === selectedLocation;
               const previewed = route.locationId === previewLocation;
               const hasFocusedSpecies = focusedNodes.has(route.locationId);
@@ -443,8 +450,8 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                   aria-label={label}
                   aria-pressed={selected}
                   className={`catch-map-route-hit ${focusedTarget === route.locationId ? "catch-map-focus-target" : ""}`}
-                  onPointerEnter={previewFromPointer}
-                  onPointerMove={previewFromPointer}
+                  onPointerEnter={(event) => previewFromPointer(event, route.locationId)}
+                  onPointerMove={(event) => previewFromPointer(event, route.locationId)}
                   onPointerLeave={clearPreview}
                   onFocus={(event) => { const target = { id: route.locationId, node }; setFocusedTarget(route.locationId); setPreviewLocation(route.locationId); previewAtNode(target, event.currentTarget); }}
                   onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }}
@@ -452,7 +459,9 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                     const svg = event.currentTarget.ownerSVGElement;
                     const matrix = svg?.getScreenCTM();
                     const point = event.detail > 0 && matrix ? new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()) : undefined;
-                    const nearest = point ? nearestCatchMapRoute(geometry.routes, point.x, point.y) : route.locationId;
+                    const nearest = selectedRegion === "hoenn" || selectedRegion === "sevii"
+                      ? route.locationId
+                      : point ? nearestCatchMapRoute(geometry.routes, point.x, point.y) : route.locationId;
                     if (nearest) commitNode(nearest);
                   }}
                   onKeyDown={(event) => handleMapKey(event, { id: route.locationId, node })}

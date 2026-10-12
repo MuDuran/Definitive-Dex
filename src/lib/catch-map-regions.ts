@@ -8,6 +8,7 @@ export { catchMapGen3GroupForNode };
 export type CatchMapGeometry = {
   region: CatchMapRegion;
   nodes: CatchMapNode[];
+  referenceNodes?: CatchMapNode[];
   routes: readonly CatchMapRoutePath[];
   landmasses: readonly string[];
   inlet?: string;

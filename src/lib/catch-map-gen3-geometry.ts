@@ -13,6 +13,47 @@ const SEVII_PAGE_SECTIONS: Record<"123"|"45"|"67", string[]> = {
   "67": ["SIX_ISLAND","SEVEN_ISLAND","OUTCAST_ISLAND","GREEN_PATH","WATER_PATH","RUIN_VALLEY","TRAINER_TOWER","CANYON_ENTRANCE","SEVAULT_CANYON","TANOBY_RUINS","SEVII_ISLE_22","SEVII_ISLE_23","SEVII_ISLE_24","PATTERN_BUSH","ALTERING_CAVE","BIRTH_ISLAND","TANOBY_CHAMBERS","TANOBY_KEY"]
 };
 
+// Curated, orthogonal Hoenn roads. Points use the captured region-map grid as
+// a loose geographic frame; route ownership and map-section names still come
+// from the committed source snapshot. Shared endpoints are deliberate towns
+// or route junctions. Each route is its own selectable path.
+const HOENN_ROUTE_POINTS: Record<number, readonly (readonly [number,number])[]> = {
+  101:[[4.5,11.5],[4.5,9.5]],
+  102:[[4.5,9.5],[3,9.5],[1.5,9.5]],
+  103:[[4.5,9.5],[4.5,8],[7.5,8],[7.5,7],[8.5,7]],
+  104:[[1.5,9.5],[1.5,7.5],[0.5,7.5],[0.5,6]],
+  105:[[0.5,7.5],[0.5,10],[0.5,12.5]],
+  106:[[0.5,12.5],[0.5,13.5],[0,13.5],[0,14.5],[2.5,14.5]],
+  107:[[2.5,14.5],[2.5,15.5],[5,15.5],[5,14.5]],
+  108:[[5,14.5],[8.5,14.5],[8.5,13.5],[8.5,12.5]],
+  109:[[8.5,11],[8.5,12.5]],
+  110:[[8.5,11],[8.5,10],[8.5,8.5],[8.5,7],[8.5,6.5]],
+  111:[[8.5,6.5],[8.5,5],[8.5,3.5],[8.5,2]],
+  112:[[5.5,3.5],[7,3.5],[8.5,3.5]],
+  113:[[3.5,0.5],[4.5,0.5],[8.5,0.5],[8.5,2]],
+  114:[[3.5,0.5],[1.5,0.5],[1.5,1.5]],
+  115:[[1.5,1.5],[1.5,4],[0.5,4],[0.5,6]],
+  116:[[0.5,6],[4.5,6],[4.5,6.5]],
+  117:[[4.5,6.5],[6.5,6.5],[8.5,6.5]],
+  118:[[8.5,6.5],[12.5,6.5],[12.5,7.5]],
+  119:[[12.5,7.5],[13.5,7.5],[13.5,5.5],[11.5,5.5],[11.5,0.5],[12.5,0.5]],
+  120:[[12.5,0.5],[12.5,1.5],[13.5,1.5],[13.5,3.5],[14.5,3.5]],
+  121:[[14.5,3.5],[16.5,3.5],[18.5,3.5]],
+  122:[[16.5,3.5],[16.5,4],[15.5,4],[15.5,5.5],[16.5,5.5]],
+  123:[[12.5,7.5],[12.5,8.5],[16.5,8.5],[16.5,5.5]],
+  124:[[18.5,3.5],[21,3.5],[23,3.5],[23,5.5],[24,5.5],[24.8,5.5]],
+  125:[[24,5.5],[24,3.5]],
+  126:[[22.5,7.5],[24,7.5],[25.5,7.5]],
+  127:[[25.5,5.5],[25.5,7.5],[25.5,8.5]],
+  128:[[25.5,8.5],[26.5,8.5],[28.5,8.5]],
+  129:[[26.5,8.5],[26.5,10.5],[25,10.5]],
+  130:[[25,10.5],[22.5,10.5]],
+  131:[[22.5,10.5],[20,10.5],[17.5,10.5]],
+  132:[[17.5,10.5],[17.5,11.5],[16.5,11.5],[16.5,10.5]],
+  133:[[16.5,10.5],[15,10.5],[13.5,10.5]],
+  134:[[13.5,10.5],[9.5,10.5],[9.5,11],[8.5,11]],
+};
+
 const LABELS: Record<string, [string,string]> = {
   "littleroot-town":["Littleroot Town","Cidade de Littleroot"], "petalburg-city":["Petalburg City","Cidade de Petalburg"], "rustboro-city":["Rustboro City","Cidade de Rustboro"], "dewford-town":["Dewford Town","Cidade de Dewford"], "slateport-city":["Slateport City","Cidade de Slateport"], "mauville-city":["Mauville City","Cidade de Mauville"], "verdanturf-town":["Verdanturf Town","Cidade de Verdanturf"], "fallarbor-town":["Fallarbor Town","Cidade de Fallarbor"], "lavaridge-town":["Lavaridge Town","Cidade de Lavaridge"], "fortree-city":["Fortree City","Cidade de Fortree"], "lilycove-city":["Lilycove City","Cidade de Lilycove"], "mossdeep-city":["Mossdeep City","Cidade de Mossdeep"], "sootopolis-city":["Sootopolis City","Cidade de Sootopolis"], "ever-grande-city":["Ever Grande City","Cidade de Ever Grande"], "pacifidlog-town":["Pacifidlog Town","Cidade de Pacifidlog"],
   "petalburg-woods":["Petalburg Woods","Bosque de Petalburg"], "rusturf-tunnel":["Rusturf Tunnel","Túnel Rusturf"], "granite-cave":["Granite Cave","Caverna Granito"], "fiery-path":["Fiery Path","Trilha Ígnea"], "jagged-pass":["Jagged Pass","Trilha Íngreme"], "meteor-falls":["Meteor Falls","Cachoeira Meteoro"], "desert-underpass":["Desert Underpass","Passagem do Deserto"], "mt-pyre":["Mt. Pyre","Monte Pyre"], "shoal-cave":["Shoal Cave","Caverna da Praia"], "abandoned-ship":["Abandoned Ship","Navio Abandonado"], "new-mauville":["New Mauville","Nova Mauville"], "magma-hideout":["Magma Hideout","Esconderijo Magma"], "team-aqua-hideout":["Aqua Hideout","Esconderijo Aqua"], "team-magma-hideout":["Magma Hideout","Esconderijo Magma"], "seafloor-cavern":["Seafloor Cavern","Caverna do Fundo do Mar"], "cave-of-origin":["Cave of Origin","Caverna da Origem"], "sky-pillar":["Sky Pillar","Pilar Celeste"], "safari-zone":["Safari Zone","Zona do Safári"], "mirage-tower":["Mirage Tower","Torre Miragem"], "mirage-island":["Mirage Island","Ilha Miragem"], "southern-island":["Southern Island","Ilha do Sul"], "desert-ruins":["Desert Ruins","Ruínas do Deserto"], "island-cave":["Island Cave","Caverna da Ilha"], "ancient-tomb":["Ancient Tomb","Tumba Antiga"], "terra-cave":["Terra Cave · variable entrance","Caverna Terra · entrada variável"], "marine-cave":["Marine Cave · variable entrance","Caverna Marinha · entrada variável"], "birth-island":["Birth Island · event site inset","Ilha Berço · local de evento"], "faraway-island":["Faraway Island · event site inset","Ilha Remota · local de evento"], "navel-rock":["Navel Rock · event site inset","Umbigo da Rocha · local de evento"], "roaming-hoenn-area":["Roaming across Hoenn","Viajando por Hoenn"], "roaming-kanto-area":["Roaming across Kanto","Viajando por Kanto"], "battle-frontier":["Battle Frontier","Fronteira de Batalha"], "victory-road":["Victory Road","Caminho da Vitória"], "altering-cave":["Altering Cave","Caverna Alteração"], "artisan-cave":["Artisan Cave · Battle Frontier","Caverna Artesão · Fronteira de Batalha"],
@@ -21,6 +62,14 @@ const LABELS: Record<string, [string,string]> = {
 
 function title(id: string) { return id.split("-").map((part) => part === "mt" ? "Mt." : part[0]?.toUpperCase()+part.slice(1)).join(" "); }
 function label(id: string): [string,string] { return LABELS[id] ?? (id.startsWith("route-") ? [`Route ${id.slice(6)}`,`Rota ${id.slice(6)}`] : [title(id),title(id)]); }
+const HOENN_CITIES: CatchMapNode[] = [
+  ["littleroot-town",4.5,11.5],["oldale-town",4.5,9.5],["petalburg-city",1.5,9.5],
+  ["rustboro-city",0.5,6],["dewford-town",2.5,14.5],["slateport-city",8.5,11],
+  ["mauville-city",8.5,6.5],["verdanturf-town",4.5,6.5],["fallarbor-town",3.5,0.5],
+  ["lavaridge-town",5.5,3.5],["fortree-city",12.5,0.5],["lilycove-city",18.5,3.5],
+  ["mossdeep-city",25,5.5],["sootopolis-city",21.5,7.5],["ever-grande-city",27.5,9.3],
+  ["pacifidlog-town",17.5,10.5],
+].map(([id,x,y])=>{ const [en,pt]=label(String(id)); return {id:String(id),x:Number(x),y:Number(y),kind:"city" as const,en,pt}; });
 function sectionId(nodeId: string, region: "hoenn" | "sevii") {
   if (nodeId.startsWith("route-")) return `MAPSEC_ROUTE_${nodeId.slice(6).toUpperCase()}`;
   if (region === "hoenn") {
@@ -48,16 +97,18 @@ function nodeFor(id: string, region: "hoenn"|"sevii", sourceLocation?: string): 
     }
   }
   if (region === "hoenn") {
-    const offsets: Record<string,[number,number]>={"jagged-pass":[7.2,2.5],"fiery-path":[5.4,4.5],"magma-hideout":[7.5,4.2],"cave-of-origin":[22.5,9.3],"mirage-island":[26,15],"mirage-tower":[27.4,13.4],"desert-underpass":[28.5,14.8]};
+    const city = HOENN_CITIES.find((candidate)=>candidate.id===id);
+    if (city) { x=city.x; y=city.y; }
+    const offsets: Record<string,[number,number]>={"jagged-pass":[7.2,2.5],"fiery-path":[5.4,4.5],"magma-hideout":[7.5,4.2],"mt-pyre":[17.5,4.5],"cave-of-origin":[21.8,8.3],"mirage-island":[26,15],"mirage-tower":[27.4,13.4],"desert-underpass":[28.5,14.8]};
     offsets["team-magma-hideout"]=[19.5,3.5];
     if (offsets[id]) [x,y]=offsets[id];
   }
   if (inset && region === "hoenn") {
-    const insets: Record<string,[number,number]>={"roaming-hoenn-area":[26.5,14],"event-transfer-marker":[26.5,12],"terra-cave":[26.5,10],"marine-cave":[26.5,8],"birth-island":[26.5,6],"faraway-island":[26.5,4],"navel-rock":[26.5,2],"artisan-cave":[28,14],"altering-cave":[28,12]};
+    const insets: Record<string,[number,number]>={"roaming-hoenn-area":[29.2,14],"event-transfer-marker":[29.2,12],"terra-cave":[29.2,10],"marine-cave":[29.2,8],"birth-island":[29.2,6],"faraway-island":[29.2,4],"navel-rock":[29.2,2],"artisan-cave":[27.8,15.4],"altering-cave":[27.8,13.4]};
     if (insets[id]) [x,y]=insets[id];
   }
   // Position non-geographic event/roaming markers in a clearly schematic inset.
-  if (id === "roaming-hoenn-area") { x=26.2; y=14.2; }
+  if (id === "roaming-hoenn-area") { x=29.2; y=14; }
   if (id === "roaming-kanto-area") { x=16.5; y=1.2; }
   const [en,pt] = label(id);
   const namedRoutes=new Set(["kindle-road","treasure-beach","cape-brink","bond-bridge","water-path","green-path","canyon-entrance","sevault-canyon","five-isle-meadow","outcast-island","ruin-valley"]);
@@ -74,6 +125,9 @@ function regionNodes(region: "hoenn"|"sevii", selectedGame?: string, selectedGro
       if (!seen.has(nodeId)) seen.set(nodeId,area.location);
     }
   }
+  if (region === "hoenn") {
+    for (let route=101;route<=134;route++) if (!seen.has(`route-${route}`)) seen.set(`route-${route}`,`route-${route}`);
+  }
   if (region==="sevii") for (const id of ["kindle-road","treasure-beach","cape-brink","bond-bridge","five-isle-meadow","outcast-island","green-path","water-path","ruin-valley","canyon-entrance","sevault-canyon"]) {
     if ((!selectedGroup||SEVII_GROUP[id]===selectedGroup) && sectionRows(region).some((row)=>row.id===sectionId(id,region))) seen.set(id,id);
   }
@@ -83,22 +137,50 @@ function routePaths(nodes: CatchMapNode[], region: "hoenn"|"sevii"): CatchMapRou
   return nodes.filter((node)=>node.kind==="route").map((node)=>{
     const section = sectionRows(region).find((row)=>row.id===sectionId(node.id,region));
     const width=section?.width ?? 1, height=section?.height ?? 1;
-    const points: readonly (readonly [number,number])[] = width>height ? [[node.x-width/2,node.y],[node.x+width/2,node.y]] : [[node.x,node.y-height/2],[node.x,node.y+height/2]];
     const routeNumber=Number(node.id.slice(6));
+    const points: readonly (readonly [number,number])[] = region === "hoenn"
+      ? HOENN_ROUTE_POINTS[routeNumber]
+      : width>height ? [[node.x-width/2,node.y],[node.x+width/2,node.y]] : [[node.x,node.y-height/2],[node.x,node.y+height/2]];
+    const branches = region === "hoenn" && routeNumber === 124
+      ? [[[23,5.5],[22.5,5.5],[22.5,7.5]] as const]
+      : undefined;
     const overWater=region==="sevii" ? node.id==="water-path" : [105,106,107,108,109,122].includes(routeNumber)||routeNumber>=124;
-    return { locationId:node.id,points,overWater };
+    return { locationId:node.id,points,branches,overWater };
   });
 }
 function landmassPaths(region: "hoenn"|"sevii", selectedGroup?:"123"|"45"|"67") {
   const rows = sectionRows(region).filter((row)=>row.x!==undefined&&row.y!==undefined&&row.width&&row.height&&!(row.x===0&&row.y===0)&&!row.id.includes("UNDERWATER")&&(!row.id.includes("ROUTE") || region==="sevii" || Number(row.id.match(/\d+/)?.[0]??0)<124));
-  if (region==="hoenn") return [rows.map((row)=>`M${row.x} ${row.y}h${row.width}v${row.height}h-${row.width}z`).join("")];
+  if (region==="hoenn") return [
+    "M0 5H2V3H1V0H12V1H14V2H17V1H18V3H20V5H19V7H18V9H19V9.5H18V10H9V11H6V12H4V11H2V10H0V8Z M15.5 4H16V3.8H17.4V4.1H18.1V4.9H17.5V5.2H16.5V5.5H15.5Z",
+    "M1.7 13.6H3.3V14H4V15H3V15.5H1.5V14.5H1Z",
+    "M16.7 10H18.3V10.4H18.5V11.2H17.2V11H16.7Z",
+    "M23.7 4.6H25.7V4.9H26.5V6H25.5V6.4H24V6H23.7Z",
+    "M20.4 6.7H21.2V6.5H22.3V7H22.8V8H22V8.5H20.6V8H20.3Z",
+    "M26.5 8.1H27.8V8.4H28.5V9.8H27.5V10H26.5Z",
+    "M21 11.4H22V11.1H23.8V12H24V13H23H21.2Z",
+  ];
   const groups=selectedGroup?[selectedGroup]:["123","45","67"] as const;
   return groups.map((group)=>rows.filter((row)=>SEVII_PAGE_SECTIONS[group].some((section)=>row.id===`MAPSEC_${section}`)).map((row)=>`M${row.x} ${row.y}h${row.width}v${row.height}h-${row.width}z`).join(""));
 }
 function makeGeometry(region: "hoenn"|"sevii", game?:string, group?:"123"|"45"|"67") {
   const nodes=regionNodes(region,game,group);
-  const viewBox=region==="hoenn"?"-1 -1 30 17":group?"-1 -1 22 17":"-1 -1 27 54";
-  return { region,nodes,routes:routePaths(nodes,region),landmasses:landmassPaths(region,group),inlet:undefined,viewBox,mark:region==="hoenn"?"H":"S" };
+  const referenceNodes=region==="hoenn"?HOENN_CITIES.filter((city)=>!nodes.some((node)=>node.id===city.id)):[];
+  const routes=routePaths(nodes,region);
+  if (region === "hoenn") for (const route of routes) {
+    const node=nodes.find((candidate)=>candidate.id===route.locationId)!;
+    const routeLines=[route.points,...(route.branches??[])];
+    const candidates=routeLines.flatMap((line)=>line.slice(1).map((point,index)=>[(line[index][0]+point[0])/2,(line[index][1]+point[1])/2] as const));
+    const clearances=candidates.map(([x,y])=>{
+      const other=Math.min(...routes.filter((candidate)=>candidate!==route).flatMap((candidate)=>[candidate.points,...(candidate.branches??[])].flatMap((line)=>line.slice(1).map((point,index)=>{
+        const [x1,y1]=line[index],[x2,y2]=point,dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((x-x1)*dx+(y-y1)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-(x1+t*dx),y-(y1+t*dy));
+      }))));
+      const landmark=[...nodes,...referenceNodes].filter((candidate)=>candidate.kind!=="route").every((candidate)=>Math.abs(x-candidate.x)>(candidate.kind==="city"?.48:.38)||Math.abs(y-candidate.y)>(candidate.kind==="city"?.48:.38));
+      return {x,y,other,landmark};
+    }).filter((candidate)=>candidate.other>=.66&&candidate.landmark).sort((a,b)=>b.other-a.other);
+    if (clearances[0]) { node.x=clearances[0].x; node.y=clearances[0].y; }
+  }
+  const viewBox=region==="hoenn"?"-1 -1 32 18":group?"-1 -1 22 17":"-1 -1 27 54";
+  return { region,nodes,routes,referenceNodes,landmasses:landmassPaths(region,group),inlet:undefined,viewBox,mark:region==="hoenn"?"H":"S" };
 }
 export const HOENN_GEOMETRY = makeGeometry("hoenn");
 export const SEVII_GEOMETRY = makeGeometry("sevii");

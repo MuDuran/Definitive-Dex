@@ -87,6 +87,7 @@ export const KANTO_CONNECTIONS: [string, string][] = [
 export type CatchMapRoutePath = {
   locationId: string;
   points: readonly (readonly [number, number])[];
+  branches?: readonly (readonly (readonly [number, number])[])[];
   overWater?: boolean;
 };
 
