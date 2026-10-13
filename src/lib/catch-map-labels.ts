@@ -1,6 +1,6 @@
 import { KANTO_NODES, type CatchMapNode } from "./catch-map-geometry.ts";
 import { catchMapNode } from "./catch-map-regions.ts";
-import type { CatchMapArea } from "@/lib/catch-map-types";
+import type { CatchMapArea } from "@/lib/catch-map-types.ts";
 
 const PORTUGUESE = "pt";
 
@@ -47,6 +47,9 @@ function suffixLabel(suffix: string, locale: string): string {
     "item-rooms": ["Item rooms", "Salas de itens"], "stevens-house": ["Steven's house", "Casa do Steven"],
     "fighting-dojo": ["Fighting Dojo", "Dojo de Luta"], "cinnabar-lab": ["Cinnabar Lab", "Laboratório de Cinnabar"],
     "prize-corner": ["Prize Corner", "Loja de Prêmios"],
+    forest: ["Forest", "Floresta"], plains: ["Plains", "Planície"], peak: ["Peak", "Pico"], meadow: ["Meadow", "Prado"],
+    mountain: ["Mountain", "Montanha"], wetland: ["Wetland", "Pantanal"], desert: ["Desert", "Deserto"], wasteland: ["Wasteland", "Terreno árido"],
+    marshland: ["Marshland", "Brejo"], savannah: ["Savannah", "Savana"], swamp: ["Swamp", "Pântano"], "rocky-beach": ["Rocky Beach", "Praia Rochosa"],
     "1f-cave-behind-team-rocket": ["1F cave behind Team Rocket", "Caverna do 1º andar atrás da Equipe Rocket"],
   };
   if (labels[suffix]) return labels[suffix][locale === PORTUGUESE ? 1 : 0];
@@ -82,10 +85,10 @@ function suffixLabel(suffix: string, locale: string): string {
   return capitalizeWords(suffix.replace(/-/g, " "), locale);
 }
 
-export function catchMapAreaLabel(areaOrName: string | CatchMapArea, locale: string) {
+export function catchMapAreaLabel(areaOrName: string | CatchMapArea, locale: string, game?: import("@/lib/catch-map-types").CatchMapGameId) {
   if (typeof areaOrName === "string") return capitalizeWords(areaOrName.replace(/-/g, " "), locale);
   const { name, location, nodeId } = areaOrName;
-  const node = catchMapNode(undefined, nodeId);
+  const node = catchMapNode(game, nodeId);
   const prefix = node ? catchMapNodeLabel(node, locale) : capitalizeWords((location ?? name).replace(/^kanto-/, "").replace(/-/g, " "), locale);
   const locationSlug = (location ?? "").replace(/^kanto-/, "");
   const normalizedName = name.replace(/^kanto-/, "");
@@ -111,6 +114,18 @@ export function catchMapAreaLabel(areaOrName: string | CatchMapArea, locale: str
 export function catchMapConditionLabel(condition: string, locale: string, translated: (condition: string) => string) {
   const message = translated(condition);
   if (message !== condition) return message;
+  const safariBlocks = condition.match(/^johto-safari-blocks-(forest|plains|peak|water)-min-(\d+)$/);
+  if (safariBlocks) {
+    const biome = ({forest:["Forest","Floresta"],plains:["Plains","Planície"],peak:["Peak","Pico"],water:["Waterfront","Orla"]} as const)[safariBlocks[1] as "forest"|"plains"|"peak"|"water"];
+    return locale === PORTUGUESE ? `Pontos de blocos (${biome[1]}): ${safariBlocks[2]} ou mais; o valor aumenta com os dias da área` : `${biome[0]} block points: ${safariBlocks[2]} or more; point values rise as the area ages`;
+  }
+  const marshSlot = condition.match(/^great-marsh-daily-slot-(\d+)-of-32$/);
+  if (marshSlot) return locale === PORTUGUESE ? `Encontro diário do Grande Pântano · posição ${marshSlot[1]} de 32` : `Great Marsh daily encounter · slot ${marshSlot[1]} of 32`;
+  const honeyGroup = condition.match(/^honey-tree-group-([abc])$/);
+  if (honeyGroup) return locale === PORTUGUESE ? `Grupo de árvores de mel ${honeyGroup[1].toUpperCase()}` : `Honey Tree group ${honeyGroup[1].toUpperCase()}`;
+  if (condition === "great-marsh-daily-slot-none") return locale === PORTUGUESE ? "Sem encontro diário do Grande Pântano" : "No Great Marsh daily encounter";
+  if (condition === "johto-safari-blocks-inactive") return locale === PORTUGUESE ? "Sem requisitos de blocos do Safari" : "No Safari block threshold";
+  if (condition === "unreleased-event-item-azure-flute") return locale === PORTUGUESE ? "Flauta Azure nunca distribuída para estes jogos; encontro indisponível" : "Azure Flute was never distributed for these games; encounter unavailable";
   if (["time-of-day", "time", "weather", "rain", "pressure", "min-humidity", "max-humidity", "swarm", "radio", "season", "day", "night", "time-morning", "time-day", "time-night", "swarm-no", "swarm-yes", "weekday-friday", "weekday-tuesday-thursday-saturday", "story-progress-awakened-beasts", "other-virtual-console", "always-shiny"].includes(condition)) return translated(condition);
   if (condition.startsWith("trade-")) {
     const name = condition.slice(6).replace(/-/g, " ");

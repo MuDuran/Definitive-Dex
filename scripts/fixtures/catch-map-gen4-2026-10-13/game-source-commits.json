@@ -1,0 +1,24 @@
+{
+  "_schema": 1,
+  "capturedAt": "2026-10-13T03:59:58.527Z",
+  "repositories": {
+    "pokeplatinum": {
+      "repository": "https://github.com/pret/pokeplatinum",
+      "ref": "fe1ea418a7364c93daf0d07ae55e195452d8803c",
+      "commit": "fe1ea418a7364c93daf0d07ae55e195452d8803c",
+      "url": "https://github.com/pret/pokeplatinum/tree/fe1ea418a7364c93daf0d07ae55e195452d8803c"
+    },
+    "pokeheartgold": {
+      "repository": "https://github.com/pret/pokeheartgold",
+      "ref": "53dded53802b237d39fabfd8ee396fe9cdc8aa3e",
+      "commit": "53dded53802b237d39fabfd8ee396fe9cdc8aa3e",
+      "url": "https://github.com/pret/pokeheartgold/tree/53dded53802b237d39fabfd8ee396fe9cdc8aa3e"
+    },
+    "pokediamond": {
+      "repository": "https://github.com/pret/pokediamond",
+      "ref": "b623abef1b4dfe204ca50aab42447ac00c134290",
+      "commit": "b623abef1b4dfe204ca50aab42447ac00c134290",
+      "url": "https://github.com/pret/pokediamond/tree/b623abef1b4dfe204ca50aab42447ac00c134290"
+    }
+  }
+}

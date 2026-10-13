@@ -3,6 +3,7 @@ import { GEN2_KANTO_NODES, GEN2_KANTO_ROUTE_PATHS, GEN2_KANTO_LANDMASS_PATHS, GE
 import type { CatchMapGameId, CatchMapRegion } from "./catch-map-types.ts";
 import type { CatchMapNode, CatchMapRoutePath } from "./catch-map-geometry.ts";
 import { HOENN_GEOMETRY, SEVII_GEOMETRY, FRLG_KANTO_GEOMETRY, catchMapGen3Geometry, catchMapGen3GroupForNode } from "./catch-map-gen3-geometry.ts";
+import { catchMapGen4Geometry, GEN4_SINNOH_GEOMETRY, GEN4_JOHTO_GEOMETRY, GEN4_KANTO_GEOMETRY } from "./catch-map-gen4-geometry.ts";
 export { catchMapGen3GroupForNode };
 
 export type CatchMapGeometry = {
@@ -24,14 +25,19 @@ export function catchMapGeometry(game: CatchMapGameId | undefined, region: Catch
       ? { region, nodes: JOHTO_NODES, routes: JOHTO_ROUTE_PATHS, landmasses: JOHTO_LANDMASS_PATHS, inlet: JOHTO_COASTAL_INLET_PATH, viewBox: "-1 -1 19 18", mark: "J" }
       : { region, nodes: GEN2_KANTO_NODES, routes: GEN2_KANTO_ROUTE_PATHS, landmasses: GEN2_KANTO_LANDMASS_PATHS, inlet: GEN2_KANTO_COASTAL_INLET_PATH, viewBox: "-1 -1 18 18", mark: "K" };
   }
+  if (["diamond","pearl","platinum"].includes(game ?? "")) return catchMapGen4Geometry(game!, "sinnoh");
+  if (game === "heartgold" || game === "soulsilver") return catchMapGen4Geometry(game, region === "kanto" ? "kanto" : "johto");
+  if (!game && region === "sinnoh") return GEN4_SINNOH_GEOMETRY;
+  if (!game && region === "johto") return GEN4_JOHTO_GEOMETRY;
+  if (!game && region === "kanto") return GEN4_KANTO_GEOMETRY;
   return { region: "kanto", nodes: KANTO_NODES, routes: KANTO_ROUTE_PATHS, landmasses: KANTO_LANDMASS_PATHS, inlet: KANTO_COASTAL_INLET_PATH, viewBox: "-1 -1 18 18", mark: "K" };
 }
 
 export function catchMapNode(game: CatchMapGameId | undefined, nodeId: string) {
   if (!game) {
-    return [...JOHTO_NODES, ...GEN2_KANTO_NODES, ...KANTO_NODES,...HOENN_GEOMETRY.nodes,...SEVII_GEOMETRY.nodes,...FRLG_KANTO_GEOMETRY.nodes].find((candidate) => candidate.id === nodeId);
+    return [...JOHTO_NODES, ...GEN2_KANTO_NODES, ...KANTO_NODES,...HOENN_GEOMETRY.nodes,...SEVII_GEOMETRY.nodes,...FRLG_KANTO_GEOMETRY.nodes,...GEN4_SINNOH_GEOMETRY.nodes,...GEN4_JOHTO_GEOMETRY.nodes,...GEN4_KANTO_GEOMETRY.nodes].find((candidate) => candidate.id === nodeId);
   }
-  for (const region of ["johto", "kanto", "hoenn", "sevii"] as const) {
+  for (const region of ["johto", "kanto", "hoenn", "sevii", "sinnoh"] as const) {
     const node = catchMapGeometry(game, region).nodes.find((candidate) => candidate.id === nodeId);
     if (node) return node;
   }

@@ -1,0 +1,8360 @@
+[
+  {
+    "id": 1,
+    "name": "canalave-city-area",
+    "location": "canalave-city",
+    "nodeId": "canalave-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "canalave-city",
+      "pearl": "canalave-city",
+      "platinum": "canalave-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "eterna-city-area",
+    "location": "eterna-city",
+    "nodeId": "eterna-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "eterna-city",
+      "pearl": "eterna-city",
+      "platinum": "eterna-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "pastoria-city-area",
+    "location": "pastoria-city",
+    "nodeId": "pastoria-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "pastoria-city",
+      "pearl": "pastoria-city",
+      "platinum": "pastoria-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "sunyshore-city-area",
+    "location": "sunyshore-city",
+    "nodeId": "sunyshore-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "sunyshore-city",
+      "pearl": "sunyshore-city",
+      "platinum": "sunyshore-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "sinnoh-pokemon-league-area",
+    "location": "sinnoh-pokemon-league",
+    "nodeId": "sinnoh-pokemon-league",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "sinnoh-pokemon-league",
+      "pearl": "sinnoh-pokemon-league",
+      "platinum": "sinnoh-pokemon-league"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "oreburgh-mine-1f",
+    "location": "oreburgh-mine",
+    "nodeId": "oreburgh-mine",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "oreburgh-mine",
+      "pearl": "oreburgh-mine",
+      "platinum": "oreburgh-mine"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "oreburgh-mine-b1f",
+    "location": "oreburgh-mine",
+    "nodeId": "oreburgh-mine",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "oreburgh-mine",
+      "pearl": "oreburgh-mine",
+      "platinum": "oreburgh-mine"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 8,
+    "name": "valley-windworks-area",
+    "location": "valley-windworks",
+    "nodeId": "valley-windworks",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "valley-windworks",
+      "pearl": "valley-windworks",
+      "platinum": "valley-windworks"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 9,
+    "name": "eterna-forest-area",
+    "location": "eterna-forest",
+    "nodeId": "eterna-forest",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "eterna-forest",
+      "pearl": "eterna-forest",
+      "platinum": "eterna-forest"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 10,
+    "name": "fuego-ironworks-area",
+    "location": "fuego-ironworks",
+    "nodeId": "fuego-ironworks",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "fuego-ironworks",
+      "pearl": "fuego-ironworks",
+      "platinum": "fuego-ironworks"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 11,
+    "name": "mt-coronet-1f-route-207",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 12,
+    "name": "mt-coronet-2f",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 13,
+    "name": "mt-coronet-3f",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "mt-coronet-exterior-snowfall",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "mt-coronet-exterior-blizzard",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "mt-coronet-4f",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "mt-coronet-4f-small-room",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "mt-coronet-5f",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "mt-coronet-6f",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "mt-coronet-1f-from-exterior",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "mt-coronet-1f-route-216",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "mt-coronet-1f-route-211",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "mt-coronet-b1f",
+    "location": "mt-coronet",
+    "nodeId": "mt-coronet",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "mt-coronet",
+      "pearl": "mt-coronet",
+      "platinum": "mt-coronet"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "great-marsh-area-1",
+    "location": "great-marsh",
+    "nodeId": "great-marsh",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "great-marsh",
+      "pearl": "great-marsh",
+      "platinum": "great-marsh"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "great-marsh-area-2",
+    "location": "great-marsh",
+    "nodeId": "great-marsh",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "great-marsh",
+      "pearl": "great-marsh",
+      "platinum": "great-marsh"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "great-marsh-area-3",
+    "location": "great-marsh",
+    "nodeId": "great-marsh",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "great-marsh",
+      "pearl": "great-marsh",
+      "platinum": "great-marsh"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "great-marsh-area-4",
+    "location": "great-marsh",
+    "nodeId": "great-marsh",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "great-marsh",
+      "pearl": "great-marsh",
+      "platinum": "great-marsh"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "great-marsh-area-5",
+    "location": "great-marsh",
+    "nodeId": "great-marsh",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "great-marsh",
+      "pearl": "great-marsh",
+      "platinum": "great-marsh"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "great-marsh-area-6",
+    "location": "great-marsh",
+    "nodeId": "great-marsh",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "great-marsh",
+      "pearl": "great-marsh",
+      "platinum": "great-marsh"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "solaceon-ruins-2f",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 31,
+    "name": "solaceon-ruins-1f",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 32,
+    "name": "solaceon-ruins-b1f-a",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 33,
+    "name": "solaceon-ruins-b1f-b",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 34,
+    "name": "solaceon-ruins-b1f-c",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 35,
+    "name": "solaceon-ruins-b2f-a",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 36,
+    "name": "solaceon-ruins-b2f-b",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 37,
+    "name": "solaceon-ruins-b2f-c",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 38,
+    "name": "solaceon-ruins-b3f-a",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 39,
+    "name": "solaceon-ruins-b3f-b",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 40,
+    "name": "solaceon-ruins-b3f-c",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 41,
+    "name": "solaceon-ruins-b3f-d",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 42,
+    "name": "solaceon-ruins-b3f-e",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 43,
+    "name": "solaceon-ruins-b4f-a",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 44,
+    "name": "solaceon-ruins-b4f-b",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 45,
+    "name": "solaceon-ruins-b4f-c",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 46,
+    "name": "solaceon-ruins-b4f-d",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 47,
+    "name": "solaceon-ruins-b5f",
+    "location": "solaceon-ruins",
+    "nodeId": "solaceon-ruins",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "solaceon-ruins",
+      "pearl": "solaceon-ruins",
+      "platinum": "solaceon-ruins"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 48,
+    "name": "sinnoh-victory-road-1f",
+    "location": "sinnoh-victory-road",
+    "nodeId": "victory-road",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "victory-road",
+      "pearl": "victory-road",
+      "platinum": "victory-road"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 49,
+    "name": "sinnoh-victory-road-2f",
+    "location": "sinnoh-victory-road",
+    "nodeId": "victory-road",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "victory-road",
+      "pearl": "victory-road",
+      "platinum": "victory-road"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 50,
+    "name": "sinnoh-victory-road-b1f",
+    "location": "sinnoh-victory-road",
+    "nodeId": "victory-road",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "victory-road",
+      "pearl": "victory-road",
+      "platinum": "victory-road"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 51,
+    "name": "sinnoh-victory-road-inside-b1f",
+    "location": "sinnoh-victory-road",
+    "nodeId": "victory-road",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "victory-road",
+      "pearl": "victory-road",
+      "platinum": "victory-road"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 52,
+    "name": "sinnoh-victory-road-inside",
+    "location": "sinnoh-victory-road",
+    "nodeId": "victory-road",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "victory-road",
+      "pearl": "victory-road",
+      "platinum": "victory-road"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 53,
+    "name": "sinnoh-victory-road-inside-exit",
+    "location": "sinnoh-victory-road",
+    "nodeId": "victory-road",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "victory-road",
+      "pearl": "victory-road",
+      "platinum": "victory-road"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 54,
+    "name": "ravaged-path-area",
+    "location": "ravaged-path",
+    "nodeId": "ravaged-path",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "ravaged-path",
+      "pearl": "ravaged-path",
+      "platinum": "ravaged-path"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 55,
+    "name": "oreburgh-gate-1f",
+    "location": "oreburgh-gate",
+    "nodeId": "oreburgh-gate",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "oreburgh-gate",
+      "pearl": "oreburgh-gate",
+      "platinum": "oreburgh-gate"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 56,
+    "name": "oreburgh-gate-b1f",
+    "location": "oreburgh-gate",
+    "nodeId": "oreburgh-gate",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "oreburgh-gate",
+      "pearl": "oreburgh-gate",
+      "platinum": "oreburgh-gate"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 57,
+    "name": "stark-mountain-area",
+    "location": "stark-mountain",
+    "nodeId": "stark-mountain",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "stark-mountain",
+      "pearl": "stark-mountain",
+      "platinum": "stark-mountain"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 58,
+    "name": "stark-mountain-entrance",
+    "location": "stark-mountain",
+    "nodeId": "stark-mountain",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "stark-mountain",
+      "pearl": "stark-mountain",
+      "platinum": "stark-mountain"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 59,
+    "name": "stark-mountain-inside",
+    "location": "stark-mountain",
+    "nodeId": "stark-mountain",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "stark-mountain",
+      "pearl": "stark-mountain",
+      "platinum": "stark-mountain"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 60,
+    "name": "sendoff-spring-area",
+    "location": "sendoff-spring",
+    "nodeId": "sendoff-spring",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "sendoff-spring",
+      "pearl": "sendoff-spring",
+      "platinum": "sendoff-spring"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 61,
+    "name": "turnback-cave-pillar-1",
+    "location": "turnback-cave",
+    "nodeId": "turnback-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "turnback-cave",
+      "pearl": "turnback-cave",
+      "platinum": "turnback-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 62,
+    "name": "turnback-cave-pillar-2",
+    "location": "turnback-cave",
+    "nodeId": "turnback-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "turnback-cave",
+      "pearl": "turnback-cave",
+      "platinum": "turnback-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 63,
+    "name": "turnback-cave-pillar-3",
+    "location": "turnback-cave",
+    "nodeId": "turnback-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "turnback-cave",
+      "pearl": "turnback-cave",
+      "platinum": "turnback-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 64,
+    "name": "turnback-cave-before-pillar-1",
+    "location": "turnback-cave",
+    "nodeId": "turnback-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "turnback-cave",
+      "pearl": "turnback-cave",
+      "platinum": "turnback-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 70,
+    "name": "turnback-cave-between-pillars-1-and-2",
+    "location": "turnback-cave",
+    "nodeId": "turnback-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "turnback-cave",
+      "pearl": "turnback-cave",
+      "platinum": "turnback-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 76,
+    "name": "turnback-cave-between-pillars-2-and-3",
+    "location": "turnback-cave",
+    "nodeId": "turnback-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "turnback-cave",
+      "pearl": "turnback-cave",
+      "platinum": "turnback-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 82,
+    "name": "turnback-cave-after-pillar-3",
+    "location": "turnback-cave",
+    "nodeId": "turnback-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "turnback-cave",
+      "pearl": "turnback-cave",
+      "platinum": "turnback-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 107,
+    "name": "snowpoint-temple-1f",
+    "location": "snowpoint-temple",
+    "nodeId": "snowpoint-temple",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "snowpoint-temple",
+      "pearl": "snowpoint-temple",
+      "platinum": "snowpoint-temple"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 108,
+    "name": "snowpoint-temple-b1f",
+    "location": "snowpoint-temple",
+    "nodeId": "snowpoint-temple",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "snowpoint-temple",
+      "pearl": "snowpoint-temple",
+      "platinum": "snowpoint-temple"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 109,
+    "name": "snowpoint-temple-b2f",
+    "location": "snowpoint-temple",
+    "nodeId": "snowpoint-temple",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "snowpoint-temple",
+      "pearl": "snowpoint-temple",
+      "platinum": "snowpoint-temple"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 110,
+    "name": "snowpoint-temple-b3f",
+    "location": "snowpoint-temple",
+    "nodeId": "snowpoint-temple",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "snowpoint-temple",
+      "pearl": "snowpoint-temple",
+      "platinum": "snowpoint-temple"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 111,
+    "name": "snowpoint-temple-b4f",
+    "location": "snowpoint-temple",
+    "nodeId": "snowpoint-temple",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "snowpoint-temple",
+      "pearl": "snowpoint-temple",
+      "platinum": "snowpoint-temple"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 112,
+    "name": "snowpoint-temple-b5f",
+    "location": "snowpoint-temple",
+    "nodeId": "snowpoint-temple",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "snowpoint-temple",
+      "pearl": "snowpoint-temple",
+      "platinum": "snowpoint-temple"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 113,
+    "name": "wayward-cave-1f",
+    "location": "wayward-cave",
+    "nodeId": "wayward-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "wayward-cave",
+      "pearl": "wayward-cave",
+      "platinum": "wayward-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 114,
+    "name": "wayward-cave-b1f",
+    "location": "wayward-cave",
+    "nodeId": "wayward-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "wayward-cave",
+      "pearl": "wayward-cave",
+      "platinum": "wayward-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 115,
+    "name": "ruin-maniac-cave-0-9-different-unown-caught",
+    "location": "ruin-maniac-cave",
+    "nodeId": "ruin-maniac-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "ruin-maniac-cave",
+      "pearl": "ruin-maniac-cave",
+      "platinum": "ruin-maniac-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 116,
+    "name": "ruin-maniac-cave-10-25-different-unown-caught",
+    "location": "ruin-maniac-cave",
+    "nodeId": "ruin-maniac-cave",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "ruin-maniac-cave",
+      "pearl": "ruin-maniac-cave",
+      "platinum": "ruin-maniac-cave"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 117,
+    "name": "maniac-tunnel-26-plus-different-unown-caught",
+    "location": "maniac-tunnel",
+    "nodeId": "maniac-tunnel",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "maniac-tunnel",
+      "pearl": "maniac-tunnel",
+      "platinum": "maniac-tunnel"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 118,
+    "name": "trophy-garden-area",
+    "location": "trophy-garden",
+    "nodeId": "trophy-garden",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "trophy-garden",
+      "pearl": "trophy-garden",
+      "platinum": "trophy-garden"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 119,
+    "name": "iron-island-area",
+    "location": "iron-island",
+    "nodeId": "iron-island",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "iron-island",
+      "pearl": "iron-island",
+      "platinum": "iron-island"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 120,
+    "name": "iron-island-1f",
+    "location": "iron-island",
+    "nodeId": "iron-island",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "iron-island",
+      "pearl": "iron-island",
+      "platinum": "iron-island"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 121,
+    "name": "iron-island-b1f-left",
+    "location": "iron-island",
+    "nodeId": "iron-island",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "iron-island",
+      "pearl": "iron-island",
+      "platinum": "iron-island"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 122,
+    "name": "iron-island-b1f-right",
+    "location": "iron-island",
+    "nodeId": "iron-island",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "iron-island",
+      "pearl": "iron-island",
+      "platinum": "iron-island"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 123,
+    "name": "iron-island-b2f-right",
+    "location": "iron-island",
+    "nodeId": "iron-island",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "iron-island",
+      "pearl": "iron-island",
+      "platinum": "iron-island"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 124,
+    "name": "iron-island-b2f-left",
+    "location": "iron-island",
+    "nodeId": "iron-island",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "iron-island",
+      "pearl": "iron-island",
+      "platinum": "iron-island"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 125,
+    "name": "iron-island-b3f",
+    "location": "iron-island",
+    "nodeId": "iron-island",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "iron-island",
+      "pearl": "iron-island",
+      "platinum": "iron-island"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 126,
+    "name": "old-chateau-entrance",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 127,
+    "name": "old-chateau-dining-room",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 128,
+    "name": "old-chateau-2f-private-room",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 129,
+    "name": "old-chateau-2f",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 130,
+    "name": "old-chateau-2f-leftmost-room",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 131,
+    "name": "old-chateau-2f-left-room",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 132,
+    "name": "old-chateau-2f-middle-room",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 133,
+    "name": "old-chateau-2f-right-room",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 134,
+    "name": "old-chateau-2f-rightmost-room",
+    "location": "old-chateau",
+    "nodeId": "old-chateau",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "old-chateau",
+      "pearl": "old-chateau",
+      "platinum": "old-chateau"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 135,
+    "name": "lake-verity-before-galactic-intervention",
+    "location": "lake-verity",
+    "nodeId": "lake-verity",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lake-verity",
+      "pearl": "lake-verity",
+      "platinum": "lake-verity"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 136,
+    "name": "lake-verity-after-galactic-intervention",
+    "location": "lake-verity",
+    "nodeId": "lake-verity",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lake-verity",
+      "pearl": "lake-verity",
+      "platinum": "lake-verity"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 137,
+    "name": "lake-valor-area",
+    "location": "lake-valor",
+    "nodeId": "lake-valor",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lake-valor",
+      "pearl": "lake-valor",
+      "platinum": "lake-valor"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 138,
+    "name": "lake-acuity-area",
+    "location": "lake-acuity",
+    "nodeId": "lake-acuity",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lake-acuity",
+      "pearl": "lake-acuity",
+      "platinum": "lake-acuity"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 139,
+    "name": "valor-lakefront-area",
+    "location": "valor-lakefront",
+    "nodeId": "valor-lakefront",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "valor-lakefront",
+      "pearl": "valor-lakefront",
+      "platinum": "valor-lakefront"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 140,
+    "name": "acuity-lakefront-area",
+    "location": "acuity-lakefront",
+    "nodeId": "acuity-lakefront",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "acuity-lakefront",
+      "pearl": "acuity-lakefront",
+      "platinum": "acuity-lakefront"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 141,
+    "name": "sinnoh-route-201-area",
+    "location": "sinnoh-route-201",
+    "nodeId": "route-201",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-201",
+      "pearl": "route-201",
+      "platinum": "route-201"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 142,
+    "name": "sinnoh-route-202-area",
+    "location": "sinnoh-route-202",
+    "nodeId": "route-202",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-202",
+      "pearl": "route-202",
+      "platinum": "route-202"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 143,
+    "name": "sinnoh-route-203-area",
+    "location": "sinnoh-route-203",
+    "nodeId": "route-203",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-203",
+      "pearl": "route-203",
+      "platinum": "route-203"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 144,
+    "name": "sinnoh-route-204-south-towards-jubilife-city",
+    "location": "sinnoh-route-204",
+    "nodeId": "route-204",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-204",
+      "pearl": "route-204",
+      "platinum": "route-204"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 145,
+    "name": "sinnoh-route-204-north-towards-floaroma-town",
+    "location": "sinnoh-route-204",
+    "nodeId": "route-204",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-204",
+      "pearl": "route-204",
+      "platinum": "route-204"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 146,
+    "name": "sinnoh-route-205-south-towards-floaroma-town",
+    "location": "sinnoh-route-205",
+    "nodeId": "route-205",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-205",
+      "pearl": "route-205",
+      "platinum": "route-205"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 147,
+    "name": "sinnoh-route-205-east-towards-eterna-city",
+    "location": "sinnoh-route-205",
+    "nodeId": "route-205",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-205",
+      "pearl": "route-205",
+      "platinum": "route-205"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 148,
+    "name": "sinnoh-route-206-area",
+    "location": "sinnoh-route-206",
+    "nodeId": "route-206",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-206",
+      "pearl": "route-206",
+      "platinum": "route-206"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 149,
+    "name": "sinnoh-route-207-area",
+    "location": "sinnoh-route-207",
+    "nodeId": "route-207",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-207",
+      "pearl": "route-207",
+      "platinum": "route-207"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 150,
+    "name": "sinnoh-route-208-area",
+    "location": "sinnoh-route-208",
+    "nodeId": "route-208",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-208",
+      "pearl": "route-208",
+      "platinum": "route-208"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 151,
+    "name": "sinnoh-route-209-area",
+    "location": "sinnoh-route-209",
+    "nodeId": "route-209",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-209",
+      "pearl": "route-209",
+      "platinum": "route-209"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 152,
+    "name": "lost-tower-1f",
+    "location": "lost-tower",
+    "nodeId": "lost-tower",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lost-tower",
+      "pearl": "lost-tower",
+      "platinum": "lost-tower"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 153,
+    "name": "lost-tower-2f",
+    "location": "lost-tower",
+    "nodeId": "lost-tower",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lost-tower",
+      "pearl": "lost-tower",
+      "platinum": "lost-tower"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 154,
+    "name": "lost-tower-3f",
+    "location": "lost-tower",
+    "nodeId": "lost-tower",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lost-tower",
+      "pearl": "lost-tower",
+      "platinum": "lost-tower"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 155,
+    "name": "lost-tower-4f",
+    "location": "lost-tower",
+    "nodeId": "lost-tower",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lost-tower",
+      "pearl": "lost-tower",
+      "platinum": "lost-tower"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 156,
+    "name": "lost-tower-5f",
+    "location": "lost-tower",
+    "nodeId": "lost-tower",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lost-tower",
+      "pearl": "lost-tower",
+      "platinum": "lost-tower"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 157,
+    "name": "sinnoh-route-210-south-towards-solaceon-town",
+    "location": "sinnoh-route-210",
+    "nodeId": "route-210",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-210",
+      "pearl": "route-210",
+      "platinum": "route-210"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 158,
+    "name": "sinnoh-route-210-west-towards-celestic-town",
+    "location": "sinnoh-route-210",
+    "nodeId": "route-210",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-210",
+      "pearl": "route-210",
+      "platinum": "route-210"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 159,
+    "name": "sinnoh-route-211-west-towards-eterna-city",
+    "location": "sinnoh-route-211",
+    "nodeId": "route-211",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-211",
+      "pearl": "route-211",
+      "platinum": "route-211"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 160,
+    "name": "sinnoh-route-211-east-towards-celestic-town",
+    "location": "sinnoh-route-211",
+    "nodeId": "route-211",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-211",
+      "pearl": "route-211",
+      "platinum": "route-211"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 161,
+    "name": "sinnoh-route-212-north-towards-hearthome-city",
+    "location": "sinnoh-route-212",
+    "nodeId": "route-212",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-212",
+      "pearl": "route-212",
+      "platinum": "route-212"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 162,
+    "name": "sinnoh-route-212-east-towards-pastoria-city",
+    "location": "sinnoh-route-212",
+    "nodeId": "route-212",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-212",
+      "pearl": "route-212",
+      "platinum": "route-212"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 163,
+    "name": "sinnoh-route-213-area",
+    "location": "sinnoh-route-213",
+    "nodeId": "route-213",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-213",
+      "pearl": "route-213",
+      "platinum": "route-213"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 164,
+    "name": "sinnoh-route-214-area",
+    "location": "sinnoh-route-214",
+    "nodeId": "route-214",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-214",
+      "pearl": "route-214",
+      "platinum": "route-214"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 165,
+    "name": "sinnoh-route-215-area",
+    "location": "sinnoh-route-215",
+    "nodeId": "route-215",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-215",
+      "pearl": "route-215",
+      "platinum": "route-215"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 166,
+    "name": "sinnoh-route-216-area",
+    "location": "sinnoh-route-216",
+    "nodeId": "route-216",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-216",
+      "pearl": "route-216",
+      "platinum": "route-216"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 167,
+    "name": "sinnoh-route-217-area",
+    "location": "sinnoh-route-217",
+    "nodeId": "route-217",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-217",
+      "pearl": "route-217",
+      "platinum": "route-217"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 168,
+    "name": "sinnoh-route-218-area",
+    "location": "sinnoh-route-218",
+    "nodeId": "route-218",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-218",
+      "pearl": "route-218",
+      "platinum": "route-218"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 169,
+    "name": "sinnoh-route-219-area",
+    "location": "sinnoh-route-219",
+    "nodeId": "route-219",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-219",
+      "pearl": "route-219",
+      "platinum": "route-219"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 170,
+    "name": "sinnoh-route-221-area",
+    "location": "sinnoh-route-221",
+    "nodeId": "route-221",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-221",
+      "pearl": "route-221",
+      "platinum": "route-221"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 171,
+    "name": "sinnoh-route-222-area",
+    "location": "sinnoh-route-222",
+    "nodeId": "route-222",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-222",
+      "pearl": "route-222",
+      "platinum": "route-222"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 172,
+    "name": "sinnoh-route-224-area",
+    "location": "sinnoh-route-224",
+    "nodeId": "route-224",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-224",
+      "pearl": "route-224",
+      "platinum": "route-224"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 173,
+    "name": "sinnoh-route-225-area",
+    "location": "sinnoh-route-225",
+    "nodeId": "route-225",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-225",
+      "pearl": "route-225",
+      "platinum": "route-225"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 174,
+    "name": "sinnoh-route-227-area",
+    "location": "sinnoh-route-227",
+    "nodeId": "route-227",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-227",
+      "pearl": "route-227",
+      "platinum": "route-227"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 175,
+    "name": "sinnoh-route-228-area",
+    "location": "sinnoh-route-228",
+    "nodeId": "route-228",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-228",
+      "pearl": "route-228",
+      "platinum": "route-228"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 176,
+    "name": "sinnoh-route-229-area",
+    "location": "sinnoh-route-229",
+    "nodeId": "route-229",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-229",
+      "pearl": "route-229",
+      "platinum": "route-229"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 177,
+    "name": "twinleaf-town-area",
+    "location": "twinleaf-town",
+    "nodeId": "twinleaf-town",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "twinleaf-town",
+      "pearl": "twinleaf-town",
+      "platinum": "twinleaf-town"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 178,
+    "name": "celestic-town-area",
+    "location": "celestic-town",
+    "nodeId": "celestic-town",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "celestic-town",
+      "pearl": "celestic-town",
+      "platinum": "celestic-town"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 179,
+    "name": "resort-area-area",
+    "location": "resort-area",
+    "nodeId": "resort-area",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "resort-area",
+      "pearl": "resort-area",
+      "platinum": "resort-area"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 180,
+    "name": "sinnoh-sea-route-220-area",
+    "location": "sinnoh-sea-route-220",
+    "nodeId": "route-220",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-220",
+      "pearl": "route-220",
+      "platinum": "route-220"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 181,
+    "name": "sinnoh-sea-route-223-area",
+    "location": "sinnoh-sea-route-223",
+    "nodeId": "route-223",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-223",
+      "pearl": "route-223",
+      "platinum": "route-223"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 182,
+    "name": "sinnoh-sea-route-226-area",
+    "location": "sinnoh-sea-route-226",
+    "nodeId": "route-226",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-226",
+      "pearl": "route-226",
+      "platinum": "route-226"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 183,
+    "name": "sinnoh-sea-route-230-area",
+    "location": "sinnoh-sea-route-230",
+    "nodeId": "route-230",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-230",
+      "pearl": "route-230",
+      "platinum": "route-230"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 184,
+    "name": "new-bark-town-area",
+    "location": "new-bark-town",
+    "nodeId": "new-bark-town",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "new-bark-town",
+      "soulsilver": "new-bark-town"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 185,
+    "name": "johto-route-29-area",
+    "location": "johto-route-29",
+    "nodeId": "route-29",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-29",
+      "soulsilver": "route-29"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 186,
+    "name": "cherrygrove-city-area",
+    "location": "cherrygrove-city",
+    "nodeId": "cherrygrove-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cherrygrove-city",
+      "soulsilver": "cherrygrove-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 187,
+    "name": "johto-route-30-area",
+    "location": "johto-route-30",
+    "nodeId": "route-30",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-30",
+      "soulsilver": "route-30"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 188,
+    "name": "johto-route-31-area",
+    "location": "johto-route-31",
+    "nodeId": "route-31",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-31",
+      "soulsilver": "route-31"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 189,
+    "name": "violet-city-area",
+    "location": "violet-city",
+    "nodeId": "violet-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "violet-city",
+      "soulsilver": "violet-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 190,
+    "name": "sprout-tower-2f",
+    "location": "sprout-tower",
+    "nodeId": "sprout-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "sprout-tower",
+      "soulsilver": "sprout-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 191,
+    "name": "sprout-tower-3f",
+    "location": "sprout-tower",
+    "nodeId": "sprout-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "sprout-tower",
+      "soulsilver": "sprout-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 192,
+    "name": "johto-route-32-area",
+    "location": "johto-route-32",
+    "nodeId": "route-32",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-32",
+      "soulsilver": "route-32"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 193,
+    "name": "ruins-of-alph-outside",
+    "location": "ruins-of-alph",
+    "nodeId": "ruins-of-alph",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ruins-of-alph",
+      "soulsilver": "ruins-of-alph"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 194,
+    "name": "ruins-of-alph-interior-a",
+    "location": "ruins-of-alph",
+    "nodeId": "ruins-of-alph",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ruins-of-alph",
+      "soulsilver": "ruins-of-alph"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 195,
+    "name": "ruins-of-alph-interior-b",
+    "location": "ruins-of-alph",
+    "nodeId": "ruins-of-alph",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ruins-of-alph",
+      "soulsilver": "ruins-of-alph"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 196,
+    "name": "ruins-of-alph-interior-c",
+    "location": "ruins-of-alph",
+    "nodeId": "ruins-of-alph",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ruins-of-alph",
+      "soulsilver": "ruins-of-alph"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 197,
+    "name": "ruins-of-alph-interior-d",
+    "location": "ruins-of-alph",
+    "nodeId": "ruins-of-alph",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ruins-of-alph",
+      "soulsilver": "ruins-of-alph"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 198,
+    "name": "union-cave-1f",
+    "location": "union-cave",
+    "nodeId": "union-cave",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "union-cave",
+      "soulsilver": "union-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 199,
+    "name": "union-cave-b1f",
+    "location": "union-cave",
+    "nodeId": "union-cave",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "union-cave",
+      "soulsilver": "union-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 200,
+    "name": "union-cave-b2f",
+    "location": "union-cave",
+    "nodeId": "union-cave",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "union-cave",
+      "soulsilver": "union-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 201,
+    "name": "johto-route-33-area",
+    "location": "johto-route-33",
+    "nodeId": "route-33",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-33",
+      "soulsilver": "route-33"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 202,
+    "name": "slowpoke-well-1f",
+    "location": "slowpoke-well",
+    "nodeId": "slowpoke-well",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "slowpoke-well",
+      "soulsilver": "slowpoke-well"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 203,
+    "name": "slowpoke-well-b1f",
+    "location": "slowpoke-well",
+    "nodeId": "slowpoke-well",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "slowpoke-well",
+      "soulsilver": "slowpoke-well"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 204,
+    "name": "ilex-forest-area",
+    "location": "ilex-forest",
+    "nodeId": "ilex-forest",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ilex-forest",
+      "soulsilver": "ilex-forest"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 205,
+    "name": "johto-route-34-area",
+    "location": "johto-route-34",
+    "nodeId": "route-34",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-34",
+      "soulsilver": "route-34"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 206,
+    "name": "johto-route-35-area",
+    "location": "johto-route-35",
+    "nodeId": "route-35",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-35",
+      "soulsilver": "route-35"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 207,
+    "name": "national-park-area",
+    "location": "national-park",
+    "nodeId": "national-park",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "national-park",
+      "soulsilver": "national-park"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 208,
+    "name": "unknown-all-bugs-area",
+    "location": "unknown-all-bugs",
+    "nodeId": "unused-encounter-table",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "unused-encounter-table",
+      "soulsilver": "unused-encounter-table"
+    },
+    "excludedFromNormalViews": true,
+    "playableGames": []
+  },
+  {
+    "id": 209,
+    "name": "johto-route-36-area",
+    "location": "johto-route-36",
+    "nodeId": "route-36",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-36",
+      "soulsilver": "route-36"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 210,
+    "name": "johto-route-37-area",
+    "location": "johto-route-37",
+    "nodeId": "route-37",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-37",
+      "soulsilver": "route-37"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 211,
+    "name": "ecruteak-city-area",
+    "location": "ecruteak-city",
+    "nodeId": "ecruteak-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ecruteak-city",
+      "soulsilver": "ecruteak-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 212,
+    "name": "burned-tower-1f",
+    "location": "burned-tower",
+    "nodeId": "burned-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "burned-tower",
+      "soulsilver": "burned-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 213,
+    "name": "burned-tower-b1f",
+    "location": "burned-tower",
+    "nodeId": "burned-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "burned-tower",
+      "soulsilver": "burned-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 214,
+    "name": "bell-tower-2f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 215,
+    "name": "bell-tower-3f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 216,
+    "name": "bell-tower-4f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 217,
+    "name": "bell-tower-5f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 218,
+    "name": "bell-tower-6f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 219,
+    "name": "bell-tower-7f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 220,
+    "name": "bell-tower-8f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 221,
+    "name": "bell-tower-9f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 222,
+    "name": "johto-route-38-area",
+    "location": "johto-route-38",
+    "nodeId": "route-38",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-38",
+      "soulsilver": "route-38"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 223,
+    "name": "johto-route-39-area",
+    "location": "johto-route-39",
+    "nodeId": "route-39",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-39",
+      "soulsilver": "route-39"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 224,
+    "name": "olivine-city-area",
+    "location": "olivine-city",
+    "nodeId": "olivine-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "olivine-city",
+      "soulsilver": "olivine-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 225,
+    "name": "johto-sea-route-40-area",
+    "location": "johto-sea-route-40",
+    "nodeId": "route-40",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-40",
+      "soulsilver": "route-40"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 226,
+    "name": "johto-sea-route-41-area",
+    "location": "johto-sea-route-41",
+    "nodeId": "route-41",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-41",
+      "soulsilver": "route-41"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 227,
+    "name": "whirl-islands-1f",
+    "location": "whirl-islands",
+    "nodeId": "whirl-islands",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "whirl-islands",
+      "soulsilver": "whirl-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 228,
+    "name": "whirl-islands-b1f",
+    "location": "whirl-islands",
+    "nodeId": "whirl-islands",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "whirl-islands",
+      "soulsilver": "whirl-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 230,
+    "name": "whirl-islands-b2f",
+    "location": "whirl-islands",
+    "nodeId": "whirl-islands",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "whirl-islands",
+      "soulsilver": "whirl-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 232,
+    "name": "whirl-islands-b3f",
+    "location": "whirl-islands",
+    "nodeId": "whirl-islands",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "whirl-islands",
+      "soulsilver": "whirl-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 235,
+    "name": "cianwood-city-area",
+    "location": "cianwood-city",
+    "nodeId": "cianwood-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cianwood-city",
+      "soulsilver": "cianwood-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 236,
+    "name": "johto-route-42-area",
+    "location": "johto-route-42",
+    "nodeId": "route-42",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-42",
+      "soulsilver": "route-42"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 237,
+    "name": "mt-mortar-1f",
+    "location": "mt-mortar",
+    "nodeId": "mt-mortar",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-mortar",
+      "soulsilver": "mt-mortar"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 238,
+    "name": "mt-mortar-lower-cave",
+    "location": "mt-mortar",
+    "nodeId": "mt-mortar",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-mortar",
+      "soulsilver": "mt-mortar"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 239,
+    "name": "mt-mortar-upper-cave",
+    "location": "mt-mortar",
+    "nodeId": "mt-mortar",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-mortar",
+      "soulsilver": "mt-mortar"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 240,
+    "name": "mt-mortar-b1f",
+    "location": "mt-mortar",
+    "nodeId": "mt-mortar",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-mortar",
+      "soulsilver": "mt-mortar"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 241,
+    "name": "johto-route-43-area",
+    "location": "johto-route-43",
+    "nodeId": "route-43",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-43",
+      "soulsilver": "route-43"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 242,
+    "name": "lake-of-rage-area",
+    "location": "lake-of-rage",
+    "nodeId": "lake-of-rage",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "lake-of-rage",
+      "soulsilver": "lake-of-rage"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 243,
+    "name": "johto-route-44-area",
+    "location": "johto-route-44",
+    "nodeId": "route-44",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-44",
+      "soulsilver": "route-44"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 244,
+    "name": "ice-path-1f",
+    "location": "ice-path",
+    "nodeId": "ice-path",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ice-path",
+      "soulsilver": "ice-path"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 245,
+    "name": "ice-path-b1f",
+    "location": "ice-path",
+    "nodeId": "ice-path",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ice-path",
+      "soulsilver": "ice-path"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 246,
+    "name": "ice-path-b2f",
+    "location": "ice-path",
+    "nodeId": "ice-path",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ice-path",
+      "soulsilver": "ice-path"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 247,
+    "name": "ice-path-b3f",
+    "location": "ice-path",
+    "nodeId": "ice-path",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "ice-path",
+      "soulsilver": "ice-path"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 249,
+    "name": "blackthorn-city-area",
+    "location": "blackthorn-city",
+    "nodeId": "blackthorn-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "blackthorn-city",
+      "soulsilver": "blackthorn-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 250,
+    "name": "dragons-den-area",
+    "location": "dragons-den",
+    "nodeId": "dragons-den",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "dragons-den",
+      "soulsilver": "dragons-den"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 251,
+    "name": "johto-route-45-area",
+    "location": "johto-route-45",
+    "nodeId": "route-45",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-45",
+      "soulsilver": "route-45"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 252,
+    "name": "johto-route-46-area",
+    "location": "johto-route-46",
+    "nodeId": "route-46",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-46",
+      "soulsilver": "route-46"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 253,
+    "name": "dark-cave-violet-city-entrance",
+    "location": "dark-cave",
+    "nodeId": "dark-cave",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "dark-cave",
+      "soulsilver": "dark-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 254,
+    "name": "dark-cave-blackthorn-city-entrance",
+    "location": "dark-cave",
+    "nodeId": "dark-cave",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "dark-cave",
+      "soulsilver": "dark-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 255,
+    "name": "johto-route-47-area",
+    "location": "johto-route-47",
+    "nodeId": "route-47",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-47",
+      "soulsilver": "route-47"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 256,
+    "name": "mt-moon-mt-moon-square",
+    "location": "mt-moon",
+    "nodeId": "mt-moon",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-moon",
+      "soulsilver": "mt-moon"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 257,
+    "name": "unknown-all-poliwag-area",
+    "location": "unknown-all-poliwag",
+    "nodeId": "unused-encounter-table",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "unused-encounter-table",
+      "soulsilver": "unused-encounter-table"
+    },
+    "excludedFromNormalViews": true,
+    "playableGames": []
+  },
+  {
+    "id": 258,
+    "name": "seafoam-islands-1f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "seafoam-islands",
+      "soulsilver": "seafoam-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 259,
+    "name": "seafoam-islands-b1f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "seafoam-islands",
+      "soulsilver": "seafoam-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 260,
+    "name": "seafoam-islands-b2f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "seafoam-islands",
+      "soulsilver": "seafoam-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 261,
+    "name": "seafoam-islands-b3f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "seafoam-islands",
+      "soulsilver": "seafoam-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 262,
+    "name": "seafoam-islands-b4f",
+    "location": "seafoam-islands",
+    "nodeId": "seafoam-islands",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "seafoam-islands",
+      "soulsilver": "seafoam-islands"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 263,
+    "name": "mt-silver-2f",
+    "location": "mt-silver",
+    "nodeId": "mt-silver",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-silver",
+      "soulsilver": "mt-silver"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 264,
+    "name": "mt-silver-1f-top",
+    "location": "mt-silver",
+    "nodeId": "mt-silver",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-silver",
+      "soulsilver": "mt-silver"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 265,
+    "name": "mt-silver-4f",
+    "location": "mt-silver",
+    "nodeId": "mt-silver",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-silver",
+      "soulsilver": "mt-silver"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 266,
+    "name": "johto-route-47-cave-gate",
+    "location": "johto-route-47",
+    "nodeId": "route-47",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-47",
+      "soulsilver": "route-47"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 267,
+    "name": "johto-route-47-inside-cave",
+    "location": "johto-route-47",
+    "nodeId": "route-47",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-47",
+      "soulsilver": "route-47"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 268,
+    "name": "bell-tower-10f",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 269,
+    "name": "mt-silver-outside",
+    "location": "mt-silver",
+    "nodeId": "mt-silver",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-silver",
+      "soulsilver": "mt-silver"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 270,
+    "name": "mt-silver-1f",
+    "location": "mt-silver",
+    "nodeId": "mt-silver",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-silver",
+      "soulsilver": "mt-silver"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 271,
+    "name": "mt-silver-mountainside",
+    "location": "mt-silver",
+    "nodeId": "mt-silver",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-silver",
+      "soulsilver": "mt-silver"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 272,
+    "name": "mt-silver-3f",
+    "location": "mt-silver",
+    "nodeId": "mt-silver",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-silver",
+      "soulsilver": "mt-silver"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 273,
+    "name": "mt-silver-top",
+    "location": "mt-silver",
+    "nodeId": "mt-silver",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-silver",
+      "soulsilver": "mt-silver"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 275,
+    "name": "unknown-all-rattata-area",
+    "location": "unknown-all-rattata",
+    "nodeId": "unused-encounter-table",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "unused-encounter-table",
+      "soulsilver": "unused-encounter-table"
+    },
+    "excludedFromNormalViews": true,
+    "playableGames": []
+  },
+  {
+    "id": 276,
+    "name": "kanto-route-12-area",
+    "location": "kanto-route-12",
+    "nodeId": "route-12",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-12",
+      "soulsilver": "route-12"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 277,
+    "name": "kanto-sea-route-19-area",
+    "location": "kanto-sea-route-19",
+    "nodeId": "route-19",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-19",
+      "soulsilver": "route-19"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 278,
+    "name": "kanto-sea-route-20-area",
+    "location": "kanto-sea-route-20",
+    "nodeId": "route-20",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-20",
+      "soulsilver": "route-20"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 279,
+    "name": "cinnabar-island-area",
+    "location": "cinnabar-island",
+    "nodeId": "cinnabar-island",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cinnabar-island",
+      "soulsilver": "cinnabar-island"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 280,
+    "name": "viridian-city-area",
+    "location": "viridian-city",
+    "nodeId": "viridian-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "viridian-city",
+      "soulsilver": "viridian-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 281,
+    "name": "cerulean-city-area",
+    "location": "cerulean-city",
+    "nodeId": "cerulean-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cerulean-city",
+      "soulsilver": "cerulean-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 282,
+    "name": "vermilion-city-area",
+    "location": "vermilion-city",
+    "nodeId": "vermilion-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "vermilion-city",
+      "soulsilver": "vermilion-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 283,
+    "name": "celadon-city-area",
+    "location": "celadon-city",
+    "nodeId": "celadon-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "celadon-city",
+      "soulsilver": "celadon-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 284,
+    "name": "fuchsia-city-area",
+    "location": "fuchsia-city",
+    "nodeId": "fuchsia-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "fuchsia-city",
+      "soulsilver": "fuchsia-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 285,
+    "name": "pallet-town-area",
+    "location": "pallet-town",
+    "nodeId": "pallet-town",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "pallet-town",
+      "soulsilver": "pallet-town"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 286,
+    "name": "johto-route-48-area",
+    "location": "johto-route-48",
+    "nodeId": "route-48",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-48",
+      "soulsilver": "route-48"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 287,
+    "name": "kanto-route-26-area",
+    "location": "kanto-route-26",
+    "nodeId": "route-26",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-26",
+      "soulsilver": "route-26"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 288,
+    "name": "kanto-route-27-area",
+    "location": "kanto-route-27",
+    "nodeId": "route-27",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-27",
+      "soulsilver": "route-27"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 289,
+    "name": "kanto-route-28-area",
+    "location": "kanto-route-28",
+    "nodeId": "route-28",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-28",
+      "soulsilver": "route-28"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 290,
+    "name": "mt-moon-1f",
+    "location": "mt-moon",
+    "nodeId": "mt-moon",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-moon",
+      "soulsilver": "mt-moon"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 291,
+    "name": "mt-moon-2f",
+    "location": "mt-moon",
+    "nodeId": "mt-moon",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "mt-moon",
+      "soulsilver": "mt-moon"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 292,
+    "name": "rock-tunnel-1f",
+    "location": "rock-tunnel",
+    "nodeId": "rock-tunnel",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "rock-tunnel",
+      "soulsilver": "rock-tunnel"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 293,
+    "name": "rock-tunnel-b1f",
+    "location": "rock-tunnel",
+    "nodeId": "rock-tunnel",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "rock-tunnel",
+      "soulsilver": "rock-tunnel"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 294,
+    "name": "kanto-victory-road-1-1f",
+    "location": "kanto-victory-road-1",
+    "nodeId": "victory-road",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "victory-road",
+      "soulsilver": "victory-road"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 295,
+    "name": "kanto-route-1-area",
+    "location": "kanto-route-1",
+    "nodeId": "route-1",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-1",
+      "soulsilver": "route-1"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 296,
+    "name": "kanto-route-2-south-towards-viridian-city",
+    "location": "kanto-route-2",
+    "nodeId": "route-2",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-2",
+      "soulsilver": "route-2"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 297,
+    "name": "kanto-route-3-area",
+    "location": "kanto-route-3",
+    "nodeId": "route-3",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-3",
+      "soulsilver": "route-3"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 298,
+    "name": "kanto-route-4-area",
+    "location": "kanto-route-4",
+    "nodeId": "route-4",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-4",
+      "soulsilver": "route-4"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 299,
+    "name": "kanto-route-5-area",
+    "location": "kanto-route-5",
+    "nodeId": "route-5",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-5",
+      "soulsilver": "route-5"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 300,
+    "name": "kanto-route-6-area",
+    "location": "kanto-route-6",
+    "nodeId": "route-6",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-6",
+      "soulsilver": "route-6"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 301,
+    "name": "kanto-route-7-area",
+    "location": "kanto-route-7",
+    "nodeId": "route-7",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-7",
+      "soulsilver": "route-7"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 302,
+    "name": "kanto-route-8-area",
+    "location": "kanto-route-8",
+    "nodeId": "route-8",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-8",
+      "soulsilver": "route-8"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 303,
+    "name": "kanto-route-9-area",
+    "location": "kanto-route-9",
+    "nodeId": "route-9",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-9",
+      "soulsilver": "route-9"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 304,
+    "name": "kanto-route-10-area",
+    "location": "kanto-route-10",
+    "nodeId": "route-10",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-10",
+      "soulsilver": "route-10"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 305,
+    "name": "kanto-route-11-area",
+    "location": "kanto-route-11",
+    "nodeId": "route-11",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-11",
+      "soulsilver": "route-11"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 306,
+    "name": "kanto-route-13-area",
+    "location": "kanto-route-13",
+    "nodeId": "route-13",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-13",
+      "soulsilver": "route-13"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 307,
+    "name": "kanto-route-14-area",
+    "location": "kanto-route-14",
+    "nodeId": "route-14",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-14",
+      "soulsilver": "route-14"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 308,
+    "name": "kanto-route-15-area",
+    "location": "kanto-route-15",
+    "nodeId": "route-15",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-15",
+      "soulsilver": "route-15"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 309,
+    "name": "kanto-route-16-area",
+    "location": "kanto-route-16",
+    "nodeId": "route-16",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-16",
+      "soulsilver": "route-16"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 310,
+    "name": "kanto-route-17-area",
+    "location": "kanto-route-17",
+    "nodeId": "route-17",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-17",
+      "soulsilver": "route-17"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 311,
+    "name": "kanto-route-18-area",
+    "location": "kanto-route-18",
+    "nodeId": "route-18",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-18",
+      "soulsilver": "route-18"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 312,
+    "name": "kanto-sea-route-21-area",
+    "location": "kanto-sea-route-21",
+    "nodeId": "route-21",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-21",
+      "soulsilver": "route-21"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 313,
+    "name": "kanto-route-22-area",
+    "location": "kanto-route-22",
+    "nodeId": "route-22",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-22",
+      "soulsilver": "route-22"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 314,
+    "name": "kanto-route-24-area",
+    "location": "kanto-route-24",
+    "nodeId": "route-24",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-24",
+      "soulsilver": "route-24"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 315,
+    "name": "kanto-route-25-area",
+    "location": "kanto-route-25",
+    "nodeId": "route-25",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-25",
+      "soulsilver": "route-25"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 316,
+    "name": "tohjo-falls-area",
+    "location": "tohjo-falls",
+    "nodeId": "tohjo-falls",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tohjo-falls",
+      "soulsilver": "tohjo-falls"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 317,
+    "name": "digletts-cave-area",
+    "location": "digletts-cave",
+    "nodeId": "digletts-cave",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "digletts-cave",
+      "soulsilver": "digletts-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 318,
+    "name": "kanto-victory-road-1-2f",
+    "location": "kanto-victory-road-1",
+    "nodeId": "victory-road",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "victory-road",
+      "soulsilver": "victory-road"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 319,
+    "name": "kanto-victory-road-1-3f",
+    "location": "kanto-victory-road-1",
+    "nodeId": "victory-road",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "victory-road",
+      "soulsilver": "victory-road"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 320,
+    "name": "kanto-route-2-north-towards-pewter-city",
+    "location": "kanto-route-2",
+    "nodeId": "route-2",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "route-2",
+      "soulsilver": "route-2"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 321,
+    "name": "viridian-forest-area",
+    "location": "viridian-forest",
+    "nodeId": "viridian-forest",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "viridian-forest",
+      "soulsilver": "viridian-forest"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 323,
+    "name": "cerulean-cave-1f",
+    "location": "cerulean-cave",
+    "nodeId": "cerulean-cave",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cerulean-cave",
+      "soulsilver": "cerulean-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 324,
+    "name": "cerulean-cave-2f",
+    "location": "cerulean-cave",
+    "nodeId": "cerulean-cave",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cerulean-cave",
+      "soulsilver": "cerulean-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 325,
+    "name": "cerulean-cave-b1f",
+    "location": "cerulean-cave",
+    "nodeId": "cerulean-cave",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cerulean-cave",
+      "soulsilver": "cerulean-cave"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 330,
+    "name": "kanto-power-plant-area",
+    "location": "kanto-power-plant",
+    "nodeId": "power-plant",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "power-plant",
+      "soulsilver": "power-plant"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 349,
+    "name": "vermilion-city-ss-anne-dock",
+    "location": "vermilion-city",
+    "nodeId": "vermilion-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "vermilion-city",
+      "soulsilver": "vermilion-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 765,
+    "name": "goldenrod-city-north-gate",
+    "location": "goldenrod-city",
+    "nodeId": "goldenrod-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "goldenrod-city",
+      "soulsilver": "goldenrod-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 766,
+    "name": "goldenrod-city-bills-house",
+    "location": "goldenrod-city",
+    "nodeId": "goldenrod-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "goldenrod-city",
+      "soulsilver": "goldenrod-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 771,
+    "name": "hearthome-city-area",
+    "location": "hearthome-city",
+    "nodeId": "hearthome-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "hearthome-city",
+      "pearl": "hearthome-city",
+      "platinum": "hearthome-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 772,
+    "name": "veilstone-city-area",
+    "location": "veilstone-city",
+    "nodeId": "veilstone-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "platinum"
+    ],
+    "regionByGame": {
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "platinum": "veilstone-city"
+    },
+    "playableGames": [
+      "platinum"
+    ]
+  },
+  {
+    "id": 773,
+    "name": "cianwood-city-kirks-house",
+    "location": "cianwood-city",
+    "nodeId": "cianwood-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cianwood-city",
+      "soulsilver": "cianwood-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 788,
+    "name": "eterna-city-west-gate",
+    "location": "eterna-city",
+    "nodeId": "eterna-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "platinum"
+    ],
+    "regionByGame": {
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "platinum": "eterna-city"
+    },
+    "playableGames": [
+      "platinum"
+    ]
+  },
+  {
+    "id": 789,
+    "name": "hearthome-city-west-gate",
+    "location": "hearthome-city",
+    "nodeId": "hearthome-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "hearthome-city",
+      "pearl": "hearthome-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl"
+    ]
+  },
+  {
+    "id": 790,
+    "name": "violet-city-poke-mart",
+    "location": "violet-city",
+    "nodeId": "violet-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "violet-city",
+      "soulsilver": "violet-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 791,
+    "name": "violet-city-pokemon-center",
+    "location": "violet-city",
+    "nodeId": "violet-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "violet-city",
+      "soulsilver": "violet-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 793,
+    "name": "bell-tower-roof",
+    "location": "bell-tower",
+    "nodeId": "tin-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "tin-tower",
+      "soulsilver": "tin-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 795,
+    "name": "roaming-johto-area",
+    "location": "roaming-johto",
+    "nodeId": "roaming-johto-area",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "roaming-johto-area",
+      "soulsilver": "roaming-johto-area"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 797,
+    "name": "roaming-sinnoh-area",
+    "location": "roaming-sinnoh",
+    "nodeId": "roaming-sinnoh-area",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "roaming-sinnoh-area",
+      "pearl": "roaming-sinnoh-area",
+      "platinum": "roaming-sinnoh-area"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 798,
+    "name": "azalea-town-area",
+    "location": "azalea-town",
+    "nodeId": "azalea-town",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "azalea-town",
+      "soulsilver": "azalea-town"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 813,
+    "name": "johto-safari-zone-peak",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 814,
+    "name": "johto-safari-zone-desert",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 815,
+    "name": "johto-safari-zone-plains",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 816,
+    "name": "johto-safari-zone-meadow",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 817,
+    "name": "johto-safari-zone-forest",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 818,
+    "name": "johto-safari-zone-swamp",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 819,
+    "name": "johto-safari-zone-marshland",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 820,
+    "name": "johto-safari-zone-mountain",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 821,
+    "name": "johto-safari-zone-rocky-beach",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 822,
+    "name": "johto-safari-zone-wasteland",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 823,
+    "name": "johto-safari-zone-savannah",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 824,
+    "name": "johto-safari-zone-wetland",
+    "location": "johto-safari-zone",
+    "nodeId": "johto-safari-zone",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-safari-zone",
+      "soulsilver": "johto-safari-zone"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 826,
+    "name": "embedded-tower-kyogre-room",
+    "location": "embedded-tower",
+    "nodeId": "embedded-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold"
+    ],
+    "regionByGame": {
+      "heartgold": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "embedded-tower"
+    },
+    "playableGames": [
+      "heartgold"
+    ]
+  },
+  {
+    "id": 827,
+    "name": "embedded-tower-groundon-room",
+    "location": "embedded-tower",
+    "nodeId": "embedded-tower",
+    "region": "johto",
+    "sourceGames": [
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "soulsilver": "embedded-tower"
+    },
+    "playableGames": [
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 828,
+    "name": "embedded-tower-rayquaza-room",
+    "location": "embedded-tower",
+    "nodeId": "embedded-tower",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "embedded-tower",
+      "soulsilver": "embedded-tower"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 829,
+    "name": "lake-acuity-cavern",
+    "location": "lake-acuity",
+    "nodeId": "lake-acuity",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lake-acuity",
+      "pearl": "lake-acuity",
+      "platinum": "lake-acuity"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 830,
+    "name": "lake-valor-cavern",
+    "location": "lake-valor",
+    "nodeId": "lake-valor",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "lake-valor",
+      "pearl": "lake-valor",
+      "platinum": "lake-valor"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 831,
+    "name": "spear-pillar-area",
+    "location": "spear-pillar",
+    "nodeId": "spear-pillar",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "spear-pillar",
+      "pearl": "spear-pillar",
+      "platinum": "spear-pillar"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 835,
+    "name": "saffron-city-silph-co",
+    "location": "saffron-city",
+    "nodeId": "saffron-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "saffron-city",
+      "soulsilver": "saffron-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 836,
+    "name": "cianwood-city-pokemon-center",
+    "location": "cianwood-city",
+    "nodeId": "cianwood-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "cianwood-city",
+      "soulsilver": "cianwood-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 837,
+    "name": "stark-mountain-heatran-chamber",
+    "location": "stark-mountain",
+    "nodeId": "stark-mountain",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "stark-mountain",
+      "pearl": "stark-mountain",
+      "platinum": "stark-mountain"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 838,
+    "name": "newmoon-island-area",
+    "location": "newmoon-island",
+    "nodeId": "newmoon-island",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "newmoon-island",
+      "pearl": "newmoon-island",
+      "platinum": "newmoon-island"
+    },
+    "playableGames": [
+      "platinum"
+    ]
+  },
+  {
+    "id": 839,
+    "name": "flower-paradise-area",
+    "location": "flower-paradise",
+    "nodeId": "flower-paradise",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "flower-paradise",
+      "pearl": "flower-paradise",
+      "platinum": "flower-paradise"
+    },
+    "playableGames": [
+      "platinum"
+    ]
+  },
+  {
+    "id": 840,
+    "name": "sinnoh-hall-of-origin-1-area",
+    "location": "sinnoh-hall-of-origin-1",
+    "nodeId": "hall-of-origin",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "hall-of-origin",
+      "pearl": "hall-of-origin",
+      "platinum": "hall-of-origin"
+    },
+    "excludedFromNormalViews": true,
+    "playableGames": []
+  },
+  {
+    "id": 841,
+    "name": "team-rocket-hq-area",
+    "location": "team-rocket-hq",
+    "nodeId": "team-rocket-hq",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "team-rocket-hq",
+      "soulsilver": "team-rocket-hq"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 842,
+    "name": "sinjoh-ruins-area",
+    "location": "sinjoh-ruins",
+    "nodeId": "sinjoh-ruins",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "sinjoh-ruins",
+      "soulsilver": "sinjoh-ruins"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1200,
+    "name": "pewter-city-area",
+    "location": "pewter-city",
+    "nodeId": "pewter-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "pewter-city",
+      "soulsilver": "pewter-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1213,
+    "name": "sinnoh-pokemart-area",
+    "location": "sinnoh-pokemart",
+    "nodeId": "sinnoh-pokemart",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "sinnoh-pokemart",
+      "pearl": "sinnoh-pokemart",
+      "platinum": "sinnoh-pokemart"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 1214,
+    "name": "johto-pokemart-area",
+    "location": "johto-pokemart",
+    "nodeId": "johto-pokemart",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "johto-pokemart",
+      "soulsilver": "johto-pokemart"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1300,
+    "name": "celadon-city-prize-corner",
+    "location": "celadon-city",
+    "nodeId": "celadon-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "celadon-city",
+      "soulsilver": "celadon-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1301,
+    "name": "goldenrod-city-game-corner",
+    "location": "goldenrod-city",
+    "nodeId": "goldenrod-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "goldenrod-city",
+      "soulsilver": "goldenrod-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1304,
+    "name": "goldenrod-city-department-store-5f",
+    "location": "goldenrod-city",
+    "nodeId": "goldenrod-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "goldenrod-city",
+      "soulsilver": "goldenrod-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1360,
+    "name": "oreburgh-city-oreburgh-mining-museum",
+    "location": "oreburgh-city",
+    "nodeId": "oreburgh-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "oreburgh-city",
+      "pearl": "oreburgh-city",
+      "platinum": "oreburgh-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 1361,
+    "name": "pewter-city-pewter-museum-of-science",
+    "location": "pewter-city",
+    "nodeId": "pewter-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "pewter-city",
+      "soulsilver": "pewter-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1362,
+    "name": "floaroma-meadow-area",
+    "location": "floaroma-meadow",
+    "nodeId": "floaroma-meadow",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "floaroma-meadow",
+      "pearl": "floaroma-meadow",
+      "platinum": "floaroma-meadow"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 1363,
+    "name": "safari-zone-gate-area",
+    "location": "safari-zone-gate",
+    "nodeId": "safari-zone-gate",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "safari-zone-gate",
+      "soulsilver": "safari-zone-gate"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1379,
+    "name": "distortion-world-area",
+    "location": "distortion-world",
+    "nodeId": "distortion-world",
+    "region": "sinnoh",
+    "sourceGames": [
+      "platinum"
+    ],
+    "regionByGame": {
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "platinum": "distortion-world"
+    },
+    "playableGames": [
+      "platinum"
+    ]
+  },
+  {
+    "id": 1660,
+    "name": "oreburgh-city-north-west-house",
+    "location": "oreburgh-city",
+    "nodeId": "oreburgh-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "oreburgh-city",
+      "pearl": "oreburgh-city",
+      "platinum": "oreburgh-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 1661,
+    "name": "eterna-city-eterna-condominiums",
+    "location": "eterna-city",
+    "nodeId": "eterna-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "eterna-city",
+      "pearl": "eterna-city",
+      "platinum": "eterna-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 1662,
+    "name": "snowpoint-city-north-west-house",
+    "location": "snowpoint-city",
+    "nodeId": "snowpoint-city",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "snowpoint-city",
+      "pearl": "snowpoint-city",
+      "platinum": "snowpoint-city"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 1663,
+    "name": "sinnoh-sea-route-226-island-house",
+    "location": "sinnoh-sea-route-226",
+    "nodeId": "route-226",
+    "region": "sinnoh",
+    "sourceGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ],
+    "regionByGame": {
+      "diamond": "sinnoh",
+      "pearl": "sinnoh",
+      "platinum": "sinnoh"
+    },
+    "nodeIdByGame": {
+      "diamond": "route-226",
+      "pearl": "route-226",
+      "platinum": "route-226"
+    },
+    "playableGames": [
+      "diamond",
+      "pearl",
+      "platinum"
+    ]
+  },
+  {
+    "id": 1664,
+    "name": "saffron-city-magnet-train-station",
+    "location": "saffron-city",
+    "nodeId": "saffron-city",
+    "region": "kanto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "kanto",
+      "soulsilver": "kanto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "saffron-city",
+      "soulsilver": "saffron-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  },
+  {
+    "id": 1665,
+    "name": "olivine-city-gym",
+    "location": "olivine-city",
+    "nodeId": "olivine-city",
+    "region": "johto",
+    "sourceGames": [
+      "heartgold",
+      "soulsilver"
+    ],
+    "regionByGame": {
+      "heartgold": "johto",
+      "soulsilver": "johto"
+    },
+    "nodeIdByGame": {
+      "heartgold": "olivine-city",
+      "soulsilver": "olivine-city"
+    },
+    "playableGames": [
+      "heartgold",
+      "soulsilver"
+    ]
+  }
+]

@@ -16,7 +16,7 @@ type CatchLocationsProps = {
   view?: DexView;
 };
 
-const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "feebas-tile-fishing"]);
+const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing"]);
 
 export async function CatchLocations({ locale, pokemonId, pokemonName, dataset, supportedGames, dex, view }: CatchLocationsProps) {
   const t = await getTranslations({ locale, namespace: "preview.catchMap" });
@@ -48,7 +48,7 @@ export async function CatchLocations({ locale, pokemonId, pokemonName, dataset, 
                   <div className="catch-locations-areas">
                     {location.areas.map(({ area, groups }) => (
                       <section className="catch-locations-area" key={area.id}>
-                        {showArea && <h4>{catchMapAreaLabel(area, locale)}</h4>}
+                        {showArea && <h4>{catchMapAreaLabel(area, locale, dataset.game)}</h4>}
                         <ul>
                           {groups.map((group) => {
                             const conditions = group.conditions.map((condition) => catchMapConditionLabel(

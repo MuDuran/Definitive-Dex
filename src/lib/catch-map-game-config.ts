@@ -3,7 +3,7 @@ import type { CatchMapGameId, CatchMapRegion } from "@/lib/catch-map-types";
 export const CATCH_MAP_GAME_CONFIG: Record<CatchMapGameId, {
   regions: readonly CatchMapRegion[];
   defaultRegion: CatchMapRegion;
-  dex: "kanto" | "original-johto" | "hoenn";
+  dex: "kanto" | "original-johto" | "hoenn" | "original-sinnoh" | "extended-sinnoh" | "updated-johto";
   speciesCap: number;
 }> = {
   red: { regions:["kanto"], defaultRegion:"kanto", dex:"kanto", speciesCap:151 },
@@ -17,6 +17,11 @@ export const CATCH_MAP_GAME_CONFIG: Record<CatchMapGameId, {
   emerald: { regions:["hoenn"], defaultRegion:"hoenn", dex:"hoenn", speciesCap:386 },
   firered: { regions:["kanto","sevii"], defaultRegion:"kanto", dex:"kanto", speciesCap:386 },
   leafgreen: { regions:["kanto","sevii"], defaultRegion:"kanto", dex:"kanto", speciesCap:386 },
+  diamond: { regions:["sinnoh"], defaultRegion:"sinnoh", dex:"original-sinnoh", speciesCap:493 },
+  pearl: { regions:["sinnoh"], defaultRegion:"sinnoh", dex:"original-sinnoh", speciesCap:493 },
+  platinum: { regions:["sinnoh"], defaultRegion:"sinnoh", dex:"extended-sinnoh", speciesCap:493 },
+  heartgold: { regions:["johto","kanto"], defaultRegion:"johto", dex:"updated-johto", speciesCap:493 },
+  soulsilver: { regions:["johto","kanto"], defaultRegion:"johto", dex:"updated-johto", speciesCap:493 },
 };
 
 export function catchMapGameConfig(game: CatchMapGameId) {

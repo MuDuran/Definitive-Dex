@@ -1,0 +1,2366 @@
+{
+  "_schema": 1,
+  "source": "https://pokeapi.co/api/v2/location-area/{id}/",
+  "capturedAt": "2026-10-13T03:59:58.527Z",
+  "areas": [
+    {
+      "id": 1,
+      "name": "canalave-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/1/",
+      "location": "canalave-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/1/"
+    },
+    {
+      "id": 10,
+      "name": "fuego-ironworks-area",
+      "url": "https://pokeapi.co/api/v2/location-area/10/",
+      "location": "fuego-ironworks",
+      "locationUrl": "https://pokeapi.co/api/v2/location/9/"
+    },
+    {
+      "id": 107,
+      "name": "snowpoint-temple-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/107/",
+      "location": "snowpoint-temple",
+      "locationUrl": "https://pokeapi.co/api/v2/location/19/"
+    },
+    {
+      "id": 108,
+      "name": "snowpoint-temple-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/108/",
+      "location": "snowpoint-temple",
+      "locationUrl": "https://pokeapi.co/api/v2/location/19/"
+    },
+    {
+      "id": 109,
+      "name": "snowpoint-temple-b2f",
+      "url": "https://pokeapi.co/api/v2/location-area/109/",
+      "location": "snowpoint-temple",
+      "locationUrl": "https://pokeapi.co/api/v2/location/19/"
+    },
+    {
+      "id": 11,
+      "name": "mt-coronet-1f-route-207",
+      "url": "https://pokeapi.co/api/v2/location-area/11/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 110,
+      "name": "snowpoint-temple-b3f",
+      "url": "https://pokeapi.co/api/v2/location-area/110/",
+      "location": "snowpoint-temple",
+      "locationUrl": "https://pokeapi.co/api/v2/location/19/"
+    },
+    {
+      "id": 111,
+      "name": "snowpoint-temple-b4f",
+      "url": "https://pokeapi.co/api/v2/location-area/111/",
+      "location": "snowpoint-temple",
+      "locationUrl": "https://pokeapi.co/api/v2/location/19/"
+    },
+    {
+      "id": 112,
+      "name": "snowpoint-temple-b5f",
+      "url": "https://pokeapi.co/api/v2/location-area/112/",
+      "location": "snowpoint-temple",
+      "locationUrl": "https://pokeapi.co/api/v2/location/19/"
+    },
+    {
+      "id": 113,
+      "name": "wayward-cave-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/113/",
+      "location": "wayward-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/20/"
+    },
+    {
+      "id": 114,
+      "name": "wayward-cave-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/114/",
+      "location": "wayward-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/20/"
+    },
+    {
+      "id": 115,
+      "name": "ruin-maniac-cave-0-9-different-unown-caught",
+      "url": "https://pokeapi.co/api/v2/location-area/115/",
+      "location": "ruin-maniac-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/22/"
+    },
+    {
+      "id": 116,
+      "name": "ruin-maniac-cave-10-25-different-unown-caught",
+      "url": "https://pokeapi.co/api/v2/location-area/116/",
+      "location": "ruin-maniac-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/22/"
+    },
+    {
+      "id": 117,
+      "name": "maniac-tunnel-26-plus-different-unown-caught",
+      "url": "https://pokeapi.co/api/v2/location-area/117/",
+      "location": "maniac-tunnel",
+      "locationUrl": "https://pokeapi.co/api/v2/location/180/"
+    },
+    {
+      "id": 118,
+      "name": "trophy-garden-area",
+      "url": "https://pokeapi.co/api/v2/location-area/118/",
+      "location": "trophy-garden",
+      "locationUrl": "https://pokeapi.co/api/v2/location/23/"
+    },
+    {
+      "id": 119,
+      "name": "iron-island-area",
+      "url": "https://pokeapi.co/api/v2/location-area/119/",
+      "location": "iron-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/24/"
+    },
+    {
+      "id": 12,
+      "name": "mt-coronet-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/12/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 120,
+      "name": "iron-island-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/120/",
+      "location": "iron-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/24/"
+    },
+    {
+      "id": 1200,
+      "name": "pewter-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/1200/",
+      "location": "pewter-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/231/"
+    },
+    {
+      "id": 121,
+      "name": "iron-island-b1f-left",
+      "url": "https://pokeapi.co/api/v2/location-area/121/",
+      "location": "iron-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/24/"
+    },
+    {
+      "id": 1213,
+      "name": "sinnoh-pokemart-area",
+      "url": "https://pokeapi.co/api/v2/location-area/1213/",
+      "location": "sinnoh-pokemart",
+      "locationUrl": "https://pokeapi.co/api/v2/location/1092/"
+    },
+    {
+      "id": 1214,
+      "name": "johto-pokemart-area",
+      "url": "https://pokeapi.co/api/v2/location-area/1214/",
+      "location": "johto-pokemart",
+      "locationUrl": "https://pokeapi.co/api/v2/location/1093/"
+    },
+    {
+      "id": 122,
+      "name": "iron-island-b1f-right",
+      "url": "https://pokeapi.co/api/v2/location-area/122/",
+      "location": "iron-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/24/"
+    },
+    {
+      "id": 123,
+      "name": "iron-island-b2f-right",
+      "url": "https://pokeapi.co/api/v2/location-area/123/",
+      "location": "iron-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/24/"
+    },
+    {
+      "id": 124,
+      "name": "iron-island-b2f-left",
+      "url": "https://pokeapi.co/api/v2/location-area/124/",
+      "location": "iron-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/24/"
+    },
+    {
+      "id": 125,
+      "name": "iron-island-b3f",
+      "url": "https://pokeapi.co/api/v2/location-area/125/",
+      "location": "iron-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/24/"
+    },
+    {
+      "id": 126,
+      "name": "old-chateau-entrance",
+      "url": "https://pokeapi.co/api/v2/location-area/126/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 127,
+      "name": "old-chateau-dining-room",
+      "url": "https://pokeapi.co/api/v2/location-area/127/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 128,
+      "name": "old-chateau-2f-private-room",
+      "url": "https://pokeapi.co/api/v2/location-area/128/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 129,
+      "name": "old-chateau-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/129/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 13,
+      "name": "mt-coronet-3f",
+      "url": "https://pokeapi.co/api/v2/location-area/13/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 130,
+      "name": "old-chateau-2f-leftmost-room",
+      "url": "https://pokeapi.co/api/v2/location-area/130/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 1300,
+      "name": "celadon-city-prize-corner",
+      "url": "https://pokeapi.co/api/v2/location-area/1300/",
+      "location": "celadon-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/67/"
+    },
+    {
+      "id": 1301,
+      "name": "goldenrod-city-game-corner",
+      "url": "https://pokeapi.co/api/v2/location-area/1301/",
+      "location": "goldenrod-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/229/"
+    },
+    {
+      "id": 1304,
+      "name": "goldenrod-city-department-store-5f",
+      "url": "https://pokeapi.co/api/v2/location-area/1304/",
+      "location": "goldenrod-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/229/"
+    },
+    {
+      "id": 131,
+      "name": "old-chateau-2f-left-room",
+      "url": "https://pokeapi.co/api/v2/location-area/131/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 132,
+      "name": "old-chateau-2f-middle-room",
+      "url": "https://pokeapi.co/api/v2/location-area/132/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 133,
+      "name": "old-chateau-2f-right-room",
+      "url": "https://pokeapi.co/api/v2/location-area/133/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 134,
+      "name": "old-chateau-2f-rightmost-room",
+      "url": "https://pokeapi.co/api/v2/location-area/134/",
+      "location": "old-chateau",
+      "locationUrl": "https://pokeapi.co/api/v2/location/25/"
+    },
+    {
+      "id": 135,
+      "name": "lake-verity-before-galactic-intervention",
+      "url": "https://pokeapi.co/api/v2/location-area/135/",
+      "location": "lake-verity",
+      "locationUrl": "https://pokeapi.co/api/v2/location/26/"
+    },
+    {
+      "id": 136,
+      "name": "lake-verity-after-galactic-intervention",
+      "url": "https://pokeapi.co/api/v2/location-area/136/",
+      "location": "lake-verity",
+      "locationUrl": "https://pokeapi.co/api/v2/location/26/"
+    },
+    {
+      "id": 1360,
+      "name": "oreburgh-city-oreburgh-mining-museum",
+      "url": "https://pokeapi.co/api/v2/location-area/1360/",
+      "location": "oreburgh-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/168/"
+    },
+    {
+      "id": 1361,
+      "name": "pewter-city-pewter-museum-of-science",
+      "url": "https://pokeapi.co/api/v2/location-area/1361/",
+      "location": "pewter-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/231/"
+    },
+    {
+      "id": 1362,
+      "name": "floaroma-meadow-area",
+      "url": "https://pokeapi.co/api/v2/location-area/1362/",
+      "location": "floaroma-meadow",
+      "locationUrl": "https://pokeapi.co/api/v2/location/175/"
+    },
+    {
+      "id": 1363,
+      "name": "safari-zone-gate-area",
+      "url": "https://pokeapi.co/api/v2/location-area/1363/",
+      "location": "safari-zone-gate",
+      "locationUrl": "https://pokeapi.co/api/v2/location/243/"
+    },
+    {
+      "id": 137,
+      "name": "lake-valor-area",
+      "url": "https://pokeapi.co/api/v2/location-area/137/",
+      "location": "lake-valor",
+      "locationUrl": "https://pokeapi.co/api/v2/location/27/"
+    },
+    {
+      "id": 1379,
+      "name": "distortion-world-area",
+      "url": "https://pokeapi.co/api/v2/location-area/1379/",
+      "location": "distortion-world",
+      "locationUrl": "https://pokeapi.co/api/v2/location/219/"
+    },
+    {
+      "id": 138,
+      "name": "lake-acuity-area",
+      "url": "https://pokeapi.co/api/v2/location-area/138/",
+      "location": "lake-acuity",
+      "locationUrl": "https://pokeapi.co/api/v2/location/28/"
+    },
+    {
+      "id": 139,
+      "name": "valor-lakefront-area",
+      "url": "https://pokeapi.co/api/v2/location-area/139/",
+      "location": "valor-lakefront",
+      "locationUrl": "https://pokeapi.co/api/v2/location/29/"
+    },
+    {
+      "id": 14,
+      "name": "mt-coronet-exterior-snowfall",
+      "url": "https://pokeapi.co/api/v2/location-area/14/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 140,
+      "name": "acuity-lakefront-area",
+      "url": "https://pokeapi.co/api/v2/location-area/140/",
+      "location": "acuity-lakefront",
+      "locationUrl": "https://pokeapi.co/api/v2/location/30/"
+    },
+    {
+      "id": 141,
+      "name": "sinnoh-route-201-area",
+      "url": "https://pokeapi.co/api/v2/location-area/141/",
+      "location": "sinnoh-route-201",
+      "locationUrl": "https://pokeapi.co/api/v2/location/31/"
+    },
+    {
+      "id": 142,
+      "name": "sinnoh-route-202-area",
+      "url": "https://pokeapi.co/api/v2/location-area/142/",
+      "location": "sinnoh-route-202",
+      "locationUrl": "https://pokeapi.co/api/v2/location/32/"
+    },
+    {
+      "id": 143,
+      "name": "sinnoh-route-203-area",
+      "url": "https://pokeapi.co/api/v2/location-area/143/",
+      "location": "sinnoh-route-203",
+      "locationUrl": "https://pokeapi.co/api/v2/location/33/"
+    },
+    {
+      "id": 144,
+      "name": "sinnoh-route-204-south-towards-jubilife-city",
+      "url": "https://pokeapi.co/api/v2/location-area/144/",
+      "location": "sinnoh-route-204",
+      "locationUrl": "https://pokeapi.co/api/v2/location/34/"
+    },
+    {
+      "id": 145,
+      "name": "sinnoh-route-204-north-towards-floaroma-town",
+      "url": "https://pokeapi.co/api/v2/location-area/145/",
+      "location": "sinnoh-route-204",
+      "locationUrl": "https://pokeapi.co/api/v2/location/34/"
+    },
+    {
+      "id": 146,
+      "name": "sinnoh-route-205-south-towards-floaroma-town",
+      "url": "https://pokeapi.co/api/v2/location-area/146/",
+      "location": "sinnoh-route-205",
+      "locationUrl": "https://pokeapi.co/api/v2/location/35/"
+    },
+    {
+      "id": 147,
+      "name": "sinnoh-route-205-east-towards-eterna-city",
+      "url": "https://pokeapi.co/api/v2/location-area/147/",
+      "location": "sinnoh-route-205",
+      "locationUrl": "https://pokeapi.co/api/v2/location/35/"
+    },
+    {
+      "id": 148,
+      "name": "sinnoh-route-206-area",
+      "url": "https://pokeapi.co/api/v2/location-area/148/",
+      "location": "sinnoh-route-206",
+      "locationUrl": "https://pokeapi.co/api/v2/location/36/"
+    },
+    {
+      "id": 149,
+      "name": "sinnoh-route-207-area",
+      "url": "https://pokeapi.co/api/v2/location-area/149/",
+      "location": "sinnoh-route-207",
+      "locationUrl": "https://pokeapi.co/api/v2/location/37/"
+    },
+    {
+      "id": 15,
+      "name": "mt-coronet-exterior-blizzard",
+      "url": "https://pokeapi.co/api/v2/location-area/15/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 150,
+      "name": "sinnoh-route-208-area",
+      "url": "https://pokeapi.co/api/v2/location-area/150/",
+      "location": "sinnoh-route-208",
+      "locationUrl": "https://pokeapi.co/api/v2/location/38/"
+    },
+    {
+      "id": 151,
+      "name": "sinnoh-route-209-area",
+      "url": "https://pokeapi.co/api/v2/location-area/151/",
+      "location": "sinnoh-route-209",
+      "locationUrl": "https://pokeapi.co/api/v2/location/39/"
+    },
+    {
+      "id": 152,
+      "name": "lost-tower-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/152/",
+      "location": "lost-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/40/"
+    },
+    {
+      "id": 153,
+      "name": "lost-tower-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/153/",
+      "location": "lost-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/40/"
+    },
+    {
+      "id": 154,
+      "name": "lost-tower-3f",
+      "url": "https://pokeapi.co/api/v2/location-area/154/",
+      "location": "lost-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/40/"
+    },
+    {
+      "id": 155,
+      "name": "lost-tower-4f",
+      "url": "https://pokeapi.co/api/v2/location-area/155/",
+      "location": "lost-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/40/"
+    },
+    {
+      "id": 156,
+      "name": "lost-tower-5f",
+      "url": "https://pokeapi.co/api/v2/location-area/156/",
+      "location": "lost-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/40/"
+    },
+    {
+      "id": 157,
+      "name": "sinnoh-route-210-south-towards-solaceon-town",
+      "url": "https://pokeapi.co/api/v2/location-area/157/",
+      "location": "sinnoh-route-210",
+      "locationUrl": "https://pokeapi.co/api/v2/location/41/"
+    },
+    {
+      "id": 158,
+      "name": "sinnoh-route-210-west-towards-celestic-town",
+      "url": "https://pokeapi.co/api/v2/location-area/158/",
+      "location": "sinnoh-route-210",
+      "locationUrl": "https://pokeapi.co/api/v2/location/41/"
+    },
+    {
+      "id": 159,
+      "name": "sinnoh-route-211-west-towards-eterna-city",
+      "url": "https://pokeapi.co/api/v2/location-area/159/",
+      "location": "sinnoh-route-211",
+      "locationUrl": "https://pokeapi.co/api/v2/location/42/"
+    },
+    {
+      "id": 16,
+      "name": "mt-coronet-4f",
+      "url": "https://pokeapi.co/api/v2/location-area/16/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 160,
+      "name": "sinnoh-route-211-east-towards-celestic-town",
+      "url": "https://pokeapi.co/api/v2/location-area/160/",
+      "location": "sinnoh-route-211",
+      "locationUrl": "https://pokeapi.co/api/v2/location/42/"
+    },
+    {
+      "id": 161,
+      "name": "sinnoh-route-212-north-towards-hearthome-city",
+      "url": "https://pokeapi.co/api/v2/location-area/161/",
+      "location": "sinnoh-route-212",
+      "locationUrl": "https://pokeapi.co/api/v2/location/43/"
+    },
+    {
+      "id": 162,
+      "name": "sinnoh-route-212-east-towards-pastoria-city",
+      "url": "https://pokeapi.co/api/v2/location-area/162/",
+      "location": "sinnoh-route-212",
+      "locationUrl": "https://pokeapi.co/api/v2/location/43/"
+    },
+    {
+      "id": 163,
+      "name": "sinnoh-route-213-area",
+      "url": "https://pokeapi.co/api/v2/location-area/163/",
+      "location": "sinnoh-route-213",
+      "locationUrl": "https://pokeapi.co/api/v2/location/44/"
+    },
+    {
+      "id": 164,
+      "name": "sinnoh-route-214-area",
+      "url": "https://pokeapi.co/api/v2/location-area/164/",
+      "location": "sinnoh-route-214",
+      "locationUrl": "https://pokeapi.co/api/v2/location/45/"
+    },
+    {
+      "id": 165,
+      "name": "sinnoh-route-215-area",
+      "url": "https://pokeapi.co/api/v2/location-area/165/",
+      "location": "sinnoh-route-215",
+      "locationUrl": "https://pokeapi.co/api/v2/location/46/"
+    },
+    {
+      "id": 166,
+      "name": "sinnoh-route-216-area",
+      "url": "https://pokeapi.co/api/v2/location-area/166/",
+      "location": "sinnoh-route-216",
+      "locationUrl": "https://pokeapi.co/api/v2/location/47/"
+    },
+    {
+      "id": 1660,
+      "name": "oreburgh-city-north-west-house",
+      "url": "https://pokeapi.co/api/v2/location-area/1660/",
+      "location": "oreburgh-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/168/"
+    },
+    {
+      "id": 1661,
+      "name": "eterna-city-eterna-condominiums",
+      "url": "https://pokeapi.co/api/v2/location-area/1661/",
+      "location": "eterna-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/2/"
+    },
+    {
+      "id": 1662,
+      "name": "snowpoint-city-north-west-house",
+      "url": "https://pokeapi.co/api/v2/location-area/1662/",
+      "location": "snowpoint-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/171/"
+    },
+    {
+      "id": 1663,
+      "name": "sinnoh-sea-route-226-island-house",
+      "url": "https://pokeapi.co/api/v2/location-area/1663/",
+      "location": "sinnoh-sea-route-226",
+      "locationUrl": "https://pokeapi.co/api/v2/location/63/"
+    },
+    {
+      "id": 1664,
+      "name": "saffron-city-magnet-train-station",
+      "url": "https://pokeapi.co/api/v2/location-area/1664/",
+      "location": "saffron-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/234/"
+    },
+    {
+      "id": 1665,
+      "name": "olivine-city-gym",
+      "url": "https://pokeapi.co/api/v2/location-area/1665/",
+      "location": "olivine-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/85/"
+    },
+    {
+      "id": 167,
+      "name": "sinnoh-route-217-area",
+      "url": "https://pokeapi.co/api/v2/location-area/167/",
+      "location": "sinnoh-route-217",
+      "locationUrl": "https://pokeapi.co/api/v2/location/48/"
+    },
+    {
+      "id": 168,
+      "name": "sinnoh-route-218-area",
+      "url": "https://pokeapi.co/api/v2/location-area/168/",
+      "location": "sinnoh-route-218",
+      "locationUrl": "https://pokeapi.co/api/v2/location/49/"
+    },
+    {
+      "id": 169,
+      "name": "sinnoh-route-219-area",
+      "url": "https://pokeapi.co/api/v2/location-area/169/",
+      "location": "sinnoh-route-219",
+      "locationUrl": "https://pokeapi.co/api/v2/location/50/"
+    },
+    {
+      "id": 17,
+      "name": "mt-coronet-4f-small-room",
+      "url": "https://pokeapi.co/api/v2/location-area/17/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 170,
+      "name": "sinnoh-route-221-area",
+      "url": "https://pokeapi.co/api/v2/location-area/170/",
+      "location": "sinnoh-route-221",
+      "locationUrl": "https://pokeapi.co/api/v2/location/51/"
+    },
+    {
+      "id": 171,
+      "name": "sinnoh-route-222-area",
+      "url": "https://pokeapi.co/api/v2/location-area/171/",
+      "location": "sinnoh-route-222",
+      "locationUrl": "https://pokeapi.co/api/v2/location/52/"
+    },
+    {
+      "id": 172,
+      "name": "sinnoh-route-224-area",
+      "url": "https://pokeapi.co/api/v2/location-area/172/",
+      "location": "sinnoh-route-224",
+      "locationUrl": "https://pokeapi.co/api/v2/location/53/"
+    },
+    {
+      "id": 173,
+      "name": "sinnoh-route-225-area",
+      "url": "https://pokeapi.co/api/v2/location-area/173/",
+      "location": "sinnoh-route-225",
+      "locationUrl": "https://pokeapi.co/api/v2/location/54/"
+    },
+    {
+      "id": 174,
+      "name": "sinnoh-route-227-area",
+      "url": "https://pokeapi.co/api/v2/location-area/174/",
+      "location": "sinnoh-route-227",
+      "locationUrl": "https://pokeapi.co/api/v2/location/55/"
+    },
+    {
+      "id": 175,
+      "name": "sinnoh-route-228-area",
+      "url": "https://pokeapi.co/api/v2/location-area/175/",
+      "location": "sinnoh-route-228",
+      "locationUrl": "https://pokeapi.co/api/v2/location/56/"
+    },
+    {
+      "id": 176,
+      "name": "sinnoh-route-229-area",
+      "url": "https://pokeapi.co/api/v2/location-area/176/",
+      "location": "sinnoh-route-229",
+      "locationUrl": "https://pokeapi.co/api/v2/location/57/"
+    },
+    {
+      "id": 177,
+      "name": "twinleaf-town-area",
+      "url": "https://pokeapi.co/api/v2/location-area/177/",
+      "location": "twinleaf-town",
+      "locationUrl": "https://pokeapi.co/api/v2/location/58/"
+    },
+    {
+      "id": 178,
+      "name": "celestic-town-area",
+      "url": "https://pokeapi.co/api/v2/location-area/178/",
+      "location": "celestic-town",
+      "locationUrl": "https://pokeapi.co/api/v2/location/59/"
+    },
+    {
+      "id": 179,
+      "name": "resort-area-area",
+      "url": "https://pokeapi.co/api/v2/location-area/179/",
+      "location": "resort-area",
+      "locationUrl": "https://pokeapi.co/api/v2/location/60/"
+    },
+    {
+      "id": 18,
+      "name": "mt-coronet-5f",
+      "url": "https://pokeapi.co/api/v2/location-area/18/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 180,
+      "name": "sinnoh-sea-route-220-area",
+      "url": "https://pokeapi.co/api/v2/location-area/180/",
+      "location": "sinnoh-sea-route-220",
+      "locationUrl": "https://pokeapi.co/api/v2/location/61/"
+    },
+    {
+      "id": 181,
+      "name": "sinnoh-sea-route-223-area",
+      "url": "https://pokeapi.co/api/v2/location-area/181/",
+      "location": "sinnoh-sea-route-223",
+      "locationUrl": "https://pokeapi.co/api/v2/location/62/"
+    },
+    {
+      "id": 182,
+      "name": "sinnoh-sea-route-226-area",
+      "url": "https://pokeapi.co/api/v2/location-area/182/",
+      "location": "sinnoh-sea-route-226",
+      "locationUrl": "https://pokeapi.co/api/v2/location/63/"
+    },
+    {
+      "id": 183,
+      "name": "sinnoh-sea-route-230-area",
+      "url": "https://pokeapi.co/api/v2/location-area/183/",
+      "location": "sinnoh-sea-route-230",
+      "locationUrl": "https://pokeapi.co/api/v2/location/64/"
+    },
+    {
+      "id": 184,
+      "name": "new-bark-town-area",
+      "url": "https://pokeapi.co/api/v2/location-area/184/",
+      "location": "new-bark-town",
+      "locationUrl": "https://pokeapi.co/api/v2/location/84/"
+    },
+    {
+      "id": 185,
+      "name": "johto-route-29-area",
+      "url": "https://pokeapi.co/api/v2/location-area/185/",
+      "location": "johto-route-29",
+      "locationUrl": "https://pokeapi.co/api/v2/location/108/"
+    },
+    {
+      "id": 186,
+      "name": "cherrygrove-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/186/",
+      "location": "cherrygrove-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/69/"
+    },
+    {
+      "id": 187,
+      "name": "johto-route-30-area",
+      "url": "https://pokeapi.co/api/v2/location-area/187/",
+      "location": "johto-route-30",
+      "locationUrl": "https://pokeapi.co/api/v2/location/110/"
+    },
+    {
+      "id": 188,
+      "name": "johto-route-31-area",
+      "url": "https://pokeapi.co/api/v2/location-area/188/",
+      "location": "johto-route-31",
+      "locationUrl": "https://pokeapi.co/api/v2/location/111/"
+    },
+    {
+      "id": 189,
+      "name": "violet-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/189/",
+      "location": "violet-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/153/"
+    },
+    {
+      "id": 19,
+      "name": "mt-coronet-6f",
+      "url": "https://pokeapi.co/api/v2/location-area/19/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 190,
+      "name": "sprout-tower-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/190/",
+      "location": "sprout-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/138/"
+    },
+    {
+      "id": 191,
+      "name": "sprout-tower-3f",
+      "url": "https://pokeapi.co/api/v2/location-area/191/",
+      "location": "sprout-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/138/"
+    },
+    {
+      "id": 192,
+      "name": "johto-route-32-area",
+      "url": "https://pokeapi.co/api/v2/location-area/192/",
+      "location": "johto-route-32",
+      "locationUrl": "https://pokeapi.co/api/v2/location/112/"
+    },
+    {
+      "id": 193,
+      "name": "ruins-of-alph-outside",
+      "url": "https://pokeapi.co/api/v2/location-area/193/",
+      "location": "ruins-of-alph",
+      "locationUrl": "https://pokeapi.co/api/v2/location/135/"
+    },
+    {
+      "id": 194,
+      "name": "ruins-of-alph-interior-a",
+      "url": "https://pokeapi.co/api/v2/location-area/194/",
+      "location": "ruins-of-alph",
+      "locationUrl": "https://pokeapi.co/api/v2/location/135/"
+    },
+    {
+      "id": 195,
+      "name": "ruins-of-alph-interior-b",
+      "url": "https://pokeapi.co/api/v2/location-area/195/",
+      "location": "ruins-of-alph",
+      "locationUrl": "https://pokeapi.co/api/v2/location/135/"
+    },
+    {
+      "id": 196,
+      "name": "ruins-of-alph-interior-c",
+      "url": "https://pokeapi.co/api/v2/location-area/196/",
+      "location": "ruins-of-alph",
+      "locationUrl": "https://pokeapi.co/api/v2/location/135/"
+    },
+    {
+      "id": 197,
+      "name": "ruins-of-alph-interior-d",
+      "url": "https://pokeapi.co/api/v2/location-area/197/",
+      "location": "ruins-of-alph",
+      "locationUrl": "https://pokeapi.co/api/v2/location/135/"
+    },
+    {
+      "id": 198,
+      "name": "union-cave-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/198/",
+      "location": "union-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/141/"
+    },
+    {
+      "id": 199,
+      "name": "union-cave-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/199/",
+      "location": "union-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/141/"
+    },
+    {
+      "id": 2,
+      "name": "eterna-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/2/",
+      "location": "eterna-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/2/"
+    },
+    {
+      "id": 20,
+      "name": "mt-coronet-1f-from-exterior",
+      "url": "https://pokeapi.co/api/v2/location-area/20/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 200,
+      "name": "union-cave-b2f",
+      "url": "https://pokeapi.co/api/v2/location-area/200/",
+      "location": "union-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/141/"
+    },
+    {
+      "id": 201,
+      "name": "johto-route-33-area",
+      "url": "https://pokeapi.co/api/v2/location-area/201/",
+      "location": "johto-route-33",
+      "locationUrl": "https://pokeapi.co/api/v2/location/113/"
+    },
+    {
+      "id": 202,
+      "name": "slowpoke-well-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/202/",
+      "location": "slowpoke-well",
+      "locationUrl": "https://pokeapi.co/api/v2/location/137/"
+    },
+    {
+      "id": 203,
+      "name": "slowpoke-well-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/203/",
+      "location": "slowpoke-well",
+      "locationUrl": "https://pokeapi.co/api/v2/location/137/"
+    },
+    {
+      "id": 204,
+      "name": "ilex-forest-area",
+      "url": "https://pokeapi.co/api/v2/location-area/204/",
+      "location": "ilex-forest",
+      "locationUrl": "https://pokeapi.co/api/v2/location/78/"
+    },
+    {
+      "id": 205,
+      "name": "johto-route-34-area",
+      "url": "https://pokeapi.co/api/v2/location-area/205/",
+      "location": "johto-route-34",
+      "locationUrl": "https://pokeapi.co/api/v2/location/114/"
+    },
+    {
+      "id": 206,
+      "name": "johto-route-35-area",
+      "url": "https://pokeapi.co/api/v2/location-area/206/",
+      "location": "johto-route-35",
+      "locationUrl": "https://pokeapi.co/api/v2/location/115/"
+    },
+    {
+      "id": 207,
+      "name": "national-park-area",
+      "url": "https://pokeapi.co/api/v2/location-area/207/",
+      "location": "national-park",
+      "locationUrl": "https://pokeapi.co/api/v2/location/83/"
+    },
+    {
+      "id": 208,
+      "name": "unknown-all-bugs-area",
+      "url": "https://pokeapi.co/api/v2/location-area/208/",
+      "location": "unknown-all-bugs",
+      "locationUrl": "https://pokeapi.co/api/v2/location/150/"
+    },
+    {
+      "id": 209,
+      "name": "johto-route-36-area",
+      "url": "https://pokeapi.co/api/v2/location-area/209/",
+      "location": "johto-route-36",
+      "locationUrl": "https://pokeapi.co/api/v2/location/116/"
+    },
+    {
+      "id": 21,
+      "name": "mt-coronet-1f-route-216",
+      "url": "https://pokeapi.co/api/v2/location-area/21/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 210,
+      "name": "johto-route-37-area",
+      "url": "https://pokeapi.co/api/v2/location-area/210/",
+      "location": "johto-route-37",
+      "locationUrl": "https://pokeapi.co/api/v2/location/117/"
+    },
+    {
+      "id": 211,
+      "name": "ecruteak-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/211/",
+      "location": "ecruteak-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/75/"
+    },
+    {
+      "id": 212,
+      "name": "burned-tower-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/212/",
+      "location": "burned-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/66/"
+    },
+    {
+      "id": 213,
+      "name": "burned-tower-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/213/",
+      "location": "burned-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/66/"
+    },
+    {
+      "id": 214,
+      "name": "bell-tower-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/214/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 215,
+      "name": "bell-tower-3f",
+      "url": "https://pokeapi.co/api/v2/location-area/215/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 216,
+      "name": "bell-tower-4f",
+      "url": "https://pokeapi.co/api/v2/location-area/216/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 217,
+      "name": "bell-tower-5f",
+      "url": "https://pokeapi.co/api/v2/location-area/217/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 218,
+      "name": "bell-tower-6f",
+      "url": "https://pokeapi.co/api/v2/location-area/218/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 219,
+      "name": "bell-tower-7f",
+      "url": "https://pokeapi.co/api/v2/location-area/219/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 22,
+      "name": "mt-coronet-1f-route-211",
+      "url": "https://pokeapi.co/api/v2/location-area/22/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 220,
+      "name": "bell-tower-8f",
+      "url": "https://pokeapi.co/api/v2/location-area/220/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 221,
+      "name": "bell-tower-9f",
+      "url": "https://pokeapi.co/api/v2/location-area/221/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 222,
+      "name": "johto-route-38-area",
+      "url": "https://pokeapi.co/api/v2/location-area/222/",
+      "location": "johto-route-38",
+      "locationUrl": "https://pokeapi.co/api/v2/location/118/"
+    },
+    {
+      "id": 223,
+      "name": "johto-route-39-area",
+      "url": "https://pokeapi.co/api/v2/location-area/223/",
+      "location": "johto-route-39",
+      "locationUrl": "https://pokeapi.co/api/v2/location/119/"
+    },
+    {
+      "id": 224,
+      "name": "olivine-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/224/",
+      "location": "olivine-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/85/"
+    },
+    {
+      "id": 225,
+      "name": "johto-sea-route-40-area",
+      "url": "https://pokeapi.co/api/v2/location-area/225/",
+      "location": "johto-sea-route-40",
+      "locationUrl": "https://pokeapi.co/api/v2/location/121/"
+    },
+    {
+      "id": 226,
+      "name": "johto-sea-route-41-area",
+      "url": "https://pokeapi.co/api/v2/location-area/226/",
+      "location": "johto-sea-route-41",
+      "locationUrl": "https://pokeapi.co/api/v2/location/122/"
+    },
+    {
+      "id": 227,
+      "name": "whirl-islands-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/227/",
+      "location": "whirl-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/156/"
+    },
+    {
+      "id": 228,
+      "name": "whirl-islands-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/228/",
+      "location": "whirl-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/156/"
+    },
+    {
+      "id": 23,
+      "name": "mt-coronet-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/23/",
+      "location": "mt-coronet",
+      "locationUrl": "https://pokeapi.co/api/v2/location/10/"
+    },
+    {
+      "id": 230,
+      "name": "whirl-islands-b2f",
+      "url": "https://pokeapi.co/api/v2/location-area/230/",
+      "location": "whirl-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/156/"
+    },
+    {
+      "id": 232,
+      "name": "whirl-islands-b3f",
+      "url": "https://pokeapi.co/api/v2/location-area/232/",
+      "location": "whirl-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/156/"
+    },
+    {
+      "id": 235,
+      "name": "cianwood-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/235/",
+      "location": "cianwood-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/70/"
+    },
+    {
+      "id": 236,
+      "name": "johto-route-42-area",
+      "url": "https://pokeapi.co/api/v2/location-area/236/",
+      "location": "johto-route-42",
+      "locationUrl": "https://pokeapi.co/api/v2/location/123/"
+    },
+    {
+      "id": 237,
+      "name": "mt-mortar-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/237/",
+      "location": "mt-mortar",
+      "locationUrl": "https://pokeapi.co/api/v2/location/81/"
+    },
+    {
+      "id": 238,
+      "name": "mt-mortar-lower-cave",
+      "url": "https://pokeapi.co/api/v2/location-area/238/",
+      "location": "mt-mortar",
+      "locationUrl": "https://pokeapi.co/api/v2/location/81/"
+    },
+    {
+      "id": 239,
+      "name": "mt-mortar-upper-cave",
+      "url": "https://pokeapi.co/api/v2/location-area/239/",
+      "location": "mt-mortar",
+      "locationUrl": "https://pokeapi.co/api/v2/location/81/"
+    },
+    {
+      "id": 24,
+      "name": "great-marsh-area-1",
+      "url": "https://pokeapi.co/api/v2/location-area/24/",
+      "location": "great-marsh",
+      "locationUrl": "https://pokeapi.co/api/v2/location/11/"
+    },
+    {
+      "id": 240,
+      "name": "mt-mortar-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/240/",
+      "location": "mt-mortar",
+      "locationUrl": "https://pokeapi.co/api/v2/location/81/"
+    },
+    {
+      "id": 241,
+      "name": "johto-route-43-area",
+      "url": "https://pokeapi.co/api/v2/location-area/241/",
+      "location": "johto-route-43",
+      "locationUrl": "https://pokeapi.co/api/v2/location/124/"
+    },
+    {
+      "id": 242,
+      "name": "lake-of-rage-area",
+      "url": "https://pokeapi.co/api/v2/location-area/242/",
+      "location": "lake-of-rage",
+      "locationUrl": "https://pokeapi.co/api/v2/location/79/"
+    },
+    {
+      "id": 243,
+      "name": "johto-route-44-area",
+      "url": "https://pokeapi.co/api/v2/location-area/243/",
+      "location": "johto-route-44",
+      "locationUrl": "https://pokeapi.co/api/v2/location/125/"
+    },
+    {
+      "id": 244,
+      "name": "ice-path-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/244/",
+      "location": "ice-path",
+      "locationUrl": "https://pokeapi.co/api/v2/location/77/"
+    },
+    {
+      "id": 245,
+      "name": "ice-path-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/245/",
+      "location": "ice-path",
+      "locationUrl": "https://pokeapi.co/api/v2/location/77/"
+    },
+    {
+      "id": 246,
+      "name": "ice-path-b2f",
+      "url": "https://pokeapi.co/api/v2/location-area/246/",
+      "location": "ice-path",
+      "locationUrl": "https://pokeapi.co/api/v2/location/77/"
+    },
+    {
+      "id": 247,
+      "name": "ice-path-b3f",
+      "url": "https://pokeapi.co/api/v2/location-area/247/",
+      "location": "ice-path",
+      "locationUrl": "https://pokeapi.co/api/v2/location/77/"
+    },
+    {
+      "id": 249,
+      "name": "blackthorn-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/249/",
+      "location": "blackthorn-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/65/"
+    },
+    {
+      "id": 25,
+      "name": "great-marsh-area-2",
+      "url": "https://pokeapi.co/api/v2/location-area/25/",
+      "location": "great-marsh",
+      "locationUrl": "https://pokeapi.co/api/v2/location/11/"
+    },
+    {
+      "id": 250,
+      "name": "dragons-den-area",
+      "url": "https://pokeapi.co/api/v2/location-area/250/",
+      "location": "dragons-den",
+      "locationUrl": "https://pokeapi.co/api/v2/location/74/"
+    },
+    {
+      "id": 251,
+      "name": "johto-route-45-area",
+      "url": "https://pokeapi.co/api/v2/location-area/251/",
+      "location": "johto-route-45",
+      "locationUrl": "https://pokeapi.co/api/v2/location/126/"
+    },
+    {
+      "id": 252,
+      "name": "johto-route-46-area",
+      "url": "https://pokeapi.co/api/v2/location-area/252/",
+      "location": "johto-route-46",
+      "locationUrl": "https://pokeapi.co/api/v2/location/127/"
+    },
+    {
+      "id": 253,
+      "name": "dark-cave-violet-city-entrance",
+      "url": "https://pokeapi.co/api/v2/location-area/253/",
+      "location": "dark-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/72/"
+    },
+    {
+      "id": 254,
+      "name": "dark-cave-blackthorn-city-entrance",
+      "url": "https://pokeapi.co/api/v2/location-area/254/",
+      "location": "dark-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/72/"
+    },
+    {
+      "id": 255,
+      "name": "johto-route-47-area",
+      "url": "https://pokeapi.co/api/v2/location-area/255/",
+      "location": "johto-route-47",
+      "locationUrl": "https://pokeapi.co/api/v2/location/128/"
+    },
+    {
+      "id": 256,
+      "name": "mt-moon-mt-moon-square",
+      "url": "https://pokeapi.co/api/v2/location-area/256/",
+      "location": "mt-moon",
+      "locationUrl": "https://pokeapi.co/api/v2/location/80/"
+    },
+    {
+      "id": 257,
+      "name": "unknown-all-poliwag-area",
+      "url": "https://pokeapi.co/api/v2/location-area/257/",
+      "location": "unknown-all-poliwag",
+      "locationUrl": "https://pokeapi.co/api/v2/location/148/"
+    },
+    {
+      "id": 258,
+      "name": "seafoam-islands-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/258/",
+      "location": "seafoam-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/136/"
+    },
+    {
+      "id": 259,
+      "name": "seafoam-islands-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/259/",
+      "location": "seafoam-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/136/"
+    },
+    {
+      "id": 26,
+      "name": "great-marsh-area-3",
+      "url": "https://pokeapi.co/api/v2/location-area/26/",
+      "location": "great-marsh",
+      "locationUrl": "https://pokeapi.co/api/v2/location/11/"
+    },
+    {
+      "id": 260,
+      "name": "seafoam-islands-b2f",
+      "url": "https://pokeapi.co/api/v2/location-area/260/",
+      "location": "seafoam-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/136/"
+    },
+    {
+      "id": 261,
+      "name": "seafoam-islands-b3f",
+      "url": "https://pokeapi.co/api/v2/location-area/261/",
+      "location": "seafoam-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/136/"
+    },
+    {
+      "id": 262,
+      "name": "seafoam-islands-b4f",
+      "url": "https://pokeapi.co/api/v2/location-area/262/",
+      "location": "seafoam-islands",
+      "locationUrl": "https://pokeapi.co/api/v2/location/136/"
+    },
+    {
+      "id": 263,
+      "name": "mt-silver-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/263/",
+      "location": "mt-silver",
+      "locationUrl": "https://pokeapi.co/api/v2/location/82/"
+    },
+    {
+      "id": 264,
+      "name": "mt-silver-1f-top",
+      "url": "https://pokeapi.co/api/v2/location-area/264/",
+      "location": "mt-silver",
+      "locationUrl": "https://pokeapi.co/api/v2/location/82/"
+    },
+    {
+      "id": 265,
+      "name": "mt-silver-4f",
+      "url": "https://pokeapi.co/api/v2/location-area/265/",
+      "location": "mt-silver",
+      "locationUrl": "https://pokeapi.co/api/v2/location/82/"
+    },
+    {
+      "id": 266,
+      "name": "johto-route-47-cave-gate",
+      "url": "https://pokeapi.co/api/v2/location-area/266/",
+      "location": "johto-route-47",
+      "locationUrl": "https://pokeapi.co/api/v2/location/128/"
+    },
+    {
+      "id": 267,
+      "name": "johto-route-47-inside-cave",
+      "url": "https://pokeapi.co/api/v2/location-area/267/",
+      "location": "johto-route-47",
+      "locationUrl": "https://pokeapi.co/api/v2/location/128/"
+    },
+    {
+      "id": 268,
+      "name": "bell-tower-10f",
+      "url": "https://pokeapi.co/api/v2/location-area/268/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 269,
+      "name": "mt-silver-outside",
+      "url": "https://pokeapi.co/api/v2/location-area/269/",
+      "location": "mt-silver",
+      "locationUrl": "https://pokeapi.co/api/v2/location/82/"
+    },
+    {
+      "id": 27,
+      "name": "great-marsh-area-4",
+      "url": "https://pokeapi.co/api/v2/location-area/27/",
+      "location": "great-marsh",
+      "locationUrl": "https://pokeapi.co/api/v2/location/11/"
+    },
+    {
+      "id": 270,
+      "name": "mt-silver-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/270/",
+      "location": "mt-silver",
+      "locationUrl": "https://pokeapi.co/api/v2/location/82/"
+    },
+    {
+      "id": 271,
+      "name": "mt-silver-mountainside",
+      "url": "https://pokeapi.co/api/v2/location-area/271/",
+      "location": "mt-silver",
+      "locationUrl": "https://pokeapi.co/api/v2/location/82/"
+    },
+    {
+      "id": 272,
+      "name": "mt-silver-3f",
+      "url": "https://pokeapi.co/api/v2/location-area/272/",
+      "location": "mt-silver",
+      "locationUrl": "https://pokeapi.co/api/v2/location/82/"
+    },
+    {
+      "id": 273,
+      "name": "mt-silver-top",
+      "url": "https://pokeapi.co/api/v2/location-area/273/",
+      "location": "mt-silver",
+      "locationUrl": "https://pokeapi.co/api/v2/location/82/"
+    },
+    {
+      "id": 275,
+      "name": "unknown-all-rattata-area",
+      "url": "https://pokeapi.co/api/v2/location-area/275/",
+      "location": "unknown-all-rattata",
+      "locationUrl": "https://pokeapi.co/api/v2/location/149/"
+    },
+    {
+      "id": 276,
+      "name": "kanto-route-12-area",
+      "url": "https://pokeapi.co/api/v2/location-area/276/",
+      "location": "kanto-route-12",
+      "locationUrl": "https://pokeapi.co/api/v2/location/91/"
+    },
+    {
+      "id": 277,
+      "name": "kanto-sea-route-19-area",
+      "url": "https://pokeapi.co/api/v2/location-area/277/",
+      "location": "kanto-sea-route-19",
+      "locationUrl": "https://pokeapi.co/api/v2/location/98/"
+    },
+    {
+      "id": 278,
+      "name": "kanto-sea-route-20-area",
+      "url": "https://pokeapi.co/api/v2/location-area/278/",
+      "location": "kanto-sea-route-20",
+      "locationUrl": "https://pokeapi.co/api/v2/location/100/"
+    },
+    {
+      "id": 279,
+      "name": "cinnabar-island-area",
+      "url": "https://pokeapi.co/api/v2/location-area/279/",
+      "location": "cinnabar-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/71/"
+    },
+    {
+      "id": 28,
+      "name": "great-marsh-area-5",
+      "url": "https://pokeapi.co/api/v2/location-area/28/",
+      "location": "great-marsh",
+      "locationUrl": "https://pokeapi.co/api/v2/location/11/"
+    },
+    {
+      "id": 280,
+      "name": "viridian-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/280/",
+      "location": "viridian-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/154/"
+    },
+    {
+      "id": 281,
+      "name": "cerulean-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/281/",
+      "location": "cerulean-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/68/"
+    },
+    {
+      "id": 282,
+      "name": "vermilion-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/282/",
+      "location": "vermilion-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/151/"
+    },
+    {
+      "id": 283,
+      "name": "celadon-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/283/",
+      "location": "celadon-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/67/"
+    },
+    {
+      "id": 284,
+      "name": "fuchsia-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/284/",
+      "location": "fuchsia-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/76/"
+    },
+    {
+      "id": 285,
+      "name": "pallet-town-area",
+      "url": "https://pokeapi.co/api/v2/location-area/285/",
+      "location": "pallet-town",
+      "locationUrl": "https://pokeapi.co/api/v2/location/86/"
+    },
+    {
+      "id": 286,
+      "name": "johto-route-48-area",
+      "url": "https://pokeapi.co/api/v2/location-area/286/",
+      "location": "johto-route-48",
+      "locationUrl": "https://pokeapi.co/api/v2/location/129/"
+    },
+    {
+      "id": 287,
+      "name": "kanto-route-26-area",
+      "url": "https://pokeapi.co/api/v2/location-area/287/",
+      "location": "kanto-route-26",
+      "locationUrl": "https://pokeapi.co/api/v2/location/105/"
+    },
+    {
+      "id": 288,
+      "name": "kanto-route-27-area",
+      "url": "https://pokeapi.co/api/v2/location-area/288/",
+      "location": "kanto-route-27",
+      "locationUrl": "https://pokeapi.co/api/v2/location/106/"
+    },
+    {
+      "id": 289,
+      "name": "kanto-route-28-area",
+      "url": "https://pokeapi.co/api/v2/location-area/289/",
+      "location": "kanto-route-28",
+      "locationUrl": "https://pokeapi.co/api/v2/location/107/"
+    },
+    {
+      "id": 29,
+      "name": "great-marsh-area-6",
+      "url": "https://pokeapi.co/api/v2/location-area/29/",
+      "location": "great-marsh",
+      "locationUrl": "https://pokeapi.co/api/v2/location/11/"
+    },
+    {
+      "id": 290,
+      "name": "mt-moon-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/290/",
+      "location": "mt-moon",
+      "locationUrl": "https://pokeapi.co/api/v2/location/80/"
+    },
+    {
+      "id": 291,
+      "name": "mt-moon-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/291/",
+      "location": "mt-moon",
+      "locationUrl": "https://pokeapi.co/api/v2/location/80/"
+    },
+    {
+      "id": 292,
+      "name": "rock-tunnel-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/292/",
+      "location": "rock-tunnel",
+      "locationUrl": "https://pokeapi.co/api/v2/location/87/"
+    },
+    {
+      "id": 293,
+      "name": "rock-tunnel-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/293/",
+      "location": "rock-tunnel",
+      "locationUrl": "https://pokeapi.co/api/v2/location/87/"
+    },
+    {
+      "id": 294,
+      "name": "kanto-victory-road-1-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/294/",
+      "location": "kanto-victory-road-1",
+      "locationUrl": "https://pokeapi.co/api/v2/location/152/"
+    },
+    {
+      "id": 295,
+      "name": "kanto-route-1-area",
+      "url": "https://pokeapi.co/api/v2/location-area/295/",
+      "location": "kanto-route-1",
+      "locationUrl": "https://pokeapi.co/api/v2/location/88/"
+    },
+    {
+      "id": 296,
+      "name": "kanto-route-2-south-towards-viridian-city",
+      "url": "https://pokeapi.co/api/v2/location-area/296/",
+      "location": "kanto-route-2",
+      "locationUrl": "https://pokeapi.co/api/v2/location/99/"
+    },
+    {
+      "id": 297,
+      "name": "kanto-route-3-area",
+      "url": "https://pokeapi.co/api/v2/location-area/297/",
+      "location": "kanto-route-3",
+      "locationUrl": "https://pokeapi.co/api/v2/location/109/"
+    },
+    {
+      "id": 298,
+      "name": "kanto-route-4-area",
+      "url": "https://pokeapi.co/api/v2/location-area/298/",
+      "location": "kanto-route-4",
+      "locationUrl": "https://pokeapi.co/api/v2/location/120/"
+    },
+    {
+      "id": 299,
+      "name": "kanto-route-5-area",
+      "url": "https://pokeapi.co/api/v2/location-area/299/",
+      "location": "kanto-route-5",
+      "locationUrl": "https://pokeapi.co/api/v2/location/130/"
+    },
+    {
+      "id": 3,
+      "name": "pastoria-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/3/",
+      "location": "pastoria-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/3/"
+    },
+    {
+      "id": 30,
+      "name": "solaceon-ruins-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/30/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 300,
+      "name": "kanto-route-6-area",
+      "url": "https://pokeapi.co/api/v2/location-area/300/",
+      "location": "kanto-route-6",
+      "locationUrl": "https://pokeapi.co/api/v2/location/131/"
+    },
+    {
+      "id": 301,
+      "name": "kanto-route-7-area",
+      "url": "https://pokeapi.co/api/v2/location-area/301/",
+      "location": "kanto-route-7",
+      "locationUrl": "https://pokeapi.co/api/v2/location/132/"
+    },
+    {
+      "id": 302,
+      "name": "kanto-route-8-area",
+      "url": "https://pokeapi.co/api/v2/location-area/302/",
+      "location": "kanto-route-8",
+      "locationUrl": "https://pokeapi.co/api/v2/location/133/"
+    },
+    {
+      "id": 303,
+      "name": "kanto-route-9-area",
+      "url": "https://pokeapi.co/api/v2/location-area/303/",
+      "location": "kanto-route-9",
+      "locationUrl": "https://pokeapi.co/api/v2/location/134/"
+    },
+    {
+      "id": 304,
+      "name": "kanto-route-10-area",
+      "url": "https://pokeapi.co/api/v2/location-area/304/",
+      "location": "kanto-route-10",
+      "locationUrl": "https://pokeapi.co/api/v2/location/89/"
+    },
+    {
+      "id": 305,
+      "name": "kanto-route-11-area",
+      "url": "https://pokeapi.co/api/v2/location-area/305/",
+      "location": "kanto-route-11",
+      "locationUrl": "https://pokeapi.co/api/v2/location/90/"
+    },
+    {
+      "id": 306,
+      "name": "kanto-route-13-area",
+      "url": "https://pokeapi.co/api/v2/location-area/306/",
+      "location": "kanto-route-13",
+      "locationUrl": "https://pokeapi.co/api/v2/location/92/"
+    },
+    {
+      "id": 307,
+      "name": "kanto-route-14-area",
+      "url": "https://pokeapi.co/api/v2/location-area/307/",
+      "location": "kanto-route-14",
+      "locationUrl": "https://pokeapi.co/api/v2/location/93/"
+    },
+    {
+      "id": 308,
+      "name": "kanto-route-15-area",
+      "url": "https://pokeapi.co/api/v2/location-area/308/",
+      "location": "kanto-route-15",
+      "locationUrl": "https://pokeapi.co/api/v2/location/94/"
+    },
+    {
+      "id": 309,
+      "name": "kanto-route-16-area",
+      "url": "https://pokeapi.co/api/v2/location-area/309/",
+      "location": "kanto-route-16",
+      "locationUrl": "https://pokeapi.co/api/v2/location/95/"
+    },
+    {
+      "id": 31,
+      "name": "solaceon-ruins-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/31/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 310,
+      "name": "kanto-route-17-area",
+      "url": "https://pokeapi.co/api/v2/location-area/310/",
+      "location": "kanto-route-17",
+      "locationUrl": "https://pokeapi.co/api/v2/location/96/"
+    },
+    {
+      "id": 311,
+      "name": "kanto-route-18-area",
+      "url": "https://pokeapi.co/api/v2/location-area/311/",
+      "location": "kanto-route-18",
+      "locationUrl": "https://pokeapi.co/api/v2/location/97/"
+    },
+    {
+      "id": 312,
+      "name": "kanto-sea-route-21-area",
+      "url": "https://pokeapi.co/api/v2/location-area/312/",
+      "location": "kanto-sea-route-21",
+      "locationUrl": "https://pokeapi.co/api/v2/location/101/"
+    },
+    {
+      "id": 313,
+      "name": "kanto-route-22-area",
+      "url": "https://pokeapi.co/api/v2/location-area/313/",
+      "location": "kanto-route-22",
+      "locationUrl": "https://pokeapi.co/api/v2/location/102/"
+    },
+    {
+      "id": 314,
+      "name": "kanto-route-24-area",
+      "url": "https://pokeapi.co/api/v2/location-area/314/",
+      "location": "kanto-route-24",
+      "locationUrl": "https://pokeapi.co/api/v2/location/103/"
+    },
+    {
+      "id": 315,
+      "name": "kanto-route-25-area",
+      "url": "https://pokeapi.co/api/v2/location-area/315/",
+      "location": "kanto-route-25",
+      "locationUrl": "https://pokeapi.co/api/v2/location/104/"
+    },
+    {
+      "id": 316,
+      "name": "tohjo-falls-area",
+      "url": "https://pokeapi.co/api/v2/location-area/316/",
+      "location": "tohjo-falls",
+      "locationUrl": "https://pokeapi.co/api/v2/location/140/"
+    },
+    {
+      "id": 317,
+      "name": "digletts-cave-area",
+      "url": "https://pokeapi.co/api/v2/location-area/317/",
+      "location": "digletts-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/73/"
+    },
+    {
+      "id": 318,
+      "name": "kanto-victory-road-1-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/318/",
+      "location": "kanto-victory-road-1",
+      "locationUrl": "https://pokeapi.co/api/v2/location/152/"
+    },
+    {
+      "id": 319,
+      "name": "kanto-victory-road-1-3f",
+      "url": "https://pokeapi.co/api/v2/location-area/319/",
+      "location": "kanto-victory-road-1",
+      "locationUrl": "https://pokeapi.co/api/v2/location/152/"
+    },
+    {
+      "id": 32,
+      "name": "solaceon-ruins-b1f-a",
+      "url": "https://pokeapi.co/api/v2/location-area/32/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 320,
+      "name": "kanto-route-2-north-towards-pewter-city",
+      "url": "https://pokeapi.co/api/v2/location-area/320/",
+      "location": "kanto-route-2",
+      "locationUrl": "https://pokeapi.co/api/v2/location/99/"
+    },
+    {
+      "id": 321,
+      "name": "viridian-forest-area",
+      "url": "https://pokeapi.co/api/v2/location-area/321/",
+      "location": "viridian-forest",
+      "locationUrl": "https://pokeapi.co/api/v2/location/155/"
+    },
+    {
+      "id": 323,
+      "name": "cerulean-cave-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/323/",
+      "location": "cerulean-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/147/"
+    },
+    {
+      "id": 324,
+      "name": "cerulean-cave-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/324/",
+      "location": "cerulean-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/147/"
+    },
+    {
+      "id": 325,
+      "name": "cerulean-cave-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/325/",
+      "location": "cerulean-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/147/"
+    },
+    {
+      "id": 33,
+      "name": "solaceon-ruins-b1f-b",
+      "url": "https://pokeapi.co/api/v2/location-area/33/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 330,
+      "name": "kanto-power-plant-area",
+      "url": "https://pokeapi.co/api/v2/location-area/330/",
+      "location": "kanto-power-plant",
+      "locationUrl": "https://pokeapi.co/api/v2/location/158/"
+    },
+    {
+      "id": 34,
+      "name": "solaceon-ruins-b1f-c",
+      "url": "https://pokeapi.co/api/v2/location-area/34/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 349,
+      "name": "vermilion-city-ss-anne-dock",
+      "url": "https://pokeapi.co/api/v2/location-area/349/",
+      "location": "vermilion-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/151/"
+    },
+    {
+      "id": 35,
+      "name": "solaceon-ruins-b2f-a",
+      "url": "https://pokeapi.co/api/v2/location-area/35/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 36,
+      "name": "solaceon-ruins-b2f-b",
+      "url": "https://pokeapi.co/api/v2/location-area/36/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 37,
+      "name": "solaceon-ruins-b2f-c",
+      "url": "https://pokeapi.co/api/v2/location-area/37/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 38,
+      "name": "solaceon-ruins-b3f-a",
+      "url": "https://pokeapi.co/api/v2/location-area/38/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 39,
+      "name": "solaceon-ruins-b3f-b",
+      "url": "https://pokeapi.co/api/v2/location-area/39/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 4,
+      "name": "sunyshore-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/4/",
+      "location": "sunyshore-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/4/"
+    },
+    {
+      "id": 40,
+      "name": "solaceon-ruins-b3f-c",
+      "url": "https://pokeapi.co/api/v2/location-area/40/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 41,
+      "name": "solaceon-ruins-b3f-d",
+      "url": "https://pokeapi.co/api/v2/location-area/41/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 42,
+      "name": "solaceon-ruins-b3f-e",
+      "url": "https://pokeapi.co/api/v2/location-area/42/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 43,
+      "name": "solaceon-ruins-b4f-a",
+      "url": "https://pokeapi.co/api/v2/location-area/43/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 44,
+      "name": "solaceon-ruins-b4f-b",
+      "url": "https://pokeapi.co/api/v2/location-area/44/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 45,
+      "name": "solaceon-ruins-b4f-c",
+      "url": "https://pokeapi.co/api/v2/location-area/45/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 46,
+      "name": "solaceon-ruins-b4f-d",
+      "url": "https://pokeapi.co/api/v2/location-area/46/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 47,
+      "name": "solaceon-ruins-b5f",
+      "url": "https://pokeapi.co/api/v2/location-area/47/",
+      "location": "solaceon-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/12/"
+    },
+    {
+      "id": 48,
+      "name": "sinnoh-victory-road-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/48/",
+      "location": "sinnoh-victory-road",
+      "locationUrl": "https://pokeapi.co/api/v2/location/13/"
+    },
+    {
+      "id": 49,
+      "name": "sinnoh-victory-road-2f",
+      "url": "https://pokeapi.co/api/v2/location-area/49/",
+      "location": "sinnoh-victory-road",
+      "locationUrl": "https://pokeapi.co/api/v2/location/13/"
+    },
+    {
+      "id": 5,
+      "name": "sinnoh-pokemon-league-area",
+      "url": "https://pokeapi.co/api/v2/location-area/5/",
+      "location": "sinnoh-pokemon-league",
+      "locationUrl": "https://pokeapi.co/api/v2/location/5/"
+    },
+    {
+      "id": 50,
+      "name": "sinnoh-victory-road-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/50/",
+      "location": "sinnoh-victory-road",
+      "locationUrl": "https://pokeapi.co/api/v2/location/13/"
+    },
+    {
+      "id": 51,
+      "name": "sinnoh-victory-road-inside-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/51/",
+      "location": "sinnoh-victory-road",
+      "locationUrl": "https://pokeapi.co/api/v2/location/13/"
+    },
+    {
+      "id": 52,
+      "name": "sinnoh-victory-road-inside",
+      "url": "https://pokeapi.co/api/v2/location-area/52/",
+      "location": "sinnoh-victory-road",
+      "locationUrl": "https://pokeapi.co/api/v2/location/13/"
+    },
+    {
+      "id": 53,
+      "name": "sinnoh-victory-road-inside-exit",
+      "url": "https://pokeapi.co/api/v2/location-area/53/",
+      "location": "sinnoh-victory-road",
+      "locationUrl": "https://pokeapi.co/api/v2/location/13/"
+    },
+    {
+      "id": 54,
+      "name": "ravaged-path-area",
+      "url": "https://pokeapi.co/api/v2/location-area/54/",
+      "location": "ravaged-path",
+      "locationUrl": "https://pokeapi.co/api/v2/location/14/"
+    },
+    {
+      "id": 55,
+      "name": "oreburgh-gate-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/55/",
+      "location": "oreburgh-gate",
+      "locationUrl": "https://pokeapi.co/api/v2/location/15/"
+    },
+    {
+      "id": 56,
+      "name": "oreburgh-gate-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/56/",
+      "location": "oreburgh-gate",
+      "locationUrl": "https://pokeapi.co/api/v2/location/15/"
+    },
+    {
+      "id": 57,
+      "name": "stark-mountain-area",
+      "url": "https://pokeapi.co/api/v2/location-area/57/",
+      "location": "stark-mountain",
+      "locationUrl": "https://pokeapi.co/api/v2/location/16/"
+    },
+    {
+      "id": 58,
+      "name": "stark-mountain-entrance",
+      "url": "https://pokeapi.co/api/v2/location-area/58/",
+      "location": "stark-mountain",
+      "locationUrl": "https://pokeapi.co/api/v2/location/16/"
+    },
+    {
+      "id": 59,
+      "name": "stark-mountain-inside",
+      "url": "https://pokeapi.co/api/v2/location-area/59/",
+      "location": "stark-mountain",
+      "locationUrl": "https://pokeapi.co/api/v2/location/16/"
+    },
+    {
+      "id": 6,
+      "name": "oreburgh-mine-1f",
+      "url": "https://pokeapi.co/api/v2/location-area/6/",
+      "location": "oreburgh-mine",
+      "locationUrl": "https://pokeapi.co/api/v2/location/6/"
+    },
+    {
+      "id": 60,
+      "name": "sendoff-spring-area",
+      "url": "https://pokeapi.co/api/v2/location-area/60/",
+      "location": "sendoff-spring",
+      "locationUrl": "https://pokeapi.co/api/v2/location/178/"
+    },
+    {
+      "id": 61,
+      "name": "turnback-cave-pillar-1",
+      "url": "https://pokeapi.co/api/v2/location-area/61/",
+      "location": "turnback-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/18/"
+    },
+    {
+      "id": 62,
+      "name": "turnback-cave-pillar-2",
+      "url": "https://pokeapi.co/api/v2/location-area/62/",
+      "location": "turnback-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/18/"
+    },
+    {
+      "id": 63,
+      "name": "turnback-cave-pillar-3",
+      "url": "https://pokeapi.co/api/v2/location-area/63/",
+      "location": "turnback-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/18/"
+    },
+    {
+      "id": 64,
+      "name": "turnback-cave-before-pillar-1",
+      "url": "https://pokeapi.co/api/v2/location-area/64/",
+      "location": "turnback-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/18/"
+    },
+    {
+      "id": 7,
+      "name": "oreburgh-mine-b1f",
+      "url": "https://pokeapi.co/api/v2/location-area/7/",
+      "location": "oreburgh-mine",
+      "locationUrl": "https://pokeapi.co/api/v2/location/6/"
+    },
+    {
+      "id": 70,
+      "name": "turnback-cave-between-pillars-1-and-2",
+      "url": "https://pokeapi.co/api/v2/location-area/70/",
+      "location": "turnback-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/18/"
+    },
+    {
+      "id": 76,
+      "name": "turnback-cave-between-pillars-2-and-3",
+      "url": "https://pokeapi.co/api/v2/location-area/76/",
+      "location": "turnback-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/18/"
+    },
+    {
+      "id": 765,
+      "name": "goldenrod-city-north-gate",
+      "url": "https://pokeapi.co/api/v2/location-area/765/",
+      "location": "goldenrod-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/229/"
+    },
+    {
+      "id": 766,
+      "name": "goldenrod-city-bills-house",
+      "url": "https://pokeapi.co/api/v2/location-area/766/",
+      "location": "goldenrod-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/229/"
+    },
+    {
+      "id": 771,
+      "name": "hearthome-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/771/",
+      "location": "hearthome-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/169/"
+    },
+    {
+      "id": 772,
+      "name": "veilstone-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/772/",
+      "location": "veilstone-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/170/"
+    },
+    {
+      "id": 773,
+      "name": "cianwood-city-kirks-house",
+      "url": "https://pokeapi.co/api/v2/location-area/773/",
+      "location": "cianwood-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/70/"
+    },
+    {
+      "id": 788,
+      "name": "eterna-city-west-gate",
+      "url": "https://pokeapi.co/api/v2/location-area/788/",
+      "location": "eterna-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/2/"
+    },
+    {
+      "id": 789,
+      "name": "hearthome-city-west-gate",
+      "url": "https://pokeapi.co/api/v2/location-area/789/",
+      "location": "hearthome-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/169/"
+    },
+    {
+      "id": 790,
+      "name": "violet-city-poke-mart",
+      "url": "https://pokeapi.co/api/v2/location-area/790/",
+      "location": "violet-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/153/"
+    },
+    {
+      "id": 791,
+      "name": "violet-city-pokemon-center",
+      "url": "https://pokeapi.co/api/v2/location-area/791/",
+      "location": "violet-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/153/"
+    },
+    {
+      "id": 793,
+      "name": "bell-tower-roof",
+      "url": "https://pokeapi.co/api/v2/location-area/793/",
+      "location": "bell-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/139/"
+    },
+    {
+      "id": 795,
+      "name": "roaming-johto-area",
+      "url": "https://pokeapi.co/api/v2/location-area/795/",
+      "location": "roaming-johto",
+      "locationUrl": "https://pokeapi.co/api/v2/location/800/"
+    },
+    {
+      "id": 797,
+      "name": "roaming-sinnoh-area",
+      "url": "https://pokeapi.co/api/v2/location-area/797/",
+      "location": "roaming-sinnoh",
+      "locationUrl": "https://pokeapi.co/api/v2/location/802/"
+    },
+    {
+      "id": 798,
+      "name": "azalea-town-area",
+      "url": "https://pokeapi.co/api/v2/location-area/798/",
+      "location": "azalea-town",
+      "locationUrl": "https://pokeapi.co/api/v2/location/228/"
+    },
+    {
+      "id": 8,
+      "name": "valley-windworks-area",
+      "url": "https://pokeapi.co/api/v2/location-area/8/",
+      "location": "valley-windworks",
+      "locationUrl": "https://pokeapi.co/api/v2/location/7/"
+    },
+    {
+      "id": 813,
+      "name": "johto-safari-zone-peak",
+      "url": "https://pokeapi.co/api/v2/location-area/813/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 814,
+      "name": "johto-safari-zone-desert",
+      "url": "https://pokeapi.co/api/v2/location-area/814/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 815,
+      "name": "johto-safari-zone-plains",
+      "url": "https://pokeapi.co/api/v2/location-area/815/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 816,
+      "name": "johto-safari-zone-meadow",
+      "url": "https://pokeapi.co/api/v2/location-area/816/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 817,
+      "name": "johto-safari-zone-forest",
+      "url": "https://pokeapi.co/api/v2/location-area/817/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 818,
+      "name": "johto-safari-zone-swamp",
+      "url": "https://pokeapi.co/api/v2/location-area/818/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 819,
+      "name": "johto-safari-zone-marshland",
+      "url": "https://pokeapi.co/api/v2/location-area/819/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 82,
+      "name": "turnback-cave-after-pillar-3",
+      "url": "https://pokeapi.co/api/v2/location-area/82/",
+      "location": "turnback-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/18/"
+    },
+    {
+      "id": 820,
+      "name": "johto-safari-zone-mountain",
+      "url": "https://pokeapi.co/api/v2/location-area/820/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 821,
+      "name": "johto-safari-zone-rocky-beach",
+      "url": "https://pokeapi.co/api/v2/location-area/821/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 822,
+      "name": "johto-safari-zone-wasteland",
+      "url": "https://pokeapi.co/api/v2/location-area/822/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 823,
+      "name": "johto-safari-zone-savannah",
+      "url": "https://pokeapi.co/api/v2/location-area/823/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 824,
+      "name": "johto-safari-zone-wetland",
+      "url": "https://pokeapi.co/api/v2/location-area/824/",
+      "location": "johto-safari-zone",
+      "locationUrl": "https://pokeapi.co/api/v2/location/814/"
+    },
+    {
+      "id": 826,
+      "name": "embedded-tower-kyogre-room",
+      "url": "https://pokeapi.co/api/v2/location-area/826/",
+      "location": "embedded-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/248/"
+    },
+    {
+      "id": 827,
+      "name": "embedded-tower-groundon-room",
+      "url": "https://pokeapi.co/api/v2/location-area/827/",
+      "location": "embedded-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/248/"
+    },
+    {
+      "id": 828,
+      "name": "embedded-tower-rayquaza-room",
+      "url": "https://pokeapi.co/api/v2/location-area/828/",
+      "location": "embedded-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/248/"
+    },
+    {
+      "id": 829,
+      "name": "lake-acuity-cavern",
+      "url": "https://pokeapi.co/api/v2/location-area/829/",
+      "location": "lake-acuity",
+      "locationUrl": "https://pokeapi.co/api/v2/location/28/"
+    },
+    {
+      "id": 830,
+      "name": "lake-valor-cavern",
+      "url": "https://pokeapi.co/api/v2/location-area/830/",
+      "location": "lake-valor",
+      "locationUrl": "https://pokeapi.co/api/v2/location/27/"
+    },
+    {
+      "id": 831,
+      "name": "spear-pillar-area",
+      "url": "https://pokeapi.co/api/v2/location-area/831/",
+      "location": "spear-pillar",
+      "locationUrl": "https://pokeapi.co/api/v2/location/172/"
+    },
+    {
+      "id": 835,
+      "name": "saffron-city-silph-co",
+      "url": "https://pokeapi.co/api/v2/location-area/835/",
+      "location": "saffron-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/234/"
+    },
+    {
+      "id": 836,
+      "name": "cianwood-city-pokemon-center",
+      "url": "https://pokeapi.co/api/v2/location-area/836/",
+      "location": "cianwood-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/70/"
+    },
+    {
+      "id": 837,
+      "name": "stark-mountain-heatran-chamber",
+      "url": "https://pokeapi.co/api/v2/location-area/837/",
+      "location": "stark-mountain",
+      "locationUrl": "https://pokeapi.co/api/v2/location/16/"
+    },
+    {
+      "id": 838,
+      "name": "newmoon-island-area",
+      "url": "https://pokeapi.co/api/v2/location-area/838/",
+      "location": "newmoon-island",
+      "locationUrl": "https://pokeapi.co/api/v2/location/183/"
+    },
+    {
+      "id": 839,
+      "name": "flower-paradise-area",
+      "url": "https://pokeapi.co/api/v2/location-area/839/",
+      "location": "flower-paradise",
+      "locationUrl": "https://pokeapi.co/api/v2/location/179/"
+    },
+    {
+      "id": 840,
+      "name": "sinnoh-hall-of-origin-1-area",
+      "url": "https://pokeapi.co/api/v2/location-area/840/",
+      "location": "sinnoh-hall-of-origin-1",
+      "locationUrl": "https://pokeapi.co/api/v2/location/188/"
+    },
+    {
+      "id": 841,
+      "name": "team-rocket-hq-area",
+      "url": "https://pokeapi.co/api/v2/location-area/841/",
+      "location": "team-rocket-hq",
+      "locationUrl": "https://pokeapi.co/api/v2/location/237/"
+    },
+    {
+      "id": 842,
+      "name": "sinjoh-ruins-area",
+      "url": "https://pokeapi.co/api/v2/location-area/842/",
+      "location": "sinjoh-ruins",
+      "locationUrl": "https://pokeapi.co/api/v2/location/247/"
+    },
+    {
+      "id": 9,
+      "name": "eterna-forest-area",
+      "url": "https://pokeapi.co/api/v2/location-area/9/",
+      "location": "eterna-forest",
+      "locationUrl": "https://pokeapi.co/api/v2/location/8/"
+    }
+  ]
+}

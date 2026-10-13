@@ -36,7 +36,7 @@ type GameName = (id: string) => string;
 type PreviewEntry = Pick<CatchMapEncounter, "pokemonId" | "pokemonName" | "sprite">;
 type MapTarget = { id: string; node: CatchMapNode };
 type PreviewAnchor = { left: number; top: number; below: boolean; anchorY: number };
-const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "feebas-tile-fishing"]);
+const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing"]);
 
 function routePath(points: readonly (readonly [number, number])[]) {
   return points.map(([x, y], index) => `${index === 0 ? "M" : "L"}${x} ${y}`).join(" ");
@@ -412,13 +412,13 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
         <div className="catch-map-titlebar" aria-live="polite">
           <span className="catch-map-titlebar-mark" aria-hidden="true">{geometry.mark}</span>
           <div><span className="catch-map-titlebar-caption">{c("selectedLabel")}</span><strong>{catchMapNodeLabel(currentLocation, locale)}</strong></div>
-          <span className="catch-map-titlebar-region">{selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c("regionLabels.kantoGen2") : c(`regionLabels.${selectedRegion}` as never)} · {gameName(selectedGame)}</span>
+          <span className="catch-map-titlebar-region">{selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c(selectedGame === "heartgold" || selectedGame === "soulsilver" ? "regionLabels.kantoGen4" : "regionLabels.kantoGen2") : c(`regionLabels.${selectedRegion}` as never)} · {gameName(selectedGame)}</span>
         </div>
         <div className="catch-map-canvas">
           <svg viewBox={geometry.viewBox} role="group" aria-label={c(`mapTitles.${selectedRegion}` as never)} className="catch-map-svg" shapeRendering="crispEdges" preserveAspectRatio="xMidYMid meet">
             <defs><clipPath id={mapClipId}><path d={geometry.landmasses[0]} fillRule={selectedRegion === "hoenn" ? "evenodd" : undefined} /></clipPath></defs>
             <rect className="catch-map-ocean" x={geometry.viewBox.split(" ")[0]} y={geometry.viewBox.split(" ")[1]} width={geometry.viewBox.split(" ")[2]} height={geometry.viewBox.split(" ")[3]} />
-            {geometry.landmasses.map((path, index) => <path key={`land-${index}`} className={index === 0 ? "catch-map-land" : "catch-map-island"} d={path} fillRule={selectedRegion === "hoenn" && index === 0 ? "evenodd" : undefined} />)}
+            {geometry.landmasses.map((path, index) => <path key={`land-${index}`} className={index === 0 ? "catch-map-land" : "catch-map-island"} d={path} fillRule={selectedRegion === "hoenn" && index === 0 || selectedRegion === "sinnoh" && index === 2 ? "evenodd" : undefined} />)}
             {geometry.referenceNodes?.map((node) => <g key={`reference-${node.id}`} aria-hidden="true" className="catch-map-reference-city" transform={`translate(${node.x} ${node.y})`}>
               <rect className="catch-map-city-shadow" x="-0.34" y="-0.34" width="0.68" height="0.68" />
               <rect className="catch-map-city-tile" x="-0.27" y="-0.27" width="0.54" height="0.54" />
@@ -531,7 +531,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
           <div><p className="catch-map-roster-eyebrow">{c("rosterEyebrow")}</p><h2 id="catch-map-roster-title">{catchMapNodeLabel(currentLocation, locale)}</h2><p>{encounterCount} {c("sourceSlots")}</p></div>
           <div className="catch-map-filters">
             {areasAtLocation.length > 1 && <label><span>{c("area")}</span><select className={previewControl} aria-label={c("area")} value={actualArea ?? ""} onChange={(event) => { const id = Number(event.target.value); setSelectedArea(id || undefined); resetCarouselFor({ area: id || undefined }); writeUrl({ area: id || -1 }); }}>
-              <option value="">{c("allAreas")}</option>{areasAtLocation.map((area) => <option key={area.id} value={area.id}>{catchMapAreaLabel(area, locale)}</option>)}
+              <option value="">{c("allAreas")}</option>{areasAtLocation.map((area) => <option key={area.id} value={area.id}>{catchMapAreaLabel(area, locale, selectedGame)}</option>)}
             </select></label>}
             <label><span>{c("method")}</span><select className={previewControl} aria-label={c("method")} value={selectedMethod} onChange={(event) => { setSelectedMethod(event.target.value); resetCarouselFor({ method: event.target.value }); writeUrl({ method: event.target.value }); }}>
               <option value="all">{c("allMethods")}</option>{methods.map((method) => <option key={method} value={method}>{c(`methods.${method}` as never)}</option>)}
@@ -561,7 +561,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                   const area = currentDataset.areas.find((item) => item.id === group.areaId);
                   const level = group.minLevel === group.maxLevel ? c("level", { level: group.minLevel }) : c("levelRange", { min: group.minLevel, max: group.maxLevel });
                   const conditions = group.conditions.map((condition) => catchMapConditionLabel(condition, locale, (key) => c.has(`conditions.${key}` as never) ? c(`conditions.${key}` as never) : key)).join(", ");
-                  const areaLabel = areasAtLocation.length > 1 && actualArea === undefined && area ? `${catchMapAreaLabel(area, locale)} · ` : "";
+                  const areaLabel = areasAtLocation.length > 1 && actualArea === undefined && area ? `${catchMapAreaLabel(area, locale, selectedGame)} · ` : "";
                   return <p key={`${group.areaId}-${group.method}-${group.conditions.join(",")}`}>
                     <span>{areaLabel}{c(`methods.${group.method}` as never)}</span>
                     <span>{level}{WILD_METHODS.has(group.method) ? ` · ${c("slotChance", { chance: group.chance })}` : ""}</span>
@@ -580,7 +580,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       </section>
       </div>
       <div className="catch-map-coverage-foot">
-        <p>{selectedRegion === "johto" ? c("coverageNotes.johto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c("coverageNotes.kantoGen2", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "hoenn" ? c("coverageNotes.hoenn", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "sevii" ? c("coverageNotes.sevii", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : c("coverageNotes.kanto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies })}</p>
+        <p>{selectedRegion === "sinnoh" ? c("coverageNotes.sinnoh", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "johto" && (selectedGame === "heartgold" || selectedGame === "soulsilver") ? c("coverageNotes.johtoGen4", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "johto" ? c("coverageNotes.johto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c(selectedGame === "heartgold" || selectedGame === "soulsilver" ? "coverageNotes.kantoGen4" : "coverageNotes.kantoGen2", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "hoenn" ? c("coverageNotes.hoenn", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "sevii" ? c("coverageNotes.sevii", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : c("coverageNotes.kanto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies })}</p>
         {!compact && <button type="button" onClick={() => { const location = firstCatchMapLocation(currentDataset.encounters, undefined, selectedRegion) ?? geometry.nodes.find((node)=>node.kind==="city")?.id ?? geometry.nodes[0].id; setSelectedLocation(location); setFocusedTarget(location); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); resetCarouselFor({ location, area: undefined, pokemon: undefined, method: "all" }); writeUrl({ location, area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
       </div>
       <details className="catch-map-source-details"><summary>{c("sourceDetails")}</summary><p>{c("sourceNote")}</p></details>
