@@ -419,7 +419,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
             <defs><clipPath id={mapClipId}><path d={geometry.landmasses[0]} fillRule={selectedRegion === "hoenn" ? "evenodd" : undefined} /></clipPath></defs>
             <rect className="catch-map-ocean" x={geometry.viewBox.split(" ")[0]} y={geometry.viewBox.split(" ")[1]} width={geometry.viewBox.split(" ")[2]} height={geometry.viewBox.split(" ")[3]} />
             {geometry.landmasses.map((path, index) => <path key={`land-${index}`} className={index === 0 ? "catch-map-land" : "catch-map-island"} d={path} fillRule={selectedRegion === "hoenn" && index === 0 || selectedRegion === "sinnoh" && index === 2 ? "evenodd" : undefined} />)}
-            {geometry.referenceNodes?.map((node) => <g key={`reference-${node.id}`} aria-hidden="true" className="catch-map-reference-city" transform={`translate(${node.x} ${node.y})`}>
+            {!geometry.referenceNodesOnTop && geometry.referenceNodes?.map((node) => <g key={`reference-${node.id}`} aria-hidden="true" className="catch-map-reference-city" transform={`translate(${node.x} ${node.y})`}>
               <rect className="catch-map-city-shadow" x="-0.34" y="-0.34" width="0.68" height="0.68" />
               <rect className="catch-map-city-tile" x="-0.27" y="-0.27" width="0.54" height="0.54" />
               <rect className="catch-map-city-center" x="-0.12" y="-0.12" width="0.24" height="0.24" />
@@ -429,6 +429,10 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
               <path className="catch-map-green-patch catch-map-green-patch--east" clipPath={`url(#${mapClipId})`} d="M7 4 H9 V3 H11 V4 H13 V6 H12 V7 H10 V8 H8 V7 H7 Z" />
             </>}
             {geometry.inlet && <path className="catch-map-coastal-inlet" d={geometry.inlet} />}
+            {geometry.decorativeRoads?.map((points, index) => <g key={`decorative-road-${index}`} aria-hidden="true" className="catch-map-decorative-road">
+              <path d={routePath(points)} className="catch-map-road-shadow" />
+              <path d={routePath(points)} className="catch-map-road" />
+            </g>)}
             {geometry.routes.map((route) => {
               const d = [route.points, ...(route.branches ?? [])].map(routePath).join(" ");
               const selected = route.locationId === selectedLocation;
@@ -468,6 +472,11 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                 ><title>{label}</title></path>
               </g>;
             })}
+            {geometry.referenceNodesOnTop && geometry.referenceNodes?.map((node) => <g key={`reference-${node.id}`} aria-hidden="true" className="catch-map-reference-city" transform={`translate(${node.x} ${node.y})`}>
+              <rect className="catch-map-city-shadow" x="-0.34" y="-0.34" width="0.68" height="0.68" />
+              <rect className="catch-map-city-tile" x="-0.27" y="-0.27" width="0.54" height="0.54" />
+              <rect className="catch-map-city-center" x="-0.12" y="-0.12" width="0.24" height="0.24" />
+            </g>)}
             {nodes.filter((node) => node.kind !== "route").map((node) => {
               const selected = node.id === selectedLocation;
               const previewed = node.id === previewLocation;

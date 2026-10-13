@@ -84,7 +84,7 @@ const HGSS_ROUTES:CatchMapRoutePath[]=JOHTO_ROUTE_PATHS.map((route)=>HGSS_JOHTO_
 HGSS_ROUTES.push(...["route-47","route-48"].map((locationId)=>({locationId,points:orthogonal(HGSS_JOHTO_ROUTE_POINTS[locationId])})));
 const HGSS_KANTO_NODES:CatchMapNode[]=[...GEN2_KANTO_NODES,...KANTO_NODES.filter((node)=>!GEN2_KANTO_NODES.some((old)=>old.id===node.id)),{id:"roaming-kanto-area",x:16.4,y:1.2,kind:"site",en:"Roaming across Kanto",pt:"Viajando por Kanto"}];
 const HGSS_JOHTO_LAND=[...JOHTO_LANDMASS_PATHS,"M-4 4H-2V5H-1V6H0V10H-1V11H-3V10H-4Z"] as const;
-type Gen4Geometry={region:CatchMapRegion;nodes:CatchMapNode[];referenceNodes?:CatchMapNode[];routes:readonly CatchMapRoutePath[];landmasses:readonly string[];inlet?:string;viewBox:string;mark:string};
+type Gen4Geometry={region:CatchMapRegion;nodes:CatchMapNode[];referenceNodes?:CatchMapNode[];referenceNodesOnTop?:boolean;decorativeRoads?:readonly (readonly (readonly [number,number])[])[];routes:readonly CatchMapRoutePath[];landmasses:readonly string[];inlet?:string;viewBox:string;mark:string};
 const gameGeometry=new Map<string,Gen4Geometry>();
 
 function uniqueNodes(game:string,region:string,base:CatchMapNode[],extra:CatchMapNode[],anchors:Record<string,[number,number]>,cities:Record<string,[number,number,string,string]>={}){
@@ -107,6 +107,7 @@ function uniqueNodes(game:string,region:string,base:CatchMapNode[],extra:CatchMa
   if(region==="johto"&&known.has("roaming-johto-area")){known.get("roaming-johto-area")!.x=10.8;known.get("roaming-johto-area")!.y=7.3;}
   if(region==="johto")for(const[id,[x,y]]of Object.entries(HGSS_JOHTO_ROUTE_PROBES)){if(known.has(id)){known.get(id)!.x=x;known.get(id)!.y=y;}}
   if(region==="kanto"&&known.has("mt-silver")){known.get("mt-silver")!.x=1.4;known.get("mt-silver")!.y=5.5;}
+  if(region==="kanto"&&known.has("victory-road")){known.get("victory-road")!.x=0;known.get("victory-road")!.y=5;}
   if(region==="kanto"&&known.has("cerulean-cave")){known.get("cerulean-cave")!.x=9;known.get("cerulean-cave")!.y=3;}
   if(region==="kanto"&&known.has("digletts-cave")){known.get("digletts-cave")!.x=3.3;known.get("digletts-cave")!.y=5.2;}
   return [...known.values()].filter((node)=>wanted.includes(node.id));
@@ -123,7 +124,8 @@ function make(game:string,region:"sinnoh"|"johto"|"kanto"){
   }
   for(const route of routes){const node=nodes.find((candidate)=>candidate.id===route.locationId);if(node){const[probeX,probeY]=clearRouteProbe(route,routes,nodes.filter((candidate)=>candidate.kind!=="route"));node.x=probeX;node.y=probeY;}}
   const referenceNodes=region==="sinnoh"?Object.entries(SINNOH_CITIES).map(([id,[x,y,en,pt]])=>({id,x,y,kind:"city" as const,en,pt})).filter((node)=>!nodes.some((selectable)=>selectable.id===node.id)):region==="johto"?JOHTO_NODES.filter((node)=>node.kind==="city"&&!nodes.some((selectable)=>selectable.id===node.id)):HGSS_KANTO_NODES.filter((node)=>node.kind==="city"&&!nodes.some((selectable)=>selectable.id===node.id));
-  return {region:region as CatchMapRegion,nodes,routes,referenceNodes,landmasses,inlet,viewBox,mark};
+  const decorativeRoads:Gen4Geometry["decorativeRoads"]=game==="heartgold"||game==="soulsilver"?region==="kanto"?[[[0,8],[0,4],[0,2]] as const]:undefined:undefined;
+  return {region:region as CatchMapRegion,nodes,routes,referenceNodes,referenceNodesOnTop:true,decorativeRoads,landmasses,inlet,viewBox,mark};
 }
 export function catchMapGen4Geometry(game:string,region:"sinnoh"|"johto"|"kanto"){
   const key=`${game}:${region}`;if(!gameGeometry.has(key))gameGeometry.set(key,make(game,region));return gameGeometry.get(key)!;
