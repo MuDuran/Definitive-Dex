@@ -16,7 +16,7 @@ type CatchLocationsProps = {
   view?: DexView;
 };
 
-const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing"]);
+const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing", "dark-grass", "grass-spots", "cave-spots", "bridge-spots", "super-rod-spots", "surf-spots", "hidden-grotto"]);
 
 export async function CatchLocations({ locale, pokemonId, pokemonName, dataset, supportedGames, dex, view }: CatchLocationsProps) {
   const t = await getTranslations({ locale, namespace: "preview.catchMap" });

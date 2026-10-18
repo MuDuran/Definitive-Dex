@@ -1,0 +1,432 @@
+{
+  "source": "https://github.com/fuddlesworth/pokebw2/tree/533df99a533938ca0690321abf4e28bd32e6b972",
+  "commit": "533df99a533938ca0690321abf4e28bd32e6b972",
+  "scale": 8,
+  "anchors": [
+    {
+      "id": "abundant-shrine",
+      "x": 197,
+      "y": 77
+    },
+    {
+      "id": "abyssal-ruins",
+      "x": 242,
+      "y": 63
+    },
+    {
+      "id": "accumula-town",
+      "x": 232,
+      "y": 138
+    },
+    {
+      "id": "anville-town",
+      "x": 7,
+      "y": 30
+    },
+    {
+      "id": "aspertia-city",
+      "x": 14,
+      "y": 153
+    },
+    {
+      "id": "black-city",
+      "x": 190,
+      "y": 91
+    },
+    {
+      "id": "castelia-city",
+      "x": 132,
+      "y": 130
+    },
+    {
+      "id": "castelia-sewers",
+      "x": 156,
+      "y": 143
+    },
+    {
+      "id": "cave-of-being",
+      "x": 41,
+      "y": 138
+    },
+    {
+      "id": "celestial-tower-2",
+      "x": 54,
+      "y": 50
+    },
+    {
+      "id": "chargestone-cave",
+      "x": 42,
+      "y": 80
+    },
+    {
+      "id": "clay-tunnel",
+      "x": 72,
+      "y": 77
+    },
+    {
+      "id": "desert-resort",
+      "x": 124,
+      "y": 104
+    },
+    {
+      "id": "dragonspiral-tower",
+      "x": 66,
+      "y": 31
+    },
+    {
+      "id": "dreamyard",
+      "x": 239,
+      "y": 118
+    },
+    {
+      "id": "driftveil-city",
+      "x": 74,
+      "y": 91
+    },
+    {
+      "id": "driftveil-drawbridge",
+      "x": 103,
+      "y": 89
+    },
+    {
+      "id": "entralink",
+      "x": 132,
+      "y": 67
+    },
+    {
+      "id": "floccesy-ranch",
+      "x": 41,
+      "y": 118
+    },
+    {
+      "id": "floccesy-town",
+      "x": 33,
+      "y": 127
+    },
+    {
+      "id": "giant-chasm",
+      "x": 208,
+      "y": 36
+    },
+    {
+      "id": "humilau-city",
+      "x": 235,
+      "y": 36
+    },
+    {
+      "id": "icirrus-city",
+      "x": 74,
+      "y": 43
+    },
+    {
+      "id": "join-avenue",
+      "x": 132,
+      "y": 104
+    },
+    {
+      "id": "lacunosa-town",
+      "x": 190,
+      "y": 43
+    },
+    {
+      "id": "lentimas-town",
+      "x": 187,
+      "y": 67
+    },
+    {
+      "id": "liberty-garden",
+      "x": 74,
+      "y": 145
+    },
+    {
+      "id": "lostlorn-forest",
+      "x": 146,
+      "y": 84
+    },
+    {
+      "id": "marine-tube",
+      "x": 251,
+      "y": 53
+    },
+    {
+      "id": "marvelous-bridge",
+      "x": 159,
+      "y": 89
+    },
+    {
+      "id": "mistralton-cave",
+      "x": 64,
+      "y": 71
+    },
+    {
+      "id": "mistralton-city",
+      "x": 40,
+      "y": 67
+    },
+    {
+      "id": "moor-of-icirrus",
+      "x": 88,
+      "y": 36
+    },
+    {
+      "id": "nacrene-city",
+      "x": 203,
+      "y": 118
+    },
+    {
+      "id": "nimbasa-city",
+      "x": 132,
+      "y": 91
+    },
+    {
+      "id": "ns-castle",
+      "x": 182,
+      "y": 6
+    },
+    {
+      "id": "nuvema-town",
+      "x": 232,
+      "y": 158
+    },
+    {
+      "id": "opelucid-city",
+      "x": 132,
+      "y": 43
+    },
+    {
+      "id": "p2-laboratory",
+      "x": 214,
+      "y": 151
+    },
+    {
+      "id": "pinwheel-forest",
+      "x": 194,
+      "y": 125
+    },
+    {
+      "id": "plasma-frigate",
+      "x": 222,
+      "y": 151
+    },
+    {
+      "id": "poke-transfer-lab",
+      "x": 177,
+      "y": 84
+    },
+    {
+      "id": "pokemon-league",
+      "x": 170,
+      "y": 15
+    },
+    {
+      "id": "pokestar-studios",
+      "x": 64,
+      "y": 115
+    },
+    {
+      "id": "pwt",
+      "x": 77,
+      "y": 103
+    },
+    {
+      "id": "relic-castle",
+      "x": 115,
+      "y": 104
+    },
+    {
+      "id": "relic-passage",
+      "x": 105,
+      "y": 118
+    },
+    {
+      "id": "reversal-mountain",
+      "x": 206,
+      "y": 67
+    },
+    {
+      "id": "route-1",
+      "x": 232,
+      "y": 148
+    },
+    {
+      "id": "route-11",
+      "x": 143,
+      "y": 43
+    },
+    {
+      "id": "route-12",
+      "x": 177,
+      "y": 42
+    },
+    {
+      "id": "route-13",
+      "x": 206,
+      "y": 54
+    },
+    {
+      "id": "route-14",
+      "x": 207,
+      "y": 80
+    },
+    {
+      "id": "route-15",
+      "x": 176,
+      "y": 91
+    },
+    {
+      "id": "route-16",
+      "x": 144,
+      "y": 92
+    },
+    {
+      "id": "route-17",
+      "x": 216,
+      "y": 159
+    },
+    {
+      "id": "route-18",
+      "x": 204,
+      "y": 159
+    },
+    {
+      "id": "route-19",
+      "x": 12,
+      "y": 135
+    },
+    {
+      "id": "route-2",
+      "x": 231,
+      "y": 127
+    },
+    {
+      "id": "route-20",
+      "x": 51,
+      "y": 129
+    },
+    {
+      "id": "route-21",
+      "x": 234,
+      "y": 48
+    },
+    {
+      "id": "route-22",
+      "x": 219,
+      "y": 36
+    },
+    {
+      "id": "route-23",
+      "x": 195,
+      "y": 30
+    },
+    {
+      "id": "route-3",
+      "x": 214,
+      "y": 118
+    },
+    {
+      "id": "route-4",
+      "x": 132,
+      "y": 117
+    },
+    {
+      "id": "route-5",
+      "x": 118,
+      "y": 91
+    },
+    {
+      "id": "route-6",
+      "x": 57,
+      "y": 80
+    },
+    {
+      "id": "route-7",
+      "x": 57,
+      "y": 55
+    },
+    {
+      "id": "route-8",
+      "x": 87,
+      "y": 44
+    },
+    {
+      "id": "route-9",
+      "x": 120,
+      "y": 44
+    },
+    {
+      "id": "seaside-cave",
+      "x": 235,
+      "y": 53
+    },
+    {
+      "id": "skyarrow-bridge",
+      "x": 163,
+      "y": 121
+    },
+    {
+      "id": "strange-house",
+      "x": 198,
+      "y": 59
+    },
+    {
+      "id": "striaton-city",
+      "x": 228,
+      "y": 118
+    },
+    {
+      "id": "tubeline-bridge",
+      "x": 104,
+      "y": 41
+    },
+    {
+      "id": "twist-mountain",
+      "x": 72,
+      "y": 55
+    },
+    {
+      "id": "undella-bay",
+      "x": 230,
+      "y": 61
+    },
+    {
+      "id": "undella-town",
+      "x": 224,
+      "y": 67
+    },
+    {
+      "id": "unity-tower",
+      "x": 99,
+      "y": 157
+    },
+    {
+      "id": "victory-road",
+      "x": 184,
+      "y": 16
+    },
+    {
+      "id": "village-bridge",
+      "x": 161,
+      "y": 41
+    },
+    {
+      "id": "virbank-city",
+      "x": 69,
+      "y": 127
+    },
+    {
+      "id": "virbank-complex",
+      "x": 64,
+      "y": 138
+    },
+    {
+      "id": "wellspring-cave",
+      "x": 215,
+      "y": 110
+    },
+    {
+      "id": "white-forest",
+      "x": 190,
+      "y": 91
+    }
+  ]
+}

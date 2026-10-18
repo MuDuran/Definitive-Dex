@@ -1,0 +1,4290 @@
+[
+  {
+    "id": 576,
+    "name": "striaton-city-area",
+    "location": "striaton-city",
+    "nodeId": "striaton-city",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "striaton-city",
+      "white": "striaton-city",
+      "black-2": "striaton-city",
+      "white-2": "striaton-city"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 577,
+    "name": "driftveil-city-area",
+    "location": "driftveil-city",
+    "nodeId": "driftveil-city",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "driftveil-city",
+      "white": "driftveil-city",
+      "black-2": "driftveil-city",
+      "white-2": "driftveil-city"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 578,
+    "name": "icirrus-city-area",
+    "location": "icirrus-city",
+    "nodeId": "icirrus-city",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "icirrus-city",
+      "white": "icirrus-city",
+      "black-2": "icirrus-city",
+      "white-2": "icirrus-city"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 579,
+    "name": "dreamyard-area",
+    "location": "dreamyard",
+    "nodeId": "dreamyard",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "dreamyard",
+      "white": "dreamyard",
+      "black-2": "dreamyard",
+      "white-2": "dreamyard"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 580,
+    "name": "dreamyard-b1f",
+    "location": "dreamyard",
+    "nodeId": "dreamyard",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "dreamyard",
+      "white": "dreamyard",
+      "black-2": "dreamyard",
+      "white-2": "dreamyard"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 581,
+    "name": "pinwheel-forest-outside",
+    "location": "pinwheel-forest",
+    "nodeId": "pinwheel-forest",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "pinwheel-forest",
+      "white": "pinwheel-forest",
+      "black-2": "pinwheel-forest",
+      "white-2": "pinwheel-forest"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 582,
+    "name": "pinwheel-forest-inside",
+    "location": "pinwheel-forest",
+    "nodeId": "pinwheel-forest",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "pinwheel-forest",
+      "white": "pinwheel-forest",
+      "black-2": "pinwheel-forest",
+      "white-2": "pinwheel-forest"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 583,
+    "name": "desert-resort-entrance",
+    "location": "desert-resort",
+    "nodeId": "desert-resort",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "desert-resort",
+      "white": "desert-resort",
+      "black-2": "desert-resort",
+      "white-2": "desert-resort"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 584,
+    "name": "desert-resort-area",
+    "location": "desert-resort",
+    "nodeId": "desert-resort",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "desert-resort",
+      "white": "desert-resort",
+      "black-2": "desert-resort",
+      "white-2": "desert-resort"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 585,
+    "name": "relic-castle-a",
+    "location": "relic-castle",
+    "nodeId": "relic-castle",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "relic-castle",
+      "white": "relic-castle",
+      "black-2": "relic-castle",
+      "white-2": "relic-castle"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 586,
+    "name": "relic-castle-b",
+    "location": "relic-castle",
+    "nodeId": "relic-castle",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "relic-castle",
+      "white": "relic-castle"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 587,
+    "name": "relic-castle-c",
+    "location": "relic-castle",
+    "nodeId": "relic-castle",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "relic-castle",
+      "white": "relic-castle",
+      "black-2": "relic-castle",
+      "white-2": "relic-castle"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 588,
+    "name": "relic-castle-d",
+    "location": "relic-castle",
+    "nodeId": "relic-castle",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "relic-castle",
+      "white": "relic-castle",
+      "black-2": "relic-castle",
+      "white-2": "relic-castle"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 589,
+    "name": "cold-storage-area",
+    "location": "cold-storage",
+    "nodeId": "cold-storage",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "cold-storage",
+      "white": "cold-storage"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 590,
+    "name": "chargestone-cave-1f",
+    "location": "chargestone-cave",
+    "nodeId": "chargestone-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "chargestone-cave",
+      "white": "chargestone-cave",
+      "black-2": "chargestone-cave",
+      "white-2": "chargestone-cave"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 591,
+    "name": "chargestone-cave-b1f",
+    "location": "chargestone-cave",
+    "nodeId": "chargestone-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "chargestone-cave",
+      "white": "chargestone-cave",
+      "black-2": "chargestone-cave",
+      "white-2": "chargestone-cave"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 592,
+    "name": "chargestone-cave-b2f",
+    "location": "chargestone-cave",
+    "nodeId": "chargestone-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "chargestone-cave",
+      "white": "chargestone-cave",
+      "black-2": "chargestone-cave",
+      "white-2": "chargestone-cave"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 593,
+    "name": "twist-mountain-b1f-3f",
+    "location": "twist-mountain",
+    "nodeId": "twist-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "twist-mountain",
+      "white": "twist-mountain",
+      "black-2": "twist-mountain",
+      "white-2": "twist-mountain"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 594,
+    "name": "dragonspiral-tower-entrance",
+    "location": "dragonspiral-tower",
+    "nodeId": "dragonspiral-tower",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "dragonspiral-tower",
+      "white": "dragonspiral-tower",
+      "black-2": "dragonspiral-tower",
+      "white-2": "dragonspiral-tower"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 595,
+    "name": "dragonspiral-tower-outside",
+    "location": "dragonspiral-tower",
+    "nodeId": "dragonspiral-tower",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "dragonspiral-tower",
+      "white": "dragonspiral-tower",
+      "black-2": "dragonspiral-tower",
+      "white-2": "dragonspiral-tower"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 596,
+    "name": "dragonspiral-tower-1f",
+    "location": "dragonspiral-tower",
+    "nodeId": "dragonspiral-tower",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "dragonspiral-tower",
+      "white": "dragonspiral-tower",
+      "black-2": "dragonspiral-tower",
+      "white-2": "dragonspiral-tower"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 597,
+    "name": "dragonspiral-tower-2f",
+    "location": "dragonspiral-tower",
+    "nodeId": "dragonspiral-tower",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "dragonspiral-tower",
+      "white": "dragonspiral-tower",
+      "black-2": "dragonspiral-tower",
+      "white-2": "dragonspiral-tower"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 598,
+    "name": "unova-victory-road-outside",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 599,
+    "name": "unova-victory-road-unknown-area-53",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 600,
+    "name": "unova-victory-road-unknown-area-54",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 601,
+    "name": "unova-victory-road-unknown-area-55",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 602,
+    "name": "unova-victory-road-4f-middle-room",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 603,
+    "name": "unova-victory-road-unknown-area-57",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 604,
+    "name": "unova-victory-road-1f-unknown-room",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 605,
+    "name": "unova-victory-road-unknown-area-59",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 606,
+    "name": "unova-victory-road-unknown-area-60",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 607,
+    "name": "unova-victory-road-unknown-area-61",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 608,
+    "name": "unova-victory-road-unknown-area-62",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 609,
+    "name": "unova-victory-road-unknown-area-63",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 610,
+    "name": "unova-victory-road-unknown-area-64",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 611,
+    "name": "unova-victory-road-unknown-area-65",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 612,
+    "name": "unova-victory-road-unknown-area-66",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 613,
+    "name": "trial-chamber-area",
+    "location": "trial-chamber",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "victory-road",
+      "white": "victory-road"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 614,
+    "name": "giant-chasm-outside",
+    "location": "giant-chasm",
+    "nodeId": "giant-chasm",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "giant-chasm",
+      "white": "giant-chasm",
+      "black-2": "giant-chasm",
+      "white-2": "giant-chasm"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 615,
+    "name": "giant-chasm-area",
+    "location": "giant-chasm",
+    "nodeId": "giant-chasm",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "giant-chasm",
+      "white": "giant-chasm",
+      "black-2": "giant-chasm",
+      "white-2": "giant-chasm"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 616,
+    "name": "giant-chasm-forest",
+    "location": "giant-chasm",
+    "nodeId": "giant-chasm",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "giant-chasm",
+      "white": "giant-chasm",
+      "black-2": "giant-chasm",
+      "white-2": "giant-chasm"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 617,
+    "name": "giant-chasm-forest-cave",
+    "location": "giant-chasm",
+    "nodeId": "giant-chasm",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "giant-chasm",
+      "white": "giant-chasm",
+      "black-2": "giant-chasm",
+      "white-2": "giant-chasm"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 618,
+    "name": "p2-laboratory-area",
+    "location": "p2-laboratory",
+    "nodeId": "p2-laboratory",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "p2-laboratory",
+      "white": "p2-laboratory",
+      "black-2": "p2-laboratory",
+      "white-2": "p2-laboratory"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 619,
+    "name": "undella-bay-area",
+    "location": "undella-bay",
+    "nodeId": "undella-bay",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "undella-bay",
+      "white": "undella-bay",
+      "black-2": "undella-bay",
+      "white-2": "undella-bay"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 620,
+    "name": "driftveil-drawbridge-area",
+    "location": "driftveil-drawbridge",
+    "nodeId": "driftveil-drawbridge",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "driftveil-drawbridge",
+      "white": "driftveil-drawbridge",
+      "black-2": "driftveil-drawbridge",
+      "white-2": "driftveil-drawbridge"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 621,
+    "name": "village-bridge-area",
+    "location": "village-bridge",
+    "nodeId": "village-bridge",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "village-bridge",
+      "white": "village-bridge",
+      "black-2": "village-bridge",
+      "white-2": "village-bridge"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 622,
+    "name": "marvelous-bridge-area",
+    "location": "marvelous-bridge",
+    "nodeId": "marvelous-bridge",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "marvelous-bridge",
+      "white": "marvelous-bridge",
+      "black-2": "marvelous-bridge",
+      "white-2": "marvelous-bridge"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 623,
+    "name": "unova-route-1-area",
+    "location": "unova-route-1",
+    "nodeId": "route-1",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-1",
+      "white": "route-1",
+      "black-2": "route-1",
+      "white-2": "route-1"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 624,
+    "name": "unova-route-2-area",
+    "location": "unova-route-2",
+    "nodeId": "route-2",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-2",
+      "white": "route-2",
+      "black-2": "route-2",
+      "white-2": "route-2"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 625,
+    "name": "unova-route-3-area",
+    "location": "unova-route-3",
+    "nodeId": "route-3",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-3",
+      "white": "route-3",
+      "black-2": "route-3",
+      "white-2": "route-3"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 626,
+    "name": "wellspring-cave-area",
+    "location": "wellspring-cave",
+    "nodeId": "wellspring-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "wellspring-cave",
+      "white": "wellspring-cave",
+      "black-2": "wellspring-cave",
+      "white-2": "wellspring-cave"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 627,
+    "name": "unova-route-4-area",
+    "location": "unova-route-4",
+    "nodeId": "route-4",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-4",
+      "white": "route-4",
+      "black-2": "route-4",
+      "white-2": "route-4"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 628,
+    "name": "unova-route-5-area",
+    "location": "unova-route-5",
+    "nodeId": "route-5",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-5",
+      "white": "route-5",
+      "black-2": "route-5",
+      "white-2": "route-5"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 629,
+    "name": "unova-route-6-area",
+    "location": "unova-route-6",
+    "nodeId": "route-6",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-6",
+      "white": "route-6",
+      "black-2": "route-6",
+      "white-2": "route-6"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 630,
+    "name": "mistralton-cave-area",
+    "location": "mistralton-cave",
+    "nodeId": "mistralton-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "mistralton-cave",
+      "white": "mistralton-cave",
+      "black-2": "mistralton-cave",
+      "white-2": "mistralton-cave"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 631,
+    "name": "guidance-chamber-area",
+    "location": "guidance-chamber",
+    "nodeId": "mistralton-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "mistralton-cave",
+      "white": "mistralton-cave",
+      "black-2": "mistralton-cave",
+      "white-2": "mistralton-cave"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 632,
+    "name": "unova-route-7-area",
+    "location": "unova-route-7",
+    "nodeId": "route-7",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-7",
+      "white": "route-7",
+      "black-2": "route-7",
+      "white-2": "route-7"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 633,
+    "name": "celestial-tower-2f",
+    "location": "celestial-tower",
+    "nodeId": "celestial-tower-2",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "celestial-tower-2",
+      "white": "celestial-tower-2",
+      "black-2": "celestial-tower-2",
+      "white-2": "celestial-tower-2"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 634,
+    "name": "celestial-tower-3f",
+    "location": "celestial-tower",
+    "nodeId": "celestial-tower-2",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "celestial-tower-2",
+      "white": "celestial-tower-2",
+      "black-2": "celestial-tower-2",
+      "white-2": "celestial-tower-2"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 635,
+    "name": "celestial-tower-4f",
+    "location": "celestial-tower",
+    "nodeId": "celestial-tower-2",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "celestial-tower-2",
+      "white": "celestial-tower-2",
+      "black-2": "celestial-tower-2",
+      "white-2": "celestial-tower-2"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 636,
+    "name": "celestial-tower-5f",
+    "location": "celestial-tower",
+    "nodeId": "celestial-tower-2",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "celestial-tower-2",
+      "white": "celestial-tower-2",
+      "black-2": "celestial-tower-2",
+      "white-2": "celestial-tower-2"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 637,
+    "name": "unova-route-8-area",
+    "location": "unova-route-8",
+    "nodeId": "route-8",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-8",
+      "white": "route-8",
+      "black-2": "route-8",
+      "white-2": "route-8"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 638,
+    "name": "moor-of-icirrus-area",
+    "location": "moor-of-icirrus",
+    "nodeId": "moor-of-icirrus",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "moor-of-icirrus",
+      "white": "moor-of-icirrus",
+      "black-2": "moor-of-icirrus",
+      "white-2": "moor-of-icirrus"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 639,
+    "name": "unova-route-9-area",
+    "location": "unova-route-9",
+    "nodeId": "route-9",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-9",
+      "white": "route-9",
+      "black-2": "route-9",
+      "white-2": "route-9"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 640,
+    "name": "challengers-cave-1f",
+    "location": "challengers-cave",
+    "nodeId": "challengers-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "challengers-cave",
+      "white": "challengers-cave"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 641,
+    "name": "challengers-cave-b1f",
+    "location": "challengers-cave",
+    "nodeId": "challengers-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "challengers-cave",
+      "white": "challengers-cave"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 642,
+    "name": "challengers-cave-b2f",
+    "location": "challengers-cave",
+    "nodeId": "challengers-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "challengers-cave",
+      "white": "challengers-cave"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 643,
+    "name": "unova-route-10-area",
+    "location": "unova-route-10",
+    "nodeId": "route-10",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-10",
+      "white": "route-10"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 644,
+    "name": "unova-route-10-victory-road-gate",
+    "location": "unova-route-10",
+    "nodeId": "route-10",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-10",
+      "white": "route-10"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 645,
+    "name": "unova-route-11-area",
+    "location": "unova-route-11",
+    "nodeId": "route-11",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-11",
+      "white": "route-11",
+      "black-2": "route-11",
+      "white-2": "route-11"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 646,
+    "name": "unova-route-12-area",
+    "location": "unova-route-12",
+    "nodeId": "route-12",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-12",
+      "white": "route-12",
+      "black-2": "route-12",
+      "white-2": "route-12"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 647,
+    "name": "unova-route-13-area",
+    "location": "unova-route-13",
+    "nodeId": "route-13",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-13",
+      "white": "route-13",
+      "black-2": "route-13",
+      "white-2": "route-13"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 648,
+    "name": "unova-route-14-area",
+    "location": "unova-route-14",
+    "nodeId": "route-14",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-14",
+      "white": "route-14",
+      "black-2": "route-14",
+      "white-2": "route-14"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 649,
+    "name": "abundant-shrine-area",
+    "location": "abundant-shrine",
+    "nodeId": "abundant-shrine",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "abundant-shrine",
+      "white": "abundant-shrine",
+      "black-2": "abundant-shrine",
+      "white-2": "abundant-shrine"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 650,
+    "name": "unova-route-15-area",
+    "location": "unova-route-15",
+    "nodeId": "route-15",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-15",
+      "white": "route-15",
+      "black-2": "route-15",
+      "white-2": "route-15"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 651,
+    "name": "unova-route-16-area",
+    "location": "unova-route-16",
+    "nodeId": "route-16",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-16",
+      "white": "route-16",
+      "black-2": "route-16",
+      "white-2": "route-16"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 652,
+    "name": "lostlorn-forest-area",
+    "location": "lostlorn-forest",
+    "nodeId": "lostlorn-forest",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "lostlorn-forest",
+      "white": "lostlorn-forest",
+      "black-2": "lostlorn-forest",
+      "white-2": "lostlorn-forest"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 653,
+    "name": "unova-route-18-area",
+    "location": "unova-route-18",
+    "nodeId": "route-18",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-18",
+      "white": "route-18",
+      "black-2": "route-18",
+      "white-2": "route-18"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 654,
+    "name": "undella-town-area",
+    "location": "undella-town",
+    "nodeId": "undella-town",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "undella-town",
+      "white": "undella-town",
+      "black-2": "undella-town",
+      "white-2": "undella-town"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 655,
+    "name": "unova-route-17-area",
+    "location": "unova-route-17",
+    "nodeId": "route-17",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "route-17",
+      "white": "route-17",
+      "black-2": "route-17",
+      "white-2": "route-17"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 656,
+    "name": "castelia-city-area",
+    "location": "castelia-city",
+    "nodeId": "castelia-city",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "castelia-city",
+      "white-2": "castelia-city"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 657,
+    "name": "aspertia-city-area",
+    "location": "aspertia-city",
+    "nodeId": "aspertia-city",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "aspertia-city",
+      "white-2": "aspertia-city"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 658,
+    "name": "virbank-city-area",
+    "location": "virbank-city",
+    "nodeId": "virbank-city",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "virbank-city",
+      "white-2": "virbank-city"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 659,
+    "name": "humilau-city-area",
+    "location": "humilau-city",
+    "nodeId": "humilau-city",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "humilau-city",
+      "white-2": "humilau-city"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 660,
+    "name": "unova-victory-road-7f",
+    "location": "unova-victory-road",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 661,
+    "name": "unova-victory-road-2-unknown-area-71",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 662,
+    "name": "unova-victory-road-2-unknown-area-72",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 663,
+    "name": "unova-victory-road-2-unknown-area-73",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 664,
+    "name": "unova-victory-road-2-unknown-area-74",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 665,
+    "name": "unova-victory-road-2-unknown-area-75",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 666,
+    "name": "unova-victory-road-2-unknown-area-76",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 667,
+    "name": "unova-victory-road-2-unknown-area-77",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 668,
+    "name": "unova-victory-road-2-unknown-area-78",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 669,
+    "name": "unova-victory-road-2-unknown-area-79",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 670,
+    "name": "unova-victory-road-2-unknown-area-80",
+    "location": "unova-victory-road-2",
+    "nodeId": "victory-road",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "victory-road",
+      "white-2": "victory-road"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 671,
+    "name": "castelia-sewers-area",
+    "location": "castelia-sewers",
+    "nodeId": "castelia-sewers",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "castelia-sewers",
+      "white-2": "castelia-sewers"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 672,
+    "name": "castelia-sewers-unknown-area-38",
+    "location": "castelia-sewers",
+    "nodeId": "castelia-sewers",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "castelia-sewers",
+      "white-2": "castelia-sewers"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 673,
+    "name": "floccesy-ranch-outer",
+    "location": "floccesy-ranch",
+    "nodeId": "floccesy-ranch",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "floccesy-ranch",
+      "white-2": "floccesy-ranch"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 674,
+    "name": "floccesy-ranch-inner",
+    "location": "floccesy-ranch",
+    "nodeId": "floccesy-ranch",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "floccesy-ranch",
+      "white-2": "floccesy-ranch"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 675,
+    "name": "virbank-complex-outer",
+    "location": "virbank-complex",
+    "nodeId": "virbank-complex",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "virbank-complex",
+      "white-2": "virbank-complex"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 676,
+    "name": "virbank-complex-inner",
+    "location": "virbank-complex",
+    "nodeId": "virbank-complex",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "virbank-complex",
+      "white-2": "virbank-complex"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 677,
+    "name": "reversal-mountain-unknown-area-48",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 678,
+    "name": "reversal-mountain-unknown-area-49",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 679,
+    "name": "reversal-mountain-unknown-area-50",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 680,
+    "name": "reversal-mountain-unknown-area-51",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 681,
+    "name": "reversal-mountain-unknown-area-52",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 682,
+    "name": "reversal-mountain-unknown-area-53",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 683,
+    "name": "reversal-mountain-unknown-area-54",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 684,
+    "name": "reversal-mountain-unknown-area-55",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 685,
+    "name": "reversal-mountain-unknown-area-56",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 686,
+    "name": "reversal-mountain-unknown-area-57",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 687,
+    "name": "reversal-mountain-unknown-area-58",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 688,
+    "name": "reversal-mountain-unknown-area-59",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 689,
+    "name": "reversal-mountain-unknown-area-60",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 690,
+    "name": "strange-house-1f",
+    "location": "strange-house",
+    "nodeId": "strange-house",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "strange-house",
+      "white-2": "strange-house"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 691,
+    "name": "strange-house-b1f",
+    "location": "strange-house",
+    "nodeId": "strange-house",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "strange-house",
+      "white-2": "strange-house"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 692,
+    "name": "relic-passage-castelia-sewers-entrance",
+    "location": "relic-passage",
+    "nodeId": "relic-passage",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "relic-passage",
+      "white-2": "relic-passage"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 693,
+    "name": "relic-passage-relic-castle-entrance",
+    "location": "relic-passage",
+    "nodeId": "relic-passage",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "relic-passage",
+      "white-2": "relic-passage"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 694,
+    "name": "relic-passage-pwt-entrance",
+    "location": "relic-passage",
+    "nodeId": "relic-passage",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "relic-passage",
+      "white-2": "relic-passage"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 695,
+    "name": "clay-tunnel-area",
+    "location": "clay-tunnel",
+    "nodeId": "clay-tunnel",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "clay-tunnel",
+      "white-2": "clay-tunnel"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 696,
+    "name": "underground-ruins-area",
+    "location": "underground-ruins",
+    "nodeId": "underground-ruins",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "underground-ruins",
+      "white-2": "underground-ruins"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 697,
+    "name": "rocky-mountain-room-area",
+    "location": "rocky-mountain-room",
+    "nodeId": "underground-ruins",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "underground-ruins",
+      "white-2": "underground-ruins"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 698,
+    "name": "glacier-room-area",
+    "location": "glacier-room",
+    "nodeId": "underground-ruins",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "underground-ruins",
+      "white-2": "underground-ruins"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 699,
+    "name": "iron-room-area",
+    "location": "iron-room",
+    "nodeId": "underground-ruins",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "underground-ruins",
+      "white-2": "underground-ruins"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 700,
+    "name": "seaside-cave-1f",
+    "location": "seaside-cave",
+    "nodeId": "seaside-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "seaside-cave",
+      "white-2": "seaside-cave"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 701,
+    "name": "seaside-cave-b1f",
+    "location": "seaside-cave",
+    "nodeId": "seaside-cave",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "seaside-cave",
+      "white-2": "seaside-cave"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 702,
+    "name": "nature-sanctuary-area",
+    "location": "nature-sanctuary",
+    "nodeId": "nature-sanctuary",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "nature-sanctuary",
+      "white-2": "nature-sanctuary"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 703,
+    "name": "unova-route-19-area",
+    "location": "unova-route-19",
+    "nodeId": "route-19",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-19",
+      "white-2": "route-19"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 704,
+    "name": "unova-route-20-area",
+    "location": "unova-route-20",
+    "nodeId": "route-20",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-20",
+      "white-2": "route-20"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 705,
+    "name": "unova-route-22-area",
+    "location": "unova-route-22",
+    "nodeId": "route-22",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-22",
+      "white-2": "route-22"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 706,
+    "name": "unova-route-23-area",
+    "location": "unova-route-23",
+    "nodeId": "route-23",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-23",
+      "white-2": "route-23"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 707,
+    "name": "unova-route-21-area",
+    "location": "unova-route-21",
+    "nodeId": "route-21",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-21",
+      "white-2": "route-21"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 774,
+    "name": "nuvema-town-area",
+    "location": "nuvema-town",
+    "nodeId": "nuvema-town",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "nuvema-town",
+      "white": "nuvema-town"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 775,
+    "name": "castelia-city-game-freak-hq-1f",
+    "location": "castelia-city",
+    "nodeId": "castelia-city",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "castelia-city",
+      "white": "castelia-city"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 776,
+    "name": "unova-route-6-weather-institute",
+    "location": "unova-route-6",
+    "nodeId": "route-6",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-6",
+      "white-2": "route-6"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 777,
+    "name": "floccesy-town-area",
+    "location": "floccesy-town",
+    "nodeId": "floccesy-town",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "floccesy-town",
+      "white-2": "floccesy-town"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 792,
+    "name": "nacrene-city-west-gate",
+    "location": "nacrene-city",
+    "nodeId": "nacrene-city",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "nacrene-city",
+      "white-2": "nacrene-city"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1167,
+    "name": "liberty-garden-lighthouse-basement",
+    "location": "liberty-garden",
+    "nodeId": "liberty-garden",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "liberty-garden",
+      "white": "liberty-garden"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 1168,
+    "name": "pinwheel-forest-rumination-field",
+    "location": "pinwheel-forest",
+    "nodeId": "pinwheel-forest",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "pinwheel-forest",
+      "white": "pinwheel-forest"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 1170,
+    "name": "ns-castle-throne-room",
+    "location": "ns-castle",
+    "nodeId": "ns-castle",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "ns-castle",
+      "white": "ns-castle"
+    },
+    "playableGames": [
+      "black",
+      "white"
+    ]
+  },
+  {
+    "id": 1171,
+    "name": "dragonspiral-tower-7f",
+    "location": "dragonspiral-tower",
+    "nodeId": "dragonspiral-tower",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "dragonspiral-tower",
+      "white": "dragonspiral-tower",
+      "black-2": "dragonspiral-tower",
+      "white-2": "dragonspiral-tower"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1172,
+    "name": "reversal-mountain-b1f",
+    "location": "reversal-mountain",
+    "nodeId": "reversal-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "reversal-mountain",
+      "white-2": "reversal-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1173,
+    "name": "twist-mountain-b4f",
+    "location": "twist-mountain",
+    "nodeId": "twist-mountain",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "twist-mountain",
+      "white-2": "twist-mountain"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1176,
+    "name": "team-flare-secret-hq-area",
+    "location": "team-flare-secret-hq",
+    "nodeId": "team-flare-secret-hq",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "team-flare-secret-hq",
+      "white": "team-flare-secret-hq"
+    },
+    "excludedFromNormalViews": true,
+    "playableGames": []
+  },
+  {
+    "id": 1340,
+    "name": "unova-route-2-hidden-grotto",
+    "location": "unova-route-2",
+    "nodeId": "route-2",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-2",
+      "white-2": "route-2"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1341,
+    "name": "unova-route-3-hidden-grotto-dark-grass",
+    "location": "unova-route-3",
+    "nodeId": "route-3",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-3",
+      "white-2": "route-3"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1342,
+    "name": "unova-route-3-hidden-grotto-pond",
+    "location": "unova-route-3",
+    "nodeId": "route-3",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-3",
+      "white-2": "route-3"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1343,
+    "name": "unova-route-5-hidden-grotto",
+    "location": "unova-route-5",
+    "nodeId": "route-5",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-5",
+      "white-2": "route-5"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1344,
+    "name": "unova-route-6-hidden-grotto-near-pokemon-breeder",
+    "location": "unova-route-6",
+    "nodeId": "route-6",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-6",
+      "white-2": "route-6"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1345,
+    "name": "unova-route-6-hidden-grotto-mistralton-cave",
+    "location": "unova-route-6",
+    "nodeId": "route-6",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-6",
+      "white-2": "route-6"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1346,
+    "name": "unova-route-7-hidden-grotto",
+    "location": "unova-route-7",
+    "nodeId": "route-7",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-7",
+      "white-2": "route-7"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1347,
+    "name": "unova-route-9-hidden-grotto",
+    "location": "unova-route-9",
+    "nodeId": "route-9",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-9",
+      "white-2": "route-9"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1348,
+    "name": "unova-route-13-hidden-grotto-giant-chasm",
+    "location": "unova-route-13",
+    "nodeId": "route-13",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-13",
+      "white-2": "route-13"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1349,
+    "name": "unova-route-13-hidden-grotto-stairs",
+    "location": "unova-route-13",
+    "nodeId": "route-13",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-13",
+      "white-2": "route-13"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1350,
+    "name": "unova-route-18-hidden-grotto",
+    "location": "unova-route-18",
+    "nodeId": "route-18",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-18",
+      "white-2": "route-18"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1351,
+    "name": "unova-route-22-hidden-grotto",
+    "location": "unova-route-22",
+    "nodeId": "route-22",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-22",
+      "white-2": "route-22"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1352,
+    "name": "unova-route-23-hidden-grotto",
+    "location": "unova-route-23",
+    "nodeId": "route-23",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "route-23",
+      "white-2": "route-23"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1353,
+    "name": "floccesy-ranch-hidden-grotto",
+    "location": "floccesy-ranch",
+    "nodeId": "floccesy-ranch",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "floccesy-ranch",
+      "white-2": "floccesy-ranch"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1354,
+    "name": "lostlorn-forest-hidden-grotto",
+    "location": "lostlorn-forest",
+    "nodeId": "lostlorn-forest",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "lostlorn-forest",
+      "white-2": "lostlorn-forest"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1355,
+    "name": "giant-chasm-hidden-grotto",
+    "location": "giant-chasm",
+    "nodeId": "giant-chasm",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "giant-chasm",
+      "white-2": "giant-chasm"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1356,
+    "name": "abundant-shrine-hidden-grotto-near-youngster",
+    "location": "abundant-shrine",
+    "nodeId": "abundant-shrine",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "abundant-shrine",
+      "white-2": "abundant-shrine"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1357,
+    "name": "abundant-shrine-hidden-grotto-shrine",
+    "location": "abundant-shrine",
+    "nodeId": "abundant-shrine",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "abundant-shrine",
+      "white-2": "abundant-shrine"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1358,
+    "name": "pinwheel-forest-hidden-grotto-outer-area",
+    "location": "pinwheel-forest",
+    "nodeId": "pinwheel-forest",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "pinwheel-forest",
+      "white-2": "pinwheel-forest"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1359,
+    "name": "pinwheel-forest-hidden-grotto-inner-area",
+    "location": "pinwheel-forest",
+    "nodeId": "pinwheel-forest",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "pinwheel-forest",
+      "white-2": "pinwheel-forest"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1364,
+    "name": "accumula-town-area",
+    "location": "accumula-town",
+    "nodeId": "accumula-town",
+    "region": "unova",
+    "sourceGames": [
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black-2": "accumula-town",
+      "white-2": "accumula-town"
+    },
+    "playableGames": [
+      "black-2",
+      "white-2"
+    ]
+  },
+  {
+    "id": 1377,
+    "name": "nacrene-city-nacrene-museum",
+    "location": "nacrene-city",
+    "nodeId": "nacrene-city",
+    "region": "unova",
+    "sourceGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ],
+    "regionByGame": {
+      "black": "unova",
+      "white": "unova",
+      "black-2": "unova",
+      "white-2": "unova"
+    },
+    "nodeIdByGame": {
+      "black": "nacrene-city",
+      "white": "nacrene-city",
+      "black-2": "nacrene-city",
+      "white-2": "nacrene-city"
+    },
+    "playableGames": [
+      "black",
+      "white",
+      "black-2",
+      "white-2"
+    ]
+  }
+]

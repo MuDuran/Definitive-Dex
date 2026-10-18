@@ -92,6 +92,17 @@ export function catchMapAreaLabel(areaOrName: string | CatchMapArea, locale: str
   const prefix = node ? catchMapNodeLabel(node, locale) : capitalizeWords((location ?? name).replace(/^kanto-/, "").replace(/-/g, " "), locale);
   const locationSlug = (location ?? "").replace(/^kanto-/, "");
   const normalizedName = name.replace(/^kanto-/, "");
+  const gen5RoomLabels: Record<string, [string, string]> = {
+    "guidance-chamber": ["Guidance Chamber", "Câmara da Orientação"],
+    "trial-chamber": ["Trial Chamber", "Câmara do Desafio"],
+    "rocky-mountain-room": ["Rocky Mountain Room", "Sala da Montanha Rochosa"],
+    "glacier-room": ["Glacier Room", "Sala Glacial"],
+    "iron-room": ["Iron Room", "Sala de Ferro"],
+  };
+  if (gen5RoomLabels[locationSlug]) {
+    const detail = gen5RoomLabels[locationSlug][locale === PORTUGUESE ? 1 : 0];
+    return `${prefix} · ${detail}`;
+  }
   const tanobyChamber = locationSlug.match(/^(monean|liptoo|weepth|dilford|scufib|rixy|viapos)-chamber$/);
   if (tanobyChamber) {
     const chamberName = capitalizeWords(`${tanobyChamber[1]} ${locale === PORTUGUESE ? "câmara" : "chamber"}`, locale);

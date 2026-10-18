@@ -518,7 +518,7 @@
       "game": "Jogo",
       "chooseGame": "Escolha um jogo",
       "coverageTitle": "Escolha um jogo disponível",
-      "coverageText": "Explore encontros registrados em Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold e SoulSilver em Kanto, Johto, Hoenn, Sinnoh e nas Ilhas Sevii.",
+      "coverageText": "Explore encontros registrados em Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black, White, Black 2 e White 2 em Kanto, Johto, Hoenn, Sinnoh, nas Ilhas Sevii e em Unova.",
       "updatingGame": "Carregando encontros registrados de {game}…",
       "mapTitle": "Mapa de Kanto",
       "region": "Região",
@@ -527,7 +527,8 @@
         "johto": "Johto",
         "hoenn": "Hoenn",
         "sevii": "Ilhas Sevii",
-        "sinnoh": "Sinnoh"
+        "sinnoh": "Sinnoh",
+        "unova": "Unova"
       },
       "regionLabels": {
         "kanto": "KANTO",
@@ -536,14 +537,16 @@
         "hoenn": "HOENN",
         "sevii": "ILHAS SEVII",
         "sinnoh": "SINNOH",
-        "kantoGen4": "KANTO · 4ª GERAÇÃO"
+        "kantoGen4": "KANTO · 4ª GERAÇÃO",
+        "unova": "UNOVA"
       },
       "mapTitles": {
         "kanto": "Mapa de Kanto",
         "johto": "Mapa de Johto",
         "hoenn": "Mapa de Hoenn",
         "sevii": "Mapa das Ilhas Sevii",
-        "sinnoh": "Mapa de Sinnoh"
+        "sinnoh": "Mapa de Sinnoh",
+        "unova": "Mapa de Unova"
       },
       "mapMark": "K",
       "regionMark": "KANTO",
@@ -595,7 +598,14 @@
         "roaming-water": "Encontro errante (surfando)",
         "honey-tree": "Árvore de mel",
         "headbutt": "Cabeçada em árvores",
-        "pokemon-ranger": "Transferência de ovo de Pokémon Ranger"
+        "pokemon-ranger": "Transferência de ovo de Pokémon Ranger",
+        "dark-grass": "Grama escura",
+        "grass-spots": "Grama que se mexe",
+        "cave-spots": "Nuvens de poeira / pontos de caverna",
+        "bridge-spots": "Sombras sob pontes",
+        "super-rod-spots": "Ondulações com Supervara",
+        "surf-spots": "Ondulações no surfe",
+        "hidden-grotto": "Gruta Oculta"
       },
       "level": "Nv. {level}",
       "levelRange": "Nv. {min}–{max}",
@@ -614,7 +624,8 @@
         "sevii": "Cobertura da fonte: {recorded} das {total} espécies da Pokédex Nacional têm encontros registrados nas Ilhas Sevii.",
         "sinnoh": "Cobertura da fonte: {recorded} das {total} espécies têm encontros registrados em Sinnoh. As tabelas mantêm registros exatos por jogo; condições de eventos, cartuchos GBA, Poké Radar, árvores de mel e habitats diários são apresentadas separadamente.",
         "johtoGen4": "Cobertura de Johto em HGSS: {recorded} das {total} espécies da Pokédex Nacional têm encontros registrados. Pontos de blocos afetam alguns encontros da Zona do Safári.",
-        "kantoGen4": "Cobertura de Kanto em HGSS: {recorded} das {total} espécies da Pokédex Nacional têm encontros registrados após a Liga."
+        "kantoGen4": "Cobertura de Kanto em HGSS: {recorded} das {total} espécies da Pokédex Nacional têm encontros registrados após a Liga.",
+        "unova": "Cobertura da fonte: {recorded} das {total} espécies da Pokédex Nacional têm registros de encontro em Unova neste jogo. Resultados vazios não provam indisponibilidade; os ciclos das Grutas Ocultas não são simulados."
       },
       "reset": "Redefinir mapa e filtros",
       "openFullMap": "Abrir o mapa completo",
@@ -628,7 +639,7 @@
       "detailNoLocations": "Não há locais de encontro registrados para este Pokémon nos dados deste jogo.",
       "detailOutsideCoverage": "Este Pokémon está fora da cobertura de encontros do jogo selecionado.",
       "sourceDetails": "Fontes dos encontros e do mapa",
-      "sourceNote": "As gerações I–IV usam registros de encontros da PokeAPI por versão exata. A correção de fonte da geração IV exclui a Flauta Azure nunca distribuída e os registros de Darkrai e Shaymin de Diamond/Pearl; o acesso por evento em Platinum é identificado. A PokeAPI não tem registro de encontro de Giratina em Diamond/Pearl, embora esses jogos tenham um encontro na Caverna Retorno; o mapa o omite por falta de um complemento confirmado por fonte, e essa lacuna não significa que Giratina não possa ser obtido. As rotas de Sinnoh seguem a grade do mapa de pret/pokeplatinum no commit fixado. Os requisitos de pontos de blocos da Zona do Safári de HGSS são preservados; o envelhecimento pode alterar os pontos de um bloco, mas disposição e progressão não são simuladas. As tabelas unknown-all-bugs/poliwag/rattata são mantidas na fonte e excluídas: são tabelas padrão sem local atribuído, não o Concurso de Captura. A Pokéwalker e algumas mecânicas de transferência ficam fora desta captura; as condições de rádio presentes no endpoint são mantidas.",
+      "sourceNote": "As gerações I–IV usam registros de encontros da PokeAPI por versão exata. A correção de fonte da geração IV exclui a Flauta Azure nunca distribuída e os registros de Darkrai e Shaymin de Diamond/Pearl; o acesso por evento em Platinum é identificado. A PokeAPI não tem registro de encontro de Giratina em Diamond/Pearl, embora esses jogos tenham um encontro na Caverna Retorno; o mapa o omite por falta de um complemento confirmado por fonte, e essa lacuna não significa que Giratina não possa ser obtido. As rotas de Sinnoh seguem a grade do mapa de pret/pokeplatinum no commit fixado. Os requisitos de pontos de blocos da Zona do Safári de HGSS são preservados; o envelhecimento pode alterar os pontos de um bloco, mas disposição e progressão não são simuladas. As tabelas unknown-all-bugs/poliwag/rattata são mantidas na fonte e excluídas: são tabelas padrão sem local atribuído, não o Concurso de Captura. A Pokéwalker e algumas mecânicas de transferência ficam fora desta captura; as condições de rádio presentes no endpoint são mantidas. A geração V usa registros exatos de Black, White, Black 2 e White 2. A anomalia da PokeAPI que afeta Tornadus em Black e Thundurus em White (área 1176 marcada como QG da Equipe Flare em Kalos) é isolada; o acesso de Victini com Liberty Pass usa fonte separada. Lacunas para Keldeo, Meloetta e Genesect não provam indisponibilidade. Os ciclos das Grutas Ocultas e alguns requisitos omitidos pela API não são simulados. Os marcos de Unova usam coordenadas do mapa de BW2 fixadas e projetadas em um esquema; Route 10 e Victory Road em Black/White são inferências documentadas, sem precisão de tiles. As populações e tabelas de NPC da Floresta Branca, além de Dream World/Dream Radar/Entree Forest, ficam fora destas linhas da API; uma captura vazia não significa que a população do jogo esteja ausente.",
       "conditions": {
         "item-helix-fossil": "Fóssil Espiral",
         "item-dome-fossil": "Fóssil Domo",
@@ -653,6 +664,17 @@
         "mirage-island-visible": "A Ilha Miragem está visível naquele dia",
         "after-completing-hoenn-pokedex": "Após completar a Pokédex de Hoenn",
         "story-progress-hall-of-fame": "Após entrar para o Hall da Fama",
+        "event-liberty-pass-required": "Requer a distribuição de evento do Liberty Pass",
+        "season-spring": "Primavera",
+        "season-summer": "Verão",
+        "season-autumn": "Outono",
+        "season-winter": "Inverno",
+        "defeated-ghetsis": "Após derrotar Ghetsis",
+        "other-captured-reshiram-or-zekrom": "Após capturar Reshiram ou Zekrom",
+        "other-regirock-regice-registeel-in-party": "Requer Regirock, Regice e Registeel na equipe",
+        "special-encounter-couldnt-capture-before": "Encontro especial ainda não capturado",
+        "story-progress-juniper-cave-of-being": "Após o evento de Professora Juniper na Caverna dos Ecos",
+        "story-progress-quake-badge": "Após obter a Insígnia Terremoto",
         "high-tide": "Maré alta",
         "low-tide": "Maré baixa",
         "event-distribution-required": "Requer uma distribuição de evento",
@@ -841,7 +863,9 @@
       "catchMapTitleGen3": "Mapa de encontros da 3ª geração",
       "catchMapTextGen3": "Explore Hoenn, Kanto e as Ilhas Sevii em Ruby, Sapphire, Emerald, FireRed e LeafGreen.",
       "catchMapTitleGen4": "Mapa de encontros da 4ª geração",
-      "catchMapTextGen4": "Explore os encontros de Sinnoh, Johto e Kanto após a Liga em Diamond, Pearl, Platinum, HeartGold e SoulSilver."
+      "catchMapTextGen4": "Explore os encontros de Sinnoh, Johto e Kanto após a Liga em Diamond, Pearl, Platinum, HeartGold e SoulSilver.",
+      "catchMapTitleGen5": "Mapa de encontros da 5ª geração",
+      "catchMapTextGen5": "Explore os encontros de Black, White, Black 2 e White 2 nas rotas, cidades, pontes, cavernas e grutas de Unova."
     },
     "moves": {
       "eyebrow": "LISTA DE MOVIMENTOS",

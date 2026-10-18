@@ -1,0 +1,18 @@
+{
+  "_schema": 1,
+  "capturedAt": "2026-10-18",
+  "repositories": {
+    "pokeblack": {
+      "repository": "https://github.com/pokemodding/pokeblack",
+      "ref": "67d91a78b16caccbd4fbecdddf8a74c823d208a6",
+      "commit": "67d91a78b16caccbd4fbecdddf8a74c823d208a6",
+      "url": "https://github.com/pokemodding/pokeblack/tree/67d91a78b16caccbd4fbecdddf8a74c823d208a6"
+    },
+    "pokebw2": {
+      "repository": "https://github.com/fuddlesworth/pokebw2",
+      "ref": "533df99a533938ca0690321abf4e28bd32e6b972",
+      "commit": "533df99a533938ca0690321abf4e28bd32e6b972",
+      "url": "https://github.com/fuddlesworth/pokebw2/tree/533df99a533938ca0690321abf4e28bd32e6b972"
+    }
+  }
+}

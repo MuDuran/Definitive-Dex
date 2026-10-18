@@ -518,7 +518,7 @@
       "game": "Game",
       "chooseGame": "Choose a game",
       "coverageTitle": "Choose a supported game",
-      "coverageText": "Explore recorded encounters in Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, and SoulSilver across Kanto, Johto, Hoenn, Sinnoh, and the Sevii Islands.",
+      "coverageText": "Explore recorded encounters in Red, Blue, Yellow, Gold, Silver, Crystal, Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black, White, Black 2, and White 2 across Kanto, Johto, Hoenn, Sinnoh, the Sevii Islands, and Unova.",
       "updatingGame": "Loading recorded encounters for {game}…",
       "mapTitle": "Kanto map",
       "region": "Region",
@@ -528,6 +528,7 @@
         "hoenn": "Hoenn",
         "sevii": "Sevii Islands",
         "sinnoh": "Sinnoh"
+        ,"unova": "Unova"
       },
       "regionLabels": {
         "kanto": "KANTO",
@@ -536,14 +537,16 @@
         "hoenn": "HOENN",
         "sevii": "SEVII ISLANDS",
         "sinnoh": "SINNOH",
-        "kantoGen4": "KANTO · GEN IV"
+        "kantoGen4": "KANTO · GEN IV",
+        "unova": "UNOVA"
       },
       "mapTitles": {
         "kanto": "Kanto map",
         "johto": "Johto map",
         "hoenn": "Hoenn map",
         "sevii": "Sevii Islands map",
-        "sinnoh": "Sinnoh map"
+        "sinnoh": "Sinnoh map",
+        "unova": "Unova map"
       },
       "mapMark": "K",
       "regionMark": "KANTO",
@@ -595,7 +598,14 @@
         "roaming-water": "Roaming encounter (surfing)",
         "honey-tree": "Honey Tree",
         "headbutt": "Headbutting trees",
-        "pokemon-ranger": "Pokémon Ranger egg transfer"
+        "pokemon-ranger": "Pokémon Ranger egg transfer",
+        "dark-grass": "Dark grass",
+        "grass-spots": "Shaking grass",
+        "cave-spots": "Dust clouds / cave spots",
+        "bridge-spots": "Bridge shadows",
+        "super-rod-spots": "Super Rod ripples",
+        "surf-spots": "Surf ripples",
+        "hidden-grotto": "Hidden Grotto"
       },
       "level": "Lv. {level}",
       "levelRange": "Lv. {min}–{max}",
@@ -614,7 +624,8 @@
         "sevii": "Source coverage: {recorded} of {total} National Pokédex species have recorded encounters across the Sevii Islands.",
         "sinnoh": "Source coverage: {recorded} of {total} species have recorded Sinnoh encounters. Area tables show exact-game records; event, dual-slot, Poké Radar, Honey Tree, and daily habitat conditions remain separate.",
         "johtoGen4": "HGSS Johto coverage: {recorded} of {total} National Pokédex species have recorded encounters. Safari Zone block points and area age affect some entries.",
-        "kantoGen4": "HGSS Kanto coverage: {recorded} of {total} National Pokédex species have recorded postgame encounters."
+        "kantoGen4": "HGSS Kanto coverage: {recorded} of {total} National Pokédex species have recorded postgame encounters.",
+        "unova": "Source coverage: {recorded} of {total} National Pokédex species have recorded Unova encounter rows for this exact game. Empty results do not prove unavailability; Hidden Grotto schedules are not simulated."
       },
       "reset": "Reset map and filters",
       "openFullMap": "Open the full map",
@@ -628,7 +639,7 @@
       "detailNoLocations": "No encounter locations are recorded for this Pokémon in this game's dataset.",
       "detailOutsideCoverage": "This Pokémon is outside the encounter coverage for the selected game.",
       "sourceDetails": "Encounter data and map sources",
-      "sourceNote": "Generations I–IV use PokeAPI exact-version encounter records. Gen IV source corrections quarantine the never-distributed Azure Flute encounter and Diamond/Pearl Darkrai and Shaymin rows; Platinum event access is labeled. PokeAPI has no Diamond/Pearl Giratina encounter row, though the games have a Turnback Cave encounter; the map omits it because no source-backed supplement was available, and this gap does not mean Giratina is unobtainable. Sinnoh routes follow pret/pokeplatinum's pinned town-map grid. HGSS Safari Zone block-point thresholds are preserved; aging can change a placed block's point contribution, but layouts and point progression are not simulated. The unknown-all-bugs/poliwag/rattata tables are preserved in the source and excluded because they are unassigned default tables, not playable locations or the Bug-Catching Contest. Pokéwalker and some transfer mechanics are outside this capture; radio conditions present in the endpoint are retained.",
+      "sourceNote": "Generations I–IV use PokeAPI exact-version encounter records. Gen IV source corrections quarantine the never-distributed Azure Flute encounter and Diamond/Pearl Darkrai and Shaymin rows; Platinum event access is labeled. PokeAPI has no Diamond/Pearl Giratina encounter row, though the games have a Turnback Cave encounter; the map omits it because no source-backed supplement was available, and this gap does not mean Giratina is unobtainable. Sinnoh routes follow pret/pokeplatinum's pinned town-map grid. HGSS Safari Zone block-point thresholds are preserved; aging can change a placed block's point contribution, but layouts and point progression are not simulated. The unknown-all-bugs/poliwag/rattata tables are preserved in the source and excluded because they are unassigned default tables, not playable locations or the Bug-Catching Contest. Pokéwalker and some transfer mechanics are outside this capture; radio conditions present in the endpoint are retained. Gen V uses exact Black, White, Black 2, and White 2 encounter rows. The API anomaly affecting Tornadus in Black and Thundurus in White (area 1176 tagged as Kalos Team Flare Secret HQ) is quarantined; Victini's Liberty Pass event access is sourced separately. Coverage gaps for Keldeo, Meloetta, and Genesect do not establish unavailability. Hidden Grotto schedules and several API-omitted eligibility details are not simulated. Unova landmarks use the pinned BW2 town-map coordinates, scaled into a schematic; Black/White coordinates for Route 10 and Victory Road are documented inferences, and the map does not claim tile accuracy. White Forest population/NPC encounter tables and Dream World/Dream Radar/Entree Forest mechanics are outside these API rows; an empty White Forest capture does not mean the in-game population is absent.",
       "conditions": {
         "item-helix-fossil": "Helix Fossil",
         "item-dome-fossil": "Dome Fossil",
@@ -653,6 +664,17 @@
         "mirage-island-visible": "Mirage Island is visible that day",
         "after-completing-hoenn-pokedex": "After completing the Hoenn Pokédex",
         "story-progress-hall-of-fame": "After entering the Hall of Fame",
+        "event-liberty-pass-required": "Requires the Liberty Pass event distribution",
+        "season-spring": "Spring",
+        "season-summer": "Summer",
+        "season-autumn": "Autumn",
+        "season-winter": "Winter",
+        "defeated-ghetsis": "After defeating Ghetsis",
+        "other-captured-reshiram-or-zekrom": "After capturing Reshiram or Zekrom",
+        "other-regirock-regice-registeel-in-party": "Requires Regirock, Regice, and Registeel in the party",
+        "special-encounter-couldnt-capture-before": "Special encounter remains uncaptured",
+        "story-progress-juniper-cave-of-being": "After Professor Juniper's Cave of Being event",
+        "story-progress-quake-badge": "After earning the Quake Badge",
         "high-tide": "High tide",
         "low-tide": "Low tide",
         "event-distribution-required": "Requires an event distribution",
@@ -841,7 +863,9 @@
       "catchMapTitleGen3": "Generation III catch map",
       "catchMapTextGen3": "Explore Hoenn, Kanto, and the Sevii Islands across Ruby, Sapphire, Emerald, FireRed, and LeafGreen."
       ,"catchMapTitleGen4": "Generation IV catch map",
-      "catchMapTextGen4": "Explore Sinnoh, Johto, and postgame Kanto encounters across Diamond, Pearl, Platinum, HeartGold, and SoulSilver."
+      "catchMapTextGen4": "Explore Sinnoh, Johto, and postgame Kanto encounters across Diamond, Pearl, Platinum, HeartGold, and SoulSilver.",
+      "catchMapTitleGen5": "Generation V catch map",
+      "catchMapTextGen5": "Explore Black, White, Black 2, and White 2 encounters across Unova's routes, cities, bridges, caves, and grottos."
     },
     "moves": {
       "eyebrow": "MOVE LIST",

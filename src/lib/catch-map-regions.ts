@@ -4,6 +4,8 @@ import type { CatchMapGameId, CatchMapRegion } from "./catch-map-types.ts";
 import type { CatchMapNode, CatchMapRoutePath } from "./catch-map-geometry.ts";
 import { HOENN_GEOMETRY, SEVII_GEOMETRY, FRLG_KANTO_GEOMETRY, catchMapGen3Geometry, catchMapGen3GroupForNode } from "./catch-map-gen3-geometry.ts";
 import { catchMapGen4Geometry, GEN4_SINNOH_GEOMETRY, GEN4_JOHTO_GEOMETRY, GEN4_KANTO_GEOMETRY } from "./catch-map-gen4-geometry.ts";
+import { catchMapGen5Geometry } from "./catch-map-gen5-geometry.ts";
+import { CATCH_MAP_GAME_CONFIG } from "./catch-map-game-config.ts";
 export { catchMapGen3GroupForNode };
 
 export type CatchMapGeometry = {
@@ -12,6 +14,7 @@ export type CatchMapGeometry = {
   referenceNodes?: CatchMapNode[];
   referenceNodesOnTop?: boolean;
   decorativeRoads?: readonly (readonly (readonly [number, number])[])[];
+  decorativeWaterways?: readonly (readonly (readonly [number, number])[])[];
   routes: readonly CatchMapRoutePath[];
   landmasses: readonly string[];
   inlet?: string;
@@ -29,6 +32,7 @@ export function catchMapGeometry(game: CatchMapGameId | undefined, region: Catch
   }
   if (["diamond","pearl","platinum"].includes(game ?? "")) return catchMapGen4Geometry(game!, "sinnoh");
   if (game === "heartgold" || game === "soulsilver") return catchMapGen4Geometry(game, region === "kanto" ? "kanto" : "johto");
+  if (game === "black" || game === "white" || game === "black-2" || game === "white-2") return catchMapGen5Geometry(game, region);
   if (!game && region === "sinnoh") return GEN4_SINNOH_GEOMETRY;
   if (!game && region === "johto") return GEN4_JOHTO_GEOMETRY;
   if (!game && region === "kanto") return GEN4_KANTO_GEOMETRY;
@@ -37,9 +41,9 @@ export function catchMapGeometry(game: CatchMapGameId | undefined, region: Catch
 
 export function catchMapNode(game: CatchMapGameId | undefined, nodeId: string) {
   if (!game) {
-    return [...JOHTO_NODES, ...GEN2_KANTO_NODES, ...KANTO_NODES,...HOENN_GEOMETRY.nodes,...SEVII_GEOMETRY.nodes,...FRLG_KANTO_GEOMETRY.nodes,...GEN4_SINNOH_GEOMETRY.nodes,...GEN4_JOHTO_GEOMETRY.nodes,...GEN4_KANTO_GEOMETRY.nodes].find((candidate) => candidate.id === nodeId);
+    return [...JOHTO_NODES, ...GEN2_KANTO_NODES, ...KANTO_NODES,...HOENN_GEOMETRY.nodes,...SEVII_GEOMETRY.nodes,...FRLG_KANTO_GEOMETRY.nodes,...GEN4_SINNOH_GEOMETRY.nodes,...GEN4_JOHTO_GEOMETRY.nodes,...GEN4_KANTO_GEOMETRY.nodes,...catchMapGen5Geometry("black").nodes,...catchMapGen5Geometry("black-2").nodes].find((candidate) => candidate.id === nodeId);
   }
-  for (const region of ["johto", "kanto", "hoenn", "sevii", "sinnoh"] as const) {
+  for (const region of CATCH_MAP_GAME_CONFIG[game].regions) {
     const node = catchMapGeometry(game, region).nodes.find((candidate) => candidate.id === nodeId);
     if (node) return node;
   }

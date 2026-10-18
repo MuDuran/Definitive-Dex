@@ -1,5 +1,5 @@
-export type CatchMapGameId = "red" | "blue" | "yellow" | "gold" | "silver" | "crystal" | "ruby" | "sapphire" | "emerald" | "firered" | "leafgreen" | "diamond" | "pearl" | "platinum" | "heartgold" | "soulsilver";
-export type CatchMapRegion = "kanto" | "johto" | "hoenn" | "sevii" | "sinnoh";
+export type CatchMapGameId = "red" | "blue" | "yellow" | "gold" | "silver" | "crystal" | "ruby" | "sapphire" | "emerald" | "firered" | "leafgreen" | "diamond" | "pearl" | "platinum" | "heartgold" | "soulsilver" | "black" | "white" | "black-2" | "white-2";
+export type CatchMapRegion = "kanto" | "johto" | "hoenn" | "sevii" | "sinnoh" | "unova";
 
 export type CatchMapArea = {
   id: number;

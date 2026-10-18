@@ -36,7 +36,10 @@ type GameName = (id: string) => string;
 type PreviewEntry = Pick<CatchMapEncounter, "pokemonId" | "pokemonName" | "sprite">;
 type MapTarget = { id: string; node: CatchMapNode };
 type PreviewAnchor = { left: number; top: number; below: boolean; anchorY: number };
-const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing"]);
+const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing", "dark-grass", "grass-spots", "cave-spots", "bridge-spots", "super-rod-spots", "surf-spots", "hidden-grotto"]);
+const GEN5_DEFAULT_LOCATIONS: Partial<Record<CatchMapGameId, string>> = {
+  black: "nuvema-town", white: "nuvema-town", "black-2": "aspertia-city", "white-2": "aspertia-city",
+};
 
 function routePath(points: readonly (readonly [number, number])[]) {
   return points.map(([x, y], index) => `${index === 0 ? "M" : "L"}${x} ${y}`).join(" ");
@@ -66,6 +69,8 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   const [selectedLocation, setSelectedLocation] = useState(() => {
     if (initialLocation && nodes.some((node) => node.id === initialLocation)) return initialLocation;
     const targetPokemon = focusedPokemon ?? initialPokemon;
+    const gameStart = !targetPokemon && selectedGame ? GEN5_DEFAULT_LOCATIONS[selectedGame] : undefined;
+    if (gameStart && nodes.some((node) => node.id === gameStart)) return gameStart;
     const speciesLocation = firstCatchMapLocation(dataset?.encounters ?? [], targetPokemon, defaultRegion);
     return speciesLocation && nodes.some((node)=>node.id===speciesLocation) ? speciesLocation : nodes.find((node)=>node.kind==="city")?.id ?? nodes[0]?.id ?? (defaultRegion === "johto" ? "new-bark-town" : "viridian-forest");
   });
@@ -433,6 +438,10 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
               <path d={routePath(points)} className="catch-map-road-shadow" />
               <path d={routePath(points)} className="catch-map-road" />
             </g>)}
+            {geometry.decorativeWaterways?.map((points, index) => <g key={`decorative-waterway-${index}`} aria-hidden="true" className="catch-map-decorative-waterway">
+              <path d={routePath(points)} className="catch-map-road-shadow catch-map-road-shadow--water" />
+              <path d={routePath(points)} className="catch-map-road catch-map-road--water" />
+            </g>)}
             {geometry.routes.map((route) => {
               const d = [route.points, ...(route.branches ?? [])].map(routePath).join(" ");
               const selected = route.locationId === selectedLocation;
@@ -589,7 +598,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       </section>
       </div>
       <div className="catch-map-coverage-foot">
-        <p>{selectedRegion === "sinnoh" ? c("coverageNotes.sinnoh", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "johto" && (selectedGame === "heartgold" || selectedGame === "soulsilver") ? c("coverageNotes.johtoGen4", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "johto" ? c("coverageNotes.johto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c(selectedGame === "heartgold" || selectedGame === "soulsilver" ? "coverageNotes.kantoGen4" : "coverageNotes.kantoGen2", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "hoenn" ? c("coverageNotes.hoenn", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "sevii" ? c("coverageNotes.sevii", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : c("coverageNotes.kanto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies })}</p>
+        <p>{selectedRegion === "unova" ? c("coverageNotes.unova", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "sinnoh" ? c("coverageNotes.sinnoh", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "johto" && (selectedGame === "heartgold" || selectedGame === "soulsilver") ? c("coverageNotes.johtoGen4", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "johto" ? c("coverageNotes.johto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c(selectedGame === "heartgold" || selectedGame === "soulsilver" ? "coverageNotes.kantoGen4" : "coverageNotes.kantoGen2", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "hoenn" ? c("coverageNotes.hoenn", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "sevii" ? c("coverageNotes.sevii", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : c("coverageNotes.kanto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies })}</p>
         {!compact && <button type="button" onClick={() => { const location = firstCatchMapLocation(currentDataset.encounters, undefined, selectedRegion) ?? geometry.nodes.find((node)=>node.kind==="city")?.id ?? geometry.nodes[0].id; setSelectedLocation(location); setFocusedTarget(location); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); resetCarouselFor({ location, area: undefined, pokemon: undefined, method: "all" }); writeUrl({ location, area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
       </div>
       <details className="catch-map-source-details"><summary>{c("sourceDetails")}</summary><p>{c("sourceNote")}</p></details>

@@ -5,6 +5,7 @@ import data from "@/data/catch-map/kanto.json";
 import johtoData from "@/data/catch-map/johto.json";
 import gen3Data from "@/data/catch-map/gen3.json";
 import gen4Data from "@/data/catch-map/gen4.json";
+import gen5Data from "@/data/catch-map/gen5.json";
 import national from "@/data/dex/national.json";
 import { getGame } from "@/lib/games";
 import { spriteForGame } from "@/lib/sprites";
@@ -28,7 +29,7 @@ export function catchMapGames() {
 export function catchMapDataset(gameId: CatchMapGameId): CatchMapDataset {
   const game = getGame(gameId);
   if (!game) throw new Error(`Unknown supported catch-map game: ${gameId}`);
-  const rawData = game.gen === 4 ? gen4Data : game.gen === 3 ? gen3Data : game.gen === 2 ? johtoData : data;
+  const rawData = game.gen === 5 ? gen5Data : game.gen === 4 ? gen4Data : game.gen === 3 ? gen3Data : game.gen === 2 ? johtoData : data;
   const mapData = rawData as unknown as {
     areas: CatchMapDataset["areas"];
     encounters: (Omit<CatchMapDataset["encounters"][number], "pokemonName" | "sprite"> & { excludedFromNormalViews?: boolean })[];
