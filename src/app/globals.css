@@ -1359,7 +1359,7 @@ html[data-theme="dark"] .catch-locations-game-links a {
 
 .catch-map-route-hit {
   stroke: transparent;
-  stroke-width: .65;
+  stroke-width: .9;
   stroke-linecap: butt;
   stroke-linejoin: miter;
   vector-effect: none;
@@ -1404,8 +1404,112 @@ html[data-theme="dark"] .catch-locations-game-links a {
 }
 
 .catch-map-reference-city {
-  opacity: .78;
+  opacity: .96;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.catch-map-reference-city-hit {
+  fill: transparent;
+  pointer-events: fill;
+}
+
+.catch-map-reference-city .catch-map-city-tile {
+  fill: #f4e6aa;
+  stroke: #6d5730;
+}
+
+.catch-map-reference-city .catch-map-city-center {
+  fill: #fff0a7;
+}
+
+.catch-map-reference-city:focus-visible .catch-map-reference-city-hit {
+  stroke: #fff3b5;
+  stroke-width: .1;
+  stroke-dasharray: .12 .08;
+}
+
+.catch-map-reference-city[aria-pressed="true"] .catch-map-city-shadow {
+  stroke: #fff3b5;
+  stroke-width: .16;
+}
+
+.catch-map-reference-path {
   pointer-events: none;
+}
+
+.catch-map-reference-path-shadow {
+  stroke: #4b432a;
+  stroke-width: .58;
+  pointer-events: none;
+}
+
+.catch-map-reference-path-road {
+  stroke: #ead27a;
+  stroke-width: .4;
+  stroke-dasharray: .2 .12;
+  pointer-events: none;
+}
+
+.catch-map-reference-path-shadow.catch-map-road-shadow--water {
+  stroke: #3c6672;
+  stroke-width: .42;
+  stroke-dasharray: .25 .32;
+}
+
+.catch-map-reference-path-road.catch-map-road--water {
+  stroke: #75a9b4;
+  stroke-width: .24;
+  stroke-dasharray: .12 .28;
+}
+
+.catch-map-reference-path-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: stroke;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.catch-map-reference-path-hit:focus-visible,
+.catch-map-reference-path.is-active .catch-map-reference-path-hit {
+  stroke: #fff3b5;
+  stroke-width: 1.3;
+  opacity: .82;
+}
+
+.catch-map-reference-copy {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.catch-map-reference-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid #17241b;
+  background: #fffdf3;
+  color: #17241b;
+  font: 700 17px/1 var(--font-mono), monospace;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.catch-map-reference-close:focus-visible {
+  outline: 2px solid #9a7225;
+  outline-offset: 2px;
 }
 
 .catch-map-site-shadow {
@@ -1464,8 +1568,62 @@ html[data-theme="dark"] .catch-locations-game-links a {
 
 .catch-map-landmark:focus-visible .catch-map-landmark-hit {
   stroke: #fff3b5;
-  stroke-width: .09;
-  stroke-dasharray: .12 .08;
+  stroke-width: .14;
+  stroke-dasharray: .16 .08;
+}
+
+.catch-map-landmark--city:hover .catch-map-city-tile,
+.catch-map-landmark--city:focus-visible .catch-map-city-tile {
+  fill: #f47a68;
+}
+
+.catch-map-landmark--site:hover .catch-map-site-tile,
+.catch-map-landmark--site:focus-visible .catch-map-site-tile {
+  fill: #f8e18a;
+  stroke: #382c17;
+  stroke-width: .1;
+}
+
+.catch-map-marker-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+}
+
+.catch-map-marker-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.catch-map-marker-swatch {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #17241b;
+  background: #d9303c;
+  box-shadow: 1px 1px 0 #17241b;
+}
+
+.catch-map-marker-swatch--site {
+  background: #e8c264;
+}
+
+.catch-map-marker-swatch--reference {
+  background: #f4e6aa;
+  outline: 1px dashed #68552a;
+  outline-offset: 1px;
+}
+
+.catch-map-marker-swatch--connection {
+  width: 14px;
+  height: 0;
+  border: 0;
+  border-top: 2px dashed #9a7b2f;
+  background: transparent;
+  box-shadow: none;
 }
 
 .catch-map-hover-card {
@@ -1480,6 +1638,11 @@ html[data-theme="dark"] .catch-locations-game-links a {
   background: #fffdf3;
   box-shadow: 3px 3px 0 #17241b;
   pointer-events: none;
+}
+
+.catch-map-reference-card {
+  padding-right: 42px;
+  pointer-events: auto;
 }
 
 .catch-map-hover-card.is-below {
@@ -1556,6 +1719,8 @@ html[data-theme="dark"] .catch-locations-game-links a {
 
 .catch-map-instructions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
   width: min(100%, 780px);

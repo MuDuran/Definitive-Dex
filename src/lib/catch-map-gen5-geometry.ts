@@ -201,13 +201,23 @@ export function catchMapGen5Geometry(game: CatchMapGameId, region: CatchMapRegio
     ...(original ? [scaledPath([[160,20],[160,15],[170,15]])] : [scaledPath([[184,16],[170,16],[170,15]])]),
   ];
   const decorativeWaterways = [scaledPath([[216,159],[214,159],[214,151]])]; // Route 17 branch toward P2 Laboratory.
+  const referencePaths = [
+    { id: "skyarrow-bridge", points: decorativeRoads[0], en: "Skyarrow Bridge", pt: "Ponte Skyarrow" },
+    { id: "pinwheel-nacrene-connection", points: decorativeRoads[1], en: "Pinwheel Forest–Nacrene connection", pt: "Ligação Floresta Pinwheel–Nacrene" },
+    { id: "tubeline-bridge", points: decorativeRoads[2], en: "Tubeline Bridge", pt: "Ponte Tubeline" },
+    { id: "driftveil-drawbridge-connection", points: decorativeRoads[3], en: "Driftveil–Drawbridge connection", pt: "Ligação Driftveil–Ponte Levadiça" },
+    { id: "chargestone-mistralton-connection", points: decorativeRoads[4], en: "Chargestone–Mistralton connection", pt: "Ligação Chargestone–Mistralton" },
+    { id: "twist-icirrus-connection", points: decorativeRoads[5], en: "Twist Mountain–Icirrus connection", pt: "Ligação Monte Twist–Icirrus" },
+    { id: "victory-road-league-connection", points: decorativeRoads[6], en: "Victory Road–Pokémon League connection", pt: "Ligação Caminho da Vitória–Liga Pokémon" },
+    { id: "route-17-p2-connection", points: decorativeWaterways[0], en: "Route 17–P2 Laboratory connection", pt: "Ligação Rota 17–Laboratório P2", overWater: true },
+  ] as const;
   const inlets = [
     "M12.125 2.5H12.625V4.5H13V6.25H13.5V8H13.25V10H13.875V11.875H13.5V13.75H12.75V11.5H12.125V9.5H12.5V7.5H12.125Z",
     "M19.25 1.875H19.75V3.5H20.125V5.5H20.5V7.5H20.125V9.5H20.5V11.75H20V13.75H19.25V11.5H19.75V9.25H19.25V7.25H19.625V5.25H19.25Z",
   ].join("");
 
   return {
-    region: "unova", nodes, referenceNodes, routes, decorativeRoads, decorativeWaterways, inlet: inlets,
+    region: "unova", nodes, referenceNodes, routes, decorativeRoads, decorativeWaterways, referencePaths, inlet: inlets,
     referenceNodesOnTop: true, landmasses, viewBox: "-1 -1 33 24", mark: "U",
   };
 }

@@ -54,6 +54,7 @@ check("the documented coverage gaps and API detail limitations remain disclosed"
 check("slot chance remains absent from non-wild methods in rendered encounter rows", data.encounters.filter((row) => ["static", "gift", "gift-egg", "npc-trade"].includes(row.method)).every((row) => row.chance === 0 || row.chance === 100));
 
 const { catchMapGen5Geometry } = await import("../src/lib/catch-map-gen5-geometry.ts");
+const { nearestInteractiveMapPath } = await import("../src/lib/catch-map-regions.ts");
 const { catchMapAreaLabel } = await import("../src/lib/catch-map-labels.ts");
 const hubMiniMap = fs.readFileSync(path.join(root, "src/components/design-preview/GameHub.tsx"), "utf8");
 const globalStyles = fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8");
@@ -64,6 +65,22 @@ check("original games and sequels default to their respective starter towns", /G
 check("new region, titles, source notes, and coverage note exist in both locales", ["en", "pt"].every((locale) => translations[locale].regions.unova && translations[locale].mapTitles.unova && translations[locale].coverageNotes.unova && translations[locale].sourceNote));
 check("the hub mini map renders reference cities above roads and includes decorative land and water connectors", hubMiniMap.indexOf("geometry.routes.map") < hubMiniMap.lastIndexOf("geometry.referenceNodesOnTop && geometry.referenceNodes") && hubMiniMap.includes("geometry.decorativeRoads?.map") && hubMiniMap.includes("geometry.decorativeWaterways?.map"));
 check("hub mini-map sea paths use the same blue dashed road treatment as the full map", hubMiniMap.includes('route.overWater ? " game-hub-map-road--water"') && globalStyles.includes(".game-hub-map-road--water { stroke: #293849") && globalStyles.includes("stroke-dasharray: .1 .3"));
+check("both locales explain informational map references without implying encounter availability", ["en", "pt"].every((locale) => translations[locale].referenceLabel && translations[locale].referenceNoEncounters && translations[locale].closeReference && translations[locale].markerLegendLabel && translations[locale].legendCity && translations[locale].legendSite && translations[locale].legendReference && translations[locale].legendConnection));
+check("Gen V connector controls reuse only the existing decorative road and water coordinates", (() => {
+  const geometry = catchMapGen5Geometry("white-2");
+  return geometry.referencePaths?.length === 8
+    && geometry.referencePaths.slice(0, 7).every((path, index) => path.points === geometry.decorativeRoads?.[index])
+    && geometry.referencePaths[7].points === geometry.decorativeWaterways?.[0]
+    && geometry.referencePaths.every((path) => path.en && path.pt);
+})());
+check("nearest interactive-path lookup includes route branches and chooses the closest named connector", (() => {
+  const routes = [{ locationId: "branch-route", points: [[0, 0], [1, 0]], branches: [[[1, 0], [1, 1]]] }];
+  const references = [{ id: "bridge", points: [[1.05, 0.2], [1.05, 0.8]], en: "Bridge", pt: "Ponte" }];
+  return nearestInteractiveMapPath(routes, references, 1.04, 0.5)?.id === "bridge"
+    && nearestInteractiveMapPath(routes, references, 0.99, 0.5)?.id === "branch-route";
+})());
+const catchMapComponent = fs.readFileSync(path.join(root, "src/components/design-preview/CatchMap.tsx"), "utf8");
+check("reference-city markers are labeled keyboard controls and the detail card does not change encounter selection", catchMapComponent.includes('role="button" tabIndex={focusedTarget === node.id ? 0 : -1}') && catchMapComponent.includes("openReference(node.id)") && catchMapComponent.includes("referenceNoEncounters") && catchMapComponent.includes("nearestInteractiveMapPath") && catchMapComponent.includes("previewNode && !activeReference") && catchMapComponent.includes("clickLandmark(event, node)") && catchMapComponent.includes("markerLegendLabel") && catchMapComponent.includes("targetRefs.current.get(activeReference)?.focus()"));
 
 for (const game of games) {
   const geometry = catchMapGen5Geometry(game, "unova");

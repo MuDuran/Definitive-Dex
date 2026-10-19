@@ -13,6 +13,7 @@ export type CatchMapGeometry = {
   nodes: CatchMapNode[];
   referenceNodes?: CatchMapNode[];
   referenceNodesOnTop?: boolean;
+  referencePaths?: readonly { id: string; points: readonly (readonly [number, number])[]; en: string; pt: string; overWater?: boolean }[];
   decorativeRoads?: readonly (readonly (readonly [number, number])[])[];
   decorativeWaterways?: readonly (readonly (readonly [number, number])[])[];
   routes: readonly CatchMapRoutePath[];
@@ -60,4 +61,26 @@ export function nearestCatchMapRoute(routes: readonly CatchMapRoutePath[], x: nu
     if (!nearest||distance<nearest.distance) nearest={id:route.locationId,distance};
   }
   return nearest?.id;
+}
+
+export function nearestInteractiveMapPath(
+  routes: readonly CatchMapRoutePath[],
+  referencePaths: NonNullable<CatchMapGeometry["referencePaths"]>,
+  x: number,
+  y: number,
+): { kind: "location" | "referencePath"; id: string; distance: number } | undefined {
+  let nearest: { kind: "location" | "referencePath"; id: string; distance: number } | undefined;
+  const consider = (kind: "location" | "referencePath", id: string, points: readonly (readonly [number, number])[]) => {
+    for (let index = 1; index < points.length; index++) {
+      const [x1, y1] = points[index - 1];
+      const [x2, y2] = points[index];
+      const dx = x2 - x1, dy = y2 - y1, length = dx * dx + dy * dy;
+      const projection = length === 0 ? 0 : Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / length));
+      const distance = Math.hypot(x - (x1 + projection * dx), y - (y1 + projection * dy));
+      if (!nearest || distance < nearest.distance) nearest = { kind, id, distance };
+    }
+  };
+  for (const route of routes) for (const points of [route.points, ...(route.branches ?? [])]) consider("location", route.locationId, points);
+  for (const path of referencePaths) consider("referencePath", path.id, path.points);
+  return nearest;
 }
