@@ -6,25 +6,37 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
 const fixtureDir = "scripts/fixtures/catch-map-gen5-2026-10-18";
+const correctionDir = "scripts/fixtures/catch-map-gen5-2026-10-19";
 const source = read(`${fixtureDir}/pokemon-encounters.json`);
-const sourceAreas = read(`${fixtureDir}/location-areas.json`).areas;
+const baseAreas = read(`${fixtureDir}/location-areas.json`).areas;
+const blueBasculin = read(`${correctionDir}/blue-striped-basculin-encounters.json`);
+const blueAreas = read(`${correctionDir}/location-areas.json`).areas;
+const sourceAreas = [...baseAreas, ...blueAreas.filter((area) => !baseAreas.some((oldArea) => oldArea.id === area.id))];
+const grottoCorrection = read(`${correctionDir}/hidden-grotto-chances.json`);
+const swarmTable = read(`${correctionDir}/swarms.json`);
 const sourceCommits = read(`${fixtureDir}/game-source-commits.json`).repositories;
 const data = read("src/data/catch-map/gen5.json");
 const mapAreas = read("src/data/catch-map/gen5-map-areas.json");
 const townMap = read("src/data/catch-map/gen5-town-map.json");
+const translations = Object.fromEntries(["en", "pt"].map((locale) => [locale, read(`messages/${locale}.json`).preview.catchMap]));
+const { catchMapHasAlternativeMethod, patchCatchMapQuery } = await import("../src/lib/catch-map-selection.ts");
+const { groupCatchMapSlots } = await import("../src/lib/catch-map-groups.ts");
 const games = ["black", "white", "black-2", "white-2"];
 const areaIdOf = (record) => Number(record.location_area.url.split("/").filter(Boolean).at(-1));
 let checks = 0;
 const check = (message, condition) => { checks++; assert.ok(condition, message); };
 
-check("fixture contains each requested game and all National Dex IDs through 649", source.species === 649 && source.pokemon.length === 649 && source.pokemon.every((row, index) => row.id === index + 1) && JSON.stringify(source.games) === JSON.stringify(games));
+check("base fixture contains each requested game and all National Dex IDs through 649", source.species === 649 && source.pokemon.length === 649 && source.pokemon.every((row, index) => row.id === index + 1) && JSON.stringify(source.games) === JSON.stringify(games));
+check("dated Blue-Striped Basculin supplement preserves its variety endpoint and species identity", blueBasculin.sourcePokemonId === 10016 && blueBasculin.speciesId === 550 && blueBasculin.speciesUrl === "https://pokeapi.co/api/v2/pokemon-species/550/" && blueBasculin.varietyName === "basculin-blue-striped" && blueBasculin.records.length > 0);
 check("all source revisions are immutable and the BW2 map capture matches its pinned revision", sourceCommits.pokeblack.commit === "67d91a78b16caccbd4fbecdddf8a74c823d208a6" && sourceCommits.pokebw2.commit === "533df99a533938ca0690321abf4e28bd32e6b972" && Object.values(sourceCommits).every((entry) => entry.ref === entry.commit && entry.url === `${entry.repository}/tree/${entry.commit}`) && townMap.commit === sourceCommits.pokebw2.commit);
 
 const expectedSlotsByGame = { black: 2610, white: 2592, "black-2": 3754, "white-2": 3699 };
-const capturedCounts = Object.fromEntries(games.map((game) => [game, source.pokemon.reduce((sum, pokemon) => sum + pokemon.records.reduce((recordSum, record) => recordSum + record.version_details.filter((version) => version.version.name === game).reduce((versionSum, version) => versionSum + version.encounter_details.length, 0), 0), 0)]));
-check("dated raw slot totals match the audited four-version capture", JSON.stringify(capturedCounts) === JSON.stringify(expectedSlotsByGame));
+const baseCapturedCounts = Object.fromEntries(games.map((game) => [game, source.pokemon.reduce((sum, pokemon) => sum + pokemon.records.reduce((recordSum, record) => recordSum + record.version_details.filter((version) => version.version.name === game).reduce((versionSum, version) => versionSum + version.encounter_details.length, 0), 0), 0)]));
+const blueCounts = Object.fromEntries(games.map((game) => [game, blueBasculin.records.reduce((sum, record) => sum + record.version_details.filter((version) => version.version.name === game).reduce((n, version) => n + version.encounter_details.length, 0), 0)]));
+check("dated base capture retains its historical 12,655 slots and Blue adds exactly 427 slots", JSON.stringify(baseCapturedCounts) === JSON.stringify(expectedSlotsByGame) && Object.values(blueCounts).reduce((sum, count) => sum + count, 0) === 427);
 
-const referencedAreaIds = new Set(source.pokemon.flatMap((pokemon) => pokemon.records.map(areaIdOf)));
+const sourcePokemon = [...source.pokemon.map((pokemon) => ({ ...pokemon, sourcePokemonId: pokemon.id, ...(pokemon.id === 550 ? { formSlug: "basculin-red-striped" } : {}) })), { id: 550, sourcePokemonId: 10016, formSlug: "basculin-blue-striped", records: blueBasculin.records }];
+const referencedAreaIds = new Set(sourcePokemon.flatMap((pokemon) => pokemon.records.map(areaIdOf)));
 const rawAreaById = new Map(sourceAreas.map((area) => [area.id, area]));
 const normalizedAreaById = new Map(data.areas.map((area) => [area.id, area]));
 check("all and only captured areas have retained location metadata", referencedAreaIds.size === sourceAreas.length && data.areas.length === sourceAreas.length && [...referencedAreaIds].every((id) => rawAreaById.has(id) && normalizedAreaById.has(id)));
@@ -33,7 +45,8 @@ check("the mapped geography retains all 165 real Unova areas while quarantining 
 
 const expected = [];
 const coverage = Object.fromEntries(games.map((game) => [game, new Set()]));
-for (const pokemon of source.pokemon) for (const record of pokemon.records) {
+const grottoCorrections = new Map(grottoCorrection.corrections.map((row) => [`${row.game}|${row.areaId}|${row.pokemonId}`, row]));
+for (const pokemon of sourcePokemon) for (const record of pokemon.records) {
   const areaId = areaIdOf(record), area = normalizedAreaById.get(areaId);
   assert.ok(area, `captured location area ${areaId} has a normalized mapping`);
   for (const version of record.version_details) for (const detail of version.encounter_details) {
@@ -42,15 +55,83 @@ for (const pokemon of source.pokemon) for (const record of pokemon.records) {
     if (pokemon.id === 494 && area.location === "liberty-garden" && ["black", "white"].includes(game)) conditions.push("event-liberty-pass-required");
     const excluded = areaId === 1176;
     if (!excluded) coverage[game].add(pokemon.id);
-    expected.push({ pokemonId: pokemon.id, game, areaId, nodeId: area.nodeId, region: "unova", method: detail.method.name, minLevel: detail.min_level, maxLevel: detail.max_level, chance: detail.chance, conditions: [...new Set(conditions)].sort(), excludedFromNormalViews: excluded });
+    const correction = detail.method.name === "hidden-grotto" ? grottoCorrections.get(`${game}|${areaId}|${pokemon.id}`) : undefined;
+    if (correction) assert.equal(detail.chance, correction.sourceChance, `source chance still matches curated correction ${game}/${areaId}/#${pokemon.id}`);
+    expected.push({ pokemonId: pokemon.id, game, areaId, nodeId: area.nodeId, region: "unova", method: detail.method.name, minLevel: detail.min_level, maxLevel: detail.max_level, chance: correction?.chance ?? detail.chance, ...(correction ? { sourceChance: correction.sourceChance, chanceBasis: grottoCorrection.chanceBasis } : {}), conditions: [...new Set(conditions)].sort(), ...(pokemon.formSlug ? { sourcePokemonId: pokemon.sourcePokemonId, formSlug: pokemon.formSlug } : {}), excludedFromNormalViews: excluded });
   }
 }
-const rowKey = (row) => [row.pokemonId,row.game,row.areaId,row.nodeId,row.region,row.method,row.minLevel,row.maxLevel,row.chance,row.conditions.join(","),Boolean(row.excludedFromNormalViews)].join("|");
-check("every source slot is replayed exactly, with only the documented Victini event annotation and area 1176 quarantine", expected.length === data.encounters.length && JSON.stringify(expected.map(rowKey).sort()) === JSON.stringify(data.encounters.map(rowKey).sort()));
+const swarmSources = [
+  ...swarmTable.blackWhiteRows.map((row) => ({ ...row, levels: swarmTable.blackWhiteLevels, versions: row.games ?? ["black", "white"] })),
+  ...swarmTable.black2White2Rows.map((row) => ({ ...row, levels: swarmTable.black2White2Levels, versions: row.games ?? ["black-2", "white-2"] })),
+];
+for (const row of swarmSources) for (const game of row.versions) {
+  const candidates = data.areas.filter((area) => area.location === row.location && (row.areaName === undefined || area.name === row.areaName));
+  const area = candidates.find((candidate) => !candidate.name.includes("hidden-grotto"));
+  assert.ok(area, `swarm area ${row.location} maps to a captured area`);
+  const conditions = [...swarmTable.conditions, ...(row.conditions ?? [])].sort();
+  expected.push({ pokemonId: row.pokemonId, game, areaId: area.id, nodeId: area.nodeId, region: "unova", method: "swarm", minLevel: row.levels.min, maxLevel: row.levels.max, chance: swarmTable.rate, conditions, excludedFromNormalViews: false });
+  coverage[game].add(row.pokemonId);
+}
+const rowKey = (row) => [row.pokemonId,row.game,row.areaId,row.nodeId,row.region,row.method,row.minLevel,row.maxLevel,row.chance,row.sourceChance ?? "",row.chanceBasis ?? "",row.conditions.join(","),row.sourcePokemonId ?? "",row.formSlug ?? "",Boolean(row.excludedFromNormalViews)].join("|");
+check("every base and variety source slot is replayed with only documented corrections and quarantines", expected.length === data.encounters.length && JSON.stringify(expected.map(rowKey).sort()) === JSON.stringify(data.encounters.map(rowKey).sort()));
 check("per-game recorded species and empty-species complements reconstruct through #649", games.every((game) => JSON.stringify(data.coverage[game].recordedSpecies) === JSON.stringify([...coverage[game]].sort((a, b) => a - b) ) && JSON.stringify(data.coverage[game].emptySpecies) === JSON.stringify(Array.from({ length: 649 }, (_, index) => index + 1).filter((id) => !coverage[game].has(id)))));
 check("only the exact two Kalos-tagged Tornadus/Thundurus rows are quarantined", data.encounters.filter((row) => row.excludedFromNormalViews).map((row) => `${row.pokemonId}:${row.game}:${row.method}:${row.minLevel}`).sort().join(",") === "641:black:static:40,642:white:static:40");
 check("Victini Liberty Pass correction appears in both original versions", ["black", "white"].every((game) => data.encounters.some((row) => row.pokemonId === 494 && row.game === game && row.nodeId === "liberty-garden" && row.conditions.includes("event-liberty-pass-required"))) && data.sourceNotes.some((note) => note.includes("Liberty Pass")));
 check("the documented coverage gaps and API detail limitations remain disclosed", [647,648,649].every((id) => games.every((game) => data.coverage[game].emptySpecies.includes(id))) && data.sourceNotes.some((note) => note.includes("Nature Sanctuary #612")) && data.caveats.some((note) => note.includes("Hidden Grotto schedules")));
+check("Blue-Striped Basculin maps to #550 with separate localized form slot groups", (() => {
+  const red = data.encounters.filter((row) => row.pokemonId === 550 && row.formSlug === "basculin-red-striped");
+  const blue = data.encounters.filter((row) => row.pokemonId === 550 && row.formSlug === "basculin-blue-striped");
+  const redSlot = red.find((row) => row.game === "black");
+  const syntheticBlueSlot = redSlot && { ...redSlot, sourcePokemonId: 10016, formSlug: "basculin-blue-striped" };
+  const groupedForms = redSlot && syntheticBlueSlot ? groupCatchMapSlots([redSlot, syntheticBlueSlot]) : [];
+  return red.length > 0 && blue.length === 427 && blue.every((row) => row.sourcePokemonId === 10016 && row.pokemonId === 550)
+    && games.every((game) => data.coverage[game].recordedSpecies.filter((id) => id === 550).length === 1)
+    && groupedForms.length === 2 && groupedForms.map((group) => group.formSlug).sort().join(",") === "basculin-blue-striped,basculin-red-striped"
+    && groupedForms.every((group) => group.chance === redSlot?.chance)
+    && ["en", "pt"].every((locale) => ["basculin-red-striped", "basculin-blue-striped"].every((form) => translations[locale].forms[form]));
+})());
+check("Hidden Grotto fractional rates preserve their source chance and use conditional Pokémon-roll totals", (() => {
+  const corrected = data.encounters.filter((row) => row.chanceBasis === grottoCorrection.chanceBasis);
+  return corrected.length === grottoCorrection.corrections.length
+    && corrected.every((row) => row.sourceChance !== row.chance && row.method === "hidden-grotto")
+    && grottoCorrection.sources.some((url) => url.includes("scrcmd_hidden_hollow.c"))
+    && (() => {
+      const totals = new Map();
+      for (const row of data.encounters.filter((entry) => entry.method === "hidden-grotto")) {
+        const key = `${row.game}|${row.areaId}`;
+        totals.set(key, (totals.get(key) ?? 0) + row.chance);
+      }
+      return totals.size > 0 && [...totals.values()].every((total) => Math.abs(total - 100) < 0.001);
+    })();
+})());
+check("all version-specific swarm rows are present with their exact areas, levels, rate, and conditions", (() => {
+  const rows = data.encounters.filter((row) => row.method === "swarm");
+  return rows.length === 72
+    && games.every((game) => rows.filter((row) => row.game === game).length === (game === "black" || game === "white" ? 17 : 19))
+    && games.every((game) => rows.some((row) => row.game === game && row.nodeId === "route-1" && row.pokemonId === 83 && row.minLevel === (game === "black" || game === "white" ? 15 : 40) && row.maxLevel === 55 && row.chance === 40 && row.conditions.includes("national-dex-required") && row.conditions.includes("swarm-active")))
+    && ["black", "white"].every((game) => rows.some((row) => row.game === game && row.nodeId === "route-8" && row.pokemonId === 453 && row.conditions.includes("season-not-winter")))
+    && swarmTable.sources.black2White2.some((url) => url.includes("enc_pokeset.c"))
+    && ["en", "pt"].every((locale) => translations[locale].methods.swarm && translations[locale].conditions["national-dex-required"] && translations[locale].conditions["swarm-active"] && translations[locale].conditions["season-not-winter"]);
+})());
+check("Route 21 retains all four source methods and its Hidden Grotto empty state offers a scoped All methods recovery", (() => {
+  const routeRows = data.encounters.filter((row) => row.nodeId === "route-21" && ["black-2", "white-2"].includes(row.game));
+  const methods = ["surf", "surf-spots", "super-rod", "super-rod-spots"];
+  const areaIds = new Set(routeRows.map((row) => row.areaId));
+  const noSpeciesMatch = catchMapHasAlternativeMethod(routeRows, { location: "route-21", method: "hidden-grotto", pokemon: 999 });
+  const restoresMatchingSpecies = catchMapHasAlternativeMethod(routeRows, { location: "route-21", method: "hidden-grotto", pokemon: routeRows[0]?.pokemonId });
+  const restoresUnfocused = catchMapHasAlternativeMethod(routeRows, { location: "route-21", method: "hidden-grotto" });
+  const restoresSelectedArea = catchMapHasAlternativeMethod(routeRows, { location: "route-21", method: "hidden-grotto", area: 707 });
+  const noAreaMatch = catchMapHasAlternativeMethod(routeRows, { location: "route-21", method: "hidden-grotto", area: -1 });
+  const patchedQuery = patchCatchMapQuery("game=white-2&dex=national&location=route-21&method=hidden-grotto&area=707&pokemon=164&region=unova", { method: "all" });
+  const params = new URLSearchParams(patchedQuery);
+  const component = fs.readFileSync(path.join(root, "src/components/design-preview/CatchMap.tsx"), "utf8");
+  return ["black-2", "white-2"].every((game) => {
+    const gameRows = routeRows.filter((row) => row.game === game);
+    return gameRows.length === 20 && new Set(gameRows.map((row) => row.pokemonId)).size === 8 && methods.every((method) => gameRows.some((row) => row.method === method));
+  }) && areaIds.size === 1 && restoresMatchingSpecies && restoresUnfocused && restoresSelectedArea && !noSpeciesMatch && !noAreaMatch
+    && params.get("method") === "all" && params.get("game") === "white-2" && params.get("location") === "route-21" && params.get("area") === "707" && params.get("pokemon") === "164" && params.get("region") === "unova"
+    && component.includes("hasOtherMethodsAtLocation &&") && component.includes("resetCarouselFor({ method: \"all\" })") && component.includes("writeUrl({ method: \"all\" })");
+})());
 check("slot chance remains absent from non-wild methods in rendered encounter rows", data.encounters.filter((row) => ["static", "gift", "gift-egg", "npc-trade"].includes(row.method)).every((row) => row.chance === 0 || row.chance === 100));
 
 const { catchMapGen5Geometry } = await import("../src/lib/catch-map-gen5-geometry.ts");
@@ -58,7 +139,6 @@ const { nearestInteractiveMapPath } = await import("../src/lib/catch-map-regions
 const { catchMapAreaLabel } = await import("../src/lib/catch-map-labels.ts");
 const hubMiniMap = fs.readFileSync(path.join(root, "src/components/design-preview/GameHub.tsx"), "utf8");
 const globalStyles = fs.readFileSync(path.join(root, "src/app/globals.css"), "utf8");
-const translations = Object.fromEntries(["en", "pt"].map((locale) => [locale, read(`messages/${locale}.json`).preview.catchMap]));
 const methodLabels = ["dark-grass", "grass-spots", "cave-spots", "bridge-spots", "super-rod-spots", "surf-spots", "hidden-grotto"];
 check("all Gen V method labels and season conditions have English and Portuguese copy", ["en", "pt"].every((locale) => methodLabels.every((method) => translations[locale].methods[method]) && ["season-spring", "season-summer", "season-autumn", "season-winter"].every((condition) => translations[locale].conditions[condition])));
 check("original games and sequels default to their respective starter towns", /GEN5_DEFAULT_LOCATIONS: Partial<Record<CatchMapGameId, string>>/.test(fs.readFileSync(path.join(root, "src/components/design-preview/CatchMap.tsx"), "utf8")) && /black: "nuvema-town"[\s\S]*"black-2": "aspertia-city"/.test(fs.readFileSync(path.join(root, "src/components/design-preview/CatchMap.tsx"), "utf8")));

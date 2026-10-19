@@ -25,6 +25,10 @@ export type CatchMapEncounter = {
   maxLevel: number;
   chance: number;
   conditions: string[];
+  sourcePokemonId?: number;
+  formSlug?: string;
+  sourceChance?: number;
+  chanceBasis?: string;
   excludedFromNormalViews?: boolean;
 };
 

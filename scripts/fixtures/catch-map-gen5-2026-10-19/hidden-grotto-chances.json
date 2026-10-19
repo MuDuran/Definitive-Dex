@@ -1,0 +1,34 @@
+{
+  "_schema": 1,
+  "capturedAt": "2026-10-19",
+  "method": "hidden-grotto",
+  "chanceBasis": "hidden-grotto-pokemon-roll",
+  "chanceBasisDescription": "The displayed percentage is conditional on a Pokémon encounter being selected in a Hidden Grotto. In the pinned BW2 implementation, the first three entries of each HOLLOW_SLOT_CHANCES row form the 20% Pokémon bucket, and the encounter group is selected uniformly. The correction retains that denominator and the exact published fractional rates.",
+  "sources": [
+    "https://github.com/fuddlesworth/pokebw2/blob/533df99a533938ca0690321abf4e28bd32e6b972/src/ov036/scrcmd_hidden_hollow.c#L75-L133",
+    "https://bulbapedia.bulbagarden.net/wiki/Hidden_Grotto#Route_7",
+    "https://www.serebii.net/black2white2/hiddengrotto.shtml"
+  ],
+  "corrections": [
+    { "game": "black-2", "areaId": 1346, "pokemonId": 335, "sourceChance": 38, "chance": 37.5 },
+    { "game": "black-2", "areaId": 1346, "pokemonId": 336, "sourceChance": 38, "chance": 37.5 },
+    { "game": "white-2", "areaId": 1346, "pokemonId": 335, "sourceChance": 38, "chance": 37.5 },
+    { "game": "white-2", "areaId": 1346, "pokemonId": 336, "sourceChance": 38, "chance": 37.5 },
+    { "game": "black-2", "areaId": 1350, "pokemonId": 99, "sourceChance": 38, "chance": 37.5 },
+    { "game": "black-2", "areaId": 1350, "pokemonId": 222, "sourceChance": 38, "chance": 37.5 },
+    { "game": "white-2", "areaId": 1350, "pokemonId": 99, "sourceChance": 38, "chance": 37.5 },
+    { "game": "white-2", "areaId": 1350, "pokemonId": 222, "sourceChance": 38, "chance": 37.5 },
+    { "game": "black-2", "areaId": 1352, "pokemonId": 335, "sourceChance": 38, "chance": 37.5 },
+    { "game": "black-2", "areaId": 1352, "pokemonId": 336, "sourceChance": 38, "chance": 37.5 },
+    { "game": "white-2", "areaId": 1352, "pokemonId": 335, "sourceChance": 38, "chance": 37.5 },
+    { "game": "white-2", "areaId": 1352, "pokemonId": 336, "sourceChance": 38, "chance": 37.5 },
+    { "game": "black-2", "areaId": 1354, "pokemonId": 127, "sourceChance": 4, "chance": 3.75 },
+    { "game": "black-2", "areaId": 1354, "pokemonId": 214, "sourceChance": 1, "chance": 1.25 },
+    { "game": "white-2", "areaId": 1354, "pokemonId": 127, "sourceChance": 1, "chance": 1.25 },
+    { "game": "white-2", "areaId": 1354, "pokemonId": 214, "sourceChance": 4, "chance": 3.75 },
+    { "game": "black-2", "areaId": 1359, "pokemonId": 286, "sourceChance": 19, "chance": 18.75 },
+    { "game": "black-2", "areaId": 1359, "pokemonId": 591, "sourceChance": 56, "chance": 56.25 },
+    { "game": "white-2", "areaId": 1359, "pokemonId": 286, "sourceChance": 19, "chance": 18.75 },
+    { "game": "white-2", "areaId": 1359, "pokemonId": 591, "sourceChance": 56, "chance": 56.25 }
+  ]
+}

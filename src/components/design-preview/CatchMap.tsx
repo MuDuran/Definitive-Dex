@@ -11,7 +11,7 @@ import { catchMapGeometry, catchMapGen3GroupForNode, nearestInteractiveMapPath }
 import { catchMapAreaLabel, catchMapConditionLabel, catchMapNodeLabel, catchMapPokemonLabel } from "@/lib/catch-map-labels";
 import { groupCatchMapSlots } from "@/lib/catch-map-groups";
 import { catchMapCarouselContextKey, catchMapCarouselPage, catchMapCarouselPageCount, catchMapCarouselPageItems, catchMapCarouselRange, resetCatchMapCarousel, stepCatchMapCarousel, type CatchMapCarouselScope, type CatchMapCarouselState } from "@/lib/catch-map-carousel";
-import { catchMapDexForGame, catchMapMethodForRegion, firstCatchMapLocation, patchCatchMapQuery, type CatchMapUrlPatch } from "@/lib/catch-map-selection";
+import { catchMapDexForGame, catchMapHasAlternativeMethod, catchMapMethodForRegion, firstCatchMapLocation, patchCatchMapQuery, type CatchMapUrlPatch } from "@/lib/catch-map-selection";
 import type { CatchMapDataset, CatchMapGameId, CatchMapEncounter, CatchMapRegion } from "@/lib/catch-map-types";
 import type { Game } from "@/lib/games";
 import { CATCH_MAP_GAME_CONFIG } from "@/lib/catch-map-game-config";
@@ -36,7 +36,7 @@ type GameName = (id: string) => string;
 type PreviewEntry = Pick<CatchMapEncounter, "pokemonId" | "pokemonName" | "sprite">;
 type MapTarget = { type: "location"; id: string; node: CatchMapNode } | { type: "referencePath"; id: string; path: NonNullable<ReturnType<typeof catchMapGeometry>["referencePaths"]>[number] } | { type: "referenceNode"; id: string; node: CatchMapNode };
 type PreviewAnchor = { left: number; top: number; below: boolean; anchorY: number };
-const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing", "dark-grass", "grass-spots", "cave-spots", "bridge-spots", "super-rod-spots", "surf-spots", "hidden-grotto"]);
+const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing", "dark-grass", "grass-spots", "cave-spots", "bridge-spots", "super-rod-spots", "surf-spots", "hidden-grotto", "swarm"]);
 const GEN5_DEFAULT_LOCATIONS: Partial<Record<CatchMapGameId, string>> = {
   black: "nuvema-town", white: "nuvema-town", "black-2": "aspertia-city", "white-2": "aspertia-city",
 };
@@ -134,6 +134,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     (selectedPokemon === undefined || row.pokemonId === selectedPokemon)
   ), [regionalRows, currentLocation.id, actualArea, selectedMethod, selectedPokemon]);
   const species = useMemo(() => uniqueSpecies(filteredEncounters), [filteredEncounters]);
+  const hasOtherMethodsAtLocation = catchMapHasAlternativeMethod(regionalRows, { location: currentLocation.id, area: actualArea, pokemon: selectedPokemon, method: selectedMethod });
   const encounterCount = useMemo(() => regionalRows.filter((row) => row.nodeId === currentLocation.id && (actualArea === undefined || row.areaId === actualArea) && (selectedMethod === "all" || row.method === selectedMethod)).length, [regionalRows, currentLocation.id, actualArea, selectedMethod]);
   const choiceNode = previewNode ?? currentLocation;
   const choiceSpecies = useMemo(() => regionalRows.filter((row) => row.nodeId === choiceNode.id && (selectedMethod === "all" || row.method === selectedMethod)).filter((row,index,all)=>all.findIndex((item)=>item.pokemonId===row.pokemonId)===index).map((row)=>({pokemonId:row.pokemonId,pokemonName:row.pokemonName,sprite:row.sprite})), [regionalRows, choiceNode.id, selectedMethod]);
@@ -773,8 +774,8 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                   const level = group.minLevel === group.maxLevel ? c("level", { level: group.minLevel }) : c("levelRange", { min: group.minLevel, max: group.maxLevel });
                   const conditions = group.conditions.map((condition) => catchMapConditionLabel(condition, locale, (key) => c.has(`conditions.${key}` as never) ? c(`conditions.${key}` as never) : key)).join(", ");
                   const areaLabel = areasAtLocation.length > 1 && actualArea === undefined && area ? `${catchMapAreaLabel(area, locale, selectedGame)} · ` : "";
-                  return <p key={`${group.areaId}-${group.method}-${group.conditions.join(",")}`}>
-                    <span>{areaLabel}{c(`methods.${group.method}` as never)}</span>
+                  return <p key={`${group.areaId}-${group.method}-${group.formSlug ?? ""}-${group.conditions.join(",")}`}>
+                    <span>{areaLabel}{group.formSlug ? `${c(`forms.${group.formSlug}` as never)} · ` : ""}{c(`methods.${group.method}` as never)}</span>
                     <span>{level}{WILD_METHODS.has(group.method) ? ` · ${c("slotChance", { chance: group.chance })}` : ""}</span>
                     {conditions && <small>{conditions}</small>}
                     {group.slots.length > 1 && <small>{c("sourceSlotCount", { count: group.slots.length })}</small>}
@@ -783,7 +784,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
               </div>
               <Link href={`/pokemon/${entry.pokemonId}?game=${currentDataset.game}&dex=${dex}${view ? `&view=${view}` : ""}`} className="catch-map-details-link">{c("details")}</Link>
             </article>;
-          }) : <div className="catch-map-empty-roster"><h3>{c("emptyTitle")}</h3><p>{c("emptyText")}</p></div>}
+          }) : <div className="catch-map-empty-roster"><h3>{c("emptyTitle")}</h3><p>{c("emptyText")}</p>{hasOtherMethodsAtLocation && <button type="button" onClick={() => { setSelectedMethod("all"); resetCarouselFor({ method: "all" }); writeUrl({ method: "all" }); }}>{c("showAllMethods")}</button>}</div>}
         </div>
         </div>
         <p className="catch-map-chance-note">{c("chanceNote")}</p>

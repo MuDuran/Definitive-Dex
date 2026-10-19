@@ -1,0 +1,71 @@
+{
+  "_schema": 1,
+  "capturedAt": "2026-10-19",
+  "method": "swarm",
+  "rate": 40,
+  "blackWhiteLevels": { "min": 15, "max": 55 },
+  "black2White2Levels": { "min": 40, "max": 55 },
+  "conditions": ["national-dex-required", "swarm-active"],
+  "sources": {
+    "blackWhite": [
+      "https://www.serebii.net/blackwhite/swarms.shtml",
+      "https://bulbapedia.bulbagarden.net/wiki/Mass_outbreak#Pok%C3%A9mon_Black_and_White",
+      "https://www.serebii.net/pokearth/unova/route1.shtml"
+    ],
+    "black2White2": [
+      "https://github.com/fuddlesworth/pokebw2/blob/533df99a533938ca0690321abf4e28bd32e6b972/src/ov036/enc_pokeset.c#L118-L124",
+      "https://github.com/fuddlesworth/pokebw2/blob/533df99a533938ca0690321abf4e28bd32e6b972/src/ov036/enc_pokeset.c#L445-L459",
+      "https://www.serebii.net/black2white2/swarms.shtml"
+    ],
+    "black2White2SwarmMechanics": "https://github.com/fuddlesworth/pokebw2/blob/533df99a533938ca0690321abf4e28bd32e6b972/src/ov036/enc_pokeset.c#L153"
+  },
+  "blackWhiteRows": [
+    { "location": "unova-route-1", "pokemonId": 83 },
+    { "location": "unova-route-2", "pokemonId": 360 },
+    { "location": "unova-route-3", "pokemonId": 313, "games": ["black"] },
+    { "location": "unova-route-3", "pokemonId": 314, "games": ["white"] },
+    { "location": "unova-route-4", "pokemonId": 449 },
+    { "location": "unova-route-5", "pokemonId": 235 },
+    { "location": "unova-route-6", "pokemonId": 311, "games": ["black"] },
+    { "location": "unova-route-6", "pokemonId": 312, "games": ["white"] },
+    { "location": "unova-route-7", "pokemonId": 161 },
+    { "location": "unova-route-8", "pokemonId": 453, "conditions": ["season-not-winter"] },
+    { "location": "unova-route-9", "pokemonId": 228, "games": ["black"] },
+    { "location": "unova-route-9", "pokemonId": 261, "games": ["white"] },
+    { "location": "unova-route-10", "pokemonId": 236 },
+    { "location": "unova-route-11", "pokemonId": 285, "games": ["black"] },
+    { "location": "unova-route-11", "pokemonId": 46, "games": ["white"] },
+    { "location": "unova-route-12", "pokemonId": 84 },
+    { "location": "unova-route-13", "pokemonId": 353 },
+    { "location": "unova-route-14", "pokemonId": 193 },
+    { "location": "unova-route-15", "pokemonId": 56 },
+    { "location": "unova-route-16", "pokemonId": 204 },
+    { "location": "unova-route-18", "pokemonId": 102 }
+  ],
+  "black2White2Rows": [
+    { "location": "unova-route-1", "pokemonId": 83 },
+    { "location": "unova-route-3", "pokemonId": 313, "games": ["black-2"] },
+    { "location": "unova-route-3", "pokemonId": 314, "games": ["white-2"] },
+    { "location": "unova-route-5", "pokemonId": 177 },
+    { "location": "unova-route-6", "pokemonId": 311, "games": ["black-2"] },
+    { "location": "unova-route-6", "pokemonId": 312, "games": ["white-2"] },
+    { "location": "unova-route-7", "pokemonId": 162 },
+    { "location": "unova-route-8", "pokemonId": 195 },
+    { "location": "unova-route-9", "pokemonId": 317, "games": ["black-2"] },
+    { "location": "unova-route-9", "pokemonId": 317, "games": ["white-2"] },
+    { "location": "unova-route-11", "pokemonId": 284 },
+    { "location": "unova-route-12", "pokemonId": 84 },
+    { "location": "unova-route-13", "pokemonId": 277 },
+    { "location": "unova-route-15", "pokemonId": 22 },
+    { "location": "unova-route-16", "pokemonId": 204 },
+    { "location": "unova-route-18", "pokemonId": 187 },
+    { "location": "unova-route-20", "pokemonId": 185, "games": ["black-2"] },
+    { "location": "unova-route-20", "pokemonId": 122, "games": ["white-2"] },
+    { "location": "unova-route-22", "pokemonId": 168, "games": ["black-2"] },
+    { "location": "unova-route-22", "pokemonId": 166, "games": ["white-2"] },
+    { "location": "dreamyard", "areaName": "dreamyard-area", "pokemonId": 97 },
+    { "location": "desert-resort", "areaName": "desert-resort-area", "pokemonId": 450 },
+    { "location": "abundant-shrine", "areaName": "abundant-shrine-area", "pokemonId": 79 },
+    { "location": "reversal-mountain", "areaName": "reversal-mountain-b1f", "pokemonId": 332 }
+  ]
+}

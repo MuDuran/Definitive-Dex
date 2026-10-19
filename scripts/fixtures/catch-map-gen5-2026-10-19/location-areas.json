@@ -1,0 +1,322 @@
+{
+  "_schema": 1,
+  "capturedAt": "2026-10-19",
+  "source": "https://pokeapi.co/api/v2/location-area/{id}/",
+  "areas": [
+    {
+      "id": 576,
+      "name": "striaton-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/576/",
+      "location": "striaton-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/348/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 582,
+      "name": "pinwheel-forest-inside",
+      "url": "https://pokeapi.co/api/v2/location-area/582/",
+      "location": "pinwheel-forest",
+      "locationUrl": "https://pokeapi.co/api/v2/location/375/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 595,
+      "name": "dragonspiral-tower-outside",
+      "url": "https://pokeapi.co/api/v2/location-area/595/",
+      "location": "dragonspiral-tower",
+      "locationUrl": "https://pokeapi.co/api/v2/location/381/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 599,
+      "name": "unova-victory-road-unknown-area-53",
+      "url": "https://pokeapi.co/api/v2/location-area/599/",
+      "location": "unova-victory-road",
+      "locationUrl": "https://pokeapi.co/api/v2/location/382/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 604,
+      "name": "unova-victory-road-1f-unknown-room",
+      "url": "https://pokeapi.co/api/v2/location-area/604/",
+      "location": "unova-victory-road",
+      "locationUrl": "https://pokeapi.co/api/v2/location/382/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 615,
+      "name": "giant-chasm-area",
+      "url": "https://pokeapi.co/api/v2/location-area/615/",
+      "location": "giant-chasm",
+      "locationUrl": "https://pokeapi.co/api/v2/location/403/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 617,
+      "name": "giant-chasm-forest-cave",
+      "url": "https://pokeapi.co/api/v2/location-area/617/",
+      "location": "giant-chasm",
+      "locationUrl": "https://pokeapi.co/api/v2/location/403/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 621,
+      "name": "village-bridge-area",
+      "url": "https://pokeapi.co/api/v2/location-area/621/",
+      "location": "village-bridge",
+      "locationUrl": "https://pokeapi.co/api/v2/location/409/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 623,
+      "name": "unova-route-1-area",
+      "url": "https://pokeapi.co/api/v2/location-area/623/",
+      "location": "unova-route-1",
+      "locationUrl": "https://pokeapi.co/api/v2/location/356/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 625,
+      "name": "unova-route-3-area",
+      "url": "https://pokeapi.co/api/v2/location-area/625/",
+      "location": "unova-route-3",
+      "locationUrl": "https://pokeapi.co/api/v2/location/358/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 626,
+      "name": "wellspring-cave-area",
+      "url": "https://pokeapi.co/api/v2/location-area/626/",
+      "location": "wellspring-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/395/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 629,
+      "name": "unova-route-6-area",
+      "url": "https://pokeapi.co/api/v2/location-area/629/",
+      "location": "unova-route-6",
+      "locationUrl": "https://pokeapi.co/api/v2/location/361/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 642,
+      "name": "challengers-cave-b2f",
+      "url": "https://pokeapi.co/api/v2/location-area/642/",
+      "location": "challengers-cave",
+      "locationUrl": "https://pokeapi.co/api/v2/location/401/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 645,
+      "name": "unova-route-11-area",
+      "url": "https://pokeapi.co/api/v2/location-area/645/",
+      "location": "unova-route-11",
+      "locationUrl": "https://pokeapi.co/api/v2/location/366/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 647,
+      "name": "unova-route-13-area",
+      "url": "https://pokeapi.co/api/v2/location-area/647/",
+      "location": "unova-route-13",
+      "locationUrl": "https://pokeapi.co/api/v2/location/368/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 648,
+      "name": "unova-route-14-area",
+      "url": "https://pokeapi.co/api/v2/location-area/648/",
+      "location": "unova-route-14",
+      "locationUrl": "https://pokeapi.co/api/v2/location/369/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 649,
+      "name": "abundant-shrine-area",
+      "url": "https://pokeapi.co/api/v2/location-area/649/",
+      "location": "abundant-shrine",
+      "locationUrl": "https://pokeapi.co/api/v2/location/412/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 652,
+      "name": "lostlorn-forest-area",
+      "url": "https://pokeapi.co/api/v2/location-area/652/",
+      "location": "lostlorn-forest",
+      "locationUrl": "https://pokeapi.co/api/v2/location/414/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 654,
+      "name": "undella-town-area",
+      "url": "https://pokeapi.co/api/v2/location-area/654/",
+      "location": "undella-town",
+      "locationUrl": "https://pokeapi.co/api/v2/location/384/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 657,
+      "name": "aspertia-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/657/",
+      "location": "aspertia-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/531/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 659,
+      "name": "humilau-city-area",
+      "url": "https://pokeapi.co/api/v2/location-area/659/",
+      "location": "humilau-city",
+      "locationUrl": "https://pokeapi.co/api/v2/location/533/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 661,
+      "name": "unova-victory-road-2-unknown-area-71",
+      "url": "https://pokeapi.co/api/v2/location-area/661/",
+      "location": "unova-victory-road-2",
+      "locationUrl": "https://pokeapi.co/api/v2/location/548/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 663,
+      "name": "unova-victory-road-2-unknown-area-73",
+      "url": "https://pokeapi.co/api/v2/location-area/663/",
+      "location": "unova-victory-road-2",
+      "locationUrl": "https://pokeapi.co/api/v2/location/548/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 665,
+      "name": "unova-victory-road-2-unknown-area-75",
+      "url": "https://pokeapi.co/api/v2/location-area/665/",
+      "location": "unova-victory-road-2",
+      "locationUrl": "https://pokeapi.co/api/v2/location/548/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 668,
+      "name": "unova-victory-road-2-unknown-area-78",
+      "url": "https://pokeapi.co/api/v2/location-area/668/",
+      "location": "unova-victory-road-2",
+      "locationUrl": "https://pokeapi.co/api/v2/location/548/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 669,
+      "name": "unova-victory-road-2-unknown-area-79",
+      "url": "https://pokeapi.co/api/v2/location-area/669/",
+      "location": "unova-victory-road-2",
+      "locationUrl": "https://pokeapi.co/api/v2/location/548/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 673,
+      "name": "floccesy-ranch-outer",
+      "url": "https://pokeapi.co/api/v2/location-area/673/",
+      "location": "floccesy-ranch",
+      "locationUrl": "https://pokeapi.co/api/v2/location/544/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 674,
+      "name": "floccesy-ranch-inner",
+      "url": "https://pokeapi.co/api/v2/location-area/674/",
+      "location": "floccesy-ranch",
+      "locationUrl": "https://pokeapi.co/api/v2/location/544/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 693,
+      "name": "relic-passage-relic-castle-entrance",
+      "url": "https://pokeapi.co/api/v2/location-area/693/",
+      "location": "relic-passage",
+      "locationUrl": "https://pokeapi.co/api/v2/location/550/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 695,
+      "name": "clay-tunnel-area",
+      "url": "https://pokeapi.co/api/v2/location-area/695/",
+      "location": "clay-tunnel",
+      "locationUrl": "https://pokeapi.co/api/v2/location/551/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 702,
+      "name": "nature-sanctuary-area",
+      "url": "https://pokeapi.co/api/v2/location-area/702/",
+      "location": "nature-sanctuary",
+      "locationUrl": "https://pokeapi.co/api/v2/location/560/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 703,
+      "name": "unova-route-19-area",
+      "url": "https://pokeapi.co/api/v2/location-area/703/",
+      "location": "unova-route-19",
+      "locationUrl": "https://pokeapi.co/api/v2/location/538/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 704,
+      "name": "unova-route-20-area",
+      "url": "https://pokeapi.co/api/v2/location-area/704/",
+      "location": "unova-route-20",
+      "locationUrl": "https://pokeapi.co/api/v2/location/539/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 705,
+      "name": "unova-route-22-area",
+      "url": "https://pokeapi.co/api/v2/location-area/705/",
+      "location": "unova-route-22",
+      "locationUrl": "https://pokeapi.co/api/v2/location/541/",
+      "region": null,
+      "regionUrl": null
+    },
+    {
+      "id": 706,
+      "name": "unova-route-23-area",
+      "url": "https://pokeapi.co/api/v2/location-area/706/",
+      "location": "unova-route-23",
+      "locationUrl": "https://pokeapi.co/api/v2/location/542/",
+      "region": null,
+      "regionUrl": null
+    }
+  ]
+}

@@ -797,7 +797,8 @@ html[data-theme="dark"] .catch-map-explorer {
 html[data-theme="dark"] .catch-map-game-select select,
 html[data-theme="dark"] .catch-map-location-select select,
 html[data-theme="dark"] .catch-map-filters select,
-html[data-theme="dark"] .catch-map-carousel-navigation button {
+html[data-theme="dark"] .catch-map-carousel-navigation button,
+html[data-theme="dark"] .catch-map-empty-roster button {
   border-color: #59616b;
   background: #30353a;
   color: #f1eee4;
@@ -931,7 +932,8 @@ html[data-theme="dark"] .catch-locations-game-links a {
   html:not([data-theme]) .catch-map-game-select select,
   html:not([data-theme]) .catch-map-location-select select,
   html:not([data-theme]) .catch-map-filters select,
-  html:not([data-theme]) .catch-map-carousel-navigation button {
+  html:not([data-theme]) .catch-map-carousel-navigation button,
+  html:not([data-theme]) .catch-map-empty-roster button {
     border-color: #59616b;
     background: #30353a;
     color: #f1eee4;
@@ -1999,6 +2001,18 @@ html[data-theme="dark"] .catch-locations-game-links a {
   color: var(--catch-muted);
   font-size: 12px;
   line-height: 1.6;
+}
+
+.catch-map-empty-roster button {
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 14px;
+  border: 2px solid #29382c;
+  background: #fffdf5;
+  color: #8d202d;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 2px 2px 0 #29382c;
 }
 
 .catch-map-chance-note {

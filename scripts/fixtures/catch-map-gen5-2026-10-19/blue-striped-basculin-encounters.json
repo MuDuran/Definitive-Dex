@@ -1,0 +1,5860 @@
+{
+  "_schema": 1,
+  "capturedAt": "2026-10-19",
+  "sourcePokemonId": 10016,
+  "sourcePokemonUrl": "https://pokeapi.co/api/v2/pokemon/10016/encounters",
+  "speciesId": 550,
+  "speciesUrl": "https://pokeapi.co/api/v2/pokemon-species/550/",
+  "speciesName": "basculin",
+  "varietyName": "basculin-blue-striped",
+  "varietyUrl": "https://pokeapi.co/api/v2/pokemon/10016/",
+  "games": [
+    "black",
+    "white",
+    "black-2",
+    "white-2"
+  ],
+  "records": [
+    {
+      "location_area": {
+        "name": "striaton-city-area",
+        "url": "https://pokeapi.co/api/v2/location-area/576/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 130,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "pinwheel-forest-inside",
+        "url": "https://pokeapi.co/api/v2/location-area/582/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "dragonspiral-tower-outside",
+        "url": "https://pokeapi.co/api/v2/location-area/595/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 35,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 35,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 35,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 35,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 35,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-victory-road-unknown-area-53",
+        "url": "https://pokeapi.co/api/v2/location-area/599/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-victory-road-1f-unknown-room",
+        "url": "https://pokeapi.co/api/v2/location-area/604/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 50,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 20,
+              "max_level": 45,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "giant-chasm-area",
+        "url": "https://pokeapi.co/api/v2/location-area/615/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "giant-chasm-forest-cave",
+        "url": "https://pokeapi.co/api/v2/location-area/617/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "village-bridge-area",
+        "url": "https://pokeapi.co/api/v2/location-area/621/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 135,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 70,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 40,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 40,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-1-area",
+        "url": "https://pokeapi.co/api/v2/location-area/623/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 155,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 70,
+              "chance": 15,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 195,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 15,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 195,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 70,
+              "chance": 15,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-3-area",
+        "url": "https://pokeapi.co/api/v2/location-area/625/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "wellspring-cave-area",
+        "url": "https://pokeapi.co/api/v2/location-area/626/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-6-area",
+        "url": "https://pokeapi.co/api/v2/location-area/629/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "challengers-cave-b2f",
+        "url": "https://pokeapi.co/api/v2/location-area/642/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 70,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 70,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 70,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 70,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 70,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-11-area",
+        "url": "https://pokeapi.co/api/v2/location-area/645/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 40,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 40,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-13-area",
+        "url": "https://pokeapi.co/api/v2/location-area/647/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 5,
+          "encounter_details": [
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 5,
+          "encounter_details": [
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-14-area",
+        "url": "https://pokeapi.co/api/v2/location-area/648/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 40,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "abundant-shrine-area",
+        "url": "https://pokeapi.co/api/v2/location-area/649/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 55,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 40,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 40,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "lostlorn-forest-area",
+        "url": "https://pokeapi.co/api/v2/location-area/652/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black",
+            "url": "https://pokeapi.co/api/v2/version/17/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white",
+            "url": "https://pokeapi.co/api/v2/version/18/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 20,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 25,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "undella-town-area",
+        "url": "https://pokeapi.co/api/v2/location-area/654/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 5,
+          "encounter_details": [
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 5,
+          "encounter_details": [
+            {
+              "min_level": 30,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "aspertia-city-area",
+        "url": "https://pokeapi.co/api/v2/location-area/657/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "humilau-city-area",
+        "url": "https://pokeapi.co/api/v2/location-area/659/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 5,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 45,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 5,
+          "encounter_details": [
+            {
+              "min_level": 35,
+              "max_level": 45,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-victory-road-2-unknown-area-71",
+        "url": "https://pokeapi.co/api/v2/location-area/661/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 55,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-victory-road-2-unknown-area-73",
+        "url": "https://pokeapi.co/api/v2/location-area/663/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-victory-road-2-unknown-area-75",
+        "url": "https://pokeapi.co/api/v2/location-area/665/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 70,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-victory-road-2-unknown-area-78",
+        "url": "https://pokeapi.co/api/v2/location-area/668/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-victory-road-2-unknown-area-79",
+        "url": "https://pokeapi.co/api/v2/location-area/669/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 35,
+              "max_level": 50,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 50,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "floccesy-ranch-outer",
+        "url": "https://pokeapi.co/api/v2/location-area/673/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 105,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "floccesy-ranch-inner",
+        "url": "https://pokeapi.co/api/v2/location-area/674/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 105,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "relic-passage-relic-castle-entrance",
+        "url": "https://pokeapi.co/api/v2/location-area/693/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 10,
+              "max_level": 30,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "clay-tunnel-area",
+        "url": "https://pokeapi.co/api/v2/location-area/695/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "nature-sanctuary-area",
+        "url": "https://pokeapi.co/api/v2/location-area/702/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 60,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 50,
+              "max_level": 60,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-19-area",
+        "url": "https://pokeapi.co/api/v2/location-area/703/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 140,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 30,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-20-area",
+        "url": "https://pokeapi.co/api/v2/location-area/704/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 105,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 5,
+              "max_level": 15,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-22-area",
+        "url": "https://pokeapi.co/api/v2/location-area/705/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 75,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 25,
+              "max_level": 45,
+              "chance": 5,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 15,
+              "max_level": 40,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "location_area": {
+        "name": "unova-route-23-area",
+        "url": "https://pokeapi.co/api/v2/location-area/706/"
+      },
+      "version_details": [
+        {
+          "version": {
+            "name": "black-2",
+            "url": "https://pokeapi.co/api/v2/version/21/"
+          },
+          "max_chance": 70,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/12/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 55,
+              "chance": 30,
+              "method": {
+                "name": "surf-spots",
+                "url": "https://pokeapi.co/api/v2/encounter-method/13/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        },
+        {
+          "version": {
+            "name": "white-2",
+            "url": "https://pokeapi.co/api/v2/version/22/"
+          },
+          "max_chance": 110,
+          "encounter_details": [
+            {
+              "min_level": 40,
+              "max_level": 60,
+              "chance": 40,
+              "method": {
+                "name": "super-rod",
+                "url": "https://pokeapi.co/api/v2/encounter-method/4/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 40,
+              "max_level": 55,
+              "chance": 60,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 55,
+              "chance": 5,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 55,
+              "chance": 4,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            },
+            {
+              "min_level": 45,
+              "max_level": 55,
+              "chance": 1,
+              "method": {
+                "name": "surf",
+                "url": "https://pokeapi.co/api/v2/encounter-method/5/"
+              },
+              "condition_values": [],
+              "pokemon_details": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

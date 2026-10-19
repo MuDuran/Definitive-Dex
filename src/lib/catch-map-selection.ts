@@ -39,6 +39,18 @@ export function catchMapMethodForRegion(method: string, rows: readonly Pick<Catc
   return method === "all" || rows.some((row) => row.method === method && (row.region ?? "kanto") === region) ? method : "all";
 }
 
+export function catchMapHasAlternativeMethod(rows: readonly Pick<CatchMapEncounter, "nodeId" | "areaId" | "pokemonId" | "method">[], {
+  location,
+  area,
+  pokemon,
+  method,
+}: { location: string; area?: number; pokemon?: number; method: string }) {
+  return method !== "all" && rows.some((row) => row.nodeId === location
+    && (area === undefined || row.areaId === area)
+    && (pokemon === undefined || row.pokemonId === pokemon)
+    && row.method !== method);
+}
+
 export function catchMapDexForGame(gameDexes: readonly string[], currentDex: string) {
   return gameDexes.includes(currentDex) ? currentDex : gameDexes[0];
 }

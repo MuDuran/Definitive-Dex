@@ -613,7 +613,12 @@
         "bridge-spots": "Sombras sob pontes",
         "super-rod-spots": "Ondulações com Supervara",
         "surf-spots": "Ondulações no surfe",
-        "hidden-grotto": "Gruta Oculta"
+        "hidden-grotto": "Gruta Oculta",
+        "swarm": "Enxame"
+      },
+      "forms": {
+        "basculin-red-striped": "Listrado Vermelho",
+        "basculin-blue-striped": "Listrado Azul"
       },
       "level": "Nv. {level}",
       "levelRange": "Nv. {min}–{max}",
@@ -622,7 +627,8 @@
       "clearSpecies": "Limpar foco da espécie",
       "emptyTitle": "Nenhum encontro registrado aqui",
       "emptyText": "A área selecionada não tem registros correspondentes nesta fonte para o jogo e método. A ausência de registro não prova que a espécie não possa ser obtida.",
-      "chanceNote": "A chance do slot de encontro vale para a área, método e condições registrados. Ela não representa a probabilidade de captura. Presentes, encontros fixos e trocas aparecem sem uma porcentagem de encontro selvagem.",
+      "showAllMethods": "Mostrar todos os métodos",
+      "chanceNote": "A chance do slot de encontro vale para a área, método e condições registrados. Ela não representa a probabilidade de captura. Nas Grutas Ocultas, a taxa é condicional à seleção de um encontro com Pokémon. Presentes, encontros fixos e trocas aparecem sem uma porcentagem de encontro selvagem.",
       "coverageNote": "Cobertura da fonte: {recorded} das {total} espécies de Kanto têm registros neste jogo.",
       "coverageNotes": {
         "kanto": "Cobertura da fonte: {recorded} das {total} espécies da Pokédex disponível neste jogo têm encontros registrados em Kanto.",
@@ -647,7 +653,7 @@
       "detailNoLocations": "Não há locais de encontro registrados para este Pokémon nos dados deste jogo.",
       "detailOutsideCoverage": "Este Pokémon está fora da cobertura de encontros do jogo selecionado.",
       "sourceDetails": "Fontes dos encontros e do mapa",
-      "sourceNote": "As gerações I–IV usam registros de encontros da PokeAPI por versão exata. A correção de fonte da geração IV exclui a Flauta Azure nunca distribuída e os registros de Darkrai e Shaymin de Diamond/Pearl; o acesso por evento em Platinum é identificado. A PokeAPI não tem registro de encontro de Giratina em Diamond/Pearl, embora esses jogos tenham um encontro na Caverna Retorno; o mapa o omite por falta de um complemento confirmado por fonte, e essa lacuna não significa que Giratina não possa ser obtido. As rotas de Sinnoh seguem a grade do mapa de pret/pokeplatinum no commit fixado. Os requisitos de pontos de blocos da Zona do Safári de HGSS são preservados; o envelhecimento pode alterar os pontos de um bloco, mas disposição e progressão não são simuladas. As tabelas unknown-all-bugs/poliwag/rattata são mantidas na fonte e excluídas: são tabelas padrão sem local atribuído, não o Concurso de Captura. A Pokéwalker e algumas mecânicas de transferência ficam fora desta captura; as condições de rádio presentes no endpoint são mantidas. A geração V usa registros exatos de Black, White, Black 2 e White 2. A anomalia da PokeAPI que afeta Tornadus em Black e Thundurus em White (área 1176 marcada como QG da Equipe Flare em Kalos) é isolada; o acesso de Victini com Liberty Pass usa fonte separada. Lacunas para Keldeo, Meloetta e Genesect não provam indisponibilidade. Os ciclos das Grutas Ocultas e alguns requisitos omitidos pela API não são simulados. Os marcos de Unova usam coordenadas do mapa de BW2 fixadas e projetadas em um esquema; Route 10 e Victory Road em Black/White são inferências documentadas, sem precisão de tiles. As populações e tabelas de NPC da Floresta Branca, além de Dream World/Dream Radar/Entree Forest, ficam fora destas linhas da API; uma captura vazia não significa que a população do jogo esteja ausente.",
+      "sourceNote": "As gerações I–IV usam registros de encontros da PokeAPI por versão exata. A correção de fonte da geração IV exclui a Flauta Azure nunca distribuída e os registros de Darkrai e Shaymin de Diamond/Pearl; o acesso por evento em Platinum é identificado. A PokeAPI não tem registro de encontro de Giratina em Diamond/Pearl, embora esses jogos tenham um encontro na Caverna Retorno; o mapa o omite por falta de um complemento confirmado por fonte, e essa lacuna não significa que Giratina não possa ser obtido. As rotas de Sinnoh seguem a grade do mapa de pret/pokeplatinum no commit fixado. Os requisitos de pontos de blocos da Zona do Safári de HGSS são preservados; o envelhecimento pode alterar os pontos de um bloco, mas disposição e progressão não são simuladas. As tabelas unknown-all-bugs/poliwag/rattata são mantidas na fonte e excluídas: são tabelas padrão sem local atribuído, não o Concurso de Captura. A Pokéwalker e algumas mecânicas de transferência ficam fora desta captura; as condições de rádio presentes no endpoint são mantidas. A geração V usa registros exatos de Black, White, Black 2 e White 2. A anomalia da PokeAPI que afeta Tornadus em Black e Thundurus em White (área 1176 marcada como QG da Equipe Flare em Kalos) é isolada; o acesso de Victini com Liberty Pass usa fonte separada. Lacunas para Keldeo, Meloetta e Genesect não provam indisponibilidade. Os ciclos das Grutas Ocultas e alguns requisitos omitidos pela API não são simulados. Os marcos de Unova usam coordenadas do mapa de BW2 fixadas e projetadas em um esquema; Route 10 e Victory Road em Black/White são inferências documentadas, sem precisão de tiles. As populações e tabelas de NPC da Floresta Branca, além de Dream World/Dream Radar/Entree Forest, ficam fora destas linhas da API; uma captura vazia não significa que a população do jogo esteja ausente. A geração V também inclui Basculin Listrado Azul mapeado para a espécie #550, enxames diários separados após a Pokédex Nacional (40%, com a exceção de Croagunk de Route 8 no inverno em BW) e taxas fracionárias das Grutas Ocultas na base condicional de encontro com Pokémon confirmada pela fonte BW2 fixada. A rotação dos enxames e os ciclos das Grutas Ocultas não são simulados.",
       "conditions": {
         "item-helix-fossil": "Fóssil Espiral",
         "item-dome-fossil": "Fóssil Domo",
@@ -673,13 +679,16 @@
         "after-completing-hoenn-pokedex": "Após completar a Pokédex de Hoenn",
         "story-progress-hall-of-fame": "Após entrar para o Hall da Fama",
         "event-liberty-pass-required": "Requer a distribuição de evento do Liberty Pass",
+        "national-dex-required": "Após receber a Pokédex Nacional",
+        "swarm-active": "Somente enquanto o enxame diário estiver ativo neste local",
+        "season-not-winter": "Indisponível no inverno",
         "season-spring": "Primavera",
         "season-summer": "Verão",
         "season-autumn": "Outono",
         "season-winter": "Inverno",
         "defeated-ghetsis": "Após derrotar Ghetsis",
         "other-captured-reshiram-or-zekrom": "Após capturar Reshiram ou Zekrom",
-        "other-regirock-regice-registeel-in-party": "Requer Regirock, Regice e Registeel na equipe",
+        "other-regirock-regice-registeel-in-party": "Regirock, Regice e Registeel estão na equipe",
         "special-encounter-couldnt-capture-before": "Encontro especial ainda não capturado",
         "story-progress-juniper-cave-of-being": "Após o evento de Professora Juniper na Caverna dos Ecos",
         "story-progress-quake-badge": "Após obter a Insígnia Terremoto",
@@ -723,7 +732,6 @@
         "headbutt-tree-secret": "Grupo especial de árvores de Cabeçada",
         "other-giratina-not-caught-in-distortion-world": "Giratina não foi capturada no Mundo Distorcido",
         "other-received-kanto-starter": "Inicial de Kanto recebido",
-        "other-regirock-regice-registeel-in-party": "Regirock, Regice e Registeel estão na equipe",
         "other-snorlax-11-beat-league": "Liga Pokémon derrotada e Snorlax acordado",
         "other-talk-to-cynthias-grandmother": "Fale com a avó de Cynthia",
         "other-talked-to-32-people-underground": "Falou com 32 pessoas no Subsolo",

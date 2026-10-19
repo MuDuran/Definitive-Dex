@@ -16,7 +16,7 @@ type CatchLocationsProps = {
   view?: DexView;
 };
 
-const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing", "dark-grass", "grass-spots", "cave-spots", "bridge-spots", "super-rod-spots", "surf-spots", "hidden-grotto"]);
+const WILD_METHODS = new Set(["walk", "old-rod", "good-rod", "super-rod", "surf", "seaweed", "headbutt", "headbutt-low", "headbutt-normal", "headbutt-high", "rock-smash", "bug-contest", "honey-tree", "feebas-tile-fishing", "dark-grass", "grass-spots", "cave-spots", "bridge-spots", "super-rod-spots", "surf-spots", "hidden-grotto", "swarm"]);
 
 export async function CatchLocations({ locale, pokemonId, pokemonName, dataset, supportedGames, dex, view }: CatchLocationsProps) {
   const t = await getTranslations({ locale, namespace: "preview.catchMap" });
@@ -60,8 +60,8 @@ export async function CatchLocations({ locale, pokemonId, pokemonName, dataset, 
                               ? t("level", { level: group.minLevel })
                               : t("levelRange", { min: group.minLevel, max: group.maxLevel });
                             return (
-                              <li key={`${area.id}:${group.method}:${group.conditions.join(",")}:${group.minLevel}`}>
-                                <span>{t(`methods.${group.method}` as never)}</span>
+                              <li key={`${area.id}:${group.method}:${group.formSlug ?? ""}:${group.conditions.join(",")}:${group.minLevel}`}>
+                                <span>{group.formSlug ? `${t(`forms.${group.formSlug}` as never)} · ` : ""}{t(`methods.${group.method}` as never)}</span>
                                 <span>{level}{WILD_METHODS.has(group.method) ? ` · ${t("slotChance", { chance: group.chance })}` : ""}</span>
                                 {conditions && <small>{conditions}</small>}
                               </li>
