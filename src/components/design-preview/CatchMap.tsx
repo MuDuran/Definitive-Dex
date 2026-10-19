@@ -79,14 +79,17 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   const [selectedPokemon, setSelectedPokemon] = useState(initialPokemon ?? focusedPokemon);
   const [carouselState, setCarouselState] = useState<CatchMapCarouselState>({ contextKey: "", page: 0 });
   const [previewLocation, setPreviewLocation] = useState<string | undefined>();
+  const [previewReference, setPreviewReference] = useState<string | undefined>();
   const [previewAnchor, setPreviewAnchor] = useState<PreviewAnchor | undefined>();
   const [focusedTarget, setFocusedTarget] = useState(selectedLocation);
   const [activeReference, setActiveReference] = useState<string>();
+  const suppressReferenceFocusPreviewRef = useRef<string | undefined>(undefined);
   const [showUnsupported, setShowUnsupported] = useState(Boolean(searchParams.get("game") && !games.some(({ id }) => id === searchParams.get("game"))));
   const pendingQueryRef = useRef<string | null>(null);
   const inFlightQueriesRef = useRef<Set<string>>(new Set());
   const targetRefs = useRef(new Map<string, SVGElement>());
   const previewCardRef = useRef<HTMLDivElement>(null);
+  const referenceCardRef = useRef<HTMLDivElement>(null);
   const carouselViewportRef = useRef<HTMLDivElement>(null);
   const observedQuery = searchParams.toString();
   const currentDataset = dataset?.game === selectedGame ? dataset : undefined;
@@ -155,8 +158,13 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     if (!activeReference) return;
     const dismissReference = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
-        targetRefs.current.get(activeReference)?.focus();
+        const target = targetRefs.current.get(activeReference);
+        if (target && document.activeElement !== target) suppressReferenceFocusPreviewRef.current = activeReference;
+        target?.focus();
         setActiveReference(undefined);
+        setPreviewReference(undefined);
+        setPreviewLocation(undefined);
+        setPreviewAnchor(undefined);
       }
     };
     window.addEventListener("keydown", dismissReference);
@@ -188,16 +196,19 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
 
   function selectLocation(nodeId: string) {
     setActiveReference(undefined);
+    setPreviewReference(undefined);
     setSelectedLocation(nodeId);
     setFocusedTarget(nodeId);
     setSelectedArea(undefined);
     setPreviewLocation(undefined);
+    setPreviewAnchor(undefined);
     resetCarouselFor({ location: nodeId, area: undefined });
     writeUrl({ location: nodeId, area: -1, ...(selectedPokemon === undefined ? { pokemon: -1 } : {}) });
   }
 
   function selectRegion(region: CatchMapRegion) {
     setActiveReference(undefined);
+    setPreviewReference(undefined);
     const speciesLocation = firstCatchMapLocation(currentDataset?.encounters ?? [], selectedPokemon, region);
     const nextIslandGroup = region === "sevii" ? catchMapGen3GroupForNode(speciesLocation ?? "") ?? selectedIslandGroup : undefined;
     const nextGeometry = catchMapGeometry(selectedGame, region, nextIslandGroup);
@@ -210,12 +221,14 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     setFocusedTarget(location);
     setSelectedArea(undefined);
     setPreviewLocation(undefined);
+    setPreviewAnchor(undefined);
     resetCarouselFor({ location, area: undefined, method: nextMethod });
     writeUrl({ region, location, area: -1, method: nextMethod, islandGroup: nextIslandGroup ?? null });
   }
 
   function selectIslandGroup(group: "123"|"45"|"67") {
     setActiveReference(undefined);
+    setPreviewReference(undefined);
     const nextGeometry = catchMapGeometry(selectedGame, "sevii", group);
     const location = nextGeometry.nodes.some((node) => node.id === selectedLocation) ? selectedLocation : nextGeometry.nodes.find((node) => node.kind === "city")?.id ?? nextGeometry.nodes[0].id;
     setSelectedIslandGroup(group);
@@ -223,12 +236,14 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     setFocusedTarget(location);
     setSelectedArea(undefined);
     setPreviewLocation(undefined);
+    setPreviewAnchor(undefined);
     resetCarouselFor({ location, area: undefined });
     writeUrl({ islandGroup: group, location, area: -1 });
   }
 
   function selectGame(gameId: CatchMapGameId) {
     setActiveReference(undefined);
+    setPreviewReference(undefined);
     const config = CATCH_MAP_GAME_CONFIG[gameId];
     const nextRegion: CatchMapRegion = config.regions.includes(selectedRegion) ? selectedRegion : config.defaultRegion;
     const nextIslandGroup = nextRegion === "sevii" ? selectedIslandGroup : undefined;
@@ -287,6 +302,8 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       setSelectedMethod(resolvedMethod);
       setCarouselState(resetCatchMapCarousel({ game: supported ? nextGame! : "", location: resolvedLocation, area: resolvedArea, pokemon: resolvedPokemon, method: resolvedMethod }));
       setPreviewLocation(undefined);
+      setPreviewReference(undefined);
+      setPreviewAnchor(undefined);
       setActiveReference(undefined);
     }
     window.addEventListener("popstate", syncFromHistory);
@@ -304,6 +321,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     setPreviewLocation(undefined);
     setPreviewAnchor(undefined);
     targetRefs.current.get(referenceId)?.focus();
+    setPreviewReference(undefined);
   }
 
   function clickReferenceNode(event: ReactMouseEvent<SVGGElement>, node: CatchMapNode) {
@@ -351,8 +369,15 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   }
 
   function closeReference() {
-    if (activeReference) targetRefs.current.get(activeReference)?.focus();
+    if (activeReference) {
+      const target = targetRefs.current.get(activeReference);
+      if (target && document.activeElement !== target) suppressReferenceFocusPreviewRef.current = activeReference;
+      target?.focus();
+    }
     setActiveReference(undefined);
+    setPreviewReference(undefined);
+    setPreviewLocation(undefined);
+    setPreviewAnchor(undefined);
   }
 
   function focusDirectionalTarget(event: KeyboardEvent<SVGElement>, target: MapTarget) {
@@ -377,6 +402,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     if (!next) return;
     setFocusedTarget(next.id);
     setPreviewLocation(next.type === "location" ? next.id : undefined);
+    setPreviewReference(undefined);
     targetRefs.current.get(next.id)?.focus();
   }
 
@@ -389,6 +415,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       event.preventDefault();
       closeReference();
       setPreviewLocation(undefined);
+      setPreviewReference(undefined);
       setPreviewAnchor(undefined);
     } else {
       focusDirectionalTarget(event, target);
@@ -417,7 +444,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     const narrow = window.matchMedia("(max-width: 640px)").matches;
     const cardWidth = Math.min(narrow ? 300 : 316, bounds.width - (narrow ? 16 : 24));
     const left = Math.max(8 + cardWidth / 2, Math.min(bounds.width - 8 - cardWidth / 2, x));
-    const measuredHeight = previewCardRef.current?.getBoundingClientRect().height;
+    const measuredHeight = (previewCardRef.current ?? referenceCardRef.current)?.getBoundingClientRect().height;
     const estimatedHeight = measuredHeight ?? (narrow ? 198 : 150);
     const availableBelow = bounds.height - y - 14 - estimatedHeight;
     const below = y < estimatedHeight + 22 && availableBelow >= 8;
@@ -426,7 +453,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   }
 
   useEffect(() => {
-    const card = previewCardRef.current;
+    const card = previewCardRef.current ?? referenceCardRef.current;
     if (!card || !previewAnchor) return;
     const bounds = card.closest<HTMLElement>(".catch-map-canvas")?.getBoundingClientRect();
     if (!bounds) return;
@@ -437,7 +464,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       ? Math.min(bounds.height - height - 8, previewAnchor.anchorY + 14)
       : Math.max(height + 8, previewAnchor.anchorY - 14);
     setPreviewAnchor((current) => current && (Math.abs(current.top - top) > 1 || current.below !== below) ? { ...current, top, below } : current);
-  }, [previewLocation, previewAnchor]);
+  }, [previewLocation, previewReference, previewAnchor]);
 
   function previewFromPointer(event: ReactPointerEvent<SVGElement>, ownedRouteId?: string) {
     if (event.pointerType === "touch") return;
@@ -451,23 +478,41 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
     const nearest = selectedRegion === "hoenn" || selectedRegion === "sevii"
       ? ownedRouteId ? { kind: "location" as const, id: ownedRouteId } : undefined
       : nearestInteractiveMapPath(geometry.routes, geometry.referencePaths ?? [], point.x, point.y);
-    if (nearest?.kind === "location") setPreviewLocation(nearest.id);
-    else setPreviewLocation(undefined);
+    if (nearest?.kind === "location") {
+      setPreviewLocation(nearest.id);
+      setPreviewReference(undefined);
+    } else {
+      setPreviewLocation(undefined);
+      setPreviewReference(nearest?.id);
+    }
     previewAt(event.clientX - bounds.left, event.clientY - bounds.top, element);
   }
 
-  function previewAtNode(target: Extract<MapTarget, { type: "location" }>, element: SVGElement) {
+  function previewAtTarget(target: MapTarget, element: SVGElement) {
     const svg = element.ownerSVGElement;
     const canvas = svg?.closest<HTMLElement>(".catch-map-canvas");
     const matrix = svg?.getScreenCTM();
     if (!canvas || !matrix) return;
     const bounds = canvas.getBoundingClientRect();
-    const point = new DOMPoint(target.node.x, target.node.y).matrixTransform(matrix);
+    const [x, y] = mapTargetPoint(target);
+    const point = new DOMPoint(x, y).matrixTransform(matrix);
     previewAt(point.x - bounds.left, point.y - bounds.top, element);
+  }
+
+  function previewReferenceAt(referenceId: string, target: MapTarget, element: SVGElement) {
+    if (suppressReferenceFocusPreviewRef.current === referenceId) {
+      suppressReferenceFocusPreviewRef.current = undefined;
+      return;
+    }
+    setFocusedTarget(referenceId);
+    setPreviewLocation(undefined);
+    setPreviewReference(referenceId);
+    previewAtTarget(target, element);
   }
 
   function clearPreview() {
     setPreviewLocation(undefined);
+    setPreviewReference(undefined);
     setPreviewAnchor(undefined);
   }
 
@@ -478,8 +523,9 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
   if (view) catchMapParams.set("view", view);
   if (selectedPokemon !== undefined) catchMapParams.set("pokemon", String(selectedPokemon));
   const catchMapLink = `/catch-map?${catchMapParams.toString()}`;
-  const activeReferencePath = geometry.referencePaths?.find((path) => path.id === activeReference);
-  const activeReferenceNode = geometry.referenceNodes?.find((node) => node.id === activeReference);
+  const displayedReference = activeReference ?? previewReference;
+  const activeReferencePath = geometry.referencePaths?.find((path) => path.id === displayedReference);
+  const activeReferenceNode = geometry.referenceNodes?.find((node) => node.id === displayedReference);
   const activeReferenceLabel = activeReferencePath
     ? (locale === "pt" ? activeReferencePath.pt : activeReferencePath.en)
     : activeReferenceNode ? catchMapNodeLabel(activeReferenceNode, locale) : undefined;
@@ -568,7 +614,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                   onPointerEnter={(event) => previewFromPointer(event, route.locationId)}
                   onPointerMove={(event) => previewFromPointer(event, route.locationId)}
                   onPointerLeave={clearPreview}
-              onFocus={(event) => { const target = { type: "location" as const, id: route.locationId, node }; setFocusedTarget(route.locationId); setPreviewLocation(route.locationId); previewAtNode(target, event.currentTarget); }}
+                  onFocus={(event) => { const target = { type: "location" as const, id: route.locationId, node }; setFocusedTarget(route.locationId); setPreviewReference(undefined); setPreviewLocation(route.locationId); previewAtTarget(target, event.currentTarget); }}
                   onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }}
                   onClick={(event) => {
                     const svg = event.currentTarget.ownerSVGElement;
@@ -597,7 +643,8 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                   aria-label={label}
                   aria-pressed={active}
                   className={`catch-map-reference-path-hit${focused ? " catch-map-focus-target" : ""}`}
-                  onFocus={() => setFocusedTarget(path.id)}
+                  onFocus={(event) => previewReferenceAt(path.id, { type: "referencePath", id: path.id, path }, event.currentTarget)}
+                  onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }}
                   onPointerEnter={(event) => previewFromPointer(event)}
                   onPointerMove={(event) => previewFromPointer(event)}
                   onPointerLeave={clearPreview}
@@ -612,10 +659,10 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                 ><title>{label}</title></path>
               </g>;
             })}
-            {!geometry.referenceNodesOnTop && geometry.referenceNodes?.map((node) => <g key={`reference-control-${node.id}`} ref={(element) => { if (element) targetRefs.current.set(node.id, element); else targetRefs.current.delete(node.id); }} role="button" tabIndex={focusedTarget === node.id ? 0 : -1} aria-label={catchMapNodeLabel(node, locale)} aria-pressed={activeReference === node.id} className={`catch-map-reference-city catch-map-reference-control${focusedTarget === node.id ? " catch-map-focus-target" : ""}`} transform={`translate(${node.x} ${node.y})`} onFocus={() => setFocusedTarget(node.id)} onClick={(event) => clickReferenceNode(event, node)} onKeyDown={(event) => handleMapKey(event, { type: "referenceNode", id: node.id, node })}>
+            {!geometry.referenceNodesOnTop && geometry.referenceNodes?.map((node) => <g key={`reference-control-${node.id}`} ref={(element) => { if (element) targetRefs.current.set(node.id, element); else targetRefs.current.delete(node.id); }} role="button" tabIndex={focusedTarget === node.id ? 0 : -1} aria-label={catchMapNodeLabel(node, locale)} aria-pressed={activeReference === node.id} className={`catch-map-reference-city catch-map-reference-control${focusedTarget === node.id ? " catch-map-focus-target" : ""}`} transform={`translate(${node.x} ${node.y})`} onPointerEnter={(event) => { if (event.pointerType !== "touch") { suppressReferenceFocusPreviewRef.current = undefined; previewReferenceAt(node.id, { type: "referenceNode", id: node.id, node }, event.currentTarget); } }} onPointerLeave={clearPreview} onFocus={(event) => previewReferenceAt(node.id, { type: "referenceNode", id: node.id, node }, event.currentTarget)} onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }} onClick={(event) => clickReferenceNode(event, node)} onKeyDown={(event) => handleMapKey(event, { type: "referenceNode", id: node.id, node })}>
               <title>{catchMapNodeLabel(node, locale)}</title><rect className="catch-map-reference-city-hit" x="-0.64" y="-0.64" width="1.28" height="1.28" />
             </g>)}
-            {geometry.referenceNodesOnTop && geometry.referenceNodes?.map((node) => <g key={`reference-${node.id}`} ref={(element) => { if (element) targetRefs.current.set(node.id, element); else targetRefs.current.delete(node.id); }} role="button" tabIndex={focusedTarget === node.id ? 0 : -1} aria-label={catchMapNodeLabel(node, locale)} aria-pressed={activeReference === node.id} className={`catch-map-reference-city${focusedTarget === node.id ? " catch-map-focus-target" : ""}`} transform={`translate(${node.x} ${node.y})`} onFocus={() => setFocusedTarget(node.id)} onClick={(event) => clickReferenceNode(event, node)} onKeyDown={(event) => handleMapKey(event, { type: "referenceNode", id: node.id, node })}>
+            {geometry.referenceNodesOnTop && geometry.referenceNodes?.map((node) => <g key={`reference-${node.id}`} ref={(element) => { if (element) targetRefs.current.set(node.id, element); else targetRefs.current.delete(node.id); }} role="button" tabIndex={focusedTarget === node.id ? 0 : -1} aria-label={catchMapNodeLabel(node, locale)} aria-pressed={activeReference === node.id} className={`catch-map-reference-city${focusedTarget === node.id ? " catch-map-focus-target" : ""}`} transform={`translate(${node.x} ${node.y})`} onPointerEnter={(event) => { if (event.pointerType !== "touch") { suppressReferenceFocusPreviewRef.current = undefined; previewReferenceAt(node.id, { type: "referenceNode", id: node.id, node }, event.currentTarget); } }} onPointerLeave={clearPreview} onFocus={(event) => previewReferenceAt(node.id, { type: "referenceNode", id: node.id, node }, event.currentTarget)} onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }} onClick={(event) => clickReferenceNode(event, node)} onKeyDown={(event) => handleMapKey(event, { type: "referenceNode", id: node.id, node })}>
               <title>{catchMapNodeLabel(node, locale)}</title><rect className="catch-map-reference-city-hit" x="-0.64" y="-0.64" width="1.28" height="1.28" />
               <rect className="catch-map-city-shadow" x="-0.41" y="-0.41" width="0.82" height="0.82" />
               <rect className="catch-map-city-tile" x="-0.33" y="-0.33" width="0.66" height="0.66" />
@@ -635,9 +682,9 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
                 aria-label={catchMapNodeLabel(node, locale)}
                 aria-pressed={selected}
                 className={`catch-map-landmark ${city ? "catch-map-landmark--city" : "catch-map-landmark--site"} ${selected ? "is-selected" : ""} ${previewed ? "is-previewed" : ""} ${focused ? "catch-map-focus-target" : ""} ${focusedNodes.has(node.id) ? "has-focused-species" : ""}`}
-                onPointerEnter={(event) => { if (event.pointerType !== "touch") { setPreviewLocation(node.id); previewAtNode(controlTarget, event.currentTarget); } }}
+                onPointerEnter={(event) => { if (event.pointerType !== "touch") { setPreviewReference(undefined); setPreviewLocation(node.id); previewAtTarget(controlTarget, event.currentTarget); } }}
                 onPointerLeave={clearPreview}
-                onFocus={(event) => { setFocusedTarget(node.id); setPreviewLocation(node.id); previewAtNode(controlTarget, event.currentTarget); }}
+                onFocus={(event) => { setFocusedTarget(node.id); setPreviewReference(undefined); setPreviewLocation(node.id); previewAtTarget(controlTarget, event.currentTarget); }}
                 onBlur={(event) => { if (!event.currentTarget.ownerSVGElement?.contains(event.relatedTarget as Node | null)) clearPreview(); }}
                 onClick={(event) => clickLandmark(event, node)}
                 onKeyDown={(event) => handleMapKey(event, controlTarget)}
@@ -662,7 +709,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
             })}
           </svg>
 
-          {previewNode && !activeReference && <div ref={previewCardRef} className={`catch-map-hover-card ${previewAnchor?.below ? "is-below" : ""}`} style={previewAnchor ? { left: previewAnchor.left, top: previewAnchor.top } : undefined} aria-live="polite" aria-atomic="true">
+          {previewNode && !activeReference && !previewReference && <div ref={previewCardRef} className={`catch-map-hover-card ${previewAnchor?.below ? "is-below" : ""}`} style={previewAnchor ? { left: previewAnchor.left, top: previewAnchor.top } : undefined} aria-live="polite" aria-atomic="true">
             <span className="catch-map-hover-eyebrow">{c("previewLabel")}</span>
             <strong>{catchMapNodeLabel(previewNode, locale)}</strong>
             {previewSpecies.length > 0 ? <div className="catch-map-hover-species">
@@ -673,8 +720,8 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
               {choiceSpecies.length > previewSpecies.length && <span className="catch-map-hover-more">+{choiceSpecies.length - previewSpecies.length}</span>}
             </div> : <span className="catch-map-hover-empty">{c("emptyTitle")}</span>}
           </div>}
-          {activeReference && <div className="catch-map-hover-card catch-map-reference-card" role="status" aria-live="polite" onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeReference(); } }}>
-            <button type="button" className="catch-map-reference-close" aria-label={c("closeReference")} onClick={closeReference}>×</button>
+          {displayedReference && <div ref={referenceCardRef} className={`catch-map-hover-card catch-map-reference-card${activeReference ? "" : " is-transient"}${!activeReference && previewAnchor?.below ? " is-below" : ""}`} style={!activeReference && previewAnchor ? { left: previewAnchor.left, top: previewAnchor.top } : undefined} role="status" aria-live="polite" onKeyDown={(event) => { if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); closeReference(); } }}>
+            {activeReference && <button type="button" className="catch-map-reference-close" aria-label={c("closeReference")} onClick={closeReference}>×</button>}
             <span className="catch-map-hover-eyebrow">{c("referenceLabel")}</span>
             <strong>{activeReferenceLabel}</strong>
             <span className="catch-map-reference-copy">{c("referenceNoEncounters", { game: selectedGame ? gameName(selectedGame) : "" })}</span>
@@ -745,7 +792,7 @@ export function CatchMap({ dataset, games, initialGame, initialLocation, initial
       </div>
       <div className="catch-map-coverage-foot">
         <p>{selectedRegion === "unova" ? c("coverageNotes.unova", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "sinnoh" ? c("coverageNotes.sinnoh", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "johto" && (selectedGame === "heartgold" || selectedGame === "soulsilver") ? c("coverageNotes.johtoGen4", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "johto" ? c("coverageNotes.johto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "kanto" && CATCH_MAP_GAME_CONFIG[selectedGame].defaultRegion === "johto" ? c(selectedGame === "heartgold" || selectedGame === "soulsilver" ? "coverageNotes.kantoGen4" : "coverageNotes.kantoGen2", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "hoenn" ? c("coverageNotes.hoenn", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : selectedRegion === "sevii" ? c("coverageNotes.sevii", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies }) : c("coverageNotes.kanto", { recorded: new Set(regionalRows.map((row) => row.pokemonId)).size, total: currentDataset.totalSpecies })}</p>
-        {!compact && <button type="button" onClick={() => { const location = firstCatchMapLocation(currentDataset.encounters, undefined, selectedRegion) ?? geometry.nodes.find((node)=>node.kind==="city")?.id ?? geometry.nodes[0].id; setActiveReference(undefined); setSelectedLocation(location); setFocusedTarget(location); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); resetCarouselFor({ location, area: undefined, pokemon: undefined, method: "all" }); writeUrl({ location, area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
+        {!compact && <button type="button" onClick={() => { const location = firstCatchMapLocation(currentDataset.encounters, undefined, selectedRegion) ?? geometry.nodes.find((node)=>node.kind==="city")?.id ?? geometry.nodes[0].id; setActiveReference(undefined); setPreviewReference(undefined); setSelectedLocation(location); setFocusedTarget(location); setSelectedArea(undefined); setSelectedPokemon(undefined); setSelectedMethod("all"); setPreviewLocation(undefined); setPreviewAnchor(undefined); resetCarouselFor({ location, area: undefined, pokemon: undefined, method: "all" }); writeUrl({ location, area: -1, pokemon: -1, method: "all" }); }}>{c("reset")}</button>}
       </div>
       <details className="catch-map-source-details"><summary>{c("sourceDetails")}</summary><p>{c("sourceNote")}</p></details>
     </>}

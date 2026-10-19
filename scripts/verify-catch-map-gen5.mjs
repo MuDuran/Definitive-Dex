@@ -80,7 +80,7 @@ check("nearest interactive-path lookup includes route branches and chooses the c
     && nearestInteractiveMapPath(routes, references, 0.99, 0.5)?.id === "branch-route";
 })());
 const catchMapComponent = fs.readFileSync(path.join(root, "src/components/design-preview/CatchMap.tsx"), "utf8");
-check("reference-city markers are labeled keyboard controls and the detail card does not change encounter selection", catchMapComponent.includes('role="button" tabIndex={focusedTarget === node.id ? 0 : -1}') && catchMapComponent.includes("openReference(node.id)") && catchMapComponent.includes("referenceNoEncounters") && catchMapComponent.includes("nearestInteractiveMapPath") && catchMapComponent.includes("previewNode && !activeReference") && catchMapComponent.includes("clickLandmark(event, node)") && catchMapComponent.includes("markerLegendLabel") && catchMapComponent.includes("targetRefs.current.get(activeReference)?.focus()"));
+check("reference-city markers are labeled keyboard controls and the detail card does not change encounter selection", catchMapComponent.includes('role="button" tabIndex={focusedTarget === node.id ? 0 : -1}') && catchMapComponent.includes("openReference(node.id)") && catchMapComponent.includes("referenceNoEncounters") && catchMapComponent.includes("nearestInteractiveMapPath") && catchMapComponent.includes("previewNode && !activeReference && !previewReference") && catchMapComponent.includes("previewReferenceAt(node.id") && catchMapComponent.includes("clickLandmark(event, node)") && catchMapComponent.includes("markerLegendLabel") && catchMapComponent.includes("suppressReferenceFocusPreviewRef.current = activeReference"));
 
 for (const game of games) {
   const geometry = catchMapGen5Geometry(game, "unova");

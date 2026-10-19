@@ -1645,6 +1645,10 @@ html[data-theme="dark"] .catch-locations-game-links a {
   pointer-events: auto;
 }
 
+.catch-map-reference-card.is-transient {
+  pointer-events: none;
+}
+
 .catch-map-hover-card.is-below {
   transform: translate(-50%, 0);
 }
